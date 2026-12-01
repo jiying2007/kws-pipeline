@@ -8,6 +8,8 @@ set(CMAKE_C_EXTENSIONS OFF)
 add_library(EnglishKwsV7 STATIC
     v7_ctc.c
     v7_kws_stream.c
+    v7_device_binding.c
+    ../../tools/sha256.c
 )
 target_include_directories(EnglishKwsV7 PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 if(UNIX)
