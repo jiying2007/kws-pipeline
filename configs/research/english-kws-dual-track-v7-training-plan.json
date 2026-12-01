@@ -35,7 +35,7 @@
       1,
       1.25
     ],
-    "weak_row_weight": 0.5,
+    "weak_row_weight": 0.0,
     "positive_loss": "CTC(full HEY+candidate-name sequence)+softplus(0.5-4*(blank_loss-positive_loss))",
     "negative_loss": "0.35*blank_loss+softplus(0.5+4*(blank_loss-positive_loss))"
   },
@@ -77,9 +77,7 @@
   },
   "source_roles": {
     "train": 6,
-    "development": 2,
-    "calibration": 2,
-    "locked-test": 2
+    "development": 2
   },
   "admission": {
     "minimum_train_groups": 6,
@@ -88,7 +86,8 @@
     "minimum_negative_rows_per_train_group": 4,
     "minimum_positive_rows_per_dev_group": 2,
     "minimum_negative_rows_per_dev_group": 4,
-    "train_only_silver_weak": true,
+    "protocol_sha256": "949cf70e9d2ff67de74258bda934eb9f1c404915b2fa9059b65e156b5d93a6dd",
+    "train_only_full_acoustic_support": true,
     "unknown_is_background": false,
     "no_old_audio_or_legacy_labels": true,
     "candidate_mapping": {
@@ -186,11 +185,7 @@
       },
       "audio_vae_sample_rate": 44100
     },
-    "donor_reference": {
-      "run_id": 44256271861,
-      "artifact_id": 14406282094,
-      "sha256": "8b86b46759f6f2bd084cd37e1c804c72058fe52ec57f6c221c912eeca96092e5"
-    },
+    "donor_reference": null,
     "required_candidate_isolation": true,
     "no_legacy_audio_or_labels": true,
     "calibration_locked_reference_bytes_opened": false,

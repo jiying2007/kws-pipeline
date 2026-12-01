@@ -26,6 +26,7 @@ import sys
 sys.path.insert(0, str(TRAINING))
 sys.path.insert(0, str(ROOT / "automation"))
 import english_kws_dual_track_v7_silver as admission
+import english_kws_v7_final_ipa as ipa
 
 PLAN_PATH = ROOT / "configs/research/english-kws-dual-track-v7-training-plan.json"
 REPO = "jiying2007/kws-data"
@@ -33,7 +34,6 @@ MAGIC = b"KWSV7C01"
 FLOAT_COUNT = 54236
 PARAMETERS = 43876
 GAIN_LEVELS = (0.75, 1.0, 1.25)
-ORIGINAL_Q8_SHA256 = "2e88e1f863fb8ca88bc47fae9ac2fa948a61161df243c91684234880b03865be"
 UPSTREAM_TTS_SOURCE_SHA256 = "41aa6c776c7744866da4f4ef81b0e14fecc31386a851509ef52e6658f12ac589"
 RUNTIME_VARIANTS = {
     "upstream-random-device": {"patch_sha256": None, "effective_tts_source_sha256": UPSTREAM_TTS_SOURCE_SHA256},
@@ -101,7 +101,8 @@ def validate_training_plan(plan):
         need(plan.get("status") == "READY_FOR_MULTISOURCE_G3" and is_digest(plan.get("source_plan_sha256")),
              "G3_POSITIVE_SOURCE_PLAN_BINDING")
         release = plan.get("research_release")
-        need(isinstance(release, dict) and release.get("runtime_mode") in RUNTIME_VARIANTS
+        ipa.pins(release.get("final_ipa") if isinstance(release, dict) else None)
+        need(isinstance(release, dict) and release.get("runtime_mode") == "research-uint32-seed"
              and is_digest(release.get("tts_binary_sha256")) and is_digest(release.get("confirmation_receipt_sha256"))
              and is_digest(release.get("packet_files_sha256")) and isinstance(release.get("snapshots"), dict)
              and set(release["snapshots"]) == set(admission.CANDIDATES)
@@ -147,11 +148,8 @@ def validate_training_plan(plan):
               "mero-slow", "mero-normal", "mero-fast",
               "bosen-s", "bosen-z", "memo", "nero", "hello", "morning",
           ]
-          and bundle.get("donor_reference") == {
-             "run_id": 44256271861,
-             "artifact_id": 14406282094,
-             "sha256": "8b86b46759f6f2bd084cd37e1c804c72058fe52ec57f6c221c912eeca96092e5",
-         }
+          and (bundle.get("donor_reference") == release["final_ipa"]["source_lineage_sha256"]
+               if ready else bundle.get("donor_reference") is None)
          and bundle.get("required_candidate_isolation") is True
          and bundle.get("no_legacy_audio_or_labels") is True
          and bundle.get("calibration_locked_reference_bytes_opened") is False
@@ -164,6 +162,7 @@ def validate_training_plan(plan):
         need(bundle.get("source_plan_sha256") == plan["source_plan_sha256"]
              and isinstance(bundle.get("source_run"), dict)
              and bundle.get("runtime_mode") == release["runtime_mode"]
+             and bundle.get("model_gguf_sha256") == release["final_ipa"]["model_gguf_sha256"]
              and bundle.get("tts_binary_sha256") == release["tts_binary_sha256"], "G3_BOUND_SOURCE_RUN")
     model = plan["model"]
     need(model == {
@@ -179,20 +178,19 @@ def validate_training_plan(plan):
          and optimizer["updates_per_candidate"] == 192
          and optimizer["training_forwards_per_candidate"] == 384
          and optimizer["gain_levels_train_only"] == list(GAIN_LEVELS)
-         and optimizer["weak_row_weight"] == 0.5
+         and optimizer["weak_row_weight"] == 0.0
          and optimizer["group_schedule"] ==
              "round-robin six TRAIN source groups; cycle each candidate's admitted rows deterministically",
          "FIXED_SINGLE_RUN_TRAINING_BUDGET")
-    need(plan["source_roles"] == {"train": 6, "development": 2,
-                                  "calibration": 2, "locked-test": 2},
-         "EXACT_6_2_2_2_SOURCE_ROLE_INVENTORY")
+    need(plan["source_roles"] == {"train": 6, "development": 2},
+         "EXACT_FORMAL_TRAIN_DEV_ROLE_INVENTORY")
     need(plan["admission"] == {
         "minimum_train_groups": 6, "minimum_dev_groups": 2,
         "minimum_positive_rows_per_train_group": 2,
         "minimum_negative_rows_per_train_group": 4,
         "minimum_positive_rows_per_dev_group": 2,
         "minimum_negative_rows_per_dev_group": 4,
-        "train_only_silver_weak": True, "unknown_is_background": False,
+        "protocol_sha256": ipa.REGISTRY_SHA256, "train_only_full_acoustic_support": True, "unknown_is_background": False,
         "no_old_audio_or_legacy_labels": True,
         "candidate_mapping": {
             "VOSEN": "observed class 1 positive; classes 0 and 2 are negatives",
@@ -240,7 +238,7 @@ def verify_source_bundle_contract(bundle, corpus, plan):
          "VOXCPM_SOURCE_BUNDLE_MUST_BE_BOUND")
     for key in ("required_source_schema", "required_source_rows", "required_source_groups",
                 "required_observers", "required_source_cells", "generator", "converter", "model_python",
-                "model", "donor_reference", "required_candidate_isolation",
+                "model", "required_candidate_isolation",
                 "no_legacy_audio_or_labels", "calibration_locked_reference_bytes_opened",
                 "human_gold", "independent_human_speaker_identity_claimed",
                 "training_allowed", "promotion_allowed"):
@@ -297,6 +295,7 @@ def verify_source_bundle_contract(bundle, corpus, plan):
          == Counter({"train": 6, "development": 2})
          and all(group.get("role") in ("train", "development") for group in groups),
          "VOXCPM_EXACT_TRAIN_DEV_GROUP_SPLIT")
+    ipa.verify_formal_lineage(groups, bundle.get("donor_reference"))
     group_by_id = {group["source_group_id"]: group for group in groups}
     expected_cells = bundle["required_source_cells"]
     need(len(expected_cells) == 12 and len(set(expected_cells)) == 12,
@@ -449,7 +448,7 @@ def verify_training_snapshot(snapshot, candidate, plan):
         need(group_roles.get(row.get("source_group_id")) == role
              and row.get("optimizer_allowed") is False
              and row.get("locked_test_sealed") is False
-             and row.get("tier") in ("silver", "weak")
+             and row.get("tier") == "silver"
              and row.get("research_class") in (0, 1),
              "TRAIN_DEV_ROW_PROVENANCE_AND_LABEL")
         pcm_name = admission.safe_relative(row.get("pcm_path"))
@@ -462,7 +461,7 @@ def verify_training_snapshot(snapshot, candidate, plan):
                  and row.get("training_class") == row.get("research_class")
                  and row.get("training_class") in (0, 1)
                  and isinstance(row.get("training_weight"), (int, float))
-                 and row["training_weight"] > 0.0,
+                 and type(row["training_weight"]) in (float, int) and row["training_weight"] == 1.0,
                  "TRAIN_ROW_OPTIMIZER_ELIGIBILITY")
             train_rows.append(row)
         else:
@@ -472,7 +471,7 @@ def verify_training_snapshot(snapshot, candidate, plan):
                  "DEVELOPMENT_ROW_NEVER_OPTIMIZER_ELIGIBLE")
             dev_rows.append(row)
     eligible_dev_rows = [row for row in dev_rows
-                         if row["tier"] in ("silver", "weak") and row["research_class"] in (0, 1)]
+                         if row["tier"] == "silver" and row["research_class"] in (0, 1)]
     for group_id in (group_id for group_id, role in group_roles.items() if role == "development"):
         group_rows = [row for row in eligible_dev_rows if row["source_group_id"] == group_id]
         need(sum(row["research_class"] == 1 for row in group_rows) >= 2
@@ -519,7 +518,8 @@ def verify_training_snapshot(snapshot, candidate, plan):
          "TRAIN_DEV_SNAPSHOT_SOURCE_BUNDLE_IDENTITY")
     if plan.get("enabled") is True:
         release = plan["research_release"]
-        need(source_run == plan["source_bundle"]["source_run"]
+        need(manifest.get("final_ipa") == snapshot_meta.get("final_ipa") == release["final_ipa"]
+             and source_run == plan["source_bundle"]["source_run"]
              and sha(snapshot_raw) == release["snapshots"][candidate]
              and snapshot_meta["source_packet_files_manifest_sha256"] == release["packet_files_sha256"],
              "TRAIN_DEV_REGISTERED_SOURCE_PACKET_AND_SNAPSHOT")
@@ -676,16 +676,12 @@ def verify_confirmation(path, release):
     need(path is not None, "RESEARCH_CONFIRMATION_REQUIRED")
     receipt = read_json(path)
     need(sha(Path(path).read_bytes()) == release["confirmation_receipt_sha256"]
-         and receipt.get("schema") == "english-kws-v7-synthetic-confirmation-v1"
-         and receipt.get("synthetic_only") is True and receipt.get("observation_blindness_verified") is True
-         and receipt.get("runtime_mode") == release["runtime_mode"]
+         and receipt.get("schema") == "kws-final-ipa-training-release-v1"
+         and receipt.get("runtime_mode") == release["runtime_mode"] == "research-uint32-seed"
          and receipt.get("tts_binary_sha256") == release["tts_binary_sha256"]
-         and receipt.get("contrast_diagnostic_passed") is True and receipt.get("native_observer_returns") == 48
-         and receipt.get("human_naturalness") == "NOT_EVALUATED"
-         and receipt.get("product_promotion_allowed") is False
-         and receipt.get("candidates") == {candidate: {"rows": 6, "three_asr_hits": 6, "phone_hits": 6,
-                                                        "source_groups": 2} for candidate in admission.CANDIDATES},
+         and receipt.get("final_ipa") == release["final_ipa"],
          "CONFIRMED_NEW_SYNTHETIC_ONLY_BATCH_REQUIRED")
+    ipa.verify_gates(receipt.get("gates"), release["final_ipa"])
 
 
 def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None):
@@ -720,7 +716,7 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
         train_rows = [row for row in manifest["rows"]
                       if row["role"] == "train" and row["training_eligible"] is True]
         dev_rows = [row for row in manifest["rows"]
-                    if row["role"] == "development" and row["tier"] in ("silver", "weak")
+                    if row["role"] == "development" and row["tier"] == "silver"
                     and row["research_class"] in (0, 1)]
         need(len({row["source_group_id"] for row in train_rows}) == 6
              and len({row["source_group_id"] for row in dev_rows}) == 2
@@ -948,7 +944,8 @@ def source_check():
         "source_bundle_bound": plan["source_bundle"]["status"] == "BOUND",
         "source_bundle_status": plan["source_bundle"]["status"],
         "source_bundle_sha256": plan["source_plan_sha256"] if plan["enabled"] else None,
-        "source_qualified_groups": plan["source_roles"],
+        "required_source_groups": plan["source_roles"],
+        "source_qualified_groups": plan["source_roles"] if plan["enabled"] else {"train": 0, "development": 0},
         "candidates": sorted(plan["candidates"]),
         "optimizer_updates_per_candidate": plan["optimizer"]["updates_per_candidate"],
         "training_forwards_per_candidate": plan["optimizer"]["training_forwards_per_candidate"],

@@ -26,15 +26,15 @@ class V7TrainingPlanTests(unittest.TestCase):
         self.assertEqual(plan["status"], "WAITING_FOR_VOXCPM_G3_SOURCE")
         self.assertFalse(plan["enabled"])
         self.assertEqual(plan["source_roles"], {
-            "train": 6, "development": 2, "calibration": 2, "locked-test": 2})
+            "train": 6, "development": 2})
         self.assertEqual(plan["source_bundle"]["status"], "NOT_BOUND")
         self.assertFalse(plan["source_bundle"]["training_allowed"])
         self.assertEqual(plan["source_bundle"]["required_source_rows"], 96)
         self.assertEqual(plan["source_bundle"]["required_source_groups"],
                          {"train": 6, "development": 2})
         self.assertNotIn("artifacts", plan["source_bundle"])
-        self.assertEqual(report["source_qualified_groups"]["train"], 6)
-        self.assertEqual(report["source_qualified_groups"]["development"], 2)
+        self.assertEqual(report["source_qualified_groups"]["train"], 0)
+        self.assertEqual(report["source_qualified_groups"]["development"], 0)
         self.assertIsNone(report["source_bundle_sha256"])
         self.assertEqual(report["candidates"], ["MERO", "VOSEN"])
         self.assertEqual(report["optimizer_updates_per_candidate"], 192)
@@ -63,13 +63,13 @@ class V7TrainingPlanTests(unittest.TestCase):
         self.assertEqual(bundle["required_observers"], ["qwen", "whisper", "parakeet", "phoneme"])
         self.assertEqual(bundle["model"]["quantization"], "Q8_0+AudioVAE-F16")
         self.assertEqual(plan["source_roles"], {
-            "train": 6, "development": 2, "calibration": 2, "locked-test": 2})
+            "train": 6, "development": 2})
         self.assertEqual(plan["training_input"]["role_counts"], {"train": 6, "development": 2})
         self.assertEqual(bundle["generator"]["commit"],
                          "e5b89534e379c79b923c9969b79c3858d140bedb")
         self.assertEqual(bundle["model"]["repository"], "openbmb/VoxCPM1.5")
         self.assertEqual(bundle["model"]["license"], "Apache-2.0")
-        self.assertEqual(bundle["donor_reference"]["artifact_id"], 14406282094)
+        self.assertIsNone(bundle["donor_reference"])
         self.assertFalse(bundle["training_allowed"])
         self.assertFalse(bundle["promotion_allowed"])
         self.assertNotIn("artifacts", bundle)
@@ -99,6 +99,9 @@ class V7TrainingPlanTests(unittest.TestCase):
                 groups.append({
                     "source_group_id": group_id,
                     "source_speaker_id": speaker_id,
+                    "lineage": {"reference_origin":"synthetic", "reference_pcm_sha256":trainer.ipa.digest(group_id),
+                                "engine_package_sha256":trainer.ipa.digest("engine"), "parent_ids":[group_id],
+                                "rights_ref":"fixture"},
                     "role": role,
                 })
                 for cell in bundle["required_source_cells"]:
@@ -121,6 +124,7 @@ class V7TrainingPlanTests(unittest.TestCase):
                         "training_allowed": False,
                     })
                     index += 1
+        bundle["donor_reference"] = trainer.ipa.digest(groups)
         corpus = {
             "schema": bundle["required_source_schema"],
             "source_plan_sha256": bundle["source_plan_sha256"],
