@@ -229,25 +229,30 @@ def install(*, apt=('/usr/bin/apt-get',), budget=None, output=None, switch_mirro
 
 
 def archive_fallback(raw):
-    """Demote only already advertised cloud endpoints. Preserve every URI and suite selector."""
-    official = {scheme + '://archive.ubuntu.com/ubuntu' for scheme in ('http', 'https')}
-    providers = {scheme + '://' + host + '/ubuntu' for scheme in ('http', 'https')
-                 for host in ('azure.archive.ubuntu.com', 'us-east-2.ec2.archive.ubuntu.com',
-                              'us-west-2.ec2.archive.ubuntu.com')}
+    """Use Ubuntu's archive replica only for package transport after an authenticated index."""
     lines = raw.decode('ascii').splitlines(keepends=True)
     entries = [line.split() for line in lines]
-    if not any(parts and parts[0].rstrip('/') in official for parts in entries):
-        return raw
-    # The APT mirror transport honors numeric priority before random ordering.
-    # Preserve runner-local metadata, including suite and architecture restrictions.
+    archive = re.compile(r'https?://archive[.]ubuntu[.]com/ubuntu/?')
+    cloud = re.compile(r'(https?://)(azure|[a-z]{2}(?:-[a-z0-9]+)+-[0-9]+[.]ec2)[.]archive[.]ubuntu[.]com(/ubuntu/?)')
     priority = re.compile(r'(?<!\S)priority:(\d+)(?=\s|$)')
+    if not any(parts and archive.fullmatch(parts[0]) for parts in entries):
+        return raw
     scores = [int(match.group(1)) for line, parts in zip(lines, entries)
-              if parts and parts[0].rstrip('/') not in providers
-              for match in priority.finditer(line)]
+              if parts and not cloud.fullmatch(parts[0]) for match in priority.finditer(line)]
     last = max(scores, default=1) + 1
+    endpoints = {parts[0].rstrip('/') for parts in entries if parts}
     updated = []
     for line, parts in zip(lines, entries):
-        if parts and parts[0].rstrip('/') in providers:
+        region = cloud.fullmatch(parts[0]) if parts else None
+        if region:
+            if region[2] != 'azure':
+                # Copy the regional entry's scheme, path, suites, and architecture
+                # selectors. APT already owns the authenticated index and verifies
+                # hashes from it for every fetched .deb, regardless of replica.
+                azure = region[1] + 'azure.archive.ubuntu.com' + region[3]
+                if azure.rstrip('/') not in endpoints:
+                    replica = line.replace(parts[0], azure, 1)
+                    updated.append(replica if replica.endswith('\n') else replica + '\n')
             match = priority.search(line)
             if match:
                 if int(match.group(1)) < last:

@@ -163,6 +163,16 @@ class InstallEvidenceTests(unittest.TestCase):
 
 
 class MirrorPriorityTests(unittest.TestCase):
+    def test_region_from_real_failure_gets_same_suite_and_transport_for_package_fetch(self):
+        archive = 'https://archive.ubuntu.com/ubuntu/ priority:2\n'
+        for region in ('us-east-1','eu-west-3','ap-southeast-2','ca-central-1'):
+            old = f'http://{region}.ec2.archive.ubuntu.com/ubuntu/ priority:1 suite:noble-updates architecture:amd64\n'
+            output = load_helper().archive_fallback((old + archive).encode()).decode()
+            self.assertEqual(output, old.replace(region + '.ec2','azure') + old.replace('priority:1','priority:3') + archive)
+        for host in ('us-east-1.ec2.archive.ubuntu.com.attacker.invalid','ubuntu.invalid'):
+            entry = f'http://{host}/ubuntu/ priority:1\n'
+            self.assertEqual(load_helper().archive_fallback((entry + archive).encode()), (entry + archive).encode())
+
     def test_original_first_with_all_signed_mirrors_and_selectors_restored_after_failure(self):
         helper = load_helper()
         with tempfile.TemporaryDirectory(prefix='apt-mirror-test-') as folder:
@@ -176,7 +186,7 @@ class MirrorPriorityTests(unittest.TestCase):
                 with helper.runner_mirrors(mirror) as switch:
                     self.assertEqual(mirror.read_text(), old)
                     switch()
-                    self.assertEqual(mirror.read_text(), old.replace('priority:1', 'priority:4'))
+                    self.assertEqual(mirror.read_text(), cloud.replace('us-east-2.ec2', 'azure') + old.replace('priority:1', 'priority:4'))
                     self.assertEqual(mirror.stat().st_mode & 0o777, 0o640)
                     raise RuntimeError('fixture interrupt')
             self.assertEqual(mirror.read_text(), old)
