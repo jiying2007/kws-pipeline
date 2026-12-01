@@ -6,8 +6,7 @@ name: English KWS V7 candidate-relative admission contracts
       - training/english_kws_dual_track_v7_silver.py
       - automation/english_kws_dual_track_v7_admit.py
       - training/english_kws_dual_track_v7_train.py
-      - configs/research/english-kws-dual-track-v7-training-plan.json
-      - configs/research/english-kws-v7-voxcpm-observers.json
+      - configs/research/english-kws-*v7*.json
       - tests/test_english_kws_dual_track_v7_silver.py
       - tests/test_english_kws_dual_track_v7_train.py
       - tests/test_english_kws_v7_native_events.py
