@@ -13,8 +13,10 @@ import io
 import json
 from pathlib import Path, PurePosixPath
 import re
+import sys
 import wave
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "english_kws_v7"))
 import english_kws_v7_final_ipa as ipa
 
 SCHEMA = "english-kws-dual-track-v7-machine-admission-v2"

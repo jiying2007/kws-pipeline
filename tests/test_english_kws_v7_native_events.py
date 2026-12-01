@@ -15,6 +15,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "training"))
 import verify_v7_pytorch_c11_parity as parity
+sys.path.insert(0, str(ROOT / "research" / "english_kws_v7"))
+import v7_device_binding as binding
 
 
 class Event(ct.Structure):
@@ -60,7 +62,8 @@ class NativeEvents(unittest.TestCase):
             raise unittest.SkipTest("C compiler unavailable")
         source = ROOT / "research" / "english_kws_v7"
         args = [compiler, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
-                "-ffp-contract=off", "-fno-fast-math", source / "v7_ctc.c", source / "v7_kws_stream.c"]
+                "-ffp-contract=off", "-fno-fast-math", source / "v7_ctc.c", source / "v7_kws_stream.c",
+                source / "v7_device_binding.c", ROOT / "tools" / "sha256.c"]
         cls.runner = cls.root / "dump"
         subprocess.run([*args, source / "v7_c11_dump_logits.c", "-lm", "-o", cls.runner], check=True)
         lib_path = cls.root / "libv7.so"
@@ -93,6 +96,59 @@ class NativeEvents(unittest.TestCase):
                 self.assertEqual(logits.read_bytes(), old_logits)
                 self.assertEqual(parity.read_native_events(events),
                                  [(keyword, 12, 2432), (keyword, 37, 6432)])
+
+    def test_frozen_device_entry_swaps_runtime_identities_and_working_point(self):
+        frontend, firmware = parity.sha(b"fixture AFE"), parity.sha(b"fixture firmware")
+        pcm = self.root / "binding.pcm"
+        samples = tone_pcm()
+        pcm.write_bytes(struct.pack(f"<{len(samples)}h", *samples))
+        records = {}
+        for candidate, bias, cooldown in [("VOSEN", 1.0, 0), ("MERO", 2.0, 5000)]:
+            pack = analytic_pack(bias)
+            candidate_id, keyword = binding.CANDIDATES[candidate]
+            manifest = {"schema": "english-kws-dual-track-v7-model-manifest-v1",
+                        "candidate": candidate, "candidate_id": candidate_id,
+                        "pack_sha256": parity.sha(pack), "pack_bytes": len(pack)}
+            point = {"schema": "english-kws-v7-frozen-working-point-v1",
+                     "candidate_id": candidate_id, "pack_sha256": parity.sha(pack),
+                     "max_gap_samples": 16000, "cooldown_samples": cooldown}
+            record = binding.encode(pack, manifest, point, frontend, firmware)
+            pack_path = self.root / (candidate + ".pack")
+            record_path = self.root / (candidate + ".binding")
+            pack_path.write_bytes(pack)
+            record_path.write_bytes(record)
+            records[candidate] = (pack_path, record_path, parity.sha(record), str(keyword))
+            with self.assertRaises(ValueError):
+                binding.encode(pack, manifest, dict(point, candidate_id="different"),
+                               frontend, firmware)
+
+        def run(pack, record, pin, keyword, active_frontend=frontend, active_firmware=firmware):
+            events = self.root / "bound-events"
+            events.unlink(missing_ok=True)
+            proc = subprocess.run([self.runner, "--frozen", record, pin, active_frontend,
+                                   active_firmware, pack, pcm, keyword, self.root / "bound-logits",
+                                   events], capture_output=True)
+            return proc.returncode, parity.read_native_events(events) if events.exists() else []
+
+        for own, other in [("VOSEN", "MERO"), ("MERO", "VOSEN")]:
+            pack, record, pin, keyword = records[own]
+            foreign_pack, foreign_record, foreign_pin, foreign_keyword = records[other]
+            expected = [(int(keyword), 12, 2432)]
+            if own == "VOSEN":
+                expected.append((int(keyword), 37, 6432))
+            self.assertEqual(run(pack, record, pin, keyword), (0, expected))
+            for args in [(foreign_pack, record, pin, keyword), (pack, foreign_record, pin, keyword),
+                         (foreign_pack, foreign_record, foreign_pin, keyword),
+                         (pack, record, pin, foreign_keyword), (pack, record, pin, keyword, firmware),
+                         (pack, record, pin, keyword, frontend, frontend)]:
+                status, events = run(*args)
+                self.assertNotEqual(status, 0)
+                self.assertEqual(events, [])
+
+        record = records["VOSEN"][1]
+        original = record.read_bytes()
+        record.write_bytes(original[:20] + (10000).to_bytes(8, "little") + original[28:])
+        self.assertNotEqual(run(*records["VOSEN"])[0], 0)
 
     def test_stream_chunking_cooldown_reset_and_gap(self):
         pack = analytic_pack()
