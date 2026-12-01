@@ -9,6 +9,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -696,6 +697,68 @@ class V7AdmissionTests(unittest.TestCase):
         self.plan["training_allowed"] = True
         with self.assertRaisesRegex(ValueError, "G2_CANNOT_AUTHORIZE_TRAINING_OR_PROMOTION"):
             v7.validate_plan(self.plan, PROFILE)
+
+
+class B58CustodyTests(unittest.TestCase):
+    def setUp(self):
+        self.b = v7cli.b58
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.packet = self.root / "packet"
+        self.packet.mkdir()
+        self.output = self.root / "admitted"
+        self.result = (ROOT / "tests/fixtures/b58/blind-result.json").read_bytes()
+
+    def test_registered_public_failure_does_not_become_training_confirmation(self):
+        published = self.b.document(self.result, self.b.BLIND_RESULT)
+        gate = published["gate"]
+        self.assertEqual(ipa.digest(gate), published["gate_canonical_sha256"])
+        self.assertEqual(gate["receipt_count"], 576)
+        self.assertFalse(gate["passed"])
+        self.assertEqual(gate["counts"]["target_false_accepts"], {"MERO": 0, "VOSEN": 1})
+        edited = self.result.replace(b'"passed": false', b'"passed": true')
+        with self.assertRaisesRegex(ValueError, "PUBLIC_BYTES_CHANGED"):
+            self.b.document(edited, self.b.BLIND_RESULT)
+        with self.assertRaisesRegex(ValueError, "PUBLIC_BLIND_RESULT_REQUIRED"):
+            self.b.public_blind(self.root, "a" * 40, self.b.sha(edited))
+
+    def test_public_summary_cannot_replace_four_raw_batches(self):
+        (self.packet / "GATE.json").write_bytes(self.result)
+        with self.assertRaisesRegex(ValueError, "PRIVATE_G1_INPUTS_REQUIRED"):
+            v7cli.run(self.packet, self.output, producer_repo=self.root, registration_sha256=self.b.REGISTRATION)
+        self.assertFalse(self.output.exists())
+
+    def test_unknown_source_pin_cannot_select_another_protocol(self):
+        fake = {"final_ipa": {"protocol_sha256": self.b.IDENTITY["protocol_sha256"]}}
+        write_json(self.packet / "EXECUTION_PLAN.json", fake)
+        with self.assertRaisesRegex(ValueError, "INDEPENDENT_REGISTRATION_HASH"):
+            v7cli.run(self.packet, self.output, registration_sha256="a" * 64)
+        self.assertFalse(self.output.exists())
+
+    def test_replayed_failure_stops_before_snapshots_and_calibration_is_diagnostic(self):
+        fixture = self.b.document(self.result, self.b.BLIND_RESULT)
+        receipt = {"batches": {"scorer_blind": {"passed": fixture["gate"]["passed"]}},
+                   "training_authorized": False, "data_admitted": False}
+        with patch.object(self.b, "replay", return_value=receipt):
+            with self.assertRaisesRegex(ValueError, "REGISTERED_G1_BLIND_FAILED"):
+                v7cli.run(self.packet, self.output, self.root / "snapshot", registration_sha256=self.b.REGISTRATION)
+            self.assertFalse(self.output.exists())
+            self.assertFalse((self.root / "snapshot").exists())
+            with self.assertRaisesRegex(ValueError, "DIAGNOSTIC_HAS_NO_TRAINING_SNAPSHOTS"):
+                v7cli.run(self.packet, self.output, self.root / "snapshot", registration_sha256=self.b.REGISTRATION,
+                          verify_g1="calibration")
+            v7cli.run(self.packet, self.output, registration_sha256=self.b.REGISTRATION, verify_g1="blind")
+        self.assertEqual({p.name for p in self.output.iterdir()}, {"G1_READBACK.json"})
+        self.assertEqual(json.loads((self.output / "G1_READBACK.json").read_bytes()), receipt)
+
+    def test_missing_changed_model_lock_stops_before_scoring(self):
+        with self.assertRaisesRegex(ValueError, "NATIVE_MODEL_LOCK"):
+            self.b.check_observer_locks(self.packet)
+        lock = self.packet / "observations/phoneme/model-lock.json"
+        write_json(lock, {"initialization_status": "ready"})
+        with self.assertRaisesRegex(ValueError, "NATIVE_MODEL_LOCK_phoneme"):
+            self.b.check_observer_locks(self.packet)
 
 
 if __name__ == "__main__":
