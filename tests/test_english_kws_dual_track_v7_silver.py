@@ -761,5 +761,83 @@ class B58CustodyTests(unittest.TestCase):
             self.b.check_observer_locks(self.packet)
 
 
+class SixthCustodyTests(unittest.TestCase):
+    def setUp(self):
+        self.s = v7cli.composite
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.packet = self.root / "packet"
+        self.packet.mkdir()
+        self.out = self.root / "admission"
+
+    def test_published_sixth_raw_bytes_and_threshold_chain(self):
+        raw = (ROOT / "tests/fixtures/sixth/blind-result.json").read_bytes()
+        doc = self.s.hashed(raw, self.s.BLIND_RESULT)
+        gate = doc["gate"]
+        self.assertEqual(ipa.digest(gate), doc["gate_canonical_sha256"])
+        self.assertEqual(gate["receipt_count"], 576)
+        self.assertEqual(gate["thresholds_sha256"], self.s.THRESHOLDS)
+        self.assertEqual(gate["passed"], doc["counts"]["passed"])
+        with self.assertRaisesRegex(ValueError, "SIXTH_PUBLIC_BYTES_CHANGED"):
+            self.s.hashed(raw + b" ", self.s.BLIND_RESULT)
+        with self.assertRaisesRegex(ValueError, "SIXTH_INDEPENDENT_BLIND_PUBLICATION_REQUIRED"):
+            self.s.blind_publication(self.root, "b" * 40, v7.sha(raw + b" "))
+
+    def test_registration_selects_only_one_protocol(self):
+        write_json(self.packet / "EXECUTION_PLAN.json", {"final_ipa": {"protocol_sha256": self.s.PROTOCOL}})
+        with self.assertRaisesRegex(ValueError, "CONFLICTING_REGISTERED_G1_PROTOCOLS"):
+            v7cli.run(self.packet, self.out, registration_sha256=v7cli.b58.REGISTRATION)
+        with self.assertRaisesRegex(ValueError, "SIXTH_INDEPENDENT_SOURCE_REGISTRATION"):
+            v7cli.run(self.packet, self.out, registration_sha256="f" * 64)
+        with self.assertRaisesRegex(ValueError, "SIXTH_UNEXPECTED_B58_INPUTS"):
+            v7cli.run(self.packet, self.out, registration_sha256=self.s.REGISTRATION, b58_inputs=self.root)
+        self.assertFalse(self.out.exists())
+
+    def test_summary_without_registered_raw_inputs_stops(self):
+        write_json(self.packet / "GATE.json", {"passed": True})
+        with self.assertRaisesRegex(ValueError, "OPERATOR_NATIVE_RUNTIME_REQUIRED"):
+            v7cli.run(self.packet, self.out, producer_repo=self.root, registration_sha256=self.s.REGISTRATION)
+        with self.assertRaisesRegex(ValueError, "PRIVATE_STAGE_AND_ARCHIVE_REQUIRED"):
+            v7cli.run(self.packet, self.out, producer_repo=self.root, native_runtime=self.root,
+                      registration_sha256=self.s.REGISTRATION)
+        self.assertFalse(self.out.exists())
+
+    def test_readback_rejects_changed_output_before_accepting_status(self):
+        original = self.root / "stage/assessment"
+        original.mkdir(parents=True)
+        measured = self.root / "measured"
+        measured.mkdir()
+        for name in ("FINAL_IPA_EVIDENCE.json", "PRIVATE_CONFUSION.json", "GATE.json"):
+            write_json(original / name, {})
+            write_json(measured / name, {})
+        write_json(original / "GATE.json", {"passed": True})
+        with self.assertRaisesRegex(ValueError, "ORIGINAL_ARTIFACT_CHANGED_GATE"):
+            self.s.verify_output(self.s.BLIND, original.parent, measured, {}, {}, 0)
+        (measured / "FINAL_IPA_EVIDENCE.json").unlink()
+        with self.assertRaisesRegex(ValueError, "INCOMPLETE_PRODUCER_OUTPUT"):
+            self.s.verify_output(self.s.BLIND, original.parent, measured, {}, {}, 0)
+
+    def test_failed_blind_and_positive_g1_without_g2_never_write_training_files(self):
+        for passed, error in ((False, "SIXTH_REGISTERED_G1_BLIND_FAILED"),
+                              (True, "SIXTH_DOWNSTREAM_G2_FORMAL_PACKET_REQUIRED")):
+            synthetic = {"batches": {self.s.BLIND: {"passed": passed}}, "training_authorized": False}
+            with self.subTest(passed=passed), patch.object(self.s, "replay", return_value=synthetic):
+                with self.assertRaisesRegex(ValueError, error):
+                    v7cli.run(self.packet, self.out, self.root / "snapshots", registration_sha256=self.s.REGISTRATION)
+                self.assertFalse(self.out.exists())
+                self.assertFalse((self.root / "snapshots").exists())
+
+    def test_diagnostic_writes_only_readback(self):
+        synthetic = {"batches": {self.s.CAL: {"passed": True}}, "training_authorized": False}
+        with patch.object(self.s, "replay", return_value=synthetic):
+            with self.assertRaisesRegex(ValueError, "SIXTH_DIAGNOSTIC_HAS_NO_TRAINING_SNAPSHOTS"):
+                v7cli.run(self.packet, self.out, self.root / "snapshots",
+                          registration_sha256=self.s.REGISTRATION, verify_g1="calibration")
+            v7cli.run(self.packet, self.out, registration_sha256=self.s.REGISTRATION, verify_g1="calibration")
+        self.assertEqual([p.name for p in self.out.iterdir()], ["G1_READBACK.json"])
+        self.assertEqual(json.loads((self.out / "G1_READBACK.json").read_bytes()), synthetic)
+
+
 if __name__ == "__main__":
     unittest.main()
