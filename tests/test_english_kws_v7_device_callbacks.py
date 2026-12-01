@@ -64,6 +64,7 @@ def callback_row(word, offsets):
 def fixture(root):
     setup = {
         "board_id": "fixture-ssc305",
+        "soc": "SSC305",
         "board_revision": "fixture",
         "product_load": "fixture-load",
         "hardware_stratum": "fixture-unit",
@@ -200,6 +201,7 @@ def fixture(root):
             ),
         }
         runs[word] = {
+            "startup_status": 0,
             "binding": {"path": b.name, "sha256": bindings[word]},
             "loaded_binding_sha256": bindings[word],
             "loaded_pack_sha256": pack,
@@ -340,6 +342,14 @@ class DeviceCallbacks(unittest.TestCase):
             r = evaluate(absent)
             self.assertTrue(r["candidates"]["MERO"]["performance_passed"])
             self.assertFalse(r["candidates"]["MERO"]["numeric_gate_passed"])
+            other_soc = copy.deepcopy(plan)
+            other_soc["setup"]["soc"] = "unrelated-device"
+            with self.assertRaisesRegex(ValueError, "SSC305"):
+                score.validate_plan(other_soc)
+            rejected = copy.deepcopy(index)
+            rejected["runs"]["MERO"]["startup_status"] = 1
+            with self.assertRaisesRegex(ValueError, "device-start"):
+                evaluate(rejected)
             word = "MERO"
             incorrect = copy.deepcopy(index)
             incorrect["runs"][word]["loaded_pack_sha256"] = "9" * 64

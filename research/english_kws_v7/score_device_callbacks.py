@@ -59,6 +59,7 @@ def json_lines(file):
 def validate_plan(plan):
     require(plan["schema"] == "ssc305-v7-room-plan-v1", "invalid plan schema")
     setup = plan["setup"]
+    require(setup["soc"] == "SSC305", "G6 physical target must be SSC305")
     for name in ("board_id", "board_revision", "product_load", "hardware_stratum"):
         require_text(setup[name], name)
     for name in ("frontend_sha256", "firmware_sha256"):
@@ -98,6 +99,7 @@ def validate_plan(plan):
 
 
 def validate_binding(root, entry, plan, word):
+    json_int(entry["startup_status"], "G5 device-start return", 0, 0)
     artifact = entry["binding"]
     require(
         artifact["sha256"]
