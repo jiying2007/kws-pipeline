@@ -1,0 +1,172 @@
+{
+  "calibration_commit": "b123e4d6d0bc523f37713e1507c74f09128e4b79",
+  "counts": {
+    "by_engine": {
+      "espeak-ng-formant": {
+        "BOSEN_S": 6,
+        "BOSEN_Z": 5,
+        "MEMO": 4,
+        "MERO": 3,
+        "MIRO": 5,
+        "NERO": 3,
+        "VOSEN": 0,
+        "VOZEN": 6
+      },
+      "piper-libritts-high": {
+        "BOSEN_S": 6,
+        "BOSEN_Z": 6,
+        "MEMO": 6,
+        "MERO": 4,
+        "MIRO": 4,
+        "NERO": 6,
+        "VOSEN": 5,
+        "VOZEN": 6
+      }
+    },
+    "by_engine_total": {
+      "espeak-ng-formant": {
+        "correct_named": 32,
+        "named": 48,
+        "planned": 72,
+        "unknown": 40
+      },
+      "piper-libritts-high": {
+        "correct_named": 43,
+        "named": 48,
+        "other": 11,
+        "planned": 72,
+        "unknown": 18
+      }
+    },
+    "complete_native_returns": 576,
+    "decisions": {
+      "BOSEN_S": 12,
+      "BOSEN_Z": 11,
+      "MEMO": 10,
+      "MERO": 7,
+      "MIRO": 9,
+      "NERO": 9,
+      "OTHER": 11,
+      "UNKNOWN": 58,
+      "VOSEN": 5,
+      "VOZEN": 12
+    },
+    "design_sha256": "3f0612225604ee82f6aa6d6852b09aa4d5641e0afd3d6299ce24558536fccf6d",
+    "false_accepts": {
+      "MERO": 0,
+      "VOSEN": 0
+    },
+    "non_target_per_target": 132,
+    "own_supported": {
+      "BOSEN_S": 12,
+      "BOSEN_Z": 11,
+      "MEMO": 10,
+      "MERO": 7,
+      "MIRO": 9,
+      "NERO": 9,
+      "VOSEN": 5,
+      "VOZEN": 12
+    },
+    "passed": false,
+    "pcm_manifest_sha256": "fc0692085110afbbe6c80b4d5936d0a725a11ab7ac7f3158d4586434ac0da9fb",
+    "qualified_names": 4,
+    "raw_synthesis_attempts": 144,
+    "registration_sha256": "ee2d7b77f87894ea994ee12c95669f69a366b4c2c955278f86e64e34c38b5a05",
+    "scope": "sixth-scorer blind",
+    "wrong_named": {}
+  },
+  "gate": {
+    "anonymous_sha256": "1e04175082e5b2e0c0836f5c6330fd9efbee40ab5a417b2b031b0c6c0c0563eb",
+    "batch_id": "g1-20261201-scorer_blind-06",
+    "condition_denominators": {
+      "BOSEN_S": 12,
+      "BOSEN_Z": 12,
+      "HEY": 12,
+      "MEMO": 12,
+      "MERO": 12,
+      "MIRO": 12,
+      "NERO": 12,
+      "OPEN_HEY": 12,
+      "OPEN_PLAIN": 12,
+      "PARTIAL": 12,
+      "VOSEN": 12,
+      "VOZEN": 12
+    },
+    "counts": {
+      "by_engine": {
+        "espeak-ng-formant": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 5,
+          "MEMO": 4,
+          "MERO": 3,
+          "MIRO": 5,
+          "NERO": 3,
+          "VOSEN": 0,
+          "VOZEN": 6
+        },
+        "piper-libritts-high": {
+          "BOSEN_S": 6,
+          "BOSEN_Z": 6,
+          "MEMO": 6,
+          "MERO": 4,
+          "MIRO": 4,
+          "NERO": 6,
+          "VOSEN": 5,
+          "VOZEN": 6
+        }
+      },
+      "own_supported": {
+        "BOSEN_S": 12,
+        "BOSEN_Z": 11,
+        "MEMO": 10,
+        "MERO": 7,
+        "MIRO": 9,
+        "NERO": 9,
+        "VOSEN": 5,
+        "VOZEN": 12
+      },
+      "target_false_accepts": {
+        "MERO": 0,
+        "VOSEN": 0
+      }
+    },
+    "decisions": {
+      "BOSEN_S": 12,
+      "BOSEN_Z": 11,
+      "MEMO": 10,
+      "MERO": 7,
+      "MIRO": 9,
+      "NERO": 9,
+      "OTHER": 11,
+      "UNKNOWN": 58,
+      "VOSEN": 5,
+      "VOZEN": 12
+    },
+    "design_sha256": "3f0612225604ee82f6aa6d6852b09aa4d5641e0afd3d6299ce24558536fccf6d",
+    "evidence_sha256": "8d78e1150767af1e259b210fe841b675bdb73b56b9ce90dabe346b816bce02a0",
+    "missing": 0,
+    "passed": false,
+    "planned_rows": 144,
+    "protocol_sha256": "fbedccc036bf766149c6802881bfb82ad119132d8edb9b9ee83ab6f8bf76f8a1",
+    "receipt_count": 576,
+    "role": "scorer_blind",
+    "schema": "kws-composite-gate-v6",
+    "scorer_sha256": "d08d64c5a6d0e3387c113e6f97b4a1eb026d6e5f52bbb7d6c2fb4824ed8acdc5",
+    "source_registration_sha256": "ee2d7b77f87894ea994ee12c95669f69a366b4c2c955278f86e64e34c38b5a05",
+    "target_non_target_denominator": {
+      "MERO": 132,
+      "VOSEN": 132
+    },
+    "thresholds_sha256": "9f51761e7c602061d22690337f529b90eef2a7b807492f1ef8614e91cbfb5535",
+    "worker_sha256": "e2b7ec0e5524d5e5dba21062f422f0c97140964808c30085d5f52b1611cb6382"
+  },
+  "gate_canonical_sha256": "c902258542c5cc64d7da332994932f17d4c20d6b50919e2f9fdcab5615091687",
+  "gate_file_sha256": "56ad9ff389b42e4753c6318f0e267b545e1eda37456268f487dddf7244afee7e",
+  "preblind_calibration_commitment_sha256": "ea61d6d4c0e405095a562507418c86132b753c458655c758eaf90fca132da29b",
+  "registration_commit": "bbd444170286a8163c11149bc6ff327e472db768",
+  "schema": "kws-composite-ipa-blind-result-v6",
+  "scope": "Independent synthetic controls for the sixth registered scorer.",
+  "scorer_commit": "20b6b71221925beeb184ffe0c40aa6bb56d119ed",
+  "source_manifest_sha256": "fc0692085110afbbe6c80b4d5936d0a725a11ab7ac7f3158d4586434ac0da9fb",
+  "training_authority": false
+}
