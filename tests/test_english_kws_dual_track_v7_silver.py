@@ -43,6 +43,59 @@ def gate_fixture(role, size, identity):
                 design_sha256=ipa.digest(role + "-design"), evidence_sha256=ipa.digest(role + "-evidence"))
 
 
+def formal_journal_fixture(root, groups, corpus, evidence):
+    """Build separate producer-like records for two mother utterances per positive triplet."""
+    explicit = {"mero": "M EH1 R OW0", "vosen": "V OW1 S AH0 N", "memo": "M EH1 M OW0",
+                "nero": "N EH1 R OW0", "bosen-s": "B OW1 S AH0 N", "bosen-z": "B OW1 Z AH0 N"}
+    plan = {"schema": "voxcpm-native-plan-v1", "role": "formal96", "batch_id": "formal-fixture",
+            "runtime": {"gguf_sha256": "e" * 64}, "mothers": {}, "sources": {}, "rows": {}}
+    seal = {"schema": "voxcpm-native-seal-v1", "mothers": {}, "rows": {}}
+    for group in groups:
+        family = group["voice_family"]
+        lineage = group["lineage"]
+        lineage["parent_ids"] = []
+        plan["sources"][family] = {"source_group_id": group["source_group_id"], "role": group["role"],
+                                   "origin": "synthetic", "pcm_sha256": lineage["reference_pcm_sha256"],
+                                   "wav_sha256": ipa.digest(["wave", family]), "engine_package_sha256": lineage["engine_package_sha256"]}
+    (root / "bases").mkdir()
+    for index, (row, observed) in enumerate(zip(corpus["rows"], evidence["rows"], strict=True)):
+        cell, family, ident = row["cell_id"], row["voice_family"], observed["id"]
+        stem = cell.split("-")[0] if row["kind"] == "target" else cell
+        speed = {1.08: "slow", 1.0: "normal", 0.92: "fast"}[row["length_scale"]]
+        variant = "1" if speed == "normal" else "2"
+        alias = family + "-" + stem + variant
+        parent = ipa.digest(["mother", alias])[:32]
+        source = plan["sources"][family]
+        text = "{HH EY1} {" + explicit[stem] + "}." if stem in explicit else row["requested_text"]
+        if parent not in plan["mothers"]:
+            row["lineage"]["parent_ids"].append(parent)
+            plan["mothers"][parent] = {"voice_family": family, "input_text": text, "prompt_pcm_sha256": source["pcm_sha256"],
+                                       "reference_wav_sha256": source["wav_sha256"]}
+            mother = root / "bases" / (alias + ".wav")
+            with wave.open(str(mother), "wb") as wav:
+                wav.setparams((1, 2, 44100, 19845, "NONE", "not compressed"))
+                wav.writeframes(struct.pack("<h", 2000 + index) * 19845)
+            seal["mothers"][parent] = {"mother_wav_sha256": v7.sha(mother.read_bytes())}
+        row["base_id"] = alias
+        row["base_wav_sha256"] = seal["mothers"][parent]["mother_wav_sha256"]
+        plan["rows"][ident] = {"parent_id": parent, "speed": speed}
+        seal["rows"][ident] = {"pcm_sha256": row["pcm_sha256"], "samples": row["pcm_samples"]}
+        observed["native_source"] = {"voice_family": family, "role": row["role"], "source_group_id": row["source_group_id"],
+                                     "parent_id": parent, "speed": speed, "mother_wav_sha256": row["base_wav_sha256"],
+                                     "input_text_sha256": v7.sha(text.encode()), "reference_pcm_sha256": source["pcm_sha256"],
+                                     "engine_package_sha256": source["engine_package_sha256"]}
+    def pinned_file(name, obj):
+        path = root / "native/formal96" / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        data = (json.dumps(obj, indent=2) + "\n").encode()
+        path.write_bytes(data)
+        return v7.sha(data)
+    plan_pin = pinned_file("PLAN.json", plan)
+    seal["plan_sha256"] = plan_pin
+    evidence["rows_sha256"] = ipa.digest(evidence["rows"])
+    return {"plan_sha256": plan_pin, "seal_sha256": pinned_file("SEALED.json", seal)}
+
+
 class V7AdmissionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -77,12 +130,15 @@ class V7AdmissionTests(unittest.TestCase):
             "optimizer_updates": 0,
         }
         cls.corpus, cls.evidence = cls.make_packet()
+        formal_pins = formal_journal_fixture(cls.root, cls.groups, cls.corpus, cls.evidence)
         identity = {k: cls.evidence[k] for k in ipa.IDENTITY}
         cls.gates = {role: gate_fixture(role, size, identity) for role, size in ipa.GATES.items()}
         role_pins = {}
         for role, (mothers, rows) in ipa.NATIVE_SIZES.items():
             packet = cls.evidence if role == "formal96" else cls.gates[role]
             role_pins[role] = {key: ipa.digest([role, key]) for key in ipa.NATIVE_DIGESTS}
+            if role == "formal96":
+                role_pins[role] = formal_pins
             packet["native_acquisition"] = dict(role_pins[role], schema="voxcpm-native-binding-v1",
                                                 role=role, batch_id=packet["batch_id"], gguf_sha256="e" * 64,
                                                 mothers=mothers, rows=rows)
@@ -319,9 +375,54 @@ class V7AdmissionTests(unittest.TestCase):
     def test_tempo_derivatives_alone_do_not_balance_a_positive_group(self):
         for row in self.corpus["rows"][:3]:
             row["base_wav_sha256"] = self.corpus["rows"][0]["base_wav_sha256"]
-        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
-        self.assertFalse(result["candidate_manifests"]["VOSEN"]["training_snapshot_allowed"])
-        self.assertTrue(result["candidate_manifests"]["MERO"]["training_snapshot_allowed"])
+        with self.assertRaisesRegex(ValueError, "FORMAL_NATIVE_FAMILY_PARENT_JOIN"):
+            v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
+
+    def test_rehashed_formal_metadata_cannot_reassign_observed_pcm(self):
+        for attack in ("swap_corpus_groups", "swap_native_and_corpus", "swap_speeds", "plain_phrases",
+                       "missing_source", "reused_parent", "cloned_reference", "wrong_split", "group_parent_roster"):
+            with self.subTest(attack=attack):
+                corpus, evidence, plan = copy.deepcopy((self.corpus, self.evidence, self.plan))
+                rows, observed = corpus["rows"], evidence["rows"]
+                # The same cell in an independent development group has identical intent.
+                left, right = (0, 72)
+                if attack in ("swap_corpus_groups", "swap_native_and_corpus", "swap_speeds", "plain_phrases"):
+                    if attack == "swap_speeds":
+                        right = 1
+                    if attack == "plain_phrases":
+                        left, right = 10, 11
+                    for key in ("pcm_sha256", "wav_sha256", "pcm_path", "wav_path", "pcm_samples", "base_id", "base_wav_sha256"):
+                        rows[left][key], rows[right][key] = rows[right][key], rows[left][key]
+                    if attack == "swap_native_and_corpus":
+                        observed[left]["native_source"], observed[right]["native_source"] = (
+                            observed[right]["native_source"], observed[left]["native_source"])
+                elif attack == "missing_source":
+                    del observed[left]["native_source"]
+                elif attack == "reused_parent":
+                    observed[left]["native_source"]["parent_id"] = observed[right]["native_source"]["parent_id"]
+                elif attack == "cloned_reference":
+                    observed[left]["native_source"]["reference_pcm_sha256"] = observed[right]["native_source"]["reference_pcm_sha256"]
+                elif attack == "wrong_split":
+                    observed[left]["native_source"]["role"] = "development"
+                else:
+                    corpus["source_groups"][0]["lineage"]["parent_ids"].pop()
+                    plan["final_ipa"]["source_lineage_sha256"] = ipa.digest(corpus["source_groups"])
+                evidence["rows_sha256"] = ipa.digest(observed)
+                plan["final_ipa"]["formal_evidence_sha256"] = ipa.digest(evidence)
+                with self.assertRaisesRegex(ValueError, "FORMAL_NATIVE_"):
+                    v7.build_admission(corpus, evidence, self.root, profile=PROFILE, plan=plan, gates=self.gates)
+
+    def test_formal_journals_require_the_original_registered_file_bytes(self):
+        from shutil import copytree
+        for altered in ("PLAN.json", "SEALED.json"):
+            with self.subTest(file=altered), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                copytree(self.root / "native", root / "native")
+                path = root / "native/formal96" / altered
+                # Reformatting preserves the JSON object, including every ordinary evidence hash.
+                path.write_bytes(v7.canonical(json.loads(path.read_bytes())))
+                with self.assertRaisesRegex(ValueError, "MEMBER_SHA256_MISMATCH"):
+                    v7.build_admission(self.corpus, self.evidence, root, profile=PROFILE, plan=self.plan, gates=self.gates)
 
     def test_packet_entry_and_reviewed_release_use_independent_hashes(self):
         from contextlib import redirect_stdout
@@ -361,19 +462,9 @@ class V7AdmissionTests(unittest.TestCase):
                 observers=self.plan["observer_providers"], source_plan_sha256=self.plan["source_plan_sha256"],
                 model_preparation_sha256=v7.sha(prep_raw), model_gguf_sha256=prep["model_gguf_sha256"],
                 tts_binary_sha256=prep["tts_binary_sha256"], runtime_mode=mode)
-            (packet / "bases").mkdir()
-            for index, row in enumerate(self.corpus["rows"]):
-                cell = row["cell_id"]
-                variant = ("1" if cell.endswith("normal") else "2") if row["kind"] == "target" else ""
-                base_id = row["source_group_id"] + "-" + (ipa.condition(cell) if variant else cell) + variant
-                row["base_id"] = base_id
-                mother = packet / "bases" / (base_id + ".wav")
-                if not mother.exists():
-                    with wave.open(str(mother), "wb") as native_wav:
-                        native_wav.setparams((1, 2, 16000, 7200, "NONE", "not compressed"))
-                        native_wav.writeframes(struct.pack("<h", 2000 + index) * 7200)
-                wav = mother.read_bytes()
-                row["base_wav_sha256"] = v7.sha(wav)
+            for row in self.corpus["rows"]:
+                base_id = row["base_id"]
+                wav = (packet / "bases" / (base_id + ".wav")).read_bytes()
                 native = {"base_id": base_id, "donor_id": row["source_group_id"], "donor_role": row["role"],
                           "requested_text": row["requested_text"], "base_wav_sha256": v7.sha(wav),
                           "base_wav_bytes": len(wav), "native_attempts": 1, "native_returned": True,
