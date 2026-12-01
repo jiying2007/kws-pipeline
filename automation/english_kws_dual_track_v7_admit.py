@@ -11,12 +11,14 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import wave
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "training"))
 
 import english_kws_dual_track_v7_silver as admission
 import english_kws_dual_track_v7_train as trainer
+import english_kws_v7_final_ipa as ipa
 
 
 def require(ok, reason):
@@ -56,12 +58,14 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
                 and isinstance(item["sha256"], str) and len(item["sha256"]) == 64,
                 "G2_PACKET_FILE_UNIQUE_AND_SIZED")
         entries[name] = item
-    required = {"CORPUS_MANIFEST.json", "MACHINE_EVIDENCE.json", "EXECUTION_PLAN.json"}
+    required = {"CORPUS_MANIFEST.json", "FINAL_IPA_EVIDENCE.json", "EXECUTION_PLAN.json"}
+    required.update("gates/" + role + ".json" for role in ipa.GATES)
+    required.update("observations/" + provider + "/sealed.json" for provider in ipa.PROVIDERS)
     if "model_preparation_sha256" in corpus:
         required.add("MODEL_PREPARATION.json")
     require(required <= set(entries) and "FILES.json" not in entries,
             "G2_PACKET_REQUIRED_FILES")
-    evidence_by_id = {item["id"]: item for item in evidence.get("rows", [])}
+    observations = {item["pcm_sha256"]: item for item in evidence.get("rows", [])}
     allowed = set(required)
     raw_bases = {}
     for row in corpus.get("rows", []):
@@ -73,17 +77,14 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
             require("/" not in base_id, "SAFE_NATIVE_BASE_ID")
             base_name = "bases/" + base_id + ".wav"
             receipt_name = "bases/" + base_id + ".returned.json"
-            base_identity = (row["base_wav_sha256"], row["source_group_id"], row["role"], row["requested_text"])
+            base_identity = (row["base_wav_sha256"], row["source_group_id"], row["role"], row["requested_text"],
+                             ipa.condition(row["cell_id"]))
             require(raw_bases.setdefault(base_id, base_identity) == base_identity, "NATIVE_BASE_SOURCE_IDENTITY")
             allowed.update((base_name, receipt_name))
-        observation_row = evidence_by_id.get(row["id"])
-        require(isinstance(observation_row, dict), "TRAIN_DEV_EVIDENCE_ROW")
-        for item in observation_row.get("observations", []):
-            if isinstance(item, dict) and item.get("capture_path"):
-                allowed.add(item["capture_path"])
-        phone = observation_row.get("phone_observation")
-        if isinstance(phone, dict) and phone.get("capture_path"):
-            allowed.add(phone["capture_path"])
+        observed = observations.get(row["pcm_sha256"])
+        require(isinstance(observed, dict), "TRAIN_DEV_EVIDENCE_ROW")
+        for provider in ipa.PROVIDERS:
+            allowed.update(admission.observer_paths(provider, admission.safe_relative(observed["id"])))
     require(allowed <= set(entries), "TRAIN_DEV_PACKET_FILES_PRESENT")
     total_bytes = 0
     for name in sorted(allowed):
@@ -91,10 +92,34 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
         raw = admission.read_member(packet, name, item["sha256"], limit=4 * 1024 * 1024)
         require(len(raw) == item["bytes"], "TRAIN_DEV_PACKET_FILE_BYTE_COUNT")
         total_bytes += len(raw)
-    for base_id, (base_sha, group_id, role, requested_text) in raw_bases.items():
+    require(len(raw_bases) == 80 and len({v[0] for v in raw_bases.values()}) == 80,
+            "FINAL_IPA_EIGHTY_INDEPENDENT_MOTHERS")
+    base_counts = Counter((v[1], v[4]) for v in raw_bases.values())
+    for group in corpus["source_groups"]:
+        group_id = group["source_group_id"]
+        require(all(base_counts[group_id, label] == (2 if label in {"MERO", "VOSEN", "OPEN_PLAIN"} else 1)
+                    for label in ("MERO", "VOSEN", "MEMO", "NERO", "BOSEN_S", "BOSEN_Z", "OPEN_PLAIN")),
+                "FINAL_IPA_FORMAL_GROUP_MOTHERS")
+    references = {g["source_group_id"]: g["lineage"]["reference_pcm_sha256"] for g in corpus["source_groups"]}
+    for base_id, (base_sha, group_id, role, requested_text, condition) in raw_bases.items():
         base = entries["bases/" + base_id + ".wav"]
         receipt = read_json(packet / "bases" / (base_id + ".returned.json"))
         verify_native_mode(receipt, corpus)
+        tokens = receipt.get("input_token_ids")
+        require(receipt.get("reference_pcm_sha256") == references[group_id]
+                and receipt.get("input_mode") == ("spelling" if condition == "OPEN_PLAIN" else "explicit")
+                and isinstance(tokens, list) and tokens and all(type(token) is int and token >= 0 for token in tokens),
+                "REGISTERED_FORMAL_INPUT_MODE_AND_NATIVE_TOKENS")
+        with wave.open(str(packet / "bases" / (base_id + ".wav")), "rb") as wav:
+            require(wav.getframerate() > 0 and wav.getnframes() > 0, "NATIVE_BASE_WAVEFORM_GEOMETRY")
+            base_samples_16k = wav.getnframes() * 16000 / wav.getframerate()
+        for row in corpus["rows"]:
+            if row["base_id"] != base_id:
+                continue
+            if row["cell_id"].endswith("-slow"):
+                require(row["pcm_samples"] > base_samples_16k, "MEASURED_SLOWER_THAN_MOTHER")
+            elif row["cell_id"].endswith("-fast"):
+                require(row["pcm_samples"] < base_samples_16k, "MEASURED_FASTER_THAN_MOTHER")
         require(base["sha256"] == base_sha and receipt.get("base_id") == base_id
                 and receipt.get("donor_id") == group_id and receipt.get("donor_role") == role
                 and receipt.get("requested_text") == requested_text
@@ -146,7 +171,7 @@ def verify_model_preparation(packet, corpus, bundle):
             "NATIVE_RESEARCH_RUNTIME_SELECTION")
     expected = {
         "runtime_mode": mode, "upstream_tts_source_sha256": trainer.UPSTREAM_TTS_SOURCE_SHA256,
-        **trainer.RUNTIME_VARIANTS[mode], "model_gguf_sha256": trainer.ORIGINAL_Q8_SHA256,
+        **trainer.RUNTIME_VARIANTS[mode], "model_gguf_sha256": bundle["model_gguf_sha256"],
         "model_repository": model["repository"], "model_revision": model["revision"],
         "model_files_sha256": model["files"], "model_license": model["license"],
         "quantization": model["quantization"], "training_allowed": False,
@@ -221,7 +246,7 @@ def build_training_snapshot(packet, output, candidate, manifest, source_run, pac
     require(not output.exists() and not output.is_symlink(), "NEW_CANDIDATE_SNAPSHOT_DIRECTORY")
     rows = [row for row in manifest.get("rows", [])
             if row.get("role") in ("train", "development")
-            and row.get("tier") in ("silver", "weak")
+            and row.get("tier") == "silver"
             and row.get("research_class") in (0, 1)
             and (row.get("role") != "train" or row.get("training_eligible") is True)]
     groups = [group for group in manifest.get("source_group_roles", [])
@@ -277,12 +302,13 @@ def build_training_snapshot(packet, output, candidate, manifest, source_run, pac
         "ctc_tokens": candidate_plan["token_labels"],
         "ctc_token_ids": candidate_plan["token_ids"],
         "source_plan_sha256": manifest["source_plan_sha256"],
+        "final_ipa": manifest["final_ipa"],
         "source_run": source_run,
         "source_groups": groups,
         "role_counts": {"train": 6, "development": 2},
         "rows": snapshot_rows,
         "training_rows": sum(row["role"] == "train" and row["training_eligible"] for row in snapshot_rows),
-        "development_rows": sum(row["role"] == "development" and row["tier"] in ("silver", "weak")
+        "development_rows": sum(row["role"] == "development" and row["tier"] == "silver"
                                 and row["research_class"] in (0, 1) for row in snapshot_rows),
         "training_snapshot_allowed": True,
         "calibration_rows_included": False,
@@ -315,6 +341,7 @@ def build_training_snapshot(packet, output, candidate, manifest, source_run, pac
         "candidate_id": manifest["candidate_id"],
         "source_run": source_run,
         "source_plan_sha256": manifest["source_plan_sha256"],
+        "final_ipa": manifest["final_ipa"],
         "source_candidate_manifest_sha256": admission.sha(admission.canonical(manifest)),
         "source_packet_files_manifest_sha256": packet_identity["files_manifest_sha256"],
         "manifest_sha256": admission.sha(manifest_raw),
@@ -346,25 +373,31 @@ def build_training_snapshots(packet, output, joined, packet_identity):
     result = {}
     for candidate in admission.CANDIDATES:
         manifest = joined["candidate_manifests"][candidate]
-        require(manifest["training_snapshot_allowed"] is True,
-                "CANDIDATE_NOT_READY_FOR_TRAINING_SNAPSHOT")
+        if not manifest["training_snapshot_allowed"]:
+            continue
         result[candidate] = build_training_snapshot(
             packet, output / candidate, candidate, manifest,
             joined["summary"].get("source_run"), packet_identity)
     return result
 
 
-def run(packet, output, snapshots_output=None):
+def run(packet, output, snapshots_output=None, *, registration_sha256=None):
     packet_input = Path(packet)
     require(packet_input.is_dir() and not packet_input.is_symlink(), "IMMUTABLE_G2_PACKET_DIRECTORY")
     packet = packet_input.resolve()
     output = Path(output)
     require(not output.exists() and output.parent.is_dir(), "NEW_ADMISSION_OUTPUT_DIRECTORY")
     corpus = read_json(packet / "CORPUS_MANIFEST.json")
-    evidence = read_json(packet / "MACHINE_EVIDENCE.json")
+    evidence = read_json(packet / "FINAL_IPA_EVIDENCE.json")
+    gates = {role: read_json(packet / "gates" / (role + ".json")) for role in ipa.GATES}
     plan = read_json(packet / "EXECUTION_PLAN.json")
     training_plan = trainer.load_plan()
     bundle = plan.get("source_bundle")
+    registration = ipa.pins(plan.get("final_ipa"))
+    require(ipa.digest(registration) == registration_sha256, "INDEPENDENT_REGISTRATION_HASH")
+    require(isinstance(bundle, dict) and bundle.get("model_gguf_sha256") == registration["model_gguf_sha256"]
+            and bundle.get("runtime_mode") == "research-uint32-seed"
+            and bundle.get("donor_reference") == registration["source_lineage_sha256"], "REGISTERED_SEEDED_MODEL_PACKAGE")
     source_contract = trainer.verify_source_bundle_contract(bundle, corpus, training_plan)
     require(source_contract["source_plan_sha256"] == plan.get("source_plan_sha256"),
             "G2_EXECUTION_PLAN_SOURCE_HASH")
@@ -373,12 +406,13 @@ def run(packet, output, snapshots_output=None):
     source_contract["tts_binary_sha256"] = corpus["tts_binary_sha256"]
     if training_plan["enabled"]:
         release = training_plan["research_release"]
+        require(release["final_ipa"] == registration, "REVIEWED_FINAL_IPA_REGISTRATION")
         require(all(source_contract[key] == release[key] for key in ("runtime_mode", "tts_binary_sha256")),
                 "REGISTERED_RUNTIME_SELECTION")
     open_roles = ("train", "development")
     packet_identity = verify_packet_inventory(packet, corpus, evidence, open_roles=open_roles)
     profile = read_json(ROOT / "configs/research/english-pronunciation-profile-20261115.json")
-    joined = admission.build_admission(corpus, evidence, packet, profile=profile, plan=plan,
+    joined = admission.build_admission(corpus, evidence, packet, profile=profile, plan=plan, gates=gates,
                                        open_roles=open_roles)
     output.mkdir(mode=0o700)
     files = []
@@ -391,9 +425,14 @@ def run(packet, output, snapshots_output=None):
         files.append(write_once(output / name, manifest))
     gate = build_readiness(joined, packet_identity)
     gate["source_contract"] = source_contract
+    gate["final_ipa"] = registration
     files.append(write_once(output / "G3_READINESS.json", gate))
+    files.append(write_once(output / "TRAINING_CONFIRMATION.json", {
+        "schema": "kws-final-ipa-training-release-v1", "gates": gates, "final_ipa": registration,
+        "runtime_mode": corpus["runtime_mode"], "tts_binary_sha256": corpus["tts_binary_sha256"],
+    }))
     snapshots = None
-    if snapshots_output is not None and gate["data_admitted"]:
+    if snapshots_output is not None and any(result["training_snapshot_allowed"] for result in candidate_results.values()):
         snapshots = build_training_snapshots(packet, snapshots_output, joined, packet_identity)
         snapshot_index = {
             "schema": "english-kws-dual-track-v7-training-snapshots-index-v1",
@@ -426,8 +465,10 @@ def main():
     parser.add_argument("--packet", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--snapshots-output", type=Path)
+    parser.add_argument("--registration-sha256", required=True,
+                        help="independently reviewed canonical SHA256 of EXECUTION_PLAN.final_ipa")
     args = parser.parse_args()
-    run(args.packet, args.output, args.snapshots_output)
+    run(args.packet, args.output, args.snapshots_output, registration_sha256=args.registration_sha256)
 
 
 if __name__ == "__main__":

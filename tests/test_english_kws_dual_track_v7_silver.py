@@ -17,24 +17,30 @@ sys.path.insert(0, str(ROOT / "automation"))
 import english_kws_dual_track_v7_silver as v7
 import english_kws_dual_track_v7_admit as v7cli
 import english_kws_dual_track_v7_train as v7trainer
+import english_kws_v7_final_ipa as ipa
 
 PROFILE = json.loads((ROOT / "configs/research/english-pronunciation-profile-20261115.json").read_text())
 
 
-def phone_tokens(row):
-    if row["cell_id"].startswith("vosen"):
-        return ["h", "eɪ", "v", "oʊ", "s", "ə", "n"]
-    if row["cell_id"].startswith("mero"):
-        return ["h", "eɪ", "m", "ɛ", "ɹ", "oʊ"]
-    if row["cell_id"] == "bosen-s":
-        return ["h", "eɪ", "b", "oʊ", "s", "ə", "n"]
-    if row["cell_id"] == "bosen-z":
-        return ["h", "eɪ", "b", "oʊ", "z", "ə", "n"]
-    if row["cell_id"] == "memo":
-        return ["h", "eɪ", "m", "ɛ", "m", "oʊ"]
-    if row["cell_id"] == "nero":
-        return ["h", "eɪ", "n", "ɛ", "ɹ", "oʊ"]
-    return ["h", "ə", "l", "oʊ"]
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = v7.canonical(value)
+    path.write_bytes(raw)
+    return v7.sha(raw)
+
+
+def gate_fixture(role, size, identity):
+    if role in ("voxcpm_targets", "voxcpm_nears"):
+        counts = {"explicit_supported": 4 if size == 8 else 12, "explicit_target_false_accepts": 0,
+                  "spelling_supported": 0}
+    else:
+        engines = ({"a": {k: 6 for k in ipa.NAMED}, "b": {k: 6 for k in ipa.NAMED}}
+                   if role == "scorer_blind" else {"voxcpm": {k: 6 if k in ipa.TARGETS else 2 for k in ipa.NAMED}})
+        counts = {"own_supported": {k: sum(e[k] for e in engines.values()) for k in ipa.NAMED},
+                  "by_engine": engines, "target_false_accepts": {"VOSEN": 0, "MERO": 0}}
+    return dict(identity, schema="kws-final-ipa-gate-v1", role=role, batch_id=role + "-fixture",
+                planned_rows=size, receipt_count=4*size, passed=True, counts=counts,
+                design_sha256=ipa.digest(role + "-design"), evidence_sha256=ipa.digest(role + "-evidence"))
 
 
 class V7AdmissionTests(unittest.TestCase):
@@ -49,6 +55,9 @@ class V7AdmissionTests(unittest.TestCase):
                 "source_group_id": "kokoro-voice-" + str(index),
                 "source_speaker_id": "kokoro-voice-" + str(index),
                 "source_speaker_index": index,
+                "lineage": {"reference_origin":"synthetic", "reference_pcm_sha256":ipa.digest(["ref", index]),
+                            "engine_package_sha256":ipa.digest("engine"), "parent_ids":[str(index)],
+                            "rights_ref":"fixture"},
                 "voice_family": "kokoro-82m-voice-" + str(1000 + index),
                 "role": role,
             })
@@ -68,6 +77,14 @@ class V7AdmissionTests(unittest.TestCase):
             "optimizer_updates": 0,
         }
         cls.corpus, cls.evidence = cls.make_packet()
+        identity = {k: cls.evidence[k] for k in ipa.IDENTITY}
+        cls.gates = {role: gate_fixture(role, size, identity) for role, size in ipa.GATES.items()}
+        cls.plan["final_ipa"] = dict(identity, formal_batch_id=cls.evidence["batch_id"],
+                                     formal_evidence_sha256=ipa.digest(cls.evidence),
+                                     model_gguf_sha256="e" * 64, source_lineage_sha256=ipa.digest(cls.groups),
+                                     gates={k: ipa.digest(v) for k, v in cls.gates.items()})
+        for role, gate in cls.gates.items():
+            write_json(cls.root / "gates" / (role + ".json"), gate)
 
     @classmethod
     def tearDownClass(cls):
@@ -80,12 +97,13 @@ class V7AdmissionTests(unittest.TestCase):
         for group in cls.groups:
             for cell_id, (text, requested_class, kind, raw_ipa, length_scale, labels) in v7.EXPECTED_CELLS.items():
                 index = len(rows)
-                pcm = struct.pack("<7200h", *([1000 + index] * 7200))
+                samples = round(7200 * length_scale)
+                pcm = struct.pack("<h", 1000 + index) * samples
                 pcm_path = "source/audio/item-" + str(index) + "/audio-16k.pcm"
                 wav_path = "source/audio/item-" + str(index) + "/audio-16k.wav"
                 wav_buffer = io.BytesIO()
                 with wave.open(wav_buffer, "wb") as stream:
-                    stream.setparams((1, 2, 16000, 7200, "NONE", "not compressed"))
+                    stream.setparams((1, 2, 16000, samples, "NONE", "not compressed"))
                     stream.writeframes(pcm)
                 wav = wav_buffer.getvalue()
                 folder = cls.root / ("source/audio/item-" + str(index))
@@ -115,43 +133,33 @@ class V7AdmissionTests(unittest.TestCase):
                     "wav_path": wav_path,
                     "pcm_sha256": v7.sha(pcm),
                     "wav_sha256": v7.sha(wav),
-                    "pcm_samples": 7200,
+                    "pcm_samples": samples,
                     "sample_rate": 16000,
                     "channels": 1,
                 }
                 rows.append(row)
-                packet = {"id": row["id"], "observations": [], "phone_observation": None}
-                for provider in ("qwen", "whisper", "parakeet", "phoneme"):
-                    capture = {
-                        **v7.observer_identity(provider),
-                        "schema": v7.CAPTURE_SCHEMA,
-                        "id": row["id"],
-                        "source_pcm_sha256": row["pcm_sha256"],
-                        "source_wav_sha256": row["wav_sha256"],
-                        "source_samples": row["pcm_samples"],
-                        "status": "success",
-                        "target_conditioned": False,
-                        "input_coverage_complete": True,
-                        "decoder_output_complete": True,
-                    }
+                anonymous = f"{index+1:032x}"
+                observed = ipa.condition(cell_id)
+                packet = {"id": anonymous, "pcm_sha256": row["pcm_sha256"], "condition_id": observed,
+                          "acoustic_id": "OTHER" if cell_id in ipa.OPEN_PHRASES else observed,
+                          "open_condition_id": ipa.OPEN_PHRASES.get(cell_id), "receipt_sha256": {}}
+                for provider in ipa.PROVIDERS:
+                    paths = v7.observer_paths(provider, anonymous)
+                    native = {"input": row["pcm_sha256"]}
+                    write_json(cls.root / paths[0], {**native, "attempts": 1})
+                    write_json(cls.root / paths[1], {**native, "native_return": True})
                     if provider == "phoneme":
-                        capture["phone_tokens"] = phone_tokens(row)
+                        fake_logits = struct.pack("<f", index)
+                        (cls.root / paths[3]).write_bytes(fake_logits)
+                        native.update(tokens=["x"], frame_ids=[4], logits_sha256=v7.sha(fake_logits))
                     else:
-                        capture["raw_text"] = row["requested_text"]
-                    capture_path = "evidence/" + provider + "/" + row["id"] + "/CAPTURE.json"
-                    capture_file = cls.root / capture_path
-                    capture_file.parent.mkdir(parents=True, exist_ok=True)
-                    raw = v7.canonical(capture)
-                    capture_file.write_bytes(raw)
-                    observation = capture | {
-                        "capture_path": capture_path,
-                        "capture_sha256": v7.sha(raw),
-                    }
-                    if provider == "phoneme":
-                        packet["phone_observation"] = observation
-                    else:
-                        packet["observations"].append(observation)
+                        native["transcript"] = "unrelated spelling"
+                    packet["receipt_sha256"][provider] = write_json(cls.root / paths[2], native)
                 evidence_rows.append(packet)
+        for provider in ipa.PROVIDERS:
+            write_json(cls.root / "observations" / provider / "sealed.json",
+                       {"rows": [{"id": r["id"], "input": r["pcm_sha256"], "capture": r["receipt_sha256"][provider]}
+                                 for r in evidence_rows]})
         corpus = {
             "schema": v7.CORPUS_SCHEMA,
             "recipe_sha256": "b" * 64,
@@ -162,19 +170,16 @@ class V7AdmissionTests(unittest.TestCase):
             "rows": rows,
             "human_gold": False,
         }
-        evidence = {
-            "schema": v7.EVIDENCE_SCHEMA,
-            "rows": evidence_rows,
-            "human_gold": False,
-            "new_model_calls_during_join": 0,
-            "optimizer_updates": 0,
-        }
+        evidence = {"schema": "kws-final-ipa-evidence-v1", "role": "formal96", "batch_id": "formal-fixture",
+                    "protocol_sha256": ipa.REGISTRY_SHA256, "scorer_sha256": ipa.SCORER_SHA256,
+                    "thresholds_sha256": "3"*64, "rows": evidence_rows, "rows_sha256": ipa.digest(evidence_rows)}
         return corpus, evidence
 
     def setUp(self):
         self.corpus = copy.deepcopy(self.corpus)
         self.evidence = copy.deepcopy(self.evidence)
         self.plan = copy.deepcopy(self.plan)
+        self.gates = copy.deepcopy(self.gates)
 
     def test_whisper_identity_matches_locked_g2_observer_capture(self):
         self.assertEqual(v7.observer_identity("whisper"), {
@@ -185,7 +190,7 @@ class V7AdmissionTests(unittest.TestCase):
         })
 
     def test_exact_candidate_relative_manifests_and_split(self):
-        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan)
+        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
         self.assertTrue(result["summary"]["data_admitted"])
         self.assertFalse(result["summary"]["training_authorized"])
         for candidate in v7.CANDIDATES:
@@ -198,30 +203,40 @@ class V7AdmissionTests(unittest.TestCase):
             self.assertTrue(manifest["locked_test_sealed_from_training_and_mining"])
             self.assertTrue(all(not row["optimizer_allowed"] for row in manifest["rows"]))
 
-    def test_one_failed_source_is_unknown_without_retry_and_other_groups_remain_usable(self):
-        self.corpus["rows"][0].update(generation_status="FAILED_NO_RETRY",
-            pcm_path=None, wav_path=None, pcm_sha256=None, wav_sha256=None, pcm_samples=None)
-        self.corpus["valid_count"] -= 1
-        self.evidence["rows"][0]["observations"] = []
-        self.evidence["rows"][0]["phone_observation"] = None
-        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan)
-        row = next(item for item in result["candidate_manifests"]["VOSEN"]["rows"]
-                   if item["id"] == "item-0")
-        self.assertEqual(row["tier"], "unknown")
-        self.assertEqual(row["reason"], "SOURCE_NOT_VALID_NO_RETRY")
-        self.assertTrue(result["candidate_manifests"]["VOSEN"]["training_snapshot_allowed"])
+    def test_missing_or_wrong_native_receipt_prevents_formal_batch_admission(self):
+        self.evidence["rows"][0]["receipt_sha256"]["whisper"] = "f" * 64
+        self.evidence["rows_sha256"] = ipa.digest(self.evidence["rows"])
+        self.plan["final_ipa"]["formal_evidence_sha256"] = ipa.digest(self.evidence)
+        with self.assertRaisesRegex(ValueError, "NATIVE_ROSTER_SEAL"):
+            v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
 
-    def test_missing_observer_quarantines_only_that_row(self):
-        self.evidence["rows"][0]["observations"].pop()
-        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan)
-        row = next(item for item in result["candidate_manifests"]["VOSEN"]["rows"]
-                   if item["id"] == "item-0")
-        self.assertEqual(row["tier"], "unknown")
-        self.assertEqual(row["reason"], "MISSING_OR_INCOMPLETE_ASR")
-        self.assertTrue(result["candidate_manifests"]["VOSEN"]["training_snapshot_allowed"])
+    def test_incomplete_or_wrong_gate_rejected_even_with_consistent_digest(self):
+        for mutate in (lambda r: r.update(receipt_count=48), lambda r: r.update(role="formal96"),
+                       lambda r: r.update(protocol_sha256="f"*64),
+                       lambda r: r["counts"]["by_engine"]["a"].update(MERO=3),
+                       lambda r: r["counts"]["target_false_accepts"].update(MERO=1)):
+            with self.subTest(mutate=mutate):
+                gates = copy.deepcopy(self.gates)
+                mutate(gates["scorer_blind"])
+                registration = copy.deepcopy(self.plan["final_ipa"])
+                registration["gates"]["scorer_blind"] = ipa.digest(gates["scorer_blind"])
+                with self.assertRaises(ValueError):
+                    ipa.verify_gates(gates, registration)
+
+    def test_failed_or_uncertain_pronunciation_is_zero_weight_for_both_candidates(self):
+        self.evidence["rows"][0]["acoustic_id"] = "VOZEN"
+        self.evidence["rows"][1]["acoustic_id"] = "UNKNOWN"
+        self.evidence["rows_sha256"] = ipa.digest(self.evidence["rows"])
+        self.plan["final_ipa"]["formal_evidence_sha256"] = ipa.digest(self.evidence)
+        joined = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE,
+                                    plan=self.plan, gates=self.gates)
+        for manifest in joined["candidate_manifests"].values():
+            for row in manifest["rows"][:2]:
+                self.assertEqual((row["research_class"], row["training_weight"]), (None, 0.0))
+        self.assertFalse(joined["candidate_manifests"]["VOSEN"]["training_snapshot_allowed"])
 
     def test_other_brand_phrase_is_candidate_relative_cross_trigger_negative(self):
-        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan)
+        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
         rows_vosen = {row["cell_id"]: row for row in result["candidate_manifests"]["VOSEN"]["rows"]}
         rows_mero = {row["cell_id"]: row for row in result["candidate_manifests"]["MERO"]["rows"]}
         self.assertEqual(rows_vosen["vosen-slow"]["research_class"], 1)
@@ -231,7 +246,7 @@ class V7AdmissionTests(unittest.TestCase):
         self.assertEqual(rows_vosen["mero-slow"]["reason"], "OTHER_BRAND_CROSS_TRIGGER_NEGATIVE")
 
     def test_development_never_enters_optimizer_and_reserved_roles_are_absent(self):
-        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan)
+        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
         for candidate in v7.CANDIDATES:
             for row in result["candidate_manifests"][candidate]["rows"]:
                 if row["role"] == "train":
@@ -243,24 +258,14 @@ class V7AdmissionTests(unittest.TestCase):
                     self.assertIsNone(row["training_class"])
                     self.assertEqual(row["training_weight"], 0.0)
 
-    def test_vosen_voiced_z_and_legacy_mero_are_unknown_not_negative(self):
-        row = self.corpus["rows"][0]
-        self.assertEqual(v7.decide_candidate(
-            row, "VOSEN", ["Hey Vozen.", "Hey Vozen.", "Hey Vozen."],
-            ["h", "eɪ", "v", "oʊ", "z", "ə", "n"])[0], "unknown")
-        row = self.corpus["rows"][3]
-        self.assertEqual(v7.decide_candidate(
-            row, "MERO", ["Hey Meero.", "Hey Meero.", "Hey Meero."],
-            ["h", "eɪ", "m", "iː", "r", "oʊ"])[0], "unknown")
-
-    def test_bosen_substitution_requires_matching_observed_sequence(self):
-        for cell in ("bosen-s", "bosen-z"):
-            row = next(row for row in self.corpus["rows"] if row["cell_id"] == cell)
-            for observed in ("bosen-s", "bosen-z"):
-                with self.subTest(request=cell, observed=observed):
-                    decision = v7.decide_candidate(row, "VOSEN", ["Hey Bosen"] * 3,
-                                                   phone_tokens({"cell_id": observed}))
-                    self.assertEqual(decision[:2], ("silver", 0) if cell == observed else ("unknown", None))
+    def test_shared_spelling_and_ordinary_open_conditions_require_own_acoustic_support(self):
+        for cell, heard, open_id, expected in [
+            ("bosen-s", "BOSEN_Z", None, "unknown"), ("bosen-z", "BOSEN_Z", None, "silver"),
+            ("mero-normal", "MIRO", None, "unknown"), ("vosen-normal", "VOZEN", None, "unknown"),
+            ("hello", "OTHER", "GOOD_MORNING", "unknown"), ("morning", "OTHER", "GOOD_MORNING", "silver"),
+            ("hello", "UNKNOWN", None, "unknown")]:
+            self.assertEqual(ipa.decision(cell, "VOSEN", {"acoustic_id":heard, "open_condition_id":open_id})[0],
+                             expected)
 
     def test_every_train_dev_input_uses_the_same_inclusive_sample_window(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -285,7 +290,7 @@ class V7AdmissionTests(unittest.TestCase):
     def test_tempo_derivatives_alone_do_not_balance_a_positive_group(self):
         for row in self.corpus["rows"][:3]:
             row["base_wav_sha256"] = self.corpus["rows"][0]["base_wav_sha256"]
-        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan)
+        result = v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
         self.assertFalse(result["candidate_manifests"]["VOSEN"]["training_snapshot_allowed"])
         self.assertTrue(result["candidate_manifests"]["MERO"]["training_snapshot_allowed"])
 
@@ -301,8 +306,8 @@ class V7AdmissionTests(unittest.TestCase):
             run = {"repository": v7trainer.REPO, "run_id": "100", "commit": "3" * 40,
                    "parent": "2" * 40, "attempt": 1}
             mode = "research-uint32-seed"
-            bundle.update(status="BOUND", source_run=run, source_plan_sha256=self.plan["source_plan_sha256"],
-                          runtime_mode=mode, tts_binary_sha256="5" * 64)
+            bundle.update(status="BOUND", source_run=run, donor_reference=ipa.digest(self.groups), source_plan_sha256=self.plan["source_plan_sha256"],
+                          runtime_mode=mode, tts_binary_sha256="5" * 64, model_gguf_sha256=self.plan["final_ipa"]["model_gguf_sha256"])
             self.plan["source_bundle"] = bundle
             model = bundle["model"]
             prep = {"model_repository": model["repository"], "model_revision": model["revision"],
@@ -312,7 +317,7 @@ class V7AdmissionTests(unittest.TestCase):
                     "model_python_commit": bundle["model_python"]["commit"],
                     "model_python_audio_vae_sha256": bundle["model_python"]["audio_vae_sha256"],
                     "converter_script_sha256": "9be782fc1908f0d4a733005b2534f927ad1e02a0af97b5581a61cc6077a9e84c",
-                    "model_gguf_sha256": v7trainer.ORIGINAL_Q8_SHA256, "tts_binary_sha256": bundle["tts_binary_sha256"],
+                    "model_gguf_sha256": bundle["model_gguf_sha256"], "tts_binary_sha256": bundle["tts_binary_sha256"],
                     "runtime_mode":mode, "upstream_tts_source_sha256":v7trainer.UPSTREAM_TTS_SOURCE_SHA256,
                     **v7trainer.RUNTIME_VARIANTS[mode]}
             for prefix, key in (("runtime", "generator"), ("converter", "converter")):
@@ -328,21 +333,31 @@ class V7AdmissionTests(unittest.TestCase):
                 model_preparation_sha256=v7.sha(prep_raw), model_gguf_sha256=prep["model_gguf_sha256"],
                 tts_binary_sha256=prep["tts_binary_sha256"], runtime_mode=mode)
             (packet / "bases").mkdir()
-            for row in self.corpus["rows"]:
-                base_id = row["id"]
+            for index, row in enumerate(self.corpus["rows"]):
+                cell = row["cell_id"]
+                variant = ("1" if cell.endswith("normal") else "2") if row["kind"] == "target" else ""
+                base_id = row["source_group_id"] + "-" + (ipa.condition(cell) if variant else cell) + variant
                 row["base_id"] = base_id
-                wav = (packet / row["wav_path"]).read_bytes()
-                (packet / "bases" / (base_id + ".wav")).write_bytes(wav)
+                mother = packet / "bases" / (base_id + ".wav")
+                if not mother.exists():
+                    with wave.open(str(mother), "wb") as native_wav:
+                        native_wav.setparams((1, 2, 16000, 7200, "NONE", "not compressed"))
+                        native_wav.writeframes(struct.pack("<h", 2000 + index) * 7200)
+                wav = mother.read_bytes()
+                row["base_wav_sha256"] = v7.sha(wav)
                 native = {"base_id": base_id, "donor_id": row["source_group_id"], "donor_role": row["role"],
                           "requested_text": row["requested_text"], "base_wav_sha256": v7.sha(wav),
                           "base_wav_bytes": len(wav), "native_attempts": 1, "native_returned": True,
                           "model_path_sha256": prep["model_gguf_sha256"], "runtime_commit": bundle["generator"]["commit"]}
-                native.update(runtime_mode=mode, tts_binary_sha256=bundle["tts_binary_sha256"], seed=700,
+                native.update(reference_pcm_sha256=row["lineage"]["reference_pcm_sha256"],
+                              input_mode="spelling" if row["kind"] == "ordinary-negative" else "explicit",
+                              input_token_ids=[14, 32, 4], runtime_mode=mode,
+                              tts_binary_sha256=bundle["tts_binary_sha256"], seed=700,
                               native_decode_stderr_line='V7_DECODE {"seed":700,"target_tokens":7,"max_frames":80,'
                               '"generated_frames":17,"stop_step":16,"reached_frame_limit":false,"stop_ignored":false}')
                 (packet / "bases" / (base_id + ".returned.json")).write_bytes(v7.canonical(native))
             for name, value in (("CORPUS_MANIFEST", self.corpus), ("EXECUTION_PLAN", self.plan),
-                                ("MACHINE_EVIDENCE", self.evidence)):
+                                ("FINAL_IPA_EVIDENCE", self.evidence)):
                 (packet / (name + ".json")).write_bytes(v7.canonical(value))
             files = []
             for path in sorted(p for p in packet.rglob("*") if p.is_file()):
@@ -351,20 +366,15 @@ class V7AdmissionTests(unittest.TestCase):
             (packet / "FILES.json").write_bytes(v7.canonical({"schema":"english-kws-dual-track-v7-files-v1",
                                                                "files": files}))
             with redirect_stdout(io.StringIO()):
-                gate = v7cli.run(packet, root / "admission", root / "snapshots")
+                gate = v7cli.run(packet, root / "admission", root / "snapshots",
+                                 registration_sha256=ipa.digest(self.plan["final_ipa"]))
             self.assertTrue(gate["data_admitted"])
             self.assertFalse(gate["training_authorized"])
             self.assertEqual(gate["source_contract"]["model_preparation_sha256"], v7.sha(prep_raw))
 
-            confirmation = root / "confirmation.json"
-            receipt = {"schema":"english-kws-v7-synthetic-confirmation-v1", "synthetic_only":True,
-                       "observation_blindness_verified":True, "contrast_diagnostic_passed":True,
-                       "native_observer_returns":48, "human_naturalness":"NOT_EVALUATED",
-                       "runtime_mode":mode, "tts_binary_sha256":bundle["tts_binary_sha256"],
-                       "product_promotion_allowed":False, "candidates":{k: {"rows":6,"three_asr_hits":6,
-                       "phone_hits":6,"source_groups":2} for k in v7.CANDIDATES}}
-            confirmation.write_bytes(v7.canonical(receipt))
-            release = {"runtime_mode":mode, "tts_binary_sha256":bundle["tts_binary_sha256"],
+            confirmation = root / "admission" / "TRAINING_CONFIRMATION.json"
+            receipt = json.loads(confirmation.read_bytes())
+            release = {"final_ipa":self.plan["final_ipa"], "runtime_mode":mode, "tts_binary_sha256":bundle["tts_binary_sha256"],
                        "confirmation_receipt_sha256":v7.sha(confirmation.read_bytes()),
                        "packet_files_sha256":gate["packet_files_manifest_sha256"],
                        "snapshots":{k:v7.sha((root/"snapshots"/k/"SNAPSHOT.json").read_bytes())
@@ -386,7 +396,7 @@ class V7AdmissionTests(unittest.TestCase):
             release["snapshots"]["MERO"] = release["snapshots"]["VOSEN"]
             with self.assertRaisesRegex(ValueError, "REGISTERED_SOURCE_PACKET_AND_SNAPSHOT"):
                 v7trainer.verify_training_snapshot(root / "snapshots" / "MERO", "MERO", train_plan)
-            receipt["native_observer_returns"] = 47
+            receipt["gates"]["voxcpm_confirmation"]["receipt_count"] = 48
             confirmation.write_bytes(v7.canonical(receipt))
             with self.assertRaisesRegex(ValueError, "CONFIRMED_NEW_SYNTHETIC_ONLY_BATCH_REQUIRED"):
                 v7trainer.verify_confirmation(confirmation, release)
@@ -402,7 +412,7 @@ class V7AdmissionTests(unittest.TestCase):
             self.corpus["converter"] = self.corpus["model_python"]
             (packet / "CORPUS_MANIFEST.json").write_bytes(v7.canonical(self.corpus))
             with self.assertRaisesRegex(ValueError, "CORPUS_PROVENANCE_IDENTITY"):
-                v7cli.run(packet, root / "bad")
+                v7cli.run(packet, root / "bad", registration_sha256=ipa.digest(self.plan["final_ipa"]))
             self.assertFalse((root / "bad").exists())
             self.corpus["converter"] = bundle["converter"]
             prep["converter_script_sha256"] = "0" * 64
@@ -411,27 +421,8 @@ class V7AdmissionTests(unittest.TestCase):
             self.corpus["model_preparation_sha256"] = v7.sha(raw)
             (packet / "CORPUS_MANIFEST.json").write_bytes(v7.canonical(self.corpus))
             with self.assertRaisesRegex(ValueError,"MODEL_PREPARATION_PIN_MISMATCH"):
-                v7cli.run(packet, root / "bad")
+                v7cli.run(packet, root / "bad", registration_sha256=ipa.digest(self.plan["final_ipa"]))
             self.assertFalse((root / "bad").exists())
-
-    def test_two_asr_votes_are_weak_only_with_matching_independent_phone(self):
-        row = self.corpus["rows"][0]
-        tier, label, reason, observed = v7.decide_candidate(
-            row, "VOSEN", ["Hey Vosen.", "Hey Vosen.", "something else"],
-            ["h", "eɪ", "v", "oʊ", "s", "ə", "n"])
-        self.assertEqual((tier, label), ("weak", 1))
-        self.assertEqual(reason, "JOINT_ASR_AND_PHONE_TARGET_SUPPORT")
-
-    def test_conflicting_other_keyword_vetoes_two_votes(self):
-        row = self.corpus["rows"][0]
-        tier, label, _, _ = v7.decide_candidate(
-            row, "VOSEN", ["Hey Vosen.", "Hey Vosen.", "Hey Mero."],
-            ["h", "eɪ", "v", "oʊ", "s", "ə", "n"])
-        self.assertEqual((tier, label), ("unknown", None))
-
-    def test_phone_candidate_is_not_confused_by_voicing(self):
-        self.assertEqual(v7.phone_candidate(["h", "eɪ", "v", "oʊ", "s", "ə", "n"]), "VOSEN")
-        self.assertIsNone(v7.phone_candidate(["h", "eɪ", "v", "oʊ", "z", "ə", "n"]))
 
     def test_invalid_positive_geometry_is_rejected(self):
         row = copy.deepcopy(self.corpus["rows"][0])
@@ -463,7 +454,7 @@ class V7AdmissionTests(unittest.TestCase):
             "ref": "refs/heads/main",
             "attempt": "1",
         }
-        joined = v7.build_admission(corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan)
+        joined = v7.build_admission(corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
         gate = v7cli.build_readiness(joined, {
             "files_manifest_sha256": "a" * 64,
             "file_count": 723,
@@ -503,21 +494,8 @@ class V7AdmissionTests(unittest.TestCase):
                 path = self.root / row[key]
                 if path.exists():
                     path.unlink()
-        for packet_row in evidence["rows"]:
-            source_row = next(item for item in corpus["rows"] if item["id"] == packet_row["id"])
-            if source_row["source_group_id"] not in reserved:
-                continue
-            for observation in packet_row["observations"]:
-                path = self.root / observation["capture_path"]
-                if path.exists():
-                    path.unlink()
-            phone = packet_row["phone_observation"]
-            if phone:
-                path = self.root / phone["capture_path"]
-                if path.exists():
-                    path.unlink()
         joined = v7.build_admission(
-            corpus, evidence, self.root, profile=PROFILE, plan=self.plan,
+            corpus, evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates,
             open_roles=("train", "development"))
         identity = {
             "files_manifest_sha256": "a" * 64,
@@ -571,10 +549,10 @@ class V7AdmissionTests(unittest.TestCase):
     def test_g3_admission_roles_are_strictly_train_dev_only(self):
         with self.assertRaisesRegex(ValueError, "AUTHORIZED_ADMISSION_ROLES"):
             v7.build_admission(
-                self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan,
+                self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates,
                 open_roles=("train", "development", "calibration"))
         result = v7.build_admission(
-            self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan,
+            self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates,
             open_roles=("train", "development"))
         for candidate in v7.CANDIDATES:
             manifest = result["candidate_manifests"][candidate]
@@ -585,50 +563,14 @@ class V7AdmissionTests(unittest.TestCase):
             self.assertTrue(all("pcm_path" in row and "wav_path" in row
                                 for row in manifest["rows"]))
 
-    def test_packet_inventory_authenticates_train_dev_and_never_opens_reserved_files(self):
+    def test_new_entry_rejects_legacy_machine_evidence_at_the_input_boundary(self):
         with tempfile.TemporaryDirectory() as temp:
-            packet = Path(temp)
-            files = []
-            payloads = {
-                "CORPUS_MANIFEST.json": b"corpus-metadata",
-                "MACHINE_EVIDENCE.json": b"observer-index-metadata",
-                "EXECUTION_PLAN.json": b"execution-plan-metadata",
-                "source/audio/train.pcm": b"train-pcm",
-                "source/audio/train.wav": b"train-wav",
-                # Reserved files are intentionally absent from disk.
-                "source/audio/calibration.pcm": b"calibration-pcm",
-                "source/audio/locked.pcm": b"locked-pcm",
-            }
-            for name, raw in payloads.items():
-                if "calibration" not in name and "locked" not in name:
-                    target = packet / name
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(raw)
-                files.append({"path": name, "bytes": len(raw), "sha256": v7.sha(raw)})
-            (packet / "FILES.json").write_bytes(v7.canonical({
-                "schema": "english-kws-dual-track-v7-files-v1", "files": files
-            }) + b"\n")
-            corpus = {"rows": [
-                {"id": "train", "role": "train", "generation_status": "success",
-                 "pcm_path": "source/audio/train.pcm", "wav_path": "source/audio/train.wav"},
-                {"id": "locked", "role": "locked-test", "generation_status": "success",
-                 "pcm_path": "source/audio/locked.pcm", "wav_path": "source/audio/locked.wav"},
-            ]}
-            evidence = {"rows": [
-                {"id": "train", "observations": [], "phone_observation": None},
-                {"id": "locked", "observations": [{"capture_path": "evidence/locked.json"}],
-                 "phone_observation": None},
-            ]}
-            result = v7cli.verify_packet_inventory(packet, corpus, evidence)
-            self.assertEqual(result["file_count"], len(files))
-            self.assertEqual(result["opened_roles"], ["train", "development"])
-            self.assertFalse(result["calibration_files_opened"])
-            self.assertFalse(result["locked_test_files_opened"])
-            self.assertFalse((packet / "source/audio/locked.pcm").exists())
-            self.assertFalse((packet / "evidence/locked.json").exists())
-            (packet / "source/audio/train.pcm").write_bytes(b"tampered")
-            with self.assertRaisesRegex(ValueError, "MEMBER_SHA256_MISMATCH"):
-                v7cli.verify_packet_inventory(packet, corpus, evidence)
+            packet = Path(temp) / "packet"
+            packet.mkdir()
+            write_json(packet / "CORPUS_MANIFEST.json", self.corpus)
+            write_json(packet / "MACHINE_EVIDENCE.json", {"schema":"legacy", "rows":[]})
+            with self.assertRaisesRegex(ValueError, "REGULAR_INPUT_JSON"):
+                v7cli.run(packet, Path(temp) / "output")
 
     def test_training_or_promotion_cannot_be_enabled_by_plan(self):
         self.plan["training_allowed"] = True
