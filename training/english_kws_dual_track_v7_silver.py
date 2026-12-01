@@ -227,6 +227,11 @@ def build_admission(corpus, evidence, root, *, profile, plan, gates, open_roles=
     registration = plan.get("final_ipa")
     ipa.verify_gates(gates, registration)
     by_pcm = ipa.verify_formal(evidence, rows, registration)
+    pins = registration["native_acquisition"]["formal96"]
+    journal = {key: json.loads(read_member(root, path, pins[key]), object_pairs_hook=unique_pairs)
+               for key, path in ipa.FORMAL_JOURNAL_FILES.items()}
+    ipa.verify_formal_sources(journal["plan_sha256"], journal["seal_sha256"], by_pcm, rows,
+                              corpus["source_groups"], registration)
     for row in rows:
         require(row["generation_status"] == "success", "FINAL_IPA_FULL_96_GENERATED")
         verify_pcm(row, root)

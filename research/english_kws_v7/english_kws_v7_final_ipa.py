@@ -3,6 +3,7 @@
 Digests of JSON objects are calculated on canonical UTF-8 bytes. Native
 captures, the registry, and optimizer input files are pinned by raw byte hash.
 """
+from collections import defaultdict
 import hashlib
 import json
 import re
@@ -156,6 +157,77 @@ def verify_formal(evidence, rows, registration):
             require(identity not in receipts, "FINAL_IPA_REUSED_RECEIPT")
             receipts.add(identity)
     return by_pcm
+
+
+# Exact effective text from the native explicit-token arm, including stress and punctuation.
+FORMAL_INPUT = {
+    "MERO": "{HH EY1} {M EH1 R OW0}.", "VOSEN": "{HH EY1} {V OW1 S AH0 N}.",
+    "NERO": "{HH EY1} {N EH1 R OW0}.", "MEMO": "{HH EY1} {M EH1 M OW0}.",
+    "BOSEN_S": "{HH EY1} {B OW1 S AH0 N}.", "BOSEN_Z": "{HH EY1} {B OW1 Z AH0 N}.",
+    "hello": "Hello there.", "morning": "Good morning.",
+}
+FORMAL_JOURNAL_FILES = {"plan_sha256": "native/formal96/PLAN.json", "seal_sha256": "native/formal96/SEALED.json"}
+
+
+def verify_formal_sources(plan, seal, observations, rows, groups, registration):
+    """Join each observed PCM to its independently pinned native mother and corpus source."""
+    binding = registration["native_acquisition"]["formal96"]
+    require(plan.get("schema") == "voxcpm-native-plan-v1" and seal.get("schema") == "voxcpm-native-seal-v1"
+            and seal.get("plan_sha256") == binding["plan_sha256"] and plan.get("role") == "formal96"
+            and plan.get("batch_id") == registration["formal_batch_id"]
+            and plan.get("runtime", {}).get("gguf_sha256") == registration["model_gguf_sha256"],
+            "FORMAL_NATIVE_PLAN_BINDING")
+    ids = {item["id"] for item in observations.values()}
+    mothers, sources = plan["mothers"], plan["sources"]
+    require(len(ids) == 96 and set(plan["rows"]) == set(seal["rows"]) == ids
+            and len(mothers) == 80 and set(mothers) == set(seal["mothers"])
+            and all(re.fullmatch("[a-f0-9]{32}", parent) for parent in mothers)
+            and len({m["mother_wav_sha256"] for m in seal["mothers"].values()}) == 80
+            and set(sources) == {g["voice_family"] for g in groups} and len(sources) == 8,
+            "FORMAL_NATIVE_SOURCE_UNIVERSE")
+    verify_formal_lineage(groups, registration["source_lineage_sha256"])
+    group_by_id = {g["source_group_id"]: g for g in groups}
+    used = defaultdict(set)
+    aliases = {}
+    for row in rows:
+        observed = observations[row["pcm_sha256"]]
+        i, cell = observed["id"], row["cell_id"]
+        derived = plan["rows"][i]
+        parent = derived["parent_id"]
+        require(parent in mothers and derived.get("crop_16k") is None, "FORMAL_NATIVE_MOTHER")
+        mother, returned = mothers[parent], seal["mothers"][parent]
+        family = mother["voice_family"]
+        require(family in sources and row["source_group_id"] in group_by_id, "FORMAL_NATIVE_SOURCE_GROUP")
+        source = sources[family]
+        group = group_by_id[row["source_group_id"]]
+        lineage = group["lineage"]
+        speed = cell.split("-")[-1] if condition(cell) in TARGETS else "normal"
+        text = FORMAL_INPUT[cell if cell in OPEN_PHRASES else condition(cell)]
+        require(seal["rows"][i]["pcm_sha256"] == row["pcm_sha256"]
+                and seal["rows"][i]["samples"] == row["pcm_samples"]
+                and derived["speed"] == speed and mother["input_text"] == text,
+                "FORMAL_NATIVE_PCM_CELL")
+        require(source["source_group_id"] == group["source_group_id"]
+                and source["role"] == group["role"] == row["role"]
+                and family == group["voice_family"] == row["voice_family"]
+                and source["origin"] == "synthetic"
+                and mother["prompt_pcm_sha256"] == source["pcm_sha256"] == lineage["reference_pcm_sha256"]
+                and mother["reference_wav_sha256"] == source["wav_sha256"]
+                and source["engine_package_sha256"] == lineage["engine_package_sha256"]
+                and returned["mother_wav_sha256"] == row["base_wav_sha256"] and is_digest(row["base_wav_sha256"]),
+                "FORMAL_NATIVE_FAMILY_PARENT_JOIN")
+        native = {"parent_id": parent, "mother_wav_sha256": returned["mother_wav_sha256"], "voice_family": family,
+                  "role": source["role"], "source_group_id": source["source_group_id"], "speed": speed,
+                  "input_text_sha256": hashlib.sha256(text.encode()).hexdigest(),
+                  "reference_pcm_sha256": source["pcm_sha256"], "engine_package_sha256": source["engine_package_sha256"]}
+        require(observed.get("native_source") == native, "FORMAL_NATIVE_EVIDENCE_SOURCE")
+        alias = row.get("base_id")
+        require(isinstance(alias, str) and alias and aliases.setdefault(alias, parent) == parent,
+                "FORMAL_NATIVE_MOTHER_ALIAS")
+        used[group["source_group_id"]].add(parent)
+    require(len(aliases) == 80 and set(aliases.values()) == set(mothers) and
+            all(len(used[g["source_group_id"]]) == 10 and used[g["source_group_id"]] == set(g["lineage"]["parent_ids"])
+                for g in groups), "FORMAL_NATIVE_GROUP_MOTHERS")
 
 
 def decision(cell, candidate, observation):

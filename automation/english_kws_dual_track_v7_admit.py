@@ -59,6 +59,7 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
                 "G2_PACKET_FILE_UNIQUE_AND_SIZED")
         entries[name] = item
     required = {"CORPUS_MANIFEST.json", "FINAL_IPA_EVIDENCE.json", "EXECUTION_PLAN.json"}
+    required.update(ipa.FORMAL_JOURNAL_FILES.values())
     required.update("gates/" + role + ".json" for role in ipa.GATES)
     required.update("observations/" + provider + "/sealed.json" for provider in ipa.PROVIDERS)
     if "model_preparation_sha256" in corpus:
