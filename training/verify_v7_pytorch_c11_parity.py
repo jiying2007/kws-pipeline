@@ -1,4 +1,4 @@
-"""PyTorch-to-C11 frame-logit and greedy-sequence parity over TRAIN+DEV only."""
+"""Compare PyTorch logits and event frames against native C11 callbacks on TRAIN+DEV."""
 from __future__ import annotations
 
 import argparse
@@ -11,8 +11,6 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "training"))
-import numpy as np
-import torch
 import english_kws_dual_track_v7_train as trainer
 
 
@@ -25,8 +23,35 @@ def canonical(value):
                       allow_nan=False).encode("utf-8")
 
 
+def verify_pack_binding(pack, model_manifest, candidate, candidate_plan, source_manifest_sha):
+    expected = {
+        "schema": "english-kws-dual-track-v7-model-manifest-v1",
+        "candidate": candidate,
+        "candidate_id": candidate_plan["candidate_id"],
+        "candidate_manifest_sha256": source_manifest_sha,
+        "pack_bytes": len(pack),
+        "pack_sha256": sha(pack),
+    }
+    if any(model_manifest.get(key) != value for key, value in expected.items()):
+        raise ValueError("CANDIDATE_MODEL_MANIFEST_BINDING")
+
+
+def read_native_events(path):
+    events = []
+    for line in path.read_text(encoding="ascii").splitlines():
+        fields = line.split("\t")
+        if len(fields) != 3 or any(not field.isdecimal() for field in fields):
+            raise ValueError("INVALID_C11_EVENT_RECORD")
+        keyword_id, frame, sample = map(int, fields)
+        events.append((keyword_id, frame, sample))
+    return events
+
+
 def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
         output: Path, atol: float, rtol: float):
+    import numpy as np
+    import torch
+
     plan = trainer.load_plan()
     manifest, snapshot_info = trainer.verify_training_snapshot(snapshot, candidate, plan)
     candidate_plan = plan["candidates"][candidate]
@@ -41,6 +66,9 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
     pack_raw = pack_path.read_bytes()
     if len(pack_raw) != plan["pack"]["total_bytes"] or pack_raw[:8] != b"KWSV7C01":
         raise ValueError("EXACT_CANDIDATE_PACK_GEOMETRY")
+    model_manifest = trainer.read_json(model_dir.parent / "MODEL_MANIFEST.json")
+    verify_pack_binding(pack_raw, model_manifest, candidate, candidate_plan,
+                        snapshot_info["source_candidate_manifest_sha256"])
     state = torch.load(pt_path, map_location="cpu", weights_only=True)
     model = trainer.build_model(torch)
     model.load_state_dict(state, strict=True)
@@ -54,6 +82,9 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
                 raise ValueError("NPZ_PT_WEIGHT_MISMATCH:" + key)
     if bank.shape != (257, 40) or mean.shape != (40,) or scale.shape != (40,):
         raise ValueError("EXACT_FRONTEND_ARRAY_GEOMETRY")
+
+    if trainer.pack_model(state, bank, mean, scale, candidate_id, np) != pack_raw:
+        raise ValueError("PACK_PT_NPZ_PARAMETER_MISMATCH")
 
     rows = manifest["rows"]
     if not rows or any(row["role"] not in ("train", "development") for row in rows):
@@ -73,6 +104,8 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
     numerical_equal = True
     with tempfile.TemporaryDirectory(prefix="v7-c11-parity-") as temp:
         temp = Path(temp)
+        bound_pack = temp / "checked.kwv7"
+        bound_pack.write_bytes(pack_raw)
         for index, row in enumerate(rows):
             pcm = trainer.read_pcm(row, snapshot)
             features = trainer.extract_features(pcm, bank, torch, np)
@@ -83,10 +116,11 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
 
             pcm_path = temp / f"row-{index}.pcm"
             logits_path = temp / f"row-{index}.logits.f32"
+            events_path = temp / f"row-{index}.events.tsv"
             pcm_path.write_bytes(pcm)
             completed = subprocess.run(
-                [c11_runner.as_posix(), pack_path.as_posix(), pcm_path.as_posix(),
-                 str(candidate_id), logits_path.as_posix()],
+                [c11_runner.as_posix(), bound_pack.as_posix(), pcm_path.as_posix(),
+                 str(candidate_id), logits_path.as_posix(), events_path.as_posix()],
                 check=False, capture_output=True, text=True,
             )
             if completed.returncode != 0:
@@ -111,9 +145,12 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
             frames_total += int(c11.shape[0])
 
             ref_tokens, ref_events = trainer.greedy_sequence(torch.from_numpy(reference).unsqueeze(0), torch)
-            c_tokens, c_events = trainer.greedy_sequence(torch.from_numpy(c11).unsqueeze(0), torch)
+            c_tokens, _ = trainer.greedy_sequence(torch.from_numpy(c11).unsqueeze(0), torch)
             token_match = ref_tokens == c_tokens
-            event_match = ref_events == c_events
+            native_events = read_native_events(events_path)
+            # center=False. A frame becomes available after 512 samples, then every 160.
+            expected_events = [(candidate_id, frame, 512 + 160 * frame) for frame in ref_events]
+            event_match = native_events == expected_events
             tokens_equal = tokens_equal and token_match
             events_equal = events_equal and event_match
             details.append({
@@ -121,6 +158,10 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
                 "role": row["role"],
                 "source_group_id": row["source_group_id"],
                 "frames": int(c11.shape[0]),
+                "native_events": [
+                    {"keyword_id": keyword, "frame": frame, "available_after_sample": sample}
+                    for keyword, frame, sample in native_events
+                ],
                 "max_abs_logit_error": row_max,
                 "mean_abs_logit_error": row_mean,
                 "numerical_tolerance_pass": row_numerical_match,
@@ -132,7 +173,7 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
     numerical_ok = numerical_equal
     passed = numerical_ok and tokens_equal and events_equal
     report = {
-        "schema": "english-kws-dual-track-v7-pytorch-c11-parity-v1",
+        "schema": "english-kws-dual-track-v7-pytorch-c11-parity-v2",
         "status": "PASS" if passed else "FAIL",
         "candidate": candidate,
         "candidate_id": candidate_plan["candidate_id"],
@@ -140,6 +181,8 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
         "training_snapshot_sha256": snapshot_info["snapshot_sha256"],
         "source_candidate_manifest_sha256": snapshot_info["source_candidate_manifest_sha256"],
         "model_pack_sha256": sha(pack_raw),
+        "native_event_count": sum(len(row["native_events"]) for row in details),
+        "decoder": {"max_gap_samples": (2**64 - 1) // 2, "cooldown_samples": 0},
         "pytorch_state_sha256": sha(pt_path.read_bytes()),
         "npz_sha256": sha(npz_path.read_bytes()),
         "c11_runner_sha256": sha(c11_runner.read_bytes()),
