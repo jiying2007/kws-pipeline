@@ -1,7 +1,8 @@
 """One-shot independent V7 FSMN-CTC training for the two candidate-relative manifests.
 
 This is synthetic research training only. It reads TRAIN PCM and DEVELOPMENT
-PCM after the final optimizer update; it never opens CALIBRATION or LOCKED-TEST
+PCM for integrity at startup; DEVELOPMENT model forwards use frozen weights.
+It never opens CALIBRATION or LOCKED-TEST
 audio, never retries, and never promotes a product model.
 """
 from __future__ import annotations
@@ -32,6 +33,15 @@ MAGIC = b"KWSV7C01"
 FLOAT_COUNT = 54236
 PARAMETERS = 43876
 GAIN_LEVELS = (0.75, 1.0, 1.25)
+ORIGINAL_Q8_SHA256 = "2e88e1f863fb8ca88bc47fae9ac2fa948a61161df243c91684234880b03865be"
+UPSTREAM_TTS_SOURCE_SHA256 = "41aa6c776c7744866da4f4ef81b0e14fecc31386a851509ef52e6658f12ac589"
+RUNTIME_VARIANTS = {
+    "upstream-random-device": {"patch_sha256": None, "effective_tts_source_sha256": UPSTREAM_TTS_SOURCE_SHA256},
+    "research-uint32-seed": {
+        "patch_sha256": "b94a381228b2da32a436ef69deb645436c882e15b1976451b3e2841a69e1e6f5",
+        "effective_tts_source_sha256": "ae2d87d255b87162656252006171b81158be943ca8c1b657255bdca94cfafa5f",
+    },
+}
 
 
 def need(ok, reason):
@@ -71,18 +81,40 @@ def write_once(path, value):
     return {"bytes": len(raw), "sha256": sha(raw)}
 
 
+def is_digest(value):
+    return isinstance(value, str) and admission.HEX64.fullmatch(value) is not None and value != "0" * 64
+
+
 def load_plan():
     plan = read_json(PLAN_PATH)
+    return validate_training_plan(plan)
+
+
+def validate_training_plan(plan):
+    ready = plan.get("enabled") is True
     need(plan.get("schema") == "english-kws-dual-track-v7-independent-training-plan-v1"
-         and plan.get("enabled") is False
-         and plan.get("status") == "WAITING_FOR_VOXCPM_G3_SOURCE"
+         and type(plan.get("enabled")) is bool
          and plan.get("source_repository") == REPO
-         and plan.get("next_main_before") == "5902f1f8d4fdc8096a864eb5d814c253d6f58ff2"
-         and plan.get("source_plan_sha256") == "0" * 64,
-         "EXACT_DISABLED_VOXCPM_G3_PLAN")
+         and re.fullmatch(r"[0-9a-f]{40}", str(plan.get("next_main_before"))) is not None,
+         "VOXCPM_G3_PLAN_IDENTITY")
+    if ready:
+        need(plan.get("status") == "READY_FOR_MULTISOURCE_G3" and is_digest(plan.get("source_plan_sha256")),
+             "G3_POSITIVE_SOURCE_PLAN_BINDING")
+        release = plan.get("research_release")
+        need(isinstance(release, dict) and release.get("runtime_mode") in RUNTIME_VARIANTS
+             and is_digest(release.get("tts_binary_sha256")) and is_digest(release.get("confirmation_receipt_sha256"))
+             and is_digest(release.get("packet_files_sha256")) and isinstance(release.get("snapshots"), dict)
+             and set(release["snapshots"]) == set(admission.CANDIDATES)
+             and all(is_digest(value) for value in release["snapshots"].values())
+             and len(set(release["snapshots"].values())) == 2,
+             "G3_CONFIRMED_PACKET_AND_CANDIDATE_SNAPSHOT_PINS")
+    else:
+        need(plan.get("status") == "WAITING_FOR_VOXCPM_G3_SOURCE"
+             and plan.get("source_plan_sha256") == "0" * 64 and "research_release" not in plan,
+             "EXACT_DISABLED_VOXCPM_G3_PLAN")
     bundle = plan.get("source_bundle")
     need(isinstance(bundle, dict)
-         and bundle.get("status") == "NOT_BOUND"
+         and bundle.get("status") == ("BOUND" if ready else "NOT_BOUND")
          and bundle.get("required_source_schema") == "english-kws-dual-track-v7-voice-clone-corpus-v1"
          and bundle.get("required_source_rows") == 96
          and bundle.get("required_source_groups") == {"train": 6, "development": 2}
@@ -92,7 +124,9 @@ def load_plan():
               "commit": "e5b89534e379c79b923c9969b79c3858d140bedb",
               "license": "Apache-2.0",
           }
-          and bundle.get("converter") == {
+          and bundle.get("converter") == bundle["generator"]
+          and bundle.get("model_python") == {
+              "audio_vae_sha256": "cabe57717c94437ace644b8da7fa4db811a5bdacb437e341a875f890bf8308f9",
               "repository": "OpenBMB/VoxCPM",
               "commit": "300e4260b509066151d623dc9c0aa922cf82232b",
               "license": "Apache-2.0",
@@ -126,6 +160,11 @@ def load_plan():
          and bundle.get("training_allowed") is False
          and bundle.get("promotion_allowed") is False,
          "VOXCPM_G3_SOURCE_REQUIRED_BUT_NOT_BOUND")
+    if ready:
+        need(bundle.get("source_plan_sha256") == plan["source_plan_sha256"]
+             and isinstance(bundle.get("source_run"), dict)
+             and bundle.get("runtime_mode") == release["runtime_mode"]
+             and bundle.get("tts_binary_sha256") == release["tts_binary_sha256"], "G3_BOUND_SOURCE_RUN")
     model = plan["model"]
     need(model == {
         "family": "causal-fsmn-ctc-v1", "parameters": PARAMETERS,
@@ -178,7 +217,7 @@ def load_plan():
          and plan["independence"]["training_runs_per_candidate"] == 1
          and plan["execution"]["retries"] == 0
          and plan["execution"]["run_attempt"] == 1
-         and plan["execution"]["enabled"] is False
+         and plan["execution"]["enabled"] is ready
          and plan["execution"]["automatic_expansion"] is False
          and plan["promotion_allowed"] is False,
          "INDEPENDENT_NO_RETRY_NO_PROMOTION")
@@ -200,7 +239,7 @@ def verify_source_bundle_contract(bundle, corpus, plan):
     need(isinstance(bundle, dict) and bundle.get("status") == "BOUND",
          "VOXCPM_SOURCE_BUNDLE_MUST_BE_BOUND")
     for key in ("required_source_schema", "required_source_rows", "required_source_groups",
-                "required_observers", "required_source_cells", "generator", "converter",
+                "required_observers", "required_source_cells", "generator", "converter", "model_python",
                 "model", "donor_reference", "required_candidate_isolation",
                 "no_legacy_audio_or_labels", "calibration_locked_reference_bytes_opened",
                 "human_gold", "independent_human_speaker_identity_claimed",
@@ -229,11 +268,12 @@ def verify_source_bundle_contract(bundle, corpus, plan):
          and corpus.get("observers") == bundle["required_observers"]
          and corpus.get("generator") == bundle["generator"]
          and corpus.get("converter") == bundle["converter"]
+         and corpus.get("model_python") == bundle["model_python"]
          and corpus.get("model") == bundle["model"]
          and corpus.get("donor_reference") == bundle["donor_reference"],
          "VOXCPM_CORPUS_PROVENANCE_IDENTITY")
     source_plan_sha = corpus.get("source_plan_sha256")
-    need(isinstance(source_plan_sha, str) and re.fullmatch(r"[0-9a-f]{64}", source_plan_sha)
+    need(is_digest(source_plan_sha)
          and bundle.get("source_plan_sha256") == source_plan_sha,
          "VOXCPM_SOURCE_PLAN_SHA256_BINDING")
     run = corpus.get("run")
@@ -262,6 +302,7 @@ def verify_source_bundle_contract(bundle, corpus, plan):
     need(len(expected_cells) == 12 and len(set(expected_cells)) == 12,
          "VOXCPM_TWELVE_FIXED_SOURCE_CELLS")
     seen_ids, seen_pairs, seen_pcm, seen_wav = set(), set(), set(), set()
+    base_owners = {}
     for row in rows:
         row_id = row.get("id")
         group = group_by_id.get(row.get("source_group_id"))
@@ -274,6 +315,16 @@ def verify_source_bundle_contract(bundle, corpus, plan):
         need(pair not in seen_pairs, "VOXCPM_DUPLICATE_GROUP_CELL")
         seen_ids.add(row_id)
         seen_pairs.add(pair)
+        need(row.get("human_gold") is False and row.get("training_allowed") is False,
+             "VOXCPM_ROW_SYNTHETIC_FLAGS")
+        if row.get("generation_status") != "success":
+            need(all(row.get(key) is None for key in ("pcm_sha256", "wav_sha256", "pcm_samples")),
+                 "FAILED_ROW_HAS_USABLE_AUDIO")
+            continue
+        base = row.get("base_wav_sha256")
+        owner = (row["source_group_id"], row["cell_id"].split("-")[0] if row["cell_id"].startswith(("mero-", "vosen-")) else row["cell_id"])
+        need(is_digest(base) and base_owners.setdefault(base, owner) == owner,
+             "VOXCPM_RAW_GENERATION_IDENTITY_AND_GROUP_ISOLATION")
         for key, seen in (("pcm_sha256", seen_pcm), ("wav_sha256", seen_wav)):
             value = row.get(key)
             need(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
@@ -346,8 +397,7 @@ def read_pcm(row, snapshot):
              == (1, 2, 16000, "NONE", row["pcm_samples"]), "ORIGINAL_PCM16_WAV_GEOMETRY")
         decoded = stream.readframes(stream.getnframes())
     need(decoded == raw and sha(decoded) == row["pcm_sha256"], "ORIGINAL_PCM_WAV_IDENTITY")
-    need(row["pcm_samples"] >= 6400 and row["pcm_samples"] <= 28672,
-         "35_FRAME_CTC_MODEL_INPUT_GEOMETRY")
+    admission.verify_sample_count(row["pcm_samples"])
     return raw
 
 
@@ -462,12 +512,17 @@ def verify_training_snapshot(snapshot, candidate, plan):
          and source_run.get("repository") == REPO
          and str(source_run.get("run_id", "")).isdigit()
          and re.fullmatch(r"[0-9a-f]{40}", str(source_run.get("commit", ""))) is not None
-         and source_run.get("parent") == plan["next_main_before"]
+         and re.fullmatch(r"[0-9a-f]{40}", str(source_run.get("parent"))) is not None
          and source_run.get("attempt") == 1
-         and source_run.get("source_bundle_sha256") == plan["source_plan_sha256"]
          and manifest.get("source_plan_sha256") == plan["source_plan_sha256"]
          and snapshot_meta.get("source_plan_sha256") == plan["source_plan_sha256"],
          "TRAIN_DEV_SNAPSHOT_SOURCE_BUNDLE_IDENTITY")
+    if plan.get("enabled") is True:
+        release = plan["research_release"]
+        need(source_run == plan["source_bundle"]["source_run"]
+             and sha(snapshot_raw) == release["snapshots"][candidate]
+             and snapshot_meta["source_packet_files_manifest_sha256"] == release["packet_files_sha256"],
+             "TRAIN_DEV_REGISTERED_SOURCE_PACKET_AND_SNAPSHOT")
     candidate_plan = plan["candidates"][candidate]
     need(manifest.get("candidate_id") == candidate_plan["candidate_id"]
          and snapshot_meta.get("candidate_id") == candidate_plan["candidate_id"]
@@ -617,10 +672,27 @@ def pack_model(state, bank, mean, scale, candidate_id, np):
     return MAGIC + struct.pack("<II", 1, FLOAT_COUNT) + floats.tobytes()
 
 
-def run(snapshot, candidate, output, *, env=None, event=None):
+def verify_confirmation(path, release):
+    need(path is not None, "RESEARCH_CONFIRMATION_REQUIRED")
+    receipt = read_json(path)
+    need(sha(Path(path).read_bytes()) == release["confirmation_receipt_sha256"]
+         and receipt.get("schema") == "english-kws-v7-synthetic-confirmation-v1"
+         and receipt.get("synthetic_only") is True and receipt.get("observation_blindness_verified") is True
+         and receipt.get("runtime_mode") == release["runtime_mode"]
+         and receipt.get("tts_binary_sha256") == release["tts_binary_sha256"]
+         and receipt.get("contrast_diagnostic_passed") is True and receipt.get("native_observer_returns") == 48
+         and receipt.get("human_naturalness") == "NOT_EVALUATED"
+         and receipt.get("product_promotion_allowed") is False
+         and receipt.get("candidates") == {candidate: {"rows": 6, "three_asr_hits": 6, "phone_hits": 6,
+                                                        "source_groups": 2} for candidate in admission.CANDIDATES},
+         "CONFIRMED_NEW_SYNTHETIC_ONLY_BATCH_REQUIRED")
+
+
+def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None):
     plan = load_plan()
     need(candidate in ("VOSEN", "MERO"), "EXACT_CANDIDATE")
     identity = guard(plan, env=env, event=event)
+    verify_confirmation(confirmation, plan["research_release"])
     snapshot = Path(snapshot)
     output = Path(output)
     need(not output.exists() and output.parent.is_dir(), "NEW_ONE_SHOT_MODEL_OUTPUT")
@@ -871,11 +943,11 @@ def run(snapshot, candidate, output, *, env=None, event=None):
 def source_check():
     plan = load_plan()
     return {
-        "status": "WAITING_FOR_VOXCPM_G3_SOURCE",
-        "training_enabled": False,
-        "source_bundle_bound": False,
+        "status": plan["status"],
+        "training_enabled": plan["enabled"],
+        "source_bundle_bound": plan["source_bundle"]["status"] == "BOUND",
         "source_bundle_status": plan["source_bundle"]["status"],
-        "source_bundle_sha256": None,
+        "source_bundle_sha256": plan["source_plan_sha256"] if plan["enabled"] else None,
         "source_qualified_groups": plan["source_roles"],
         "candidates": sorted(plan["candidates"]),
         "optimizer_updates_per_candidate": plan["optimizer"]["updates_per_candidate"],
@@ -897,6 +969,7 @@ def main():
     parser.add_argument("--source-check", action="store_true")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--confirmation", type=Path, help="reviewed synthetic confirmation receipt")
     parser.add_argument("--candidate", choices=("VOSEN", "MERO"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -905,7 +978,7 @@ def main():
         print(json.dumps(source_check(), sort_keys=True))
     else:
         need(args.snapshot and args.candidate and args.output, "TRAIN_SNAPSHOT_CANDIDATE_OUTPUT_REQUIRED")
-        run(args.snapshot, args.candidate, args.output)
+        run(args.snapshot, args.candidate, args.output, confirmation=args.confirmation)
 
 
 if __name__ == "__main__":

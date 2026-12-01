@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "training"))
 
 import english_kws_dual_track_v7_silver as admission
+import english_kws_dual_track_v7_train as trainer
 
 
 def require(ok, reason):
@@ -56,14 +57,25 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
                 "G2_PACKET_FILE_UNIQUE_AND_SIZED")
         entries[name] = item
     required = {"CORPUS_MANIFEST.json", "MACHINE_EVIDENCE.json", "EXECUTION_PLAN.json"}
+    if "model_preparation_sha256" in corpus:
+        required.add("MODEL_PREPARATION.json")
     require(required <= set(entries) and "FILES.json" not in entries,
             "G2_PACKET_REQUIRED_FILES")
     evidence_by_id = {item["id"]: item for item in evidence.get("rows", [])}
     allowed = set(required)
+    raw_bases = {}
     for row in corpus.get("rows", []):
         if row.get("role") not in open_roles or row.get("generation_status") != "success":
             continue
         allowed.update((row["pcm_path"], row["wav_path"]))
+        if "MODEL_PREPARATION.json" in required:
+            base_id = admission.safe_relative(row.get("base_id"))
+            require("/" not in base_id, "SAFE_NATIVE_BASE_ID")
+            base_name = "bases/" + base_id + ".wav"
+            receipt_name = "bases/" + base_id + ".returned.json"
+            base_identity = (row["base_wav_sha256"], row["source_group_id"], row["role"], row["requested_text"])
+            require(raw_bases.setdefault(base_id, base_identity) == base_identity, "NATIVE_BASE_SOURCE_IDENTITY")
+            allowed.update((base_name, receipt_name))
         observation_row = evidence_by_id.get(row["id"])
         require(isinstance(observation_row, dict), "TRAIN_DEV_EVIDENCE_ROW")
         for item in observation_row.get("observations", []):
@@ -79,6 +91,18 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
         raw = admission.read_member(packet, name, item["sha256"], limit=4 * 1024 * 1024)
         require(len(raw) == item["bytes"], "TRAIN_DEV_PACKET_FILE_BYTE_COUNT")
         total_bytes += len(raw)
+    for base_id, (base_sha, group_id, role, requested_text) in raw_bases.items():
+        base = entries["bases/" + base_id + ".wav"]
+        receipt = read_json(packet / "bases" / (base_id + ".returned.json"))
+        verify_native_mode(receipt, corpus)
+        require(base["sha256"] == base_sha and receipt.get("base_id") == base_id
+                and receipt.get("donor_id") == group_id and receipt.get("donor_role") == role
+                and receipt.get("requested_text") == requested_text
+                and receipt.get("base_wav_sha256") == base_sha and receipt.get("base_wav_bytes") == base["bytes"]
+                and receipt.get("native_attempts") == 1 and receipt.get("native_returned") is True
+                and receipt.get("model_path_sha256") == corpus["model_gguf_sha256"]
+                and receipt.get("runtime_commit") == corpus["generator"]["commit"],
+                "NATIVE_BASE_RECEIPT_AND_BYTES")
     raw = inventory_path.read_bytes()
     return {
         "files_manifest_sha256": admission.sha(raw),
@@ -89,6 +113,54 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
         "calibration_files_opened": False,
         "locked_test_files_opened": False,
     }
+
+
+def verify_native_mode(receipt, corpus):
+    mode = corpus["runtime_mode"]
+    require(receipt.get("runtime_mode") == mode and receipt.get("tts_binary_sha256") == corpus["tts_binary_sha256"],
+            "NATIVE_TTS_BINARY_AND_MODE")
+    seed = receipt.get("seed")
+    line = receipt.get("native_decode_stderr_line")
+    if mode == "upstream-random-device":
+        require(seed is None and line is None, "UPSTREAM_RUNTIME_HAS_NO_SEED_RECEIPT")
+        return
+    require(type(seed) is int and 0 <= seed <= 0xffffffff and isinstance(line, str)
+            and line.startswith("V7_DECODE "), "ACTUAL_SEEDED_CLI_RECEIPT_REQUIRED")
+    actual = json.loads(line[len("V7_DECODE "):], object_pairs_hook=admission.unique_pairs)
+    require(type(actual.get("seed")) is int and actual["seed"] == seed
+            and all(type(actual.get(key)) is int for key in ("target_tokens", "generated_frames", "max_frames", "stop_step"))
+            and actual["target_tokens"] > 0 and 0 < actual["generated_frames"] <= actual["max_frames"]
+            and type(actual.get("reached_frame_limit")) is bool
+            and actual["reached_frame_limit"] == (actual["generated_frames"] == actual["max_frames"])
+            and actual.get("stop_ignored") is False, "ACTUAL_SEEDED_CLI_GENERATION_FACTS")
+
+
+def verify_model_preparation(packet, corpus, bundle):
+    """Verify the producer's preserved MODEL_PREPARATION.json against the source contract."""
+    raw = admission.read_member(packet, "MODEL_PREPARATION.json", corpus.get("model_preparation_sha256"))
+    prep = json.loads(raw, object_pairs_hook=admission.unique_pairs)
+    model = bundle["model"]
+    mode = bundle.get("runtime_mode")
+    require(isinstance(mode, str) and mode in trainer.RUNTIME_VARIANTS and corpus.get("runtime_mode") == mode
+            and prep.get("tts_binary_sha256") == bundle.get("tts_binary_sha256"),
+            "NATIVE_RESEARCH_RUNTIME_SELECTION")
+    expected = {
+        "runtime_mode": mode, "upstream_tts_source_sha256": trainer.UPSTREAM_TTS_SOURCE_SHA256,
+        **trainer.RUNTIME_VARIANTS[mode], "model_gguf_sha256": trainer.ORIGINAL_Q8_SHA256,
+        "model_repository": model["repository"], "model_revision": model["revision"],
+        "model_files_sha256": model["files"], "model_license": model["license"],
+        "quantization": model["quantization"], "training_allowed": False,
+        "model_python_repository": bundle["model_python"]["repository"],
+        "model_python_commit": bundle["model_python"]["commit"],
+        "model_python_audio_vae_sha256": bundle["model_python"]["audio_vae_sha256"],
+        "converter_script_sha256": "9be782fc1908f0d4a733005b2534f927ad1e02a0af97b5581a61cc6077a9e84c",
+    }
+    for prefix, pin in (("runtime", bundle["generator"]), ("converter", bundle["converter"])):
+        expected.update({prefix + "_" + key: pin[key] for key in ("repository", "commit", "license")})
+    require(all(prep.get(key) == value for key, value in expected.items()), "MODEL_PREPARATION_PIN_MISMATCH")
+    for key in ("model_gguf_sha256", "tts_binary_sha256"):
+        require(trainer.is_digest(prep.get(key)) and prep[key] == corpus.get(key), "GENERATED_WITH_BOUND_" + key)
+    return corpus["model_preparation_sha256"]
 
 
 def build_readiness(joined, packet_identity):
@@ -291,6 +363,18 @@ def run(packet, output, snapshots_output=None):
     corpus = read_json(packet / "CORPUS_MANIFEST.json")
     evidence = read_json(packet / "MACHINE_EVIDENCE.json")
     plan = read_json(packet / "EXECUTION_PLAN.json")
+    training_plan = trainer.load_plan()
+    bundle = plan.get("source_bundle")
+    source_contract = trainer.verify_source_bundle_contract(bundle, corpus, training_plan)
+    require(source_contract["source_plan_sha256"] == plan.get("source_plan_sha256"),
+            "G2_EXECUTION_PLAN_SOURCE_HASH")
+    source_contract["model_preparation_sha256"] = verify_model_preparation(packet, corpus, bundle)
+    source_contract["runtime_mode"] = corpus["runtime_mode"]
+    source_contract["tts_binary_sha256"] = corpus["tts_binary_sha256"]
+    if training_plan["enabled"]:
+        release = training_plan["research_release"]
+        require(all(source_contract[key] == release[key] for key in ("runtime_mode", "tts_binary_sha256")),
+                "REGISTERED_RUNTIME_SELECTION")
     open_roles = ("train", "development")
     packet_identity = verify_packet_inventory(packet, corpus, evidence, open_roles=open_roles)
     profile = read_json(ROOT / "configs/research/english-pronunciation-profile-20261115.json")
@@ -306,6 +390,7 @@ def run(packet, output, snapshots_output=None):
         name = "HEY_" + candidate + "_V7_MANIFEST.json"
         files.append(write_once(output / name, manifest))
     gate = build_readiness(joined, packet_identity)
+    gate["source_contract"] = source_contract
     files.append(write_once(output / "G3_READINESS.json", gate))
     snapshots = None
     if snapshots_output is not None and gate["data_admitted"]:
