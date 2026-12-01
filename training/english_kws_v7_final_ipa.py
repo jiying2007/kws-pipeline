@@ -9,7 +9,7 @@ import re
 
 
 REGISTRY_SHA256 = "949cf70e9d2ff67de74258bda934eb9f1c404915b2fa9059b65e156b5d93a6dd"
-SCORER_SHA256 = "9faeab082b04cdc2b4f0eed3173e38548898d4598d0cad4a1768e7d6de38dd46"
+SCORER_SHA256 = "4c72baa1d293de5b673b9383fca46efa62fe742dacb8bbda4f8570fd827f7b7f"
 NAMED = {"MERO", "MIRO", "NERO", "MEMO", "VOSEN", "BOSEN_S", "VOZEN", "BOSEN_Z"}
 TARGETS = {"MERO", "VOSEN"}
 PROVIDERS = ("qwen", "whisper", "parakeet", "phoneme")
