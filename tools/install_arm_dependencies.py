@@ -6,11 +6,15 @@ must retain permission to signal every APT/dpkg process in its process group.
 Only index refresh and download-only acquisition precede ONE no-download install.
 An interrupted/failed install is terminal; never retry a possibly partial dpkg.
 """
+from contextlib import contextmanager
 from dataclasses import dataclass
 import math
 import os
 from pathlib import Path
+import re
 import signal
+import stat
+import tempfile
 import subprocess
 import sys
 import time
@@ -156,7 +160,7 @@ def run_phase(command, phase, deadline, budget, cancelled, log):
     return code, fatal
 
 
-def install(*, apt=('/usr/bin/apt-get',), budget=None, output=None):
+def install(*, apt=('/usr/bin/apt-get',), budget=None, output=None, switch_mirrors=None):
     """The injectable command/budget are for offline tests; CLI has no overrides."""
     budget = budget or Budget()
     output = output or sys.stdout
@@ -188,14 +192,23 @@ def install(*, apt=('/usr/bin/apt-get',), budget=None, output=None):
 
     code = 125
     try:
+        # APT's mirror transport sees the complete original list and priorities
+        # for index acquisition, including the runner's regional Ubuntu archive.
         code, _ = phase('index', ['-o', 'APT::Update::Error-Mode=any', 'update'],
                         time.monotonic() + budget.index)
         if code == 0:
             download_deadline = min(deadline, time.monotonic() + budget.download)
             for attempt in (1, 2):
+                if attempt == 2 and switch_mirrors is not None:
+                    switch_mirrors()
+                    log('event=mirror_switch phase=download-2')
+                attempt_time = budget.attempt
+                if attempt == 1 and switch_mirrors is not None:
+                    # Leave the other advertised mirror enough time for the packages.
+                    attempt_time = min(attempt_time, budget.download / 2)
                 code, fatal = phase(f'download-{attempt}',
                                     ['--download-only', 'install', '-y', *PACKAGES],
-                                    min(download_deadline, time.monotonic() + budget.attempt))
+                                    min(download_deadline, time.monotonic() + attempt_time))
                 if code == 0 or fatal or cancelled[0]:
                     break
         if code == 0 and not cancelled[0]:
@@ -215,58 +228,92 @@ def install(*, apt=('/usr/bin/apt-get',), budget=None, output=None):
     return 125 if log_failed[0] else code
 
 
-def prefer_official_archive_mirror(path=Path('/etc/apt/apt-mirrors.txt')):
-    """Only reorder the ephemeral runner's signed Ubuntu mirror list.
-
-    Github-hosted runners can inherit very slow provider-specific EC2/Azure
-    mirrors. APT's no-progress timeout cannot detect a slow continuous trickle.
-    Remove only those two known hosts when the official archive fallback is
-    already advertised; never add an untrusted mirror or change signing keys.
-    """
-    if not path.exists():
-        return False
-    if path.is_symlink() or not path.is_file():
-        raise ValueError('not a regular Ubuntu mirror list')
-    raw = path.read_bytes()
-    if not raw or len(raw) > 4096:
-        raise ValueError('unexpected Ubuntu mirror list size')
+def archive_fallback(raw):
+    """Use Ubuntu's archive replica only for package transport after an authenticated index."""
     lines = raw.decode('ascii').splitlines(keepends=True)
-    def uri(line):
-        parts = line.split()
-        return parts[0].rstrip('/') if parts else ''
-    official = {'http://archive.ubuntu.com/ubuntu',
-                'https://archive.ubuntu.com/ubuntu'}
-    blocked = ('http://azure.archive.ubuntu.com/ubuntu',
-               'http://us-east-2.ec2.archive.ubuntu.com/ubuntu',
-               'http://us-west-2.ec2.archive.ubuntu.com/ubuntu')
-    if not any(uri(line) in official for line in lines):
-        return False
-    retained = [line for line in lines if uri(line) not in blocked]
-    if len(retained) == len(lines):
-        return False
-    if not retained or any(not line.strip() for line in retained):
-        raise ValueError('invalid retained Ubuntu mirror list')
-    updated = ''.join(retained).encode('ascii')
-    replacement = path.with_name(path.name + '.kws-official')
-    if replacement.exists() or replacement.is_symlink():
-        raise ValueError('existing mirror replacement path')
+    entries = [line.split() for line in lines]
+    archive = re.compile(r'https?://archive[.]ubuntu[.]com/ubuntu/?')
+    cloud = re.compile(r'(https?://)(azure|[a-z]{2}(?:-[a-z0-9]+)+-[0-9]+[.]ec2)[.]archive[.]ubuntu[.]com(/ubuntu/?)')
+    priority = re.compile(r'(?<!\S)priority:(\d+)(?=\s|$)')
+    if not any(parts and archive.fullmatch(parts[0]) for parts in entries):
+        return raw
+    scores = [int(match.group(1)) for line, parts in zip(lines, entries)
+              if parts and not cloud.fullmatch(parts[0]) for match in priority.finditer(line)]
+    last = max(scores, default=1) + 1
+    endpoints = {parts[0].rstrip('/') for parts in entries if parts}
+    updated = []
+    for line, parts in zip(lines, entries):
+        region = cloud.fullmatch(parts[0]) if parts else None
+        if region:
+            if region[2] != 'azure':
+                # Copy the regional entry's scheme, path, suites, and architecture
+                # selectors. APT already owns the authenticated index and verifies
+                # hashes from it for every fetched .deb, regardless of replica.
+                azure = region[1] + 'azure.archive.ubuntu.com' + region[3]
+                if azure.rstrip('/') not in endpoints:
+                    replica = line.replace(parts[0], azure, 1)
+                    updated.append(replica if replica.endswith('\n') else replica + '\n')
+            match = priority.search(line)
+            if match:
+                if int(match.group(1)) < last:
+                    line = priority.sub('priority:' + str(last), line)
+            else:
+                ending = line[len(line.rstrip('\r\n')):]
+                line = line.rstrip('\r\n') + ' priority:' + str(last) + ending
+        updated.append(line)
+    return ''.join(updated).encode('ascii')
+
+
+@contextmanager
+def runner_mirrors(path=Path('/etc/apt/apt-mirrors.txt')):
+    """Use the original APT configuration first. Restore it after any alternate attempt."""
+    if path.is_symlink():
+        raise ValueError('not a regular Ubuntu mirror list')
+    if not path.exists():
+        yield None
+        return
+    info = path.stat()
+    if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= 4096:
+        raise ValueError('unexpected Ubuntu mirror list')
+    original = path.read_bytes()
+    alternate = archive_fallback(original)
+    if alternate == original:
+        yield None
+        return
+    active = original
+
+    def switch():
+        nonlocal active
+        if path.is_symlink() or path.read_bytes() != active:
+            raise ValueError('runner mirror configuration changed concurrently')
+        replacement = alternate if active == original else original
+        fd, name = tempfile.mkstemp(prefix='.kws-apt-', dir=path.parent)
+        try:
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(replacement)
+                current = os.fstat(stream.fileno())
+                if (current.st_uid, current.st_gid) != (info.st_uid, info.st_gid):
+                    os.fchown(stream.fileno(), info.st_uid, info.st_gid)
+                os.fchmod(stream.fileno(), stat.S_IMODE(info.st_mode))
+            os.replace(name, path)
+            active = replacement
+        finally:
+            Path(name).unlink(missing_ok=True)
+
     try:
-        with replacement.open('xb') as out:
-            out.write(updated)
-        os.replace(replacement, path)
+        yield switch
     finally:
-        if replacement.exists() and not replacement.is_symlink():
-            replacement.unlink()
-    return True
+        if active != original:
+            switch()
 
 
 def main():
     if len(sys.argv) != 1 or not sys.platform.startswith('linux') or os.geteuid() != 0:
         print('Run without arguments under sudo on the ephemeral Linux CI runner.', file=sys.stderr)
         return 126
-    if prefer_official_archive_mirror():
-        print('ARM_APT event=mirror_select result=official_signed_ubuntu_archive', flush=True)
-    return install()
+    with runner_mirrors() as switch:
+        print('ARM_APT event=mirror_select result=original_runner_configuration', flush=True)
+        return install(switch_mirrors=switch)
 
 
 if __name__ == '__main__':

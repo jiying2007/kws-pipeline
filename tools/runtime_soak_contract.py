@@ -51,7 +51,7 @@ def validate_cpu_metrics(value: dict, label: str) -> dict:
     return result
 
 
-def validate_runtime_soak(value: dict) -> dict:
+def validate_runtime_soak(value: dict, *, require_temperature: bool = True) -> dict:
     if json_int(value.get("schema_version"), "runtime soak schema_version") != RUNTIME_SOAK_SCHEMA_VERSION:
         raise ValueError("runtime soak schema_version must be 3; legacy capacity-normalized evidence is unsupported")
     require_cpu_contract(value, "runtime soak")
@@ -91,7 +91,7 @@ def validate_runtime_soak(value: dict) -> dict:
             temp_values.append(finite(sample["temp_c"], f"{label}.temp_c", -273.15))
         previous_elapsed, previous_cpu = sample_elapsed, sample_cpu
     close_enough(previous_elapsed, elapsed, "runtime soak final sample elapsed_s", 1e-9, 1e-9)
-    if not rss_values or not temp_values:
+    if not rss_values or (require_temperature and not temp_values):
         raise ValueError("runtime soak must retain RSS, CPU, thread and thermal samples")
     cpu_seconds = previous_cpu - initial_cpu
     metrics = validate_cpu_metrics({**value, "cpu_percent": value.get("average_cpu_percent")}, "runtime soak")
@@ -103,7 +103,10 @@ def validate_runtime_soak(value: dict) -> dict:
     }
     for key, number in expected.items():
         close_enough(metrics[key], number, f"runtime soak {key}", 1e-9, 1e-9)
-    rss, temp = max(rss_values), max(temp_values)
+    rss, temp = max(rss_values), max(temp_values, default=None)
     close_enough(finite(value.get("max_rss_kib"), "runtime soak max_rss_kib", 0.0), rss, "runtime soak max_rss_kib", 1e-9, 1e-9)
-    close_enough(finite(value.get("max_temp_c"), "runtime soak max_temp_c", -273.15), temp, "runtime soak max_temp_c", 1e-9, 1e-9)
+    if temp is not None:
+        close_enough(finite(value.get("max_temp_c"), "runtime soak max_temp_c", -273.15), temp, "runtime soak max_temp_c", 1e-9, 1e-9)
+    elif value.get("max_temp_c") is not None:
+        raise ValueError("runtime soak maximum temperature has no measured samples")
     return {**metrics, "soak_hours": hours, "rss_kib": rss, "max_temp_c": temp}

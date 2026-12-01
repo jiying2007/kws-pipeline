@@ -1,0 +1,28 @@
+# V7 SSC305 room callback readback
+
+Run the reader on the acquisition bundle retained by the BSP and QA teams. Each run covers one hardware stratum, declared product load, frontend and firmware build. Freeze the design, both G5 binding digests, and the G0 budget before testing. Obtain the sealed `evidence.json` SHA-256 separately from the collector. Verify the physical collector and the capture origin through the project’s device custody process. The reader validates the supplied files and numeric gates. Its output includes the declared origin and always sets `shipping_approved` to `false`.
+
+```sh
+python3 -I -S -B research/english_kws_v7/score_device_callbacks.py \
+  --plan frozen-room-plan.json --plan-sha256 "$PLAN_SHA256" \
+  --bundle recorded-device-bundle --evidence-sha256 "$CAPTURE_SHA256" \
+  --output new-room-readback.json
+```
+
+The command writes a new report and returns 0 if at least one candidate meets its numeric gates. Consult `candidates_meeting_numeric_gates` to identify eligible candidates. Exit 1 retains the per-candidate report when neither candidate meets its numeric gates or both lack G0 evidence. Exit 2 identifies invalid or incomplete evidence. `tests/test_english_kws_v7_device_callbacks.py` contains a complete executable example using synthetic clock values and PCM.
+
+## Artifacts and clocks
+
+| File | Required content |
+| --- | --- |
+| Frozen plan | `ssc305-v7-room-plan-v1`, hardware setup with `soc=SSC305`, candidate binding digests, G0 budget digest when available, four bearings, 192 planned case IDs. Each case fixes its word, 1/3/5 m distance, bearing, stationary/walking/turning/docking state, repeat 1/2, room, mother SHA-256, background dB and device-playback state. |
+| Bundle index | `ssc305-v7-callback-evidence-v1`, frozen plan digest, actual setup, `origin` (`physical-device` or `synthetic-test-fixture`), runs keyed by `MERO` and `VOSEN`. Each run carries its `startup_status` return from `en_v7_device_start` (0 required), the loaded pack and binding hashes plus references to the binary G5 binding, trial journal and available resources. File references contain a bundle-relative `path` and lowercase `sha256`. |
+| Trial journal | One JSON line per acquisition and candidate, including `case_id`, observed conditions, `mother_sha256`, `loaded_binding_sha256`, dual-microphone and AFE WAV references, alignment method (`gpio` or `loopback`), `clock_id`, `start_ns`, `source_end_ns`, `stop_ns`, and `callbacks`. Each callback records the real monotonic `callback_ns`, clock ID, keyword ID and zero-based ordered `sequence`. Retain empty lists for no callback. |
+| G0 resource budget | `ssc305-v7-g0-budget-v1`, `bsp_owner`, exact setup, `measurement_contract_id=process-cpu-one-core-v1`, `max_cpu_percent`, `max_peak_rss_kib`, `max_block_ns`, and `min_soak_hours` in `limits`. |
+| Resource session | Interlinked original runtime-soak and realtime block journals. The soak uses the repository’s schema-3 one-core process CPU and sampled peak RSS. The raw soak and blocks record the same `session_id`. Each JSONL block has its zero-based `sequence`, actual `samples`, `processing_ns`, `dropped_samples` and `resets`. The period is computed from the actual frame count and registered product sample rate. |
+
+Keep one target utterance per captured trial and include every callback from the full acquisition. Preserve at least 100 ms before and 750 ms after the measured source word end. Collect playback boundaries, source word-end edge and actual callback on the same synchronized monotonic clock. Firmware feature-frame times and decoder trigger sample indices cannot supply this timestamp. Both candidate runs replay the identical recorded dual-mic PCM and identical 16 kHz mono AFE PCM for each case. Distance or room changes require distinct dual-mic captures.
+
+The reader applies the existing one-to-one matcher to the word-end window from −100 through +750 ms, including both boundaries. Multiple eligible callbacks yield one match, with minimum absolute distance to word end. Signed latency is measured on matched target trials. P50/P95/P99 use the repository’s linear rank `(n−1)p`. If all targets miss, the percentiles are `null`.
+
+`early` counts callbacks before the end, including those inside the tolerance. `too_early` and `late` count calls outside the window. `duplicates` counts additional callbacks within the window. `wrong_word_callbacks` counts all activations during the other phrase, with a separate `wrong_word_in_window` count. Error counts may overlap. Each candidate needs at least 29 of 32 valid targets and P95 at most 500 ms at **both 3 m and 5 m**. The 1 m cells stay visible. Resource gates verify the budget, minimum wall and audio-soak durations, and zero drops, resets and block-deadline violations.

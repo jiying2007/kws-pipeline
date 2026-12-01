@@ -6,6 +6,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import wave
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +60,7 @@ class Replay(unittest.TestCase):
     def invoke(self, name):
         data = json.dumps(self.req).encode()
         result = replay.run(self.req, sha(data), self.plan, "VOSEN", self.pack, self.manifest, self.runner,
-                            self.wav, self.dir / name)
+                            self.wav, self.dir / name, raw_request=data)
         self.assertEqual(result, json.loads((self.dir / name / "returned.json").read_bytes()))
         return result
 
@@ -94,6 +95,59 @@ class Replay(unittest.TestCase):
         self.req["runner_sha256"] = sha(b"wrong")
         with self.assertRaisesRegex(ValueError, "executable identity"):
             self.invoke("bad-runner")
+
+    def test_assembly_recomputes_actual_files_for_both_packs(self):
+        # Restrict only the experimental factorial to three rows in this transport test.
+        # The statistical contract tests separately exercise 192/1152 phrases plus 20/40 hours.
+        doc = json.loads(self.manifest.read_bytes())
+        models = {"VOSEN": (self.pack, self.manifest, doc)}
+        for name in ["MERO"]:
+            current = dict(doc, candidate=name, candidate_id="hey-mero-v7")
+            pack = self.dir / "second.kwv7"
+            pack.write_bytes(fixtures.analytic_pack(2.))
+            current["pack_sha256"] = replay.file_sha(pack)
+            mfile = self.dir / "second.json"
+            mfile.write_text(json.dumps(current))
+            models[name] = pack, mfile, current
+        plan = dict(stage="calibration", grid=self.req["parameters"],
+                    packs={k: m[2]["pack_sha256"] for k, m in models.items()})
+        negative = bytes(1024 * 2)
+        nfile = self.dir / "silence.pcm"
+        nfile.write_bytes(negative)
+        sessions = {"silence": dict(mother_sha256=sha(negative), samples=1024)}
+        audio = {"tone": dict(generation="returned", pcm_sha256=sha(self.raw), samples=8192,
+                             word_end_sample=2400, acoustic_id="VOSEN", phoneme_receipt_sha256=sha(b"fixture")),
+                 "unavailable": dict(generation="failed")}
+        rows = {k: {} for k in audio}
+        index = dict(stage=plan["stage"], packs=plan["packs"], design_sha256=replay.metrics.digest(plan),
+                     runner_sha256=replay.file_sha(self.runner), trials={})
+        with patch.object(replay.metrics, "cells", return_value=(rows,sessions)):
+            for name, (pack, manifest, model) in models.items():
+                assignments = {"unavailable": None}
+                for ident, data, file in [("tone", self.raw, self.wav), ("silence", negative, nfile)]:
+                    request = dict(self.req, trial_id=ident, samples=len(data)//2, pcm_sha256=sha(data),
+                                   format="wav" if ident=="tone" else "s16le-16k-mono",
+                                   pack_sha256=model["pack_sha256"], model_manifest_sha256=replay.file_sha(manifest),
+                                   design_sha256=index["design_sha256"])
+                    pin = replay.metrics.digest(request)
+                    folder = self.dir / (name + ident)
+                    replay.run(request, pin, plan, name, pack, manifest, self.runner, file, folder)
+                    assignments[ident] = dict(directory=folder.name, returned_sha256=replay.file_sha(folder/"returned.json"),
+                                             request_sha256=pin)
+                index["trials"][name] = assignments
+            generated = replay.assemble(plan, audio, index, self.dir)
+            for name in models:
+                self.assertEqual(generated["replays"][name][0]["phrases"], {"tone":[2432,6432],"unavailable":None})
+                self.assertEqual(generated["replays"][name][1]["sessions"], {"silence":0})
+            bound = self.dir / "MEROtone/working-point.binding"
+            original = bound.read_bytes()
+            bound.write_bytes(original[::-1])
+            with self.assertRaisesRegex(ValueError, "candidate binding"):
+                replay.assemble(plan, audio, index, self.dir)
+            bound.write_bytes(original)
+            (self.dir / "MEROtone/native-events.tsv").write_text("")
+            with self.assertRaisesRegex(ValueError, "artifact hash"):
+                replay.assemble(plan, audio, index, self.dir)
 
     def test_nonfinite_and_truncated_logits(self):
         f = self.dir / "short.f32"
