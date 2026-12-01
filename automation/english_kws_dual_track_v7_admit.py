@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "training"))
 import english_kws_dual_track_v7_silver as admission
 import english_kws_dual_track_v7_train as trainer
 import english_kws_v7_final_ipa as ipa
+import english_kws_v7_b58 as b58
 
 
 def require(ok, reason):
@@ -382,12 +383,32 @@ def build_training_snapshots(packet, output, joined, packet_identity):
     return result
 
 
-def run(packet, output, snapshots_output=None, *, registration_sha256=None):
+def run(packet, output, snapshots_output=None, *, registration_sha256=None, b58_inputs=None,
+        producer_repo=None, blind_result_commit=None, blind_result_sha256=None, verify_g1=None):
     packet_input = Path(packet)
     require(packet_input.is_dir() and not packet_input.is_symlink(), "IMMUTABLE_G2_PACKET_DIRECTORY")
     packet = packet_input.resolve()
     output = Path(output)
     require(not output.exists() and output.parent.is_dir(), "NEW_ADMISSION_OUTPUT_DIRECTORY")
+    plan_path = packet / "EXECUTION_PLAN.json"
+    requested = plan_path.is_file() and read_json(plan_path).get("final_ipa", {})
+    selected = isinstance(requested, dict) and requested.get("protocol_sha256") == b58.IDENTITY["protocol_sha256"]
+    if registration_sha256 == b58.REGISTRATION or selected:
+        require(verify_g1 in (None, "calibration", "blind"), "B58_G1_ROLE")
+        require(verify_g1 is None or snapshots_output is None, "B58_DIAGNOSTIC_HAS_NO_TRAINING_SNAPSHOTS")
+        receipt = b58.replay(inputs=b58_inputs, producer_repo=producer_repo, registration_sha256=registration_sha256,
+                             result_commit=blind_result_commit, result_sha256=blind_result_sha256,
+                             calibration_only=verify_g1 == "calibration")
+        if verify_g1 is not None:
+            output.mkdir(mode=0o700)
+            write_once(output / "G1_READBACK.json", receipt)
+            print(json.dumps(receipt, sort_keys=True))
+            return receipt
+        require(receipt["batches"]["scorer_blind"]["passed"], "B58_REGISTERED_G1_BLIND_FAILED")
+        require(plan_path.is_file() and selected, "B58_DOWNSTREAM_FORMAL_PLAN_REQUIRED")
+    else:
+        require(all(value is None for value in (b58_inputs, producer_repo, blind_result_commit,
+                                                 blind_result_sha256, verify_g1)), "B58_INDEPENDENT_SOURCE_PIN_REQUIRED")
     corpus = read_json(packet / "CORPUS_MANIFEST.json")
     evidence = read_json(packet / "FINAL_IPA_EVIDENCE.json")
     gates = {role: read_json(packet / "gates" / (role + ".json")) for role in ipa.GATES}
@@ -467,9 +488,16 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--snapshots-output", type=Path)
     parser.add_argument("--registration-sha256", required=True,
-                        help="independently reviewed canonical SHA256 of EXECUTION_PLAN.final_ipa")
+                        help="reviewed v1 registration digest or B58 producer source-registration byte hash")
+    parser.add_argument("--b58-inputs", type=Path, help="operator-selected JSON with both raw G1 runs and three history inputs")
+    parser.add_argument("--producer-repo", type=Path, help="kws-data Git object database containing the published study")
+    parser.add_argument("--blind-result-commit", help="independently verified public B58 blind-result commit")
+    parser.add_argument("--blind-result-sha256", help="independently verified raw hash of the public B58 blind result")
+    parser.add_argument("--verify-g1", choices=["calibration", "blind"], help="write a diagnostic readback only")
     args = parser.parse_args()
-    run(args.packet, args.output, args.snapshots_output, registration_sha256=args.registration_sha256)
+    run(args.packet, args.output, args.snapshots_output, registration_sha256=args.registration_sha256,
+        b58_inputs=args.b58_inputs, producer_repo=args.producer_repo, blind_result_commit=args.blind_result_commit,
+        blind_result_sha256=args.blind_result_sha256, verify_g1=args.verify_g1)
 
 
 if __name__ == "__main__":
