@@ -1,0 +1,72 @@
+{
+  "parakeet": {
+    "decode_config": {
+      "device": "cpu",
+      "prompt": null,
+      "streaming": false,
+      "threads": 4,
+      "timeout_seconds": 180,
+      "warmup": false
+    },
+    "model_family": "parakeet-tdt",
+    "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+    "model_revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+    "model_sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+    "recognizer_id": "parakeet"
+  },
+  "phoneme": {
+    "decode_config": {
+      "decoder": "ctc-greedy",
+      "device": "cpu",
+      "phonemizer_used": false,
+      "special_tokens_removed": true,
+      "target_input": null,
+      "weights_only": true
+    },
+    "model_family": "wav2vec2-xlsr",
+    "model_id": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+    "model_revision": "2c733782da5604684829819a5eb744c193fe9398",
+    "model_sha256": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
+    "recognizer_id": "phoneme"
+  },
+  "qwen": {
+    "decode_config": {
+      "attention": "sdpa",
+      "batch_size": 1,
+      "context": "",
+      "device": "cpu",
+      "dtype": "float32",
+      "language": "English",
+      "max_new_tokens": 128
+    },
+    "model_family": "qwen3-asr",
+    "model_id": "Qwen/Qwen3-ASR-0.6B",
+    "model_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "model_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea",
+    "recognizer_id": "qwen"
+  },
+  "whisper": {
+    "decode_config": {
+      "beam_size": null,
+      "best_of": null,
+      "decoder": "ONE_PADDED_WINDOW_GREEDY_DECODE",
+      "device": "cpu",
+      "fp16": false,
+      "input_padding": "RIGHT_ZERO_PAD_WAVEFORM_TO_480000_BEFORE_LOG_MEL",
+      "input_sample_rate": 16000,
+      "input_trimming": false,
+      "language": "en",
+      "maximum_input_seconds": 30,
+      "prefix": null,
+      "prompt": null,
+      "task": "transcribe",
+      "temperature": 0.0,
+      "without_timestamps": true
+    },
+    "model_family": "whisper",
+    "model_id": "openai/whisper-small",
+    "model_revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+    "model_sha256": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794",
+    "recognizer_id": "whisper"
+  }
+}

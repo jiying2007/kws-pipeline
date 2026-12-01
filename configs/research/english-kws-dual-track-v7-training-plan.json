@@ -213,9 +213,15 @@
       "morning"
     ],
     "converter": {
+      "repository": "bluryar/VoxCPM.cpp",
+      "commit": "e5b89534e379c79b923c9969b79c3858d140bedb",
+      "license": "Apache-2.0"
+    },
+    "model_python": {
       "repository": "OpenBMB/VoxCPM",
       "commit": "300e4260b509066151d623dc9c0aa922cf82232b",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "audio_vae_sha256": "cabe57717c94437ace644b8da7fa4db811a5bdacb437e341a875f890bf8308f9"
     }
   }
 }

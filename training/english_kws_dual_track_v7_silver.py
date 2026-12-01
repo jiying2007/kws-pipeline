@@ -29,16 +29,11 @@ CELL_KEYS = ("cell_id", "requested_text", "requested_class", "pronunciation_hypo
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_REL = re.compile(r"[A-Za-z0-9_./-]+\Z")
 
-MODEL_PINS = {
-    "qwen": ("qwen3-asr", "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea",
-             "6ef4ab0c3a329ac618980f42a00ebff601c08a768b8f341256b85ffaffb3bca1"),
-    "whisper": ("whisper", "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794",
-                "439b51d2e7e5f7ce4ade748a87c3d3e6d5b6b66d2acaec893bfc3bf673af04a7"),
-    "parakeet": ("parakeet-tdt", "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
-                 "c83bcf97f4c3f718264df1ecac8f013a276bdf7024f3ed39b255f85ad4bb9b6d"),
-    "phoneme": ("wav2vec2-xlsr", "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
-                "2b37c89e02afc6b44b8109a9ae38303eca75411564f53b3d61d86985de5af441"),
-}
+# The original decoder settings are retained so drift is observable.
+OBSERVER_PINS_PATH = Path(__file__).resolve().parents[1] / "configs/research/english-kws-v7-voxcpm-observers.json"
+OBSERVER_PINS = json.loads(OBSERVER_PINS_PATH.read_bytes())
+MIN_SAMPLES = 6400
+MAX_SAMPLES = 28672
 
 EXPECTED_CELLS = {
     "vosen-slow": ("Hey Vosen.", 1, "target", "heɪ vˈoʊsən", 1.08, {"VOSEN": 1, "MERO": 0}),
@@ -70,7 +65,8 @@ PHONE_PATTERNS = {
 }
 ORDINARY_TEXTS = {"hello there", "good morning"}
 RULES = {
-    "rule_id": "english-kws-dual-track-v7-candidate-relative-v1",
+    "rule_id": "english-kws-dual-track-v7-candidate-relative-v2",
+    "contrast_negative_phone_support": "normalized-phone-sequence-equals-registered-cell-v1",
     "normalization": "unicode-nfkc-casefold-punctuation-to-space-v1",
     "aliases": ALIASES,
     "excluded_transcript_spellings": sorted(EXCLUDED_TRANSCRIPTS),
@@ -82,11 +78,12 @@ RULES = {
     "cross_trigger_requires_other_phone_match": True,
     "negative_requires_explicit_expected_transcript_and_no_wake_phone": True,
     "unknown_is_background": False,
-    "positive_min_samples": 6400,
-    "positive_max_samples": 28672,
+    "input_min_samples": MIN_SAMPLES,
+    "input_max_samples": MAX_SAMPLES,
     "minimum_positive_rows_per_group": 2,
     "minimum_negative_rows_per_group": 4,
     "minimum_balanced_groups": {"train": 6, "development": 2},
+    "minimum_distinct_positive_base_wavs_per_group": 2,
     "tiers": {"silver": 1.0, "weak": 0.5},
     "locked_test_never_optimizer_or_mining": True,
 }
@@ -173,18 +170,21 @@ def verify_pcm(row, root):
         decoded = stream.readframes(samples)
     require(decoded == pcm and sha(decoded) == row["pcm_sha256"], "WAV_PCM_BYTE_IDENTITY")
     require(row["sample_rate"] == 16000 and row["channels"] == 1, "PCM_DECLARED_GEOMETRY")
-    if row["kind"] == "target":
-        require(6400 <= samples <= 28672, "MODEL_INPUT_GEOMETRY")
+    verify_sample_count(samples)
     return pcm
 
 
+def verify_sample_count(samples):
+    require(type(samples) is int and MIN_SAMPLES <= samples <= MAX_SAMPLES, "MODEL_INPUT_GEOMETRY")
+
+
 def observer_identity(provider):
-    family, model_sha, decode_sha = MODEL_PINS[provider]
+    pin = OBSERVER_PINS[provider]
     return {
         "recognizer_id": provider,
-        "model_family": family,
-        "model_sha256": model_sha,
-        "decode_config_sha256": decode_sha,
+        "model_family": pin["model_family"],
+        "model_sha256": pin["model_sha256"],
+        "decode_config_sha256": sha(canonical(pin["decode_config"])),
     }
 
 
@@ -266,7 +266,12 @@ def decide_candidate(row, candidate, texts, phones):
     exact_votes = sum(text == expected for text in normalized)
     if exact_votes < 2:
         return "unknown", None, "NEGATIVE_NOT_EXPLICITLY_RECOGNIZED", None
-    if row["kind"] not in ("contrast-negative", "ordinary-negative"):
+    if row["kind"] == "contrast-negative":
+        cell = EXPECTED_CELLS.get(row["cell_id"])
+        if not cell or cell[2] != "contrast-negative" or normalized_phones(phones) != normalized_phones([cell[3]]):
+            return "unknown", None, "CONTRAST_PHONE_SEQUENCE_NOT_SUPPORTED", None
+        return ("silver" if exact_votes == 3 else "weak"), 0, "EXPLICIT_CONTRAST_TRANSCRIPT_AND_PHONE", row["cell_id"]
+    if row["kind"] != "ordinary-negative":
         return "unknown", None, "UNREGISTERED_NEGATIVE_KIND", None
     return ("silver" if exact_votes == 3 else "weak"), 0, "EXPLICIT_NEGATIVE_TRANSCRIPT_AND_NO_WAKE_PHONE", None
 
@@ -301,14 +306,14 @@ def _validate_corpus(corpus, evidence, plan):
             and corpus.get("preflight_sha256"), "V7_RECIPE_AND_PREFLIGHT_BINDING")
     rows = corpus.get("rows", [])
     observations = evidence.get("rows", [])
-    require(len(rows) == 96 and len(observations) == 96, "COMPLETE_144_ROW_DENOMINATOR")
+    require(len(rows) == 96 and len(observations) == 96, "COMPLETE_96_ROW_DENOMINATOR")
     statuses = [row.get("generation_status") for row in rows]
     allowed_statuses = {"success", "FAILED_NO_RETRY", "UNKNOWN_AFTER_START_NO_RETRY",
                         "POSITIVE_GEOMETRY_QUARANTINED", "MODEL_INPUT_GEOMETRY_QUARANTINED", "DUPLICATE_PCM_QUARANTINED",
                         "NOT_STARTED"}
     require(corpus.get("declared_count") == 96 and all(status in allowed_statuses for status in statuses)
             and corpus.get("valid_count") == statuses.count("success"),
-            "144_ROW_TERMINAL_STATUS_AND_VALID_COUNT")
+            "96_ROW_TERMINAL_STATUS_AND_VALID_COUNT")
     require(len({row.get("id") for row in rows}) == 96
             and {row.get("id") for row in rows} == {row.get("id") for row in observations},
             "SOURCE_OBSERVER_ROSTER_IDENTITY")
@@ -370,6 +375,7 @@ def build_admission(corpus, evidence, root, *, profile, plan, open_roles=ROLES):
                 **{key: row[key] for key in ("cell_id", "requested_text", "requested_class", "kind",
                                               "length_scale", "raw_phonemes", "pronunciation_hypothesis")},
                 "request_sha256": row["request_sha256"],
+                "base_wav_sha256": row.get("base_wav_sha256"),
                 "pcm_path": row["pcm_path"],
                 "wav_path": row["wav_path"],
                 "candidate_id": "hey-vosen-v7" if candidate == "VOSEN" else "hey-mero-v7",
@@ -473,12 +479,16 @@ def build_admission(corpus, evidence, root, *, profile, plan, open_roles=ROLES):
                 "locked_test_sealed": False,
             })
         supported = defaultdict(lambda: Counter())
+        positive_bases = defaultdict(set)
         for item in decisions:
             if item["tier"] in ("silver", "weak"):
-                supported[item["source_group_id"]][str(item["research_class"])] += 1
+                group = item["source_group_id"]
+                supported[group][str(item["research_class"])] += 1
+                if item["research_class"] == 1 and item.get("base_wav_sha256"):
+                    positive_bases[group].add(item["base_wav_sha256"])
         balanced = set()
         for group_id, counts in supported.items():
-            if counts["1"] >= 2 and counts["0"] >= 4:
+            if counts["1"] >= 2 and counts["0"] >= 4 and len(positive_bases[group_id]) >= 2:
                 balanced.add(group_id)
         balanced_counts = Counter(groups[group_id]["role"] for group_id in balanced)
         snapshot = all(balanced_counts[role] >= plan["source_role_counts"][role]
