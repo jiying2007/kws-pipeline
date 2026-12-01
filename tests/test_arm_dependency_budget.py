@@ -28,7 +28,8 @@ log = root / 'calls.jsonl'
 old = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
 attempt = sum(row['kind'] == kind for row in old)
 with log.open('a') as out:
-    out.write(json.dumps(dict(kind=kind, args=args, pid=os.getpid())) + '\n')
+    mirror = root / 'mirrors.txt'
+    out.write(json.dumps(dict(kind=kind, args=args, pid=os.getpid(), mirrors=mirror.read_text() if mirror.exists() else None)) + '\n')
 plan = json.loads((root / 'plan.json').read_text())
 actions = plan.get(kind, ['ok'])
 action = actions[min(attempt, len(actions) - 1)]
@@ -162,30 +163,50 @@ class InstallEvidenceTests(unittest.TestCase):
 
 
 class MirrorPriorityTests(unittest.TestCase):
-    def test_official_signed_archive_fallback_selected_without_apt_or_network(self):
-        helper=load_helper()
+    def test_region_from_real_failure_gets_same_suite_and_transport_for_package_fetch(self):
+        archive = 'https://archive.ubuntu.com/ubuntu/ priority:2\n'
+        for region in ('us-east-1','eu-west-3','ap-southeast-2','ca-central-1'):
+            old = f'http://{region}.ec2.archive.ubuntu.com/ubuntu/ priority:1 suite:noble-updates architecture:amd64\n'
+            output = load_helper().archive_fallback((old + archive).encode()).decode()
+            self.assertEqual(output, old.replace(region + '.ec2','azure') + old.replace('priority:1','priority:3') + archive)
+        for host in ('us-east-1.ec2.archive.ubuntu.com.attacker.invalid','ubuntu.invalid'):
+            entry = f'http://{host}/ubuntu/ priority:1\n'
+            self.assertEqual(load_helper().archive_fallback((entry + archive).encode()), (entry + archive).encode())
+
+    def test_original_first_with_all_signed_mirrors_and_selectors_restored_after_failure(self):
+        helper = load_helper()
         with tempfile.TemporaryDirectory(prefix='apt-mirror-test-') as folder:
-            mirror=Path(folder)/'apt-mirrors.txt'
-            slow='http://us-east-2.ec2.archive.ubuntu.com/ubuntu/ priority:1\n'
-            official='https://archive.ubuntu.com/ubuntu/ priority:2\n'
-            security='https://security.ubuntu.com/ubuntu/ priority:3\n'
-            mirror.write_text(slow+official+security)
-            self.assertTrue(helper.prefer_official_archive_mirror(mirror))
-            self.assertEqual(mirror.read_text(),official+security)
-            self.assertFalse(helper.prefer_official_archive_mirror(mirror))
-            self.assertFalse((Path(folder)/'apt-mirrors.txt.kws-official').exists())
-    def test_missing_fallback_is_not_silently_replaced_or_trusted(self):
-        helper=load_helper()
+            mirror = Path(folder)/'apt-mirrors.txt'
+            cloud = 'http://us-east-2.ec2.archive.ubuntu.com/ubuntu/ priority:1 suite:noble\n'
+            official = 'https://archive.ubuntu.com/ubuntu/ priority:2\n'
+            security = 'https://security.ubuntu.com/ubuntu/ priority:3\n'
+            old = cloud + official + security
+            mirror.write_text(old); mirror.chmod(0o640)
+            with self.assertRaisesRegex(RuntimeError, 'fixture interrupt'):
+                with helper.runner_mirrors(mirror) as switch:
+                    self.assertEqual(mirror.read_text(), old)
+                    switch()
+                    self.assertEqual(mirror.read_text(), cloud.replace('us-east-2.ec2', 'azure') + old.replace('priority:1', 'priority:4'))
+                    self.assertEqual(mirror.stat().st_mode & 0o777, 0o640)
+                    raise RuntimeError('fixture interrupt')
+            self.assertEqual(mirror.read_text(), old)
+            self.assertEqual(mirror.stat().st_mode & 0o777, 0o640)
+            self.assertEqual(list(Path(folder).iterdir()), [mirror])
+
+    def test_missing_alternate_or_unexpected_file_is_not_substituted(self):
+        helper = load_helper()
         with tempfile.TemporaryDirectory(prefix='apt-mirror-test-') as folder:
-            mirror=Path(folder)/'apt-mirrors.txt'
-            old='http://us-east-2.ec2.archive.ubuntu.com/ubuntu/ priority:1\n'
-            mirror.write_text(old)
-            self.assertFalse(helper.prefer_official_archive_mirror(mirror))
-            self.assertEqual(mirror.read_text(),old)
-            link=Path(folder)/'link'
-            link.symlink_to(mirror)
+            mirror = Path(folder)/'apt-mirrors.txt'
+            for old in ('https://azure.archive.ubuntu.com/ubuntu/ priority:1\n',
+                        'https://archive.ubuntu.com/ubuntu/ priority:1\n',
+                        'https://archive.ubuntu.com/ubuntu/ priority:1\nhttps://azure.archive.ubuntu.com/ubuntu/ priority:9\n'):
+                mirror.write_text(old)
+                with helper.runner_mirrors(mirror) as switch:
+                    self.assertIsNone(switch)
+                self.assertEqual(mirror.read_text(),old)
+            link = Path(folder)/'link'; link.symlink_to(mirror)
             with self.assertRaises(ValueError):
-                helper.prefer_official_archive_mirror(link)
+                with helper.runner_mirrors(link): pass
 
 class FakeAPTTests(unittest.TestCase):
     @classmethod
@@ -247,6 +268,29 @@ class FakeAPTTests(unittest.TestCase):
         for row in self.calls()[1:]:
             self.assertEqual(row['args'][-3:], PACKAGES)
         self.assertIn('result=success', self.output.getvalue())
+
+    def test_regional_index_first_and_signed_alternate_only_on_download_failure(self):
+        mirror = self.root/'mirrors.txt'
+        old = ('http://azure.archive.ubuntu.com/ubuntu/ priority:1\n'
+               'https://archive.ubuntu.com/ubuntu/ priority:2\n')
+        mirror.write_text(old)
+        (self.root/'plan.json').write_text(json.dumps({'download':['fail:100','ok']}))
+        with self.arm.runner_mirrors(mirror) as switch:
+            code=self.arm.install(apt=self.command,budget=self.budget,output=self.output,switch_mirrors=switch)
+        self.assertEqual(code,0)
+        self.assertEqual(self.kinds(),['index','download','download','install'])
+        alt=old.replace('priority:1','priority:3')
+        self.assertEqual([r['mirrors'] for r in self.calls()],[old,old,alt,alt])
+        self.assertEqual(mirror.read_text(),old)
+        for row in self.calls(): self.assertIn('APT::Get::AllowUnauthenticated=false',row['args'])
+        self.assertIn('--no-download',self.calls()[-1]['args'])
+
+    def test_failed_index_still_blocks_download_install_and_mirror_switch(self):
+        (self.root/'plan.json').write_text(json.dumps({'index':['fail:100']}))
+        def forbidden_switch(): self.fail('unauthenticated or missing index must be terminal')
+        code=self.arm.install(apt=self.command,budget=self.budget,output=self.output,switch_mirrors=forbidden_switch)
+        self.assertEqual(code,100)
+        self.assertEqual(self.kinds(),['index'])
 
     def test_download_failure_then_success_retries_only_download(self):
         code, _ = self.run_plan({'download': ['fail:100', 'ok']})
