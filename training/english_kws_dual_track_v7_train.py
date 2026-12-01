@@ -33,6 +33,15 @@ MAGIC = b"KWSV7C01"
 FLOAT_COUNT = 54236
 PARAMETERS = 43876
 GAIN_LEVELS = (0.75, 1.0, 1.25)
+ORIGINAL_Q8_SHA256 = "2e88e1f863fb8ca88bc47fae9ac2fa948a61161df243c91684234880b03865be"
+UPSTREAM_TTS_SOURCE_SHA256 = "41aa6c776c7744866da4f4ef81b0e14fecc31386a851509ef52e6658f12ac589"
+RUNTIME_VARIANTS = {
+    "upstream-random-device": {"patch_sha256": None, "effective_tts_source_sha256": UPSTREAM_TTS_SOURCE_SHA256},
+    "research-uint32-seed": {
+        "patch_sha256": "b94a381228b2da32a436ef69deb645436c882e15b1976451b3e2841a69e1e6f5",
+        "effective_tts_source_sha256": "ae2d87d255b87162656252006171b81158be943ca8c1b657255bdca94cfafa5f",
+    },
+}
 
 
 def need(ok, reason):
@@ -92,7 +101,8 @@ def validate_training_plan(plan):
         need(plan.get("status") == "READY_FOR_MULTISOURCE_G3" and is_digest(plan.get("source_plan_sha256")),
              "G3_POSITIVE_SOURCE_PLAN_BINDING")
         release = plan.get("research_release")
-        need(isinstance(release, dict) and is_digest(release.get("confirmation_receipt_sha256"))
+        need(isinstance(release, dict) and release.get("runtime_mode") in RUNTIME_VARIANTS
+             and is_digest(release.get("tts_binary_sha256")) and is_digest(release.get("confirmation_receipt_sha256"))
              and is_digest(release.get("packet_files_sha256")) and isinstance(release.get("snapshots"), dict)
              and set(release["snapshots"]) == set(admission.CANDIDATES)
              and all(is_digest(value) for value in release["snapshots"].values())
@@ -152,7 +162,9 @@ def validate_training_plan(plan):
          "VOXCPM_G3_SOURCE_REQUIRED_BUT_NOT_BOUND")
     if ready:
         need(bundle.get("source_plan_sha256") == plan["source_plan_sha256"]
-             and isinstance(bundle.get("source_run"), dict), "G3_BOUND_SOURCE_RUN")
+             and isinstance(bundle.get("source_run"), dict)
+             and bundle.get("runtime_mode") == release["runtime_mode"]
+             and bundle.get("tts_binary_sha256") == release["tts_binary_sha256"], "G3_BOUND_SOURCE_RUN")
     model = plan["model"]
     need(model == {
         "family": "causal-fsmn-ctc-v1", "parameters": PARAMETERS,
@@ -666,6 +678,8 @@ def verify_confirmation(path, release):
     need(sha(Path(path).read_bytes()) == release["confirmation_receipt_sha256"]
          and receipt.get("schema") == "english-kws-v7-synthetic-confirmation-v1"
          and receipt.get("synthetic_only") is True and receipt.get("observation_blindness_verified") is True
+         and receipt.get("runtime_mode") == release["runtime_mode"]
+         and receipt.get("tts_binary_sha256") == release["tts_binary_sha256"]
          and receipt.get("contrast_diagnostic_passed") is True and receipt.get("native_observer_returns") == 48
          and receipt.get("human_naturalness") == "NOT_EVALUATED"
          and receipt.get("product_promotion_allowed") is False

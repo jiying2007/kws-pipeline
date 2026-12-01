@@ -300,7 +300,9 @@ class V7AdmissionTests(unittest.TestCase):
             bundle = copy.deepcopy(train_plan["source_bundle"])
             run = {"repository": v7trainer.REPO, "run_id": "100", "commit": "3" * 40,
                    "parent": "2" * 40, "attempt": 1}
-            bundle.update(status="BOUND", source_run=run, source_plan_sha256=self.plan["source_plan_sha256"])
+            mode = "research-uint32-seed"
+            bundle.update(status="BOUND", source_run=run, source_plan_sha256=self.plan["source_plan_sha256"],
+                          runtime_mode=mode, tts_binary_sha256="5" * 64)
             self.plan["source_bundle"] = bundle
             model = bundle["model"]
             prep = {"model_repository": model["repository"], "model_revision": model["revision"],
@@ -310,7 +312,9 @@ class V7AdmissionTests(unittest.TestCase):
                     "model_python_commit": bundle["model_python"]["commit"],
                     "model_python_audio_vae_sha256": bundle["model_python"]["audio_vae_sha256"],
                     "converter_script_sha256": "9be782fc1908f0d4a733005b2534f927ad1e02a0af97b5581a61cc6077a9e84c",
-                    "model_gguf_sha256": "4" * 64, "tts_binary_sha256": "5" * 64}
+                    "model_gguf_sha256": v7trainer.ORIGINAL_Q8_SHA256, "tts_binary_sha256": bundle["tts_binary_sha256"],
+                    "runtime_mode":mode, "upstream_tts_source_sha256":v7trainer.UPSTREAM_TTS_SOURCE_SHA256,
+                    **v7trainer.RUNTIME_VARIANTS[mode]}
             for prefix, key in (("runtime", "generator"), ("converter", "converter")):
                 prep.update({prefix + "_" + k: bundle[key][k] for k in ("repository", "commit", "license")})
             prep_raw = v7.canonical(prep)
@@ -322,7 +326,7 @@ class V7AdmissionTests(unittest.TestCase):
                 calibration_locked_reference_bytes_opened=False, run=run, candidate_ids=self.plan["candidate_ids"],
                 observers=self.plan["observer_providers"], source_plan_sha256=self.plan["source_plan_sha256"],
                 model_preparation_sha256=v7.sha(prep_raw), model_gguf_sha256=prep["model_gguf_sha256"],
-                tts_binary_sha256=prep["tts_binary_sha256"])
+                tts_binary_sha256=prep["tts_binary_sha256"], runtime_mode=mode)
             (packet / "bases").mkdir()
             for row in self.corpus["rows"]:
                 base_id = row["id"]
@@ -333,6 +337,9 @@ class V7AdmissionTests(unittest.TestCase):
                           "requested_text": row["requested_text"], "base_wav_sha256": v7.sha(wav),
                           "base_wav_bytes": len(wav), "native_attempts": 1, "native_returned": True,
                           "model_path_sha256": prep["model_gguf_sha256"], "runtime_commit": bundle["generator"]["commit"]}
+                native.update(runtime_mode=mode, tts_binary_sha256=bundle["tts_binary_sha256"], seed=700,
+                              native_decode_stderr_line='V7_DECODE {"seed":700,"target_tokens":7,"max_frames":80,'
+                              '"generated_frames":17,"stop_step":16,"reached_frame_limit":false,"stop_ignored":false}')
                 (packet / "bases" / (base_id + ".returned.json")).write_bytes(v7.canonical(native))
             for name, value in (("CORPUS_MANIFEST", self.corpus), ("EXECUTION_PLAN", self.plan),
                                 ("MACHINE_EVIDENCE", self.evidence)):
@@ -353,10 +360,12 @@ class V7AdmissionTests(unittest.TestCase):
             receipt = {"schema":"english-kws-v7-synthetic-confirmation-v1", "synthetic_only":True,
                        "observation_blindness_verified":True, "contrast_diagnostic_passed":True,
                        "native_observer_returns":48, "human_naturalness":"NOT_EVALUATED",
+                       "runtime_mode":mode, "tts_binary_sha256":bundle["tts_binary_sha256"],
                        "product_promotion_allowed":False, "candidates":{k: {"rows":6,"three_asr_hits":6,
                        "phone_hits":6,"source_groups":2} for k in v7.CANDIDATES}}
             confirmation.write_bytes(v7.canonical(receipt))
-            release = {"confirmation_receipt_sha256":v7.sha(confirmation.read_bytes()),
+            release = {"runtime_mode":mode, "tts_binary_sha256":bundle["tts_binary_sha256"],
+                       "confirmation_receipt_sha256":v7.sha(confirmation.read_bytes()),
                        "packet_files_sha256":gate["packet_files_manifest_sha256"],
                        "snapshots":{k:v7.sha((root/"snapshots"/k/"SNAPSHOT.json").read_bytes())
                                     for k in v7.CANDIDATES}}
@@ -381,6 +390,15 @@ class V7AdmissionTests(unittest.TestCase):
             confirmation.write_bytes(v7.canonical(receipt))
             with self.assertRaisesRegex(ValueError, "CONFIRMED_NEW_SYNTHETIC_ONLY_BATCH_REQUIRED"):
                 v7trainer.verify_confirmation(confirmation, release)
+            native["seed"] = 701
+            with self.assertRaisesRegex(ValueError, "ACTUAL_SEEDED_CLI_GENERATION_FACTS"):
+                v7cli.verify_native_mode(native, self.corpus)
+            native["runtime_mode"] = "upstream-random-device"
+            original = dict(self.corpus, runtime_mode="upstream-random-device")
+            with self.assertRaisesRegex(ValueError, "UPSTREAM_RUNTIME_HAS_NO_SEED_RECEIPT"):
+                v7cli.verify_native_mode(native, original)
+            native.update(seed=None, native_decode_stderr_line=None)
+            v7cli.verify_native_mode(native, original)
             self.corpus["converter"] = self.corpus["model_python"]
             (packet / "CORPUS_MANIFEST.json").write_bytes(v7.canonical(self.corpus))
             with self.assertRaisesRegex(ValueError, "CORPUS_PROVENANCE_IDENTITY"):
