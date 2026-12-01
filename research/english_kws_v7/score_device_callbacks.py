@@ -404,6 +404,15 @@ def score(plan_path, plan_pin, root, index_pin):
             "distance_m": metrics,
             "performance_passed": performance,
             "resources": resource,
+            "resource_status": (
+                "missing_g0_budget"
+                if budget is None
+                else "missing_device_resource_trace"
+                if resource is None
+                else "passed"
+                if resource["passed"]
+                else "failed"
+            ),
             "numeric_gate_passed": performance
             and resource is not None
             and resource["passed"],
@@ -419,6 +428,9 @@ def score(plan_path, plan_pin, root, index_pin):
         "candidate_replays": 384,
         "room_scope": sorted({r["room"] for r in cases.values()}),
         "candidates": results,
+        "candidates_meeting_numeric_gates": sorted(
+            word for word in WORDS if results[word]["numeric_gate_passed"]
+        ),
         "shipping_approved": False,
     }
 
@@ -434,9 +446,7 @@ def main():
     with args.output.open("x", encoding="utf-8") as f:
         json.dump(result, f, sort_keys=True, indent=2, allow_nan=False)
         f.write("\n")
-    return (
-        0 if all(r["numeric_gate_passed"] for r in result["candidates"].values()) else 1
-    )
+    return 0 if result["candidates_meeting_numeric_gates"] else 1
 
 
 if __name__ == "__main__":

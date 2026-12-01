@@ -370,7 +370,9 @@ class DeviceCallbacks(unittest.TestCase):
             res["runs"][word]["resources"]["blocks"] = dict(
                 lines(root, "violations.jsonl", blk), session_id=session
             )
-            z = evaluate(res)["candidates"][word]["resources"]
+            mixed = evaluate(res)
+            self.assertEqual(mixed["candidates_meeting_numeric_gates"], ["VOSEN"])
+            z = mixed["candidates"][word]["resources"]
             self.assertFalse(z["passed"])
             self.assertEqual(z["metrics"]["deadline_violations"], 1)
             self.assertFalse(z["checks"]["soak"])

@@ -9,7 +9,7 @@ python3 -I -S -B research/english_kws_v7/score_device_callbacks.py \
   --output new-room-readback.json
 ```
 
-The command writes a new report and returns 0 if both candidates meet their numeric gates. Exit 1 retains the per-candidate report for measured failures or missing G0 evidence. Exit 2 identifies invalid or incomplete evidence. `tests/test_english_kws_v7_device_callbacks.py` contains a complete executable example using synthetic clock values and PCM.
+The command writes a new report and returns 0 if at least one candidate meets its numeric gates. Consult `candidates_meeting_numeric_gates` to identify eligible candidates. Exit 1 retains the per-candidate report when neither candidate meets its numeric gates or both lack G0 evidence. Exit 2 identifies invalid or incomplete evidence. `tests/test_english_kws_v7_device_callbacks.py` contains a complete executable example using synthetic clock values and PCM.
 
 ## Artifacts and clocks
 
