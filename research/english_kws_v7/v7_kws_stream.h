@@ -56,7 +56,9 @@ typedef struct {
 /* Exactly one little-endian payload with 8-byte magic "KWSV7C01",
  * uint32 version 1, uint32 float count EN_V7_KWS_FLOATS, then model
  * state_dict weights (source order), Mel257x40, train mean40, train scale40.
- * SHA-256 provenance is verified by the packer / orchestration.
+ * Low-level parser for numerical diagnostics. For device startup use
+ * en_v7_device_start in v7_device_binding.h to verify the pinned pack,
+ * active firmware/frontend identity, and frozen decoder settings.
  * This loader also rejects malformed sizes, nonfinite weights and scale<=0.
  * Caller must allocate model storage (e.g. static, not on small stack).
  */

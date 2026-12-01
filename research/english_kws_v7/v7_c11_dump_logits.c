@@ -1,4 +1,4 @@
-#include "v7_kws_stream.h"
+#include "v7_device_binding.h"
 
 #include <errno.h>
 #include <inttypes.h>
@@ -92,8 +92,26 @@ int main(int argc, char **argv)
     dump_context context;
     int status = 1;
 
+    uint8_t *binding = NULL;
+    size_t binding_bytes = 0u;
+    en_v7_device_identity device = {0};
+    int frozen = argc > 1 && strcmp(argv[1], "--frozen") == 0;
+    if (frozen) {
+        if (argc != 10 && argc != 11) {
+            fprintf(stderr, "usage: %s --frozen BINDING PIN_SHA256 ACTIVE_FRONTEND_SHA256 "
+                    "ACTIVE_FIRMWARE_SHA256 PACK PCM16 ID LOGITS [EVENTS]\n", argv[0]);
+            return 2;
+        }
+        if (read_all(argv[2], &binding, &binding_bytes) != 0) return 2;
+        device.binding_sha256 = argv[3];
+        device.frontend_sha256 = argv[4];
+        device.firmware_sha256 = argv[5];
+        argc -= 5;
+        argv += 5;
+    }
     if ((argc != 5 && argc != 6) || (strcmp(argv[3], "1") != 0 && strcmp(argv[3], "2") != 0)) {
         fprintf(stderr, "usage: %s PACK PCM16 CANDIDATE_ID LOGITS_F32 [EVENTS_TSV]\n", argv[0]);
+        free(binding);
         return 2;
     }
     candidate_id = (uint32_t)(argv[3][0] - '0');
@@ -122,14 +140,20 @@ int main(int argc, char **argv)
         pcm[offset] = (int16_t)signed_value;
     }
 
-    if (en_v7_kws_model_load(model, pack_bytes, pack_length, candidate_id) != EN_V7_KWS_OK ||
-        model->candidate_id != candidate_id) {
-        fprintf(stderr, "model load failed\n");
-        goto done;
-    }
-    if (en_v7_kws_stream_init(stream, model, UINT64_MAX / 2u, 0u) != EN_V7_KWS_OK) {
-        fprintf(stderr, "stream init failed\n");
-        goto done;
+    if (frozen) {
+        device.keyword_id = candidate_id;
+        if (en_v7_device_start(stream, model, pack_bytes, pack_length, binding, binding_bytes,
+                               &device) != EN_V7_KWS_OK) {
+            fprintf(stderr, "frozen device binding rejected\n");
+            goto done;
+        }
+    } else {
+        /* TRAIN/DEV numerical parity diagnostic. Device replay uses --frozen. */
+        if (en_v7_kws_model_load(model, pack_bytes, pack_length, candidate_id) != EN_V7_KWS_OK ||
+            en_v7_kws_stream_init(stream, model, UINT64_MAX / 2u, 0u) != EN_V7_KWS_OK) {
+            fprintf(stderr, "diagnostic load failed\n");
+            goto done;
+        }
     }
     output = fopen(argv[4], "wb");
     if (output == NULL) {
@@ -164,6 +188,7 @@ int main(int argc, char **argv)
     status = 0;
 
 done:
+    free(binding);
     if (events != NULL && fclose(events) != 0) status = 1;
     if (output != NULL && fclose(output) != 0) status = 1;
     free(stream);
