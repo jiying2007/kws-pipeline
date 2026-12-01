@@ -1,6 +1,7 @@
 #include "v7_kws_stream.h"
 
 #include <errno.h>
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,6 +9,7 @@
 
 typedef struct {
     FILE *output;
+    FILE *events;
     uint64_t frames;
     int failed;
 } dump_context;
@@ -58,11 +60,18 @@ static void on_frame(void *user, const float logits[4], uint64_t frame_index,
                      uint64_t available_after_sample, const en_v7_ctc_event *event)
 {
     dump_context *context = (dump_context *)user;
-    (void)frame_index;
-    (void)available_after_sample;
-    (void)event;
+    if (event->available_after_sample != available_after_sample) {
+        context->failed = 1;
+        return;
+    }
     if (context->failed) return;
     if (fwrite(logits, sizeof(float), 4u, context->output) != 4u) {
+        context->failed = 1;
+        return;
+    }
+    if (context->events != NULL && event->detected &&
+        fprintf(context->events, "%" PRIu32 "\t%" PRIu64 "\t%" PRIu64 "\n",
+                event->keyword_id, frame_index, event->available_after_sample) < 0) {
         context->failed = 1;
         return;
     }
@@ -79,11 +88,12 @@ int main(int argc, char **argv)
     en_v7_kws_model *model = NULL;
     en_v7_kws_stream *stream = NULL;
     FILE *output = NULL;
+    FILE *events = NULL;
     dump_context context;
     int status = 1;
 
-    if (argc != 5 || (strcmp(argv[3], "1") != 0 && strcmp(argv[3], "2") != 0)) {
-        fprintf(stderr, "usage: %s PACK PCM16 CANDIDATE_ID LOGITS_F32\n", argv[0]);
+    if ((argc != 5 && argc != 6) || (strcmp(argv[3], "1") != 0 && strcmp(argv[3], "2") != 0)) {
+        fprintf(stderr, "usage: %s PACK PCM16 CANDIDATE_ID LOGITS_F32 [EVENTS_TSV]\n", argv[0]);
         return 2;
     }
     candidate_id = (uint32_t)(argv[3][0] - '0');
@@ -126,6 +136,14 @@ int main(int argc, char **argv)
         fprintf(stderr, "cannot create logits output: %s\n", strerror(errno));
         goto done;
     }
+    if (argc == 6) {
+        events = fopen(argv[5], "wb");
+        if (events == NULL) {
+            fprintf(stderr, "cannot create event output: %s\n", strerror(errno));
+            goto done;
+        }
+    }
+    context.events = events;
     context.output = output;
     context.frames = 0u;
     context.failed = 0;
@@ -146,6 +164,7 @@ int main(int argc, char **argv)
     status = 0;
 
 done:
+    if (events != NULL && fclose(events) != 0) status = 1;
     if (output != NULL && fclose(output) != 0) status = 1;
     free(stream);
     free(model);
