@@ -79,7 +79,14 @@ class V7AdmissionTests(unittest.TestCase):
         cls.corpus, cls.evidence = cls.make_packet()
         identity = {k: cls.evidence[k] for k in ipa.IDENTITY}
         cls.gates = {role: gate_fixture(role, size, identity) for role, size in ipa.GATES.items()}
-        cls.plan["final_ipa"] = dict(identity, formal_batch_id=cls.evidence["batch_id"],
+        role_pins = {}
+        for role, (mothers, rows) in ipa.NATIVE_SIZES.items():
+            packet = cls.evidence if role == "formal96" else cls.gates[role]
+            role_pins[role] = {key: ipa.digest([role, key]) for key in ipa.NATIVE_DIGESTS}
+            packet["native_acquisition"] = dict(role_pins[role], schema="voxcpm-native-binding-v1",
+                                                role=role, batch_id=packet["batch_id"], gguf_sha256="e" * 64,
+                                                mothers=mothers, rows=rows)
+        cls.plan["final_ipa"] = dict(identity, formal_batch_id=cls.evidence["batch_id"], native_acquisition=role_pins,
                                      formal_evidence_sha256=ipa.digest(cls.evidence),
                                      model_gguf_sha256="e" * 64, source_lineage_sha256=ipa.digest(cls.groups),
                                      gates={k: ipa.digest(v) for k, v in cls.gates.items()})
@@ -209,6 +216,28 @@ class V7AdmissionTests(unittest.TestCase):
         self.plan["final_ipa"]["formal_evidence_sha256"] = ipa.digest(self.evidence)
         with self.assertRaisesRegex(ValueError, "NATIVE_ROSTER_SEAL"):
             v7.build_admission(self.corpus, self.evidence, self.root, profile=PROFILE, plan=self.plan, gates=self.gates)
+
+    def test_missing_or_rebound_native_batch_rejected_even_after_rehashing(self):
+        for role in ipa.NATIVE_SIZES:
+            for field, value in ((None, None), ("mothers", True), ("rows", 0), ("role", "diagnostic"),
+                                 ("gguf_sha256", "9" * 64), ("plan_sha256", "8" * 64), ("seal_sha256", "7" * 64)):
+                with self.subTest(role=role, field=field):
+                    gates = copy.deepcopy(self.gates)
+                    formal = copy.deepcopy(self.evidence)
+                    packet = formal if role == "formal96" else gates[role]
+                    if field is None:
+                        del packet["native_acquisition"]
+                    else:
+                        packet["native_acquisition"][field] = value
+                    registration = copy.deepcopy(self.plan["final_ipa"])
+                    if role == "formal96":
+                        registration["formal_evidence_sha256"] = ipa.digest(formal)
+                        with self.assertRaisesRegex(ValueError, "FINAL_IPA_NATIVE_ACQUISITION"):
+                            ipa.verify_formal(formal, self.corpus["rows"], registration)
+                    else:
+                        registration["gates"][role] = ipa.digest(packet)
+                        with self.assertRaisesRegex(ValueError, "FINAL_IPA_NATIVE_ACQUISITION"):
+                            ipa.verify_gates(gates, registration)
 
     def test_incomplete_or_wrong_gate_rejected_even_with_consistent_digest(self):
         for mutate in (lambda r: r.update(receipt_count=48), lambda r: r.update(role="formal96"),

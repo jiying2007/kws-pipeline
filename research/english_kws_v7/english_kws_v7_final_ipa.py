@@ -15,6 +15,9 @@ TARGETS = {"MERO", "VOSEN"}
 PROVIDERS = ("qwen", "whisper", "parakeet", "phoneme")
 GATES = {"scorer_blind": 144, "voxcpm_targets": 8, "voxcpm_nears": 22,
          "voxcpm_confirmation": 32}
+NATIVE_SIZES = {"voxcpm_targets": (8, 8), "voxcpm_nears": (22, 22),
+                "voxcpm_confirmation": (32, 32), "formal96": (80, 96)}
+NATIVE_DIGESTS = ("plan_sha256", "seal_sha256")
 IDENTITY = ("protocol_sha256", "scorer_sha256", "thresholds_sha256")
 OPEN_PHRASES = {"hello": "HELLO_THERE", "morning": "GOOD_MORNING"}
 
@@ -35,7 +38,7 @@ def is_digest(value):
 
 
 def pins(registration):
-    keys = {*IDENTITY, "gates", "formal_batch_id", "formal_evidence_sha256", "model_gguf_sha256", "source_lineage_sha256"}
+    keys = {*IDENTITY, "gates", "native_acquisition", "formal_batch_id", "formal_evidence_sha256", "model_gguf_sha256", "source_lineage_sha256"}
     require(isinstance(registration, dict) and set(registration) == keys
             and registration["protocol_sha256"] == REGISTRY_SHA256
             and registration["scorer_sha256"] == SCORER_SHA256
@@ -43,11 +46,30 @@ def pins(registration):
             and isinstance(registration["formal_batch_id"], str) and registration["formal_batch_id"]
             and isinstance(registration["gates"], dict) and set(registration["gates"]) == set(GATES)
             and all(is_digest(v) for v in registration["gates"].values()), "FINAL_IPA_REGISTERED_PINS")
+    native = registration["native_acquisition"]
+    require(isinstance(native, dict) and set(native) == set(NATIVE_SIZES), "FINAL_IPA_NATIVE_ROLE_PINS")
+    for role, pair in native.items():
+        require(isinstance(pair, dict) and set(pair) == set(NATIVE_DIGESTS)
+                and all(is_digest(pair[k]) for k in NATIVE_DIGESTS), "FINAL_IPA_NATIVE_PINS:" + role)
+    for key in NATIVE_DIGESTS:
+        require(len({pair[key] for pair in native.values()}) == len(native), "FINAL_IPA_REUSED_NATIVE_BATCH")
     return registration
 
 
 def integer(value, minimum, maximum):
     return type(value) is int and minimum <= value <= maximum
+
+
+def verify_native_acquisition(packet, registration):
+    role = packet["role"]
+    binding = packet.get("native_acquisition")
+    mothers, rows = NATIVE_SIZES[role]
+    require(isinstance(binding, dict) and binding.get("schema") == "voxcpm-native-binding-v1"
+            and binding.get("role") == role and binding.get("batch_id") == packet["batch_id"]
+            and binding.get("gguf_sha256") == registration["model_gguf_sha256"]
+            and integer(binding.get("mothers"), mothers, mothers) and integer(binding.get("rows"), rows, rows)
+            and all(binding.get(k) == registration["native_acquisition"][role][k] for k in NATIVE_DIGESTS),
+            "FINAL_IPA_NATIVE_ACQUISITION:" + role)
 
 
 def verify_gates(gates, registration):
@@ -64,6 +86,8 @@ def verify_gates(gates, registration):
                 and is_digest(gate.get("design_sha256")) and gate.get("passed") is True
                 and integer(gate.get("planned_rows"), size, size)
                 and integer(gate.get("receipt_count"), 4 * size, 4 * size), "FINAL_IPA_GATE_BINDING:" + role)
+        if role in NATIVE_SIZES:
+            verify_native_acquisition(gate, registration)
         batch_ids.add(gate["batch_id"])
         counts = gate["counts"]
         if role in ("voxcpm_targets", "voxcpm_nears"):
@@ -103,6 +127,7 @@ def verify_formal(evidence, rows, registration):
             and evidence.get("schema") == "kws-final-ipa-evidence-v1" and evidence.get("role") == "formal96"
             and evidence.get("batch_id") == registration["formal_batch_id"]
             and all(evidence.get(k) == registration[k] for k in IDENTITY), "FINAL_IPA_FORMAL_BATCH")
+    verify_native_acquisition(evidence, registration)
     observed = evidence.get("rows")
     require(isinstance(observed, list) and len(observed) == len(rows) == 96
             and digest(observed) == evidence.get("rows_sha256"), "FINAL_IPA_FORMAL_ROWS_DIGEST")
