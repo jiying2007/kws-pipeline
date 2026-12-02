@@ -342,6 +342,10 @@ class DeviceCallbacks(unittest.TestCase):
             r = evaluate(absent)
             self.assertTrue(r["candidates"]["MERO"]["performance_passed"])
             self.assertFalse(r["candidates"]["MERO"]["numeric_gate_passed"])
+            shared = copy.deepcopy(index)
+            shared["runs"]["VOSEN"]["resources"] = shared["runs"]["MERO"]["resources"]
+            with self.assertRaisesRegex(ValueError, "resource session reused"):
+                evaluate(shared)
             other_soc = copy.deepcopy(plan)
             other_soc["setup"]["soc"] = "unrelated-device"
             with self.assertRaisesRegex(ValueError, "SSC305"):

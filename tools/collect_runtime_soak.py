@@ -90,6 +90,7 @@ def main() -> int:
     parser.add_argument("--hours", required=True, type=float)
     parser.add_argument("--output", required=True, type=pathlib.Path)
     parser.add_argument("--sample-seconds", type=float, default=60.0)
+    parser.add_argument("--session-id", help="join this soak and the child's realtime block journal")
     parser.add_argument(
         "--command",
         required=True,
@@ -101,10 +102,15 @@ def main() -> int:
         raise ValueError("hours and sample-seconds must be > 0")
     if not args.command:
         parser.error("--command requires a child executable")
+    if args.session_id is not None and not args.session_id.strip():
+        parser.error("--session-id must contain a non-whitespace character")
 
     capacity_cpus = online_cpu_count()
+    child_env = None
+    if args.session_id is not None:
+        child_env = dict(os.environ, KWS_SOAK_SESSION_ID=args.session_id)
     started = time.monotonic()
-    process = subprocess.Popen(args.command)
+    process = subprocess.Popen(args.command, env=child_env)
     initial_cpu = process_cpu_seconds(process.pid)
     samples: list[dict] = []
     completed_requested_duration = False
@@ -187,6 +193,8 @@ def main() -> int:
         "average_cpu_percent": average_cpu_percent,
         "max_temp_c": max(temp_values) if temp_values else None,
     }
+    if args.session_id is not None:
+        result["session_id"] = args.session_id
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n",
