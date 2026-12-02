@@ -21,6 +21,7 @@ import english_kws_dual_track_v7_train as trainer
 import english_kws_v7_final_ipa as ipa
 import english_kws_v7_b58 as b58
 import english_kws_v7_composite as composite
+import english_kws_v7_seventh as seventh
 
 
 def require(ok, reason):
@@ -384,7 +385,7 @@ def build_training_snapshots(packet, output, joined, packet_identity):
     return result
 
 
-def run(packet, output, snapshots_output=None, *, registration_sha256=None, b58_inputs=None, sixth_inputs=None, native_runtime=None,
+def run(packet, output, snapshots_output=None, *, registration_sha256=None, b58_inputs=None, sixth_inputs=None, seventh_inputs=None, native_runtime=None,
         producer_repo=None, blind_result_commit=None, blind_result_sha256=None, verify_g1=None):
     packet_input = Path(packet)
     require(packet_input.is_dir() and not packet_input.is_symlink(), "IMMUTABLE_G2_PACKET_DIRECTORY")
@@ -396,32 +397,40 @@ def run(packet, output, snapshots_output=None, *, registration_sha256=None, b58_
     protocol = requested.get("protocol_sha256") if isinstance(requested, dict) else None
     b58_selected = registration_sha256 == b58.REGISTRATION or protocol == b58.IDENTITY["protocol_sha256"]
     sixth_selected = registration_sha256 == composite.REGISTRATION or protocol == composite.PROTOCOL
-    require(not (b58_selected and sixth_selected), "CONFLICTING_REGISTERED_G1_PROTOCOLS")
-    if b58_selected or sixth_selected:
-        prefix = "B58" if b58_selected else "SIXTH"
+    seventh_selected = registration_sha256 == seventh.REGISTRATION or protocol == seventh.PROTOCOL
+    require(sum((b58_selected, sixth_selected, seventh_selected)) <= 1, "CONFLICTING_REGISTERED_G1_PROTOCOLS")
+    if b58_selected or sixth_selected or seventh_selected:
+        prefix = "B58" if b58_selected else "SIXTH" if sixth_selected else "SEVENTH"
         require(verify_g1 in (None, "calibration", "blind"), prefix + "_G1_ROLE")
         require(verify_g1 is None or snapshots_output is None, prefix + "_DIAGNOSTIC_HAS_NO_TRAINING_SNAPSHOTS")
         args = dict(producer_repo=producer_repo, registration_sha256=registration_sha256,
                     result_commit=blind_result_commit, result_sha256=blind_result_sha256,
                     calibration_only=verify_g1 == "calibration")
         if b58_selected:
-            require(sixth_inputs is None and native_runtime is None, "B58_UNEXPECTED_SIXTH_INPUTS")
+            require(sixth_inputs is None and seventh_inputs is None and native_runtime is None, "B58_UNEXPECTED_SIXTH_INPUTS")
             receipt = b58.replay(inputs=b58_inputs, **args)
-        else:
-            require(b58_inputs is None, "SIXTH_UNEXPECTED_B58_INPUTS")
+        elif sixth_selected:
+            require(b58_inputs is None and seventh_inputs is None, "SIXTH_UNEXPECTED_B58_INPUTS")
             require(protocol in (None, composite.PROTOCOL), "SIXTH_PLAN_PROTOCOL_MISMATCH")
             receipt = composite.replay(inputs=sixth_inputs, native_runtime=native_runtime, **args)
+        else:
+            require(b58_inputs is None and sixth_inputs is None, "SEVENTH_INCOMPATIBLE_PRIOR_INPUTS")
+            require(protocol in (None, seventh.PROTOCOL), "SEVENTH_PLAN_PROTOCOL_MISMATCH")
+            receipt = seventh.replay(inputs=seventh_inputs, native_runtime=native_runtime, **args)
         if verify_g1 is not None:
             output.mkdir(mode=0o700)
             write_once(output / "G1_READBACK.json", receipt)
             print(json.dumps(receipt, sort_keys=True))
             return receipt
         require(receipt["batches"]["scorer_blind"]["passed"], prefix + "_REGISTERED_G1_BLIND_FAILED")
+        if seventh_selected:
+            require(plan_path.is_file() and protocol == seventh.PROTOCOL, "SEVENTH_REGISTERED_G2_PACKET_REQUIRED")
         if sixth_selected:
             raise ValueError("SIXTH_DOWNSTREAM_G2_FORMAL_PACKET_REQUIRED")
-        require(plan_path.is_file() and protocol == b58.IDENTITY["protocol_sha256"], "B58_DOWNSTREAM_FORMAL_PLAN_REQUIRED")
+        if b58_selected:
+            require(plan_path.is_file() and protocol == b58.IDENTITY["protocol_sha256"], "B58_DOWNSTREAM_FORMAL_PLAN_REQUIRED")
     else:
-        require(all(value is None for value in (b58_inputs, sixth_inputs, native_runtime, producer_repo,
+        require(all(value is None for value in (b58_inputs, sixth_inputs, seventh_inputs, native_runtime, producer_repo,
                         blind_result_commit, blind_result_sha256, verify_g1)), "B58_INDEPENDENT_SOURCE_PIN_REQUIRED")
     corpus = read_json(packet / "CORPUS_MANIFEST.json")
     evidence = read_json(packet / "FINAL_IPA_EVIDENCE.json")
@@ -505,14 +514,15 @@ def main():
                         help="reviewed v1 registration digest or registered source publication byte hash")
     parser.add_argument("--b58-inputs", type=Path, help="operator-selected JSON with both raw G1 runs and three history inputs")
     parser.add_argument("--sixth-inputs", type=Path, help="registered sixth private archive, study and history descriptor")
-    parser.add_argument("--native-runtime", type=Path, help="operator-selected native runtime for the sixth verifier")
+    parser.add_argument("--seventh-inputs", type=Path, help="registered seventh study, complete history and verified model archive descriptor")
+    parser.add_argument("--native-runtime", type=Path, help="operator-selected native runtime for the registered acoustic verifier")
     parser.add_argument("--producer-repo", type=Path, help="kws-data Git object database containing the published study")
     parser.add_argument("--blind-result-commit", help="independently verified public blind-result commit")
     parser.add_argument("--blind-result-sha256", help="independently verified raw hash of the public blind result")
     parser.add_argument("--verify-g1", choices=["calibration", "blind"], help="write a diagnostic readback only")
     args = parser.parse_args()
     run(args.packet, args.output, args.snapshots_output, registration_sha256=args.registration_sha256,
-        b58_inputs=args.b58_inputs, sixth_inputs=args.sixth_inputs, native_runtime=args.native_runtime,
+        b58_inputs=args.b58_inputs, sixth_inputs=args.sixth_inputs, seventh_inputs=args.seventh_inputs, native_runtime=args.native_runtime,
         producer_repo=args.producer_repo, blind_result_commit=args.blind_result_commit,
         blind_result_sha256=args.blind_result_sha256, verify_g1=args.verify_g1)
 
