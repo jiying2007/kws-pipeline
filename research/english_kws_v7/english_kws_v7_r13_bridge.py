@@ -1,8 +1,8 @@
-"""Bind unchanged R13 G1 intake and frozen scoring to the original VoxCPM experiment.
+"""Bind exact R13/R16/R17 intake and frozen scoring to the original VoxCPM experiment.
 
 The archived legacy source contract supplies design and count rules only. Its
 acoustic_features, fit_grid, decide and canonical calibration-lock reader are
-never executed by this adapter. All new acoustic decisions use frozen R13.
+never executed by this adapter. Each scorer/protocol/intake triple is explicit.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from types import SimpleNamespace
 import wave
@@ -33,8 +32,7 @@ CONTRACT_FILES = {
 }
 INTAKE_SHA = "96b9973268d39b41643045ee04b27ce01706251dc98d07b7f450093ac33f2e7e"
 INTAKE_BY_PROTOCOL = {
-    ipa.R13_SCORING_PROTOCOL_SHA256: INTAKE_SHA,
-    ipa.R16_SOURCE_PROTOCOL_SHA256: "e1e2e6511bcc6ea4675b8b767479da4efce02bdae4cfd14439e22440a47c6997",
+    protocol: pins[1] for protocol, pins in ipa.SCORING_ROUNDS.items()
 }
 JOURNAL_SHA = "be02c60e6658d4094dd2daf03ea3b3abce16790d5e5c12fa8a34fe521e81549e"
 PROBE_SHA = "d30818374c0e64ef9a7abab25c72e4e49897f5ce5c5c1414d130a4b83ee8d46e"
@@ -112,14 +110,17 @@ def public(repo, ref):
 
 
 def locked_formal(formal, candidate):
-    need(sha(formal/"protocol.json") in ipa.R13_SCORING_PROTOCOLS
-         and sha(candidate/"MODEL.json") == ipa.R13_SCORER_SHA256, "R13 generation identity")
+    identity = dict(scoring_protocol_sha256=sha(formal/"protocol.json"),
+                    scorer_sha256=sha(candidate/"MODEL.json"))
+    ipa.scoring_generation(identity)
     protocol = read(formal/"protocol.json")
     for folder,files in ((formal,protocol["verification_files"]), (candidate,read(candidate/"MODEL.json")["files"])):
         for name,pin in files.items():
             need(sha(folder/name) == pin, "frozen executable or model byte " + name)
     sys.path.insert(0,str(formal))
     verifier = module(formal/"verify_g1.py", "r13_frozen_verifier")
+    need(verifier.component.MODEL == identity["scorer_sha256"] and verifier.HERE.resolve() == formal.resolve(),
+         "loaded formal generation differs from pinned files")
     return protocol, verifier
 
 
@@ -127,15 +128,18 @@ def entry(root, expected=None):
     if expected:
         need(sha(root/"ENTRY.json") == expected, "G1 entry raw pin")
     value = read(root/"ENTRY.json")
-    protocol=read(root/"ADMISSION.json")["protocol_sha256"]
-    need(value.get("schema") == "kws-r13-final-ipa-entry-v1" and protocol in INTAKE_BY_PROTOCOL
-         and value.get("intake_sha256") == INTAKE_BY_PROTOCOL[protocol]
-         and value.get("training_authority") is False, "R13 intake entry")
+    receipt=read(root/"ADMISSION.json")
+    protocol=receipt["protocol_sha256"]
+    need(protocol in INTAKE_BY_PROTOCOL, "unregistered intake entry")
     registration = {"protocol_sha256": ipa.REGISTRY_SHA256,
         "scoring_protocol_sha256": protocol,
-        "scorer_sha256": ipa.R13_SCORER_SHA256, "g1_files": value["files"],
+        "scorer_sha256": receipt["scorer_sha256"], "g1_files": value["files"],
         "thresholds_sha256": value["files"]["THRESHOLDS.json"]}
-    blobs = {name:(root/name).read_bytes() for name in ipa.R13_G1_FILES}
+    generation=ipa.scoring_generation(registration)
+    need(value.get("schema") == "kws-"+generation+"-final-ipa-entry-v1"
+         and value.get("intake_sha256") == INTAKE_BY_PROTOCOL[protocol]
+         and value.get("training_authority") is False, "R13 intake entry")
+    blobs = {name:(root/name).read_bytes() for name in ipa.g1_files(registration)}
     gate = read(root/"GATE.json")
     ipa.verify_r13_g1_files(blobs,{"scorer_blind":gate},registration)
     ipa.r13_gate_shape(gate,registration)
@@ -154,7 +158,7 @@ def entry(root, expected=None):
 
 
 def admit(a):
-    """Run the unchanged authentic intake, then preserve its result and original bytes."""
+    """Run the exact intake once and retain its nested attempt on every outcome."""
     config = read(a.config)
     formal, candidate, study = (Path(config[k]) for k in ("formal", "candidate", "study"))
     locked_formal(formal,candidate)
@@ -163,13 +167,19 @@ def admit(a):
     need(sha(intake) == intake_pin, "unchanged registered intake executable required")
     keys = ("study", "history", "repo", "formal", "candidate", "weights", "english_weights",
             "encoder_python", "scorer_python", "thresholds", "registration_ref", "calibration_ref", "blind_result_ref")
-    need(not a.output.exists(), "preexisting G1 entry")
-    with tempfile.TemporaryDirectory() as temporary:
-        out = Path(temporary)/"receipt.json"
+    attempt=a.output.with_name(a.output.name+".started")
+    need(not os.path.lexists(a.output) and not os.path.lexists(attempt), "preexisting G1 entry or attempt")
+    attempt.mkdir(mode=0o700)
+    write(attempt/"STARTED.json",dict(intake_sha256=intake_pin,protocol_sha256=sha(formal/"protocol.json"),
+        scorer_sha256=sha(candidate/"MODEL.json"),attempt=1,automatic_retry=False))
+    entered=False
+    try:
+        out = attempt/"ADMISSION.json"
         command = [sys.executable,"-B",str(intake),"--output",str(out)]
         for key in keys:
             command += ["--"+key.replace("_","-"),str(config[key])]
         command += ["--workers",str(config.get("workers",2))]
+        entered=True
         subprocess.run(command,check=True)
         receipt = read(out)
         original_gate = Path(config["gate_file"])
@@ -178,11 +188,20 @@ def admit(a):
             "ANONYMOUS.json":study/"scorer_blind/composite/anonymous.json",
             "DESIGN.json":study/"scorer_blind/design.json", "REGISTRATION.json":study/"registration.json",
             "MANIFEST.json":study/"scorer_blind/controls/blind/manifest.json"}
-        a.output.mkdir(mode=0o700)
-        for name,path in files.items(): shutil.copyfile(path,a.output/name)
-        write(a.output/"ENTRY.json",dict(schema="kws-r13-final-ipa-entry-v1", intake_sha256=intake_pin,
+        identity=dict(scoring_protocol_sha256=receipt["protocol_sha256"],scorer_sha256=receipt["scorer_sha256"])
+        generation=ipa.scoring_generation(identity)
+        if generation=="r17":files["UPSTREAM_R13.json"]=study/"scorer_blind/composite/upstream-r13.json"
+        result=attempt/"entry";result.mkdir(mode=0o700)
+        for name,path in files.items(): shutil.copyfile(path,result/name)
+        write(result/"ENTRY.json",dict(schema="kws-"+generation+"-final-ipa-entry-v1", intake_sha256=intake_pin,
             files={name:sha(path) for name,path in files.items()}, training_authority=False))
-        entry(a.output)
+        entry(result)
+        result.rename(a.output)
+    except BaseException as exc:
+        write(attempt/"STOP.json",dict(error_type=type(exc).__name__,error=str(exc),
+            intake_attempted=entered,completed_calls=None if entered else 0,automatic_retry=False))
+        raise
+    write(attempt/"COMPLETED.json",dict(entry_sha256=sha(a.output/"ENTRY.json"),automatic_retry=False))
     return 0
 
 
@@ -191,14 +210,14 @@ def source_registration(a):
     need(hashlib.sha256(raw).hexdigest() == a.source_registration_sha256
          and raw == public(a.repo,a.source_registration_ref), "source registration protected bytes")
     registration = read(a.source_registration)
-    need(registration.get("schema") == "kws-r13-final-ipa-source-registration-v1"
+    generation=ipa.scoring_generation(registration)
+    need(registration.get("schema") == "kws-"+generation+"-final-ipa-source-registration-v1"
          and registration.get("protocol_sha256") == ipa.REGISTRY_SHA256
-         and registration.get("scoring_protocol_sha256") in ipa.R13_SCORING_PROTOCOLS
-         and registration.get("scorer_sha256") == ipa.R13_SCORER_SHA256
          and registration.get("worker_sha256") == ipa.R13_WORKER_SHA256
          and registration.get("training_authority") is False, "registered source/scorer identity")
     g1 = entry(a.entry, registration["g1_entry_sha256"])
     need(registration["g1_files"] == g1["g1_files"]
+         and registration["scorer_sha256"] == g1["scorer_sha256"]
          and registration["scoring_protocol_sha256"] == g1["scoring_protocol_sha256"]
          and registration["thresholds_sha256"] == g1["thresholds_sha256"], "same cold G1 and raw lock")
     receipt=read(a.entry/"ADMISSION.json")
@@ -243,6 +262,10 @@ def previous_gates(a, registration, g1, role, current=None):
             native_acquisition={previous:dict(plan_sha256=planned["native_plan_sha256"],seal_sha256=acquired["seal_sha256"])}))
         ipa.verify_gate_counts(packet)
         ipa.verify_r13_score_binding(packet,g1)
+        if ipa.scoring_generation(g1)=="r17":
+            ipa.verify_r17_anonymous((path.parent/"ANONYMOUS.json").read_bytes(),
+                (path.parent/"UPSTREAM_R13.json").read_bytes(),packet["r17_binding"],g1,
+                read(a.entry/"THRESHOLDS.json")["thresholds"])
         custody=path.parent/"native"/previous
         need(sha(custody/"PLAN.json")==planned["native_plan_sha256"]
              and sha(custody/"SEALED.json")==acquired["seal_sha256"], "prior native custody bytes")
@@ -390,6 +413,63 @@ def generate(a):
     return 0
 
 
+def score_batch(a,g1,protocol,verifier,blind,manifest,composite,grammar):
+    """Use the admitted generation's real encoders and preserve its first scoring return."""
+    generation=ipa.scoring_generation(g1)
+    base=a.candidate/"base13" if generation=="r17" else a.candidate
+    enrolled=read(manifest)["rows"];enroll={r["id"]:r for r in enrolled};size=len(enrolled)
+    env=dict(os.environ,OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",PYTHONDONTWRITEBYTECODE="1")
+    middle,english=composite/"middle",composite/"english"
+    attempt=composite/"verification-attempt"
+    if generation=="r17":
+        verifier.attempts.start(attempt,dict(stage="G2-scoring",rows=size,scorer_sha256=g1["scorer_sha256"],
+            protocol_sha256=g1["scoring_protocol_sha256"],training_authority=False))
+    def invoke(name,caps,action,completed=None):
+        return verifier.attempts.invoke(attempt,name,caps,action,completed) if generation=="r17" else action()
+    try:
+        invoke("middle",{"middle_encoder":size},lambda:subprocess.run([a.encoder_python,"-IB",base/"components/encode_middle.py","--source",blind,
+            "--weights",a.weights,"--manifest-sha",sha(manifest),"--output",middle],env=env,check=True))
+        invoke("english",{"english_encoder":size},lambda:verifier.english_measure.calculate(a.encoder_python,base,a.english_weights,blind,english,env))
+        invoke("native",{"native_replay":size},lambda:subprocess.run([a.encoder_python,"-IB",a.formal/"native_measure.py","--candidate",base,
+            "--weights",a.weights,"--manifest",manifest,"--captures",a.stage/"observations/phoneme",
+            "--expected-lock",protocol["native_initialization_sha256"]["phoneme"]],env=env,check=True))
+        _,digests=verifier.observers(a.stage,enroll,protocol["native_initialization_sha256"])
+        output=composite/"anonymous.json";lock=a.entry/"THRESHOLDS.json"
+        command=[a.scorer_python,"-B",a.candidate/"score.py","score","--english",english,
+            "--english-seal",english/"sealed.json","--english-seal-sha",sha(english/"sealed.json"),
+            "--manifest",manifest,"--manifest-sha",sha(manifest),"--audio-dir",blind,
+            "--emissions",a.stage/"observations/phoneme","--emission-names","id","--middle",middle,
+            "--middle-seal",middle/"sealed.json","--middle-seal-sha",sha(middle/"sealed.json"),
+            "--open-phones",grammar,"--open-phones-sha",sha(grammar),"--thresholds",lock,
+            "--thresholds-sha",g1["thresholds_sha256"],"--output",output,"--workers",str(a.workers)]
+        if generation=="r17":command += ["--upstream-output",composite/"upstream-r13.json"]
+        def completed():
+            rows=read(composite/"upstream-r13.json")["rows"]
+            return dict(scorer_rows=len(rows),z12_encoder=sum(r["open_id"] is None and
+                (r["winner"] in ("MERO","VOSEN") or r["winner"]=="BOSEN_Z" and r["frames"]>=3) for r in rows))
+        invoke("scorer",{"scorer_rows":size,"z12_encoder":size},lambda:subprocess.run(command,env=env,check=True),completed)
+        blob=read(output)
+        need(blob["schema"]=="kws-contrast-pronunciation-"+generation+"-anonymous-v1"
+             and blob["model_manifest_sha256"]==g1["scorer_sha256"]
+             and blob["manifest_sha256"]==sha(manifest) and blob["thresholds_sha256"]==g1["thresholds_sha256"]
+             and blob["threshold_source"]==("external-frozen-R17" if generation=="r17" else "external-frozen")
+             and blob["common_open_sha256"]==sha(grammar),"frozen anonymous score identity")
+        if generation=="r17":
+            verifier.component.readback(blob,composite/"upstream-r13.json",english,read(lock)["thresholds"],
+                                       verifier.component.load_guard(a.candidate),a.candidate)
+        for row in blob["rows"]:
+            original=enroll[row["id"]];native,middle_pin,frames,capture=digests[row["id"]]
+            need(all(row[k]==original[k] for k in ("pcm_sha256","wav_sha256","samples"))
+                 and row["logits_sha256"]==native and row["middle_sha256"]==middle_pin
+                 and row["frames"]==frames and row["native_capture_sha256"]==capture,"score and original capture join")
+            if generation=="r13":verifier.component.row(row)
+    except BaseException as exc:
+        if generation=="r17":verifier.attempts.finish(attempt,error=exc)
+        raise
+    if generation=="r17":verifier.attempts.finish(attempt,passed=True)
+    return blob
+
+
 def evaluate(a):
     registration,g1=source_registration(a)
     contract=source_contract()
@@ -424,41 +504,20 @@ def evaluate(a):
     # their tensors; their ASR transcripts remain diagnostics, never row labels.
     verifier.pins(a.stage,pcm,protocol)
     composite=a.stage/"composite"; composite.mkdir(exist_ok=False)
-    env=dict(os.environ,OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1",PYTHONDONTWRITEBYTECODE="1")
-    middle,english=composite/"middle",composite/"english"
-    subprocess.run([a.encoder_python,"-IB",a.candidate/"components/encode_middle.py","--source",blind,
-        "--weights",a.weights,"--manifest-sha",sha(manifest),"--output",middle],env=env,check=True)
-    verifier.english_measure.calculate(a.encoder_python,a.candidate,a.english_weights,blind,english,env)
-    subprocess.run([a.encoder_python,"-IB",a.formal/"native_measure.py","--candidate",a.candidate,
-        "--weights",a.weights,"--manifest",manifest,"--captures",a.stage/"observations/phoneme",
-        "--expected-lock",protocol["native_initialization_sha256"]["phoneme"]],env=env,check=True)
-    enroll={r["id"]:r for r in enrolled}
-    _,digests=verifier.observers(a.stage,enroll,protocol["native_initialization_sha256"])
     grammar=composite/"open-phones.json"; write(grammar,design["open_phones"])
     output=composite/"anonymous.json"; lock=a.entry/"THRESHOLDS.json"
-    subprocess.run([a.scorer_python,"-B",a.candidate/"score.py","score","--english",english,
-        "--english-seal",english/"sealed.json","--english-seal-sha",sha(english/"sealed.json"),
-        "--manifest",manifest,"--manifest-sha",sha(manifest),"--audio-dir",blind,
-        "--emissions",a.stage/"observations/phoneme","--emission-names","id","--middle",middle,
-        "--middle-seal",middle/"sealed.json","--middle-seal-sha",sha(middle/"sealed.json"),
-        "--open-phones",grammar,"--open-phones-sha",sha(grammar),"--thresholds",lock,
-        "--thresholds-sha",g1["thresholds_sha256"],"--output",output,"--workers",str(a.workers)],env=env,check=True)
-    blob=read(output)
-    need(blob["schema"]=="kws-contrast-pronunciation-r13-anonymous-v1" and blob["model_manifest_sha256"]==ipa.R13_SCORER_SHA256
-         and blob["manifest_sha256"]==sha(manifest) and blob["thresholds_sha256"]==g1["thresholds_sha256"]
-         and blob["threshold_source"]=="external-frozen" and blob["common_open_sha256"]==sha(grammar), "frozen anonymous score identity")
+    blob=score_batch(a,g1,protocol,verifier,blind,manifest,composite,grammar)
     captures={r["id"]:{p:sha(a.stage/"observations"/p/(r["id"]+".capture.json")) for p in ipa.PROVIDERS} for r in enrolled}
-    for row in blob["rows"]:
-        original=enroll[row["id"]]; native,middle_pin,frames,capture=digests[row["id"]]
-        need(all(row[k]==original[k] for k in ("pcm_sha256","wav_sha256","samples"))
-             and row["logits_sha256"]==native and row["middle_sha256"]==middle_pin
-             and row["frames"]==frames and row["native_capture_sha256"]==capture,"R13 score and original capture join")
-        verifier.component.row(row)
     evidence=project(design,blob,captures,read(lock)["thresholds"],verifier.cut_readback.verdict,ipa.scoring_identity(g1))
     evidence["native_acquisition"]=binding
-    evidence["r13_binding"]=dict(schema="kws-r13-final-ipa-score-binding-v1",source_protocol_sha256=ipa.REGISTRY_SHA256,
+    generation=ipa.scoring_generation(g1);binding_key=ipa.score_binding_key(g1)
+    evidence[binding_key]=dict(schema="kws-"+generation+"-final-ipa-score-binding-v1",source_protocol_sha256=ipa.REGISTRY_SHA256,
         g1_admission_sha256=g1["g1_files"]["ADMISSION.json"],anonymous_sha256=sha(output),source_manifest_sha256=sha(manifest),
         source_registration_sha256=a.source_registration_sha256,design_sha256=sha(a.design),worker_sha256=ipa.R13_WORKER_SHA256)
+    if generation=="r17":
+        evidence[binding_key]["upstream_anonymous_sha256"]=sha(composite/"upstream-r13.json")
+        ipa.verify_r17_anonymous(output.read_bytes(),(composite/"upstream-r13.json").read_bytes(),
+                                 evidence[binding_key],g1,read(lock)["thresholds"])
     a.output.mkdir(mode=0o700,exist_ok=False)
     native=a.output/"native"/role; native.mkdir(parents=True)
     for name in ("PLAN.json","SEALED.json"): shutil.copyfile(a.native_journal/name,native/name)
@@ -469,9 +528,10 @@ def evaluate(a):
     write(a.output/"FINAL_IPA_EVIDENCE.json",evidence)
     for name,path in {"ANONYMOUS.json":output,"DESIGN.json":a.design,"MANIFEST.json":manifest,
                       "SOURCE_REGISTRATION.json":a.source_registration}.items(): shutil.copyfile(path,a.output/name)
+    if generation=="r17":shutil.copyfile(composite/"upstream-r13.json",a.output/"UPSTREAM_R13.json")
     if role=="formal96": return 0
     gate=contract.gates(design,evidence,sha(a.design))
-    gate.update(native_acquisition=binding,r13_binding=evidence["r13_binding"])
+    gate.update(native_acquisition=binding,**{binding_key:evidence[binding_key]})
     write(a.output/"GATE.json",gate)
     return 0 if gate["passed"] else 2
 

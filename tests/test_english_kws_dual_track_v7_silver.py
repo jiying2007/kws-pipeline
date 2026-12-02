@@ -30,6 +30,35 @@ def write_json(path, value):
     return v7.sha(raw)
 
 
+def r17_score_fixture(rows, manifest_sha, thresholds_sha):
+    """Synthetic byte custody only; never a real scorer or G1 qualification."""
+    raw = lambda value: json.dumps(value, sort_keys=True, indent=2).encode() + b"\n"
+    original = dict(schema="kws-contrast-pronunciation-r13-anonymous-v1",
+        model_manifest_sha256=ipa.R13_SCORER_SHA256, manifest_sha256=manifest_sha,
+        threshold_source="development-R3", thresholds_sha256=ipa.R13_UPSTREAM_CUTS_SHA256,
+        formal_gate_authority=False, training_authority=False, n=len(rows), rows=rows)
+    upstream = raw(original)
+    final = copy.deepcopy(original)
+    final.update(schema="kws-contrast-pronunciation-r17-anonymous-v1",
+        model_manifest_sha256=ipa.R17_SCORER_SHA256, threshold_source="external-frozen-R17",
+        thresholds_sha256=thresholds_sha, upstream_model_sha256=ipa.R13_SCORER_SHA256,
+        upstream_scores_sha256=v7.sha(upstream), upstream_scores_bytes=len(upstream),
+        upstream_threshold_source=original["threshold_source"],
+        upstream_thresholds_sha256=original["thresholds_sha256"])
+    for row in final["rows"]:
+        row["r17"] = dict(rejects=dict.fromkeys(("MERO","VOSEN","VOZEN"),False),
+            upstream_r13_decision=row["research_decision"],
+            upstream_r13_cut_outcomes=list(row["cut_outcomes"]))
+    return raw(final), upstream
+
+
+def score_row_fixture(row, decision, open_id=None):
+    return dict(id=row["id"], pcm_sha256=row["pcm_sha256"],
+        winner=decision if decision in ipa.NAMED else None, open_id=open_id,
+        eligible=decision in ipa.NAMED, margin=1.0, decision=decision, research_decision=decision,
+        cut_outcomes=["UNKNOWN",decision] if decision in ipa.NAMED else [decision,decision])
+
+
 def gate_fixture(role, size, identity):
     if role in ("voxcpm_targets", "voxcpm_nears"):
         counts = {"explicit_supported": 4 if size == 8 else 12, "explicit_target_false_accepts": 0,
@@ -269,8 +298,10 @@ class V7AdmissionTests(unittest.TestCase):
 
     def r13_fixture(self, protocol=ipa.R13_SCORING_PROTOCOL_SHA256):
         """Schema-only custody fixtures; these are not generated or admitted G1 observations."""
+        generation = "r17" if protocol == ipa.R17_SCORING_PROTOCOL_SHA256 else "r13"
+        model = ipa.R17_SCORER_SHA256 if generation == "r17" else ipa.R13_SCORER_SHA256
         pin = self.plan["final_ipa"]
-        pin.update(scorer_sha256=ipa.R13_SCORER_SHA256,
+        pin.update(scorer_sha256=model,
                    scoring_protocol_sha256=protocol)
         ident = ipa.scoring_identity(pin)
         for packet in (*self.gates.values(), self.evidence):
@@ -283,18 +314,18 @@ class V7AdmissionTests(unittest.TestCase):
                       protocol_sha256=protocol,
                       rows=[{"id": r["id"], "engine": "a" if i < 72 else "b"} for i,r in enumerate(rows)])
         docs = {"DESIGN.json": design, "MANIFEST.json": {"sample_rate": 16000, "rows": rows},
-                "ANONYMOUS.json": dict(schema="kws-contrast-pronunciation-r13-anonymous-v1",
+                "ANONYMOUS.json": dict(schema="kws-contrast-pronunciation-"+generation+"-anonymous-v1",
                     formal_gate_authority=False, training_authority=False, rows=rows, n=144,
-                    model_manifest_sha256=ipa.R13_SCORER_SHA256, threshold_source="external-frozen")}
+                    model_manifest_sha256=model, threshold_source="external-frozen")}
         raw = lambda value: json.dumps(value, sort_keys=True, indent=2).encode() + b"\n"
         hashes = {k: v7.sha(raw(v)) for k, v in docs.items()}
         docs["REGISTRATION.json"] = dict(protocol_sha256=protocol,
-            scorer_sha256=ipa.R13_SCORER_SHA256, worker_sha256=ipa.R13_WORKER_SHA256,
+            scorer_sha256=model, worker_sha256=ipa.R13_WORKER_SHA256,
             training_authority=False, preregistered={"scorer_blind": {
                 "batch_id": gate["batch_id"], "design_sha256": hashes["DESIGN.json"]}})
         hashes["REGISTRATION.json"] = v7.sha(raw(docs["REGISTRATION.json"]))
-        docs["THRESHOLDS.json"] = dict(schema="kws-contrast-pronunciation-r13-calibration-v1",
-            scorer=ipa.R13_SCORER_SHA256, protocol_sha256=protocol,
+        docs["THRESHOLDS.json"] = dict(schema="kws-contrast-pronunciation-"+generation+"-calibration-v1",
+            scorer=model, protocol_sha256=protocol,
             thresholds=dict.fromkeys(ipa.NAMED,0.0),
             source_registration_sha256=hashes["REGISTRATION.json"])
         hashes["THRESHOLDS.json"] = v7.sha(raw(docs["THRESHOLDS.json"]))
@@ -303,31 +334,49 @@ class V7AdmissionTests(unittest.TestCase):
             packet["thresholds_sha256"] = pin["thresholds_sha256"]
         docs["ANONYMOUS.json"].update(thresholds_sha256=pin["thresholds_sha256"],
                                     manifest_sha256=hashes["MANIFEST.json"])
+        if generation == "r17":
+            scored = [score_row_fixture(row, sorted(ipa.NAMED)[(i%72)//6] if i%72 < 48 else "UNKNOWN")
+                      for i,row in enumerate(rows)]
+            final, upstream = r17_score_fixture(scored, hashes["MANIFEST.json"], pin["thresholds_sha256"])
+            docs["ANONYMOUS.json"], docs["UPSTREAM_R13.json"] = json.loads(final), json.loads(upstream)
+            hashes["UPSTREAM_R13.json"] = v7.sha(upstream)
         hashes["ANONYMOUS.json"] = v7.sha(raw(docs["ANONYMOUS.json"]))
         gate.update(anonymous_sha256=hashes["ANONYMOUS.json"], design_sha256=hashes["DESIGN.json"],
             source_manifest_sha256=hashes["MANIFEST.json"], source_registration_sha256=hashes["REGISTRATION.json"],
             worker_sha256=ipa.R13_WORKER_SHA256, target_non_target_denominator={k:132 for k in ipa.TARGETS},
             decisions={**gate["counts"]["own_supported"], "UNKNOWN":48})
+        if generation == "r17":gate["upstream_anonymous_sha256"] = hashes["UPSTREAM_R13.json"]
         docs["GATE.json"] = gate
         hashes["GATE.json"] = v7.sha(raw(gate))
-        docs["ADMISSION.json"] = dict(schema="kws-r13-g1-admission-v1", role="scorer_blind",
+        docs["ADMISSION.json"] = dict(schema="kws-"+generation+"-g1-admission-v1", role="scorer_blind",
             next_roles=["voxcpm_targets", "voxcpm_nears"], gate_sha256=hashes["GATE.json"],
             **ipa.scoring_identity(pin), source_manifest_sha256=gate["source_manifest_sha256"],
             counts=gate["counts"], planned_rows=144, receipt_count=576, training_authority=False,
             **{k: str(i)*40+":research/fixture.json" for i,k in enumerate(
                 ("registration_ref", "calibration_ref", "blind_result_ref"), 1)})
+        if generation == "r17":docs["ADMISSION.json"]["upstream_anonymous_sha256"] = hashes["UPSTREAM_R13.json"]
         blobs = {k:raw(v) for k,v in docs.items()}
         pin["g1_files"] = {k:v7.sha(v) for k,v in blobs.items()}
         for role, packet in [(r,g) for r,g in self.gates.items() if r!="scorer_blind"] + [("formal96",self.evidence)]:
-            packet["r13_binding"] = dict(schema="kws-r13-final-ipa-score-binding-v1",
+            binding = dict(schema="kws-"+generation+"-final-ipa-score-binding-v1",
                 source_protocol_sha256=ipa.REGISTRY_SHA256, g1_admission_sha256=pin["g1_files"]["ADMISSION.json"],
                 anonymous_sha256=ipa.digest([role,"anonymous"]), source_manifest_sha256=ipa.digest([role,"manifest"]),
                 source_registration_sha256=ipa.digest("g2-registration"),
                 design_sha256=packet.get("design_sha256",ipa.digest([role,"design"])), worker_sha256=ipa.R13_WORKER_SHA256)
+            if generation == "r17":
+                binding["upstream_anonymous_sha256"] = ipa.digest([role,"upstream"])
+                if role == "formal96":
+                    scored = [score_row_fixture(r,r["acoustic_id"],r["open_condition_id"]) for r in packet["rows"]]
+                    final, upstream = r17_score_fixture(scored,binding["source_manifest_sha256"],pin["thresholds_sha256"])
+                    binding.update(anonymous_sha256=v7.sha(final),upstream_anonymous_sha256=v7.sha(upstream))
+                    folder=self.root/"scoring/r17";folder.mkdir(parents=True,exist_ok=True)
+                    (folder/"ANONYMOUS.json").write_bytes(final)
+                    (folder/"UPSTREAM_R13.json").write_bytes(upstream)
+            packet[generation+"_binding"] = binding
         pin["gates"] = {k:ipa.digest(v) for k,v in self.gates.items()}
         pin["formal_evidence_sha256"] = ipa.digest(self.evidence)
         for name, data in blobs.items():
-            path = self.root/"g1/r13"/name
+            path = self.root/"g1"/generation/name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
         return blobs
@@ -366,6 +415,51 @@ class V7AdmissionTests(unittest.TestCase):
         gate=copy.deepcopy(self.gates["voxcpm_targets"]); gate["r13_binding"]["g1_admission_sha256"]="f"*64
         with self.assertRaisesRegex(ValueError,"R13_SCORE_BINDING"):
             ipa.verify_r13_score_binding(gate,self.plan["final_ipa"])
+
+    def test_r17_original_bytes_rejection_only_cuts_and_exact_generation_are_required(self):
+        blobs=self.r13_fixture(ipa.R17_SCORING_PROTOCOL_SHA256)
+        reg=self.plan["final_ipa"]; gate=self.gates["scorer_blind"]
+        cuts=json.loads(blobs["THRESHOLDS.json"])["thresholds"]
+        ipa.verify_r13_g1_files(blobs,self.gates,reg)
+        with self.assertRaisesRegex(ValueError,"RAW_BYTES"):
+            ipa.verify_r17_anonymous(blobs["ANONYMOUS.json"],blobs["UPSTREAM_R13.json"]+b" ",gate,reg,cuts)
+        corruptions = [
+            lambda final,original: final.update(upstream_scores_bytes=0),
+            lambda final,original: final.update(schema="kws-contrast-pronunciation-r13-anonymous-v1"),
+            lambda final,original: original.update(thresholds_sha256="e"*64),
+            lambda final,original: original["rows"][0].update(pcm_sha256="e"*64),
+            lambda final,original: final["rows"][0].update(cut_outcomes=["MERO","MERO"]),
+            lambda final,original: final["rows"][0]["r17"]["rejects"].update(BOSEN_S=True),
+            lambda final,original: final["rows"][0].update(decision="MERO",research_decision="MERO"),
+        ]
+        for index,change in enumerate(corruptions):
+            with self.subTest(index=index):
+                final,original=(json.loads(blobs[k]) for k in ("ANONYMOUS.json","UPSTREAM_R13.json"))
+                change(final,original)
+                upstream=v7.canonical(original);binding=dict(gate,upstream_anonymous_sha256=v7.sha(upstream))
+                final["upstream_scores_sha256"]=binding["upstream_anonymous_sha256"]
+                if index!=0:final["upstream_scores_bytes"]=len(upstream)
+                data=v7.canonical(final);binding["anonymous_sha256"]=v7.sha(data)
+                with self.assertRaisesRegex(ValueError,"FINAL_IPA_R17"):
+                    ipa.verify_r17_anonymous(data,upstream,binding,reg,cuts)
+        for protocol in ipa.R13_SCORING_PROTOCOLS:
+            wrong=dict(reg,scoring_protocol_sha256=protocol)
+            with self.assertRaisesRegex(ValueError,"SCORING_ROUND"):
+                ipa.verify_r13_g1_files(blobs,self.gates,wrong)
+
+    def test_r17_packet_inventory_snapshots_and_checked_runtime_keep_training_closed(self):
+        self.r13_fixture(ipa.R17_SCORING_PROTOCOL_SHA256)
+        self.packet_entry_and_reviewed_release(r13=True)
+        pin=self.plan["final_ipa"]
+        source=self.root/"scoring/r17/UPSTREAM_R13.json"
+        raw=source.read_bytes()
+        try:
+            source.write_bytes(raw+b" ")
+            with self.assertRaisesRegex(ValueError,"MEMBER_SHA256_MISMATCH"):
+                v7.build_admission(self.corpus,self.evidence,self.root,profile=PROFILE,plan=self.plan,gates=self.gates)
+        finally:source.write_bytes(raw)
+        self.assertEqual(ipa.g1_directory(pin),"g1/r17")
+        self.assertFalse(v7trainer.load_plan()["enabled"])
 
     def test_missing_or_wrong_native_receipt_prevents_formal_batch_admission(self):
         self.evidence["rows"][0]["receipt_sha256"]["whisper"] = "f" * 64

@@ -16,9 +16,19 @@ R13_SCORER_SHA256 = "06596f472ade5eef9527e7335558fe9d3116b435e873b136fd103997d3e
 R13_SCORING_PROTOCOL_SHA256 = "991cc5da7c4b7de78548b02137ddd26513f9bab029bf27ff672da0f8fbfa7cac"
 R16_SOURCE_PROTOCOL_SHA256 = "bc87af0c0ae659ee93b7a41842708d633d33552f3e6e9df41fbd9a693d9d95f7"
 R13_SCORING_PROTOCOLS = frozenset((R13_SCORING_PROTOCOL_SHA256, R16_SOURCE_PROTOCOL_SHA256))
+R17_SCORER_SHA256 = "ccbc4c64392814009219731f3c0234ed1a20af471183cfb3916fce40dd50f291"
+R17_SCORING_PROTOCOL_SHA256 = "536974f7578873aa1179d021050b1d84233dac276d7d52e34727a70df839ffdf"
+SCORING_ROUNDS = {
+    R13_SCORING_PROTOCOL_SHA256: (R13_SCORER_SHA256, "96b9973268d39b41643045ee04b27ce01706251dc98d07b7f450093ac33f2e7e"),
+    R16_SOURCE_PROTOCOL_SHA256: (R13_SCORER_SHA256, "e1e2e6511bcc6ea4675b8b767479da4efce02bdae4cfd14439e22440a47c6997"),
+    R17_SCORING_PROTOCOL_SHA256: (R17_SCORER_SHA256, "c1c1b415613181fad624232ca756db258fa6b131db7d0612e09b308b4019124c"),
+}
 R13_WORKER_SHA256 = "e2b7ec0e5524d5e5dba21062f422f0c97140964808c30085d5f52b1611cb6382"
 R13_G1_FILES = ("ADMISSION.json", "GATE.json", "THRESHOLDS.json", "ANONYMOUS.json",
                 "DESIGN.json", "REGISTRATION.json", "MANIFEST.json")
+R17_G1_FILES = (*R13_G1_FILES, "UPSTREAM_R13.json")
+R13_UPSTREAM_CUTS_SHA256 = "3da38dae54f80892051814b3609448a652a6b7145e820e5b5be9303b0781ae42"
+R17_SCORING_FILES = ("ANONYMOUS.json", "UPSTREAM_R13.json")
 NAMED = {"MERO", "MIRO", "NERO", "MEMO", "VOSEN", "BOSEN_S", "VOZEN", "BOSEN_Z"}
 TARGETS = {"MERO", "VOSEN"}
 PROVIDERS = ("qwen", "whisper", "parakeet", "phoneme")
@@ -46,22 +56,50 @@ def is_digest(value):
     return isinstance(value, str) and re.fullmatch("[a-f0-9]{64}", value) and value != "0" * 64
 
 
+def native_scorer(registration):
+    return registration.get("scorer_sha256") in (R13_SCORER_SHA256, R17_SCORER_SHA256)
+
+
+def scorer_generation(scorer):
+    require(scorer in (R13_SCORER_SHA256, R17_SCORER_SHA256), "FINAL_IPA_REGISTERED_SCORER")
+    return "r17" if scorer == R17_SCORER_SHA256 else "r13"
+
+
+def scoring_generation(registration):
+    protocol = registration.get("scoring_protocol_sha256")
+    require(protocol in SCORING_ROUNDS
+            and registration.get("scorer_sha256") == SCORING_ROUNDS[protocol][0],
+            "FINAL_IPA_REGISTERED_SCORING_ROUND")
+    return scorer_generation(registration["scorer_sha256"])
+
+
+def g1_files(registration):
+    return R17_G1_FILES if scoring_generation(registration) == "r17" else R13_G1_FILES
+
+
+def g1_directory(registration):
+    return "g1/" + scoring_generation(registration)
+
+
+def score_binding_key(registration):
+    return scoring_generation(registration) + "_binding"
+
+
 def pins(registration):
     keys = {*IDENTITY, "gates", "native_acquisition", "formal_batch_id", "formal_evidence_sha256", "model_gguf_sha256", "source_lineage_sha256"}
     require(isinstance(registration, dict), "FINAL_IPA_REGISTERED_PINS")
-    r13 = registration.get("scorer_sha256") == R13_SCORER_SHA256
+    r13 = native_scorer(registration)
     if r13:
         keys.update(("scoring_protocol_sha256", "g1_files"))
-        require(registration.get("scoring_protocol_sha256") in R13_SCORING_PROTOCOLS,
-                "FINAL_IPA_R13_SCORING_PROTOCOL")
+        names = g1_files(registration)
         files = registration.get("g1_files")
-        require(isinstance(files, dict) and set(files) == set(R13_G1_FILES)
+        require(isinstance(files, dict) and set(files) == set(names)
                 and all(is_digest(value) for value in files.values())
                 and files["THRESHOLDS.json"] == registration.get("thresholds_sha256"),
                 "FINAL_IPA_R13_G1_FILES")
     require(set(registration) == keys
             and registration["protocol_sha256"] == REGISTRY_SHA256
-            and registration["scorer_sha256"] == (R13_SCORER_SHA256 if r13 else SCORER_SHA256)
+            and (r13 or registration["scorer_sha256"] == SCORER_SHA256)
             and all(is_digest(registration[k]) for k in (*IDENTITY, "formal_evidence_sha256", "model_gguf_sha256", "source_lineage_sha256"))
             and isinstance(registration["formal_batch_id"], str) and registration["formal_batch_id"]
             and isinstance(registration["gates"], dict) and set(registration["gates"]) == set(GATES)
@@ -84,7 +122,7 @@ def scoring_identity(registration):
 
 
 def r13_gate_shape(gate, registration):
-    """Read the original R13 gate, without fabricating legacy schema/evidence fields."""
+    """Read an exact native G1 gate, preserving both old and R17 file contracts."""
     files = registration["g1_files"]
     require("schema" not in gate and "evidence_sha256" not in gate
             and gate.get("anonymous_sha256") == files["ANONYMOUS.json"]
@@ -94,6 +132,9 @@ def r13_gate_shape(gate, registration):
             and gate.get("worker_sha256") == R13_WORKER_SHA256
             and gate.get("target_non_target_denominator") == {k: 132 for k in TARGETS},
             "FINAL_IPA_R13_ORIGINAL_GATE")
+    if scoring_generation(registration) == "r17":
+        require(gate.get("upstream_anonymous_sha256") == files["UPSTREAM_R13.json"],
+                "FINAL_IPA_R17_UPSTREAM_GATE")
     decisions, own = gate.get("decisions"), gate.get("counts", {}).get("own_supported", {})
     require(isinstance(decisions, dict) and set(decisions) <= NAMED | {"OTHER", "UNKNOWN"}
             and all(integer(v, 0, 144) for v in decisions.values()) and sum(decisions.values()) == 144
@@ -103,11 +144,14 @@ def r13_gate_shape(gate, registration):
 
 
 def verify_r13_score_binding(packet, registration):
-    binding = packet.get("r13_binding")
-    require(isinstance(binding, dict) and set(binding) == {
+    generation = scoring_generation(registration)
+    binding = packet.get(score_binding_key(registration))
+    fields = {
                 "schema", "source_protocol_sha256", "g1_admission_sha256", "anonymous_sha256",
                 "source_manifest_sha256", "source_registration_sha256", "design_sha256", "worker_sha256"}
-            and binding["schema"] == "kws-r13-final-ipa-score-binding-v1"
+    if generation == "r17": fields.add("upstream_anonymous_sha256")
+    require(isinstance(binding, dict) and set(binding) == fields
+            and binding["schema"] == "kws-" + generation + "-final-ipa-score-binding-v1"
             and binding["source_protocol_sha256"] == REGISTRY_SHA256
             and binding["g1_admission_sha256"] == registration["g1_files"]["ADMISSION.json"]
             and binding["worker_sha256"] == R13_WORKER_SHA256
@@ -115,6 +159,8 @@ def verify_r13_score_binding(packet, registration):
                                                    "source_registration_sha256", "design_sha256"))
             and (packet["role"] == "formal96" or binding["design_sha256"] == packet["design_sha256"]),
             "FINAL_IPA_R13_SCORE_BINDING")
+    if generation == "r17":
+        require(is_digest(binding["upstream_anonymous_sha256"]), "FINAL_IPA_R17_UPSTREAM_BINDING")
 
 
 def verify_r13_g1_files(blobs, gates, registration):
@@ -123,20 +169,20 @@ def verify_r13_g1_files(blobs, gates, registration):
     This is custody validation, not a replacement for intake13's neural replay or
     protected-main ancestry checks. The R13 producer runs that unchanged entry.
     """
+    generation = scoring_generation(registration)
+    names = g1_files(registration)
     require(registration.get("protocol_sha256") == REGISTRY_SHA256
-            and registration.get("scoring_protocol_sha256") in R13_SCORING_PROTOCOLS
-            and registration.get("scorer_sha256") == R13_SCORER_SHA256
-            and set(registration.get("g1_files", {})) == set(R13_G1_FILES)
+            and set(registration.get("g1_files", {})) == set(names)
             and registration["g1_files"]["THRESHOLDS.json"] == registration.get("thresholds_sha256"),
             "FINAL_IPA_R13_G1_IDENTITY")
-    require(set(blobs) == set(R13_G1_FILES) and all(
+    require(set(blobs) == set(names) and all(
         isinstance(blobs[k], bytes) and hashlib.sha256(blobs[k]).hexdigest() == registration["g1_files"][k]
-        for k in R13_G1_FILES), "FINAL_IPA_R13_G1_RAW_BYTES")
+        for k in names), "FINAL_IPA_R13_G1_RAW_BYTES")
     docs = {k: json.loads(v) for k, v in blobs.items()}
     gate, receipt, lock = (docs[k] for k in ("GATE.json", "ADMISSION.json", "THRESHOLDS.json"))
     require(gate == gates["scorer_blind"], "FINAL_IPA_R13_PUBLIC_GATE_BYTES")
     identity = scoring_identity(registration)
-    require(receipt.get("schema") == "kws-r13-g1-admission-v1" and receipt.get("role") == "scorer_blind"
+    require(receipt.get("schema") == "kws-" + generation + "-g1-admission-v1" and receipt.get("role") == "scorer_blind"
             and receipt.get("next_roles") == ["voxcpm_targets", "voxcpm_nears"]
             and receipt.get("gate_sha256") == registration["g1_files"]["GATE.json"]
             and all(receipt.get(k) == v for k, v in identity.items())
@@ -152,7 +198,7 @@ def verify_r13_g1_files(blobs, gates, registration):
         ("REGISTRATION.json", "DESIGN.json", "ANONYMOUS.json", "MANIFEST.json"))
     scoring_protocol = registration["scoring_protocol_sha256"]
     cuts = lock.get("thresholds")
-    require(lock.get("schema") == "kws-contrast-pronunciation-r13-calibration-v1"
+    require(lock.get("schema") == "kws-contrast-pronunciation-" + generation + "-calibration-v1"
             and isinstance(cuts, dict) and set(cuts) == NAMED
             and all(type(v) in (int, float) and math.isfinite(v) for v in cuts.values())
             and lock.get("scorer") == registration["scorer_sha256"]
@@ -167,12 +213,13 @@ def verify_r13_g1_files(blobs, gates, registration):
             and design.get("role") == "scorer_blind" and design.get("batch_id") == gate["batch_id"]
             and design.get("protocol_sha256") == scoring_protocol,
             "FINAL_IPA_R13_G1_COHORT")
-    require(anonymous.get("schema") == "kws-contrast-pronunciation-r13-anonymous-v1"
+    require(anonymous.get("schema") == "kws-contrast-pronunciation-" + generation + "-anonymous-v1"
             and anonymous.get("formal_gate_authority") is False and anonymous.get("training_authority") is False
             and anonymous.get("model_manifest_sha256") == registration["scorer_sha256"]
             and anonymous.get("manifest_sha256") == gate["source_manifest_sha256"]
             and anonymous.get("thresholds_sha256") == registration["thresholds_sha256"]
-            and anonymous.get("threshold_source") == "external-frozen" and anonymous.get("n") == 144,
+            and anonymous.get("threshold_source") == ("external-frozen-R17" if generation == "r17" else "external-frozen")
+            and anonymous.get("n") == 144,
             "FINAL_IPA_R13_G1_ANONYMOUS")
     rows, scores, intents = manifest.get("rows", []), anonymous.get("rows", []), design.get("rows", [])
     require(len(rows) == len(scores) == len(intents) == 144
@@ -181,10 +228,78 @@ def verify_r13_g1_files(blobs, gates, registration):
             and {r["id"] for r in rows} == {r["id"] for r in intents}
             and {r["engine"] for r in intents} == set(gate["counts"]["by_engine"]),
             "FINAL_IPA_R13_G1_UNIVERSE")
+    if generation == "r17":
+        require(receipt.get("upstream_anonymous_sha256") == gate.get("upstream_anonymous_sha256")
+                == registration["g1_files"]["UPSTREAM_R13.json"], "FINAL_IPA_R17_INTAKE_UPSTREAM")
+        verify_r17_anonymous(blobs["ANONYMOUS.json"], blobs["UPSTREAM_R13.json"],
+                             gate, registration, cuts)
 
 
 def integer(value, minimum, maximum):
     return type(value) is int and minimum <= value <= maximum
+
+
+def verify_r17_anonymous(anonymous_bytes, upstream_bytes, binding, registration, cuts):
+    """Verify retained score bytes and rejection-only custody after frozen neural readback.
+
+    This does not replace formal17's English-tensor guard calculation or real
+    intake. The producer runs those pinned routines before writing this binding.
+    """
+    require(scoring_generation(registration) == "r17"
+            and hashlib.sha256(anonymous_bytes).hexdigest() == binding.get("anonymous_sha256")
+            and hashlib.sha256(upstream_bytes).hexdigest() == binding.get("upstream_anonymous_sha256"),
+            "FINAL_IPA_R17_SCORE_RAW_BYTES")
+    final, original = json.loads(anonymous_bytes), json.loads(upstream_bytes)
+    require(final.get("schema") == "kws-contrast-pronunciation-r17-anonymous-v1"
+            and final.get("model_manifest_sha256") == R17_SCORER_SHA256
+            and final.get("threshold_source") == "external-frozen-R17"
+            and final.get("thresholds_sha256") == registration["thresholds_sha256"]
+            and final.get("manifest_sha256") == binding.get("source_manifest_sha256")
+            and final.get("formal_gate_authority") is False and final.get("training_authority") is False
+            and final.get("upstream_model_sha256") == R13_SCORER_SHA256
+            and final.get("upstream_scores_sha256") == binding["upstream_anonymous_sha256"]
+            and final.get("upstream_scores_bytes") == len(upstream_bytes)
+            and final.get("upstream_threshold_source") == original.get("threshold_source") == "development-R3"
+            and final.get("upstream_thresholds_sha256") == original.get("thresholds_sha256") == R13_UPSTREAM_CUTS_SHA256
+            and original.get("schema") == "kws-contrast-pronunciation-r13-anonymous-v1"
+            and original.get("model_manifest_sha256") == R13_SCORER_SHA256
+            and original.get("formal_gate_authority") is False and original.get("training_authority") is False,
+            "FINAL_IPA_R17_UPSTREAM_IDENTITY")
+    changed = {"schema", "model_manifest_sha256", "upstream_model_sha256", "thresholds_sha256", "threshold_source", "rows"}
+    require(all(final.get(k) == v for k, v in original.items() if k not in changed),
+            "FINAL_IPA_R17_ORIGINAL_HEADER")
+    old = {r["id"]: r for r in original["rows"]}
+    new = {r["id"]: r for r in final["rows"]}
+    require(set(old) == set(new) and len(old) == len(new) == len(original["rows"]) == len(final["rows"])
+            == final["n"] == original["n"] and set(cuts) == NAMED,
+            "FINAL_IPA_R17_SCORE_UNIVERSE")
+    for ident, prior in old.items():
+        row = new[ident]
+        changed = {"decision", "research_decision", "cut_outcomes"}
+        witness = row.get("r17", {})
+        rejects = witness.get("rejects", {})
+        require(set(row) == set(prior) | {"r17"}
+                and all(row[k] == value for k, value in prior.items() if k not in changed)
+                and witness.get("upstream_r13_decision") == prior.get("research_decision")
+                and witness.get("upstream_r13_cut_outcomes") == prior.get("cut_outcomes")
+                and set(rejects) == {"MERO", "VOSEN", "VOZEN"}
+                and all(type(v) is bool for v in rejects.values())
+                and len(prior["cut_outcomes"]) == 2
+                and row["cut_outcomes"] == ["UNKNOWN" if rejects.get(value, False) else value
+                                            for value in prior["cut_outcomes"]],
+                "FINAL_IPA_R17_ORIGINAL_ROW_AND_REJECTION")
+        winner, opened = row.get("winner"), row.get("open_id")
+        if winner is None or opened is not None:
+            decision = "OTHER" if opened is not None else "UNKNOWN"
+            require(row["cut_outcomes"] == [decision, decision], "FINAL_IPA_R17_OPEN_PATH")
+        else:
+            require(winner in NAMED and type(row.get("eligible")) is bool
+                    and type(row.get("margin")) in (int, float) and math.isfinite(row["margin"]),
+                    "FINAL_IPA_R17_NUMERIC_PATH")
+            decision = row["cut_outcomes"][int(row["eligible"] and row["margin"] >= cuts[winner])]
+        require(row.get("decision") == row.get("research_decision") == decision,
+                "FINAL_IPA_R17_FROZEN_CUT_DECISION")
+    return final
 
 
 def verify_native_acquisition(packet, registration):
@@ -205,7 +320,7 @@ def verify_gates(gates, registration):
     batch_ids = {registration["formal_batch_id"]}
     for role, size in GATES.items():
         gate = gates[role]
-        r13 = registration["scorer_sha256"] == R13_SCORER_SHA256
+        r13 = native_scorer(registration)
         native_g1 = r13 and role == "scorer_blind"
         require(isinstance(gate, dict) and digest(gate) == registration["gates"][role]
                 and (native_g1 or gate.get("schema") == "kws-final-ipa-gate-v1") and gate.get("role") == role
@@ -266,7 +381,7 @@ def verify_formal(evidence, rows, registration):
             and evidence.get("schema") == "kws-final-ipa-evidence-v1" and evidence.get("role") == "formal96"
             and evidence.get("batch_id") == registration["formal_batch_id"]
             and all(evidence.get(k) == v for k, v in scoring_identity(registration).items()), "FINAL_IPA_FORMAL_BATCH")
-    if registration["scorer_sha256"] == R13_SCORER_SHA256:
+    if native_scorer(registration):
         verify_r13_score_binding(evidence, registration)
     verify_native_acquisition(evidence, registration)
     observed = evidence.get("rows")
