@@ -339,6 +339,7 @@ def score(plan_path, plan_pin, root, index_pin):
     sources = {}
     results = {}
     packs = set()
+    resource_sessions = set()
     for word in WORDS:
         entry = index["runs"][word]
         packs.add(validate_binding(root, entry, plan, word))
@@ -402,6 +403,10 @@ def score(plan_path, plan_pin, root, index_pin):
             if budget and entry.get("resources")
             else None
         )
+        if resource is not None:
+            session = entry["resources"]["session_id"]
+            require(session not in resource_sessions, "resource session reused across candidates")
+            resource_sessions.add(session)
         results[word] = {
             "distance_m": metrics,
             "performance_passed": performance,

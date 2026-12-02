@@ -13,7 +13,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         output = pathlib.Path(td) / "soak.json"
         child = (
-            "import time, threading, signal\n"
+            "import os, time, threading, signal\n"
+            "assert os.environ['KWS_SOAK_SESSION_ID'] == 'test-v7-candidate'\n"
             "def stop(*args):\n"
             "    time.sleep(0.10)\n"
             "    raise SystemExit(0)\n"
@@ -34,6 +35,8 @@ def main() -> int:
                 "0.02",
                 "--output",
                 str(output),
+                "--session-id",
+                "test-v7-candidate",
                 "--command",
                 sys.executable,
                 "-c",
@@ -41,6 +44,7 @@ def main() -> int:
             ]
         )
         value = json.loads(output.read_text(encoding="utf-8"))
+        assert value["session_id"] == "test-v7-candidate"
         assert value["schema_version"] == 3
         assert value["completed_requested_duration"] is True
         assert value["elapsed_seconds"] > 0
