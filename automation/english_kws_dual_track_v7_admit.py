@@ -65,6 +65,8 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
     required.update(ipa.FORMAL_JOURNAL_FILES.values())
     required.update("gates/" + role + ".json" for role in ipa.GATES)
     required.update("observations/" + provider + "/sealed.json" for provider in ipa.PROVIDERS)
+    if evidence.get("scorer_sha256") == ipa.R13_SCORER_SHA256:
+        required.update("g1/r13/" + name for name in ipa.R13_G1_FILES)
     if "model_preparation_sha256" in corpus:
         required.add("MODEL_PREPARATION.json")
     require(required <= set(entries) and "FILES.json" not in entries,
@@ -162,6 +164,25 @@ def verify_native_mode(receipt, corpus):
             and type(actual.get("reached_frame_limit")) is bool
             and actual["reached_frame_limit"] == (actual["generated_frames"] == actual["max_frames"])
             and actual.get("stop_ignored") is False, "ACTUAL_SEEDED_CLI_GENERATION_FACTS")
+    if mode == "research-uint32-seed-native-token-plan":
+        token_line = receipt.get("native_token_input_stderr_line")
+        require(isinstance(token_line,str) and token_line.startswith("V7_TOKEN_INPUT "),
+                "CHECKED_NATIVE_TOKEN_INPUT_RECEIPT")
+        tokens=json.loads(token_line[len("V7_TOKEN_INPUT "):],object_pairs_hook=admission.unique_pairs)
+        require(tokens.get("schema")=="voxcpm-research-checked-input-v1"
+                and tokens.get("target_ids")==receipt.get("input_token_ids")
+                and tokens.get("conditioning_ids")==receipt.get("conditioning_token_ids")
+                and isinstance(tokens.get("target_ids"),list) and tokens["target_ids"]
+                and isinstance(tokens.get("conditioning_ids"),list) and tokens["conditioning_ids"]
+                and all(type(n) is int and n>0 for n in tokens["target_ids"]+tokens["conditioning_ids"])
+                and tokens["conditioning_ids"][-1]==101
+                and tokens.get("token_plan_sha256")==receipt.get("token_plan_sha256")
+                and trainer.is_digest(tokens["token_plan_sha256"])
+                and actual["target_tokens"]==len(tokens["target_ids"])
+                and actual["max_frames"]==min(6*len(tokens["target_ids"])+10,2000)
+                and actual["reached_frame_limit"] is False
+                and actual["generated_frames"]==actual["stop_step"]+1,
+                "CHECKED_NATIVE_IDS_AND_TEXT_DERIVED_CAP")
 
 
 def verify_model_preparation(packet, corpus, bundle):
@@ -441,7 +462,7 @@ def run(packet, output, snapshots_output=None, *, registration_sha256=None, b58_
     registration = ipa.pins(plan.get("final_ipa"))
     require(ipa.digest(registration) == registration_sha256, "INDEPENDENT_REGISTRATION_HASH")
     require(isinstance(bundle, dict) and bundle.get("model_gguf_sha256") == registration["model_gguf_sha256"]
-            and bundle.get("runtime_mode") == "research-uint32-seed"
+            and bundle.get("runtime_mode") in trainer.RESEARCH_RUNTIMES
             and bundle.get("donor_reference") == registration["source_lineage_sha256"], "REGISTERED_SEEDED_MODEL_PACKAGE")
     source_contract = trainer.verify_source_bundle_contract(bundle, corpus, training_plan)
     require(source_contract["source_plan_sha256"] == plan.get("source_plan_sha256"),

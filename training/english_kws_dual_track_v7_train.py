@@ -41,7 +41,17 @@ RUNTIME_VARIANTS = {
         "patch_sha256": "b94a381228b2da32a436ef69deb645436c882e15b1976451b3e2841a69e1e6f5",
         "effective_tts_source_sha256": "ae2d87d255b87162656252006171b81158be943ca8c1b657255bdca94cfafa5f",
     },
+    "research-uint32-seed-native-token-plan": {
+        "upstream_tts_source_sha256": "97c140d97dfa0a34c232f02eca9340d3840dbad27288b77d81ff2e115b02409f",
+        "patch_sha256": "b94a381228b2da32a436ef69deb645436c882e15b1976451b3e2841a69e1e6f5",
+        "native_acquisition_patch_sha256": "df90c07f8ee6c59bf82c628ea1c2185f1672f5f9ef16e1121ed31d123da6ef5b",
+        "token_plan_patch_sha256": "96a4345b810c128f89717b09593056758446341b9e77955e7f17da8f1877f059",
+        "effective_tts_source_sha256": "8df46930f18b8af312aa7a01f6efacfb0348db8f8a178287757c347a17498e7e",
+        "converter_wrapper_sha256": "d82e5d9614acdcb1e5d7acfb3840873b6f57e5822b8d8eaedb2dd359ab59bdae",
+        "conversion_pythonhashseed": "0",
+    },
 }
+RESEARCH_RUNTIMES = ("research-uint32-seed", "research-uint32-seed-native-token-plan")
 
 
 def need(ok, reason):
@@ -102,7 +112,7 @@ def validate_training_plan(plan):
              "G3_POSITIVE_SOURCE_PLAN_BINDING")
         release = plan.get("research_release")
         ipa.pins(release.get("final_ipa") if isinstance(release, dict) else None)
-        need(isinstance(release, dict) and release.get("runtime_mode") == "research-uint32-seed"
+        need(isinstance(release, dict) and release.get("runtime_mode") in RESEARCH_RUNTIMES
              and is_digest(release.get("tts_binary_sha256")) and is_digest(release.get("confirmation_receipt_sha256"))
              and is_digest(release.get("packet_files_sha256")) and isinstance(release.get("snapshots"), dict)
              and set(release["snapshots"]) == set(admission.CANDIDATES)
@@ -677,7 +687,7 @@ def verify_confirmation(path, release):
     receipt = read_json(path)
     need(sha(Path(path).read_bytes()) == release["confirmation_receipt_sha256"]
          and receipt.get("schema") == "kws-final-ipa-training-release-v1"
-         and receipt.get("runtime_mode") == release["runtime_mode"] == "research-uint32-seed"
+         and receipt.get("runtime_mode") == release["runtime_mode"] and release["runtime_mode"] in RESEARCH_RUNTIMES
          and receipt.get("tts_binary_sha256") == release["tts_binary_sha256"]
          and receipt.get("final_ipa") == release["final_ipa"],
          "CONFIRMED_NEW_SYNTHETIC_ONLY_BATCH_REQUIRED")
