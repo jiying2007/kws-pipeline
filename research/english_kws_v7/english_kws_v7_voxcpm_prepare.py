@@ -18,6 +18,7 @@ import english_kws_v7_final_ipa as ipa
 TRAIN=("af_bella","af_sarah","am_michael","am_puck","af_nicole","am_fenrir")
 DEV=("af_aoede","am_echo")
 RESEARCH=("af_bella","af_aoede")
+CONFIRMATION=("af_sarah","am_echo")
 DONOR_ARCHIVE="8b86b46759f6f2bd084cd37e1c804c72058fe52ec57f6c221c912eeca96092e5"
 DONOR_PACKAGE="a129dc6364a286bd6a92c396e9862459d3d3e45f2c15596ed5a94dcee5789efd"
 DONOR_MODEL="496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4"
@@ -72,7 +73,8 @@ def prepare(a):
         folder=a.output/role;native=folder/"native";native.mkdir(parents=True)
         shutil.copytree(a.kit/"source/tokenizer",native/"tokenizer")
         (native/"references").mkdir();(native/"inputs").mkdir()
-        sources={p:source_registry[p] for p in (TRAIN+DEV if role=="formal96" else RESEARCH)}
+        presets=TRAIN+DEV if role=="formal96" else CONFIRMATION if role=="voxcpm_confirmation" else RESEARCH
+        sources={p:source_registry[p] for p in presets}
         for source in sources.values():
             name=source["wav_sha256"]+".wav";shutil.copyfile(a.references/"references"/name,native/"references"/name)
         batch=a.batch_prefix+"-"+role
@@ -84,7 +86,7 @@ def prepare(a):
             mother_label=label
             partial=None;crop=None
             if label=="PARTIAL":
-                partial="MERO" if preset==RESEARCH[0] else "VOSEN";mother_label=partial;crop=[0,6400]
+                partial="MERO" if preset==CONFIRMATION[0] else "VOSEN";mother_label=partial;crop=[0,6400]
             if mother_label in journal.NAMES:
                 spelling,phones=journal.NAMES[mother_label]
                 text="Hey "+spelling+"." if arm=="spelling" else "{HH EY1} {"+phones+"}."
@@ -145,8 +147,9 @@ def prepare(a):
         observer_launcher_sha256=OBSERVER_LAUNCHER,model_gguf_sha256=bridge.NATIVE_GGUF_SHA,
         runtime_mode=MODE,tts_binary_sha256=bridge.NATIVE_BINARY_SHA,preregistered=registered,
         native_acquisitions={},completed_gates={},g1_entry_sha256=None,g1_files=None,thresholds_sha256=None,
-        reference_reuse="bella TRAIN and aoede DEV are the same declared references in G2 and formal96; all generated mothers are fresh",
+        reference_reuse="G2 comparison uses bella TRAIN and aoede DEV; independent confirmation uses sarah TRAIN and echo DEV; formal96 retains the original TRAIN6/DEV2 roles; all generated mothers are fresh",
         source_roles=dict(train=list(TRAIN),development=list(DEV)),research_references=list(RESEARCH),
+        confirmation_references=list(CONFIRMATION),
         source_calls_at_preparation=0,training_authority=False)
     bridge.write(a.output/"DRAFT_SOURCE_REGISTRATION.json",draft)
     print(json.dumps(dict(prepared=registered,new_source_calls=0,requires="genuine G1 intake and protected-main source registration"),indent=2))

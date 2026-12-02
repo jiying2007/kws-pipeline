@@ -1,0 +1,8 @@
+{
+  "schema": "kws-v7-real-training-artifacts-v1",
+  "enabled": false,
+  "pipeline_commit": null,
+  "code_pins": {},
+  "training_plan_sha256": null,
+  "artifacts": {}
+}

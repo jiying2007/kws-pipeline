@@ -200,5 +200,21 @@ class R13BridgeTests(unittest.TestCase):
             self.assertTrue(all((a.snapshots/candidate/"SNAPSHOT.json").is_file() for candidate in ipa.TARGETS))
             self.assertFalse(packet_builder.trainer.load_plan()["enabled"])
 
+    def test_confirmation_uses_two_new_sources_even_if_aliases_are_changed(self):
+        import english_kws_v7_voxcpm_prepare as prepare
+        self.assertEqual(prepare.RESEARCH,("af_bella","af_aoede"))
+        self.assertEqual(prepare.CONFIRMATION,("af_sarah","am_echo"))
+        self.assertEqual(set(prepare.RESEARCH)&set(prepare.CONFIRMATION),set())
+        def sources(names):
+            return {name:dict(source_speaker_id=name,pcm_sha256=ipa.digest(name)) for name in names}
+        comparisons=[sources(prepare.RESEARCH),sources(prepare.RESEARCH)]
+        current=dict(sources=sources(prepare.CONFIRMATION))
+        bridge.verify_confirmation_sources(current,comparisons)
+        for key in ("source_speaker_id","pcm_sha256"):
+            wrong=copy.deepcopy(current)
+            wrong["sources"][prepare.CONFIRMATION[0]][key]=comparisons[0][prepare.RESEARCH[0]][key]
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError,"confirmation sources must be distinct"):
+                bridge.verify_confirmation_sources(wrong,comparisons)
+
 
 if __name__=="__main__":unittest.main()

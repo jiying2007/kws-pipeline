@@ -1,0 +1,131 @@
+name: English KWS V7 G4 independent one-shot candidate training
+'on':
+  pull_request:
+    branches: [main]
+    paths:
+      - automation/english_kws_v7_training_plan.json
+      - automation/english_kws_v7_training_artifacts.json
+      - .github/workflows/english-kws-v7-train.yml
+  push:
+    branches: [main]
+    paths:
+      - automation/english_kws_v7_training_plan.json
+      - automation/english_kws_v7_training_artifacts.json
+      - .github/workflows/english-kws-v7-train.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: english-kws-v7-training-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contract:
+    if: github.repository == 'jiying2007/kws-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      enabled: ${{ steps.plan.outputs.enabled }}
+      before: ${{ steps.plan.outputs.before }}
+      pipeline: ${{ steps.plan.outputs.pipeline }}
+      candidates: ${{ steps.plan.outputs.candidates }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Read candidate-specific release roster without PCM
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib,json,re
+          from pathlib import Path
+          raw=Path('automation/english_kws_v7_training_plan.json').read_bytes()
+          p=json.loads(raw); b=json.loads(Path('automation/english_kws_v7_training_artifacts.json').read_bytes())
+          if type(p['enabled']) is not bool or b['enabled']!=p['enabled']:
+              raise SystemExit('exact joint training/artifact state required')
+          candidates=[]
+          if p['enabled']:
+              candidates=sorted(p['research_release']['snapshots'])
+              if not candidates or not set(candidates)<={'MERO','VOSEN'} or set(b['artifacts'])!=set(candidates):
+                  raise SystemExit('nonempty qualified candidate roster required')
+              if b['training_plan_sha256']!=hashlib.sha256(raw).hexdigest() or not re.fullmatch('[a-f0-9]{40}',b['pipeline_commit']):
+                  raise SystemExit('exact frozen plan and code required')
+          elif b['artifacts'] or p.get('research_release'):
+              raise SystemExit('disabled training has no artifacts or qualification')
+          print('enabled='+str(p['enabled']).lower())
+          print('before='+p['next_main_before'])
+          print('pipeline='+str(b['pipeline_commit'] or ''))
+          print('candidates='+json.dumps(candidates,separators=(',',':')))
+          PY
+  train:
+    needs: contract
+    if: >-
+      needs.contract.outputs.enabled == 'true' &&
+      github.repository == 'jiying2007/kws-data' && github.event.repository.private == false &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      github.event.before == needs.contract.outputs.before
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: ${{ fromJSON(needs.contract.outputs.candidates) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: data
+          persist-credentials: false
+          sparse-checkout: automation
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jiying2007/kws-pipeline
+          ref: ${{ needs.contract.outputs.pipeline }}
+          path: pipeline
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            automation
+            training
+            research/english_kws_v7
+            configs/research
+            configs/runtime
+            tools
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
+      - name: Require the real first main attempt before runtime or artifact access
+        run: |
+          set -euo pipefail
+          python3 -I -S -B pipeline/automation/english_kws_v7_training_handoff.py --guard \
+            --plan data/automation/english_kws_v7_training_plan.json --binding data/automation/english_kws_v7_training_artifacts.json
+      - name: Install the existing pinned core runtime and fixed ONNX export dependency
+        working-directory: pipeline
+        run: |
+          set -euo pipefail
+          bash training/setup_core_runtime.sh "$RUNNER_TEMP/v7-core"
+          "$RUNNER_TEMP/v7-core/bin/pip" install --disable-pip-version-check --no-input 'onnx==1.17.0'
+          "$RUNNER_TEMP/v7-core/bin/pip" check
+      - name: Authenticate only this candidate snapshot and train once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/v7-core/bin/python" -I -B pipeline/automation/english_kws_v7_training_handoff.py --train \
+            --plan data/automation/english_kws_v7_training_plan.json --binding data/automation/english_kws_v7_training_artifacts.json \
+            --candidate "$CANDIDATE" --work "$RUNNER_TEMP/v7-training-input" --output "$RUNNER_TEMP/v7-model"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v7-model-${{ matrix.candidate }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/v7-model/models/
+            ${{ runner.temp }}/v7-model/TRAINING.json
+            ${{ runner.temp }}/v7-model/MODEL_MANIFEST.json
+            ${{ runner.temp }}/v7-model/STARTED.json
+            ${{ runner.temp }}/v7-model/STOP.json
+          if-no-files-found: warn
+          retention-days: 90
+      # RESULT.json contains per-DEV observations and is deliberately absent
+      # from the public artifact. Private result retention must be bound first.

@@ -155,7 +155,9 @@ def build(a):
            for p in sorted(a.output.rglob("*")) if p.is_file()]
     bridge.write(a.output/"FILES.json",dict(schema="english-kws-dual-track-v7-files-v1",files=files))
     result=admission.run(a.output,a.admission,a.snapshots,registration_sha256=ipa.digest(registration))
-    return 0 if result["data_admitted"] else 2
+    # The final plan qualifies each candidate independently. The summary's
+    # data_admitted field still reports whether both candidates are ready.
+    return 0 if any(value["training_snapshot_allowed"] for value in result["candidate_manifests"].values()) else 2
 
 
 def main():

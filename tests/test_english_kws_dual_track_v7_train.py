@@ -9,6 +9,7 @@ import tempfile
 import wave
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "training"))
@@ -16,6 +17,77 @@ import english_kws_dual_track_v7_train as trainer
 
 
 class V7TrainingPlanTests(unittest.TestCase):
+    def test_failed_forward_preserves_entered_and_completed_counts(self):
+        counts=trainer.ExecutionCounts()
+        self.assertEqual(counts.call("train", lambda value:value+1, 2),3)
+        counts.updates=1
+        self.assertEqual(counts.call("frozen_reload_alignment", lambda value:value, 3),3)
+        def interrupted(_value):
+            raise RuntimeError("fixture interruption; no model")
+        with self.assertRaisesRegex(RuntimeError,"fixture interruption"):
+            counts.call("frozen_reload_alignment", interrupted, None)
+        report=counts.report()
+        self.assertEqual(report["actual_optimizer_updates"],1)
+        self.assertEqual(report["actual_training_forwards"],1)
+        self.assertEqual(report["actual_development_forwards"],0)
+        self.assertEqual(report["actual_auxiliary_forwards"]["frozen_reload_alignment"],1)
+        self.assertEqual(report["attempted_forwards"]["frozen_reload_alignment"],2)
+        self.assertEqual(report["auxiliary_forward_total"],1)
+
+    def ready_plan_fixture(self, candidates=("MERO", "VOSEN")):
+        """Identity fixture only; no actual gate or training qualification is issued."""
+        plan = trainer.load_plan()
+        ipa = trainer.ipa
+        final = dict(protocol_sha256=ipa.REGISTRY_SHA256,
+            scoring_protocol_sha256=ipa.R16_SOURCE_PROTOCOL_SHA256,
+            scorer_sha256=ipa.R13_SCORER_SHA256, thresholds_sha256=ipa.digest("fixture-lock"),
+            gates={role:ipa.digest(["fixture-gate",role]) for role in ipa.GATES},
+            native_acquisition={role:{key:ipa.digest(["fixture-native",role,key]) for key in ipa.NATIVE_DIGESTS}
+                                for role in ipa.NATIVE_SIZES},
+            formal_batch_id="schema-fixture-only", formal_evidence_sha256=ipa.digest("fixture-evidence"),
+            model_gguf_sha256=ipa.digest("fixture-model"), source_lineage_sha256=ipa.digest("fixture-lineage"),
+            g1_files={name:ipa.digest(["fixture-g1",name]) for name in ipa.R13_G1_FILES})
+        final["g1_files"]["THRESHOLDS.json"] = final["thresholds_sha256"]
+        release = dict(final_ipa=final, runtime_mode="research-uint32-seed-native-token-plan",
+            tts_binary_sha256=ipa.digest("fixture-binary"), confirmation_receipt_sha256=ipa.digest("fixture-confirmation"),
+            packet_files_sha256=ipa.digest("fixture-files"),
+            snapshots={candidate:ipa.digest(["fixture-snapshot",candidate]) for candidate in candidates})
+        plan.update(enabled=True, status="READY_FOR_MULTISOURCE_G3", source_plan_sha256=ipa.digest("fixture-plan"),
+                    research_release=release)
+        plan["execution"]["enabled"] = True
+        plan["source_bundle"].update(status="BOUND",source_plan_sha256=plan["source_plan_sha256"],
+            source_run={"fixture_only":True}, donor_reference=final["source_lineage_sha256"],
+            runtime_mode=release["runtime_mode"],model_gguf_sha256=final["model_gguf_sha256"],
+            tts_binary_sha256=release["tts_binary_sha256"])
+        return plan
+
+    def test_only_nonempty_qualified_candidate_subsets_are_released(self):
+        for candidates in (("MERO",), ("VOSEN",), ("MERO", "VOSEN")):
+            with self.subTest(candidates=candidates):
+                plan=self.ready_plan_fixture(candidates)
+                self.assertIs(trainer.validate_training_plan(plan),plan)
+                self.assertEqual(set(plan["candidates"]), {"MERO","VOSEN"})
+        for candidates in ((), ("MERO","UNREGISTERED")):
+            with self.subTest(candidates=candidates), self.assertRaisesRegex(ValueError,"CANDIDATE_SNAPSHOT_PINS"):
+                trainer.validate_training_plan(self.ready_plan_fixture(candidates))
+        for attack in ("shared", "zero", "invalid"):
+            plan=self.ready_plan_fixture()
+            plan["research_release"]["snapshots"]["VOSEN"] = (
+                plan["research_release"]["snapshots"]["MERO"] if attack=="shared" else "0"*64 if attack=="zero" else "invalid")
+            with self.subTest(attack=attack), self.assertRaisesRegex(ValueError,"CANDIDATE_SNAPSHOT_PINS"):
+                trainer.validate_training_plan(plan)
+
+    def test_unqualified_candidate_stops_before_confirmation_pcm_or_torch(self):
+        plan=self.ready_plan_fixture(("MERO",))
+        with patch.object(trainer,"load_plan",return_value=plan), \
+             patch.object(trainer,"guard",return_value={}), \
+             patch.object(trainer,"verify_confirmation") as confirmation, \
+             patch.object(trainer,"verify_training_snapshot") as snapshot, \
+             patch.object(trainer,"read_pcm") as pcm, \
+             self.assertRaisesRegex(ValueError,"CANDIDATE_NOT_ADMITTED_FOR_THIS_RELEASE"):
+            trainer.run("does-not-exist", "VOSEN", "must-not-be-created")
+        confirmation.assert_not_called();snapshot.assert_not_called();pcm.assert_not_called()
+
     def test_two_candidates_have_independent_one_shot_budgets(self):
         report = trainer.source_check()
         self.assertEqual(report["status"], "WAITING_FOR_VOXCPM_G3_SOURCE")
