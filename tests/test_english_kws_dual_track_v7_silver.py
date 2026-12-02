@@ -267,6 +267,106 @@ class V7AdmissionTests(unittest.TestCase):
             self.assertTrue(manifest["locked_test_sealed_from_training_and_mining"])
             self.assertTrue(all(not row["optimizer_allowed"] for row in manifest["rows"]))
 
+    def r13_fixture(self, protocol=ipa.R13_SCORING_PROTOCOL_SHA256):
+        """Schema-only custody fixtures; these are not generated or admitted G1 observations."""
+        pin = self.plan["final_ipa"]
+        pin.update(scorer_sha256=ipa.R13_SCORER_SHA256,
+                   scoring_protocol_sha256=protocol)
+        ident = ipa.scoring_identity(pin)
+        for packet in (*self.gates.values(), self.evidence):
+            packet.update(ident)
+        gate = self.gates["scorer_blind"]
+        del gate["schema"], gate["evidence_sha256"]
+        rows = [{"id": ipa.digest(["g1-fixture", i])[:32], "pcm_sha256": ipa.digest(["pcm", i])}
+                for i in range(144)]
+        design = dict(role="scorer_blind", batch_id=gate["batch_id"],
+                      protocol_sha256=protocol,
+                      rows=[{"id": r["id"], "engine": "a" if i < 72 else "b"} for i,r in enumerate(rows)])
+        docs = {"DESIGN.json": design, "MANIFEST.json": {"sample_rate": 16000, "rows": rows},
+                "ANONYMOUS.json": dict(schema="kws-contrast-pronunciation-r13-anonymous-v1",
+                    formal_gate_authority=False, training_authority=False, rows=rows, n=144,
+                    model_manifest_sha256=ipa.R13_SCORER_SHA256, threshold_source="external-frozen")}
+        raw = lambda value: json.dumps(value, sort_keys=True, indent=2).encode() + b"\n"
+        hashes = {k: v7.sha(raw(v)) for k, v in docs.items()}
+        docs["REGISTRATION.json"] = dict(protocol_sha256=protocol,
+            scorer_sha256=ipa.R13_SCORER_SHA256, worker_sha256=ipa.R13_WORKER_SHA256,
+            training_authority=False, preregistered={"scorer_blind": {
+                "batch_id": gate["batch_id"], "design_sha256": hashes["DESIGN.json"]}})
+        hashes["REGISTRATION.json"] = v7.sha(raw(docs["REGISTRATION.json"]))
+        docs["THRESHOLDS.json"] = dict(schema="kws-contrast-pronunciation-r13-calibration-v1",
+            scorer=ipa.R13_SCORER_SHA256, protocol_sha256=protocol,
+            thresholds=dict.fromkeys(ipa.NAMED,0.0),
+            source_registration_sha256=hashes["REGISTRATION.json"])
+        hashes["THRESHOLDS.json"] = v7.sha(raw(docs["THRESHOLDS.json"]))
+        pin["thresholds_sha256"] = hashes["THRESHOLDS.json"]
+        for packet in (*self.gates.values(), self.evidence):
+            packet["thresholds_sha256"] = pin["thresholds_sha256"]
+        docs["ANONYMOUS.json"].update(thresholds_sha256=pin["thresholds_sha256"],
+                                    manifest_sha256=hashes["MANIFEST.json"])
+        hashes["ANONYMOUS.json"] = v7.sha(raw(docs["ANONYMOUS.json"]))
+        gate.update(anonymous_sha256=hashes["ANONYMOUS.json"], design_sha256=hashes["DESIGN.json"],
+            source_manifest_sha256=hashes["MANIFEST.json"], source_registration_sha256=hashes["REGISTRATION.json"],
+            worker_sha256=ipa.R13_WORKER_SHA256, target_non_target_denominator={k:132 for k in ipa.TARGETS},
+            decisions={**gate["counts"]["own_supported"], "UNKNOWN":48})
+        docs["GATE.json"] = gate
+        hashes["GATE.json"] = v7.sha(raw(gate))
+        docs["ADMISSION.json"] = dict(schema="kws-r13-g1-admission-v1", role="scorer_blind",
+            next_roles=["voxcpm_targets", "voxcpm_nears"], gate_sha256=hashes["GATE.json"],
+            **ipa.scoring_identity(pin), source_manifest_sha256=gate["source_manifest_sha256"],
+            counts=gate["counts"], planned_rows=144, receipt_count=576, training_authority=False,
+            **{k: str(i)*40+":research/fixture.json" for i,k in enumerate(
+                ("registration_ref", "calibration_ref", "blind_result_ref"), 1)})
+        blobs = {k:raw(v) for k,v in docs.items()}
+        pin["g1_files"] = {k:v7.sha(v) for k,v in blobs.items()}
+        for role, packet in [(r,g) for r,g in self.gates.items() if r!="scorer_blind"] + [("formal96",self.evidence)]:
+            packet["r13_binding"] = dict(schema="kws-r13-final-ipa-score-binding-v1",
+                source_protocol_sha256=ipa.REGISTRY_SHA256, g1_admission_sha256=pin["g1_files"]["ADMISSION.json"],
+                anonymous_sha256=ipa.digest([role,"anonymous"]), source_manifest_sha256=ipa.digest([role,"manifest"]),
+                source_registration_sha256=ipa.digest("g2-registration"),
+                design_sha256=packet.get("design_sha256",ipa.digest([role,"design"])), worker_sha256=ipa.R13_WORKER_SHA256)
+        pin["gates"] = {k:ipa.digest(v) for k,v in self.gates.items()}
+        pin["formal_evidence_sha256"] = ipa.digest(self.evidence)
+        for name, data in blobs.items():
+            path = self.root/"g1/r13"/name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        return blobs
+
+    def test_r13_native_gate_and_raw_lock_reach_formal_admission_without_training(self):
+        blobs = self.r13_fixture()
+        self.assertNotEqual(ipa.digest(json.loads(blobs["THRESHOLDS.json"])),
+                            self.plan["final_ipa"]["thresholds_sha256"])
+        result = v7.build_admission(self.corpus, self.evidence, self.root,
+                                   profile=PROFILE, plan=self.plan, gates=self.gates)
+        self.assertTrue(result["summary"]["data_admitted"])
+        self.assertFalse(result["summary"]["training_authorized"])
+        self.assertTrue(all(not m["optimizer_allowed"] for m in result["candidate_manifests"].values()))
+
+    def test_r13_wrong_generation_or_synthetic_legacy_gate_is_rejected_after_rehash(self):
+        self.r13_fixture()
+        for field, value in (("protocol_sha256",ipa.REGISTRY_SHA256), ("scorer_sha256",ipa.SCORER_SHA256),
+                             ("schema","kws-final-ipa-gate-v1"), ("evidence_sha256","e"*64),
+                             ("worker_sha256","f"*64), ("target_non_target_denominator",{"MERO":131,"VOSEN":132})):
+            with self.subTest(field=field):
+                gates, reg = copy.deepcopy(self.gates), copy.deepcopy(self.plan["final_ipa"])
+                gates["scorer_blind"][field]=value
+                reg["gates"]["scorer_blind"]=ipa.digest(gates["scorer_blind"])
+                with self.assertRaises(ValueError): ipa.verify_gates(gates,reg)
+
+    def test_r13_receipt_and_raw_threshold_bytes_cannot_be_rebound(self):
+        blobs=self.r13_fixture()
+        bad=dict(blobs); bad["THRESHOLDS.json"]+=b" "
+        with self.assertRaisesRegex(ValueError,"G1_RAW_BYTES"):
+            ipa.verify_r13_g1_files(bad,self.gates,self.plan["final_ipa"])
+        receipt=json.loads(blobs["ADMISSION.json"]); receipt["gate_sha256"]="f"*64
+        bad=dict(blobs); bad["ADMISSION.json"]=json.dumps(receipt).encode()
+        reg=copy.deepcopy(self.plan["final_ipa"]); reg["g1_files"]["ADMISSION.json"]=v7.sha(bad["ADMISSION.json"])
+        with self.assertRaisesRegex(ValueError,"INTAKE_RECEIPT"):
+            ipa.verify_r13_g1_files(bad,self.gates,reg)
+        gate=copy.deepcopy(self.gates["voxcpm_targets"]); gate["r13_binding"]["g1_admission_sha256"]="f"*64
+        with self.assertRaisesRegex(ValueError,"R13_SCORE_BINDING"):
+            ipa.verify_r13_score_binding(gate,self.plan["final_ipa"])
+
     def test_missing_or_wrong_native_receipt_prevents_formal_batch_admission(self):
         self.evidence["rows"][0]["receipt_sha256"]["whisper"] = "f" * 64
         self.evidence["rows_sha256"] = ipa.digest(self.evidence["rows"])
@@ -426,6 +526,13 @@ class V7AdmissionTests(unittest.TestCase):
                     v7.build_admission(self.corpus, self.evidence, root, profile=PROFILE, plan=self.plan, gates=self.gates)
 
     def test_packet_entry_and_reviewed_release_use_independent_hashes(self):
+        self.packet_entry_and_reviewed_release()
+
+    def test_r13_packet_inventory_snapshots_and_checked_runtime_reach_training_guard(self):
+        self.r13_fixture()
+        self.packet_entry_and_reviewed_release(r13=True)
+
+    def packet_entry_and_reviewed_release(self, r13=False):
         from contextlib import redirect_stdout
         from shutil import copytree
         with tempfile.TemporaryDirectory() as temp:
@@ -436,7 +543,7 @@ class V7AdmissionTests(unittest.TestCase):
             bundle = copy.deepcopy(train_plan["source_bundle"])
             run = {"repository": v7trainer.REPO, "run_id": "100", "commit": "3" * 40,
                    "parent": "2" * 40, "attempt": 1}
-            mode = "research-uint32-seed"
+            mode = "research-uint32-seed-native-token-plan" if r13 else "research-uint32-seed"
             bundle.update(status="BOUND", source_run=run, donor_reference=ipa.digest(self.groups), source_plan_sha256=self.plan["source_plan_sha256"],
                           runtime_mode=mode, tts_binary_sha256="5" * 64, model_gguf_sha256=self.plan["final_ipa"]["model_gguf_sha256"])
             self.plan["source_bundle"] = bundle
@@ -476,10 +583,19 @@ class V7AdmissionTests(unittest.TestCase):
                               tts_binary_sha256=bundle["tts_binary_sha256"], seed=700,
                               native_decode_stderr_line='V7_DECODE {"seed":700,"target_tokens":7,"max_frames":80,'
                               '"generated_frames":17,"stop_step":16,"reached_frame_limit":false,"stop_ignored":false}')
+                if r13:
+                    native.update(conditioning_token_ids=[11,14,32,4,101],token_plan_sha256="6"*64,
+                        native_decode_stderr_line='V7_DECODE {"seed":700,"target_tokens":3,"max_frames":28,'
+                        '"generated_frames":17,"stop_step":16,"reached_frame_limit":false,"stop_ignored":false}',
+                        native_token_input_stderr_line='V7_TOKEN_INPUT '+json.dumps({
+                            "schema":"voxcpm-research-checked-input-v1","target_ids":[14,32,4],
+                            "conditioning_ids":[11,14,32,4,101],"token_plan_sha256":"6"*64}))
                 (packet / "bases" / (base_id + ".returned.json")).write_bytes(v7.canonical(native))
             for name, value in (("CORPUS_MANIFEST", self.corpus), ("EXECUTION_PLAN", self.plan),
                                 ("FINAL_IPA_EVIDENCE", self.evidence)):
                 (packet / (name + ".json")).write_bytes(v7.canonical(value))
+            for role, value in self.gates.items():
+                (packet/"gates"/(role+".json")).write_bytes(v7.canonical(value))
             files = []
             for path in sorted(p for p in packet.rglob("*") if p.is_file()):
                 raw = path.read_bytes()

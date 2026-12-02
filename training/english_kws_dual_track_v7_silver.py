@@ -226,6 +226,10 @@ def build_admission(corpus, evidence, root, *, profile, plan, gates, open_roles=
     rows, groups = _validate_corpus(corpus, plan)
     registration = plan.get("final_ipa")
     ipa.verify_gates(gates, registration)
+    if registration["scorer_sha256"] == ipa.R13_SCORER_SHA256:
+        files = {name: read_member(root, "g1/r13/" + name, registration["g1_files"][name])
+                 for name in ipa.R13_G1_FILES}
+        ipa.verify_r13_g1_files(files, gates, registration)
     by_pcm = ipa.verify_formal(evidence, rows, registration)
     pins = registration["native_acquisition"]["formal96"]
     journal = {key: json.loads(read_member(root, path, pins[key]), object_pairs_hook=unique_pairs)

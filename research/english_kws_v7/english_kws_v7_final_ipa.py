@@ -6,11 +6,19 @@ captures, the registry, and optimizer input files are pinned by raw byte hash.
 from collections import defaultdict
 import hashlib
 import json
+import math
 import re
 
 
 REGISTRY_SHA256 = "949cf70e9d2ff67de74258bda934eb9f1c404915b2fa9059b65e156b5d93a6dd"
 SCORER_SHA256 = "4c72baa1d293de5b673b9383fca46efa62fe742dacb8bbda4f8570fd827f7b7f"
+R13_SCORER_SHA256 = "06596f472ade5eef9527e7335558fe9d3116b435e873b136fd103997d3e7e916"
+R13_SCORING_PROTOCOL_SHA256 = "991cc5da7c4b7de78548b02137ddd26513f9bab029bf27ff672da0f8fbfa7cac"
+R16_SOURCE_PROTOCOL_SHA256 = "bc87af0c0ae659ee93b7a41842708d633d33552f3e6e9df41fbd9a693d9d95f7"
+R13_SCORING_PROTOCOLS = frozenset((R13_SCORING_PROTOCOL_SHA256, R16_SOURCE_PROTOCOL_SHA256))
+R13_WORKER_SHA256 = "e2b7ec0e5524d5e5dba21062f422f0c97140964808c30085d5f52b1611cb6382"
+R13_G1_FILES = ("ADMISSION.json", "GATE.json", "THRESHOLDS.json", "ANONYMOUS.json",
+                "DESIGN.json", "REGISTRATION.json", "MANIFEST.json")
 NAMED = {"MERO", "MIRO", "NERO", "MEMO", "VOSEN", "BOSEN_S", "VOZEN", "BOSEN_Z"}
 TARGETS = {"MERO", "VOSEN"}
 PROVIDERS = ("qwen", "whisper", "parakeet", "phoneme")
@@ -40,9 +48,20 @@ def is_digest(value):
 
 def pins(registration):
     keys = {*IDENTITY, "gates", "native_acquisition", "formal_batch_id", "formal_evidence_sha256", "model_gguf_sha256", "source_lineage_sha256"}
-    require(isinstance(registration, dict) and set(registration) == keys
+    require(isinstance(registration, dict), "FINAL_IPA_REGISTERED_PINS")
+    r13 = registration.get("scorer_sha256") == R13_SCORER_SHA256
+    if r13:
+        keys.update(("scoring_protocol_sha256", "g1_files"))
+        require(registration.get("scoring_protocol_sha256") in R13_SCORING_PROTOCOLS,
+                "FINAL_IPA_R13_SCORING_PROTOCOL")
+        files = registration.get("g1_files")
+        require(isinstance(files, dict) and set(files) == set(R13_G1_FILES)
+                and all(is_digest(value) for value in files.values())
+                and files["THRESHOLDS.json"] == registration.get("thresholds_sha256"),
+                "FINAL_IPA_R13_G1_FILES")
+    require(set(registration) == keys
             and registration["protocol_sha256"] == REGISTRY_SHA256
-            and registration["scorer_sha256"] == SCORER_SHA256
+            and registration["scorer_sha256"] == (R13_SCORER_SHA256 if r13 else SCORER_SHA256)
             and all(is_digest(registration[k]) for k in (*IDENTITY, "formal_evidence_sha256", "model_gguf_sha256", "source_lineage_sha256"))
             and isinstance(registration["formal_batch_id"], str) and registration["formal_batch_id"]
             and isinstance(registration["gates"], dict) and set(registration["gates"]) == set(GATES)
@@ -55,6 +74,113 @@ def pins(registration):
     for key in NATIVE_DIGESTS:
         require(len({pair[key] for pair in native.values()}) == len(native), "FINAL_IPA_REUSED_NATIVE_BATCH")
     return registration
+
+
+def scoring_identity(registration):
+    """Keep the source experiment contract separate from the admitted scorer's protocol."""
+    return {"protocol_sha256": registration.get("scoring_protocol_sha256", registration["protocol_sha256"]),
+            "scorer_sha256": registration["scorer_sha256"],
+            "thresholds_sha256": registration["thresholds_sha256"]}
+
+
+def r13_gate_shape(gate, registration):
+    """Read the original R13 gate, without fabricating legacy schema/evidence fields."""
+    files = registration["g1_files"]
+    require("schema" not in gate and "evidence_sha256" not in gate
+            and gate.get("anonymous_sha256") == files["ANONYMOUS.json"]
+            and gate.get("design_sha256") == files["DESIGN.json"]
+            and gate.get("source_manifest_sha256") == files["MANIFEST.json"]
+            and gate.get("source_registration_sha256") == files["REGISTRATION.json"]
+            and gate.get("worker_sha256") == R13_WORKER_SHA256
+            and gate.get("target_non_target_denominator") == {k: 132 for k in TARGETS},
+            "FINAL_IPA_R13_ORIGINAL_GATE")
+    decisions, own = gate.get("decisions"), gate.get("counts", {}).get("own_supported", {})
+    require(isinstance(decisions, dict) and set(decisions) <= NAMED | {"OTHER", "UNKNOWN"}
+            and all(integer(v, 0, 144) for v in decisions.values()) and sum(decisions.values()) == 144
+            and all(decisions.get(k, 0) >= own.get(k, 145) for k in NAMED)
+            and all(decisions.get(k, 0) == own.get(k) for k in TARGETS),
+            "FINAL_IPA_R13_G1_DECISIONS")
+
+
+def verify_r13_score_binding(packet, registration):
+    binding = packet.get("r13_binding")
+    require(isinstance(binding, dict) and set(binding) == {
+                "schema", "source_protocol_sha256", "g1_admission_sha256", "anonymous_sha256",
+                "source_manifest_sha256", "source_registration_sha256", "design_sha256", "worker_sha256"}
+            and binding["schema"] == "kws-r13-final-ipa-score-binding-v1"
+            and binding["source_protocol_sha256"] == REGISTRY_SHA256
+            and binding["g1_admission_sha256"] == registration["g1_files"]["ADMISSION.json"]
+            and binding["worker_sha256"] == R13_WORKER_SHA256
+            and all(is_digest(binding[k]) for k in ("anonymous_sha256", "source_manifest_sha256",
+                                                   "source_registration_sha256", "design_sha256"))
+            and (packet["role"] == "formal96" or binding["design_sha256"] == packet["design_sha256"]),
+            "FINAL_IPA_R13_SCORE_BINDING")
+
+
+def verify_r13_g1_files(blobs, gates, registration):
+    """Read back bytes from the already cold-replayed, protected-main G1 intake.
+
+    This is custody validation, not a replacement for intake13's neural replay or
+    protected-main ancestry checks. The R13 producer runs that unchanged entry.
+    """
+    require(registration.get("protocol_sha256") == REGISTRY_SHA256
+            and registration.get("scoring_protocol_sha256") in R13_SCORING_PROTOCOLS
+            and registration.get("scorer_sha256") == R13_SCORER_SHA256
+            and set(registration.get("g1_files", {})) == set(R13_G1_FILES)
+            and registration["g1_files"]["THRESHOLDS.json"] == registration.get("thresholds_sha256"),
+            "FINAL_IPA_R13_G1_IDENTITY")
+    require(set(blobs) == set(R13_G1_FILES) and all(
+        isinstance(blobs[k], bytes) and hashlib.sha256(blobs[k]).hexdigest() == registration["g1_files"][k]
+        for k in R13_G1_FILES), "FINAL_IPA_R13_G1_RAW_BYTES")
+    docs = {k: json.loads(v) for k, v in blobs.items()}
+    gate, receipt, lock = (docs[k] for k in ("GATE.json", "ADMISSION.json", "THRESHOLDS.json"))
+    require(gate == gates["scorer_blind"], "FINAL_IPA_R13_PUBLIC_GATE_BYTES")
+    identity = scoring_identity(registration)
+    require(receipt.get("schema") == "kws-r13-g1-admission-v1" and receipt.get("role") == "scorer_blind"
+            and receipt.get("next_roles") == ["voxcpm_targets", "voxcpm_nears"]
+            and receipt.get("gate_sha256") == registration["g1_files"]["GATE.json"]
+            and all(receipt.get(k) == v for k, v in identity.items())
+            and receipt.get("source_manifest_sha256") == gate["source_manifest_sha256"]
+            and receipt.get("counts") == gate["counts"] and receipt.get("planned_rows") == 144
+            and receipt.get("receipt_count") == 576 and receipt.get("training_authority") is False,
+            "FINAL_IPA_R13_INTAKE_RECEIPT")
+    refs = [receipt.get(k) for k in ("registration_ref", "calibration_ref", "blind_result_ref")]
+    require(all(isinstance(v, str) and re.fullmatch(r"[a-f0-9]{40}:[^/].+", v)
+                and ".." not in v.partition(":")[2].split("/") for v in refs)
+            and len({v.split(":", 1)[0] for v in refs}) == 3, "FINAL_IPA_R13_PUBLIC_REFS")
+    source, design, anonymous, manifest = (docs[k] for k in
+        ("REGISTRATION.json", "DESIGN.json", "ANONYMOUS.json", "MANIFEST.json"))
+    scoring_protocol = registration["scoring_protocol_sha256"]
+    cuts = lock.get("thresholds")
+    require(lock.get("schema") == "kws-contrast-pronunciation-r13-calibration-v1"
+            and isinstance(cuts, dict) and set(cuts) == NAMED
+            and all(type(v) in (int, float) and math.isfinite(v) for v in cuts.values())
+            and lock.get("scorer") == registration["scorer_sha256"]
+            and lock.get("protocol_sha256") == scoring_protocol
+            and lock.get("source_registration_sha256") == gate["source_registration_sha256"]
+            and source.get("protocol_sha256") == scoring_protocol
+            and source.get("scorer_sha256") == registration["scorer_sha256"]
+            and source.get("worker_sha256") == R13_WORKER_SHA256
+            and source.get("training_authority") is False
+            and source.get("preregistered", {}).get("scorer_blind", {}).get("design_sha256") == gate["design_sha256"]
+            and source["preregistered"]["scorer_blind"].get("batch_id") == gate["batch_id"]
+            and design.get("role") == "scorer_blind" and design.get("batch_id") == gate["batch_id"]
+            and design.get("protocol_sha256") == scoring_protocol,
+            "FINAL_IPA_R13_G1_COHORT")
+    require(anonymous.get("schema") == "kws-contrast-pronunciation-r13-anonymous-v1"
+            and anonymous.get("formal_gate_authority") is False and anonymous.get("training_authority") is False
+            and anonymous.get("model_manifest_sha256") == registration["scorer_sha256"]
+            and anonymous.get("manifest_sha256") == gate["source_manifest_sha256"]
+            and anonymous.get("thresholds_sha256") == registration["thresholds_sha256"]
+            and anonymous.get("threshold_source") == "external-frozen" and anonymous.get("n") == 144,
+            "FINAL_IPA_R13_G1_ANONYMOUS")
+    rows, scores, intents = manifest.get("rows", []), anonymous.get("rows", []), design.get("rows", [])
+    require(len(rows) == len(scores) == len(intents) == 144
+            and len({r["id"] for r in rows}) == len({r["pcm_sha256"] for r in rows}) == 144
+            and {r["id"]: r["pcm_sha256"] for r in rows} == {r["id"]: r["pcm_sha256"] for r in scores}
+            and {r["id"] for r in rows} == {r["id"] for r in intents}
+            and {r["engine"] for r in intents} == set(gate["counts"]["by_engine"]),
+            "FINAL_IPA_R13_G1_UNIVERSE")
 
 
 def integer(value, minimum, maximum):
@@ -79,42 +205,54 @@ def verify_gates(gates, registration):
     batch_ids = {registration["formal_batch_id"]}
     for role, size in GATES.items():
         gate = gates[role]
+        r13 = registration["scorer_sha256"] == R13_SCORER_SHA256
+        native_g1 = r13 and role == "scorer_blind"
         require(isinstance(gate, dict) and digest(gate) == registration["gates"][role]
-                and gate.get("schema") == "kws-final-ipa-gate-v1" and gate.get("role") == role
-                and all(gate.get(k) == registration[k] for k in IDENTITY)
+                and (native_g1 or gate.get("schema") == "kws-final-ipa-gate-v1") and gate.get("role") == role
+                and all(gate.get(k) == v for k, v in scoring_identity(registration).items())
                 and isinstance(gate.get("batch_id"), str) and gate["batch_id"]
-                and gate["batch_id"] not in batch_ids and is_digest(gate.get("evidence_sha256"))
+                and gate["batch_id"] not in batch_ids and (native_g1 or is_digest(gate.get("evidence_sha256")))
                 and is_digest(gate.get("design_sha256")) and gate.get("passed") is True
                 and integer(gate.get("planned_rows"), size, size)
                 and integer(gate.get("receipt_count"), 4 * size, 4 * size), "FINAL_IPA_GATE_BINDING:" + role)
+        if native_g1:
+            r13_gate_shape(gate, registration)
+        elif r13:
+            verify_r13_score_binding(gate, registration)
         if role in NATIVE_SIZES:
             verify_native_acquisition(gate, registration)
         batch_ids.add(gate["batch_id"])
-        counts = gate["counts"]
-        if role in ("voxcpm_targets", "voxcpm_nears"):
-            expected = 4 if role == "voxcpm_targets" else 12
-            require(integer(counts.get("explicit_supported"), expected, expected)
-                    and integer(counts.get("explicit_target_false_accepts"), 0, 0)
-                    and integer(counts.get("spelling_supported"), 0, size - expected),
-                    "FINAL_IPA_INPUT_CONTROL_COUNTS")
-            continue
-        own = counts.get("own_supported")
-        engines = counts.get("by_engine")
-        fa = counts.get("target_false_accepts")
-        require(isinstance(own, dict) and set(own) == NAMED
-                and isinstance(fa, dict) and set(fa) == TARGETS and all(integer(v, 0, 0) for v in fa.values())
-                and isinstance(engines, dict) and len(engines) == (2 if role == "scorer_blind" else 1),
-                "FINAL_IPA_NAMED_COUNT_ROSTER")
-        for label in NAMED:
-            lower, upper = (4, 6) if role == "scorer_blind" else ((6, 6) if label in TARGETS else (2, 2))
-            total = 0
-            for by_label in engines.values():
-                require(isinstance(by_label, dict) and set(by_label) == NAMED
-                        and integer(by_label[label], lower, upper), "FINAL_IPA_ENGINE_COVERAGE")
-                total += by_label[label]
-            require(integer(own[label], 10 if role == "scorer_blind" else lower,
-                            12 if role == "scorer_blind" else upper) and own[label] == total,
-                    "FINAL_IPA_OWN_SUPPORT")
+        verify_gate_counts(gate)
+
+
+def verify_gate_counts(gate):
+    role = gate["role"]
+    size = GATES[role]
+    counts = gate["counts"]
+    if role in ("voxcpm_targets", "voxcpm_nears"):
+        expected = 4 if role == "voxcpm_targets" else 12
+        require(integer(counts.get("explicit_supported"), expected, expected)
+                and integer(counts.get("explicit_target_false_accepts"), 0, 0)
+                and integer(counts.get("spelling_supported"), 0, size - expected),
+                "FINAL_IPA_INPUT_CONTROL_COUNTS")
+        return
+    own = counts.get("own_supported")
+    engines = counts.get("by_engine")
+    fa = counts.get("target_false_accepts")
+    require(isinstance(own, dict) and set(own) == NAMED
+            and isinstance(fa, dict) and set(fa) == TARGETS and all(integer(v, 0, 0) for v in fa.values())
+            and isinstance(engines, dict) and len(engines) == (2 if role == "scorer_blind" else 1),
+            "FINAL_IPA_NAMED_COUNT_ROSTER")
+    for label in NAMED:
+        lower, upper = (4, 6) if role == "scorer_blind" else ((6, 6) if label in TARGETS else (2, 2))
+        total = 0
+        for by_label in engines.values():
+            require(isinstance(by_label, dict) and set(by_label) == NAMED
+                    and integer(by_label[label], lower, upper), "FINAL_IPA_ENGINE_COVERAGE")
+            total += by_label[label]
+        require(integer(own[label], 10 if role == "scorer_blind" else lower,
+                        12 if role == "scorer_blind" else upper) and own[label] == total,
+                "FINAL_IPA_OWN_SUPPORT")
 
 
 def condition(cell):
@@ -127,7 +265,9 @@ def verify_formal(evidence, rows, registration):
     require(isinstance(evidence, dict) and digest(evidence) == registration["formal_evidence_sha256"]
             and evidence.get("schema") == "kws-final-ipa-evidence-v1" and evidence.get("role") == "formal96"
             and evidence.get("batch_id") == registration["formal_batch_id"]
-            and all(evidence.get(k) == registration[k] for k in IDENTITY), "FINAL_IPA_FORMAL_BATCH")
+            and all(evidence.get(k) == v for k, v in scoring_identity(registration).items()), "FINAL_IPA_FORMAL_BATCH")
+    if registration["scorer_sha256"] == R13_SCORER_SHA256:
+        verify_r13_score_binding(evidence, registration)
     verify_native_acquisition(evidence, registration)
     observed = evidence.get("rows")
     require(isinstance(observed, list) and len(observed) == len(rows) == 96

@@ -1,0 +1,137 @@
+{
+  "schema": "kws-final-ipa-protocol-v1",
+  "phones": {
+    "MERO": "heɪmɛroʊ",
+    "MIRO": "heɪmiroʊ",
+    "NERO": "heɪnɛroʊ",
+    "MEMO": "heɪmɛmoʊ",
+    "VOSEN": "heɪvoʊsən",
+    "BOSEN_S": "heɪboʊsən",
+    "VOZEN": "heɪvoʊzən",
+    "BOSEN_Z": "heɪboʊzən"
+  },
+  "open": [
+    "OPEN_HEY",
+    "OPEN_PLAIN",
+    "HEY",
+    "PARTIAL"
+  ],
+  "formal_open": {
+    "HELLO_THERE": [
+      "həloʊðɛr"
+    ],
+    "GOOD_MORNING": [
+      "ɡʊdmɔrnɪŋ",
+      "gʊdmɔrnɪŋ"
+    ]
+  },
+  "prefix": "heɪ",
+  "normalize": {
+    "ɹ": "r",
+    "ˈ": "",
+    "ˌ": "",
+    "/": "",
+    ".": "",
+    " ": ""
+  },
+  "silent_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "vocab_sha256": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0",
+  "key_name_offsets": {
+    "MERO": [
+      0,
+      1,
+      2
+    ],
+    "MIRO": [
+      0,
+      1,
+      2
+    ],
+    "NERO": [
+      0,
+      1,
+      2
+    ],
+    "MEMO": [
+      0,
+      1,
+      2
+    ],
+    "VOSEN": [
+      0,
+      3
+    ],
+    "BOSEN_S": [
+      0,
+      3
+    ],
+    "VOZEN": [
+      0,
+      3
+    ],
+    "BOSEN_Z": [
+      0,
+      3
+    ]
+  },
+  "grid": {
+    "min_whole_logp_per_frame": [
+      -0.5,
+      -1.0,
+      -2.0
+    ],
+    "min_margin_per_frame": [
+      0.05,
+      0.015
+    ],
+    "min_local_posterior": [
+      0.55,
+      0.35
+    ],
+    "min_key_posterior": [
+      0.55,
+      0.35
+    ],
+    "min_key_frames": [
+      1,
+      2
+    ]
+  },
+  "grid_order": [
+    "min_whole_logp_per_frame",
+    "min_margin_per_frame",
+    "min_local_posterior",
+    "min_key_posterior",
+    "min_key_frames"
+  ],
+  "min_open_greedy_posterior": 0.55,
+  "roles": {
+    "scorer_calibration": 72,
+    "scorer_blind": 144,
+    "voxcpm_targets": 8,
+    "voxcpm_nears": 22,
+    "voxcpm_confirmation": 32,
+    "formal96": 96
+  },
+  "observers": [
+    "qwen",
+    "whisper",
+    "parakeet",
+    "phoneme"
+  ],
+  "decision": {
+    "asr_use": "diagnostic_only",
+    "ctc_evidence_count": 1,
+    "missing_or_conflicting": "UNKNOWN",
+    "open": "OTHER requires exact registered free-decoded open utterance and mean audible frame posterior; an open/named conflict is UNKNOWN",
+    "threshold_tie": "registered Cartesian grid order",
+    "calibration_objective": "no false named acceptance, positive worst-engine named coverage; maximize minimum engine coverage",
+    "local_alignment": "greedy unrestricted CTC character spans; name starts after the independently decoded Hey, name and specified distinguishing phone substrings must occur at the registered offsets; posterior is raw token probability per aligned audible frame. A fused token can cover multiple positions.",
+    "native_model": "frozen XLSR full-PCM four-provider capture, no reforward"
+  }
+}
