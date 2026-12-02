@@ -1,0 +1,119 @@
+name: English KWS V7 G3 actual custody and candidate snapshots
+'on':
+  pull_request:
+    branches: [main]
+    paths: [automation/english_kws_v7_custody_plan.json, .github/workflows/english-kws-v7-custody.yml]
+  push:
+    branches: [main]
+    paths: [automation/english_kws_v7_custody_plan.json, .github/workflows/english-kws-v7-custody.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: english-kws-v7-custody-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contract:
+    if: github.repository == 'jiying2007/kws-data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      enabled: ${{ steps.plan.outputs.enabled }}
+      before: ${{ steps.plan.outputs.before }}
+      pipeline: ${{ steps.plan.outputs.pipeline }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Read disabled or exact frozen receiver binding
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY' >> "$GITHUB_OUTPUT"
+          import json,re
+          from pathlib import Path
+          p=json.loads(Path('automation/english_kws_v7_custody_plan.json').read_bytes())
+          if p['schema']!='kws-v7-real-custody-plan-v1' or type(p['enabled']) is not bool:
+              raise SystemExit('exact custody plan required')
+          if p['enabled']:
+              if p['ingress']['status']!='BOUND' or any(not re.fullmatch('[a-f0-9]{40}',str(p[k])) for k in ('next_main_before','pipeline_commit')):
+                  raise SystemExit('exact input/main/code binding required')
+          elif p['ingress']!={'status':'UNBOUND','kind':None,'archive':None,'inventory_sha256':None}:
+              raise SystemExit('disabled receiver must retain unbound ingress')
+          print('enabled='+str(p['enabled']).lower())
+          print('before='+str(p['next_main_before'] or ''))
+          print('pipeline='+str(p['pipeline_commit'] or ''))
+          PY
+  custody:
+    needs: contract
+    if: >-
+      needs.contract.outputs.enabled == 'true' &&
+      github.repository == 'jiying2007/kws-data' && github.event.repository.private == false &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      github.event.before == needs.contract.outputs.before
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: data
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jiying2007/kws-pipeline
+          ref: ${{ needs.contract.outputs.pipeline }}
+          path: pipeline
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            automation
+            training
+            research/english_kws_v7
+            configs/research
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
+      - name: Verify receiver contract and separately supplied frozen ingress
+        run: |
+          set -euo pipefail
+          python3 -I -S -B pipeline/automation/english_kws_v7_custody.py --source-check --plan data/automation/english_kws_v7_custody_plan.json
+          # No local-to-runner transfer is implemented by this template.
+          # A separately reviewed ingress must deliver these exact two files.
+          test -f "$RUNNER_TEMP/v7-ingress/source.zip"
+          test -f "$RUNNER_TEMP/v7-ingress/INPUT_FILES.json"
+          # The original native journal will require the original ffmpeg SHA.
+          command -v ffmpeg
+      - name: Install original token readback dependencies without source generation
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/v7-readback"
+          "$RUNNER_TEMP/v7-readback/bin/pip" install --disable-pip-version-check --no-input \
+            'numpy==1.26.4' 'gguf==0.17.1' 'transformers==4.46.3' 'tokenizers==0.20.3'
+      - name: Authenticate actual run and job then assemble and admit original bytes
+        id: receive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/v7-readback/bin/python" -I -B pipeline/automation/english_kws_v7_custody.py \
+            --receive --plan data/automation/english_kws_v7_custody_plan.json --repo "$GITHUB_WORKSPACE/data" \
+            --input-archive "$RUNNER_TEMP/v7-ingress/source.zip" --inventory "$RUNNER_TEMP/v7-ingress/INPUT_FILES.json" \
+            --output "$RUNNER_TEMP/v7-custody"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.receive.outputs.mero == 'true'
+        with:
+          name: v7-train-dev-mero-${{ github.run_id }}
+          path: ${{ runner.temp }}/v7-custody/publish/MERO/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.receive.outputs.vosen == 'true'
+        with:
+          name: v7-train-dev-vosen-${{ github.run_id }}
+          path: ${{ runner.temp }}/v7-custody/publish/VOSEN/
+          if-no-files-found: error
+          retention-days: 90
+      # private-input/private-packet/private-admission and API captures are not
+      # public artifact upload paths. Their private retention is still unbound.

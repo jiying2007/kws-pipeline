@@ -226,6 +226,7 @@ def previous_gates(a, registration, g1, role, current=None):
     files = {read(path)["role"]:path for path in a.prior_gate}
     need(len(files)==len(a.prior_gate) and set(files)==set(PRIOR[role]), "prior G2 role roster")
     used_ids,used_pcm=set(),set()
+    comparison_sources=[]
     for previous in PRIOR[role]:
         path = files[previous]
         need(sha(path)==registration.get("completed_gates",{}).get(previous), "committed previous gate bytes")
@@ -253,12 +254,30 @@ def previous_gates(a, registration, g1, role, current=None):
         need(len(ids)==len(pcm)==ipa.NATIVE_SIZES[previous][0] and not ids&used_ids and not pcm&used_pcm,
              "reused native mother across G2 roles")
         used_ids.update(ids);used_pcm.update(pcm)
+        if previous in ("voxcpm_targets","voxcpm_nears"):
+            comparison_sources.append(plan.get("sources",{}))
+        elif previous=="voxcpm_confirmation":
+            verify_confirmation_sources(plan,comparison_sources)
     if current is not None:
         plan,seal=current
         need(not set(plan["mothers"])&used_ids
-             and not {m["mother_pcm_sha256"] for m in seal["mothers"].values()}&used_pcm,
+             and (seal is None or not {m["mother_pcm_sha256"] for m in seal["mothers"].values()}&used_pcm),
              "fresh independent mother required across G2/formal roles")
+        if role=="voxcpm_confirmation":
+            verify_confirmation_sources(plan,comparison_sources)
     return used_ids,used_pcm
+
+
+def verify_confirmation_sources(plan,comparisons):
+    """The final plan requires two new synthetic sources for confirmation."""
+    sources=plan.get("sources",{})
+    need(len(sources)==2 and len(comparisons)==2 and all(len(s)==2 for s in comparisons),
+         "two new confirmation sources with both preceding comparisons")
+    for key in ("source_speaker_id","pcm_sha256"):
+        current={s.get(key) for s in sources.values()}
+        prior={s.get(key) for group in comparisons for s in group.values()}
+        need(len(current)==2 and None not in current|prior and not current&prior,
+             "confirmation sources must be distinct from comparison references:"+key)
 
 
 def project(design, blob, captures, cuts, readback, identity):
@@ -284,7 +303,6 @@ def generate(a):
     registration,g1=source_registration(a)
     design=read(a.design);source_contract().validate(design);role=design["role"]
     need(role in PRIOR and registration.get("generator_sha256")==sha(__file__),"registered generation implementation")
-    prior_ids,_=previous_gates(a,registration,g1,role)
     enrolled=registration["preregistered"][role]
     need(sha(a.design)==enrolled["design_sha256"] and design["batch_id"]==enrolled["batch_id"],"registered generation design")
     plan_path=a.native_journal/"PLAN.json";plan=read(plan_path);runtime=plan["runtime"]
@@ -292,7 +310,7 @@ def generate(a):
          and plan["batch_id"]==design["batch_id"] and plan["design_sha256"]==sha(a.design)
          and len(plan["mothers"])==ipa.NATIVE_SIZES[role][0] and len(plan["rows"])==ipa.NATIVE_SIZES[role][1],
          "native generation plan")
-    need(not set(plan["mothers"])&prior_ids,"fresh registered native mother identifiers")
+    previous_gates(a,registration,g1,role,(plan,None))
     binary=a.kit/"journaled/bin/voxcpm_tts";model=a.kit/"model/VoxCPM1.5-Q8_0-AudioVAE-F16.gguf"
     need(sha(binary)==runtime["binary_sha256"]==NATIVE_BINARY_SHA
          and sha(model)==runtime["gguf_sha256"]==registration["model_gguf_sha256"]==NATIVE_GGUF_SHA,

@@ -95,8 +95,8 @@ def is_digest(value):
     return isinstance(value, str) and admission.HEX64.fullmatch(value) is not None and value != "0" * 64
 
 
-def load_plan():
-    plan = read_json(PLAN_PATH)
+def load_plan(path=None):
+    plan = read_json(PLAN_PATH if path is None else path)
     return validate_training_plan(plan)
 
 
@@ -115,9 +115,9 @@ def validate_training_plan(plan):
         need(isinstance(release, dict) and release.get("runtime_mode") in RESEARCH_RUNTIMES
              and is_digest(release.get("tts_binary_sha256")) and is_digest(release.get("confirmation_receipt_sha256"))
              and is_digest(release.get("packet_files_sha256")) and isinstance(release.get("snapshots"), dict)
-             and set(release["snapshots"]) == set(admission.CANDIDATES)
+             and bool(release["snapshots"]) and set(release["snapshots"]) <= set(admission.CANDIDATES)
              and all(is_digest(value) for value in release["snapshots"].values())
-             and len(set(release["snapshots"].values())) == 2,
+             and len(set(release["snapshots"].values())) == len(release["snapshots"]),
              "G3_CONFIRMED_PACKET_AND_CANDIDATE_SNAPSHOT_PINS")
     else:
         need(plan.get("status") == "WAITING_FOR_VOXCPM_G3_SOURCE"
@@ -194,6 +194,8 @@ def validate_training_plan(plan):
          "FIXED_SINGLE_RUN_TRAINING_BUDGET")
     need(plan["source_roles"] == {"train": 6, "development": 2},
          "EXACT_FORMAL_TRAIN_DEV_ROLE_INVENTORY")
+    need(plan["evaluation"]["development_forwards_max_per_candidate"] == 24,
+         "FIXED_SINGLE_PASS_DEVELOPMENT_BUDGET")
     need(plan["admission"] == {
         "minimum_train_groups": 6, "minimum_dev_groups": 2,
         "minimum_positive_rows_per_train_group": 2,
@@ -694,10 +696,38 @@ def verify_confirmation(path, release):
     ipa.verify_gates(receipt.get("gates"), release["final_ipa"])
 
 
-def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None):
-    plan = load_plan()
+class ExecutionCounts:
+    """Record entered and completed calls, including a failed first attempt."""
+    def __init__(self):
+        self.attempted = {key:0 for key in ("train", "development", "frozen_reload_alignment", "onnx_export_trace")}
+        self.completed = dict(self.attempted)
+        self.updates = 0
+
+    def enter(self, kind):
+        self.attempted[kind] += 1
+
+    def finish(self, kind):
+        self.completed[kind] += 1
+
+    def call(self, kind, model, values):
+        self.enter(kind)
+        result = model(values)
+        self.finish(kind)
+        return result
+
+    def report(self):
+        auxiliary = {key:self.completed[key] for key in ("frozen_reload_alignment", "onnx_export_trace")}
+        return dict(actual_optimizer_updates=self.updates, actual_training_forwards=self.completed["train"],
+                    actual_development_forwards=self.completed["development"],
+                    actual_auxiliary_forwards=auxiliary, auxiliary_forward_total=sum(auxiliary.values()),
+                    attempted_forwards=dict(self.attempted))
+
+
+def run(snapshot, candidate, output, *, confirmation=None, plan_path=None, env=None, event=None):
+    plan = load_plan(plan_path)
     need(candidate in ("VOSEN", "MERO"), "EXACT_CANDIDATE")
     identity = guard(plan, env=env, event=event)
+    need(candidate in plan["research_release"]["snapshots"], "CANDIDATE_NOT_ADMITTED_FOR_THIS_RELEASE")
     verify_confirmation(confirmation, plan["research_release"])
     snapshot = Path(snapshot)
     output = Path(output)
@@ -722,6 +752,7 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
         "retry": False,
     }
     write_once(output / "STARTED.json", started)
+    counts = ExecutionCounts()
     try:
         train_rows = [row for row in manifest["rows"]
                       if row["role"] == "train" and row["training_eligible"] is True]
@@ -730,6 +761,7 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
                     and row["research_class"] in (0, 1)]
         need(len({row["source_group_id"] for row in train_rows}) == 6
              and len({row["source_group_id"] for row in dev_rows}) == 2
+             and len(dev_rows) <= plan["evaluation"]["development_forwards_max_per_candidate"]
              and all(row["role"] == "train" and row["training_class"] in (0, 1)
                      and row["optimizer_allowed"] is False for row in train_rows)
              and all(row["role"] == "development" and row["training_class"] is None
@@ -784,8 +816,8 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
             neg_input = torch.from_numpy(((neg_values - mean) / scale).astype(np.float32)).unsqueeze(0)
             model.train()
             optimizer.zero_grad(set_to_none=True)
-            pos_logits = model(pos_input)
-            neg_logits = model(neg_input)
+            pos_logits = counts.call("train", model, pos_input)
+            neg_logits = counts.call("train", model, neg_input)
             pos_loss, pos_blank, pos_margin = positive_sequence_loss(pos_logits, torch, functional)
             neg_positive, neg_blank, neg_margin = positive_sequence_loss(neg_logits, torch, functional)
             pos_total = (pos_loss + functional.softplus(0.5 - 4.0 * pos_margin)
@@ -797,6 +829,7 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
             total.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0, error_if_nonfinite=True)
             optimizer.step()
+            counts.updates += 1
             if step % 16 == 0 or step == updates - 1:
                 trace.append({
                     "step": step + 1, "loss": float(total.detach()),
@@ -818,17 +851,29 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
         probe_row = positives[train_groups[0]][0]
         probe = torch.from_numpy(((train_features[probe_row["id"]] - mean) / scale).astype(np.float32)).unsqueeze(0)
         with torch.no_grad():
-            need(torch.equal(model(probe), reloaded(probe)), "FROZEN_WEIGHT_RELOAD_EXACT")
+            original_logits = counts.call("frozen_reload_alignment", model, probe)
+            reloaded_logits = counts.call("frozen_reload_alignment", reloaded, probe)
+            need(torch.equal(original_logits, reloaded_logits), "FROZEN_WEIGHT_RELOAD_EXACT")
         npz_path = model_dir / "candidate.npz"
         np.savez(npz_path, mel_filters=bank, train_mean=mean, train_scale=scale,
                  **{key: value.detach().cpu().numpy() for key, value in reloaded.state_dict().items()})
         onnx_path = model_dir / "candidate.onnx"
-        torch.onnx.export(
-            reloaded, probe, onnx_path.as_posix(),
-            input_names=["fbank40"], output_names=["frame_ctc_logits"],
-            opset_version=17, dynamo=False,
-            dynamic_axes={"fbank40": {1: "frames"}, "frame_ctc_logits": {1: "frames"}}
-        )
+        def count_export_forward(_module, _inputs):
+            counts.enter("onnx_export_trace")
+        def finish_export_forward(_module, _inputs, _output):
+            counts.finish("onnx_export_trace")
+        export_counter = reloaded.register_forward_pre_hook(count_export_forward)
+        export_complete = reloaded.register_forward_hook(finish_export_forward)
+        try:
+            torch.onnx.export(
+                reloaded, probe, onnx_path.as_posix(),
+                input_names=["fbank40"], output_names=["frame_ctc_logits"],
+                opset_version=17, dynamo=False,
+                dynamic_axes={"fbank40": {1: "frames"}, "frame_ctc_logits": {1: "frames"}}
+            )
+        finally:
+            export_counter.remove()
+            export_complete.remove()
         need(onnx_path.is_file() and onnx_path.stat().st_size > 10000, "ONNX_EXPORT")
         candidate_id = candidate_plan["keyword_id"]
         pack = pack_model(reloaded.state_dict(), bank, mean, scale, candidate_id, np)
@@ -845,7 +890,7 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
                 pcm = read_pcm(row, snapshot)
                 features = extract_features(pcm, bank, torch, np)
                 model_input = torch.from_numpy(((features - mean) / scale).astype(np.float32)).unsqueeze(0)
-                logits = reloaded(model_input)
+                logits = counts.call("development", reloaded, model_input)
                 tokens, event_frames = greedy_sequence(logits, torch)
                 dev_results.append({
                     "id": row["id"], "source_group_id": row["source_group_id"],
@@ -869,6 +914,9 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
         model_files = [pt_path, npz_path, onnx_path, pack_path]
         model_hashes = {path.name: {"bytes": path.stat().st_size, "sha256": sha(path.read_bytes())}
                         for path in model_files}
+        need(counts.updates == 192 and counts.completed["train"] == 384
+             and counts.completed["development"] == len(dev_rows) <= plan["evaluation"]["development_forwards_max_per_candidate"],
+             "ACTUAL_ONE_SHOT_TRAIN_DEV_BUDGET")
         result = {
             "schema": "english-kws-dual-track-v7-training-result-v1",
             "status": "SYNTHETIC_RESEARCH_TRAINED_NOT_PRODUCT_QUALIFIED",
@@ -880,9 +928,8 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
             "token_labels": candidate_plan["token_labels"], "token_ids": [1, 2, 3],
             "seed": candidate_plan["seed"], "model_parameters": PARAMETERS,
             "optimizer": plan["optimizer"]["name"],
-            "actual_optimizer_updates": updates,
-            "actual_training_forwards": updates * 2,
-            "actual_development_forwards": len(dev_rows),
+            **counts.report(),
+            "auxiliary_forwards_use_frozen_weights_and_train_probe": True,
             "train_rows": len(train_rows),
             "train_source_groups": len(train_groups),
             "dev_rows": len(dev_rows),
@@ -906,8 +953,8 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
             "training_snapshot_sha256": snapshot_sha,
             "source_bundle_sha256": plan["source_plan_sha256"],
             "training_plan_sha256": sha(canonical(plan)),
-            "seed": candidate_plan["seed"], "actual_optimizer_updates": updates,
-            "actual_training_forwards": updates * 2, "training_rows": len(train_rows),
+            "seed": candidate_plan["seed"], "training_rows": len(train_rows),
+            **counts.report(),
             "training_source_groups": train_groups,
             "development_gradients": False, "calibration_gradients": False,
             "locked_test_gradients": False, "model_initialization_shared": False,
@@ -940,14 +987,15 @@ def run(snapshot, candidate, output, *, confirmation=None, env=None, event=None)
             "candidate": candidate, "source_bundle_sha256": plan["source_plan_sha256"],
             "exception_type": type(exc).__name__,
             "reason": str(exc)[:520], "retry_allowed": False,
+            **counts.report(),
             "calibration_pcm_opened": False, "locked_test_pcm_opened": False,
             "product_promotion_allowed": False,
         })
         raise
 
 
-def source_check():
-    plan = load_plan()
+def source_check(plan_path=None):
+    plan = load_plan(plan_path)
     return {
         "status": plan["status"],
         "training_enabled": plan["enabled"],
@@ -957,6 +1005,7 @@ def source_check():
         "required_source_groups": plan["source_roles"],
         "source_qualified_groups": plan["source_roles"] if plan["enabled"] else {"train": 0, "development": 0},
         "candidates": sorted(plan["candidates"]),
+        "qualified_candidates": sorted(plan["research_release"]["snapshots"]) if plan["enabled"] else [],
         "optimizer_updates_per_candidate": plan["optimizer"]["updates_per_candidate"],
         "training_forwards_per_candidate": plan["optimizer"]["training_forwards_per_candidate"],
         "model_parameters": plan["model"]["parameters"],
@@ -975,6 +1024,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-check", action="store_true")
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--plan", type=Path, help="protected data-repository training plan; the same complete contract is required")
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--confirmation", type=Path, help="reviewed synthetic confirmation receipt")
     parser.add_argument("--candidate", choices=("VOSEN", "MERO"))
@@ -982,10 +1032,10 @@ def main():
     args = parser.parse_args()
     need(sum((args.source_check, args.execute)) == 1, "EXACT_ONE_STAGE")
     if args.source_check:
-        print(json.dumps(source_check(), sort_keys=True))
+        print(json.dumps(source_check(args.plan), sort_keys=True))
     else:
         need(args.snapshot and args.candidate and args.output, "TRAIN_SNAPSHOT_CANDIDATE_OUTPUT_REQUIRED")
-        run(args.snapshot, args.candidate, args.output, confirmation=args.confirmation)
+        run(args.snapshot, args.candidate, args.output, confirmation=args.confirmation, plan_path=args.plan)
 
 
 if __name__ == "__main__":
