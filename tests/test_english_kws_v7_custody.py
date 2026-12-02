@@ -5,6 +5,7 @@ from pathlib import Path
 import stat
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -164,6 +165,48 @@ class CustodyContracts(unittest.TestCase):
         record["qualified_candidates"]=[]
         with self.assertRaisesRegex(ValueError,"QUALIFIED_CANDIDATE_ROSTER"):
             handoff.release_from_records(custody.trainer.load_plan(),{"MERO":record},"3"*40)
+
+    def test_invalid_source_job_is_rejected_before_any_snapshot_pcm_read(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            plan=training_fixtures.V7TrainingPlanTests().ready_plan_fixture(("MERO",))
+            record,meta,api=self.completed_fixture()
+            record["snapshot_sha256"]=plan["research_release"]["snapshots"]["MERO"]
+            plan["source_bundle"]["source_run"]=record["source_run"]
+            source=root/"source.zip"
+            raw=custody.trainer.canonical(record)+b"\n"
+            with zipfile.ZipFile(source,"w") as target:
+                target.writestr("CUSTODY.json",raw)
+                target.writestr("snapshot/audio/never-opened.pcm",b"fixture-must-remain-unread")
+            meta.update(size_in_bytes=source.stat().st_size,digest="sha256:"+custody.file_pin(source)["sha256"])
+            pin=handoff.source_identity(meta,record,"MERO",api=api.__getitem__)|{"custody_sha256":custody.sha(raw)}
+            plan_path=root/"plan.json";plan_sha=write(plan_path,plan)
+            binding=root/"binding.json"
+            write(binding,dict(schema="kws-v7-real-training-artifacts-v1",enabled=True,pipeline_commit="b"*40,
+                code_pins={name:custody.sha(name.encode()) for name in handoff.CODE_FILES},
+                training_plan_sha256=plan_sha,artifacts={"MERO":pin}))
+            api["/actions/jobs/202"]["conclusion"]="failure"
+            original_identity=handoff.source_identity
+            args=SimpleNamespace(plan=plan_path,binding=binding,candidate="MERO",work=root/"work",output=root/"model")
+            opened=[]
+            original_read=zipfile.ZipFile.read
+            def metadata_only_read(archive,member,*values,**keywords):
+                name=member.filename if isinstance(member,zipfile.ZipInfo) else member
+                opened.append(name)
+                self.assertEqual(name,"CUSTODY.json","PCM must remain unopened until source API identity passes")
+                return original_read(archive,member,*values,**keywords)
+            with patch.object(custody.trainer,"guard",return_value={}), \
+                 patch.object(custody,"published_code"), \
+                 patch.object(handoff,"artifact_metadata",return_value=meta), \
+                 patch.object(handoff,"download_artifact",side_effect=lambda _id,destination,_pin:handoff.shutil.copyfile(source,destination)), \
+                 patch.object(handoff,"source_identity",side_effect=lambda *values:original_identity(*values,api=api.__getitem__)), \
+                 patch.object(zipfile.ZipFile,"read",metadata_only_read), \
+                 patch.dict(handoff.os.environ,{"GITHUB_WORKFLOW_REF":custody.REPO+"/"+handoff.WORKFLOW+"@refs/heads/main"}), \
+                 self.assertRaisesRegex(ValueError,"SUCCESSFUL_ACTUAL_CUSTODY_JOB"):
+                handoff.train(args)
+            self.assertEqual(opened,["CUSTODY.json"])
+            self.assertFalse((root/"work/candidate").exists())
+            self.assertFalse((root/"model").exists())
 
 
 if __name__=="__main__":unittest.main()

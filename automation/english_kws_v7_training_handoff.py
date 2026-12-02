@@ -109,6 +109,21 @@ def download_artifact(artifact_id, output, expected):
     need(custody.file_pin(output, MAX_SNAPSHOT_ZIP) == expected, "EXACT_ARTIFACT_ZIP_BYTES")
 
 
+def read_snapshot_custody(archive):
+    """Open only the small custody record before authenticating its source job."""
+    with zipfile.ZipFile(archive) as source:
+        matches = [member for member in source.infolist() if member.filename == "CUSTODY.json"]
+        need(len(matches) == 1, "UNIQUE_SNAPSHOT_CUSTODY_RECORD")
+        member = matches[0]
+        need(not member.is_dir() and not member.flag_bits & 1
+             and stat.S_IFMT(member.external_attr >> 16) in (0, stat.S_IFREG)
+             and 0 < member.file_size <= MAX_SNAPSHOT_MEMBER, "REGULAR_BOUNDED_CUSTODY_RECORD")
+        raw = source.read(member)
+    record = json.loads(raw, object_pairs_hook=trainer.unique_pairs)
+    need(isinstance(record, dict), "SNAPSHOT_CUSTODY_OBJECT")
+    return record, sha(raw)
+
+
 def extract_snapshot(archive, output, candidate):
     """Reject unlisted/full-packet/reserved-role members before extracting PCM."""
     need(candidate in ipa.TARGETS, "EXACT_CANDIDATE")
@@ -249,9 +264,12 @@ def bind(args):
             shutil.copyfile(archives[candidate], archive)
         else:
             download_artifact(int(number), archive, zip_pin)
+        record, custody_sha = read_snapshot_custody(archive)
+        pins[candidate] = source_identity(meta, record, candidate, api=api) | {"custody_sha256":custody_sha}
         folder = output / candidate
-        record = extract_snapshot(archive, folder, candidate)
-        pins[candidate] = source_identity(meta, record, candidate, api=api) | {"custody_sha256":custody.file_pin(folder / "CUSTODY.json")["sha256"]}
+        need(extract_snapshot(archive, folder, candidate) == record
+             and custody.file_pin(folder / "CUSTODY.json")["sha256"] == custody_sha,
+             "AUTHENTICATED_CUSTODY_RECORD_UNCHANGED")
         records[candidate] = record
     need(not archives or set(archives) == set(records), "ONLY_REQUESTED_CANDIDATE_ZIPS")
     main = api("/branches/main")
@@ -297,12 +315,15 @@ def train(args):
     work.mkdir(mode=0o700)
     archive = work / "candidate.zip"
     download_artifact(pin["id"], archive, {key:pin[key] for key in ("bytes", "sha256")})
-    folder = work / "candidate"
-    record = extract_snapshot(archive, folder, candidate)
-    actual = source_identity(meta, record, candidate) | {"custody_sha256":custody.file_pin(folder / "CUSTODY.json")["sha256"]}
+    record, custody_sha = read_snapshot_custody(archive)
+    actual = source_identity(meta, record, candidate) | {"custody_sha256":custody_sha}
     need(actual == pin and record["source_run"] == plan["source_bundle"]["source_run"]
          and record["snapshot_sha256"] == plan["research_release"]["snapshots"][candidate],
          "ACTUAL_REGISTERED_CANDIDATE_CUSTODY")
+    folder = work / "candidate"
+    need(extract_snapshot(archive, folder, candidate) == record
+         and custody.file_pin(folder / "CUSTODY.json")["sha256"] == custody_sha,
+         "AUTHENTICATED_CUSTODY_RECORD_UNCHANGED")
     trainer.write_once(work / "ARTIFACT_READBACK.json", dict(candidate=candidate, source_artifact=pin,
         training_run=identity, full_source_packet_downloaded=False, full_admission_recomputed=False))
     trainer.run(folder / "snapshot", candidate, args.output, confirmation=folder / "TRAINING_CONFIRMATION.json",
