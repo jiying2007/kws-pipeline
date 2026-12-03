@@ -17,6 +17,7 @@
 ## Research data preparation
 
 - [Natural recording windows](research-natural-asr-windows.md): prepare fixed sample intervals with complete parent identities and overlap-aware coverage for the existing ASR queue.
+- [Calibration feasibility audit](research-calibration-feasibility-audit.md): read already opened calibration evidence for per-name support gaps and shared-cut upper bounds; diagnostic only, with no new cuts or intake/training authority.
 - [Paired C1 context-development diagnostic](research-c1-context-development.md): fixed two-checkpoint, 18-row comparison with 108 retained forward observations.
 - [Full context52 known-silence stage](research-context52-known-silence.md): fixed 52-row training roster, 2,000 updates and 210 final train/development observations; preserve the original development exposure boundary.
 - [Acoustic observation consumption](research-acoustic-consumption.md): a separate all-124-row weak-label view and fixed positive-only C1 ingestion smoke, preserving original labels and development isolation.
