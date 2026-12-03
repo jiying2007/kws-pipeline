@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import shutil
+import subprocess
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -45,11 +46,12 @@ class R13BridgeTests(unittest.TestCase):
             bridge.entry(folder,"f"*64)
 
     def test_exact_protocol_intake_pairs_and_cross_round_rejection(self):
-        self.assertEqual(set(bridge.INTAKE_BY_PROTOCOL),set(ipa.R13_SCORING_PROTOCOLS))
+        self.assertEqual(set(bridge.INTAKE_BY_PROTOCOL),set(ipa.SCORING_ROUNDS))
         for protocol,intake in bridge.INTAKE_BY_PROTOCOL.items():
             with self.subTest(protocol=protocol):
-                case=self.fixture(protocol);folder=case.root/"g1/r13"
-                value=dict(schema="kws-r13-final-ipa-entry-v1",intake_sha256=intake,
+                case=self.fixture(protocol);g1=case.plan["final_ipa"]
+                folder=case.root/ipa.g1_directory(g1);generation=ipa.scoring_generation(g1)
+                value=dict(schema="kws-"+generation+"-final-ipa-entry-v1",intake_sha256=intake,
                     files=case.plan["final_ipa"]["g1_files"],training_authority=False)
                 path=folder/"ENTRY.json";path.write_text(json.dumps(value))
                 self.assertEqual(bridge.entry(folder)["scoring_protocol_sha256"],protocol)
@@ -62,6 +64,120 @@ class R13BridgeTests(unittest.TestCase):
             intake_sha256=bridge.INTAKE_SHA,files=case.plan["final_ipa"]["g1_files"],training_authority=False)))
         with self.assertRaisesRegex(ValueError,"intake entry"):
             bridge.entry(folder)
+
+    def test_intake_failure_keeps_nested_first_return_and_blocks_retry_or_dangling_paths(self):
+        """Mock only the cold subprocess; exercise real custody and ENTRY consumers."""
+        case=self.fixture(ipa.R17_SCORING_PROTOCOL_SHA256)
+        g1=case.plan["final_ipa"];fixture=case.root/ipa.g1_directory(g1)
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);formal=root/"formal";candidate=root/"candidate";intake=root/"intake.py"
+            study=root/"study";config=root/"config.json"
+            paths={"ANONYMOUS.json":"scorer_blind/composite/anonymous.json",
+                   "UPSTREAM_R13.json":"scorer_blind/composite/upstream-r13.json",
+                   "DESIGN.json":"scorer_blind/design.json", "REGISTRATION.json":"registration.json",
+                   "MANIFEST.json":"scorer_blind/controls/blind/manifest.json"}
+            for name,relative in paths.items():
+                target=study/relative;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(fixture/name,target)
+            value={k:"fixture-unused" for k in ("history","repo","weights","english_weights",
+                "encoder_python","scorer_python","registration_ref","calibration_ref","blind_result_ref")}
+            value.update(formal=str(formal),candidate=str(candidate),intake=str(intake),study=str(study),
+                thresholds=str(fixture/"THRESHOLDS.json"),gate_file=str(fixture/"GATE.json"))
+            bridge.write(config,value)
+            real_sha=bridge.sha
+            pins={formal/"protocol.json":ipa.R17_SCORING_PROTOCOL_SHA256,
+                  candidate/"MODEL.json":ipa.R17_SCORER_SHA256,
+                  intake:bridge.INTAKE_BY_PROTOCOL[ipa.R17_SCORING_PROTOCOL_SHA256]}
+            def fixture_pin(path):return pins[Path(path)] if Path(path) in pins else real_sha(path)
+            def returned(command,check):
+                out=Path(command[command.index("--output")+1])
+                nested=out.with_name(out.name+".verification-attempt");nested.mkdir()
+                bridge.write(nested/"STARTED.json",{"fixture_only":True})
+                (nested/"upstream-r13.json").write_bytes((fixture/"UPSTREAM_R13.json").read_bytes())
+                if out.parent.name.startswith("failed"):
+                    bridge.write(nested/"STOP.json",{"fixture_only":True,"completed_calls":None})
+                    raise subprocess.CalledProcessError(2,command)
+                out.write_bytes((fixture/"ADMISSION.json").read_bytes())
+            with patch.object(bridge,"locked_formal",return_value=({},None)),\
+                 patch.object(bridge,"sha",side_effect=fixture_pin),\
+                 patch.object(bridge.subprocess,"run",side_effect=returned) as call:
+                failed=SimpleNamespace(config=config,output=root/"failed")
+                with self.assertRaises(subprocess.CalledProcessError):bridge.admit(failed)
+                attempt=root/"failed.started"
+                self.assertTrue(bridge.read(attempt/"STOP.json")["intake_attempted"])
+                self.assertIsNone(bridge.read(attempt/"STOP.json")["completed_calls"])
+                self.assertEqual((attempt/"ADMISSION.json.verification-attempt/upstream-r13.json").read_bytes(),
+                                 (fixture/"UPSTREAM_R13.json").read_bytes())
+                with self.assertRaisesRegex(ValueError,"preexisting G1 entry or attempt"):bridge.admit(failed)
+                self.assertEqual(call.call_count,1)
+                good=SimpleNamespace(config=config,output=root/"good")
+                self.assertEqual(bridge.admit(good),0)
+                self.assertEqual(bridge.entry(good.output)["scorer_sha256"],ipa.R17_SCORER_SHA256)
+                self.assertEqual((good.output/"UPSTREAM_R13.json").read_bytes(),(fixture/"UPSTREAM_R13.json").read_bytes())
+                self.assertTrue((root/"good.started/COMPLETED.json").is_file())
+                for suffix in ("", ".started"):
+                    with self.subTest(dangling=suffix):
+                        output=root/("dangling-output" if not suffix else "dangling-attempt")
+                        Path(str(output)+suffix).symlink_to(root/"never-created")
+                        with self.assertRaisesRegex(ValueError,"preexisting G1 entry or attempt"):
+                            bridge.admit(SimpleNamespace(config=config,output=output))
+                self.assertEqual(call.call_count,2)
+
+    def test_r17_source_registration_rejects_unpublished_bytes_and_missing_real_entry(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);path=root/"registration.json"
+            registration=dict(schema="kws-r17-final-ipa-source-registration-v1",protocol_sha256=ipa.REGISTRY_SHA256,
+                scorer_sha256=ipa.R17_SCORER_SHA256,scoring_protocol_sha256=ipa.R17_SCORING_PROTOCOL_SHA256,
+                worker_sha256=ipa.R13_WORKER_SHA256,training_authority=False,g1_entry_sha256="1"*64)
+            bridge.write(path,registration)
+            a=SimpleNamespace(source_registration=path,source_registration_sha256=bridge.sha(path),
+                source_registration_ref="4"*40+":research/fixture.json",repo=root,entry=root/"missing-g1")
+            with patch.object(bridge,"public",return_value=b"{}"),patch.object(bridge,"entry") as cold:
+                with self.assertRaisesRegex(ValueError,"protected bytes"):bridge.source_registration(a)
+                cold.assert_not_called()
+            with patch.object(bridge,"public",return_value=path.read_bytes()),patch.object(bridge.subprocess,"run") as run:
+                with self.assertRaises(FileNotFoundError):bridge.source_registration(a)
+                run.assert_not_called()
+
+    def test_r17_scoring_uses_nested_base_and_keeps_failed_upstream_return(self):
+        """No encoders: record actual invocation paths and fail after upstream bytes exist."""
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);composite=root/"composite";composite.mkdir()
+            blind=root/"blind";blind.mkdir();manifest=blind/"manifest.json"
+            bridge.write(manifest,{"rows":[{"id":"one","pcm_sha256":"1"*64}]})
+            grammar=composite/"open-phones.json";bridge.write(grammar,{})
+            commands=[];english_bases=[]
+            def start(path,metadata):path.mkdir();bridge.write(path/"STARTED.json",metadata)
+            def invoke(path,name,caps,action,completed):return action()
+            def finish(path,passed=None,error=None):bridge.write(path/("STOP.json" if error else "COMPLETED.json"),
+                {"fixture_only":True,"error":str(error)})
+            def calculate(python,base,weights,source,output,env):
+                english_bases.append(base);output.mkdir();bridge.write(output/"sealed.json",{})
+            verifier=SimpleNamespace(attempts=SimpleNamespace(start=start,invoke=invoke,finish=finish),
+                english_measure=SimpleNamespace(calculate=calculate),observers=lambda *args:({},{}))
+            a=SimpleNamespace(candidate=root/"candidate",formal=root/"formal",stage=root/"stage",entry=root/"entry",
+                weights=root/"weights",english_weights=root/"english-weights",encoder_python="fixture-encoder",
+                scorer_python="fixture-scorer",workers=1)
+            g1=dict(scorer_sha256=ipa.R17_SCORER_SHA256,scoring_protocol_sha256=ipa.R17_SCORING_PROTOCOL_SHA256,
+                thresholds_sha256="2"*64)
+            def run(command,**kwargs):
+                commands.append(command)
+                if "--upstream-output" in command:
+                    Path(command[command.index("--upstream-output")+1]).write_bytes(b"retained upstream fixture bytes\n")
+                    raise subprocess.CalledProcessError(2,command)
+                if "--output" in command:
+                    out=Path(command[command.index("--output")+1]);out.mkdir();bridge.write(out/"sealed.json",{})
+            with patch.object(bridge.subprocess,"run",side_effect=run):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    bridge.score_batch(a,g1,{"native_initialization_sha256":{"phoneme":"3"*64}},
+                        verifier,blind,manifest,composite,grammar)
+            base=a.candidate/"base13"
+            self.assertEqual(commands[0][2],base/"components/encode_middle.py")
+            self.assertEqual(english_bases,[base])
+            self.assertEqual(commands[1][commands[1].index("--candidate")+1],base)
+            self.assertEqual(commands[2][2],a.candidate/"score.py")
+            self.assertEqual((composite/"upstream-r13.json").read_bytes(),b"retained upstream fixture bytes\n")
+            self.assertTrue((composite/"verification-attempt/STOP.json").is_file())
 
     def test_original_source_contract_counts_observation_not_requested_text(self):
         contract=bridge.source_contract()
@@ -127,7 +243,11 @@ class R13BridgeTests(unittest.TestCase):
 
     def test_formal_packet_assembly_reaches_real_inventory_and_snapshot_consumers(self):
         """Fixture external custody only; exercise assembly and all byte consumers."""
-        case=self.fixture()
+        for protocol in (ipa.R13_SCORING_PROTOCOL_SHA256,ipa.R17_SCORING_PROTOCOL_SHA256):
+            with self.subTest(protocol=protocol):self.formal_packet_fixture(protocol)
+
+    def formal_packet_fixture(self,protocol):
+        case=self.fixture(protocol);generation=ipa.scoring_generation(case.plan["final_ipa"])
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);native=root/"native";native.mkdir()
             plan=json.loads((case.root/"native/formal96/PLAN.json").read_bytes())
@@ -169,6 +289,8 @@ class R13BridgeTests(unittest.TestCase):
                 protocol_sha256=ipa.REGISTRY_SHA256,open_phones=bridge.source_contract().protocol["formal_open"],rows=intents)
             evaluations=root/"evaluations";formal=evaluations/"formal96";formal.mkdir(parents=True)
             bridge.write(formal/"DESIGN.json",design);bridge.write(formal/"FINAL_IPA_EVIDENCE.json",case.evidence)
+            if generation=="r17":
+                for name in ipa.R17_SCORING_FILES:shutil.copyfile(case.root/"scoring/r17"/name,formal/name)
             (formal/"native/formal96").mkdir(parents=True)
             for name in ("PLAN.json","SEALED.json"):shutil.copyfile(native/name,formal/"native/formal96"/name)
             for role in bridge.PRIOR["formal96"]:
@@ -180,7 +302,7 @@ class R13BridgeTests(unittest.TestCase):
             probe=root/"kit/source/input-probe";probe.mkdir(parents=True)
             for name in ("voxcpm_native_journal.py","verify.py"):(probe/name).write_text("fixture boundary\n")
             run=root/"run.json";bridge.write(run,dict(repository="jiying2007/kws-data",run_id="100",commit="3"*40,parent="2"*40,attempt=1))
-            a=SimpleNamespace(entry=case.root/"g1/r13",evaluations=evaluations,native=native,kit=root/"kit",stage=stage,
+            a=SimpleNamespace(entry=case.root/ipa.g1_directory(g1),evaluations=evaluations,native=native,kit=root/"kit",stage=stage,
                 source_run=run,output=root/"packet",admission=root/"admission",snapshots=root/"snapshots",
                 source_registration_sha256="a"*64)
             fake_journal=SimpleNamespace(verify_batch=lambda *args:binding,
@@ -196,7 +318,10 @@ class R13BridgeTests(unittest.TestCase):
             corpus=bridge.read(a.output/"CORPUS_MANIFEST.json")
             self.assertEqual(len(corpus["rows"]),96)
             self.assertEqual(len(list((a.output/"bases").glob("*.wav"))),80)
-            self.assertTrue(all((a.output/"g1/r13"/name).is_file() for name in ipa.R13_G1_FILES))
+            self.assertTrue(all((a.output/ipa.g1_directory(g1)/name).is_file() for name in ipa.g1_files(g1)))
+            if generation=="r17":
+                for name in ipa.R17_SCORING_FILES:
+                    self.assertEqual((a.output/"scoring/r17"/name).read_bytes(),(formal/name).read_bytes())
             self.assertTrue(all((a.snapshots/candidate/"SNAPSHOT.json").is_file() for candidate in ipa.TARGETS))
             self.assertFalse(packet_builder.trainer.load_plan()["enabled"])
 

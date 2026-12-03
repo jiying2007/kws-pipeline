@@ -1,7 +1,7 @@
 """Prepare silent 8/22/32/96 native plans from the eight authenticated synthetic references.
 
 Preparation performs tokenization and hashes only. Its draft registration cannot
-authorize generation; bind-entry requires an actual R13 intake, and the producer
+authorize generation; bind-entry requires an exact admitted intake, and the producer
 also requires the resulting registration on protected data main.
 """
 import argparse
@@ -34,6 +34,8 @@ def seed(*parts):return int(ipa.digest(["native-seed",*parts])[:8],16)
 
 
 def prepare(a):
+    scorer=getattr(a,"scorer_sha256",ipa.R13_SCORER_SHA256)
+    generation=ipa.scorer_generation(scorer)
     refs=bridge.read(a.references/"SOURCES.json")
     bridge.need(refs["original_donor_archive_sha256"]==DONOR_ARCHIVE
                 and refs["original_train_dev_roles_preserved"] is True,"original synthetic reference provenance")
@@ -141,8 +143,8 @@ def prepare(a):
         bridge.write(native/"PLAN.json",plan)
         registered[role]=dict(batch_id=batch,planned=len(plan["rows"]),mothers=len(plan["mothers"]),
                              design_sha256=plan["design_sha256"],native_plan_sha256=bridge.sha(native/"PLAN.json"))
-    draft=dict(schema="kws-r13-final-ipa-source-registration-draft-v1",protocol_sha256=ipa.REGISTRY_SHA256,
-        scoring_protocol_sha256=None,scorer_sha256=ipa.R13_SCORER_SHA256,
+    draft=dict(schema="kws-"+generation+"-final-ipa-source-registration-draft-v1",protocol_sha256=ipa.REGISTRY_SHA256,
+        scoring_protocol_sha256=None,scorer_sha256=scorer,
         worker_sha256=ipa.R13_WORKER_SHA256,generator_sha256=bridge.sha(bridge.__file__),
         observer_launcher_sha256=OBSERVER_LAUNCHER,model_gguf_sha256=bridge.NATIVE_GGUF_SHA,
         runtime_mode=MODE,tts_binary_sha256=bridge.NATIVE_BINARY_SHA,preregistered=registered,
@@ -157,9 +159,12 @@ def prepare(a):
 
 def bind_entry(a):
     registration=bridge.read(a.draft)
-    bridge.need(registration["schema"]=="kws-r13-final-ipa-source-registration-draft-v1","silent draft source registration")
+    generation=ipa.scorer_generation(registration["scorer_sha256"])
+    bridge.need(registration["schema"]=="kws-"+generation+"-final-ipa-source-registration-draft-v1"
+                and registration.get("scoring_protocol_sha256") is None,"silent draft source registration")
     g1=bridge.entry(a.entry)
-    registration.update(schema="kws-r13-final-ipa-source-registration-v1",g1_entry_sha256=bridge.sha(a.entry/"ENTRY.json"),
+    bridge.need(registration["scorer_sha256"]==g1["scorer_sha256"],"prepared scorer differs from genuine intake")
+    registration.update(schema="kws-"+generation+"-final-ipa-source-registration-v1",g1_entry_sha256=bridge.sha(a.entry/"ENTRY.json"),
                         g1_files=g1["g1_files"],thresholds_sha256=g1["thresholds_sha256"],
                         scoring_protocol_sha256=g1["scoring_protocol_sha256"])
     bridge.need(registration["generator_sha256"]==bridge.sha(bridge.__file__),"prepared generator changed")
@@ -169,7 +174,8 @@ def bind_entry(a):
 def bind_return(a):
     """Add actual native custody and, when present, a computed passing gate."""
     registration=bridge.read(a.registration)
-    bridge.need(registration["schema"]=="kws-r13-final-ipa-source-registration-v1","G1-bound source registration")
+    generation=ipa.scoring_generation(registration)
+    bridge.need(registration["schema"]=="kws-"+generation+"-final-ipa-source-registration-v1","G1-bound source registration")
     planned=registration["preregistered"][a.role]
     bridge.need(bridge.sha(a.design)==planned["design_sha256"]
                 and bridge.sha(a.native/"PLAN.json")==planned["native_plan_sha256"],"preserved preregistered plan")
@@ -208,6 +214,7 @@ def main():
     p=modes.add_parser("prepare")
     for name in ("kit","references","output"):p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--batch-prefix",required=True)
+    p.add_argument("--scorer-sha256",choices=(ipa.R13_SCORER_SHA256,ipa.R17_SCORER_SHA256),default=ipa.R13_SCORER_SHA256)
     p=modes.add_parser("bind-entry")
     for name in ("draft","entry","output"):p.add_argument("--"+name,type=Path,required=True)
     p=modes.add_parser("bind-return")

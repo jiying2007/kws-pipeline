@@ -226,10 +226,20 @@ def build_admission(corpus, evidence, root, *, profile, plan, gates, open_roles=
     rows, groups = _validate_corpus(corpus, plan)
     registration = plan.get("final_ipa")
     ipa.verify_gates(gates, registration)
-    if registration["scorer_sha256"] == ipa.R13_SCORER_SHA256:
-        files = {name: read_member(root, "g1/r13/" + name, registration["g1_files"][name])
-                 for name in ipa.R13_G1_FILES}
+    if ipa.native_scorer(registration):
+        files = {name: read_member(root, ipa.g1_directory(registration) + "/" + name, registration["g1_files"][name])
+                 for name in ipa.g1_files(registration)}
         ipa.verify_r13_g1_files(files, gates, registration)
+        if ipa.scoring_generation(registration)=="r17":
+            ipa.verify_r13_score_binding(evidence,registration)
+            binding=evidence.get("r17_binding",{})
+            scored={name:read_member(root,"scoring/r17/"+name,binding.get(key)) for name,key in
+                    (("ANONYMOUS.json","anonymous_sha256"),("UPSTREAM_R13.json","upstream_anonymous_sha256"))}
+            anonymous=ipa.verify_r17_anonymous(scored["ANONYMOUS.json"],scored["UPSTREAM_R13.json"],
+                                              binding,registration,json.loads(files["THRESHOLDS.json"])["thresholds"])
+            require({r["id"]:(r["pcm_sha256"],r["research_decision"]) for r in anonymous["rows"]}
+                    == {r["id"]:(r["pcm_sha256"],r["acoustic_id"]) for r in evidence["rows"]},
+                    "FINAL_IPA_R17_FORMAL_SCORE_JOIN")
     by_pcm = ipa.verify_formal(evidence, rows, registration)
     pins = registration["native_acquisition"]["formal96"]
     journal = {key: json.loads(read_member(root, path, pins[key]), object_pairs_hook=unique_pairs)

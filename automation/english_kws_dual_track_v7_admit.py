@@ -65,8 +65,11 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
     required.update(ipa.FORMAL_JOURNAL_FILES.values())
     required.update("gates/" + role + ".json" for role in ipa.GATES)
     required.update("observations/" + provider + "/sealed.json" for provider in ipa.PROVIDERS)
-    if evidence.get("scorer_sha256") == ipa.R13_SCORER_SHA256:
-        required.update("g1/r13/" + name for name in ipa.R13_G1_FILES)
+    if ipa.native_scorer(evidence):
+        registration=dict(scorer_sha256=evidence["scorer_sha256"],scoring_protocol_sha256=evidence["protocol_sha256"])
+        required.update(ipa.g1_directory(registration) + "/" + name for name in ipa.g1_files(registration))
+        if ipa.scoring_generation(registration)=="r17":
+            required.update("scoring/r17/" + name for name in ipa.R17_SCORING_FILES)
     if "model_preparation_sha256" in corpus:
         required.add("MODEL_PREPARATION.json")
     require(required <= set(entries) and "FILES.json" not in entries,

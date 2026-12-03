@@ -75,8 +75,11 @@ def build(a):
                   donor_reference=lineage,runtime_mode=MODE,tts_binary_sha256=bridge.NATIVE_BINARY_SHA,
                   model_gguf_sha256=bridge.NATIVE_GGUF_SHA)
     a.output.mkdir(mode=0o700,exist_ok=False)
-    (a.output/"gates").mkdir();(a.output/"g1/r13").mkdir(parents=True)
-    for name in ipa.R13_G1_FILES:shutil.copyfile(a.entry/name,a.output/"g1/r13"/name)
+    (a.output/"gates").mkdir();g1_path=a.output/ipa.g1_directory(g1);g1_path.mkdir(parents=True)
+    for name in ipa.g1_files(g1):shutil.copyfile(a.entry/name,g1_path/name)
+    if ipa.scoring_generation(g1)=="r17":
+        score_path=a.output/"scoring/r17";score_path.mkdir(parents=True)
+        for name in ipa.R17_SCORING_FILES:shutil.copyfile(formal/name,score_path/name)
     for role,path in [("scorer_blind",a.entry/"GATE.json"),*zip(bridge.PRIOR["formal96"],a.prior_gate,strict=True)]:
         shutil.copyfile(path,a.output/"gates"/(role+".json"))
     shutil.copyfile(formal/"FINAL_IPA_EVIDENCE.json",a.output/"FINAL_IPA_EVIDENCE.json")
