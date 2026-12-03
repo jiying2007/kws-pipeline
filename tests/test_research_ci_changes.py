@@ -120,6 +120,8 @@ class ChangeSelectionTests(unittest.TestCase):
                      'docs/research-c1-onset-diagnostic.md',
                      'training/research_c1_known_silence.py', 'tests/test_research_c1_known_silence.py',
                      'tools/research_c1_silence_ledger_audit.py', 'tests/test_research_c1_silence_ledger_audit.py',
+                     'tools/audit_calibration_feasibility.py', 'tests/test_calibration_feasibility_audit.py',
+                     'docs/research-calibration-feasibility-audit.md',
                      'docs/research-c1-known-silence-correction.md',
                      'docs/KWS_DATASET_CONTINUATION_20261106.md',
                      'tools/research_fit_budget_compare.py', 'tests/test_research_fit_budget_compare.py',
