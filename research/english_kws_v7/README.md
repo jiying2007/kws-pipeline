@@ -69,3 +69,7 @@ cmake --build build/v7-sdk-consumer --parallel 2
 
 Successful compilation and linking demonstrate host SDK consumption. The
 storage-size check does not measure recognition quality or board behavior.
+
+## Offline pronunciation observer
+
+The R25 research observer compares English pronunciations on a host CPU with a separately supplied encoder and frozen readout. [Usage and numerical smoke tests](pronunciation_observer/README.md)
