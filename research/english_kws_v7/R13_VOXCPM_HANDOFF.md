@@ -1,23 +1,24 @@
-# R13 scorer to native VoxCPM and G3 admission
+# R13, R16 and R17 scorers to native VoxCPM and G3 admission
 
 The source experiment remains the byte-pinned final-IPA contract
 `949cf70e9d2ff67de74258bda934eb9f1c404915b2fa9059b65e156b5d93a6dd`.
-The R13 model is
-`06596f472ade5eef9527e7335558fe9d3116b435e873b136fd103997d3e7e916`.
-Its scoring protocol is a separate identity. Only the exact protocol/intake
-pairs in `R13_SCORING_PROTOCOLS` and `INTAKE_BY_PROTOCOL` are accepted. Source
-adapter repairs that change the formal protocol need a new reviewed pair.
+The scoring model, formal scoring protocol and intake executable have separate
+identities. Only the exact triples in `SCORING_ROUNDS`, with intake identities
+derived by `INTAKE_BY_PROTOCOL`, are accepted. Changes to any member need a new
+reviewed triple.
 
-| Formal protocol | Matching intake executable |
-| --- | --- |
-| R13 historical `991cc5da7c4b7de78548b02137ddd26513f9bab029bf27ff672da0f8fbfa7cac` | `96b9973268d39b41643045ee04b27ce01706251dc98d07b7f450093ac33f2e7e` |
-| R16 source repair `bc87af0c0ae659ee93b7a41842708d633d33552f3e6e9df41fbd9a693d9d95f7` | `e1e2e6511bcc6ea4675b8b767479da4efce02bdae4cfd14439e22440a47c6997` |
+| Round | Scorer MODEL.json SHA-256 | Formal protocol SHA-256 | Intake executable SHA-256 |
+| --- | --- | --- | --- |
+| R13 historical | `06596f472ade5eef9527e7335558fe9d3116b435e873b136fd103997d3e7e916` | `991cc5da7c4b7de78548b02137ddd26513f9bab029bf27ff672da0f8fbfa7cac` | `96b9973268d39b41643045ee04b27ce01706251dc98d07b7f450093ac33f2e7e` |
+| R16 source repair | `06596f472ade5eef9527e7335558fe9d3116b435e873b136fd103997d3e7e916` | `bc87af0c0ae659ee93b7a41842708d633d33552f3e6e9df41fbd9a693d9d95f7` | `e1e2e6511bcc6ea4675b8b767479da4efce02bdae4cfd14439e22440a47c6997` |
+| R17 corroborated reject-only | `ccbc4c64392814009219731f3c0234ed1a20af471183cfb3916fce40dd50f291` | `536974f7578873aa1179d021050b1d84233dac276d7d52e34727a70df839ffdf` | `c1c1b415613181fad624232ca756db258fa6b131db7d0612e09b308b4019124c` |
 
 The R16 protocol changes only the three source identity fields; its verification
 scripts and R13 model remain byte-identical. Its intake changes only the exact
-protocol constant. The pairs cannot be mixed, and the G2 evaluation executable
-must use the same formal protocol as its admitted G1 round. Neither registered
-pair establishes a passing outcome by itself.
+protocol constant. R17 has its own scorer, protocol and intake triple. Members
+cannot be mixed, and the G2 evaluation executable must use the same formal
+protocol as its admitted G1 round. No registered triple establishes a passing
+outcome by itself.
 
 No formal result, threshold lock, G1 admission or training authorization is
 included in this change. The training plan stays disabled. Tests use explicitly
@@ -27,8 +28,12 @@ synthetic byte/schema fixtures and perform no TTS, neural inference or training.
 
 - G1 uses the original 72 calibration / 144 blind process. `admit-g1` executes
   the registered intake unchanged, including its cold neural replay and
-  protected-main ordering. It preserves ADMISSION, GATE, THRESHOLDS, ANONYMOUS,
-  DESIGN, REGISTRATION and MANIFEST as their original file bytes.
+  protected-main ordering. It preserves `ADMISSION.json`, `GATE.json`,
+  `THRESHOLDS.json`, `ANONYMOUS.json`, `DESIGN.json`, `REGISTRATION.json` and
+  `MANIFEST.json` as their original file bytes. R17 additionally requires the
+  eighth file, `UPSTREAM_R13.json`, copied byte-for-byte from
+  `study/scorer_blind/composite/upstream-r13.json`. Do not reconstruct or
+  canonicalize these custody files.
 - The R13 G1 gate has no legacy `schema` or `evidence_sha256` field. The consumer
   reads its original fields and validates its 144/576 scale, two engines,
   eight-name floors, zero target false accepts and 132 non-targets per target.
@@ -82,38 +87,74 @@ All paths below are explicit command arguments; `--help` lists the complete
 interface. Use the locked tokenizer environment (Transformers 4.46.3 and
 tokenizers 0.20.3), the original native probe files and the registered model
 environments. No model downloads or shared ASR APIs are needed.
+Commands below are relative to `research/english_kws_v7`; `python` denotes the
+registered interpreter for the relevant step.
 
-1. Run `english_kws_v7_voxcpm_prepare.py prepare --kit KIT --references REFS
-   --output PREPARED --batch-prefix BATCH`. It verifies only the eight synthetic
-   TRAIN/DEV reference WAVs and writes the 8/22/32/96 designs, 142 mother token
-   plans and a draft source registration. It synthesizes nothing and opens no
-   CAL/LOCKED reference audio. The draft cannot authorize the producer.
-2. After a real formal G1 pass, run `english_kws_v7_r13_bridge.py admit-g1
-   --config INTAKE_CONFIG.json --output ENTRY`. The config gives the original
-   intake path plus `study`, `history`, `repo`, `formal`, `candidate`, `weights`,
+1. Select the scorer explicitly when preparing R17:
+
+   ```sh
+   python -B english_kws_v7_voxcpm_prepare.py prepare \
+     --kit KIT --references REFS --output PREPARED --batch-prefix BATCH \
+     --scorer-sha256 ccbc4c64392814009219731f3c0234ed1a20af471183cfb3916fce40dd50f291
+   ```
+
+   The CLI default is the R13 scorer; omitting `--scorer-sha256` does not select
+   R17. Preparation verifies only the eight synthetic TRAIN/DEV reference WAVs
+   and writes the 8/22/32/96 designs, 142 mother token plans and a draft source
+   registration. It synthesizes nothing and opens no CAL/LOCKED reference
+   audio. The draft cannot authorize the producer.
+2. After a real formal G1 pass and its three protected-main commitments, obtain
+   the entry through exactly one cold intake. When the reviewed single-intake
+   launcher (`run_r17_stage.py`) owns the run, its intake stage invokes
+   `admit-g1` once and produces
+   `STUDY/G1-ENTRY`; use that directory as `ENTRY`. If this wrapper entry already
+   exists, continue to step 3 without another `admit-g1` invocation.
+
+   For a run without that wrapper, and only when no cold intake or started
+   attempt already exists, invoke the bridge directly:
+
+   ```sh
+   python -B english_kws_v7_r13_bridge.py admit-g1 \
+     --config INTAKE_CONFIG.json --output ENTRY
+   ```
+
+   This command runs the unchanged registered cold intake once and builds the
+   entry from that same return; it is not a second step after running the intake
+   executable separately. The config gives the original `intake` path plus
+   `study`, `history`, `repo`, `formal`, `candidate`, `weights`,
    `english_weights`, `encoder_python`, `scorer_python`, `thresholds`, the three
    fixed `registration_ref` / `calibration_ref` / `blind_result_ref` values,
    `gate_file`, and optionally `workers`. `gate_file` must match the cold
    intake's returned raw gate hash exactly.
-3. `prepare.py bind-entry` binds that entry to the draft. Review and commit the
-   resulting source registration on protected kws-data main. The bridge checks
+
+   Preserve the sibling `ENTRY.started` directory, including its original
+   `ADMISSION.json` and `ADMISSION.json.verification-attempt`, as well as the
+   resulting `ENTRY` directory. If an earlier direct intake or failed attempt
+   exists without a valid entry, stop and retain those records for custody
+   review; do not rerun the cold intake to manufacture an entry.
+3. `english_kws_v7_voxcpm_prepare.py bind-entry
+   --draft PREPARED/DRAFT_SOURCE_REGISTRATION.json --entry ENTRY
+   --output REGISTRATION.json` binds that entry to the matching scorer draft.
+   Review and commit the resulting source registration on protected kws-data
+   main. The bridge checks
    original G1 public registration/cut/verdict bytes and the ordering of all
    three G1 commitments before that source registration.
-4. `bridge.py generate` accepts that fixed `--source-registration-ref`, its raw
+4. `english_kws_v7_r13_bridge.py generate` accepts that fixed `--source-registration-ref`, its raw
    SHA, `--entry`, `--repo`, one role's `--design` and `--native-journal`, `--kit`
    and a new `--stage`. It validates all synthetic references and official/native
    token arrays before the first forward. Every planned native call gets one
    started/returned record. Failure preserves the mother WAV/log and stops the
    batch from receiving a usable seal. A prior started directory cannot retry.
-5. `prepare.py bind-return` verifies the complete original native journal and
+5. `english_kws_v7_voxcpm_prepare.py bind-return` verifies the complete original native journal and
    records its actual seal. Commit this updated registration before evaluation.
    Collect the four observers against the anonymous `stage/controls/blind`
    directory with the separately pinned outer launcher. The original worker
    already supports 8, 22, 32 and 96 rows and is unchanged.
-6. `bridge.py evaluate` consumes the stage, frozen formal/model bundles and
-   encoder/scorer executables. It preserves raw R13 scores and emits the
+6. `english_kws_v7_r13_bridge.py evaluate` consumes the stage, frozen formal/model bundles and
+   encoder/scorer executables. It preserves the registered scoring files,
+   including R17's original upstream scores, and emits the
    computed evidence and gate, or an unsuccessful gate. Add only an actual
-   passing gate with `prepare.py bind-return --gate GATE.json`, commit the next
+   passing gate with `english_kws_v7_voxcpm_prepare.py bind-return --gate GATE.json`, commit the next
    source registration, and advance to the next registered role.
 7. After formal96, `english_kws_v7_voxcpm_packet.py` assembles original native
    mothers, checked token receipts, four observer captures, G1 custody files,

@@ -1,0 +1,71 @@
+# V7 C runtime SDK package
+
+This standalone CMake project packages the existing V7 research runtime as an
+installable static C11 library. It contains the runtime, three public headers,
+and a relocatable CMake package. It carries no model weights, frozen device
+binding record, calibration result, or release qualification.
+
+The existing numerical implementation and candidate-specific model layout are
+unchanged. Building or consuming this package does not establish G1/G2/G3
+acceptance, FAR/FRR, latency, or SSC305 board readiness. SSC305 hardware, BSP/AFE
+identity, real-time performance, and room validation remain separate gates.
+
+## Build and install
+
+From the repository root, with a C11 GNU/Clang toolchain and CMake 3.16 or newer:
+
+```sh
+cmake -S research/english_kws_v7 -B build/v7-sdk \
+  -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX="$PWD/build/v7-sdk-install"
+cmake --build build/v7-sdk --target EnglishKwsV7 --parallel 2
+cmake --install build/v7-sdk
+```
+
+These commands build the library target and install the SDK files. The existing
+dump executable and runtime tests remain build-tree targets; they are not
+installed or invoked by these commands. No model download, model load, audio
+processing, or training occurs during this package build.
+
+The install tree contains:
+
+- `lib/libEnglishKwsV7.a`;
+- `include/v7_ctc.h`, `include/v7_kws_stream.h`, and
+  `include/v7_device_binding.h`;
+- `lib/cmake/EnglishKwsV7/EnglishKwsV7Config.cmake` and its exported target files.
+
+`GNUInstallDirs` may select a different library directory. Both library and
+include directories must be nonempty paths relative to the install prefix,
+without `..`. The package has no release version declaration; retain the exact
+source commit and toolchain identity with a build delivered for review.
+
+## Consume the installed package
+
+```cmake
+find_package(EnglishKwsV7 CONFIG REQUIRED)
+target_link_libraries(your_application PRIVATE EnglishKwsV7::runtime)
+```
+
+The target supplies the installed include directory, C11 requirement, and the
+existing Unix math-library dependency. Applications can include
+`v7_device_binding.h`; its two header dependencies are installed beside it.
+Application device startup still requires the independently provisioned
+identity and binding record described in that header.
+
+The consumer fixture below uses only the installed package. It reads the
+device startup function's address and queries the model/state storage sizes.
+It never calls device startup, model loading, or audio feed. Moving the prefix
+before configuring the consumer checks that exported include/library paths
+are relocatable:
+
+```sh
+mv build/v7-sdk-install build/v7-sdk-relocated
+cmake -S research/english_kws_v7/tests/consumer -B build/v7-sdk-consumer \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_PREFIX_PATH="$PWD/build/v7-sdk-relocated"
+cmake --build build/v7-sdk-consumer --parallel 2
+./build/v7-sdk-consumer/v7_sdk_consumer
+```
+
+Successful compilation and linking demonstrate host SDK consumption. The
+storage-size check does not measure recognition quality or board behavior.

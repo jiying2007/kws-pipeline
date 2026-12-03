@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/EnglishKwsV7Targets.cmake")
+
+check_required_components(EnglishKwsV7)
