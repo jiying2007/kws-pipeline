@@ -73,3 +73,11 @@ storage-size check does not measure recognition quality or board behavior.
 ## Offline pronunciation observer
 
 The R25 research observer compares English pronunciations on a host CPU with a separately supplied encoder and frozen readout. [Usage and numerical smoke tests](pronunciation_observer/README.md)
+
+## Prospective R35 entry
+
+[R35 entry verification and interpreter preflight](R35_ENTRY.md) reads the exact
+ten-file G1 intake, recomputes fixed-cut blind decisions, and verifies the three
+public commitments. Cold intake uses explicitly separate verifier and encoder
+interpreters. Failed studies remain closed; the entry reader does not activate
+the older R13/R17 G2 scoring path or authorize training.
