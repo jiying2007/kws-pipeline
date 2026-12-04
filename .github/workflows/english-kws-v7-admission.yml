@@ -15,6 +15,7 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_dual_track_v7_silver.py
       - tests/test_english_kws_dual_track_v7_train.py
       - tests/test_english_kws_v7_r13_bridge.py
+      - tests/test_english_kws_v7_r35_formal.py
       - tests/test_english_kws_v7_custody.py
       - tests/test_english_kws_v7_native_events.py
       - tests/test_english_kws_v7_device_callbacks.py
@@ -50,6 +51,7 @@ jobs:
           python3 -I -S -B tests/test_english_kws_dual_track_v7_silver.py -v
           python3 -I -S -B tests/test_english_kws_dual_track_v7_train.py -v
           python3 -I -S -B tests/test_english_kws_v7_r13_bridge.py -v
+          python3 -I -S -B tests/test_english_kws_v7_r35_formal.py -v
           python3 -I -S -B tests/test_english_kws_v7_custody.py -v
           python3 -I -S -B automation/english_kws_v7_custody.py --source-check
           python3 -I -S -B automation/english_kws_v7_training_handoff.py --source-check
@@ -66,6 +68,7 @@ jobs:
           python3 -I -S -B -OO tests/test_english_kws_dual_track_v7_silver.py -v
           python3 -I -S -B -OO tests/test_english_kws_dual_track_v7_train.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r13_bridge.py -v
+          python3 -I -S -B -OO tests/test_english_kws_v7_r35_formal.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_custody.py -v
           python3 -I -S -B -OO automation/english_kws_dual_track_v7_admit.py --help
           python3 -I -S -B -OO training/english_kws_dual_track_v7_train.py --source-check
