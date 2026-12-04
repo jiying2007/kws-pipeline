@@ -334,6 +334,12 @@ class EntryTests(unittest.TestCase):
                                        verification_files=p["verification_files"])
         study = self.root / "study"
         study.mkdir()
+        registration = copy.deepcopy(self.docs["REGISTRATION.json"])
+        registration["protocol_sha256"] = protocol_sha
+        (study / "registration.json").write_bytes(encoded(registration))
+        original_gate = study / "scorer_blind/assessment/GATE.json"
+        original_gate.parent.mkdir(parents=True)
+        original_gate.write_bytes(encoded(self.docs["GATE.json"]))
         verifier_python = self.interpreter_fixture("verifier-python")
         encoder_python = self.interpreter_fixture("encoder-python")
         config = {key: str(self.root / "unused") for key in ("repo", "weights", "english_weights")}
@@ -344,6 +350,15 @@ class EntryTests(unittest.TestCase):
         config_path = self.root / "config.json"
         config_path.write_bytes(encoded(config))
         output = self.root / "admitted"
+        broken = self.interpreter_fixture("preflight-failing-verifier", fail=True)
+        broken_config = {**config, "verifier_python": str(broken)}
+        config_path.write_bytes(encoded(broken_config))
+        with self.assertRaisesRegex(ValueError, "VERIFIER_RUNTIME_PREFLIGHT_FAILED"):
+            consumer.admit(config_path, output)
+        guard, _ = consumer.research_attempt(config, p)
+        self.assertFalse(guard.exists())
+        self.assertFalse(output.with_name(output.name + ".consumer-started").exists())
+        config_path.write_bytes(encoded(config))
         with self.assertRaises(subprocess.CalledProcessError):
             consumer.admit(config_path, output)
         attempt = self.root / "admitted.consumer-started"
@@ -359,9 +374,22 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(outer_calls[1][outer_calls[1].index("--encoder-python") + 1], str(encoder_python))
         self.assertEqual(outer_calls[0][-3:], ["verifier", "numpy", "scipy.signal"])
         self.assertEqual(inner_calls[0][-4:], ["encoder", "numpy", "torch", "transformers"])
+        self.assertTrue((guard / "STOP.json").is_file())
+        self.assertEqual(len(list(guard.parent.iterdir())), 1)
         with self.assertRaisesRegex(ValueError, "NO_PRIOR_CONSUMER_ATTEMPT"):
             consumer.admit(config_path, output)
         self.assertEqual(original.read_bytes(), b"original failed fixture return")
+        new_output = self.root / "different-output-after-failure"
+        with self.assertRaisesRegex(ValueError, "RESEARCH_INTAKE_ALREADY_CONSUMED"):
+            consumer.admit(config_path, new_output)
+        config["blind_result_ref"] = "9" * 40 + ":same-gate-republished.json"
+        config_path.write_bytes(encoded(config))
+        with self.assertRaisesRegex(ValueError, "RESEARCH_INTAKE_ALREADY_CONSUMED"):
+            consumer.admit(config_path, new_output)
+        after_calls = [json.loads(line) for line in verifier_python.with_suffix('.argv').read_text().splitlines()]
+        self.assertEqual(after_calls, outer_calls)
+        self.assertEqual(sum(str(formal / "intake_g1.py") in argv for argv in after_calls), 1)
+        self.assertFalse(new_output.with_name(new_output.name + ".consumer-started").exists())
         blocked = self.root / "terminal-attempt"
         (study / "EXECUTION_STOP.json").write_text("{}")
         with self.assertRaisesRegex(ValueError, "TERMINAL_STUDY"):
@@ -422,6 +450,10 @@ class EntryTests(unittest.TestCase):
         repo, _ = self.publish()
         study = self.root / "successful-study-fixture"
         study.mkdir()
+        (study / "registration.json").write_bytes(encoded(self.docs["REGISTRATION.json"]))
+        original_gate = study / "scorer_blind/assessment/GATE.json"
+        original_gate.parent.mkdir(parents=True)
+        original_gate.write_bytes(encoded(self.docs["GATE.json"]))
         verifier = self.interpreter_fixture("successful-outer-python")
         encoder = self.interpreter_fixture("successful-encoder-python")
         config = dict(schema="kws-r35-intake-config-v1", protocol=str(self.entry / "PROTOCOL.json"),
@@ -438,6 +470,8 @@ class EntryTests(unittest.TestCase):
         self.assertFalse((attempt / "entry").exists())
         self.assertEqual(consumer.read(attempt / "COMPLETED.json")["entry_sha256"], consumer.sha(output / "ENTRY.json"))
         self.assertTrue((attempt / "entry.started/first-return.bin").is_file())
+        guard, _ = consumer.research_attempt(config, p)
+        self.assertEqual(consumer.read(guard / "COMPLETED.json")["entry_sha256"], consumer.sha(output / "ENTRY.json"))
         before = verifier.with_suffix('.argv').read_bytes()
         with self.assertRaisesRegex(ValueError, "NO_PRIOR_CONSUMER_ATTEMPT"):
             bridge.admit(SimpleNamespace(config=config_path, output=output))

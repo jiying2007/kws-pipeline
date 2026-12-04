@@ -62,8 +62,13 @@ python3 -I -B research/english_kws_v7/english_kws_v7_r13_bridge.py admit-g1 \
 ```
 
 `new-entry.consumer-started/` 保存外层开始、两个运行时预检、私有进程日志以及
-原始 intake 的 `entry.started/` 全部内容。失败或中断目录禁止再次使用，原研究
-的 `EXECUTION_STOP.json` / `STOP.json` 也会在新调用前阻断执行。
+原始 intake 的 `entry.started/` 全部内容。研究父目录另有固定的
+`r35-cold-intake-attempts/` 私有目录，以 `study_id`、协议 SHA 和原始
+`registration.json` SHA 为键，预检通过后用原子目录创建消费单次尝试。
+输出路径、公开 ref 和 gate SHA 只记录在回执，不参与键计算；换输出目录或
+重新发布同一结果均不能重试。预检失败不会消费该研究尝试。
+失败或中断目录禁止再次使用，原研究的 `EXECUTION_STOP.json` / `STOP.json`
+也会在新调用前阻断执行。两个 ledger 都保留，原研究和科学输出文件不改动。
 
 从已有合格 ENTRY 读取公开承诺的命令是：
 

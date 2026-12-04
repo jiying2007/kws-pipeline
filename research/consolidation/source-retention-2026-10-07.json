@@ -54705,6 +54705,69 @@
         }
       ],
       "execution_authority": "none; R37 remains stopped, failed calibration remains rejected; source-only tests and import-only runtime preflight grant no model or data admission."
+    },
+    {
+      "id": "r35-entry-study-attempt-guard-20261204",
+      "date": "2026-12-04",
+      "base_commit": "91e762be281ce88a4aa5dd3c746262948611a9f3",
+      "previous_manifest_sha256": "5886b1b24cd67362e6c1eb875d68b102832553307ddb4c412d345086f4cee776",
+      "workflow_source_changed": false,
+      "scope": "Atomic one-attempt guard bound to the study protocol and original registration, independent of output and public refs.",
+      "rationale": "Independent review found that an output-only attempt directory allowed another cold intake after changing output. The new private sibling ledger persists both failures and successes; import preflight failures do not consume it.",
+      "files": [
+        {
+          "path": "research/english_kws_v7/r35_entry.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_entry.py",
+            "mode": "100644",
+            "bytes": 26205,
+            "sha256": "cc1d8aa7fd5a42b2ed08e1b12574178ab5c9acc35f9e921921e2efff42d8d8d8",
+            "git_blob_sha1": "e2a49693118dd41ddd2fdaf09b7d417be51b0cf3"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_entry.py",
+            "mode": "100644",
+            "bytes": 29115,
+            "sha256": "e1348669774dad993a7c1cafccc728e15de5db264d709d500e59ab7472e3fade",
+            "git_blob_sha1": "9922c40049a0c69a99231cbb035beb21a77c1458"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/R35_ENTRY.md",
+          "before": {
+            "path": "research/english_kws_v7/R35_ENTRY.md",
+            "mode": "100644",
+            "bytes": 4305,
+            "sha256": "48df61ccd8c6a7c91aa8dd5528c2c7b46b81c1908982222b641e6e44fcbfc1f8",
+            "git_blob_sha1": "e2fd5da4a6f14cb53397579aa2481d69916daf0e"
+          },
+          "after": {
+            "path": "research/english_kws_v7/R35_ENTRY.md",
+            "mode": "100644",
+            "bytes": 4760,
+            "sha256": "16fb39083f69fb1134843d960c48fc45bc84bcf46d3026388a1948f98ee71a06",
+            "git_blob_sha1": "93e6f60e35505ff3845d115e7b7a936384d35104"
+          }
+        },
+        {
+          "path": "tests/test_english_kws_v7_r35_entry.py",
+          "before": {
+            "path": "tests/test_english_kws_v7_r35_entry.py",
+            "mode": "100644",
+            "bytes": 26965,
+            "sha256": "a33564adab9ede5c5685155744d91a16b89aed8a0caf7b095561e73973e1f1c5",
+            "git_blob_sha1": "ee153ad34487723896cc64b0468930c867ce355c"
+          },
+          "after": {
+            "path": "tests/test_english_kws_v7_r35_entry.py",
+            "mode": "100644",
+            "bytes": 29312,
+            "sha256": "b379d4cfd5ad9909a7a35ec58abeee286e2d5221dfde66658a26c7da53ef28d3",
+            "git_blob_sha1": "31ba20c05e05117ccdd7ee4283ce16d11bc591db"
+          }
+        }
+      ],
+      "execution_authority": "none; preserves terminal studies and all source records; tests use an explicit subprocess fixture and make no model calls."
     }
   ],
   "current_added_active_workflows": [

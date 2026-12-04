@@ -365,6 +365,30 @@ def runtime_preflight(python, role):
     return value
 
 
+def research_attempt(config, p):
+    """One study identity shares a guard across every output and public ref."""
+    study = Path(config["study"]).absolute()
+    need(study.is_dir() and not any(path.is_symlink() for path in (study, *study.parents)),
+         "R35_REGULAR_STUDY_DIRECTORY")
+    registration = read(study / "registration.json")
+    need(registration.get("schema") == "kws-r35-formal-registration-v1"
+         and registration.get("study_id") == p["study_id"]
+         and registration.get("protocol_sha256") == config["protocol_sha256"]
+         and registration.get("candidate_model_sha256") == p["candidate_model_sha256"]
+         and registration.get("source_parents") == p["source_parents"]
+         and registration.get("training_authority") is False, "R35_ATTEMPT_STUDY_IDENTITY")
+    identity = dict(study_id=p["study_id"], protocol_sha256=config["protocol_sha256"],
+                    registration_sha256=sha(study / "registration.json"))
+    key = digest(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode())
+    home = study.parent / "r35-cold-intake-attempts"
+    need(not any(path.is_symlink() for path in (home, *home.parents)), "R35_REGULAR_ATTEMPT_DIRECTORY")
+    if os.path.lexists(home):
+        need(home.is_dir() and home.stat().st_mode & 0o777 == 0o700, "R35_PRIVATE_ATTEMPT_DIRECTORY")
+    # Refs, gate hashes and output paths are recorded below, never key material:
+    # re-publication or a changed destination cannot authorize a second intake.
+    return home / key, identity
+
+
 def admit(config, output):
     """Run the original cold intake once; retain the whole attempt on failure."""
     config, output = read(config), Path(output)
@@ -385,20 +409,38 @@ def admit(config, output):
     attempt = output.with_name(output.name + ".consumer-started")
     need(not os.path.lexists(output) and not os.path.lexists(attempt), "R35_NO_PRIOR_CONSUMER_ATTEMPT")
     need(not any(path.is_symlink() for path in (output.parent, *output.parent.parents)), "R35_REGULAR_OUTPUT_PARENT")
-    # The outer verifier imports scipy through source canonicalization; the
-    # frozen encoder environment does not own that dependency. Import failure
-    # is a preflight failure, before consuming the single cold intake attempt.
-    runtimes = {role: runtime_preflight(config[role + "_python"], role) for role in RUNTIME_IMPORTS}
-    attempt.mkdir(mode=0o700)
-    write(attempt / "STARTED.json", dict(schema="kws-r35-entry-consumer-attempt-v1", protocol_sha256=config["protocol_sha256"],
-        intake_sha256=trust["verification_files"]["intake_g1.py"], runtimes=runtimes,
-        attempt=1, automatic_retry=False, training_authority=False))
+    guard, identity = research_attempt(config, p)
+    need(not os.path.lexists(guard), "R35_RESEARCH_INTAKE_ALREADY_CONSUMED")
+    gate_sha256 = sha(study / "scorer_blind/assessment/GATE.json")
     inner = attempt / "entry"
     command = [str(Path(config["verifier_python"]).absolute()), "-I", "-B", str(config["intake"]), "--output", str(inner)]
     for key in ("study", "protocol", "candidate", "repo", "weights", "english_weights", "encoder_python",
                 "protocol_sha256", "registration_ref", "calibration_ref", "blind_result_ref"):
         command += ["--" + key.replace("_", "-"), str(config[key])]
+    # The outer verifier imports scipy through source canonicalization; the
+    # frozen encoder environment does not own that dependency. Import failure
+    # is a preflight failure, before consuming the single cold intake attempt.
+    runtimes = {role: runtime_preflight(config[role + "_python"], role) for role in RUNTIME_IMPORTS}
+    guard.parent.mkdir(mode=0o700, exist_ok=True)
+    need(guard.parent.is_dir() and not guard.parent.is_symlink()
+         and guard.parent.stat().st_mode & 0o777 == 0o700, "R35_PRIVATE_ATTEMPT_DIRECTORY")
     try:
+        guard.mkdir(mode=0o700, exist_ok=False)
+    except FileExistsError as error:
+        raise ValueError("R35_RESEARCH_INTAKE_ALREADY_CONSUMED") from error
+    owns_output_attempt = False
+    try:
+        write(guard / "STARTED.json", dict(schema="kws-r35-study-cold-intake-attempt-v1", **identity,
+            gate_sha256=gate_sha256, output=str(output.absolute()), consumer_sha256=sha(__file__),
+            intake_sha256=trust["verification_files"]["intake_g1.py"], runtimes=runtimes,
+            registration_ref=config["registration_ref"], calibration_ref=config["calibration_ref"],
+            blind_result_ref=config["blind_result_ref"], attempt=1, automatic_retry=False, training_authority=False))
+        attempt.mkdir(mode=0o700)
+        owns_output_attempt = True
+        write(attempt / "STARTED.json", dict(schema="kws-r35-entry-consumer-attempt-v1", **identity,
+            intake_sha256=trust["verification_files"]["intake_g1.py"], runtimes=runtimes,
+            study_attempt_sha256=sha(guard / "STARTED.json"), study_attempt_directory=str(guard),
+            attempt=1, automatic_retry=False, training_authority=False))
         # Use the same process-group supervisor as the pinned intake; source is
         # checked above, and this import never executes its model entrypoint.
         import importlib.util
@@ -416,10 +458,13 @@ def admit(config, output):
         need(not os.path.lexists(output), "R35_NEW_OUTPUT")
         inner.rename(output)
         write(attempt / "COMPLETED.json", completion)
+        write(guard / "COMPLETED.json", completion)
         return result
     except BaseException as error:
-        write(attempt / "STOP.json", dict(error_type=type(error).__name__, error=str(error),
-            automatic_retry=False, training_authority=False))
+        stopped = dict(error_type=type(error).__name__, error=str(error), automatic_retry=False, training_authority=False)
+        write(guard / "STOP.json", stopped)
+        if owns_output_attempt:
+            write(attempt / "STOP.json", stopped)
         raise
 
 
