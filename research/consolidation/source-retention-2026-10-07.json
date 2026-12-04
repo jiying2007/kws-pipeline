@@ -55028,6 +55028,36 @@
         }
       ],
       "execution_authority": "none; constructed metadata and zero-vector tests only; R37 terminal failures stay closed; no real G2, source, model, optimizer or device call is authorized by this maintenance record."
+    },
+    {
+      "id": "v5-historical-scope-v7-navigation-20261204",
+      "date": "2026-12-04",
+      "base_commit": "ad82c27d8708c607c4fc565d571858256e18f396",
+      "base_tree": "caf775cadc1857458e3a948fdc6cfe8a96d15080",
+      "previous_manifest_sha256": "382ab440342b690de8faef516caabbc652aec62e42723c118021d7a3e582bfd2",
+      "workflow_source_changed": false,
+      "scope": "Keep the retained V5 single-Mero profile and CTC contracts while checking current V7 README navigation.",
+      "rationale": "GitHub Actions run 47349695305 / job 145098547822 passed 23 of 24 checks and failed only an obsolete assertion requiring the 2026-11-19 V5 active-target README banner. Current V7 dual-candidate scope is authoritative; no historical model, gate or waveform is changed.",
+      "files": [
+        {
+          "path": "research/english_v5_mero/test_profile.py",
+          "before": {
+            "path": "research/english_v5_mero/test_profile.py",
+            "mode": "100644",
+            "bytes": 61299,
+            "sha256": "f222f88d0c68677b58cd35107da016f726ecebdb9dcd5b3d8997953b7d2a3f52",
+            "git_blob_sha1": "1d2c1c3cdb7d0d6a209b97706f1d6b2b9b2fd0a9"
+          },
+          "after": {
+            "path": "research/english_v5_mero/test_profile.py",
+            "mode": "100644",
+            "bytes": 61863,
+            "sha256": "34f117666f7b0f93544d8e1c71c56303d1b1924f29e27a8770d8cdb2d393deca",
+            "git_blob_sha1": "8c463ce311e637cc20379116ccbcccd0daff7236"
+          }
+        }
+      ],
+      "execution_authority": "none; test/document navigation compatibility only; source fixtures and preserved CI logs are not model or physical-board qualification."
     }
   ],
   "current_added_active_workflows": [
