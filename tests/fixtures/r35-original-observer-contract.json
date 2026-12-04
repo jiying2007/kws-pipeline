@@ -1,0 +1,94 @@
+{
+  "identities": {
+    "parakeet": {
+      "decode_config": {
+        "device": "cpu",
+        "prompt": null,
+        "streaming": false,
+        "threads": 4,
+        "timeout_seconds": 180,
+        "warmup": false
+      },
+      "model_family": "parakeet-tdt",
+      "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+      "model_revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+      "model_sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+      "recognizer_id": "parakeet"
+    },
+    "phoneme": {
+      "decode_config": {
+        "decoder": "ctc-greedy",
+        "device": "cpu",
+        "phonemizer_used": false,
+        "special_tokens_removed": true,
+        "target_input": null,
+        "weights_only": true
+      },
+      "model_family": "wav2vec2-xlsr",
+      "model_id": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+      "model_revision": "2c733782da5604684829819a5eb744c193fe9398",
+      "model_sha256": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
+      "recognizer_id": "phoneme"
+    },
+    "qwen": {
+      "decode_config": {
+        "attention": "sdpa",
+        "batch_size": 1,
+        "context": "",
+        "device": "cpu",
+        "dtype": "float32",
+        "language": "English",
+        "max_new_tokens": 128
+      },
+      "model_family": "qwen3-asr",
+      "model_id": "Qwen/Qwen3-ASR-0.6B",
+      "model_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+      "model_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea",
+      "recognizer_id": "qwen"
+    },
+    "whisper": {
+      "decode_config": {
+        "beam_size": null,
+        "best_of": null,
+        "decoder": "ONE_PADDED_WINDOW_GREEDY_DECODE",
+        "device": "cpu",
+        "fp16": false,
+        "input_padding": "RIGHT_ZERO_PAD_WAVEFORM_TO_480000_BEFORE_LOG_MEL",
+        "input_sample_rate": 16000,
+        "input_trimming": false,
+        "language": "en",
+        "maximum_input_seconds": 30,
+        "prefix": null,
+        "prompt": null,
+        "task": "transcribe",
+        "temperature": 0.0,
+        "without_timestamps": true
+      },
+      "model_family": "whisper",
+      "model_id": "openai/whisper-small",
+      "model_revision": "31243bad24cc746f07d4c8bfdd2d974872cb1803",
+      "model_sha256": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794",
+      "recognizer_id": "whisper"
+    }
+  },
+  "native_initialization_sha256": {
+    "parakeet": "cf0dc66a629c23183fca92fb195e158bd1b61c013fe0e8c1f85fcaf0c9a1b2b6",
+    "phoneme": "1e711cc24c109f30586d9617386e86e4bf8effa71e4cf2280c189bc8b7ad75b0",
+    "qwen": "a3fd5056a1305b3f8d79729bbf430fe2a6b63cb7001df57ce4975ed8a9b5a274",
+    "whisper": "221b84e295071ee9aef0602c351cc093ee89b0fc4a15e685e5531302df17e7f9"
+  },
+  "worker_files": {
+    "english_parakeet_real_once.py": "7ef64e698b21a31759462ecd9e6b92980a0cfc8edc70b5d2941beda3747f9f76",
+    "english_qwen_asr_real_once.py": "a381a9cc6f4137b369e3c04366acfe81f18ce031bf21b1d0544c05c684032fca",
+    "english_whisper_real_once.py": "874ffc657fefe7ae002ab9b06eca2e481f5416e104979ddbc943a16be9f88dcf",
+    "identities.json": "545a357871f4fb2efc93dc8105983b1e49d1d26da8f677a828f25a807902cb90",
+    "native_phone.py": "492a6e4a0d1c156bc2cd13084b73f49f297d3d803aa2b7493c3ab8286a22d307",
+    "native_text.py": "6ce6c1152e29e9c421b444c6539d11c77d800ce648c86bdce6897c432ef83268",
+    "observe_blind.py": "168987cc7ed9534d00b4ccb0d5d7455b39753867cc5fa10e1ec3228bc4513660",
+    "parakeet.lock": "4a1c797b03cbe7f826107306a4883c03549a008014f8f59080174d002fbe5669",
+    "phoneme.lock": "1950d8b17d094f674d8579db983f20729c962c1e1690d046e64b02325a162ea2",
+    "pins.json": "ba64c3e6a40cb3028150b0eccbd7b108d96dec2fab8bae72cba6c5b800a252ca",
+    "qwen.lock": "e9fe8cceaf19be114fa9cd01442e9170a9f24cdac523ccbdb1d36b1a957ad63a",
+    "whisper.lock": "59794d28a5a521972958340605a2fca20856deb1e900d2d1fe11c0df3ccbe55d"
+  }
+}

@@ -7,6 +7,7 @@ admit command invokes the pinned cold intake once and keeps its failed attempt.
 """
 from collections import Counter
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -17,6 +18,7 @@ import sys
 
 SOURCE_PROTOCOL = "949cf70e9d2ff67de74258bda934eb9f1c404915b2fa9059b65e156b5d93a6dd"
 R37_PROTOCOL = "4e3568277d0c027291f66a25e59bb83e12e102c004fcfb7e9baa9f2bfecb8830"
+R40_PROTOCOL = "a1de1bd8bf6625074caf767518e6c8c49cdd920ce0c227746c21568de8b1fcd9"
 R35_MODEL = "99dc95eb05a36dcfabbaa005e33a6d5180cb391a38699ee724f5fe9c6e6d7c39"
 FREEZE = "4d726f47644ea36e86e4cd6f38b408121c923717e3713942eca7579ff888f008"
 READOUT = "8234b75c1ac3dbc7f4b70fbcb9690eacccb6b00790cd0564fa84ee267b78a146"
@@ -35,7 +37,18 @@ ROUNDS = {R37_PROTOCOL: {
         "common.py": "99f017345b103826138a681da0c7494697dce4bf3075901569e44c0caa481272",
         "run_stage.py": "54b28f38982b16b80237e6fe7cbaf586852ef58b9c441cf2b1babd9417f444a9",
         "verify_g1.py": "527d9adfa09d4131dde93d92d1530e5dae04e35a9144a0c25fe8334f1b43d736",
-        "intake_g1.py": "5dd853db4b5c708c4edf21196dae7cffc6500a9a987ccd5073018aca6e2e4fb4"}}}
+        "intake_g1.py": "5dd853db4b5c708c4edf21196dae7cffc6500a9a987ccd5073018aca6e2e4fb4"}},
+    R40_PROTOCOL: {
+        "study_id": "r40-g1-fixed-r35-phoneme-terminator-20261204",
+        "model_sha256": R35_MODEL, "intake_cleanup_grace_seconds": 13,
+        "verification_files": {
+            "common.py": "de111e942fbbe137b90b18a367ac62003f1b1a300677c946940181d2b2412caa",
+            "run_stage.py": "87bcf8b9197172636853ae1481ef069e15d2954a6f93309644b9db6f4edf9aea",
+            "verify_g1.py": "29f2a8e55d710d37aad5fa2240cf3c54ebd217e528c8d5238fc4bc1c2867800d",
+            "intake_g1.py": "e444e76df36478bf54cf83ad42f41fd65aa8e81a53925dd12be79ccfd076ba66"}}}
+# Local validator paths are code, never selected by a protocol document. Each
+# module is checked against its exact registered common.py before it is loaded.
+ROUND_VALIDATORS = {R37_PROTOCOL: "r35_formal/common.py", R40_PROTOCOL: "r40_formal/common.py"}
 RUNTIME_IMPORTS = {"verifier": ("numpy", "scipy.signal"), "encoder": ("numpy", "torch", "transformers")}
 PREFLIGHT = """
 import hashlib, importlib, importlib.metadata, json, pathlib, sys
@@ -122,6 +135,23 @@ def round_identity(protocol_pin, protocol, model_pin):
          and protocol.get("readout_sha256") == READOUT and protocol.get("fixed_cutoffs") == CUTS
          and protocol.get("training_authority") is False, "R35_EXACT_PROTOCOL_AND_CANDIDATE")
     return expected
+
+
+def registered_protocol(path, protocol_pin, candidate=None):
+    """Dispatch reviewed round bytes without interpreting R40 as historical R37."""
+    need(protocol_pin in ROUNDS and protocol_pin in ROUND_VALIDATORS,
+         "R35_REGISTERED_ROUND_VALIDATOR")
+    need(sha(path) == protocol_pin, "R35_REGISTERED_PROTOCOL_BYTES")
+    value = read(path)
+    model_pin = sha(Path(candidate) / "MODEL.json") if candidate is not None else value.get("candidate_model_sha256")
+    trust = round_identity(protocol_pin, value, model_pin)
+    validator = Path(__file__).resolve().parent / ROUND_VALIDATORS[protocol_pin]
+    need(sha(validator) == trust["verification_files"]["common.py"],
+         "R35_PINNED_ROUND_VALIDATOR")
+    spec = importlib.util.spec_from_file_location("registered_r35_round_" + protocol_pin, validator)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.protocol(path, protocol_pin, candidate)
 
 
 def verdict(gate, role, study_id):
@@ -448,7 +478,8 @@ def admit(config, output):
         common = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(common)
         with (attempt / "private.stdout.log").open("xb") as out, (attempt / "private.stderr.log").open("xb") as err:
-            common.bounded_process(command, stdout=out, stderr=err, timeout=10830, grace=3)
+            common.bounded_process(command, stdout=out, stderr=err, timeout=10830,
+                                   grace=trust.get("intake_cleanup_grace_seconds", 3))
         result = verify_public(inner, config["repo"])
         done = read(attempt / "entry.started/COMPLETED.json")
         need(done == {"entry_sha256": sha(inner / "ENTRY.json"), "training_authority": False, "automatic_retry": False},
