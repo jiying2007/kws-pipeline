@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import wave
@@ -14,6 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "training"))
 import english_kws_dual_track_v7_train as trainer
+import verify_v7_pytorch_c11_parity as parity
 
 
 class V7TrainingPlanTests(unittest.TestCase):
@@ -87,6 +89,157 @@ class V7TrainingPlanTests(unittest.TestCase):
              self.assertRaisesRegex(ValueError,"CANDIDATE_NOT_ADMITTED_FOR_THIS_RELEASE"):
             trainer.run("does-not-exist", "VOSEN", "must-not-be-created")
         confirmation.assert_not_called();snapshot.assert_not_called();pcm.assert_not_called()
+
+    def parity_plan_fixture(self, root):
+        """Existing handoff metadata shape only; no model or source snapshot."""
+        plan = self.ready_plan_fixture(("MERO",))
+        plan["source_bundle"]["source_run"] = {"run_id": 101, "commit": "a" * 40}
+        plan_raw = (json.dumps(plan, ensure_ascii=False, indent=2) + "\n").encode()
+        binding = {
+            "schema": "kws-v7-real-training-artifacts-v1", "enabled": True,
+            "pipeline_commit": "b" * 40,
+            "code_pins": {name: trainer.sha(name.encode()) for name in parity.handoff.CODE_FILES},
+            "training_plan_sha256": trainer.sha(plan_raw),
+            "artifacts": {"MERO": {
+                "id": 303, "name": "v7-train-dev-mero-101", "bytes": 100,
+                "sha256": "c" * 64, "run_id": 101, "job_id": 202,
+                "head_sha": "a" * 40, "custody_sha256": "d" * 64,
+            }},
+        }
+        model = {
+            "schema": "english-kws-dual-track-v7-model-manifest-v1",
+            "candidate": "MERO", "candidate_id": "hey-mero-v7",
+            "training_plan_sha256": trainer.sha(trainer.canonical(plan)),
+            "source_bundle_sha256": plan["source_plan_sha256"],
+        }
+        (root / "plan.json").write_bytes(plan_raw)
+        (root / "binding.json").write_bytes(trainer.canonical(binding) + b"\n")
+        (root / "MODEL_MANIFEST.json").write_bytes(trainer.canonical(model) + b"\n")
+        return plan, binding, model
+
+    def parity_fixture_run(self, root, candidate="MERO"):
+        return parity.run(root / "missing-snapshot", candidate, root / "models", root / "runner",
+                          root / "must-not-be-created.json", 0.002, 0.002,
+                          plan_path=root / "plan.json", binding_path=root / "binding.json")
+
+    def test_parity_uses_external_plan_and_preserves_both_digest_meanings(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            plan, binding, model = self.parity_plan_fixture(root)
+            actual, manifest, identity = parity.load_plan_binding(
+                root / "plan.json", root / "binding.json", root / "MODEL_MANIFEST.json", "MERO")
+            self.assertEqual(actual, plan)
+            self.assertEqual(manifest, model)
+            self.assertNotEqual(binding["training_plan_sha256"], model["training_plan_sha256"])
+            self.assertEqual(identity["training_plan_file_sha256"], binding["training_plan_sha256"])
+            self.assertEqual(identity["training_plan_sha256"], model["training_plan_sha256"])
+            for field, filename in [("training_artifacts_binding_sha256", "binding.json"),
+                                    ("model_manifest_sha256", "MODEL_MANIFEST.json")]:
+                self.assertEqual(identity[field], trainer.sha((root / filename).read_bytes()))
+            with patch.object(trainer, "load_plan", side_effect=AssertionError("default plan must stay unread")), \
+                 patch.object(trainer, "verify_training_snapshot", side_effect=RuntimeError("fixture stop before PCM")) as snapshot, \
+                 patch.object(trainer, "read_pcm") as pcm, patch.object(trainer, "build_model") as build, \
+                 self.assertRaisesRegex(RuntimeError, "fixture stop before PCM"):
+                self.parity_fixture_run(root)
+            snapshot.assert_called_once_with(root / "missing-snapshot", "MERO", plan)
+            pcm.assert_not_called(); build.assert_not_called()
+            self.assertFalse((root / "must-not-be-created.json").exists())
+
+    def test_parity_rejects_reencoded_or_mismatched_plan_before_pcm(self):
+        cases = ["reencoded", "canonical-is-raw", "source", "candidate", "changed-plan", "artifact"]
+        for attack in cases:
+            with self.subTest(attack=attack), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                plan, binding, model = self.parity_plan_fixture(root)
+                reason = "PARITY_MODEL_TRAINING_PLAN_BINDING"
+                if attack == "reencoded":
+                    (root / "plan.json").write_bytes((root / "plan.json").read_bytes() + b"\n")
+                    reason = "EXACT_RELEASE_CANDIDATE_ARTIFACT_ROSTER"
+                elif attack == "canonical-is-raw":
+                    model["training_plan_sha256"] = binding["training_plan_sha256"]
+                elif attack == "source":
+                    model["source_bundle_sha256"] = "e" * 64
+                elif attack == "candidate":
+                    model["candidate_id"] = "hey-vosen-v7"
+                elif attack == "changed-plan":
+                    plan["next_main_before"] = "e" * 40
+                    raw = trainer.canonical(plan) + b"\n"
+                    (root / "plan.json").write_bytes(raw)
+                    binding["training_plan_sha256"] = trainer.sha(raw)
+                elif attack == "artifact":
+                    binding["artifacts"]["MERO"]["head_sha"] = "e" * 40
+                    reason = "REAL_CANDIDATE_ARTIFACT_PIN"
+                (root / "binding.json").write_bytes(trainer.canonical(binding) + b"\n")
+                (root / "MODEL_MANIFEST.json").write_bytes(trainer.canonical(model) + b"\n")
+                with patch.object(trainer, "verify_training_snapshot") as snapshot, \
+                     patch.object(trainer, "read_pcm") as pcm, patch.object(trainer, "build_model") as build, \
+                     self.assertRaisesRegex(ValueError, reason):
+                    self.parity_fixture_run(root)
+                snapshot.assert_not_called(); pcm.assert_not_called(); build.assert_not_called()
+
+    def test_parity_disabled_and_unqualified_plans_stop_before_snapshot(self):
+        for disabled in (False, True):
+            with self.subTest(disabled=disabled), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                self.parity_plan_fixture(root)
+                if disabled:
+                    (root / "plan.json").write_bytes(trainer.canonical(trainer.load_plan()))
+                reason = "PARITY_REQUIRES_BOUND_TRAINING_PLAN" if disabled else "CANDIDATE_NOT_ADMITTED_FOR_THIS_RELEASE"
+                with patch.object(trainer, "verify_training_snapshot") as snapshot, \
+                     patch.object(trainer, "read_pcm") as pcm, patch.object(trainer, "build_model") as build, \
+                     self.assertRaisesRegex(ValueError, reason):
+                    self.parity_fixture_run(root, "VOSEN")
+                snapshot.assert_not_called(); pcm.assert_not_called(); build.assert_not_called()
+
+    def test_parity_requires_unambiguous_regular_metadata(self):
+        for attack in ("duplicate", "nonfinite", "array", "plan.json", "binding.json", "MODEL_MANIFEST.json"):
+            with self.subTest(attack=attack), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                self.parity_plan_fixture(root)
+                if attack == "duplicate":
+                    path = root / "plan.json"
+                    path.write_bytes(b'{"enabled":true,' + path.read_bytes().lstrip()[1:])
+                    reason = "DUPLICATE_JSON_KEY"
+                elif attack == "nonfinite":
+                    path = root / "plan.json"
+                    path.write_bytes(b'{"fixture":NaN,' + path.read_bytes().lstrip()[1:])
+                    reason = "NONFINITE_JSON"
+                elif attack == "array":
+                    (root / "plan.json").write_bytes(b"[]")
+                    reason = "PARITY_JSON_OBJECT_REQUIRED"
+                else:
+                    path = root / attack
+                    saved = path.with_suffix(".saved")
+                    path.rename(saved)
+                    path.symlink_to(saved)
+                    reason = "REGULAR_PARITY_JSON_INPUT"
+                with patch.object(trainer, "verify_training_snapshot") as snapshot, \
+                     self.assertRaisesRegex(ValueError, reason):
+                    self.parity_fixture_run(root)
+                snapshot.assert_not_called()
+
+    def test_parity_cli_requires_and_reads_original_plan_before_ml_imports(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.parity_plan_fixture(root)
+            arguments = ["--snapshot", str(root / "missing-snapshot"), "--candidate", "MERO",
+                         "--model-dir", str(root / "models"), "--c11-runner", str(root / "runner"),
+                         "--output", str(root / "must-not-be-created.json")]
+            command = [sys.executable, "-I", "-S", "-B", str(Path(parity.__file__))]
+            missing = subprocess.run(command + arguments, capture_output=True, text=True)
+            self.assertEqual(missing.returncode, 2)
+            self.assertIn("--plan, --binding", missing.stderr)
+            arguments += ["--plan", str(root / "plan.json"), "--binding", str(root / "binding.json")]
+            # The real CLI accepts the external metadata and reaches the
+            # existing snapshot guard. -S provides no NumPy or Torch.
+            accepted = subprocess.run(command + arguments, capture_output=True, text=True)
+            self.assertNotEqual(accepted.returncode, 0)
+            self.assertIn("REGULAR_TRAIN_DEV_SNAPSHOT_DIRECTORY", accepted.stderr)
+            self.assertNotIn("ModuleNotFoundError", accepted.stderr)
+            self.assertFalse((root / "must-not-be-created.json").exists())
+            with patch.object(parity, "run") as run:
+                parity.main(arguments)
+            self.assertEqual(run.call_args.kwargs, {"plan_path": root / "plan.json", "binding_path": root / "binding.json"})
 
     def test_two_candidates_have_independent_one_shot_budgets(self):
         report = trainer.source_check()
