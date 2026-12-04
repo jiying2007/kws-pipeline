@@ -128,6 +128,9 @@ def entry(root, expected=None):
     if expected:
         need(sha(root/"ENTRY.json") == expected, "G1 entry raw pin")
     value = read(root/"ENTRY.json")
+    if value.get("schema") == "kws-r35-final-ipa-entry-v1":
+        import r35_entry
+        return r35_entry.entry(root, expected)
     receipt=read(root/"ADMISSION.json")
     protocol=receipt["protocol_sha256"]
     need(protocol in INTAKE_BY_PROTOCOL, "unregistered intake entry")
@@ -160,6 +163,10 @@ def entry(root, expected=None):
 def admit(a):
     """Run the exact intake once and retain its nested attempt on every outcome."""
     config = read(a.config)
+    if config.get("schema") == "kws-r35-intake-config-v1":
+        import r35_entry
+        r35_entry.admit(a.config, a.output)
+        return 0
     formal, candidate, study = (Path(config[k]) for k in ("formal", "candidate", "study"))
     locked_formal(formal,candidate)
     intake = Path(config["intake"])
