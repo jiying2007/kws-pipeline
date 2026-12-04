@@ -55058,6 +55058,176 @@
         }
       ],
       "execution_authority": "none; test/document navigation compatibility only; source fixtures and preserved CI logs are not model or physical-board qualification."
+    },
+    {
+      "id": "r40-prospective-native-policy-g1-and-round-dispatch-20261204",
+      "date": "2026-12-04",
+      "base_commit": "3e29dc4bf746e8967c671f2fe160fd4eec2a2d24",
+      "source_commit": "3e29dc4bf746e8967c671f2fe160fd4eec2a2d24",
+      "base_tree": "5de7cd8868f63ea2cf183d80d3380da2fc7eaab1",
+      "previous_manifest_sha256": "d1f3834fa4a6551f9f33689e1f8b56936691ec523873f7aa376a9ea3d3488ef6",
+      "workflow_source_changed": true,
+      "scope": "Independent R40 source/custody/runtime protocol and bounded frozen-R35 G1 harness; exact ENTRY/G2 round dispatch with retained generic helper pins.",
+      "rationale": "Pre-register the actual new 72/144 designs and full post-terminator history without reopening stopped R37. Bind true interpreter preflight, protected BLIND metadata, complete planned cold budgets and single-child stage supervision; retain original cuts, denominators and OTHER-to-UNKNOWN semantics.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4688,
+            "sha256": "77be6dbe87426c5fcda948a77c994e25180c6040218a803e5a2fbf7e5dade280",
+            "git_blob_sha1": "358f05da706cea3b554b5205b0902838e7ce32b4"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4939,
+            "sha256": "a1e7839d407408f48515a6c5867eb333b05dad904839461f0dd9e91c1c51044e",
+            "git_blob_sha1": "bf8825c2e98af2b8da1c47abaac746543a9cafbd"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/R35_ENTRY.md",
+          "before": {
+            "path": "research/english_kws_v7/R35_ENTRY.md",
+            "mode": "100644",
+            "bytes": 8655,
+            "sha256": "bf1144aea13f3044146862b1a87acc0202613bd5065d59749b3bc2a8ebb944cb",
+            "git_blob_sha1": "20b619f89831419dbfdec9422186fb541e9c213f"
+          },
+          "after": {
+            "path": "research/english_kws_v7/R35_ENTRY.md",
+            "mode": "100644",
+            "bytes": 12374,
+            "sha256": "4ffad9e6c5297a663fba226bc67edadea6134f959e9f4cc1771b60108cc2e29f",
+            "git_blob_sha1": "c2347495f40856288f0c6da7df950485f0da1dd0"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_entry.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_entry.py",
+            "mode": "100644",
+            "bytes": 29115,
+            "sha256": "e1348669774dad993a7c1cafccc728e15de5db264d709d500e59ab7472e3fade",
+            "git_blob_sha1": "9922c40049a0c69a99231cbb035beb21a77c1458"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_entry.py",
+            "mode": "100644",
+            "bytes": 31089,
+            "sha256": "ac167a453849db366578d6c0da284508391fc3b3dea9d425a78dd3e8989e5ee3",
+            "git_blob_sha1": "5ec500397b6f215f11f960134f88f7d348fe42d3"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_g2.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_g2.py",
+            "mode": "100644",
+            "bytes": 30654,
+            "sha256": "cb9f2cc73e95284829ecfc4d1ccfb811a3eaa821f8ae4cededc74ee5e48ead5d",
+            "git_blob_sha1": "6e21aa535200830db28e61c68cebf98c49376465"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_g2.py",
+            "mode": "100644",
+            "bytes": 31271,
+            "sha256": "e35082f433c61b977d0303c56b3a3003224679d53134327024dbe503ee786c0b",
+            "git_blob_sha1": "a021b905ece9687ef763e8d4aa9dafe61ff66bec"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r40_formal/common.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r40_formal/common.py",
+            "mode": "100644",
+            "bytes": 41799,
+            "sha256": "de111e942fbbe137b90b18a367ac62003f1b1a300677c946940181d2b2412caa",
+            "git_blob_sha1": "86090c45f40ceab95a19d15034a7fb0b85ab2a4c"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r40_formal/intake_g1.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r40_formal/intake_g1.py",
+            "mode": "100644",
+            "bytes": 7574,
+            "sha256": "e444e76df36478bf54cf83ad42f41fd65aa8e81a53925dd12be79ccfd076ba66",
+            "git_blob_sha1": "fdff2854057db4847dab90a95868563c4e8b91da"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r40_formal/preflight.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r40_formal/preflight.py",
+            "mode": "100644",
+            "bytes": 858,
+            "sha256": "7d53cd60c922f75bd5440e7fb1148169766be06a6f199ee2b1795acce0ab5be7",
+            "git_blob_sha1": "b37f7d34cb52bd29a8649ca424de021e341c2a7f"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r40_formal/prepare.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r40_formal/prepare.py",
+            "mode": "100644",
+            "bytes": 10739,
+            "sha256": "c46dc00cb6e2ec640f4c65cb103e703f1b6c6124c0849bd536c6e95d524078dd",
+            "git_blob_sha1": "6a055162881d4e8cc67160707b44ce56757ef6a7"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r40_formal/run_stage.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r40_formal/run_stage.py",
+            "mode": "100644",
+            "bytes": 20970,
+            "sha256": "87bcf8b9197172636853ae1481ef069e15d2954a6f93309644b9db6f4edf9aea",
+            "git_blob_sha1": "c3d325753d358fb69a8380f717dda3da5045c77a"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r40_formal/verify_g1.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r40_formal/verify_g1.py",
+            "mode": "100644",
+            "bytes": 27526,
+            "sha256": "29f2a8e55d710d37aad5fa2240cf3c54ebd217e528c8d5238fc4bc1c2867800d",
+            "git_blob_sha1": "35b632d09a18e62ce878a3991c6a48d88b82e7a6"
+          }
+        },
+        {
+          "path": "tests/fixtures/r35-original-observer-contract.json",
+          "before": null,
+          "after": {
+            "path": "tests/fixtures/r35-original-observer-contract.json",
+            "mode": "100644",
+            "bytes": 3902,
+            "sha256": "d74878de12363984ee0bdc212dc1c243a591682a0f7159a996c01d2e166178ac",
+            "git_blob_sha1": "0e9ef21e12ecd7e0282d2db87d17256f21e31f20"
+          }
+        },
+        {
+          "path": "tests/test_english_kws_v7_r40_formal.py",
+          "before": null,
+          "after": {
+            "path": "tests/test_english_kws_v7_r40_formal.py",
+            "mode": "100644",
+            "bytes": 30934,
+            "sha256": "2da3ca31b393554d4fe6a0442dc01008fd733c602bdc6631a4f5c0e2af24aa4c",
+            "git_blob_sha1": "d9c6aebd7c7947a876288610a5cdcb63fdb8d811"
+          }
+        }
+      ],
+      "execution_authority": "none; static metadata preparation, import-only dependency checks and synthetic subprocess/byte fixtures establish engineering readiness only. No source generation, model forward, real G1 pass, training or device qualification is claimed."
     }
   ],
   "current_added_active_workflows": [
@@ -55232,9 +55402,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 4688,
-      "sha256": "77be6dbe87426c5fcda948a77c994e25180c6040218a803e5a2fbf7e5dade280",
-      "git_blob_sha1": "358f05da706cea3b554b5205b0902838e7ce32b4"
+      "bytes": 4939,
+      "sha256": "a1e7839d407408f48515a6c5867eb333b05dad904839461f0dd9e91c1c51044e",
+      "git_blob_sha1": "bf8825c2e98af2b8da1c47abaac746543a9cafbd"
     }
   ],
   "current_source_revision": {

@@ -37,7 +37,12 @@ CODE_FILES = (
     "research/english_kws_v7/english_kws_v7_voxcpm_packet.py",
     "training/english_kws_dual_track_v7_silver.py",
     "automation/english_kws_dual_track_v7_admit.py",
+    "research/english_kws_v7/r35_formal/common.py",
+    "research/english_kws_v7/r35_formal/verify_g1.py",
 )
+FROZEN_CORE_FILES = {
+    "common.py": "99f017345b103826138a681da0c7494697dce4bf3075901569e44c0caa481272",
+    "verify_g1.py": "527d9adfa09d4131dde93d92d1530e5dae04e35a9144a0c25fe8334f1b43d736"}
 SCORING_FILES = ("ANONYMOUS.json", "MANIFEST.json", "SCORING_COMPLETED.json")
 
 
@@ -46,6 +51,10 @@ def code_pins():
 
 
 def validate_registration(registration):
+    # R40 has its own validator; G2 still reuses these immutable, generic R35
+    # numeric/observer readers. Their bytes must remain bound across rounds.
+    for name, expected in FROZEN_CORE_FILES.items():
+        need(sha(HERE / "r35_formal" / name) == expected, "R35_G2_FROZEN_CORE:" + name)
     need(ipa.scoring_generation(registration) == "r35"
          and registration.get("g2_code_pins") == code_pins()
          and registration.get("observer_launcher_sha256") == sha(HERE / "r35_g2_observe.py")
@@ -135,8 +144,8 @@ def execution_context(a):
          and {r["id"]: r["pcm_sha256"] for r in rows}
              == {ident: row["pcm_sha256"] for ident, row in seal["rows"].items()},
          "R35_G2_ANONYMOUS_ACQUIRED_PCM_JOIN")
-    protocol = formal.protocol(a.entry / "PROTOCOL.json", g1["scoring_protocol_sha256"],
-                               getattr(a, "candidate", None))
+    protocol = entry.registered_protocol(a.entry / "PROTOCOL.json", g1["scoring_protocol_sha256"],
+                                        getattr(a, "candidate", None))
     return registration, g1, protocol, rows
 
 
