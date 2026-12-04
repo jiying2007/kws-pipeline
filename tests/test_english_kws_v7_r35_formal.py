@@ -8,9 +8,11 @@ import struct
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 import wave
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE = ROOT / "research/english_kws_v7/r35_formal"
@@ -18,6 +20,7 @@ sys.path.insert(0, str(CODE))
 import common
 import intake_g1
 import prepare
+import run_stage
 import verify_g1
 
 
@@ -325,7 +328,7 @@ class SourceCompletionAndTimeout(unittest.TestCase):
             dump(stage / "SOURCE_STARTED.json", {"fixture": True})
             dump(stage / "SOURCE_COMPLETED.json", {"role": common.CAL, "rows": 72, "native_first_returns": 72,
                  "started_sha256": common.sha(stage / "SOURCE_STARTED.json")})
-            dump(stage / "SOURCE_SUPERVISOR_STARTED.json", {"schema": "kws-r36-source-supervisor-v1",
+            dump(stage / "SOURCE_SUPERVISOR_STARTED.json", {"schema": "kws-r37-source-supervisor-v1",
                  "study_id": common.STUDY_ID, "role": common.CAL, "planned_rows": 72,
                  "supervisor_code_sha256": common.sha(supervisor), "first_attempt_only": True,
                  "role_timeout_seconds": 1800, "registration_sha256": common.sha(study / "registration.json")})
@@ -334,7 +337,7 @@ class SourceCompletionAndTimeout(unittest.TestCase):
             for name in ("source.private.stdout.log", "source.private.stderr.log"):
                 (stage / name).write_bytes(b"")
             dump(stage / "SOURCE_SUPERVISOR_COMPLETED.json", {
-                 "schema": "kws-r36-source-supervisor-completion-v1", "role": common.CAL,
+                 "schema": "kws-r37-source-supervisor-completion-v1", "role": common.CAL,
                  "planned_rows": 72, "child_exit_code": 0, "retry_attempts": 0, "elapsed_seconds": 1.0,
                  "supervisor_receipt_sha256": common.sha(stage / "SOURCE_SUPERVISOR_STARTED.json"),
                  "source_completion_sha256": common.sha(stage / "SOURCE_COMPLETED.json"),
@@ -368,6 +371,246 @@ class SourceCompletionAndTimeout(unittest.TestCase):
             # it; it must never remain a running/sleeping native worker.
             if status.exists():
                 self.assertEqual(status.read_text().split(") ", 1)[1][0], "Z")
+
+
+class EncoderRuntime(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        environment = mock.patch.dict(os.environ, common.BLAS_ENVIRONMENT)
+        environment.start(); self.addCleanup(environment.stop)
+        self.p = {"encoder_runtime": copy.deepcopy(common.ENCODER_RUNTIME),
+                  "verification_files": {"run_stage.py": "c" * 64}}
+        self.registration_sha, self.protocol_sha = "a" * 64, "b" * 64
+
+    def torch_fixture(self, setters_work=True):
+        torch = mock.Mock()
+        torch.get_num_threads.return_value = 1
+        torch.get_num_interop_threads.return_value = 1
+        if setters_work:
+            torch.set_num_threads.side_effect = lambda value: setattr(torch.get_num_threads, "return_value", value)
+            torch.set_num_interop_threads.side_effect = lambda value: setattr(torch.get_num_interop_threads, "return_value", value)
+        return torch
+
+    def receipt(self, folder, kind):
+        expected = copy.deepcopy(self.p["encoder_runtime"][kind])
+        dump(folder / "registration.json", {"encoder_runtime": expected})
+        loaded = {"schema": "kws-r37-encoder-runtime-v1", "stage": kind,
+                  "protocol_sha256": self.protocol_sha, "source_registration_sha256": self.registration_sha,
+                  "runner_sha256": self.p["verification_files"]["run_stage.py"], "neural_audio_entries": 0,
+                  "runtime_observed_after_model_load": True, "requested_runtime": expected,
+                  "observed_runtime": copy.deepcopy(expected)}
+        dump(folder / "model-loaded.json", loaded)
+        done = {"observed_runtime": copy.deepcopy(expected),
+                "model_loaded_sha256": common.sha(folder / "model-loaded.json")}
+        dump(folder / "completed.json", done)
+        return loaded, done
+
+    def check_receipt(self, folder, kind="native"):
+        return common.encoder_runtime_receipt(folder, kind, self.p, self.registration_sha, self.protocol_sha)
+
+    def test_setter_request_is_not_evidence_of_effective_native_threads(self):
+        torch = self.torch_fixture(setters_work=False)
+        with self.assertRaisesRegex(ValueError, "ACTUAL_ENCODER_RUNTIME"):
+            run_stage.configure_encoder_runtime(torch, common.runtime_spec(self.p, "native"))
+        torch.set_num_threads.assert_called_once_with(4)
+        torch.get_num_threads.assert_called_once_with()
+
+    def test_post_load_reset_and_interop_change_are_rejected(self):
+        torch = self.torch_fixture()
+        expected = common.runtime_spec(self.p, "native")
+        self.assertEqual(run_stage.configure_encoder_runtime(torch, expected), expected)
+        for intraop, interop in ((1, 1), (4, 2)):
+            with self.subTest(intraop=intraop, interop=interop):
+                torch.get_num_threads.return_value = intraop
+                torch.get_num_interop_threads.return_value = interop
+                with self.assertRaisesRegex(ValueError, "ACTUAL_ENCODER_RUNTIME"):
+                    common.check_runtime(common.observed_runtime(torch), expected)
+
+    def test_actual_blas_environment_must_be_present_and_pinned(self):
+        torch = self.torch_fixture()
+        expected = common.runtime_spec(self.p, "english")
+        self.assertEqual(common.check_runtime(common.observed_runtime(torch), expected), expected)
+        for name in common.BLAS_ENVIRONMENT:
+            for value in (None, "2"):
+                with self.subTest(name=name, value=value), mock.patch.dict(os.environ):
+                    if value is None:
+                        del os.environ[name]
+                    else:
+                        os.environ[name] = value
+                    with self.assertRaisesRegex(ValueError, "ACTUAL_ENCODER_RUNTIME"):
+                        common.check_runtime(common.observed_runtime(torch), expected)
+
+    def test_protocol_runtime_cannot_be_missing_changed_or_boolean(self):
+        for mutate in (
+                lambda p: p.pop("encoder_runtime"),
+                lambda p: p["encoder_runtime"].pop("english"),
+                lambda p: p["encoder_runtime"]["native"].update(torch_intraop_threads=1),
+                lambda p: p["encoder_runtime"]["english"].update(torch_interop_threads=True),
+                lambda p: p["encoder_runtime"]["native"]["blas_environment"].update(MKL_NUM_THREADS="4")):
+            changed = copy.deepcopy(self.p); mutate(changed)
+            with self.assertRaisesRegex(ValueError, "REGISTERED_ENCODER_RUNTIME"):
+                common.runtime_spec(changed, "native")
+
+    def test_requested_only_or_rehashed_wrong_actual_receipt_is_rejected(self):
+        folder = self.root / "native"
+        loaded, done = self.receipt(folder, "native")
+        self.assertEqual(self.check_receipt(folder), common.sha(folder / "model-loaded.json"))
+        missing, wrong = copy.deepcopy(loaded), copy.deepcopy(loaded)
+        missing.pop("observed_runtime")
+        wrong["observed_runtime"]["torch_intraop_threads"] = 1
+        for changed in (missing, wrong):
+            dump(folder / "model-loaded.json", changed)
+            done["model_loaded_sha256"] = common.sha(folder / "model-loaded.json")
+            dump(folder / "completed.json", done)
+            with self.assertRaisesRegex(ValueError, "ACTUAL_ENCODER_RUNTIME"):
+                self.check_receipt(folder)
+
+    def test_completion_and_receipt_origin_cannot_hide_a_runtime_change(self):
+        folder = self.root / "native"
+        for field, value, error in (("observed_runtime", common.ENCODER_RUNTIME["english"], "ACTUAL_ENCODER_RUNTIME"),
+                                    ("model_loaded_sha256", "f" * 64, "SEALED_ENCODER_RUNTIME_RECEIPT")):
+            _, done = self.receipt(folder, "native")
+            done[field] = value; dump(folder / "completed.json", done)
+            with self.assertRaisesRegex(ValueError, error):
+                self.check_receipt(folder)
+        loaded, done = self.receipt(folder, "native")
+        loaded["source_registration_sha256"] = "f" * 64
+        dump(folder / "model-loaded.json", loaded)
+        done["model_loaded_sha256"] = common.sha(folder / "model-loaded.json")
+        dump(folder / "completed.json", done)
+        with self.assertRaisesRegex(ValueError, "BOUND_PRE_FORWARD_RUNTIME_RECEIPT"):
+            self.check_receipt(folder)
+
+    def test_initial_and_cold_readback_reject_wrong_per_row_actual_runtime(self):
+        def npy(descr, shape, raw):
+            header = repr({"descr": descr, "fortran_order": False, "shape": shape}).encode()
+            header += b" " * ((-len(header) - 11) % 64) + b"\n"
+            return b"\x93NUMPY\x01\x00" + struct.pack("<H", len(header)) + header + raw
+
+        stage = self.root / common.CAL
+        ident = "0" * 32
+        row = {"id": ident, "pcm_sha256": "d" * 64}
+        dump(self.root / "protocol.json", {"fixture": True})
+        self.protocol_sha = common.sha(self.root / "protocol.json")
+        man = stage / "controls/blind/manifest.json"
+        dump(man, {"fixture": True})
+        for directory in (stage / "r35", self.root / "cold"):
+            with self.subTest(directory=directory.name):
+                folder = directory / "english"
+                _, done = self.receipt(folder, "english")
+                loaded_sha = done["model_loaded_sha256"]
+                dump(folder / "registration.json", {"stage": "english", "role": common.CAL,
+                    "freeze_sha256": common.FREEZE, "frozen_readout_sha256": common.READOUT,
+                    "cutoffs": list(common.CUTS.values()), "runner_sha256": "c" * 64,
+                    "protocol_sha256": self.protocol_sha, "manifest_sha256": common.sha(man),
+                    "source_registration_sha256": self.registration_sha, "source_labels_opened": False,
+                    "encoder_runtime": common.ENCODER_RUNTIME["english"]})
+                feature_raw = bytes(3 * 15 * 768 * 4)
+                feature = folder / (ident + ".npy")
+                feature.write_bytes(npy("<f4", (3, 15, 768), feature_raw))
+                with zipfile.ZipFile(folder / "features.npz", "w") as archive:
+                    archive.writestr("ids.npy", npy("<U32", (1,), ident.encode("utf-32-le")))
+                    archive.writestr("features.npy", npy("<f4", (1, 3, 15, 768), feature_raw))
+                done.update(stage="english", attempted=1, returned=1, completed=1,
+                            manifest_sha256=common.sha(man), training_authority=False,
+                            archive_sha256=common.sha(folder / "features.npz"))
+                dump(folder / "completed.json", done)
+                dump(folder / (ident + ".started.json"), {"attempt": 1, "pcm_sha256": row["pcm_sha256"],
+                    "model_loaded_sha256": loaded_sha, "observed_runtime": common.ENCODER_RUNTIME["native"]})
+                dump(folder / (ident + ".forward-returned.json"), {"pcm_sha256": row["pcm_sha256"],
+                    "feature_sha256": common.sha(feature), "model_loaded_sha256": loaded_sha,
+                    "observed_runtime": common.ENCODER_RUNTIME["english"]})
+                dump(folder / (ident + ".returned.json"), {"pcm_sha256": row["pcm_sha256"],
+                    "feature_sha256": common.sha(feature)})
+                with self.assertRaisesRegex(ValueError, "ACTUAL_ENCODER_RUNTIME"):
+                    verify_g1.scores(directory, stage, [row], self.p, self.registration_sha)
+
+
+    def test_runtime_change_during_forward_preserves_first_return_and_stops(self):
+        observer = self.root / "observations/phoneme"
+        lock = observer / "frozen-worker/phoneme.lock"
+        lock.parent.mkdir(parents=True)
+        lock.write_text("torch==fixture\n")
+        rows = [{"id": f"{i:032x}", "pcm_sha256": f"{i + 1:064x}"} for i in range(72)]
+        raw_logits = struct.pack("<392f", *([0.25] * 392))
+        witnesses = []
+        for row in rows:
+            ident = row["id"]
+            (observer / (ident + ".f32")).write_bytes(raw_logits)
+            dump(observer / (ident + ".capture.json"), {"input": row["pcm_sha256"],
+                 "logits_sha256": common.sha(observer / (ident + ".f32"))})
+            witnesses.append({"id": ident, "input": row["pcm_sha256"],
+                              "capture": common.sha(observer / (ident + ".capture.json"))})
+        dump(observer / "sealed.json", {"rows": witnesses})
+        manifest_sha = "d" * 64
+        dump(observer / "COMPLETED.json", {"provider": "phoneme", "manifest_sha256": manifest_sha,
+             "attempted_forwards": 72, "returned_forwards": 72, "captures": 72,
+             "sealed_sha256": common.sha(observer / "sealed.json")})
+        p = dict(self.p, candidate_model_sha256="e" * 64)
+        committed = {"schema": "kws-r35-formal-registration-commitment-v1",
+                     "registration_sha256": self.registration_sha, "protocol_sha256": self.protocol_sha,
+                     "candidate_model_sha256": p["candidate_model_sha256"], "training_authority": False}
+        args = types.SimpleNamespace(stage="native", role=common.CAL, protocol=self.root / "protocol.json",
+            protocol_sha256=self.protocol_sha, candidate=self.root / "candidate", repo=self.root / "repo",
+            registration_ref="f" * 40 + ":fixture.json", registration_sha256=self.registration_sha,
+            manifest=self.root / "manifest.json", manifest_sha256=manifest_sha, phoneme_observer=observer,
+            weights=self.root / "weights", output=self.root / "native-output")
+        torch = self.torch_fixture(); torch.__version__ = "fixture-no-model"
+        feature_bytes = b"exact fixture first-return feature bytes"
+        numpy = types.ModuleType("numpy")
+        numpy.save = lambda stream, value, allow_pickle: stream.write(value)
+        encoder = types.ModuleType("encoder")
+        encoder.load_encoder = encoder.encode = mock.Mock(side_effect=AssertionError("English must not run"))
+        encoder.read_pcm = lambda _path: [0.0]
+        native = types.ModuleType("encoder_xlsr")
+        native.load_assets = lambda _path: (object(), object())
+        calls = []
+
+        def native_forward(_model, _processor, _pcm):
+            calls.append(1)
+            torch.get_num_threads.return_value = 1
+            tensor = types.SimpleNamespace(astype=lambda _dtype:
+                     types.SimpleNamespace(tobytes=lambda: raw_logits))
+            return feature_bytes, tensor
+
+        native.encode = native_forward
+        real_sha = common.sha
+
+        def fixture_sha(path):
+            path = Path(path)
+            if path == lock:
+                return "1950d8b17d094f674d8579db983f20729c962c1e1690d046e64b02325a162ea2"
+            if path == Path(sys.executable).resolve():
+                return "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+            return real_sha(path)
+
+        distribution = types.SimpleNamespace(metadata={"Name": "torch"}, version="fixture")
+        with (mock.patch.object(run_stage, "protocol", return_value=p),
+              mock.patch.object(run_stage, "public", return_value=committed),
+              mock.patch.object(run_stage, "manifest", return_value=rows),
+              mock.patch.object(run_stage, "sha", side_effect=fixture_sha),
+              mock.patch.object(run_stage.metadata, "distributions", return_value=[distribution]),
+              mock.patch.dict(sys.modules, {"numpy": numpy, "torch": torch,
+                                           "encoder": encoder, "encoder_xlsr": native}),
+              mock.patch.object(sys, "path", list(sys.path))):
+            with self.assertRaisesRegex(ValueError, "ACTUAL_ENCODER_RUNTIME"):
+                run_stage.run(args)
+        self.assertEqual(calls, [1])
+        first_id = rows[0]["id"]
+        self.assertEqual((args.output / (first_id + ".npy")).read_bytes(), feature_bytes)
+        self.assertEqual((args.output / (first_id + ".f32")).read_bytes(), raw_logits)
+        first = common.read(args.output / (first_id + ".forward-returned.json"))
+        self.assertEqual(first["observed_runtime"]["torch_intraop_threads"], 1)
+        self.assertEqual(first["feature_sha256"], common.sha(args.output / (first_id + ".npy")))
+        self.assertEqual(first["logits_sha256"], common.sha(args.output / (first_id + ".f32")))
+        failed = common.read(args.output / "failed.json")
+        self.assertEqual((failed["attempted"], failed["returned"], failed["completed"]), (1, 1, 0))
+        self.assertFalse(failed["retry_authority"])
+        self.assertFalse((args.output / (first_id + ".returned.json")).exists())
+        self.assertFalse((args.output / (rows[1]["id"] + ".started.json")).exists())
+        self.assertFalse((args.output / "completed.json").exists())
 
 
 if __name__ == "__main__":

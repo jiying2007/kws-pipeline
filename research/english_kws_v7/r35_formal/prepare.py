@@ -1,4 +1,4 @@
-"""Prepare a private R36 registration around unchanged R35, without model calls.
+"""Prepare a private R37 registration around unchanged R35, without model calls.
 
 This creates hash commitments only. Public registration, fixed-cut calibration
 qualification, and blind-result publication are separate protected commits.
@@ -10,7 +10,8 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (BLIND, CAL, CUTS, FREEZE, HERE, OBSERVER_PROTOCOL, READOUT, ROLES, STUDY_ID,
+from common import (BLIND, CAL, CUTS, ENCODER_RUNTIME, FREEZE, HERE, HISTORY_COUNT, HISTORY_SHA256,
+                    OBSERVER_PROTOCOL, READOUT, ROLES, STUDY_ID,
                     WORKER_ARCHIVE, frozen, need, protocol, read,
                     registration_commitment, sha, write)
 
@@ -30,7 +31,8 @@ def run(a):
          and prepared.get("model_sessions") == 0 and prepared.get("training_authority") is False
          and prepared["source_implementation_sha256"] == sha(source)
          and prepared["source_plan_sha256"] == sha(source_plan)
-         and prepared["history_sha256"] == sha(a.study / "history.json"),
+         and prepared["history_sha256"] == sha(a.study / "history.json") == HISTORY_SHA256
+         and len(read(a.study / "history.json")) == HISTORY_COUNT,
          "EXACT_UNOPENED_SOURCE_METADATA")
     need(set(prepared["preregistered"]) == set(ROLES), "BOTH_ROLES_PREPARED")
     for role, size in ROLES.items():
@@ -66,6 +68,7 @@ def run(a):
         "candidate_model_sha256": sha(a.candidate / "MODEL.json"),
         "upstream_r35_freeze_sha256": FREEZE, "readout_sha256": READOUT,
         "fixed_cutoffs": CUTS, "role_sizes": ROLES,
+        "encoder_runtime": ENCODER_RUNTIME,
         "calibration_rule": {"fit_thresholds": False, "wrong_named_acceptances_max": 0,
                              "own_support_per_engine_min": 1},
         "blind_rule": {"own_support_per_name_min": 10, "own_support_per_name_per_engine_min": 4,
@@ -79,6 +82,7 @@ def run(a):
         "held_engine_scope": "absent_from_this_studys_calibration_not_historically_unseen",
         "source_implementation_sha256": sha(source),
         "source_plan_sha256": sha(source_plan), "history_sha256": sha(a.study / "history.json"),
+        "history_count": HISTORY_COUNT,
         "source_parents": prepared["source_parents"],
         "observer_implementation_sha256": sha(a.observer_launcher),
         "worker_archive_sha256": WORKER_ARCHIVE,
@@ -94,7 +98,9 @@ def run(a):
                         "gate_bytes_identical": True, "automatic_retry": False},
         "limitations": [
             "Historical R35 development authority remains unchanged; this is a separate prospective study.",
-            "Reserved VCTK people are disjoint from known opened VCTK people and the R35 fit roster.",
+            "R36 remains terminally stopped; its failed first attempt and subsequent numerical diagnostics are historical evidence only.",
+            "The six calibration people were opened in R36; their crossed generator-parent pairs require fresh first-return waveforms against the complete post-R36 history.",
+            "The twelve blind people remain unopened and disjoint from known opened people and the R35 fit roster; the twelve G5 people remain untouched.",
             "Physical-person overlap between earlier ARU donors and VCTK is unknown; prior native and canonical PCM hashes remain excluded.",
             "Released generator families may share VITS lineage; the held engine rule is relative to this calibration cohort.",
             "Synthetic G1 qualification does not measure real-user, far-field, device, or product performance."],

@@ -9,8 +9,15 @@ import sys
 import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (CUTS, FREEZE, READOUT, ROLES, manifest, need, protocol, public,
-                    read, sha, write)
+from common import (BLAS_ENVIRONMENT, CUTS, FREEZE, READOUT, ROLES, check_runtime,
+                    encoder_runtime_receipt, manifest, need, observed_runtime, protocol, public,
+                    read, runtime_spec, sha, write)
+
+
+def configure_encoder_runtime(torch, expected):
+    torch.set_num_threads(expected["torch_intraop_threads"])
+    torch.set_num_interop_threads(expected["torch_interop_threads"])
+    return check_runtime(observed_runtime(torch), expected)
 
 
 def run(a):
@@ -49,12 +56,12 @@ def run(a):
             "registration_ref": a.registration_ref, "formal_g1": False,
             "training_authority": False, "source_labels_opened": False,
             "runtime_lock_sha256": sha(lock), "python_sha256": sha(Path(sys.executable).resolve()),
+            "encoder_runtime": runtime_spec(p, a.stage) if a.stage != "score" else None,
             "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         })
         for name in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_DATASETS_OFFLINE"):
             os.environ[name] = "1"
-        for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
-            os.environ[name] = "1"
+        os.environ.update(BLAS_ENVIRONMENT)
         import numpy as np
         for folder in ("latent", "multilingual", "target_calibration"):
             sys.path.insert(0, str(a.candidate / folder))
@@ -72,6 +79,8 @@ def run(a):
                      and registration["source_registration_sha256"] == a.registration_sha256
                      and registration["runner_sha256"] == sha(__file__), "COMPLETE_REGISTERED_ENCODER")
                 need(sha(directory / "features.npz") == receipt["archive_sha256"], "FROZEN_FEATURE_ARCHIVE")
+                loaded_sha = encoder_runtime_receipt(directory, kind, p, a.registration_sha256, a.protocol_sha256)
+                expected_runtime = runtime_spec(p, kind)
                 with np.load(directory / "features.npz", allow_pickle=False) as z:
                     need(set(z.files) == {"ids", "features"}
                          and z["ids"].tolist() == [r["id"] for r in rows]
@@ -82,6 +91,12 @@ def run(a):
                 for index, row in enumerate(rows):
                     name = row["id"]
                     original = directory / (name + ".npy")
+                    began = read(directory / (name + ".started.json"))
+                    first = read(directory / (name + ".forward-returned.json"))
+                    need(began.get("model_loaded_sha256") == first.get("model_loaded_sha256") == loaded_sha,
+                         "ENCODER_ROW_RUNTIME_JOIN")
+                    check_runtime(began.get("observed_runtime"), expected_runtime)
+                    check_runtime(first.get("observed_runtime"), expected_runtime)
                     need(sha(original) == read(directory / (name + ".returned.json"))["feature_sha256"],
                          "FEATURE_FIRST_RETURN_HASH")
                     with original.open("rb") as stream:
@@ -109,8 +124,8 @@ def run(a):
                   "source_labels_opened": False, "formal_g1": False, "training_authority": False})
             return
         import torch
-        torch.set_num_threads(1)
-        torch.set_num_interop_threads(1)
+        expected_runtime = runtime_spec(p, a.stage)
+        configure_encoder_runtime(torch, expected_runtime)
         from encoder import load_encoder, encode as english_encode, read_pcm
         if a.stage == "english":
             need(a.english_weights is not None, "ENGLISH_ASSETS_REQUIRED")
@@ -132,11 +147,22 @@ def run(a):
                      "ORIGINAL_PHONEME_RETURN_BYTES")
             from encoder_xlsr import load_assets, encode as native_encode
             model, processor = load_assets(a.weights)
-        write(a.output / "model-loaded.json", {"stage": a.stage, "torch": torch.__version__, "neural_audio_entries": 0})
+        loaded_runtime = observed_runtime(torch)
+        write(a.output / "model-loaded.json", {
+            "schema": "kws-r37-encoder-runtime-v1", "stage": a.stage,
+            "torch": torch.__version__, "neural_audio_entries": 0,
+            "protocol_sha256": a.protocol_sha256, "source_registration_sha256": a.registration_sha256,
+            "runner_sha256": sha(__file__), "runtime_observed_after_model_load": True,
+            "requested_runtime": expected_runtime, "observed_runtime": loaded_runtime})
+        check_runtime(loaded_runtime, expected_runtime)
+        loaded_sha = sha(a.output / "model-loaded.json")
         values, comparisons = [], []
         for row in rows:
             pcm = read_pcm(a.manifest.parent / (row["id"] + ".wav"))
-            write(a.output / (row["id"] + ".started.json"), {"pcm_sha256": row["pcm_sha256"], "attempt": 1})
+            before_runtime = check_runtime(observed_runtime(torch), expected_runtime)
+            write(a.output / (row["id"] + ".started.json"), {
+                "pcm_sha256": row["pcm_sha256"], "attempt": 1,
+                "model_loaded_sha256": loaded_sha, "observed_runtime": before_runtime})
             attempted += 1
             if a.stage == "english":
                 h = english_encode(model, pcm)
@@ -147,13 +173,17 @@ def run(a):
             feature = a.output / (row["id"] + ".npy")
             with feature.open("xb") as stream:
                 np.save(stream, h, allow_pickle=False); stream.flush(); os.fsync(stream.fileno())
-            first = {"pcm_sha256": row["pcm_sha256"], "feature_sha256": sha(feature)}
+            first = {"pcm_sha256": row["pcm_sha256"], "feature_sha256": sha(feature),
+                     "model_loaded_sha256": loaded_sha, "observed_runtime": observed_runtime(torch)}
             if a.stage == "native":
                 logits = a.output / (row["id"] + ".f32")
                 with logits.open("xb") as stream:
                     stream.write(z.astype("<f4").tobytes()); stream.flush(); os.fsync(stream.fileno())
                 first["logits_sha256"] = sha(logits)
             write(a.output / (row["id"] + ".forward-returned.json"), first)
+            # Preserve the actual tensors and first-return record before checking
+            # any post-forward runtime or numerical qualification.
+            check_runtime(first["observed_runtime"], expected_runtime)
             need(h.shape == (3, 15, 768 if a.stage == "english" else 1024)
                  and h.dtype == np.dtype("float32") and np.isfinite(h).all(), "FROZEN_ENCODER_TENSOR")
             if a.stage == "native":
@@ -178,6 +208,8 @@ def run(a):
         write(a.output / "completed.json", {"stage": a.stage, "manifest_sha256": a.manifest_sha256,
             "attempted": attempted, "returned": returned, "completed": completed,
             "archive_sha256": sha(a.output / "features.npz"), "native_observer_comparisons": comparisons,
+            "model_loaded_sha256": loaded_sha,
+            "observed_runtime": check_runtime(observed_runtime(torch), expected_runtime),
             "formal_g1": False, "training_authority": False})
     except BaseException as exc:
         write(a.output / "failed.json", {"stage": a.stage, "attempted": attempted, "returned": returned,

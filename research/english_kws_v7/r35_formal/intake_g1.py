@@ -1,4 +1,4 @@
-"""Cold-replay one published R36 G1 result before admitting frozen R35 to G2.
+"""Cold-replay one published R37 G1 result before admitting frozen R35 to G2.
 
 The returned entry grants neither an optimizer run nor product promotion.
 Registration, fixed calibration qualification and blind result must be distinct

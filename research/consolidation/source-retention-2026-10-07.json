@@ -54484,6 +54484,131 @@
         }
       ],
       "execution_authority": "none; public byte-retention repair only; the prospective study remains governed by its separately registered immutable protocol and actual first-attempt outcomes"
+    },
+    {
+      "id": "r37-threadmatched-formal-g1-source-retention-20261204",
+      "date": "2026-12-04",
+      "base_commit": "69444995f90d631ebbbf57b235b9063bb0aac68d",
+      "source_commit": "a3f144429b53d4eaa1fc1ea54915227650816c07",
+      "source_tree": "bd7866a3ea1786308bad1ca0af668f9d0c4f80e2",
+      "source_pr": 900,
+      "previous_manifest_sha256": "f51fa68eb8c01bf9f19fb001777bf51581fab381e91debdbfb09b7f0dfe2b1ec",
+      "workflow_source_changed": false,
+      "registration_changes_workflow_source": false,
+      "scope": "Register the six already published R37 runtime-binding source changes with exact before/after identities; preserve the original R36 source revision and all prior retention evidence.",
+      "rationale": "PR 900 published the prospective R37 study identity, explicit effective encoder-runtime checks, complete post-R36 source-history pin, and eight source-only runtime regression tests. This follow-up records only byte provenance for that exact source commit. Preserve all 718 original retained-file records, all 834 original provenance records, all 226 earlier maintenance records, every active-workflow identity, and all registered source groups. No implementation, test, verifier, protocol, threshold, source artifact, execution record or gate outcome changes in this retention follow-up.",
+      "files": [
+        {
+          "path": "research/english_kws_v7/r35_formal/common.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_formal/common.py",
+            "mode": "100644",
+            "bytes": 19863,
+            "sha256": "c2f2477bee14d211954ea6a820d2e0bcde8370b5e2ec8a3016deb051bd32daa0",
+            "git_blob_sha1": "6cf2c562d53292c6b9ab93da99344ecb8fd21cc1"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/common.py",
+            "mode": "100644",
+            "bytes": 22806,
+            "sha256": "99f017345b103826138a681da0c7494697dce4bf3075901569e44c0caa481272",
+            "git_blob_sha1": "340e23918de7f6700d17caab7f05daec98f3f03f"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/intake_g1.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_formal/intake_g1.py",
+            "mode": "100644",
+            "bytes": 7316,
+            "sha256": "b30b2dc8e7167f19deed55df8a4205afb05755af58c3e78e7835a94927d4f22d",
+            "git_blob_sha1": "ea754aa3c3c850c4bfdd02996b1258aeb55a90e8"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/intake_g1.py",
+            "mode": "100644",
+            "bytes": 7316,
+            "sha256": "5dd853db4b5c708c4edf21196dae7cffc6500a9a987ccd5073018aca6e2e4fb4",
+            "git_blob_sha1": "f9ce186502de5eb4229148e0574eef50e675b935"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/prepare.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_formal/prepare.py",
+            "mode": "100644",
+            "bytes": 7587,
+            "sha256": "3ae5aa55f41ea4ccf7b9cd1b185e03124b9ce1f9b4ab6c0ac753b3843487cb80",
+            "git_blob_sha1": "4d202af091053f2fd7a05b6fa40ed35595ec8adf"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/prepare.py",
+            "mode": "100644",
+            "bytes": 8190,
+            "sha256": "4eb4ef1a6b8296da5a507afb6b7e99c510302eb961804294d6e4595e9e86ef5f",
+            "git_blob_sha1": "3d27b002dba6b50833f6b880d329f0b9a6619dac"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/run_stage.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_formal/run_stage.py",
+            "mode": "100644",
+            "bytes": 12517,
+            "sha256": "9aa52a3fd9f5a0a7a0d1f8bae33ac7ca2114651272a1bf9906b14742aaff7512",
+            "git_blob_sha1": "39ff869680c2e9fbfa5098c66d8eb97b5b81b18c"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/run_stage.py",
+            "mode": "100644",
+            "bytes": 14721,
+            "sha256": "54b28f38982b16b80237e6fe7cbaf586852ef58b9c441cf2b1babd9417f444a9",
+            "git_blob_sha1": "0b13953d5df07a6e27ad89b98cc4250d8130c0f0"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/verify_g1.py",
+          "before": {
+            "path": "research/english_kws_v7/r35_formal/verify_g1.py",
+            "mode": "100644",
+            "bytes": 26339,
+            "sha256": "06818faf6ed63f26db11baa883b2281623a5c4058c171d9a14e96e9fa51b7cba",
+            "git_blob_sha1": "0c318d13a565776c0ea48134a05e61b19d95ad3a"
+          },
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/verify_g1.py",
+            "mode": "100644",
+            "bytes": 26874,
+            "sha256": "527d9adfa09d4131dde93d92d1530e5dae04e35a9144a0c25fe8334f1b43d736",
+            "git_blob_sha1": "9aa55ce1b03b1ed8b51b3da4e4ec1d9bbca662e7"
+          }
+        },
+        {
+          "path": "tests/test_english_kws_v7_r35_formal.py",
+          "before": {
+            "path": "tests/test_english_kws_v7_r35_formal.py",
+            "mode": "100644",
+            "bytes": 20732,
+            "sha256": "f0253f5a1b5431ac1a22ecd81b17f38d8bd2ec468634a2edc0b5f3fe2637296e",
+            "git_blob_sha1": "f7ed0215ff91ae0c5a6840d5bff9c193dd0ea7fb"
+          },
+          "after": {
+            "path": "tests/test_english_kws_v7_r35_formal.py",
+            "mode": "100644",
+            "bytes": 35570,
+            "sha256": "1e29efe1266a98e703ad7aa4842b9945d61de51455eb25937a312e3c189a0bd4",
+            "git_blob_sha1": "b773507f562d36fe0faa3a0e4d22e27e62cab35e"
+          }
+        }
+      ],
+      "preserved_original_revision": {
+        "commit": "69444995f90d631ebbbf57b235b9063bb0aac68d",
+        "maintenance_id": "r35-formal-g1-source-retention-20261204",
+        "source_pr": 899,
+        "files": 6,
+        "retention": "Every before identity is verified against the immutable R36 base commit and the unchanged PR899 maintenance record. These paths are outside the original retained inventory and its fixed archive/projection exceptions; no additional archive copies are required."
+      },
+      "execution_authority": "none; byte-provenance registration only; R36 remains terminally stopped and any R37 execution requires its separately registered immutable protocol and actual first-attempt evidence"
     }
   ],
   "current_added_active_workflows": [
