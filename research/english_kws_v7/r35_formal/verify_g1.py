@@ -18,10 +18,10 @@ import sys
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (BLIND, CAL, CUTS, FREEZE, HERE, NAMES, PROVIDERS, READOUT, ROLES,
+from common import (BLAS_ENVIRONMENT, BLIND, CAL, CUTS, FREEZE, HERE, NAMES, PROVIDERS, READOUT, ROLES,
                     STUDY_ID, WORKER_ARCHIVE, bounded_process, check_calibration_commitment,
-                    check_registration, completed_source, fixed_prediction, manifest, need, protocol, read, regular,
-                    sha, table, write)
+                    check_registration, check_runtime, completed_source, encoder_runtime_receipt,
+                    fixed_prediction, manifest, need, protocol, read, regular, runtime_spec, sha, table, write)
 
 
 def roster(folder, suffix, ids):
@@ -219,6 +219,9 @@ def scores(directory, stage, rows, p, registration_sha):
                  and done["source_labels_opened"] is False, "FROZEN_PREDICTION_SEAL")
             evidence[kind] = done["prediction_sha256"]
             continue
+        expected_runtime = runtime_spec(p, kind)
+        loaded_sha = encoder_runtime_receipt(folder, kind, p, registration_sha, sha(stage.parent / "protocol.json"))
+        evidence[kind + "_runtime"] = loaded_sha
         need(sha(folder / "features.npz") == done["archive_sha256"], "ENCODER_ARCHIVE_SEAL")
         with zipfile.ZipFile(folder / "features.npz") as archive:
             need(sorted(archive.namelist()) == ["features.npy", "ids.npy"], "NUMERIC_ARCHIVE_MEMBERS")
@@ -239,6 +242,10 @@ def scores(directory, stage, rows, p, registration_sha):
             need(began["attempt"] == 1 and began["pcm_sha256"] == first["pcm_sha256"] == returned["pcm_sha256"] == row["pcm_sha256"]
                  and sha(folder / (ident + ".npy")) == first["feature_sha256"] == returned["feature_sha256"],
                  "ENCODER_FIRST_RETURN")
+            need(began.get("model_loaded_sha256") == first.get("model_loaded_sha256") == loaded_sha,
+                 "ENCODER_ROW_RUNTIME_JOIN")
+            check_runtime(began.get("observed_runtime"), expected_runtime)
+            check_runtime(first.get("observed_runtime"), expected_runtime)
             meta, raw = npy(regular(folder / (ident + ".npy")).read_bytes())
             need(meta["descr"] == "<f4" and meta["shape"] == (3, 15, channels)
                  and raw == raw_features[index * width:(index + 1) * width], "NPY_TO_NPZ_EXACT_JOIN")
@@ -309,7 +316,7 @@ def adjudicate(design, predictions, role):
 def cold(a, stage, role, rows, p, output):
     output.mkdir(mode=0o700)
     source = stage / "controls/blind/manifest.json"
-    env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
+    env = dict(os.environ, **BLAS_ENVIRONMENT, PYTHONDONTWRITEBYTECODE="1")
     for kind in ("english", "native", "score"):
         command = [str(a.encoder_python), "-I", "-B", str(HERE / "run_stage.py"), kind,
             "--role", role, "--protocol", str(a.protocol), "--protocol-sha256", a.protocol_sha256,
@@ -347,7 +354,7 @@ def batch(a, role, reg, designs, history, p):
     predictions, model_evidence = scores(stage / "r35", stage, rows, p, sha(a.study / "registration.json"))
     source_path = a.study / "source/study_source.py"
     need(sha(source_path) == p["source_implementation_sha256"], "REGISTERED_SOURCE_VERIFIER")
-    spec = importlib.util.spec_from_file_location("registered_r36_source", source_path)
+    spec = importlib.util.spec_from_file_location("registered_r37_source", source_path)
     source = importlib.util.module_from_spec(spec); spec.loader.exec_module(source)
     verified = source.verify_source(stage, designs[role], set(history))
     need(verified["rows"] == rows and not set(verified["source_hashes"]) & history,

@@ -16,7 +16,7 @@ import subprocess
 import wave
 
 HERE = Path(__file__).resolve().parent
-STUDY_ID = "r36-g1-fixed-r35-20261204"
+STUDY_ID = "r37-g1-fixed-r35-threadmatched-20261204"
 CAL, BLIND = "scorer_calibration", "scorer_blind"
 ROLES = {CAL: 72, BLIND: 144}
 NAMES = ("MERO", "MIRO", "NERO", "MEMO", "VOSEN", "BOSEN_S", "VOZEN", "BOSEN_Z")
@@ -28,6 +28,13 @@ READOUT = "8234b75c1ac3dbc7f4b70fbcb9690eacccb6b00790cd0564fa84ee267b78a146"
 WORKER_ARCHIVE = "0fb6807b7865ed66d2a2e966ff35eee45781b41860e66fe06e8ca298b10dbfd2"
 OBSERVER_PROTOCOL = "536974f7578873aa1179d021050b1d84233dac276d7d52e34727a70df839ffdf"
 OBSERVER_CONTRACT = "8336feafbb0f3767121fdcdb7afaab49f3e3efd01dad9451c4670048ca05fb9c"
+HISTORY_SHA256 = "b4850c3e48a44638d26f592f0c9e9c7e595f457d524e946fd6bc82a50f8826a9"
+HISTORY_COUNT = 13828
+BLAS_ENVIRONMENT = {name: "1" for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")}
+ENCODER_RUNTIME = {
+    kind: {"torch_intraop_threads": intraop, "torch_interop_threads": 1,
+           "blas_environment": dict(BLAS_ENVIRONMENT)}
+    for kind, intraop in (("english", 1), ("native", 4))}
 HEX64 = re.compile(r"[a-f0-9]{64}\Z")
 HEX32 = re.compile(r"[a-f0-9]{32}\Z")
 
@@ -85,6 +92,52 @@ def fixed_prediction(raw, margin):
     return raw if raw in CUTS and margin > CUTS[raw] else "OTHER"
 
 
+def check_runtime(observed, expected, message="ACTUAL_ENCODER_RUNTIME"):
+    need(isinstance(observed, dict) and observed == expected
+         and type(observed.get("torch_intraop_threads")) is int
+         and type(observed.get("torch_interop_threads")) is int, message)
+    return observed
+
+
+def runtime_spec(p, kind):
+    runtime = p.get("encoder_runtime")
+    need(isinstance(runtime, dict) and set(runtime) == set(ENCODER_RUNTIME),
+         "REGISTERED_ENCODER_RUNTIME_ROSTER")
+    for stage, expected in ENCODER_RUNTIME.items():
+        check_runtime(runtime[stage], expected, "REGISTERED_ENCODER_RUNTIME:" + stage)
+    need(kind in runtime, "ENCODER_RUNTIME_STAGE")
+    return runtime[kind]
+
+
+def observed_runtime(torch):
+    """Read effective settings; requested setter values are never evidence."""
+    return {"torch_intraop_threads": torch.get_num_threads(),
+            "torch_interop_threads": torch.get_num_interop_threads(),
+            "blas_environment": {name: os.environ.get(name) for name in BLAS_ENVIRONMENT}}
+
+
+def encoder_runtime_receipt(folder, kind, p, registration_sha, protocol_sha):
+    folder = Path(folder)
+    expected = runtime_spec(p, kind)
+    reg = read(folder / "registration.json")
+    loaded = read(folder / "model-loaded.json")
+    done = read(folder / "completed.json")
+    loaded_sha = sha(folder / "model-loaded.json")
+    check_runtime(reg.get("encoder_runtime"), expected, "REGISTERED_STAGE_RUNTIME")
+    need(loaded.get("schema") == "kws-r37-encoder-runtime-v1" and loaded.get("stage") == kind
+         and loaded.get("protocol_sha256") == protocol_sha
+         and loaded.get("source_registration_sha256") == registration_sha
+         and loaded.get("runner_sha256") == p["verification_files"]["run_stage.py"]
+         and type(loaded.get("neural_audio_entries")) is int and loaded["neural_audio_entries"] == 0
+         and loaded.get("runtime_observed_after_model_load") is True,
+         "BOUND_PRE_FORWARD_RUNTIME_RECEIPT")
+    check_runtime(loaded.get("requested_runtime"), expected, "REQUESTED_ENCODER_RUNTIME")
+    check_runtime(loaded.get("observed_runtime"), expected)
+    check_runtime(done.get("observed_runtime"), expected)
+    need(done.get("model_loaded_sha256") == loaded_sha, "SEALED_ENCODER_RUNTIME_RECEIPT")
+    return loaded_sha
+
+
 def frozen(candidate):
     candidate = Path(candidate)
     need(sha(candidate / "target_calibration/freeze.json") == FREEZE, "UNCHANGED_R35_FREEZE")
@@ -128,6 +181,10 @@ def protocol(path, expected, candidate=None):
          and value.get("training_authority") is False
          and value.get("worker_archive_sha256") == WORKER_ARCHIVE,
          "UNCHANGED_G1_GATES_AND_FIXED_R35_CUTS")
+    need(value.get("history_sha256") == HISTORY_SHA256 and value.get("history_count") == HISTORY_COUNT,
+         "COMPLETE_POST_R36_SOURCE_HISTORY")
+    for kind in ENCODER_RUNTIME:
+        runtime_spec(value, kind)
     files = value.get("verification_files", {})
     need(set(files) == {"common.py", "run_stage.py", "verify_g1.py", "intake_g1.py"},
          "EXACT_FORMAL_EXECUTABLE_ROSTER")
@@ -228,12 +285,12 @@ def completed_source(stage):
     pins = [entry for entry in assets if Path(entry["path"]) == supervisor.absolute()]
     need(len(pins) == 1 and sha(supervisor) == pins[0]["sha256"] == start["supervisor_code_sha256"],
          "REGISTERED_SOURCE_SUPERVISOR")
-    need(start.get("schema") == "kws-r36-source-supervisor-v1" and start.get("study_id") == STUDY_ID
+    need(start.get("schema") == "kws-r37-source-supervisor-v1" and start.get("study_id") == STUDY_ID
          and start.get("role") == stage.name and start.get("planned_rows") == size
          and start.get("first_attempt_only") is True and start.get("role_timeout_seconds") == 1800
          and start.get("registration_sha256") == sha(stage.parent / "registration.json"),
          "BOUND_SOURCE_PARENT_START")
-    need(done.get("schema") == "kws-r36-source-supervisor-completion-v1"
+    need(done.get("schema") == "kws-r37-source-supervisor-completion-v1"
          and done.get("role") == stage.name and done.get("planned_rows") == size
          and done.get("child_exit_code") == 0 and done.get("retry_attempts") == 0
          and done.get("supervisor_receipt_sha256") == sha(stage / "SOURCE_SUPERVISOR_STARTED.json")
