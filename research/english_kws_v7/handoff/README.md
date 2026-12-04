@@ -108,6 +108,35 @@ ledger, model manifest and start/stop receipts. `RESULT.json` contains individua
 DEV observations and is not in that list. Stop receipts preserve actual
 completed/attempted counters and do not authorize a retry.
 
+## Frozen model parity input contract
+
+`training/verify_v7_pytorch_c11_parity.py` requires the same external `--plan`
+and `--binding` files passed to the training handoff. It does not fall back to
+the disabled plan in the pipeline checkout. Before reading a snapshot or
+importing NumPy/Torch, it checks the released candidate, the existing artifact
+binding, and the model manifest's training identity.
+
+The two plan digests have different meanings and are checked separately:
+
+| Identity | Original producer | Parity report field |
+| --- | --- | --- |
+| SHA-256 of the original plan file bytes | `training_artifacts.json` | `training_plan_file_sha256` |
+| SHA-256 of canonical plan JSON | `MODEL_MANIFEST.json` | `training_plan_sha256` |
+
+Reformatting the plan without its original binding fails the first check.
+Changing the plan and its file binding while retaining a model trained under
+another plan fails the second. The report also retains the exact input binding
+and model manifest digests. The checked plan object is passed to the existing
+snapshot verifier; no additional snapshot or PCM read is added.
+
+This interface change adds no parity step to the training workflow. The parity
+command itself performs an additional PyTorch and native pass over each
+TRAIN/DEV row, beyond the trainer's fixed forward ledger. An approved execution
+plan for those additional passes is not present in this overlay. Actual parity
+execution still needs that plan, the frozen native runner and private retention
+for per-row results. The input checks alone are not execution authority or a
+claim of trained-model parity.
+
 ## Remaining execution bindings
 
 Three concrete transport/runtime facts remain unresolved; both plans stay

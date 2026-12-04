@@ -177,7 +177,9 @@ static int frame_logits(en_v7_kws_stream *s, float logits[4]) {
         float value=m->params[V7_INPUT_BIAS+i];
         for (j=0u;j<EN_V7_KWS_MELS;++j)
             value+=m->params[i*EN_V7_KWS_MELS+j]*mel[j];
-        activ[i]=value>0.0f?value:0.0f;
+        /* The trained input Linear has no activation. Its signed output
+         * feeds the first block; ReLU applies only after each residual. */
+        activ[i]=value;
     }
     for (layer=0u;layer<EN_V7_KWS_BLOCKS;++layer) {
         unsigned begin=V7_BLOCK_START+layer*V7_BLOCK_STRIDE;

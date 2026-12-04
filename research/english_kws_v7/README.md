@@ -5,10 +5,18 @@ installable static C11 library. It contains the runtime, three public headers,
 and a relocatable CMake package. It carries no model weights, frozen device
 binding record, calibration result, or release qualification.
 
-The existing numerical implementation and candidate-specific model layout are
-unchanged. Building or consuming this package does not establish G1/G2/G3
+The candidate-specific model layout follows the training exporter. Building
+or consuming this package does not establish G1/G2/G3
 acceptance, FAR/FRR, latency, or SSC305 board readiness. SSC305 hardware, BSP/AFE
 identity, real-time performance, and room validation remain separate gates.
+
+The input `Linear(40,96)` preserves signed values; each of the four causal
+memory blocks applies ReLU after its residual addition. This matches
+`training/english_kws_dual_track_v7_train.py` without changing the 43,876
+parameters or the `KWSV7C01` pack. The native event tests include an analytic
+negative projection with five causal memory taps, checked for both candidate
+IDs and contiguous or fragmented PCM feeds. This fixture uses invented
+weights and zero PCM; it does not establish parity for trained models.
 
 ## Build and install
 

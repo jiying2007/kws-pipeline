@@ -12,6 +12,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "training"))
 import english_kws_dual_track_v7_train as trainer
+sys.path.insert(0, str(ROOT / "automation"))
+import english_kws_v7_training_handoff as handoff
 
 
 def sha(raw: bytes) -> str:
@@ -21,6 +23,50 @@ def sha(raw: bytes) -> str:
 def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
                       allow_nan=False).encode("utf-8")
+
+
+def read_bound_json(path):
+    """Keep the parsed object and its original bytes from the same read."""
+    path = Path(path)
+    trainer.need(path.is_file() and not path.is_symlink(), "REGULAR_PARITY_JSON_INPUT")
+    raw = path.read_bytes()
+    value = json.loads(raw, object_pairs_hook=trainer.unique_pairs,
+                       parse_constant=lambda _: trainer.need(False, "NONFINITE_JSON"))
+    trainer.need(isinstance(value, dict), "PARITY_JSON_OBJECT_REQUIRED")
+    return value, raw
+
+
+def load_plan_binding(plan_path, binding_path, model_manifest_path, candidate):
+    """Validate existing training identities, without opening PCM or model tensors.
+
+    The artifact binding pins the original plan file bytes. The original
+    trainer's model manifest pins its canonical JSON, a different digest.
+    Neither identity is authority to perform additional TRAIN/DEV forwards.
+    """
+    plan, plan_raw = read_bound_json(plan_path)
+    trainer.validate_training_plan(plan)
+    trainer.need(plan["enabled"] is True, "PARITY_REQUIRES_BOUND_TRAINING_PLAN")
+    trainer.need(candidate in plan["research_release"]["snapshots"],
+                 "CANDIDATE_NOT_ADMITTED_FOR_THIS_RELEASE")
+    binding, binding_raw = read_bound_json(binding_path)
+    handoff.validate_binding(binding, plan_raw, plan)
+    model_manifest, model_raw = read_bound_json(model_manifest_path)
+    plan_digest = sha(canonical(plan))
+    expected = {
+        "schema": "english-kws-dual-track-v7-model-manifest-v1",
+        "candidate": candidate,
+        "candidate_id": plan["candidates"][candidate]["candidate_id"],
+        "training_plan_sha256": plan_digest,
+        "source_bundle_sha256": plan["source_plan_sha256"],
+    }
+    trainer.need(all(model_manifest.get(key) == value for key, value in expected.items()),
+                 "PARITY_MODEL_TRAINING_PLAN_BINDING")
+    return plan, model_manifest, {
+        "training_plan_sha256": plan_digest,
+        "training_plan_file_sha256": sha(plan_raw),
+        "training_artifacts_binding_sha256": sha(binding_raw),
+        "model_manifest_sha256": sha(model_raw),
+    }
 
 
 def verify_pack_binding(pack, model_manifest, candidate, candidate_plan, source_manifest_sha):
@@ -48,11 +94,9 @@ def read_native_events(path):
 
 
 def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
-        output: Path, atol: float, rtol: float):
-    import numpy as np
-    import torch
-
-    plan = trainer.load_plan()
+        output: Path, atol: float, rtol: float, *, plan_path: Path, binding_path: Path):
+    plan, model_manifest, plan_identity = load_plan_binding(
+        plan_path, binding_path, model_dir.parent / "MODEL_MANIFEST.json", candidate)
     manifest, snapshot_info = trainer.verify_training_snapshot(snapshot, candidate, plan)
     candidate_plan = plan["candidates"][candidate]
     candidate_id = candidate_plan["keyword_id"]
@@ -66,9 +110,11 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
     pack_raw = pack_path.read_bytes()
     if len(pack_raw) != plan["pack"]["total_bytes"] or pack_raw[:8] != b"KWSV7C01":
         raise ValueError("EXACT_CANDIDATE_PACK_GEOMETRY")
-    model_manifest = trainer.read_json(model_dir.parent / "MODEL_MANIFEST.json")
     verify_pack_binding(pack_raw, model_manifest, candidate, candidate_plan,
                         snapshot_info["source_candidate_manifest_sha256"])
+    import numpy as np
+    import torch
+
     state = torch.load(pt_path, map_location="cpu", weights_only=True)
     model = trainer.build_model(torch)
     model.load_state_dict(state, strict=True)
@@ -178,6 +224,7 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
         "candidate": candidate,
         "candidate_id": candidate_plan["candidate_id"],
         "keyword_id": candidate_id,
+        **plan_identity,
         "training_snapshot_sha256": snapshot_info["snapshot_sha256"],
         "source_candidate_manifest_sha256": snapshot_info["source_candidate_manifest_sha256"],
         "model_pack_sha256": sha(pack_raw),
@@ -212,8 +259,12 @@ def run(snapshot: Path, candidate: str, model_dir: Path, c11_runner: Path,
     return report
 
 
-def main():
-    parser = argparse.ArgumentParser()
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True,
+                        help="original external training plan used by the handoff")
+    parser.add_argument("--binding", type=Path, required=True,
+                        help="original training artifacts binding that pins the plan file bytes")
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--candidate", choices=("VOSEN", "MERO"), required=True)
     parser.add_argument("--model-dir", type=Path, required=True)
@@ -221,9 +272,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--atol", type=float, default=0.002)
     parser.add_argument("--rtol", type=float, default=0.002)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     run(args.snapshot, args.candidate, args.model_dir, args.c11_runner,
-        args.output, args.atol, args.rtol)
+        args.output, args.atol, args.rtol, plan_path=args.plan, binding_path=args.binding)
 
 
 if __name__ == "__main__":
