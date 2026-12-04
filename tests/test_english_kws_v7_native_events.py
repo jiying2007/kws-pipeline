@@ -43,6 +43,30 @@ def analytic_pack(blank_bias=1.0):
     return struct.pack("<8sII", b"KWSV7C01", 1, len(values)) + struct.pack("<54236f", *values)
 
 
+def signed_projection_pack(projected_bias, taps):
+    # Zero PCM -> normalized Mel[0]=-2 -> input Linear channel[0]=-1.
+    # The training graph has no ReLU between this affine projection and
+    # the first memory block. The block's linear projection fills the
+    # five-tap kernel, while memory.bias=2 keeps the residual positive.
+    values = [0.0] * 54236
+    values[0] = 0.5
+    first_block = 40 * 96 + 96
+    values[first_block] = 1.0
+    values[first_block + 96 * 96] = projected_bias
+    first_memory = first_block + 96 * 96 + 96
+    values[first_memory:first_memory + 5] = taps
+    values[first_memory + 96 * 5] = 2.0
+    output = 43876 - 4 - 4 * 96
+    values[output + 96] = 1.0
+    values[output + 2 * 96] = -1.0
+    values[43876 - 4] = 0.5
+    values[43876 - 1] = -0.5
+    values[43876:43876 + 40] = [1.0] * 40
+    values[43876 + 257 * 40] = 2.0
+    values[-40:] = [1.0] * 40
+    return struct.pack("<8sII", b"KWSV7C01", 1, len(values)) + struct.pack("<54236f", *values)
+
+
 def tone_pcm():
     buf = []
     for frequency_bin in (16, 32, 64, 0) * 2:
@@ -78,6 +102,48 @@ class NativeEvents(unittest.TestCase):
         n.en_v7_kws_discontinuity.argtypes = [ct.c_void_p, ct.c_uint64]
         n.en_v7_kws_feed.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_size_t, ct.c_uint64,
                                      FrameCallback, ct.c_void_p]
+
+    def test_signed_input_projection_and_causal_memory_match_training_graph(self):
+        # Exact binary fractions give an analytic oracle independent of the
+        # C implementation, with no trained weights, torch or corpus access.
+        # ReLU belongs after each residual memory block, not after input.
+        cases = [
+            (0.0, [0.5, 0.25, 0.125, 0.0625, 0.03125],
+             [31 / 32, 29 / 32, 25 / 32, 17 / 32] + [1 / 32] * 33),
+            # A biased projection is padded with zeros, not the bias.
+            (3.0, [1, 2, 4, 8, 16], [33, 49, 57, 61] + [63] * 33),
+        ]
+        pcm = array("h", [0] * 6400)
+        n = self.native
+        model = ct.create_string_buffer(n.en_v7_kws_model_bytes())
+        stream = ct.create_string_buffer(n.en_v7_kws_stream_bytes())
+        observed = []
+
+        @FrameCallback
+        def record(_user, logits, frame, sample, event):
+            observed.append((frame, sample, tuple(logits[:4]), event.contents.detected))
+
+        for projected_bias, taps, expected_hidden in cases:
+            pack = signed_projection_pack(projected_bias, taps)
+            expected = [(0.5, value, -value, -0.5) for value in expected_hidden]
+            for keyword in (1, 2):
+                self.assertEqual(n.en_v7_kws_model_load(model, pack, len(pack), keyword), 0)
+                for chunks in [(6400,), (1, 511, 159, 1, 160, 352, 17, 999)]:
+                    with self.subTest(bias=projected_bias, keyword=keyword, chunks=chunks):
+                        self.assertEqual(n.en_v7_kws_stream_init(stream, model, 16000, 0), 0)
+                        observed.clear()
+                        offset = 0
+                        index = 0
+                        while offset < len(pcm):
+                            count = min(chunks[index % len(chunks)], len(pcm) - offset)
+                            self.assertEqual(n.en_v7_kws_feed(
+                                stream, pcm.buffer_info()[0] + 2 * offset, count, offset, record, None), 0)
+                            offset += count
+                            index += 1
+                        self.assertEqual(observed, [
+                            (frame, 512 + 160 * frame, logits, 0)
+                            for frame, logits in enumerate(expected)
+                        ])
 
     def test_native_file_export_and_legacy_logits(self):
         pack = self.root / "fixture.pack"
