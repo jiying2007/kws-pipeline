@@ -227,6 +227,9 @@ def source_registration(a):
          and registration["scorer_sha256"] == g1["scorer_sha256"]
          and registration["scoring_protocol_sha256"] == g1["scoring_protocol_sha256"]
          and registration["thresholds_sha256"] == g1["thresholds_sha256"], "same cold G1 and raw lock")
+    if generation == "r35":
+        import r35_g2
+        return r35_g2.verify_public_registration(a, registration, g1)
     receipt=read(a.entry/"ADMISSION.json")
     refs=[receipt[k] for k in ("registration_ref","calibration_ref","blind_result_ref")]
     need(public(a.repo,refs[0])==(a.entry/"REGISTRATION.json").read_bytes(),"G1 public registration bytes")
@@ -273,6 +276,13 @@ def previous_gates(a, registration, g1, role, current=None):
             ipa.verify_r17_anonymous((path.parent/"ANONYMOUS.json").read_bytes(),
                 (path.parent/"UPSTREAM_R13.json").read_bytes(),packet["r17_binding"],g1,
                 read(a.entry/"THRESHOLDS.json")["thresholds"])
+        elif ipa.scoring_generation(g1)=="r35":
+            import r35_g2
+            evidence=read(path.parent/"FINAL_IPA_EVIDENCE.json")
+            need(ipa.digest(evidence)==packet["evidence_sha256"]
+                 and evidence["r35_binding"]==packet["r35_binding"],"R35 prior original evidence")
+            r35_g2.verify_anonymous({name:(path.parent/name).read_bytes() for name in r35_g2.SCORING_FILES},
+                                    evidence,g1)
         custody=path.parent/"native"/previous
         need(sha(custody/"PLAN.json")==planned["native_plan_sha256"]
              and sha(custody/"SEALED.json")==acquired["seal_sha256"], "prior native custody bytes")
@@ -479,6 +489,9 @@ def score_batch(a,g1,protocol,verifier,blind,manifest,composite,grammar):
 
 def evaluate(a):
     registration,g1=source_registration(a)
+    if ipa.scoring_generation(g1)=="r35":
+        import r35_g2
+        return r35_g2.evaluate(a)
     contract=source_contract()
     design=read(a.design)
     contract.validate(design)

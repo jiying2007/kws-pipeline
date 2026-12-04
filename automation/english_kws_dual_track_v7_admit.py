@@ -70,6 +70,9 @@ def verify_packet_inventory(packet, corpus, evidence, *, open_roles=("train", "d
         required.update(ipa.g1_directory(registration) + "/" + name for name in ipa.g1_files(registration))
         if ipa.scoring_generation(registration)=="r17":
             required.update("scoring/r17/" + name for name in ipa.R17_SCORING_FILES)
+        elif ipa.scoring_generation(registration)=="r35":
+            import r35_g2
+            required.update("scoring/r35/" + name for name in r35_g2.SCORING_FILES)
     if "model_preparation_sha256" in corpus:
         required.add("MODEL_PREPARATION.json")
     require(required <= set(entries) and "FILES.json" not in entries,

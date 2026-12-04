@@ -941,15 +941,23 @@ class SingleEnglishTarget(unittest.TestCase):
         self.assertIn("english-v5-mero-contract.yml",
             (ROOT/"tools/verify_research_sources.py").read_text())
 
-    def test_old_research_safely_isolated_and_new_doc_authority(self):
+    def test_historical_v5_scope_and_current_v7_navigation(self):
         old=(ROOT/"research/english_stream_integration/ekws_research_stream.h").read_text()
         self.assertIn("EKWS_CLASSES 3u",old)
         self.assertIn("1 Hey Vosen, 2 Hey Mero",old)
-        readme=(ROOT/"README.md").read_text()
-        self.assertIn("**2026-11-19 English V5.0 active target:**",readme)
-        self.assertIn("docs/ENGLISH_V5_MERO_ONLY.md",readme)
-        self.assertIn("Hey Mero",readme[:400])
         self.assertIn("V5.0", (ROOT/"docs/ENGLISH_V5_MERO_ONLY.md").read_text())
+        # The retained V5 profile/decoder stays Mero-only. It must not force
+        # that historical selection to replace the current V7 research entry.
+        for name in ("README.md", "README.zh-CN.md"):
+            with self.subTest(readme=name):
+                entry=(ROOT/name).read_text().split("\n\n",2)[1]
+                for value in ("V7", "Hey Mero", "Hey Vosen",
+                              "configs/research/english-kws-dual-track-v7-training-plan.json",
+                              "research/english_kws_v7/handoff/README.md",
+                              "research/english_kws_v7/R35_ENTRY.md"):
+                    self.assertIn(value,entry)
+                self.assertNotIn("V5.0 active target",entry)
+                self.assertNotIn("英文 V5.0 唯一唤醒词",entry)
 
 
 if __name__=="__main__":

@@ -1,9 +1,11 @@
-# R35 正式 G1 入口的读取与运行时预检
+# R35 正式 G1 入口与独立 G2 执行
 
 `r35_entry.py` 读取 R37 协议所定义的 R35 十文件 ENTRY，并由现有
 `english_kws_v7_r13_bridge.py` 的 `entry` / `admit-g1` 入口分流调用。
-这项修复处理新旧 intake 格式不一致，以及外层 verifier 错用 phoneme
-解释器导致缺少 SciPy 的问题。
+入口处理新旧 intake 格式不一致，以及外层 verifier 错用 phoneme
+解释器导致缺少 SciPy 的问题。`r35_g2.py` 接入后续 G2 和 formal96，使用
+独立命名的 observer launcher 与 encoder/readout runner；原 R37 四个冻结
+执行文件逐字节保留。
 
 当前 R37 已停止，校准诊断未通过，不能用这些接口恢复原实验或取得准入。
 协议哈希在代码中的登记仅用于识别已审查格式。没有真实通过的原始 G1、
@@ -17,12 +19,16 @@
 | `verify` | `entry` 全部检查，以及数据仓库 `origin/main` 上三个不同、有序、逐项相同的注册／校准／盲测承诺 | 不调用冷复验或训练 |
 | `preflight` | 在各自实际解释器中导入所属依赖并记录版本 | 不载入模型或权重 |
 | `admit` | 预检后调用固定 intake 一次，再检查其原始 completion、ENTRY 和公开承诺 | 不重试失败调用、不打开 G2 评分、不训练 |
+| `r35_g2_observe.py` | 真正 G1、主线 source 登记、此前 G2、匿名原始 PCM、四观察器各自的首返与固定运行时 | 不输出声学标签或 G1 准入 |
+| `r35_g2.py` | 原观察器全部返回、双 encoder 原始 NPY/NPZ 与运行时、固定 readout、8/22/32 原门槛、96 行逐条候选准入 | 不授权训练、不补开放句身份 |
 
 `entry` 的返回值只提供后续输入的身份信息，不包含未来 G2 gate 或 formal96
 证据。R13/R16/R17 的评分路径和协议登记保持原有行为。R35 采用双编码器
-与 `raw/margin` 读出，不能直接交给旧 R13/R17 评分器；其 G2 专用评分执行器
-仍需独立接入和实际评测。`OTHER` 不携带开放短语身份，不能把生成目标文本
-回填成它的观察标签或训练负例。
+与 `raw/margin` 读出，由专用 G2 路径执行。`OTHER` 不携带开放短语身份，
+投影为 `UNKNOWN`，`open_condition_id` 保持空值；生成目标文本不回填为观察
+标签或训练负例。原 silver 准入逐行计算：构造测试中的 hello/morning 16 行
+保持零权，96 行分母保留，两候选可用 snapshot 各为实际合格的 80 行。
+这只证明代码闭环，不是新的声学结果。
 
 ## 两个解释器必须显式指定
 
@@ -82,3 +88,55 @@ python3 -I -S -B research/english_kws_v7/r35_entry.py verify \
 布尔型计数、缺行、重复 PCM、改阈值、伪造 `passed` 或聚合数、未发布承诺、
 错误仓库和逆序提交均失败。原始 ASR 空字符串计入完整分母；缺少原始返回则
 拒绝整个批次。消费格式检查不能替代真实声学推理和原始冷复验。
+
+## G2 执行顺序与可核对字节
+
+`english_kws_v7_voxcpm_prepare.py prepare --scorer-sha256` 接受精确 R35 MODEL
+哈希 `99dc95eb05a36dcfabbaa005e33a6d5180cb391a38699ee724f5fe9c6e6d7c39`。
+草案记录当前 G2 执行器、消费者、原 source contract、native plan 与 design 的
+字节身份。`bind-entry` 只绑定真正通过的十文件 G1 ENTRY。随后按既有
+`generate` / `bind-return` 流程保留原生母音、首返、匿名 PCM 和主线承诺。
+targets8、nears22、confirmation32、formal96 顺序不变，每阶段消费以前实际
+通过的 gate；confirmation 保留完整 32 行，而不是旧的 12 行。
+
+每个 observer 使用 `r35_g2_observe.py`，显式给出 `--role`、`--provider`、
+`--entry`、`--source-registration` 及其 SHA/ref、`--repo`、`--stage`、
+`--native-journal`、`--manifest` 及其 SHA、`--weights`、`--worker-archive`、
+`--output` 和所需 `--prior-gate`。原始 VoxCPM manifest 只有 `rows`，
+G2 按该原格式逐项检查匿名 ID、WAV/PCM 哈希与 PCM16 mono 16 kHz；
+不覆写为 R37 的不同 envelope。编码器只读取匿名 manifest/WAV 和已封存
+的匿名 SEALED，不打开当前 native PLAN 或 intended-label design。
+
+四个 observer 完整结束后，专用评分入口如下；后续角色重复提供每个先前
+gate 的 `--prior-gate`。所有路径和 pin 均须来自同一真实阶段：
+
+```sh
+python3 -I -S -B research/english_kws_v7/r35_g2.py \
+  --entry /absolute/entry --repo /absolute/kws-data \
+  --source-registration /absolute/source-registration.json \
+  --source-registration-sha256 EXACT_SOURCE_REGISTRATION_SHA256 \
+  --source-registration-ref ACTUAL_COMMIT:research/source-registration.json \
+  --stage /absolute/study/voxcpm_targets \
+  --design /absolute/study/voxcpm_targets/DESIGN.json \
+  --native-journal /absolute/study/voxcpm_targets/native \
+  --candidate /absolute/frozen-r35-candidate \
+  --probe /absolute/kit/source/input-probe \
+  --weights /absolute/native-encoder-weights \
+  --english-weights /absolute/english-encoder-weights \
+  --encoder-python /absolute/phoneme-runtime/bin/python \
+  --output /absolute/evaluations/voxcpm_targets
+```
+
+评分器每阶段只执行一次 English、native、固定 readout；运行时线程值在
+模型加载后与每次 forward 前后复核。每行原 NPY、native logits 与
+forward-returned 在质量判定前保存，合格行再组成 NPZ 并逐字节对照首返。
+started/returned 记录完整尝试和完成情况。原 native replay
+误差限值与严格 `margin > cut` 不变。缺任一观察器、编码器、返回、行或
+不一致的模型/阈值/设计/原始字节均拒绝。共同 ledger 以 G1、role、design、
+native plan 和组件为键；换输出目录或后续 registration 不能重试同一阶段。
+
+`ANONYMOUS.json`、原 `MANIFEST.json` 与 `SCORING_COMPLETED.json` 随
+`r35_binding` 进入 G2 证据。原 packet builder 保留十个 G1 文件和这三个
+评分文件，原 admission 再复核 source registration、四份观察器首返及
+候选相对标签，生成独立 snapshot。生产训练计划继续关闭，真实 G1 未通过
+时新入口在任何模型调用前拒绝。

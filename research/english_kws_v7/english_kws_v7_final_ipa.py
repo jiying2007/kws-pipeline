@@ -9,6 +9,8 @@ import json
 import math
 import re
 
+import r35_entry
+
 
 REGISTRY_SHA256 = "949cf70e9d2ff67de74258bda934eb9f1c404915b2fa9059b65e156b5d93a6dd"
 SCORER_SHA256 = "4c72baa1d293de5b673b9383fca46efa62fe742dacb8bbda4f8570fd827f7b7f"
@@ -57,16 +59,22 @@ def is_digest(value):
 
 
 def native_scorer(registration):
-    return registration.get("scorer_sha256") in (R13_SCORER_SHA256, R17_SCORER_SHA256)
+    return registration.get("scorer_sha256") in (R13_SCORER_SHA256, R17_SCORER_SHA256, r35_entry.R35_MODEL)
 
 
 def scorer_generation(scorer):
+    if scorer == r35_entry.R35_MODEL:
+        return "r35"
     require(scorer in (R13_SCORER_SHA256, R17_SCORER_SHA256), "FINAL_IPA_REGISTERED_SCORER")
     return "r17" if scorer == R17_SCORER_SHA256 else "r13"
 
 
 def scoring_generation(registration):
     protocol = registration.get("scoring_protocol_sha256")
+    if registration.get("scorer_sha256") == r35_entry.R35_MODEL:
+        require(protocol in r35_entry.ROUNDS and r35_entry.ROUNDS[protocol]["model_sha256"] == r35_entry.R35_MODEL,
+                "FINAL_IPA_REGISTERED_R35_ROUND")
+        return "r35"
     require(protocol in SCORING_ROUNDS
             and registration.get("scorer_sha256") == SCORING_ROUNDS[protocol][0],
             "FINAL_IPA_REGISTERED_SCORING_ROUND")
@@ -74,6 +82,8 @@ def scoring_generation(registration):
 
 
 def g1_files(registration):
+    if scoring_generation(registration) == "r35":
+        return r35_entry.FILES
     return R17_G1_FILES if scoring_generation(registration) == "r17" else R13_G1_FILES
 
 
@@ -123,6 +133,11 @@ def scoring_identity(registration):
 
 def r13_gate_shape(gate, registration):
     """Read an exact native G1 gate, preserving both old and R17 file contracts."""
+    if scoring_generation(registration) == "r35":
+        r35_entry.verdict(gate, "scorer_blind", r35_entry.ROUNDS[registration["scoring_protocol_sha256"]]["study_id"])
+        require(gate.get("r35_evidence", {}).get("score") == registration["g1_files"]["ANONYMOUS.json"],
+                "FINAL_IPA_R35_G1_SCORE_BINDING")
+        return
     files = registration["g1_files"]
     require("schema" not in gate and "evidence_sha256" not in gate
             and gate.get("anonymous_sha256") == files["ANONYMOUS.json"]
@@ -145,6 +160,9 @@ def r13_gate_shape(gate, registration):
 
 def verify_r13_score_binding(packet, registration):
     generation = scoring_generation(registration)
+    if generation == "r35":
+        import r35_g2
+        return r35_g2.verify_score_binding(packet, registration)
     binding = packet.get(score_binding_key(registration))
     fields = {
                 "schema", "source_protocol_sha256", "g1_admission_sha256", "anonymous_sha256",
@@ -170,6 +188,9 @@ def verify_r13_g1_files(blobs, gates, registration):
     protected-main ancestry checks. The R13 producer runs that unchanged entry.
     """
     generation = scoring_generation(registration)
+    if generation == "r35":
+        import r35_g2
+        return r35_g2.verify_g1_files(blobs, gates, registration)
     names = g1_files(registration)
     require(registration.get("protocol_sha256") == REGISTRY_SHA256
             and set(registration.get("g1_files", {})) == set(names)
