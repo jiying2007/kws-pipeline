@@ -18,6 +18,16 @@ negative projection with five causal memory taps, checked for both candidate
 IDs and contiguous or fragmented PCM feeds. This fixture uses invented
 weights and zero PCM; it does not establish parity for trained models.
 
+The [nonzero regression fixture](tests/nonzero_parity_v1/fixture.json) preserves
+the first PyTorch logits from a separately registered, program-generated PCM
+comparison, plus its exact untrained dense pack. The native event test recreates
+the PCM with the Python standard library and checks the full frontend, all four
+memory blocks, two candidate IDs, fragmented feeds and the 8,191/8,192-sample
+frame boundary. It also reuses the existing tone/event fixture. CI consumes the
+saved reference; it does not import NumPy/Torch, rerun PyTorch or train weights.
+The fixtures are not installed with the SDK and do not qualify trained models
+or SSC305 hardware.
+
 ## Build and install
 
 From the repository root, with a C11 GNU/Clang toolchain and CMake 3.16 or newer:

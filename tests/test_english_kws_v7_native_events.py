@@ -1,6 +1,7 @@
-"""Exercise native V7 events using three synthetic tones and untrained, analytic weights."""
+"""Exercise native V7 events and frame logits using public synthetic fixtures."""
 from array import array
 import ctypes as ct
+import json
 import math
 import os
 from pathlib import Path
@@ -75,6 +76,44 @@ def tone_pcm():
     return array("h", buf)
 
 
+def nonzero_pcm(generator, samples):
+    """Recreate the registered PCM16 bytes with the standard library only."""
+    if generator == "legacy-events":
+        return tone_pcm()
+    values = []
+    if generator == "mixed":
+        for n in range(6400):
+            first = 800. + 9000. * math.sin(2. * math.pi * 997. * n / 16000.)
+            other = (3000. * math.cos(2. * math.pi * 213.5 * n / 16000.)
+                     + 1500. * math.sin(2. * math.pi * 3901. * n / 16000.))
+            values.append(max(-32768, min(32767, round(first + other))))
+        for index, value in {0: -32768, 55: 32767, 56: -32768, 455: 32767,
+                             456: -32768, 511: 32767, 512: -32768, 6399: 32767}.items():
+            values[index] = value
+    elif generator == "chirp":
+        state = 20261205
+        for n in range(8192):
+            state = (1664525 * state + 1013904223) & 0xffffffff
+            noise = ((state >> 16) - 32768) / 32768.
+            phase = 2. * math.pi * (80. * n / 16000. + 7520. * n * n / (2. * 16000. * 8191.))
+            value = (-450. + 12000. * math.sin(phase) + 1500. * noise
+                     + 1200. * (-1. if n % 2 else 1.))
+            values.append(max(-32768, min(32767, round(value))))
+    else:
+        raise ValueError("unknown registered PCM generator")
+    return array("h", values[:samples])
+
+
+def collapsed_tokens(logits):
+    result, previous = [], None
+    for frame in logits:
+        token = max(range(4), key=frame.__getitem__)
+        if token != previous and token != 0:
+            result.append(token)
+        previous = token
+    return result
+
+
 class NativeEvents(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -102,6 +141,84 @@ class NativeEvents(unittest.TestCase):
         n.en_v7_kws_discontinuity.argtypes = [ct.c_void_p, ct.c_uint64]
         n.en_v7_kws_feed.argtypes = [ct.c_void_p, ct.c_void_p, ct.c_size_t, ct.c_uint64,
                                      FrameCallback, ct.c_void_p]
+
+    def test_nonzero_frontend_and_dense_memory_match_saved_pytorch(self):
+        # The reference is the preserved first PyTorch return, not a C-derived
+        # oracle. CI reads invented weights and uses no NumPy/Torch or audio corpus.
+        source = ROOT / "research/english_kws_v7/tests/nonzero_parity_v1"
+        raw = (source / "fixture.json").read_bytes()
+        self.assertEqual(parity.sha(raw), "69ac5f3ee369c3b316a6876cfbe29fb40cdb48ebf4698e6dc914c47945e57156")
+        fixture = json.loads(raw)
+        self.assertEqual(fixture["tolerance"], {"atol": 0.002, "rtol": 0.002})
+        pack = (source / "dense.kwv7").read_bytes()
+        self.assertEqual(len(pack), fixture["dense_pack"]["bytes"])
+        self.assertEqual(parity.sha(pack), fixture["dense_pack"]["sha256"])
+        legacy = analytic_pack()
+        self.assertEqual(parity.sha(legacy), fixture["legacy_pack_sha256"])
+        n = self.native
+        model = ct.create_string_buffer(n.en_v7_kws_model_bytes())
+        stream = ct.create_string_buffer(n.en_v7_kws_stream_bytes())
+        observed = []
+
+        @FrameCallback
+        def record(_user, logits, frame, sample, event):
+            e = event.contents
+            observed.append((frame, sample, tuple(logits[:4]), e.detected,
+                             e.keyword_id, e.available_after_sample))
+
+        prefixes = {}
+        for row in fixture["rows"]:
+            pcm = nonzero_pcm(row["generator"], row["samples"])
+            encoded = struct.pack(f"<{len(pcm)}h", *pcm)
+            self.assertEqual(len(encoded), row["pcm_bytes"])
+            self.assertEqual(parity.sha(encoded), row["pcm_sha256"])
+            expected = fixture["golden_logits"][row["golden"]][:row["frames"]]
+            self.assertEqual(row["frames"], 1 + (len(pcm) - 512) // 160)
+            self.assertEqual(parity.sha(struct.pack(f"<{4 * len(expected)}f",
+                                                   *(v for frame in expected for v in frame))),
+                             row["logits_f32le_sha256"])
+            self.assertEqual(collapsed_tokens(expected), row["tokens"])
+            for keyword in fixture["candidate_ids"]:
+                selected = pack if row["pack"] == "dense.kwv7" else legacy
+                self.assertEqual(n.en_v7_kws_model_load(model, selected, len(selected), keyword), 0)
+                whole = None
+                for chunks in [(len(pcm),), fixture["fragmented_feed"]]:
+                    with self.subTest(row=row["id"], keyword=keyword, chunks=chunks):
+                        self.assertEqual(n.en_v7_kws_stream_init(
+                            stream, model, fixture["decoder"]["max_gap_samples"],
+                            fixture["decoder"]["cooldown_samples"]), 0)
+                        observed.clear()
+                        offset, index = 0, 0
+                        while offset < len(pcm):
+                            count = min(chunks[index % len(chunks)], len(pcm) - offset)
+                            self.assertEqual(n.en_v7_kws_feed(stream, pcm.buffer_info()[0] + 2 * offset,
+                                                             count, offset, record, None), 0)
+                            offset += count
+                            index += 1
+                        self.assertEqual(len(observed), row["frames"])
+                        for frame, (actual, reference) in enumerate(zip(observed, expected)):
+                            event = frame in row["event_frames"]
+                            self.assertEqual((actual[0], actual[1], *actual[3:]),
+                                             (frame, 512 + 160 * frame, int(event),
+                                              keyword if event else 0, 512 + 160 * frame))
+                            for value, target in zip(actual[2], reference):
+                                self.assertTrue(math.isfinite(value))
+                                # Same asymmetric allclose condition as the parity CLI.
+                                self.assertLessEqual(abs(value - target), 0.002 + 0.002 * abs(target))
+                        self.assertEqual(collapsed_tokens([r[2] for r in observed]), row["tokens"])
+                        encoded_logits = struct.pack(f"<{4 * len(observed)}f",
+                                                     *(v for r in observed for v in r[2]))
+                        trace = (encoded_logits, [(r[0], r[1], *r[3:]) for r in observed])
+                        if whole is None:
+                            whole = trace
+                        else:
+                            self.assertEqual(trace, whole)
+                self.assertIsNotNone(whole, "no successful saved-reference trace")
+                if keyword == 1 and row["generator"] == "chirp":
+                    prefixes[row["samples"]] = whole
+        # The final sample completes one frame, without changing any earlier frame.
+        self.assertEqual(prefixes[8191][0], prefixes[8192][0][:-16])
+        self.assertEqual(prefixes[8191][1], prefixes[8192][1][:-1])
 
     def test_signed_input_projection_and_causal_memory_match_training_graph(self):
         # Exact binary fractions give an analytic oracle independent of the
