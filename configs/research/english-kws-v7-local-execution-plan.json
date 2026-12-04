@@ -1,0 +1,40 @@
+{
+  "schema": "kws-v7-local-execution-plan-v1",
+  "kind": "local-independent-v1",
+  "purpose": "research-metadata-only",
+  "study_id": "v7-local-execution-unregistered",
+  "study_spec_sha256": null,
+  "enabled": false,
+  "status": "WAITING_FOR_G3_AND_PERSISTENT_CLAIM",
+  "registration": null,
+  "pipeline": null,
+  "runtime": null,
+  "registry": null,
+  "release": null,
+  "budget": {
+    "optimizer_updates": 192,
+    "train_forwards": 384,
+    "development_forwards_max": 24,
+    "frozen_reload_forwards": 2,
+    "onnx_trace_forwards_max": 1,
+    "source_observer_or_encoder_calls": 0,
+    "parity_or_g5_forwards": 0,
+    "retries": 0
+  },
+  "policy": {
+    "train_groups": 6,
+    "development_groups": 2,
+    "unknown_is_background": false,
+    "train_only_normalization": true,
+    "development_after_freeze": true,
+    "shared_model_or_optimizer_state": false,
+    "candidate_snapshot_readonly": true,
+    "worker_network": false,
+    "full_packet_available_to_worker": false,
+    "other_candidate_available_to_worker": false,
+    "protected_g5_available_to_worker": false,
+    "parent_credentials_available_to_worker": false,
+    "product_promotion_allowed": false
+  },
+  "training_authority": false
+}

@@ -55228,6 +55228,311 @@
         }
       ],
       "execution_authority": "none; static metadata preparation, import-only dependency checks and synthetic subprocess/byte fixtures establish engineering readiness only. No source generation, model forward, real G1 pass, training or device qualification is claimed."
+    },
+    {
+      "id": "v7-portable-afe-callback-original-capture-20261204",
+      "date": "2026-12-04",
+      "base_commit": "1b4364b01f3ddda7d14d918caf425ed225b7c955",
+      "source_commit": "1b4364b01f3ddda7d14d918caf425ed225b7c955",
+      "base_tree": "38a8a23ca8130ba31c482eeae52fd53ee0b7970e",
+      "previous_manifest_sha256": "2360191fddd86469ad1d2a71a93c5ff6d21b5f6a8ba9369d646bc8607e6d83eb",
+      "workflow_source_changed": true,
+      "scope": "Separate portable V7 acquisition boundary, original PCM/callback/block journals, POSIX final-return wiring, independent process owner and read-only host assembly into the unchanged device reader.",
+      "rationale": "Bind actual continuous BSP recording intervals and synchronized source edges; preserve first failures and prevent idle time, short writes, discontinuities or mixed candidate/AFE bytes from becoming device evidence. Require independently observed child termination and the final API return after outcome flush/fsync/close; retain even readable COMPLETE outcomes when later I/O failed. Preserve frozen R40/source/score/model bytes and all G5/G6 numerical gates; document the independently authorized training environment requirement. Require a dedicated Linux subreaper and PID/start-time/pidfd ownership; clean and prove all owned processes terminated on normal exit, timeout and cancellation without signalling unrelated processes.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4939,
+            "sha256": "a1e7839d407408f48515a6c5867eb333b05dad904839461f0dd9e91c1c51044e",
+            "git_blob_sha1": "bf8825c2e98af2b8da1c47abaac746543a9cafbd"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 5122,
+            "sha256": "f9f924c5c42f49d7e022a590db602f67c52d0f5060b7dfa37953fbf29bde4f7a",
+            "git_blob_sha1": "d42d218bcd61d9fd414f7b4356397af5c9180be6"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/CMakeLists.txt",
+          "before": {
+            "path": "research/english_kws_v7/CMakeLists.txt",
+            "mode": "100644",
+            "bytes": 3074,
+            "sha256": "74ce7a01af20f1c510175f593dfb6f111b564f3ba31a0d89104ec17d619f1090",
+            "git_blob_sha1": "4c0e83a791c8a890a2924791d73d5a32e249a14b"
+          },
+          "after": {
+            "path": "research/english_kws_v7/CMakeLists.txt",
+            "mode": "100644",
+            "bytes": 3869,
+            "sha256": "e920b180bbc792c2db638bef40c9c0b8b757913de427fcd264fe9f5926e34081",
+            "git_blob_sha1": "5f47a36926e22411f41ecf179ee19eb428a90ffb"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/README.md",
+          "before": {
+            "path": "research/english_kws_v7/README.md",
+            "mode": "100644",
+            "bytes": 4881,
+            "sha256": "6b22c923b8b0b9f5a2fccee7ca73bedb488d11b083359e916ae50b4202aae237",
+            "git_blob_sha1": "9c46721572a177faad073e04daac705e51ecf272"
+          },
+          "after": {
+            "path": "research/english_kws_v7/README.md",
+            "mode": "100644",
+            "bytes": 5464,
+            "sha256": "64db36f9fba8416dcf75cd1d00cb086a6951b834e19b467b4153254f94289f90",
+            "git_blob_sha1": "22c959580948005610473be29f7c80819775f1b2"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/handoff/README.md",
+          "before": {
+            "path": "research/english_kws_v7/handoff/README.md",
+            "mode": "100644",
+            "bytes": 8975,
+            "sha256": "71ba617b307da626e5e48c2a15e8f544fed7c374d59e954131d6d4f7cdd7ea1d",
+            "git_blob_sha1": "908f4dd80ddc2003ab3ff0902037648d62ff8673"
+          },
+          "after": {
+            "path": "research/english_kws_v7/handoff/README.md",
+            "mode": "100644",
+            "bytes": 9568,
+            "sha256": "b973e447f3bd89e73834596688d804cc1edf50b12693518bcf6726b063652cb7",
+            "git_blob_sha1": "20c91dd89af543a963ae68975fdc0707c7f14e17"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/v7_capture.h",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/v7_capture.h",
+            "mode": "100644",
+            "bytes": 4674,
+            "sha256": "81c88b1674d72de0a783cf70262817b8a829971c775634bb649e15499290b6f8",
+            "git_blob_sha1": "9ec2a17622200aba7a78735cb37514ce86588971"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/v7_capture.c",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/v7_capture.c",
+            "mode": "100644",
+            "bytes": 14360,
+            "sha256": "207bcd59b39fc4afc2f2036d0b17333be6f79f4c38f52efa2a698b868ff8e677",
+            "git_blob_sha1": "0ad1ea5b08ae73e2072cb9db3a759bb2848d1d4c"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/assemble_device_capture.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/assemble_device_capture.py",
+            "mode": "100644",
+            "bytes": 25402,
+            "sha256": "a95fd253902b40a5292f9f9d5b2dfb79550a4993c3a2b74da522c9d53a1e8d9a",
+            "git_blob_sha1": "5bcb3b392900606a8f062aace8859e5097f76ec0"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/capture.md",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/capture.md",
+            "mode": "100644",
+            "bytes": 19708,
+            "sha256": "d898b20e621c19ecd2eb1c9a20df735e8ee52395449001ece6da869085788d5a",
+            "git_blob_sha1": "dd6f167ab656a7876fc4185925a3b8da78e2e575"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/examples/v7_capture_posix.h",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/examples/v7_capture_posix.h",
+            "mode": "100644",
+            "bytes": 2135,
+            "sha256": "70fcac35b4a166e670237a5ed159a776cd60cf61a3b203fd87ac21998dffc136",
+            "git_blob_sha1": "055f71add1f6fc2fb0428251ec9e8ca5e725e652"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/examples/v7_capture_posix.c",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/examples/v7_capture_posix.c",
+            "mode": "100644",
+            "bytes": 7483,
+            "sha256": "5f9d213938da7c48e8673715516c6583401e4cba11d2dd5804f96ec588a10ea3",
+            "git_blob_sha1": "7441774f3defb7ed9339bb72e65c0f2c2cfa3476"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/tests/capture_stub.c",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/tests/capture_stub.c",
+            "mode": "100644",
+            "bytes": 11710,
+            "sha256": "3351d5514179f10b37b018af143ff236bdd75d703abc0d64f80b0cf71ebf8279",
+            "git_blob_sha1": "4dbc5cf4f9f2a355193b5ce73d2260fa1a6818d8"
+          }
+        },
+        {
+          "path": "tests/test_english_kws_v7_capture.py",
+          "before": null,
+          "after": {
+            "path": "tests/test_english_kws_v7_capture.py",
+            "mode": "100644",
+            "bytes": 31644,
+            "sha256": "30a09e2daa2314df8bd75c9ac7290341ed69ad46df513bb52ec70f59ee371c4e",
+            "git_blob_sha1": "a3062db685fb2e5aa04347e60ddab06f948bcd4c"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/capture_process_owner.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/capture_process_owner.py",
+            "mode": "100644",
+            "bytes": 14049,
+            "sha256": "2e1cef923495877387f4364c53245f9f331973819dd6eea5cb7aafa334805bcf",
+            "git_blob_sha1": "2436a392381bc02d46c8bb1f553586ed0dfbf308"
+          }
+        }
+      ],
+      "execution_authority": "none; link-time runtime stubs, invented PCM/clocks and package compilation verify software contracts only. No real model/source/audio/board execution, trained parity, G5 pass, physical origin or shipping approval is claimed. Shared-quota training jobs remain prohibited."
+    },
+    {
+      "id": "v7-local-execution-foundations-disabled-20261204",
+      "date": "2026-12-04",
+      "base_commit": "1b4364b01f3ddda7d14d918caf425ed225b7c955",
+      "source_commit": "1b4364b01f3ddda7d14d918caf425ed225b7c955",
+      "base_tree": "38a8a23ca8130ba31c482eeae52fd53ee0b7970e",
+      "previous_manifest_sha256": "2360191fddd86469ad1d2a71a93c5ff6d21b5f6a8ba9369d646bc8607e6d83eb",
+      "workflow_source_changed": false,
+      "scope": "Add disabled typed local metadata, externally authenticated version-CAS contracts, durable first-return state-machine ledger and an explicitly local decoy-only namespace capability suite. No arbitrary worker or training execution entry.",
+      "rationale": "Preserve original GitHub guards and trainer mathematics while preparing separately named local identities and auditable once-only prerequisites; engineering fixtures do not grant G1/G2/G3/training or product qualification.",
+      "files": [
+        {
+          "path": "configs/research/english-kws-v7-local-execution-plan.json",
+          "before": null,
+          "after": {
+            "path": "configs/research/english-kws-v7-local-execution-plan.json",
+            "mode": "100644",
+            "bytes": 1209,
+            "sha256": "bce2ee74f66eda656a5873f4ce9ec3cea598642aa597ce35ff6b191246a09ada",
+            "git_blob_sha1": "6c420f2b67e4c5a2656e60596c76c9e2c58cd1e5"
+          }
+        },
+        {
+          "path": "configs/research/english-kws-v7-local-training-binding.json",
+          "before": null,
+          "after": {
+            "path": "configs/research/english-kws-v7-local-training-binding.json",
+            "mode": "100644",
+            "bytes": 306,
+            "sha256": "4d86016da7ed14feee2424bb3492e6b3f14ddd969fe2b199a9a4513665a526c1",
+            "git_blob_sha1": "0cc8f20ade815d341909d158f7227ad85fea8b96"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/README.md",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/README.md",
+            "mode": "100644",
+            "bytes": 11471,
+            "sha256": "505467041a6348a85d7608120e4defffe0781eed2ff0a2dde5f7c20c1b650e97",
+            "git_blob_sha1": "f7709817fa555c48cffb869565fc59e91295f57c"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/__init__.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/__init__.py",
+            "mode": "100644",
+            "bytes": 79,
+            "sha256": "a446dad202d2904c1dc6a6d87870b2907e888b5e743bf49e9865fefda317f47b",
+            "git_blob_sha1": "17cb9594813f596380ac00c44e8afa75890cefdb"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/claims.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/claims.py",
+            "mode": "100644",
+            "bytes": 15946,
+            "sha256": "29bbd6cc97878cd755a08a79f1e5527e358339f592fd00b51962c0412bf4841b",
+            "git_blob_sha1": "abea186c3a8a7e161bf4ba03c49245965e845729"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/fixture_worker.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/fixture_worker.py",
+            "mode": "100644",
+            "bytes": 3668,
+            "sha256": "3f8ab0990b75e4ef546d02b8ced4697efcaa1048d8ab90d8c347ae816755b0cb",
+            "git_blob_sha1": "5c97b5f6f594002143f26958a904f207775ad513"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/identity.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/identity.py",
+            "mode": "100644",
+            "bytes": 10458,
+            "sha256": "01665c1dcd50ea4c2d098b03f1e724641cf7b97af5fed34fda50d905f2ca9bed",
+            "git_blob_sha1": "e19dd9390ee412d8732917ea23dcf98c3d51a374"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/ledger.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/ledger.py",
+            "mode": "100644",
+            "bytes": 19796,
+            "sha256": "45efb66074a281c6448d40bcfb86f50c2dd68fc03bd77f9f512f5dda571444ef",
+            "git_blob_sha1": "f52db4d4280156790a1702c5d8746d8841ff1b8c"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/sandbox.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/sandbox.py",
+            "mode": "100644",
+            "bytes": 10270,
+            "sha256": "9a12103efd463546b868ddfbb1373f332898da962ef5300f6f044f2913913c65",
+            "git_blob_sha1": "fc3b70c05fdc2f010a2bb9f1d7c962ca5dd6a2eb"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/local_execution/test_foundations.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/local_execution/test_foundations.py",
+            "mode": "100644",
+            "bytes": 21137,
+            "sha256": "2c7d972368691560fda9a175c83a84be4262f759d3fef90fd167af990100a45d",
+            "git_blob_sha1": "4088d3489bb425bd9ade74773df3811834e53a40"
+          }
+        }
+      ],
+      "execution_authority": "none; new defaults remain disabled. Actual namespace fixtures use only newly created decoys; all source, model and training calls are zero. No GitHub workflow is added or activated."
     }
   ],
   "current_added_active_workflows": [
@@ -55402,9 +55707,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 4939,
-      "sha256": "a1e7839d407408f48515a6c5867eb333b05dad904839461f0dd9e91c1c51044e",
-      "git_blob_sha1": "bf8825c2e98af2b8da1c47abaac746543a9cafbd"
+      "bytes": 5122,
+      "sha256": "f9f924c5c42f49d7e022a590db602f67c52d0f5060b7dfa37953fbf29bde4f7a",
+      "git_blob_sha1": "d42d218bcd61d9fd414f7b4356397af5c9180be6"
     }
   ],
   "current_source_revision": {

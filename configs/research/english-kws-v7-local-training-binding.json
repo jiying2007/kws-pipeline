@@ -1,0 +1,11 @@
+{
+  "schema": "kws-v7-local-training-binding-v1",
+  "kind": "local-independent-v1",
+  "purpose": "research-metadata-only",
+  "enabled": false,
+  "training_plan_file_sha256": null,
+  "training_plan_canonical_sha256": null,
+  "registry": null,
+  "snapshots": {},
+  "private_retention_receipt_sha256": null
+}

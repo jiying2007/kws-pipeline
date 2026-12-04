@@ -31,6 +31,21 @@ target_compile_options(EnglishKwsV7 PRIVATE
     -fno-fast-math
 )
 
+# The BSP supplies the real AFE, clock and original-byte sinks. Acquisition
+# uses the unchanged runtime API and has no model or vendor-driver fallback.
+add_library(EnglishKwsV7Capture STATIC v7_capture.c)
+add_library(EnglishKwsV7::capture ALIAS EnglishKwsV7Capture)
+set_target_properties(EnglishKwsV7Capture PROPERTIES EXPORT_NAME capture)
+target_link_libraries(EnglishKwsV7Capture PUBLIC EnglishKwsV7)
+target_compile_options(EnglishKwsV7Capture PRIVATE -Wall -Wextra -Werror)
+
+if(UNIX)
+    add_library(v7_capture_posix_example OBJECT EXCLUDE_FROM_ALL
+        examples/v7_capture_posix.c)
+    target_link_libraries(v7_capture_posix_example PRIVATE EnglishKwsV7Capture)
+    target_compile_options(v7_capture_posix_example PRIVATE -Wall -Wextra -Werror)
+endif()
+
 add_executable(v7_c11_dump_logits v7_c11_dump_logits.c)
 target_link_libraries(v7_c11_dump_logits PRIVATE EnglishKwsV7)
 target_compile_options(v7_c11_dump_logits PRIVATE
@@ -63,10 +78,10 @@ foreach(directory IN ITEMS CMAKE_INSTALL_LIBDIR CMAKE_INSTALL_INCLUDEDIR)
     endif()
 endforeach()
 
-install(TARGETS EnglishKwsV7 EXPORT EnglishKwsV7Targets
+install(TARGETS EnglishKwsV7 EnglishKwsV7Capture EXPORT EnglishKwsV7Targets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(FILES v7_ctc.h v7_kws_stream.h v7_device_binding.h
+install(FILES v7_ctc.h v7_kws_stream.h v7_device_binding.h v7_capture.h
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 configure_package_config_file(
     cmake/EnglishKwsV7Config.cmake.in

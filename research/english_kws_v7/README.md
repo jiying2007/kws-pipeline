@@ -1,8 +1,8 @@
 # V7 C runtime SDK package
 
 This standalone CMake project packages the existing V7 research runtime as an
-installable static C11 library. It contains the runtime, three public headers,
-and a relocatable CMake package. It carries no model weights, frozen device
+installable static C11 library, with a separate portable acquisition library.
+It contains four public headers and a relocatable CMake package. It carries no model weights, frozen device
 binding record, calibration result, or release qualification.
 
 The candidate-specific model layout follows the training exporter. Building
@@ -36,20 +36,20 @@ From the repository root, with a C11 GNU/Clang toolchain and CMake 3.16 or newer
 cmake -S research/english_kws_v7 -B build/v7-sdk \
   -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX="$PWD/build/v7-sdk-install"
-cmake --build build/v7-sdk --target EnglishKwsV7 --parallel 2
+cmake --build build/v7-sdk --target EnglishKwsV7 EnglishKwsV7Capture --parallel 2
 cmake --install build/v7-sdk
 ```
 
-These commands build the library target and install the SDK files. The existing
+These commands build both library targets and install the SDK files. The existing
 dump executable and runtime tests remain build-tree targets; they are not
 installed or invoked by these commands. No model download, model load, audio
 processing, or training occurs during this package build.
 
 The install tree contains:
 
-- `lib/libEnglishKwsV7.a`;
+- `lib/libEnglishKwsV7.a` and `lib/libEnglishKwsV7Capture.a`;
 - `include/v7_ctc.h`, `include/v7_kws_stream.h`, and
-  `include/v7_device_binding.h`;
+  `include/v7_device_binding.h`, plus `include/v7_capture.h`;
 - `lib/cmake/EnglishKwsV7/EnglishKwsV7Config.cmake` and its exported target files.
 
 `GNUInstallDirs` may select a different library directory. Both library and
@@ -69,6 +69,13 @@ existing Unix math-library dependency. Applications can include
 `v7_device_binding.h`; its two header dependencies are installed beside it.
 Application device startup still requires the independently provisioned
 identity and binding record described in that header.
+
+The separate `EnglishKwsV7::capture` target links the same unchanged runtime.
+Its [portable acquisition contract](capture.md) accepts the BSP's real AFE PCM,
+capture intervals and synchronized clock, retains original callback/block/PCM
+records, and stops on short writes, clock regression or discontinuity. The
+POSIX example is an explicit build-tree target and is not a device driver.
+No actual SSC305 SDK or physical compatibility is established by this package.
 
 The consumer fixture below uses only the installed package. It reads the
 device startup function's address and queries the model/state storage sizes.

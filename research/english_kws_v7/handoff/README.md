@@ -6,6 +6,15 @@ The `kws-data/` directory is a complete disabled deployment overlay for a
 separate protected PR after this implementation reaches pipeline main. Merely
 installing that overlay does not deliver a local archive to Actions.
 
+The user's continuing execution constraint prohibits training jobs that consume
+shared quota. Do not start the existing training overlay because its code is
+present. Future training requires an independently authorized execution
+environment. The current trainer guard is bound to the original first public
+main GitHub Actions job; an alternative environment needs a prospective,
+separate identity and budget contract preserving all input, artifact and
+single-attempt checks. Fabricating GitHub environment variables to pass that
+guard is not an implementation of the independent environment.
+
 The user's final plan calls data admission **G3** and independent model training
 **G4**. Existing schema and status strings containing `G3` are retained for
 consumer compatibility; they do not redefine the user's stages.

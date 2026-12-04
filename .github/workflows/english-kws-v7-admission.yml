@@ -23,6 +23,7 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_custody.py
       - tests/test_english_kws_v7_native_events.py
       - tests/test_english_kws_v7_device_callbacks.py
+      - tests/test_english_kws_v7_capture.py
       - tools/runtime_soak_contract.py
       - training/verify_v7_pytorch_c11_parity.py
       - research/english_kws_v7/**
@@ -86,5 +87,7 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_native_events.py -v
           python3 -I -S -B tests/test_english_kws_v7_device_callbacks.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_device_callbacks.py -v
+          python3 -I -S -B tests/test_english_kws_v7_capture.py -v
+          python3 -I -S -B -OO tests/test_english_kws_v7_capture.py -v
           git diff --check
           test -z "$(git status --porcelain)"
