@@ -54366,6 +54366,124 @@
         }
       ],
       "execution_authority": "none; byte-retention repair only; actual B27 dual quality and engineering proof plus separately reviewed exact selection remain mandatory"
+    },
+    {
+      "id": "r35-formal-g1-source-retention-20261204",
+      "date": "2026-12-04",
+      "base_commit": "5a1052608425d39ff89a16a986424e08cb1bb0e1",
+      "source_commit": "ec9c34d28b6188ab278e2a1387627b070eb95dec",
+      "source_pr": 899,
+      "previous_manifest_sha256": "8df6fa3e86024422ad273c67411d92433e2953e7fc614920a3e044a0dc5d8820",
+      "workflow_source_changed": true,
+      "registration_changes_workflow_source": false,
+      "scope": "Register the seven reviewed prospective frozen-R35 G1 source changes and the exact current admission-contract workflow; retain the superseded workflow separately.",
+      "rationale": "PR 899 CI run 47268014022, python-contracts job 144823372448, rejected the stale 4127-byte active admission-contract pin after the 23 offline formal G1 fixture checks were integrated. Update only the current workflow identity and append exact before/after provenance for the already reviewed source changes. Preserve the 718 original retained files, 834 original provenance rows, all 225 earlier maintenance records, every other active-workflow pin and registered source group. This retention repair changes no implementation, test, verifier, workflow source, protocol, first-return evidence, numerical tolerance, gate outcome or execution authority.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4127,
+            "sha256": "761219f60fe3ce2bdc3444e3701fb1b12a3b6a6d5067babeb2c1bee4e2daceae",
+            "git_blob_sha1": "2d3d4445ccd8a40644def2311663d2daec1022cc"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4319,
+            "sha256": "6cae214b727ccf87ef65d732a9f5fcb41a9f9a4ce00fb1bf663e7d00d718946d",
+            "git_blob_sha1": "83b74a992a2221adaa2fe4033f1c293d85fe5163"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/common.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/common.py",
+            "mode": "100644",
+            "bytes": 19863,
+            "sha256": "c2f2477bee14d211954ea6a820d2e0bcde8370b5e2ec8a3016deb051bd32daa0",
+            "git_blob_sha1": "6cf2c562d53292c6b9ab93da99344ecb8fd21cc1"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/intake_g1.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/intake_g1.py",
+            "mode": "100644",
+            "bytes": 7316,
+            "sha256": "b30b2dc8e7167f19deed55df8a4205afb05755af58c3e78e7835a94927d4f22d",
+            "git_blob_sha1": "ea754aa3c3c850c4bfdd02996b1258aeb55a90e8"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/prepare.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/prepare.py",
+            "mode": "100644",
+            "bytes": 7587,
+            "sha256": "3ae5aa55f41ea4ccf7b9cd1b185e03124b9ce1f9b4ab6c0ac753b3843487cb80",
+            "git_blob_sha1": "4d202af091053f2fd7a05b6fa40ed35595ec8adf"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/run_stage.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/run_stage.py",
+            "mode": "100644",
+            "bytes": 12517,
+            "sha256": "9aa52a3fd9f5a0a7a0d1f8bae33ac7ca2114651272a1bf9906b14742aaff7512",
+            "git_blob_sha1": "39ff869680c2e9fbfa5098c66d8eb97b5b81b18c"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_formal/verify_g1.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_formal/verify_g1.py",
+            "mode": "100644",
+            "bytes": 26339,
+            "sha256": "06818faf6ed63f26db11baa883b2281623a5c4058c171d9a14e96e9fa51b7cba",
+            "git_blob_sha1": "0c318d13a565776c0ea48134a05e61b19d95ad3a"
+          }
+        },
+        {
+          "path": "tests/test_english_kws_v7_r35_formal.py",
+          "before": null,
+          "after": {
+            "path": "tests/test_english_kws_v7_r35_formal.py",
+            "mode": "100644",
+            "bytes": 20732,
+            "sha256": "f0253f5a1b5431ac1a22ecd81b17f38d8bd2ec468634a2edc0b5f3fe2637296e",
+            "git_blob_sha1": "f7ed0215ff91ae0c5a6840d5bff9c193dd0ea7fb"
+          }
+        }
+      ],
+      "preserved_original_files": [
+        {
+          "source_commit": "5a1052608425d39ff89a16a986424e08cb1bb0e1",
+          "original_path": ".github/workflows/english-kws-v7-admission.yml",
+          "original": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4127,
+            "sha256": "761219f60fe3ce2bdc3444e3701fb1b12a3b6a6d5067babeb2c1bee4e2daceae",
+            "git_blob_sha1": "2d3d4445ccd8a40644def2311663d2daec1022cc"
+          },
+          "archive": {
+            "path": "research/consolidation/archive/source-revisions/r35-formal-g1-20261204/english-kws-v7-admission.yml.txt",
+            "mode": "100644",
+            "bytes": 4127,
+            "sha256": "761219f60fe3ce2bdc3444e3701fb1b12a3b6a6d5067babeb2c1bee4e2daceae",
+            "git_blob_sha1": "2d3d4445ccd8a40644def2311663d2daec1022cc"
+          }
+        }
+      ],
+      "execution_authority": "none; public byte-retention repair only; the prospective study remains governed by its separately registered immutable protocol and actual first-attempt outcomes"
     }
   ],
   "current_added_active_workflows": [
@@ -54540,9 +54658,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 4127,
-      "sha256": "761219f60fe3ce2bdc3444e3701fb1b12a3b6a6d5067babeb2c1bee4e2daceae",
-      "git_blob_sha1": "2d3d4445ccd8a40644def2311663d2daec1022cc"
+      "bytes": 4319,
+      "sha256": "6cae214b727ccf87ef65d732a9f5fcb41a9f9a4ce00fb1bf663e7d00d718946d",
+      "git_blob_sha1": "83b74a992a2221adaa2fe4033f1c293d85fe5163"
     }
   ],
   "current_source_revision": {
