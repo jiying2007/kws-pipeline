@@ -153,6 +153,11 @@ def prepare(a):
         source_roles=dict(train=list(TRAIN),development=list(DEV)),research_references=list(RESEARCH),
         confirmation_references=list(CONFIRMATION),
         source_calls_at_preparation=0,training_authority=False)
+    if generation=="r35":
+        import r35_g2
+        draft.update(g2_code_pins=r35_g2.code_pins(),
+                     observer_launcher_sha256=bridge.sha(r35_g2.HERE/"r35_g2_observe.py"),
+                     scoring_runner_sha256=bridge.sha(r35_g2.HERE/"r35_g2_run.py"))
     bridge.write(a.output/"DRAFT_SOURCE_REGISTRATION.json",draft)
     print(json.dumps(dict(prepared=registered,new_source_calls=0,requires="genuine G1 intake and protected-main source registration"),indent=2))
 
@@ -168,6 +173,9 @@ def bind_entry(a):
                         g1_files=g1["g1_files"],thresholds_sha256=g1["thresholds_sha256"],
                         scoring_protocol_sha256=g1["scoring_protocol_sha256"])
     bridge.need(registration["generator_sha256"]==bridge.sha(bridge.__file__),"prepared generator changed")
+    if generation=="r35":
+        import r35_g2
+        r35_g2.validate_registration(registration)
     bridge.write(a.output,registration)
 
 
@@ -202,6 +210,10 @@ def bind_return(a):
                     and gate.get("planned_rows")==ipa.GATES[a.role] and gate.get("receipt_count")==4*ipa.GATES[a.role]
                     and all(gate.get(k)==v for k,v in ipa.scoring_identity(registration).items()),"computed original G2 gate")
         ipa.verify_gate_counts(gate);ipa.verify_r13_score_binding(gate,registration)
+        if generation=="r35":
+            import r35_g2
+            r35_g2.verify_anonymous({name:(a.gate.parent/name).read_bytes() for name in r35_g2.SCORING_FILES},
+                                    evidence,registration)
         existing=registration["completed_gates"].get(a.role)
         bridge.need(existing is None or existing==bridge.sha(a.gate),"cannot replace completed gate")
         registration["completed_gates"][a.role]=bridge.sha(a.gate)
@@ -214,7 +226,7 @@ def main():
     p=modes.add_parser("prepare")
     for name in ("kit","references","output"):p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--batch-prefix",required=True)
-    p.add_argument("--scorer-sha256",choices=(ipa.R13_SCORER_SHA256,ipa.R17_SCORER_SHA256),default=ipa.R13_SCORER_SHA256)
+    p.add_argument("--scorer-sha256",choices=(ipa.R13_SCORER_SHA256,ipa.R17_SCORER_SHA256,ipa.r35_entry.R35_MODEL),default=ipa.R13_SCORER_SHA256)
     p=modes.add_parser("bind-entry")
     for name in ("draft","entry","output"):p.add_argument("--"+name,type=Path,required=True)
     p=modes.add_parser("bind-return")

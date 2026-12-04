@@ -240,6 +240,15 @@ def build_admission(corpus, evidence, root, *, profile, plan, gates, open_roles=
             require({r["id"]:(r["pcm_sha256"],r["research_decision"]) for r in anonymous["rows"]}
                     == {r["id"]:(r["pcm_sha256"],r["acoustic_id"]) for r in evidence["rows"]},
                     "FINAL_IPA_R17_FORMAL_SCORE_JOIN")
+        elif ipa.scoring_generation(registration)=="r35":
+            import r35_g2
+            require(evidence["r35_binding"]["source_registration_sha256"] == plan["source_plan_sha256"],
+                    "R35_FORMAL_SOURCE_REGISTRATION_JOIN")
+            binding=ipa.verify_r13_score_binding(evidence,registration)
+            names={"ANONYMOUS.json":"anonymous_sha256", "MANIFEST.json":"source_manifest_sha256",
+                   "SCORING_COMPLETED.json":"completion_sha256"}
+            scored={name:read_member(root,"scoring/r35/"+name,binding[key]) for name,key in names.items()}
+            r35_g2.verify_anonymous(scored,evidence,registration)
     by_pcm = ipa.verify_formal(evidence, rows, registration)
     pins = registration["native_acquisition"]["formal96"]
     journal = {key: json.loads(read_member(root, path, pins[key]), object_pairs_hook=unique_pairs)

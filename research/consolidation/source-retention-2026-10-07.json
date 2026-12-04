@@ -54768,6 +54768,266 @@
         }
       ],
       "execution_authority": "none; preserves terminal studies and all source records; tests use an explicit subprocess fixture and make no model calls."
+    },
+    {
+      "id": "r35-g2-original-return-bridge-20261204",
+      "date": "2026-12-04",
+      "base_commit": "d7caac9dc8d935d96f4f8f1914d97636e1d28d1b",
+      "previous_manifest_sha256": "0e708eaef3acaee4c12595810a1f8229cfb5e9dc65aa123cd6df3e0c90056469",
+      "workflow_source_changed": true,
+      "scope": "Separate R35 G2 observer, dual-encoder/readout and packet admission interfaces; original frozen R37 execution and all scientific gates unchanged.",
+      "rationale": "Connect true ten-file G1 intake to the original 8/22/32/96 source protocol, preserve native manifest bytes and first returns, keep global OTHER unknown, and consume actual per-candidate silver results.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4508,
+            "sha256": "24f189b0b2fa494bcb7f961b7060d2017a617b0ffd7a75fb5bf0a777d229b475",
+            "git_blob_sha1": "922171e88c85f63f1b1c7bfe27ca1cd857fb0e4e"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 4688,
+            "sha256": "77be6dbe87426c5fcda948a77c994e25180c6040218a803e5a2fbf7e5dade280",
+            "git_blob_sha1": "358f05da706cea3b554b5205b0902838e7ce32b4"
+          }
+        },
+        {
+          "path": "README.md",
+          "before": {
+            "path": "README.md",
+            "mode": "100644",
+            "bytes": 20010,
+            "sha256": "617b8d36e17b2953129f423ac3402dadc4d8f2bab1f84775fd3c08f1a8634ffe",
+            "git_blob_sha1": "fd662af9e2e2775fb600487b1604d1c4251d8223"
+          },
+          "after": {
+            "path": "README.md",
+            "mode": "100644",
+            "bytes": 20355,
+            "sha256": "20a8b3322d9571288dc316a2be9fa6fd866eae842360ec633b3207a814337c15",
+            "git_blob_sha1": "9443cd3cf55d4692296ab6951333d8f35a7a13a2"
+          }
+        },
+        {
+          "path": "README.zh-CN.md",
+          "before": {
+            "path": "README.zh-CN.md",
+            "mode": "100644",
+            "bytes": 17616,
+            "sha256": "2096d4d9450911bd3ecef1c15ef552effd2186915cd51eab330d9a10c0ace6a8",
+            "git_blob_sha1": "096400e231c25593794adf5e51a0fb1a1d333e2a"
+          },
+          "after": {
+            "path": "README.zh-CN.md",
+            "mode": "100644",
+            "bytes": 17985,
+            "sha256": "b6e2d885fc3e9e2a79bff69afacd36a638a0dff8e884e893cc34cd4cf1e353dc",
+            "git_blob_sha1": "e775ff1bd0fac25accb7965f8398075e68f2e956"
+          }
+        },
+        {
+          "path": "automation/english_kws_dual_track_v7_admit.py",
+          "before": {
+            "path": "automation/english_kws_dual_track_v7_admit.py",
+            "mode": "100644",
+            "bytes": 31570,
+            "sha256": "a79723ae0878f5954ee744cbfb2af10c0b195edd292e69342894143c00885c7e",
+            "git_blob_sha1": "607d41c6c17b1723700a39b3df87a0244bca12f9"
+          },
+          "after": {
+            "path": "automation/english_kws_dual_track_v7_admit.py",
+            "mode": "100644",
+            "bytes": 31738,
+            "sha256": "e6446e477d200317c0b0763de6d14d87f91824926520b7a678dcf1d0488199a1",
+            "git_blob_sha1": "a840b4d86b821ce4cf3d039a1b5fd8b6ede06026"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/R35_ENTRY.md",
+          "before": {
+            "path": "research/english_kws_v7/R35_ENTRY.md",
+            "mode": "100644",
+            "bytes": 4760,
+            "sha256": "16fb39083f69fb1134843d960c48fc45bc84bcf46d3026388a1948f98ee71a06",
+            "git_blob_sha1": "93e6f60e35505ff3845d115e7b7a936384d35104"
+          },
+          "after": {
+            "path": "research/english_kws_v7/R35_ENTRY.md",
+            "mode": "100644",
+            "bytes": 8655,
+            "sha256": "bf1144aea13f3044146862b1a87acc0202613bd5065d59749b3bc2a8ebb944cb",
+            "git_blob_sha1": "20b619f89831419dbfdec9422186fb541e9c213f"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/english_kws_v7_final_ipa.py",
+          "before": {
+            "path": "research/english_kws_v7/english_kws_v7_final_ipa.py",
+            "mode": "100644",
+            "bytes": 31150,
+            "sha256": "ffcc68d223f9dba1dabe346ef3836ad0083e72f9c9feb6c79e0cd84376272735",
+            "git_blob_sha1": "4819a43f8077b748eebada763672141f8e04d94b"
+          },
+          "after": {
+            "path": "research/english_kws_v7/english_kws_v7_final_ipa.py",
+            "mode": "100644",
+            "bytes": 32151,
+            "sha256": "81008a3a6ab8c7329d9cf009a779b6dbd4d2aa69b5dc6dc62f0b058d852740ce",
+            "git_blob_sha1": "f05b99a0950f287e6827f38a65b40dc70f50042a"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/english_kws_v7_r13_bridge.py",
+          "before": {
+            "path": "research/english_kws_v7/english_kws_v7_r13_bridge.py",
+            "mode": "100644",
+            "bytes": 35598,
+            "sha256": "699095f120d8f26485ba5cccf717eeb9f7b7642d6064bc5fe549e8e6481179a4",
+            "git_blob_sha1": "9f782351d30fa8602ed13c5217fb942e7d24eed5"
+          },
+          "after": {
+            "path": "research/english_kws_v7/english_kws_v7_r13_bridge.py",
+            "mode": "100644",
+            "bytes": 36277,
+            "sha256": "da11da93888f82975f93716d147a1c495384b9ff1142b30f4eee9d0ac0cfb237",
+            "git_blob_sha1": "93e3c1d9e780e4324622248f2a23f190780b7f0d"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/english_kws_v7_voxcpm_packet.py",
+          "before": {
+            "path": "research/english_kws_v7/english_kws_v7_voxcpm_packet.py",
+            "mode": "100644",
+            "bytes": 12614,
+            "sha256": "eb2f8e87762d55547c42b08769306b3872950cc2810c595c3ea7d0b5b7f85482",
+            "git_blob_sha1": "3a6863992bff1cef7d9f9fb3b9062688aad979c8"
+          },
+          "after": {
+            "path": "research/english_kws_v7/english_kws_v7_voxcpm_packet.py",
+            "mode": "100644",
+            "bytes": 12839,
+            "sha256": "566456fd607347f573ac02db5c5cf956c2f82a0bde44d8dabccf088cbe176673",
+            "git_blob_sha1": "b3e5996ce37fead3b68a72c5fa25bc7068740cbf"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/english_kws_v7_voxcpm_prepare.py",
+          "before": {
+            "path": "research/english_kws_v7/english_kws_v7_voxcpm_prepare.py",
+            "mode": "100644",
+            "bytes": 15727,
+            "sha256": "cc880e79783b405b96cd7ba1acec10b3de9cc8df726852f143d8e5268db60073",
+            "git_blob_sha1": "6407b09bb02adcd87d18a4f7238fa2780a440a8c"
+          },
+          "after": {
+            "path": "research/english_kws_v7/english_kws_v7_voxcpm_prepare.py",
+            "mode": "100644",
+            "bytes": 16353,
+            "sha256": "138eb69052c6cddab45eaa7a9a848c0ae5ae6feaf3d3674d8503572638808770",
+            "git_blob_sha1": "f7715a5c279ae8ccc97b4f6743c737c44c244274"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/handoff/README.md",
+          "before": {
+            "path": "research/english_kws_v7/handoff/README.md",
+            "mode": "100644",
+            "bytes": 8954,
+            "sha256": "281ff7c085d8040bd28886c15f4ccae7d61c36ee45b6d95199c7a2e5e623798a",
+            "git_blob_sha1": "39fa23b54dafa00fbeadfcbf31086d00eff026dd"
+          },
+          "after": {
+            "path": "research/english_kws_v7/handoff/README.md",
+            "mode": "100644",
+            "bytes": 8975,
+            "sha256": "71ba617b307da626e5e48c2a15e8f544fed7c374d59e954131d6d4f7cdd7ea1d",
+            "git_blob_sha1": "908f4dd80ddc2003ab3ff0902037648d62ff8673"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_g2.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_g2.py",
+            "mode": "100644",
+            "bytes": 30654,
+            "sha256": "cb9f2cc73e95284829ecfc4d1ccfb811a3eaa821f8ae4cededc74ee5e48ead5d",
+            "git_blob_sha1": "6e21aa535200830db28e61c68cebf98c49376465"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_g2_observe.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_g2_observe.py",
+            "mode": "100644",
+            "bytes": 24739,
+            "sha256": "caf833dfeeba0190c2347269365f5d63d0718c9ac81ce1c7cd2dacc08fe68378",
+            "git_blob_sha1": "69aca340b6b9451b6a1b15be5a436bdbc623e674"
+          }
+        },
+        {
+          "path": "research/english_kws_v7/r35_g2_run.py",
+          "before": null,
+          "after": {
+            "path": "research/english_kws_v7/r35_g2_run.py",
+            "mode": "100644",
+            "bytes": 14815,
+            "sha256": "b014f9aa576ffb1b48dc03292e374bedf53a5d380e4cb654d3e02f47a5aaa4db",
+            "git_blob_sha1": "51d6cb015ab3f65e7de71022119abc99f60b8a3a"
+          }
+        },
+        {
+          "path": "tests/test_english_kws_dual_track_v7_silver.py",
+          "before": {
+            "path": "tests/test_english_kws_dual_track_v7_silver.py",
+            "mode": "100644",
+            "bytes": 69349,
+            "sha256": "537cfe8080280320cbc2f7874a2c8aea39f146fbda24a665fc0932aede76ccfa",
+            "git_blob_sha1": "93fd62a582fdeec198ae048d233dd137356f1f2f"
+          },
+          "after": {
+            "path": "tests/test_english_kws_dual_track_v7_silver.py",
+            "mode": "100644",
+            "bytes": 69396,
+            "sha256": "c3590edb2e60725710e8ec8869928a050b464c9006fd10acb746da555245da0a",
+            "git_blob_sha1": "e997747bb4ebb56c560464e037d68dd7c55daf75"
+          }
+        },
+        {
+          "path": "tests/test_english_kws_v7_r35_g2.py",
+          "before": null,
+          "after": {
+            "path": "tests/test_english_kws_v7_r35_g2.py",
+            "mode": "100644",
+            "bytes": 27893,
+            "sha256": "0b0e07d03a368998802a6077ad090ce09639f2f624df3999bc7abb7c01897741",
+            "git_blob_sha1": "79d96d9fb05f41bf0cfcc1485fe9f921022fe117"
+          }
+        },
+        {
+          "path": "training/english_kws_dual_track_v7_silver.py",
+          "before": {
+            "path": "training/english_kws_dual_track_v7_silver.py",
+            "mode": "100644",
+            "bytes": 22704,
+            "sha256": "94ef8422a5064b4acf43486dc3989edb2c2db36a01326a4708b4940656422416",
+            "git_blob_sha1": "d3852979637bd5ca3f3b548e8bb30d89c60a19eb"
+          },
+          "after": {
+            "path": "training/english_kws_dual_track_v7_silver.py",
+            "mode": "100644",
+            "bytes": 23360,
+            "sha256": "0139ac513be0f62bf6afeda7bad04d29d98ef6092dc5d5fac5f2c8c2eca52ffd",
+            "git_blob_sha1": "9ef34339fe3fbf3bacc58132c610f9ddaa35e9b5"
+          }
+        }
+      ],
+      "execution_authority": "none; constructed metadata and zero-vector tests only; R37 terminal failures stay closed; no real G2, source, model, optimizer or device call is authorized by this maintenance record."
     }
   ],
   "current_added_active_workflows": [
@@ -54942,9 +55202,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 4508,
-      "sha256": "24f189b0b2fa494bcb7f961b7060d2017a617b0ffd7a75fb5bf0a777d229b475",
-      "git_blob_sha1": "922171e88c85f63f1b1c7bfe27ca1cd857fb0e4e"
+      "bytes": 4688,
+      "sha256": "77be6dbe87426c5fcda948a77c994e25180c6040218a803e5a2fbf7e5dade280",
+      "git_blob_sha1": "358f05da706cea3b554b5205b0902838e7ce32b4"
     }
   ],
   "current_source_revision": {

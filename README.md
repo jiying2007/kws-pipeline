@@ -1,6 +1,6 @@
 # kws-pipeline
 
-> **2026-11-19 English V5.0 active target:** only [Hey Mero](docs/ENGLISH_V5_MERO_ONLY.md), American /heɪ ˈmɛroʊ/. The earlier bilingual English research lines below are historical evidence, not the current English keyword/SDK. Existing two-word streaming binaries are NOT the V5 model.
+> **2026-12-04 current English V7 research:** independent **Hey Mero** /heɪ ˈmɛroʊ/ and **Hey Vosen** /heɪ ˈvoʊsən/ candidates follow the [dual-candidate training plan](configs/research/english-kws-dual-track-v7-training-plan.json) and [final-plan G3/G4 handoff](research/english_kws_v7/handoff/README.md). The [R35 G1/G2 entry](research/english_kws_v7/R35_ENTRY.md) preserves the fixed scoring gates and native returns. R37 stopped before formal G1 admission; genuine G2 evidence, trained V7 models and physical-device acceptance remain uncompleted. The V5 Mero-only statement and earlier results below are historical records.
 
 
 > **Current work: KWS technical research only.** Use

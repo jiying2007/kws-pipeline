@@ -80,6 +80,10 @@ def build(a):
     if ipa.scoring_generation(g1)=="r17":
         score_path=a.output/"scoring/r17";score_path.mkdir(parents=True)
         for name in ipa.R17_SCORING_FILES:shutil.copyfile(formal/name,score_path/name)
+    elif ipa.scoring_generation(g1)=="r35":
+        import r35_g2
+        score_path=a.output/"scoring/r35";score_path.mkdir(parents=True)
+        for name in r35_g2.SCORING_FILES:shutil.copyfile(formal/name,score_path/name)
     for role,path in [("scorer_blind",a.entry/"GATE.json"),*zip(bridge.PRIOR["formal96"],a.prior_gate,strict=True)]:
         shutil.copyfile(path,a.output/"gates"/(role+".json"))
     shutil.copyfile(formal/"FINAL_IPA_EVIDENCE.json",a.output/"FINAL_IPA_EVIDENCE.json")

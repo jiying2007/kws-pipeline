@@ -51,7 +51,7 @@ trees are accepted:
 | Input path | Preserved content |
 |---|---|
 | `SOURCE_REGISTRATION.json` | Actual protected-main source registration |
-| `entry/` | Real intake ENTRY and seven original G1 custody files |
+| `entry/` | Real intake ENTRY and its generation-specific original G1 files (R35: ten) |
 | `evaluations/` | Original 8/22/32 gates and formal96 evidence/design/native bindings |
 | `native/formal96/` | Native PLAN/SEALED, all first returns, references, input IDs and tokenizer |
 | `stage/` | Original four observation sets and formal96 anonymous WAV bytes |

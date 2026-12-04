@@ -1,6 +1,6 @@
 # kws-pipeline
 
-> **2026-11-19 英文 V5.0 唯一唤醒词：**[Hey Mero](docs/ENGLISH_V5_MERO_ONLY.md)，美式 /heɪ ˈmɛroʊ/。以下旧英文双词实验仅为历史证据；旧二词推理库并非 V5.0 新模型。
+> **2026-12-04 当前英文 V7 研究：** **Hey Mero** /heɪ ˈmɛroʊ/ 与 **Hey Vosen** /heɪ ˈvoʊsən/ 两个候选独立执行，见[双候选训练计划](configs/research/english-kws-dual-track-v7-training-plan.json)和[最终计划 G3/G4 交接](research/english_kws_v7/handoff/README.md)。[R35 G1/G2 入口](research/english_kws_v7/R35_ENTRY.md)保留固定评分门槛和原生首返。R37 已在正式 G1 准入前停止；真实 G2 证据、训练后的 V7 模型及物理设备验收仍未完成。V5 Mero-only 声明及下文旧实验按历史记录保留。
 
 
 > **当前只有 KWS 技术研究任务。** 真实效果由两条完整中文唤醒词、

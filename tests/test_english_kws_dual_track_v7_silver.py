@@ -626,7 +626,7 @@ class V7AdmissionTests(unittest.TestCase):
         self.r13_fixture()
         self.packet_entry_and_reviewed_release(r13=True)
 
-    def packet_entry_and_reviewed_release(self, r13=False):
+    def packet_entry_and_reviewed_release(self, r13=False, expected_snapshot_rows=96):
         from contextlib import redirect_stdout
         from shutil import copytree
         with tempfile.TemporaryDirectory() as temp:
@@ -723,7 +723,7 @@ class V7AdmissionTests(unittest.TestCase):
             self.assertEqual(v7trainer.guard(train_plan, env, event)["run_id"], 200)
             for candidate in v7.CANDIDATES:
                 manifest, _ = v7trainer.verify_training_snapshot(root / "snapshots" / candidate, candidate, train_plan)
-                self.assertEqual(len(manifest["rows"]), 96)
+                self.assertEqual(len(manifest["rows"]), expected_snapshot_rows)
             release["snapshots"]["MERO"] = release["snapshots"]["VOSEN"]
             with self.assertRaisesRegex(ValueError, "REGISTERED_SOURCE_PACKET_AND_SNAPSHOT"):
                 v7trainer.verify_training_snapshot(root / "snapshots" / "MERO", "MERO", train_plan)
