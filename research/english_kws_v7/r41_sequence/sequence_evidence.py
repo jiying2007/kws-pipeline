@@ -41,8 +41,8 @@ def _validate_logits(logits, blank_id):
 
 
 def _validate_labels(labels, vocab_size, blank_id):
-    if not isinstance(labels, (list, tuple)) or not labels:
-        raise ValueError("R41_NONEMPTY_LABEL_SEQUENCE_REQUIRED")
+    if not isinstance(labels, (list, tuple)):
+        raise ValueError("R41_LABEL_SEQUENCE_REQUIRED")
     result = []
     for label in labels:
         if type(label) is not int or not 0 <= label < vocab_size or label == blank_id:
@@ -62,8 +62,8 @@ def _log_softmax(rows):
 
 def minimum_ctc_frames(labels):
     """Minimum frames needed to emit labels after CTC collapse."""
-    if not isinstance(labels, (list, tuple)) or not labels:
-        raise ValueError("R41_NONEMPTY_LABEL_SEQUENCE_REQUIRED")
+    if not isinstance(labels, (list, tuple)):
+        raise ValueError("R41_LABEL_SEQUENCE_REQUIRED")
     if any(type(label) is not int for label in labels):
         raise ValueError("R41_LABEL_ID")
     repeats = sum(1 for left, right in zip(labels, labels[1:]) if left == right)
@@ -72,6 +72,8 @@ def minimum_ctc_frames(labels):
 
 def _ctc_log_probability_from_log_probs(log_probs, labels, blank_id):
     frame_count = len(log_probs)
+    if not labels:
+        return sum(row[blank_id] for row in log_probs)
     if frame_count < minimum_ctc_frames(labels):
         return float("-inf")
     extended = [blank_id]
@@ -128,6 +130,13 @@ def ctc_alignment_summary(logits, labels, blank_id):
     rows, frame_count, vocab_size = _validate_logits(logits, blank_id)
     labels = _validate_labels(labels, vocab_size, blank_id)
     log_probs = _log_softmax(rows)
+    if not labels:
+        return {
+            "reachable": True,
+            "log_probability": sum(row[blank_id] for row in log_probs),
+            "tokens": [],
+            "frame_count": frame_count,
+        }
     if frame_count < minimum_ctc_frames(labels):
         return {
             "reachable": False,
