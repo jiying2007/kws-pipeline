@@ -102,6 +102,14 @@ class R41SequenceEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence["training_authority"], False)
         self.assertEqual(evidence["groups"]["UNREACHABLE"]["zero_probability_variants"], 1)
 
+    def test_sequence_evidence_accepts_empty_blank_only_variant(self):
+        evidence = r41.sequence_evidence(self.logits, {"EMPTY": [[]]}, 0)
+        expected = sum(row[0] for row in r41._log_softmax(self.logits))
+        group = evidence["groups"]["EMPTY"]
+        self.assertEqual(group["sequence_lengths"], [0])
+        self.assertEqual(group["minimum_frames"], [0])
+        self.assertAlmostEqual(group["logmeanexp"], expected, places=12)
+
     def test_equal_length_pairwise_contrast(self):
         evidence = r41.sequence_evidence(
             self.logits,
