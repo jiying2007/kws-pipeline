@@ -49,6 +49,17 @@ class R41SequenceEvidenceTests(unittest.TestCase):
         self.assertEqual(r41.ctc_log_probability(self.logits[:2], [1, 1], 0),
                          float("-inf"))
 
+    def test_empty_sequence_is_the_blank_only_path(self):
+        log_probs = r41._log_softmax(self.logits)
+        expected = sum(row[0] for row in log_probs)
+        self.assertEqual(r41.minimum_ctc_frames([]), 0)
+        self.assertAlmostEqual(r41.ctc_log_probability(self.logits, [], 0),
+                               expected, places=12)
+        alignment = r41.ctc_alignment_summary(self.logits, [], 0)
+        self.assertTrue(alignment["reachable"])
+        self.assertEqual(alignment["tokens"], [])
+        self.assertAlmostEqual(alignment["log_probability"], expected, places=12)
+
     def test_alignment_is_monotonic_and_complete(self):
         result = r41.ctc_alignment_summary(self.logits, [1, 2], 0)
         self.assertTrue(result["reachable"])
