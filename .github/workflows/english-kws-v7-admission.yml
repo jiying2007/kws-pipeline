@@ -17,6 +17,7 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_r13_bridge.py
       - tests/test_english_kws_v7_r35_formal.py
       - tests/test_english_kws_v7_r40_formal.py
+      - tests/test_english_kws_v7_r41_sequence.py
       - tests/fixtures/r35-original-observer-contract.json
       - tests/test_english_kws_v7_r35_entry.py
       - tests/test_english_kws_v7_r35_g2.py
@@ -57,6 +58,7 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_r13_bridge.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_formal.py -v
           python3 -I -S -B tests/test_english_kws_v7_r40_formal.py -v
+          python3 -I -S -B tests/test_english_kws_v7_r41_sequence.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_g2.py -v
           python3 -I -S -B tests/test_english_kws_v7_custody.py -v
@@ -77,6 +79,8 @@ jobs:
           python3 -I -S -B -OO tests/test_english_kws_v7_r13_bridge.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_formal.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r40_formal.py -v
+          python3 -I -S -B -O tests/test_english_kws_v7_r41_sequence.py -v
+          python3 -I -S -B -OO tests/test_english_kws_v7_r41_sequence.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_g2.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_custody.py -v
