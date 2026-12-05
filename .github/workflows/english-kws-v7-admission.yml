@@ -116,7 +116,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned numerical test dependencies
-        run: python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+        run: |
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
       - name: Verify constructed sequence mathematics and development boundaries
         run: |
           python3 -I -B tests/test_english_kws_v7_ordered_posterior.py -v

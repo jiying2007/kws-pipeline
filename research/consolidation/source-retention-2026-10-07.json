@@ -55257,6 +55257,35 @@
         }
       ],
       "execution_authority": "No new TTS, ASR, encoder or product training; numeric CI uses invented small posterior arrays only. Actual opened-development fitting has a separate sealed private plan."
+    },
+    {
+      "id": "ordered-numeric-workflow-yaml-command-scalar-20261205",
+      "date": "2026-12-05",
+      "base_commit": "e30c36baae40f00fe1eb2ed0fd032aad43e95827",
+      "previous_manifest_sha256": "1196320814478a859768f9545c24787b12233161ed0f3d60a975e85f2a2c7cd4",
+      "workflow_source_changed": true,
+      "scope": "Quote the numeric dependency install command as a YAML block scalar.",
+      "rationale": "The colon followed by whitespace in --only-binary=:all: was parsed as YAML syntax; preserve the exact shell command and all checks while making the workflow valid.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 6721,
+            "sha256": "ee79b3d608d04c0b3dc1b0f809f3172f4c0cc2fa9fbf7ff8817052a349f901a3",
+            "git_blob_sha1": "779f11c2c141fb7e82f71dad4581038f1ad0db3e"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 6733,
+            "sha256": "657896ec11c5ea9ef840d533440041aac696d9f7df49117431beed952370f07f",
+            "git_blob_sha1": "e175bce495786cdb83e2ca773b0787093c5e34f5"
+          }
+        }
+      ],
+      "execution_authority": "Workflow syntax repair only; no change to frozen experiment source, model, thresholds or results."
     }
   ],
   "current_added_active_workflows": [
@@ -55431,9 +55460,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 6721,
-      "sha256": "ee79b3d608d04c0b3dc1b0f809f3172f4c0cc2fa9fbf7ff8817052a349f901a3",
-      "git_blob_sha1": "779f11c2c141fb7e82f71dad4581038f1ad0db3e"
+      "bytes": 6733,
+      "sha256": "657896ec11c5ea9ef840d533440041aac696d9f7df49117431beed952370f07f",
+      "git_blob_sha1": "e175bce495786cdb83e2ca773b0787093c5e34f5"
     }
   ],
   "current_source_revision": {
