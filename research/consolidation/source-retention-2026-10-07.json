@@ -55286,6 +55286,35 @@
         }
       ],
       "execution_authority": "Workflow syntax repair only; no change to frozen experiment source, model, thresholds or results."
+    },
+    {
+      "id": "ordered-optimization-audit-numeric-contracts-20261205",
+      "date": "2026-12-05",
+      "base_commit": "8a9741f6454cd5bb0aa8cd0d36e873ce2d3fdf3d",
+      "previous_manifest_sha256": "136e2273480cb777238fd1d058c895b5b8500eab9e91194810142f3af64f7756",
+      "workflow_source_changed": true,
+      "scope": "Add constructed warm-start optimization audit and process orchestration tests to the existing V7 numeric CI job.",
+      "rationale": "Bind normal and stripped-interpreter tests for exact initial and terminal returns, fixed optimization budgets, and the all-nine-before-evaluation barrier. Frozen audit source is copied exactly; CI does not read private snapshots or fit actual data.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 6733,
+            "sha256": "657896ec11c5ea9ef840d533440041aac696d9f7df49117431beed952370f07f",
+            "git_blob_sha1": "e175bce495786cdb83e2ca773b0787093c5e34f5"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 7174,
+            "sha256": "6b9e86e0bfa8098b4b5bf986029e8207563cff5821b267719389990593e2b12d",
+            "git_blob_sha1": "49c3e278f59ec5d060ce6645006f733ece9a6186"
+          }
+        }
+      ],
+      "execution_authority": "Constructed numeric and process fixtures only; no new TTS, ASR, encoder or product training. Actual optimization audit execution is governed by its separate sealed private plan."
     }
   ],
   "current_added_active_workflows": [
@@ -55460,9 +55489,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 6733,
-      "sha256": "657896ec11c5ea9ef840d533440041aac696d9f7df49117431beed952370f07f",
-      "git_blob_sha1": "e175bce495786cdb83e2ca773b0787093c5e34f5"
+      "bytes": 7174,
+      "sha256": "6b9e86e0bfa8098b4b5bf986029e8207563cff5821b267719389990593e2b12d",
+      "git_blob_sha1": "49c3e278f59ec5d060ce6645006f733ece9a6186"
     }
   ],
   "current_source_revision": {
