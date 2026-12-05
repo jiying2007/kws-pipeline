@@ -21,6 +21,8 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_paired_source.py
       - tests/test_english_kws_v7_ordered_posterior.py
       - tests/test_english_kws_v7_ordered_development.py
+      - tests/test_english_kws_v7_optimization_audit.py
+      - tests/test_english_kws_v7_optimization_orchestrator.py
       - tests/fixtures/r35-original-observer-contract.json
       - tests/test_english_kws_v7_r35_entry.py
       - tests/test_english_kws_v7_r35_g2.py
@@ -124,5 +126,9 @@ jobs:
           python3 -I -B -OO tests/test_english_kws_v7_ordered_posterior.py -v
           python3 -I -B tests/test_english_kws_v7_ordered_development.py -v
           python3 -I -B -OO tests/test_english_kws_v7_ordered_development.py -v
+          python3 -I -B tests/test_english_kws_v7_optimization_audit.py -v
+          python3 -I -B -OO tests/test_english_kws_v7_optimization_audit.py -v
+          python3 -I -B tests/test_english_kws_v7_optimization_orchestrator.py -v
+          python3 -I -B -OO tests/test_english_kws_v7_optimization_orchestrator.py -v
           git diff --check
           test -z "$(git status --porcelain)"

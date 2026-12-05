@@ -57,3 +57,20 @@ python3 -I -B -OO tests/test_english_kws_v7_ordered_posterior.py -q
 ```
 
 运行依赖 NumPy、SciPy；不能使用禁用 site-packages 的 `-S`。实际验证环境为 NumPy 2.3.5、SciPy 1.17.0。
+
+## 独立优化完成审计
+
+`optimization_audit.py` 和 `run_optimization_audit.py` 实现另行封存的优化审计，用于区分原预算不足与其他模型问题。审计是 **9 次新的 warm-start 拟合**：分别从原 9 个保存模型的精确权重开始，清空 L-BFGS 历史；不声称恢复了原优化器状态。原始模型、首次返回、训练权重与输入合约均绑定到源文件哈希和原始 `RETURNED.json`。
+
+目标函数、训练行、划分、样本权重、零均值约束、`l2=0.001` 和接受规则沿用原封存定义。每次新拟合固定 `maxiter=1000`、`maxfun=1500`，最多 1500 次实际目标函数调用（包含首次 warm-start 核验）；`maxcor=10`、`maxls=20`、`ftol=2.220446049250313e-9`、`gtol=1e-5`。`stationary` 仅表示最终梯度无穷范数不超过 `1e-5`，与优化器成功标志、`ftol` 停止或正常预算耗尽分别报告。数值失败或 ABNORMAL 返回 `model=None`，不重试。
+
+worker 只记录训练目标与梯度的原始调用、接受迭代和最终返回，不预测留出行。orchestrator 按固定队列安排最多 3 个单线程 worker；全部 9 次正常返回后才一次性评估最终模型，再进行独立进程冷回放。技术失败停止整个队列；科学指标不改变调度，不选择中间模型或调整阈值。减少训练目标或达到驻点均不能单独证明跨声源泛化、完整发音、错误拒绝或产品资格。本节仅定义程序和执行边界，不报告实验结果。
+
+以下测试只使用构造数组、优化器返回和进程替身，不读取真实快照或执行实际数据拟合：
+
+```bash
+python3 -I -B tests/test_english_kws_v7_optimization_audit.py -v
+python3 -I -B -OO tests/test_english_kws_v7_optimization_audit.py -v
+python3 -I -B tests/test_english_kws_v7_optimization_orchestrator.py -v
+python3 -I -B -OO tests/test_english_kws_v7_optimization_orchestrator.py -v
+```
