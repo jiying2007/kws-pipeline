@@ -92,6 +92,17 @@ storage-size check does not measure recognition quality or board behavior.
 
 The R25 research observer compares English pronunciations on a host CPU with a separately supplied encoder and frozen readout. [Usage and numerical smoke tests](pronunciation_observer/README.md)
 
+## Ordered pronunciation research
+
+The [sequence evidence primitives](r41_sequence/README.zh-CN.md) retain complete
+CTC sequence evidence and distinguish conditional alignment from proof of
+pronunciation. [Paired source requests](paired_source/README.zh-CN.md) enforce
+one declared native token intervention with shared source settings. The
+[ordered posterior development classifier](ordered_posterior/README.zh-CN.md)
+learns from complete archived phoneme-posterior sequences, with whole-person
+and joint source/person holdouts. Its host observer dependency and development
+weights do not replace the deployable V7 KWS model or grant G1 admission.
+
 ## Prospective R35 entry
 
 [R35 entry verification and interpreter preflight](R35_ENTRY.md) reads the exact
