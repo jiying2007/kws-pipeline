@@ -18,6 +18,9 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_r35_formal.py
       - tests/test_english_kws_v7_r40_formal.py
       - tests/test_english_kws_v7_r41_sequence.py
+      - tests/test_english_kws_v7_paired_source.py
+      - tests/test_english_kws_v7_ordered_posterior.py
+      - tests/test_english_kws_v7_ordered_development.py
       - tests/fixtures/r35-original-observer-contract.json
       - tests/test_english_kws_v7_r35_entry.py
       - tests/test_english_kws_v7_r35_g2.py
@@ -59,6 +62,7 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_r35_formal.py -v
           python3 -I -S -B tests/test_english_kws_v7_r40_formal.py -v
           python3 -I -S -B tests/test_english_kws_v7_r41_sequence.py -v
+          python3 -I -S -B tests/test_english_kws_v7_paired_source.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_g2.py -v
           python3 -I -S -B tests/test_english_kws_v7_custody.py -v
@@ -81,6 +85,7 @@ jobs:
           python3 -I -S -B -OO tests/test_english_kws_v7_r40_formal.py -v
           python3 -I -S -B -O tests/test_english_kws_v7_r41_sequence.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r41_sequence.py -v
+          python3 -I -S -B -OO tests/test_english_kws_v7_paired_source.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_g2.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_custody.py -v
@@ -90,5 +95,33 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_native_events.py -v
           python3 -I -S -B tests/test_english_kws_v7_device_callbacks.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_device_callbacks.py -v
+          git diff --check
+          test -z "$(git status --porcelain)"
+  sequence-numeric-contracts:
+    if: github.repository == 'jiying2007/kws-pipeline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical test dependencies
+        run: python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+      - name: Verify constructed sequence mathematics and development boundaries
+        run: |
+          python3 -I -B tests/test_english_kws_v7_ordered_posterior.py -v
+          python3 -I -B -OO tests/test_english_kws_v7_ordered_posterior.py -v
+          python3 -I -B tests/test_english_kws_v7_ordered_development.py -v
+          python3 -I -B -OO tests/test_english_kws_v7_ordered_development.py -v
           git diff --check
           test -z "$(git status --porcelain)"

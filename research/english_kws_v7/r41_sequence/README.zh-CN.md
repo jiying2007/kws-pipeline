@@ -1,6 +1,8 @@
 # KWS V7 R41：有序序列证据与完整性特征
 
-状态：**工程原语与研究设计已准备；尚未注册新 CAL/BLIND，尚未执行模型调用或训练。**
+状态：**本目录提供 CTC 数值证据原语；新的正式 CAL/BLIND 尚未注册。**
+
+实际请求的受控配对见 [paired_source](../paired_source/README.zh-CN.md)，完整帧序列的独立开发分类器见 [ordered_posterior](../ordered_posterior/README.zh-CN.md)。开发拟合和已打开数据回放有单独封存的执行记录，不能充作新的正式 G1 验收。
 
 ## 1. 为什么需要 R41
 
@@ -19,7 +21,7 @@ CTC 来自 R35 所用的 native phoneme encoder，和 R35 的一部分特征相�
 
 1. **完整性与顺序：** 全句、全帧的有序序列证据能够补充现有 15-window pooling 对控制词和部分词的辨别。
 2. **最小音素对：** V/B 与 S/Z 的同长度音素序列对比，能为近音判别提供有针对性的辅助特征。
-3. **词尾完整性：** 最后音素的 CTC forward-backward occupancy、相对位置和时序覆盖，可以作为“完整词/部分词”候选特征。
+3. **词尾完整性：** 最后音素的 CTC forward-backward occupancy、相对位置和时序覆盖，可以作为“完整词/部分词”候选特征，但必须连同整句概率和竞争假设评估。对齐以完整标签串为条件，即使音频极不支持该串，也会分配每个音素的位置；occupancy 为正不能证明尾音存在。
 4. **多视图融合：** CTC、English encoder 与原生窗口特征必须作为相关但不同的证据视图；不能把任意一个观察器当作真值。
 5. **开放集拒绝：** 名称身份与整句完整性分别建模；控制词、前缀、部分词和近音负例都进入拒绝评估。
 
@@ -44,10 +46,15 @@ sequence_evidence.py 提供纯数值、无模型依赖的功能：
 - forward-backward token occupancy、期望帧位置与分位边界。
 - 多音素变体的 probability-space log-mean-exp。
 - V/B、S/Z 等成对序列的对数概率差。
+- 严格单 token 最小对接口：两串仅能在声明位置发生声明 token 的替换；相同长度但多位置改变、插入、删除或错误 token 声明均拒绝。
 - 对两边均为零概率的比较显式返回 undefined，不制造 NaN。
 - 输出只包含证据特征；decision 与 threshold 固定为 null。
 
-同长度最小对可要求长度校验。不同长度的整句与部分词分数不能直接解释成校准概率，必须作为候选特征交由新 CAL 研究评估。
+`pairwise_sequence_contrasts` 是通用序列比较；`require_equal_lengths=True` 只约束长度，不能证明最小对。严格最小对使用 `minimal_pair_sequence_contrast(logits, left_labels, right_labels, blank_id, changed_index=..., left_token=..., right_token=...)`。该接口仅证明输入假设序列的一处 token 替换；音素映射、实际请求、声源身份和配对 seed 还必须由来源记录分别核验。不同长度的整句与部分词分数不能直接解释成校准概率，必须作为候选特征交由新 CAL 研究评估。
+
+对齐返回显式标记 `alignment_conditioning=complete_label_sequence` 和 `completeness_verified=false`。构造的全 blank 强优势 logits 仍会给两个强制标签各约一帧 occupancy，而整句 log probability 约为 −198.21；测试覆盖这一反例，防止把条件对齐误作完整性真值。
+
+log-softmax 在减去每帧最大值后完成全部归一化，避免把小的 log-normalizer 加回巨大公共偏移时舍入丢失。两帧、双 token 等概率输入即使整体加减 10²⁰，单标签的 CTC 概率仍为 3/4；修复前大偏移输入错误返回 3。测试还覆盖每帧不同偏移且差值可精确表示时，整句分数和条件对齐保持不变。
 
 ## 5. 下一轮科学执行协议
 
@@ -74,7 +81,7 @@ Duration 只表示生成器分配，不可当作声学边界。V/B 与 S/Z 必�
 
 ## 7. 明确的非目标与执行边界
 
-本 PR 的代码和 CI **没有**：
+本目录 `sequence_evidence.py` 及其数值测试 **没有**：
 
 - 载入或调用任何 TTS、ASR、CTC 神经网络。
 - 读取音频、生成新音频、拟合或训练模型。当前轮的额外 PCM 检查仅是对已存档合成样本的只读探索，不参与候选拟合、阈值选择或资格判定。
@@ -82,4 +89,4 @@ Duration 只表示生成器分配，不可当作声学边界。V/B 与 S/Z 必�
 - 打开 BLIND/G5 数据或授权 G2/G3/G4。
 - 声称任何关键词识别指标已改善。
 
-本 PR 只为下一轮提供可复现的有序序列证据计算和测试。通过 CI 仅表示数值实现与契约测试通过，不代表科学候选通过。
+本目录只提供可复现的有序序列证据计算和测试。通过 CI 仅表示数值实现与契约测试通过，不代表科学候选通过。相邻开发分类器的真实拟合结果须另行报告，不能由这里的数值测试推导。

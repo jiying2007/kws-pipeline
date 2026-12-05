@@ -55,8 +55,12 @@ def _log_softmax(rows):
     result = []
     for row in rows:
         maximum = max(row)
-        normalizer = maximum + math.log(sum(math.exp(value - maximum) for value in row))
-        result.append([value - normalizer for value in row])
+        shifted = [value - maximum for value in row]
+        # Keep the normalizer in the shifted coordinate system. Adding it to a
+        # large common offset first can round it away and produce probabilities
+        # whose sum exceeds one, even when every input logit is finite.
+        normalizer = math.log(sum(math.exp(value) for value in shifted))
+        result.append([value - normalizer for value in shifted])
     return result
 
 
@@ -125,13 +129,20 @@ def ctc_alignment_summary(logits, labels, blank_id):
 
     Frame positions are relative to the supplied logits. The result is a
     model-conditioned alignment summary, not an acoustic boundary or truth
-    label.
+    label. Conditioning on a complete label sequence forces every reachable
+    label to occur, even if that sequence has negligible acoustic likelihood.
+    Positive token occupancy therefore does not prove utterance completeness.
     """
     rows, frame_count, vocab_size = _validate_logits(logits, blank_id)
     labels = _validate_labels(labels, vocab_size, blank_id)
     log_probs = _log_softmax(rows)
+    semantics = {
+        "alignment_conditioning": "complete_label_sequence",
+        "completeness_verified": False,
+    }
     if not labels:
         return {
+            **semantics,
             "reachable": True,
             "log_probability": sum(row[blank_id] for row in log_probs),
             "tokens": [],
@@ -139,6 +150,7 @@ def ctc_alignment_summary(logits, labels, blank_id):
         }
     if frame_count < minimum_ctc_frames(labels):
         return {
+            **semantics,
             "reachable": False,
             "log_probability": float("-inf"),
             "tokens": [],
@@ -168,6 +180,7 @@ def ctc_alignment_summary(logits, labels, blank_id):
     log_probability = _logsumexp((alpha[-1][-1], alpha[-1][-2]))
     if log_probability == float("-inf"):
         return {
+            **semantics,
             "reachable": False,
             "log_probability": log_probability,
             "tokens": [],
@@ -222,6 +235,7 @@ def ctc_alignment_summary(logits, labels, blank_id):
         })
 
     return {
+        **semantics,
         "reachable": True,
         "log_probability": log_probability,
         "tokens": token_summaries,
@@ -297,7 +311,11 @@ def sequence_evidence(logits, hypotheses, blank_id):
 
 
 def pairwise_sequence_contrasts(evidence, pairs, require_equal_lengths=False):
-    """Compute named pairwise contrasts without converting them to decisions."""
+    """Compute general named contrasts without converting them to decisions.
+
+    Equal length alone does not establish a single-token minimal pair. Use
+    minimal_pair_sequence_contrast to verify a declared token substitution.
+    """
     if not isinstance(evidence, dict) or evidence.get("schema") != "kws-r41-sequence-evidence-v1":
         raise ValueError("R41_SEQUENCE_EVIDENCE_SCHEMA")
     groups = evidence.get("groups")
@@ -329,3 +347,49 @@ def pairwise_sequence_contrasts(evidence, pairs, require_equal_lengths=False):
                              and left_lengths[0] == right_lengths[0]),
         })
     return result
+
+
+def minimal_pair_sequence_contrast(logits, left_labels, right_labels, blank_id,
+                                   *, changed_index, left_token, right_token):
+    """Score one declared token substitution against the same acoustic input.
+
+    Both hypotheses must have identical length and differ only at the declared
+    index, with the exact declared left/right token IDs. A tokenizer must map
+    those IDs to the intended phonemes before calling this function.
+
+    This verifies hypothesis token sequences only. It does not verify that two
+    generated waveforms share a voice, seed, request policy or acoustic truth.
+    """
+    rows, frame_count, vocab_size = _validate_logits(logits, blank_id)
+    left_labels = _validate_labels(left_labels, vocab_size, blank_id)
+    right_labels = _validate_labels(right_labels, vocab_size, blank_id)
+    declared_tokens = _validate_labels([left_token, right_token], vocab_size, blank_id)
+    if not left_labels or len(left_labels) != len(right_labels):
+        raise ValueError("R41_MINIMAL_PAIR_NONEMPTY_EQUAL_LENGTH")
+    if type(changed_index) is not int or not 0 <= changed_index < len(left_labels):
+        raise ValueError("R41_MINIMAL_PAIR_INDEX")
+    differences = [index for index, (left, right) in enumerate(zip(left_labels, right_labels))
+                   if left != right]
+    if differences != [changed_index]:
+        raise ValueError("R41_MINIMAL_PAIR_SINGLE_DECLARED_SUBSTITUTION")
+    if [left_labels[changed_index], right_labels[changed_index]] != declared_tokens:
+        raise ValueError("R41_MINIMAL_PAIR_DECLARED_TOKENS")
+
+    log_probs = _log_softmax(rows)
+    left_score = _ctc_log_probability_from_log_probs(log_probs, left_labels, blank_id)
+    right_score = _ctc_log_probability_from_log_probs(log_probs, right_labels, blank_id)
+    return {
+        "schema": "kws-r41-minimal-pair-sequence-v1",
+        "verification_scope": "hypothesis_token_sequences_only",
+        "changed_index": changed_index,
+        "left_token": left_token,
+        "right_token": right_token,
+        "sequence_length": len(left_labels),
+        "frame_count": frame_count,
+        "left_log_probability": left_score,
+        "right_log_probability": right_score,
+        "right_minus_left": log_probability_difference(left_score, right_score),
+        "decision": None,
+        "threshold": None,
+        "training_authority": False,
+    }
