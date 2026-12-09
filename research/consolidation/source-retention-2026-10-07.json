@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 89042,
-      "sha256": "85a7844c66bc379b252742b95979cca99c155534fdeec369f7b40f39e3775212",
-      "git_blob_sha1": "c0a3a104bd56da63b68ccf8029e5737749a9eca5"
+      "bytes": 92885,
+      "sha256": "b90c4a168f5bdb3e1a829c2c4977f5cac4c1abaa611b586d519c40fbc1786a11",
+      "git_blob_sha1": "b4341c86c650488202977afda72f0b8dd2eb6aa3"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55468,6 +55468,52 @@
         }
       ],
       "execution_authority": "New weak-phone commands compile sources and run constructed mathematical/temporary-ledger fixtures only. They do not acquire inputs, synthesize speech, execute learned weights, fit or qualify candidates."
+    },
+    {
+      "id": "english-v7-paired-optimization-sdk-artifacts-20261209",
+      "date": "2026-12-09",
+      "base_commit": "6167ea0e366109a42d50676623cee449da3042a1",
+      "previous_manifest_sha256": "9378b64640c9d347a28f1ccce357ce3d0569c8a3bebbd4b05ff7bd54c2b4d4a8",
+      "workflow_source_changed": true,
+      "scope": "Register four isolated W3/W4 metadata and temporary-ledger tests and retain hosted/ARMv7 weak-phone C11 SDK installation artifacts.",
+      "rationale": "Add source-only executable declarations and matching path filters. Preserve original retained source, provenance, archives, all earlier maintenance, and frozen W2/W3/W4 implementation and test bytes. The existing CMake installs are uploaded with exact installed-file and source SHA256 metadata; no verifier or gate is relaxed.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 89042,
+            "sha256": "85a7844c66bc379b252742b95979cca99c155534fdeec369f7b40f39e3775212",
+            "git_blob_sha1": "c0a3a104bd56da63b68ccf8029e5737749a9eca5"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 92885,
+            "sha256": "b90c4a168f5bdb3e1a829c2c4977f5cac4c1abaa611b586d519c40fbc1786a11",
+            "git_blob_sha1": "b4341c86c650488202977afda72f0b8dd2eb6aa3"
+          }
+        },
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 9664,
+            "sha256": "606e7f2410831e656a01ed55ee3d61119efc7070eb3157dd59cf409003125501",
+            "git_blob_sha1": "d6417feb4b28c1f93fd53cf5665c92ddac653507"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14005,
+            "sha256": "55d66e482385766d2f0444c7c432b375c46fa126fe0d857b1509c91e94db16f2",
+            "git_blob_sha1": "1dca316273c7c433908b8a84a34593d721ed6594"
+          }
+        }
+      ],
+      "execution_authority": "Only metadata fixtures, temporary-ledger fixtures and C11 SDK compilation/packaging are added. No training, learned-model inference, audio generation, source qualification or physical-device performance claim is authorized by these CI steps."
     }
   ],
   "current_added_active_workflows": [
@@ -55642,9 +55688,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 9664,
-      "sha256": "606e7f2410831e656a01ed55ee3d61119efc7070eb3157dd59cf409003125501",
-      "git_blob_sha1": "d6417feb4b28c1f93fd53cf5665c92ddac653507"
+      "bytes": 14005,
+      "sha256": "55d66e482385766d2f0444c7c432b375c46fa126fe0d857b1509c91e94db16f2",
+      "git_blob_sha1": "1dca316273c7c433908b8a84a34593d721ed6594"
     }
   ],
   "current_source_revision": {

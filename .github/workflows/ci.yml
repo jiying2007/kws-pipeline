@@ -1441,12 +1441,72 @@ jobs:
         run: |
           set -euo pipefail
           cmake -S research/english_kws_v7/weak_phone -B "$RUNNER_TEMP/weak-phone-arm" \
-            -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=armv7 \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=armv7 \
             -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc \
             -DCMAKE_C_FLAGS="-mcpu=cortex-a32 -mfpu=neon-vfpv4 -mfloat-abi=hard" \
             -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/weak-phone-arm-sdk"
           cmake --build "$RUNNER_TEMP/weak-phone-arm" --parallel 2
           cmake --install "$RUNNER_TEMP/weak-phone-arm"
+      - name: Record installed weak-phone SDK file and build identities (armv7)
+        run: |
+          python3 - "$RUNNER_TEMP/weak-phone-arm-sdk" arm-linux-gnueabihf-gcc "$RUNNER_TEMP/weak-phone-arm" <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, stat, subprocess, sys
+          root = Path(sys.argv[1])
+          compiler = sys.argv[2]
+          build = Path(sys.argv[3])
+          def file_record(path, base):
+              raw = path.read_bytes()
+              return {'path': path.relative_to(base).as_posix(), 'bytes': len(raw),
+                      'sha256': hashlib.sha256(raw).hexdigest(),
+                      'mode': format(stat.S_IMODE(path.stat().st_mode), '04o')}
+          files = [p for p in sorted(root.rglob('*')) if p.is_file()]
+          if not files or any(p.is_symlink() for p in files):
+              raise ValueError('expected nonempty regular installed SDK files')
+          source = Path('research/english_kws_v7/weak_phone')
+          source_names = ('v7_weak_phone.c', 'v7_weak_phone.h', 'v7_weak_phone_replay.c',
+                          'CMakeLists.txt', 'C11-CONTRACT.md', 'DEPLOYMENT.md')
+          cache = {}
+          for line in (build / 'CMakeCache.txt').read_text().splitlines():
+              if line and not line.startswith(('#', '//')) and '=' in line:
+                  key, value = line.split('=', 1)
+                  cache[key.split(':', 1)[0]] = value
+          compile_commands = json.loads((build / 'compile_commands.json').read_bytes())
+          if {Path(row['file']).name for row in compile_commands} != {'v7_weak_phone.c', 'v7_weak_phone_replay.c'}:
+              raise ValueError('unexpected SDK compile command inventory')
+          manifest = {
+              'schema': 'kws-weak-phone-sdk-build-v1',
+              'platform': 'armv7',
+              'checkout_sha': os.environ['GITHUB_SHA'],
+              'workflow_run_id': os.environ['GITHUB_RUN_ID'],
+              'workflow_run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'compiler_version': subprocess.check_output([compiler, '--version'], text=True).strip(),
+              'compiler_full_version': subprocess.check_output([compiler, '-dumpfullversion', '-dumpversion'], text=True).strip(),
+              'compiler_target': subprocess.check_output([compiler, '-dumpmachine'], text=True).strip(),
+              'compiler_sysroot': subprocess.check_output([compiler, '--print-sysroot'], text=True).strip(),
+              'cmake_sysroot': cache.get('CMAKE_SYSROOT'),
+              'cmake_c_flags': cache['CMAKE_C_FLAGS'],
+              'cmake_c_flags_release': cache['CMAKE_C_FLAGS_RELEASE'],
+              'compile_commands': compile_commands,
+              'build_type': 'Release', 'language': 'C11',
+              'fp_contract': 'off', 'fast_math': False, 'target_c_flags': '-mcpu=cortex-a32 -mfpu=neon-vfpv4 -mfloat-abi=hard',
+              'installed_files': [file_record(p, root) for p in files],
+              'source_files': [file_record(source / name, Path('.')) for name in source_names],
+              'model_assets_included': False, 'model_or_audio_execution': False,
+              'physical_device_validation': 'NOT_RUN',
+          }
+          raw = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode()
+          (root / 'BUILD-MANIFEST.json').write_bytes(raw)
+          (root / 'BUILD-MANIFEST.sha256').write_text(
+              hashlib.sha256(raw).hexdigest() + '  BUILD-MANIFEST.json\n')
+          PY
+      - name: Upload the installed weak-phone C11 SDK (armv7)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weak-phone-c11-sdk-armv7
+          path: ${{ runner.temp }}/weak-phone-arm-sdk/
+          if-no-files-found: error
+          retention-days: 30
       - name: Frontend C/spec parity on the Cortex-A32 build
         run: |
           set -euo pipefail
