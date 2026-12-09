@@ -1,0 +1,18 @@
+{
+  "schema": "kws-e1-source-protocol-v1",
+  "protocol_id": "dual-wakeword-e1-20261209-v1",
+  "scope": "prospective_synthetic_source_exploration",
+  "stages": {
+    "E1-A": {"runtimes": 3, "sources_per_runtime": 2, "repetitions": 1, "conditions": 12, "spelling_controls": 2, "waveforms": 84, "observer_calls": 336},
+    "E1-B": {"runtimes": 2, "sources_per_runtime": 6, "repetitions": 2, "conditions": 12, "spelling_controls": 0, "waveforms": 288, "observer_calls": 1152}
+  },
+  "conditions": ["MERO", "VOSEN", "MIRO", "NERO", "MEMO", "BOSEN_S", "BOSEN_Z", "VOZEN", "OPEN_HEY", "OPEN_PLAIN", "HEY", "PARTIAL"],
+  "targets": ["MERO", "VOSEN"],
+  "observers": ["qwen", "whisper", "parakeet", "phoneme"],
+  "automatic_retries": 0,
+  "unknown_results_consume_budget": true,
+  "training_authority": false,
+  "promotion_allowed": false,
+  "human_gold": false,
+  "old_g1_status_changed": false
+}

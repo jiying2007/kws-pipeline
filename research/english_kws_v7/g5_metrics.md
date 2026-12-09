@@ -1,5 +1,11 @@
 # V7 synthetic G5 statistical readback
 
+The versioned `ctc-sequence-score-v1` path is documented in
+[scored_decoder.md](scored_decoder.md). It uses a distinct v2 working-point,
+native-request and binding path; historical greedy requests and records keep
+their original interpretation. `g5_metrics.py` dispatches by the registered
+point identity and refuses mixed-protocol calibration grids.
+
 Run `g5_metrics.py calibration` on the preregistered 192 short phrases and 20 hours of continuous negative replay. The output's two working points use the same schema as `v7_device_binding.encode`. Run `g5_metrics.py locked` on an independently registered 1,152 phrases and 40 negative mother-hours, supplying the original calibration plan and replay file as well. Use `--help` for the file arguments. All SHA-256 arguments on the command line refer to the original file bytes. Bindings inside JSON use sorted keys, compact separators, UTF-8 and SHA-256.
 
 The input is an aggregate interface downstream of authenticated acoustic and model replay. Its caller is responsible for validating the fixed weights, PCM, independent held-out engine, synthesizer ancestry, raw phoneme records, native event files and source of each negative track. Board evidence has a separate entry point. The statistical program reads sample clocks and registered outcomes. Its report is scoped to the referenced replay inputs.

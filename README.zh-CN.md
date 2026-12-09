@@ -1,6 +1,8 @@
 # kws-pipeline
 
-> **2026-12-04 当前英文 V7 研究：** **Hey Mero** /heɪ ˈmɛroʊ/ 与 **Hey Vosen** /heɪ ˈvoʊsən/ 两个候选独立执行，见[双候选训练计划](configs/research/english-kws-dual-track-v7-training-plan.json)和[最终计划 G3/G4 交接](research/english_kws_v7/handoff/README.md)。[R35 G1/G2 入口](research/english_kws_v7/R35_ENTRY.md)保留固定评分门槛和原生首返。R37 已在正式 G1 准入前停止；真实 G2 证据、训练后的 V7 模型及物理设备验收仍未完成。V5 Mero-only 声明及下文旧实验按历史记录保留。
+> **2026-12-09 当前英文 V7 研究：** **Hey Mero** /heɪ ˈmɛroʊ/ 与 **Hey Vosen** /heɪ ˈvoʊsən/ 保持独立模型身份。R17、R40未建立来源准入；已暴露的R41及有序后验工作保留为开发证据。[新的纯合成有界探索实现](research/english_kws_v7/exploration/README.zh-CN.md)连接E1受控生成、四原生观察器、谱系隔离快照和独立FSMN训练；[带置信工作点的C11路径](research/english_kws_v7/scored_decoder.md)已另立版本。新的来源资格、两词真实训练权重、独立CAL/LOCKED证据和SSC305实板验收仍未完成。历史失败研究及旧训练配置的禁用状态保持原样。 历史入口保留：[禁用的双候选训练计划](configs/research/english-kws-dual-track-v7-training-plan.json)、[G3/G4交接](research/english_kws_v7/handoff/README.md)及[R35入口](research/english_kws_v7/R35_ENTRY.md)。
+
+> **2026-12-04 英文 V7 历史快照：** **Hey Mero** /heɪ ˈmɛroʊ/ 与 **Hey Vosen** /heɪ ˈvoʊsən/ 两个候选独立执行，见[双候选训练计划](configs/research/english-kws-dual-track-v7-training-plan.json)和[最终计划 G3/G4 交接](research/english_kws_v7/handoff/README.md)。[R35 G1/G2 入口](research/english_kws_v7/R35_ENTRY.md)保留固定评分门槛和原生首返。R37 已在正式 G1 准入前停止；真实 G2 证据、训练后的 V7 模型及物理设备验收仍未完成。V5 Mero-only 声明及下文旧实验按历史记录保留。
 
 
 > **当前只有 KWS 技术研究任务。** 真实效果由两条完整中文唤醒词、

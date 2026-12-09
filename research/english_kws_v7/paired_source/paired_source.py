@@ -247,3 +247,31 @@ def verify_design(rows, policies, *, reserved_parents=(), reserved_seeds=()):
                 physical_parents=len(parent_roles), native_seeds=len(seed_blocks),
                 request_partition_verified=True, all_pairs_verified=False,
                 acoustic_causality_verified=False, training_authority=False)
+
+
+def verify_reference_request_pair(left, right):
+    """Compare two observed reference-conditioned E1 invocation boundaries.
+
+    Reference cloning has no native speaker SID, so it must not invent one to
+    use verify_design. Native BPE IDs may change at several positions for one
+    phone recipe edit; this function deliberately makes no single-token claim.
+    Output lengths, stop observations and upstream text caps are outcomes, not
+    the common controls compared here.
+    """
+    fields = ("runtime_sha256", "reference_pcm_sha256", "prompt_text", "native_seed",
+              "max_frames", "cfg_value", "inference_timesteps", "normalization",
+              "denoise", "retry_badcase", "native_attempts", "stop_ignored")
+    for row in (left, right):
+        _need(type(row) is dict and row.get("schema") == "kws-e1-actual-native-request-v1",
+              "observed E1 native boundary required")
+        _json_bytes(row)
+        _need(all(key in row for key in fields), "incomplete observed native controls")
+        for key in ("input_ids", "conditioning_ids"):
+            _need(type(row.get(key)) is list and bool(row[key]) and
+                  all(type(n) is int and n >= 0 for n in row[key]), "actual native token IDs required")
+    _need(_json_bytes({k: left[k] for k in fields}) == _json_bytes({k: right[k] for k in fields}),
+          "reference pair changes an actual non-phonetic control")
+    return dict(schema="kws-e1-reference-pair-v1", common_native_controls_verified=True,
+                native_input_differs=left["input_ids"] != right["input_ids"],
+                single_native_token_intervention_claimed=False, acoustic_causality_verified=False,
+                pronunciation_verified=False, training_authority=False)

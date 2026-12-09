@@ -1,0 +1,104 @@
+# V7 流式置信解码研究路径
+
+此路径实现2026-12-09方案中的可校准工作点。历史 `v7_ctc.h/c`、
+`v7_kws_stream` ABI、`KWV7BND1` 和原 v1 回放收据不变。新增路径不能
+使旧 G1/G2 或正式训练 `enabled` 获得资格，也不代表已取得声学 FAR/FRR。
+
+## 分数的含义
+
+对每个以当前帧结束、长度在登记区间内的窗口，前向动态规划累加完整
+CTC 标签 `1,2,3` 的全部合法对齐。分数为
+
+`(log P_CTC(1,2,3 | window) - log P_CTC(empty | window)) / window_frames`。
+
+另要求 `log P_CTC(1,2,3) - log P_CTC(empty OR 1 OR 1,2)` 不小于
+`min_complete_margin`。它防止仅有强前缀的片段依靠前两音的累计优势
+掩盖缺失末音。两个参考都不是通用语音 filler，分数也不是已校准概率。
+四输出没有其他音素信息；近音能否拒绝仍须真实负流检验。
+
+以自然对数计算，直接维护相对于同窗口 blank 的路径权重，避免两个很大
+负 log-softmax 和的相减。内存固定，最多256帧，帧移160 samples。
+相同最高分时优先较短窗口。新版本用总窗口范围约束覆盖，不声称实现
+旧版的逐 token gap 约束。
+
+事件要求完整性 margin 和 score 两者通过；触发后清除所有部分路径，
+冷却期间的帧不能成为下一事件的起点。每个阈值必须独立重放整个状态机。
+提高阈值可能避开早期低分触发，从而保留后面的事件，不能从旧事件表过滤。
+
+## 版本化工作点
+
+G5参数必须恰好包含以下字段，没有默认校准点：
+
+| 字段 | 约束 |
+| --- | --- |
+| `decoder` | `ctc-sequence-score-v1` |
+| `min_window_frames` | 整数，至少3 |
+| `max_window_frames` | 不小于最短窗口，最多256 |
+| `cooldown_samples` | 16k时钟下的非负整数，不超过2^63−1 |
+| `score_threshold` | 有限数值，自然对数/帧 |
+| `min_complete_margin` | 有限非负数，自然对数 |
+
+CAL工作点锁采用 `english-kws-v7-frozen-working-point-v2`，仍绑定实际
+candidate ID和pack hash。同一CAL grid不得混合历史greedy与新协议。
+历史v1输出保持原样；新版本目标事件匹配词尾前100ms至后750ms，并
+报告匹配事件P50/P95/P99、未匹配计划数；新CAL只从存在匹配且nearest-rank
+P95≤500ms的候选中选点，新LOCKED资格也检查P95≤500ms。
+40h、每词单侧97.5% Poisson界及家族bootstrap规则不改变。
+
+### 数值通过与来源资格
+
+当前v2数值scorer尚未实现独立CAL/LOCKED来源release、整母轨确定非目标
+准入及预先登记场景暴露的证据重算。因此CAL的`ready`仅表示可冻结数值
+工作点；LOCKED保留`numeric_verdict`和`numeric_comparison`，但即使全部数值
+门通过，资格`verdict`仍为`insufficient`，并输出
+`qualification_reason=source_qualification_missing`、
+`synthetic_research_qualified=false`、`promotion_allowed=false`。数值不合格仍
+明确报告`failed`。随手附加`passed=true`或形似hash的字段不能改变这条边界；
+没有假设或伪造当前不存在的CAL/LOCKED release。历史v1结果不受此分发影响。
+
+## 完整PCM路径与证据
+
+新增组件：
+
+- `v7_ctc_scored.h/c` 和独立 `v7_ctc_scored.py`。
+- `v7_kws_scored.h/c`：复用旧PCM/frontend/FSMN，实现独立的score状态，
+  无需改变旧结构体；任意合法PCM分块得到相同帧与事件。
+- `v7_device_binding_scored.h/c/py`：236-byte小端 `KWV7S001`，绑定两个
+  窗口界、cooldown、binary64阈值/margin、candidate、pack/frontend/firmware。
+- `v7_c11_dump_scored_logits`：只接受新绑定，按块读PCM，不把长流全部
+  载入内存；输出真实logits及包含score/window/clock的callback TSV。
+- `g5_scored_native_replay.py`：校验原始PCM与模型，执行一次native forward，
+  独立Python实现完整重放所有工作点；首点必须与每条C callback一致。
+
+新回放输入及证据索引使用 `english-kws-v7-native-g5-input-v2`。
+参数沿用旧回放的source/model/design/runner/frontend/firmware hashes，另要求
+1–86400秒之间的明确 `timeout_seconds`。开始后失败或超时保留started证据，
+不自动重试；已存在输出目录拒绝复用。
+
+仅接受 `kws-exploration-trained-model-v1` 模型manifest，要求非零
+training protocol、来源资格、独立training release、snapshot、checkpoint和candidate manifest身份；
+`promotion_allowed=false`、`synthetic_research_only=true`；须有实际数值导出
+一致性记录及其runner/源文件身份、实际比较帧数与原始报告hash，不能只有
+`export_parity_passed=true`。
+回放保存原始 `model-manifest.json`，组装时再次回读原始hash并核对来源身份。
+源资格validator与训练器仍负责签发这些证据，本模块不能代替源数据审查。
+
+执行入口均已实现，可先查看参数：
+
+```sh
+python3 research/english_kws_v7/g5_scored_native_replay.py --help
+python3 research/english_kws_v7/g5_scored_native_replay.py assemble --help
+python3 research/english_kws_v7/v7_device_binding_scored.py --help
+```
+
+CMake增加新的dump目标，并把新API安装到同一SDK。无CMake环境可用已有
+GCC工具链编译；测试通过标准库unittest自动构建C11共享库和runner：
+
+```sh
+python3 -m unittest discover -s tests -p 'test_english_kws_v7_scored.py' -v
+python3 -m unittest discover -s tests -p 'test_english_kws_v7_g5*.py' -v
+```
+
+测试使用解析权重和程序PCM，验证数学、分块、时钟、绑定与回读风险。
+它们不是训练成果、封存音频推理、SSC305测量或误唤率实验。相同音频的
+score多点解码计为一次声学forward及多次状态机回放，不伪造新的独立暴露。

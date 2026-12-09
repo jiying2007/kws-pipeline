@@ -1,0 +1,192 @@
+--- a/examples/voxcpm_tts.cpp
++++ b/examples/voxcpm_tts.cpp
+@@ -30,6 +30,7 @@
+ #include <memory>
+ #include <random>
+ #include <sstream>
++#include <set>
+ #include <stdexcept>
+ #include <string>
+ #include <thread>
+@@ -47,6 +48,7 @@
+     std::string reference_audio_path;
+     std::string prompt_text;
+     std::string model_path;
++    std::string token_plan_path;
+     BackendType backend = BackendType::CPU;
+     float cfg_value = 2.0f;
+     int inference_timesteps = 10;
+@@ -327,6 +329,7 @@
+               << "  --threads INT (default: 4)\n"
+               << "  --seed UINT32 (one-shot research decoding)\n"
+               << "  --inspect-input (token and RNG probe; does not load networks)\n"
++              << "  --token-plan FILE (E1 checked native input arrays)\n"
+               << "  --stream\n"
+               << "  --stream-dir DIR\n"
+               << "  --normalize\n"
+@@ -366,6 +369,9 @@
+             options.retry_badcase_ratio_threshold = std::stof(require_value("--retry-badcase-ratio-threshold"));
+         } else if (arg == "--backend") {
+             options.backend = parse_backend_type(require_value("--backend"));
++        } else if (arg == "--token-plan") {
++            if (!options.token_plan_path.empty()) fail("duplicate --token-plan");
++            options.token_plan_path = require_value("--token-plan");
+         } else if (arg == "--native-journal") {
+             options.journal = true;
+         } else if (arg == "--inspect-input") {
+@@ -404,6 +410,8 @@
+         !options.reference_audio_path.empty() || options.retry_badcase)) {
+         fail("--native-journal requires one seeded CPU prompt-conditioned decode");
+     }
++    if (!options.token_plan_path.empty() && !options.journal && !options.inspect_input)
++        fail("--token-plan requires native journal or metadata inspection");
+     if (options.seed && options.retry_badcase) {
+         fail("--seed is for a single research attempt; omit --retry-badcase");
+     }
+@@ -506,6 +514,50 @@
+     if (!in.eof() || in.bad() || EVP_DigestFinal_ex(ctx.get(), digest, &size) != 1 || size != 32)
+         fail("incomplete file digest");
+     return hex_digest(digest, size);
++}
++
++// E1 derivative: bind the exact token-plan file before any acoustic call.
++struct CheckedTokenPlan {
++    std::vector<int32_t> target_ids;
++    std::vector<int32_t> conditioning_ids;
++    std::string raw_sha256;
++};
++
++std::optional<CheckedTokenPlan> read_token_plan(const std::string& path) {
++    if (path.empty()) return std::nullopt;
++    if (!std::filesystem::is_regular_file(path) || std::filesystem::file_size(path) > 1048576)
++        fail("invalid token-plan file");
++    std::ifstream input(path, std::ios::binary);
++    std::string raw((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
++    if (!input.eof() && input.fail()) fail("incomplete token-plan read");
++    std::set<std::string> keys;
++    const auto plan = nlohmann::json::parse(raw, [&](int, nlohmann::json::parse_event_t event,
++                                                   nlohmann::json& parsed) {
++        if (event == nlohmann::json::parse_event_t::key && !keys.insert(parsed.get<std::string>()).second)
++            fail("duplicate token-plan key");
++        return true;
++    });
++    if (!plan.is_object() || plan.size() != 2 || !plan.contains("target_ids") || !plan.contains("conditioning_ids"))
++        fail("token-plan requires exactly target_ids and conditioning_ids");
++    const auto ids = [&](const char* key) {
++        const auto& array = plan.at(key);
++        if (!array.is_array() || array.empty() || array.size() > 8192) fail("invalid token-plan array");
++        std::vector<int32_t> values;
++        for (const auto& value : array) {
++            if (!value.is_number_integer() || value.get<int64_t>() < 0 || value.get<int64_t>() > INT32_MAX)
++                fail("token-plan IDs must be nonnegative int32");
++            values.push_back(value.get<int32_t>());
++        }
++        return values;
++    };
++    return CheckedTokenPlan{ids("target_ids"), ids("conditioning_ids"), bytes_sha256(raw.data(), raw.size())};
++}
++
++void verify_token_plan(const std::optional<CheckedTokenPlan>& plan,
++                       const std::vector<int32_t>& target_ids,
++                       const std::vector<int32_t>& conditioning_tokens) {
++    if (plan && (plan->target_ids != target_ids || plan->conditioning_ids != conditioning_tokens))
++        fail("E1 planned tokens differ from actual tokenizer/prefill input");
+ }
+ 
+ WavData read_wav_file(const std::string& path) {
+@@ -1217,8 +1269,12 @@
+                               VoxCPMBackend& backend,
+                               int patch_size,
+                               int feat_dim,
+-                              int patch_len) {
++                              int patch_len,
++                              const std::optional<CheckedTokenPlan>& token_plan) {
+     PreparedInputs prepared;
++    prepared.has_prompt_audio = !options.prompt_audio_path.empty();
++    prepared.conditioning_tokens = conditioning_ids(split_tokenizer, prepared.has_prompt_audio ? options.prompt_text : "", effective_text);
++    verify_token_plan(token_plan, split_tokenizer.encode(effective_text, false), prepared.conditioning_tokens);
+ 
+     if (!options.reference_audio_path.empty()) {
+         prepared.has_reference_audio = true;
+@@ -1247,7 +1303,6 @@
+             static_cast<int>(prepared.prompt_feat.size() / static_cast<size_t>(patch_size * feat_dim));
+     }
+ 
+-    prepared.conditioning_tokens = conditioning_ids(split_tokenizer, prepared.has_prompt_audio ? options.prompt_text : "", effective_text);
+     const auto& text_tokens = prepared.conditioning_tokens;
+ 
+     const size_t frame_stride = static_cast<size_t>(patch_size) * feat_dim;
+@@ -1315,6 +1370,15 @@
+ 
+     try {
+         const Options options = parse_args(argc, argv);
++        const auto token_plan = read_token_plan(options.token_plan_path);
++        const int benchmark_decode_steps = env_nonnegative_int_or_default("VOXCPM_BENCHMARK_DECODE_STEPS", 0);
++        const bool benchmark_ignore_stop = env_flag_enabled("VOXCPM_BENCHMARK_IGNORE_STOP");
++        const bool profile_front_half = env_flag_enabled("VOXCPM_PROFILE_FRONT_HALF");
++        const bool compare_output_pool_latent = env_flag_enabled("VOXCPM_COMPARE_OUTPUT_POOL_LATENT");
++        if (options.journal && (benchmark_ignore_stop || profile_front_half || compare_output_pool_latent ||
++            (benchmark_decode_steps > 0 && !token_plan) ||
++            (token_plan && (benchmark_decode_steps < 2 || benchmark_decode_steps > 2000))))
++            fail("E1 journal requires checked uniform cap in [2,2000] and natural stop without extra forwards");
+         if (options.inspect_input) {
+             VoxCPMTokenizer tokenizer;
+             if (!tokenizer.load_from_gguf(options.model_path)) {
+@@ -1325,6 +1389,7 @@
+             if (!options.prompt_text.empty()) {
+                 target = strip_hifi_control_prefix(target).first;
+             }
++            verify_token_plan(token_plan, split.encode(target, false), conditioning_ids(split, options.prompt_text, target));
+             const auto seed = decode_seed(options);
+             std::mt19937 rng(seed);
+             std::vector<float> noise;
+@@ -1340,7 +1405,6 @@
+         const bool log_memory = env_flag_enabled("VOXCPM_LOG_MEMORY_BREAKDOWN");
+         const bool log_decode_memory = env_flag_enabled("VOXCPM_LOG_DECODE_MEMORY");
+         const int log_decode_memory_every = env_int_or_default("VOXCPM_LOG_DECODE_MEMORY_EVERY", 1);
+-        const bool profile_front_half = env_flag_enabled("VOXCPM_PROFILE_FRONT_HALF");
+ 
+         VoxCPMBackend backend(options.backend, options.threads);
+         std::cerr << "Using backend: " << backend_type_name(backend.type())
+@@ -1397,7 +1461,7 @@
+             }
+         }
+         const PreparedInputs prepared = prepare_inputs(
+-            options, effective_text, split_tokenizer, audio_vae, backend, patch_size, feat_dim, encode_patch_len);
++            options, effective_text, split_tokenizer, audio_vae, backend, patch_size, feat_dim, encode_patch_len, token_plan);
+         const auto encode_end = std::chrono::steady_clock::now();
+         const double vae_encode_time = std::chrono::duration<double>(encode_end - encode_start).count();
+ 
+@@ -1412,15 +1476,27 @@
+                 {"cfg_value", options.cfg_value}, {"inference_timesteps", options.inference_timesteps},
+                 {"threads", options.threads}});
+         }
+-        const int benchmark_decode_steps = env_nonnegative_int_or_default("VOXCPM_BENCHMARK_DECODE_STEPS", 0);
+-        const bool benchmark_ignore_stop = env_flag_enabled("VOXCPM_BENCHMARK_IGNORE_STOP");
+-        if (options.journal && (benchmark_decode_steps || benchmark_ignore_stop || profile_front_half))
+-            fail("benchmark overrides are incompatible with native acquisition");
+         const bool disable_output_pool_final_decode = env_flag_enabled("VOXCPM_DISABLE_OUTPUT_POOL_FINAL_DECODE");
+-        const bool compare_output_pool_latent = env_flag_enabled("VOXCPM_COMPARE_OUTPUT_POOL_LATENT");
+         const int natural_max_len =
+             std::min(static_cast<int>(target_text_token_count * options.retry_badcase_ratio_threshold + 10.0f), 2000);
+         const int max_len = benchmark_decode_steps > 0 ? benchmark_decode_steps : natural_max_len;
++        if (token_plan) {
++            verify_token_plan(token_plan, target_ids, prepared.conditioning_tokens);
++            if (prepared.has_reference_audio || prepared.full_text_tokens.size() < prepared.conditioning_tokens.size())
++                fail("unexpected E1 prefill layout");
++            for (size_t i = 0; i < prepared.conditioning_tokens.size(); ++i) {
++                if (prepared.full_text_tokens[i] != prepared.conditioning_tokens[i] ||
++                    prepared.text_mask[i] != 1 || prepared.feat_mask[i] != 0)
++                    fail("actual prefill arrays do not contain checked conditioning IDs");
++            }
++            nlohmann::json checked = {{"schema", "voxcpm-research-checked-input-v1"},
++                {"token_plan_sha256", token_plan->raw_sha256}, {"target_ids", target_ids},
++                {"conditioning_ids", prepared.conditioning_tokens}, {"actual_max_frames", max_len},
++                {"cap_rule", benchmark_decode_steps > 0 ? "E1_UNIFORM_MAX_FRAMES" : "NATIVE_TOKEN_DEPENDENT"},
++                {"natural_stop_enabled", !benchmark_ignore_stop}};
++            acquisition["checked_token_input"] = checked;
++            std::cerr << "V7_TOKEN_INPUT " << checked.dump() << '\n';
++        }
+         constexpr int kMinLen = 2;
+         const auto model_start = std::chrono::steady_clock::now();
+         std::vector<float> waveform;
