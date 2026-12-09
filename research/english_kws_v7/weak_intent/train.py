@@ -64,8 +64,29 @@ def augment(raw, rng, np):
     return np.rint(signal * 32768).astype("<i2").tobytes()
 
 
+def extract_features(pcm, bank, torch, np, protocol):
+    """Versioned weak frontend; leave the shared strong/W1 helper unchanged."""
+    if not p.is_recovery(protocol):
+        return acoustic.extract_features(pcm, bank, torch, np)
+    p.need(protocol.get("input_geometry") == p.RECOVERY_SPEC["input_geometry"],
+           "FROZEN_W1R_FRONTEND_GEOMETRY")
+    p.need(len(pcm) % 2 == 0 and 832 <= len(pcm) // 2 <= 256000, "W1R_THREE_FRAME_INPUT_GEOMETRY")
+    waveform = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+    signal = torch.from_numpy(waveform)
+    window = torch.hann_window(400, periodic=True)
+    spectrum = torch.stft(signal, n_fft=512, hop_length=160, win_length=400,
+                          window=window, center=False, return_complex=True)
+    power = spectrum.abs().square().transpose(0, 1)
+    mel = power @ torch.from_numpy(bank)
+    features = torch.log1p(mel).cpu().numpy().astype(np.float32)
+    expected_frames = 1 + (len(pcm) // 2 - 512) // 160
+    p.need(features.shape == (expected_frames, 40) and expected_frames >= 3
+           and np.isfinite(features).all(), "FINITE_W1R_40_MEL_FEATURES")
+    return features
+
+
 def export(model, state, bank, mean, scale, rows, pcms, candidate, output, counts,
-           torch, np, deadline):
+           torch, np, deadline, protocol):
     pack = acoustic.pack_model(state, bank, mean, scale, p.CANDIDATES[candidate], np)
     pack_path = output / "candidate.kwv7"
     with pack_path.open("xb") as stream:
@@ -82,7 +103,7 @@ def export(model, state, bank, mean, scale, rows, pcms, candidate, output, count
         for row in rows:
             p.need(time.monotonic() < deadline, "FIT_TIME_EXHAUSTED_NO_RETRY")
             raw = pcms[row["row_id"]]
-            features = acoustic.extract_features(raw, bank, torch, np)
+            features = extract_features(raw, bank, torch, np, protocol)
             tensor = torch.from_numpy(((features - mean) / scale).astype(np.float32)).unsqueeze(0)
             reference = counts.forward("export_parity", model, tensor).cpu().numpy()[0]
             pcm_path = parity_root / (row["row_id"] + ".pcm")
@@ -103,7 +124,8 @@ def export(model, state, bank, mean, scale, rows, pcms, candidate, output, count
                             "native_return_sha256": p.file_sha(parity_root / row["row_id"] / "RETURNED.json"),
                             "actual_native_events": len(report["event_samples"])})
             p.need(passed, "ACTUAL_TORCH_C11_EXPORT_PARITY_FAILED")
-    result = {"schema": "kws-weak-intent-export-parity-v1", "passed": True, "allclose": True,
+    result = {"schema": "kws-weak-intent-export-parity-v2" if p.is_recovery(protocol) else "kws-weak-intent-export-parity-v1",
+              "arm": protocol["arm"], **p.recovery_identity(protocol), "passed": True, "allclose": True,
               "native_forwards_attempted": counts.native_attempted,
               "native_forwards_completed": counts.native_completed, "compared_frames": compared,
               "max_abs": largest, "atol": .0002, "rtol": .0002, "rows": records,
@@ -124,7 +146,8 @@ def run(protocol_path, protocol_sha, corpus_path, corpus_sha, root, candidate, o
     output.mkdir(exist_ok=False, mode=0o700)
     identity, ledger_path, ledger_sha = p.reserve_fit(protocol, protocol_sha, corpus_sha, candidate, output)
     counts = Counts()
-    p.write_once(output / "STARTED.json", {**identity, "schema": "kws-weak-intent-fit-started-v1",
+    p.write_once(output / "STARTED.json", {**identity,
+                 "schema": "kws-weak-intent-fit-started-v2" if p.is_recovery(protocol) else "kws-weak-intent-fit-started-v1",
                  "fit_ledger_path": ledger_path, "fit_ledger_sha256": ledger_sha,
                  "max_seconds": max_seconds, "promotion_allowed": False})
     p.write_once(output / "TRAINING_PROTOCOL.json", protocol)
@@ -142,7 +165,7 @@ def run(protocol_path, protocol_sha, corpus_path, corpus_sha, root, candidate, o
         features = []
         for row in rows:
             p.need(time.monotonic() - began < max_seconds, "FIT_TIME_EXHAUSTED_NO_RETRY")
-            features.append(acoustic.extract_features(pcms[row["row_id"]], bank, torch, np))
+            features.append(extract_features(pcms[row["row_id"]], bank, torch, np, protocol))
         matrix = np.concatenate(features)
         mean = matrix.mean(axis=0).astype(np.float32)
         scale = np.maximum(matrix.std(axis=0), 1e-5).astype(np.float32)
@@ -164,7 +187,7 @@ def run(protocol_path, protocol_sha, corpus_path, corpus_sha, root, candidate, o
         optimizer = torch.optim.AdamW(model.parameters(), lr=.00012, weight_decay=.001)
 
         def tensor(raw):
-            value = acoustic.extract_features(raw, bank, torch, np)
+            value = extract_features(raw, bank, torch, np, protocol)
             return torch.from_numpy(((value - mean) / scale).astype(np.float32)).unsqueeze(0)
 
         for step in range(1, 2049):
@@ -209,10 +232,11 @@ def run(protocol_path, protocol_sha, corpus_path, corpus_sha, root, candidate, o
         p.write_once(output / "TRAINING_TRACE.json", {"rows": trace, "counts": counts.report(),
                                                       "holdout_pcm_opened": False, "selected_step": 2048})
         pack, parity = export(reloaded, reloaded.state_dict(), bank, mean, scale, rows, pcms, candidate,
-                              output, counts, torch, np, began + max_seconds)
-        manifest = {"schema": p.MODEL_SCHEMA, "arm": p.ARM, "candidate": candidate,
-                    "candidate_id": "weak-hey-" + candidate.lower() + "-w1", "keyword_id": p.CANDIDATES[candidate],
+                              output, counts, torch, np, began + max_seconds, protocol)
+        manifest = {"schema": p.model_schema(protocol), "arm": protocol["arm"], "candidate": candidate,
+                    "candidate_id": p.candidate_id(protocol, candidate), "keyword_id": p.CANDIDATES[candidate],
                     "training_protocol_sha256": protocol_sha, "corpus_sha256": corpus_sha,
+                    **p.recovery_identity(protocol),
                     "fit_ledger_path": ledger_path, "fit_ledger_sha256": ledger_sha,
                     "global_budget_audit_sha256": protocol["global_budget_audit_sha256"],
                     "seed": identity["seed"], "selected_checkpoint_step": 2048, "actual_optimizer_updates": 2048,
@@ -225,7 +249,8 @@ def run(protocol_path, protocol_sha, corpus_path, corpus_sha, root, candidate, o
                     "holdout_pcm_opened": False, "supervision": protocol["loss"],
                     "runtime": {"python": sys.version, "torch": torch.__version__, "numpy": np.__version__}}
         p.write_once(output / "MODEL_MANIFEST.json", manifest)
-        report = {"schema": "kws-weak-intent-fit-returned-v1", "status": "WEAK_INTENT_FIT_COMPLETE_NOT_QUALIFIED",
+        report = {"schema": "kws-weak-intent-fit-returned-v2" if p.is_recovery(protocol) else "kws-weak-intent-fit-returned-v1",
+                  "arm": protocol["arm"], **p.recovery_identity(protocol), "status": "WEAK_INTENT_FIT_COMPLETE_NOT_QUALIFIED",
                   "candidate": candidate, "counts": counts.report(), "selected_step": 2048,
                   "model_manifest_sha256": p.file_sha(output / "MODEL_MANIFEST.json"),
                   "holdout_pcm_opened": False, "elapsed_seconds": time.monotonic() - began,

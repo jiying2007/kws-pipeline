@@ -116,22 +116,27 @@ def read_native(logits_path, frames_path, events_path, pcm_samples, candidate, p
                     "python_c11_decoder_parity": check_decoder}
 
 
-def validate_model(directory, manifest_sha, protocol_sha, corpus_sha):
+def validate_model(directory, manifest_sha, protocol_sha, corpus_sha, protocol=None):
     root = Path(directory)
+    protocol = {} if protocol is None else protocol
     manifest = p.pinned(root / "MODEL_MANIFEST.json", manifest_sha)
-    p.need(manifest.get("schema") == p.MODEL_SCHEMA and manifest.get("candidate") in p.CANDIDATES
-           and manifest.get("arm") == p.ARM and manifest.get("source_qualification_id") is None
+    p.need(manifest.get("schema") == p.model_schema(protocol) and manifest.get("candidate") in p.CANDIDATES
+           and manifest.get("arm") == protocol.get("arm", p.ARM) and manifest.get("source_qualification_id") is None
            and manifest.get("synthetic_research_qualified") is False and manifest.get("human_gold") is False
            and manifest.get("promotion_allowed") is False and manifest.get("speech_evidence_status") == "UNKNOWN",
            "W1_MODEL_IDENTITY_NOT_QUALIFIED")
     candidate = manifest["candidate"]
     p.need(manifest.get("keyword_id") == p.CANDIDATES[candidate]
-           and manifest.get("candidate_id") == "weak-hey-" + candidate.lower() + "-w1"
+           and manifest.get("candidate_id") == p.candidate_id(protocol, candidate)
            and manifest.get("seed") == p.SEEDS[candidate] and manifest.get("pack_bytes") == 216960,
            "W1_CANDIDATE_IDENTITY_MISMATCH")
     p.need(manifest.get("training_protocol_sha256") == protocol_sha and manifest.get("corpus_sha256") == corpus_sha
            and manifest.get("selected_checkpoint_step") == 2048 and manifest.get("actual_optimizer_updates") == 2048
            and manifest.get("holdout_pcm_opened") is False, "ACTUAL_FROZEN_W1_FIT_REQUIRED")
+    if p.is_recovery(protocol):
+        p.need(all(manifest.get(k) == v for k, v in p.recovery_identity(protocol).items())
+               and p.pinned(root / "TRAINING_PROTOCOL.json", protocol_sha) == protocol,
+               "ACTUAL_W1R_SOURCE_AND_TRAINING_IDENTITIES")
     for field, name in (("checkpoint_sha256", "candidate.pt"), ("npz_sha256", "candidate.npz"),
                         ("pack_sha256", "candidate.kwv7"), ("export_parity_sha256", "EXPORT_PARITY.json"),
                         ("training_trace_sha256", "TRAINING_TRACE.json")):
@@ -185,7 +190,8 @@ def validate_model(directory, manifest_sha, protocol_sha, corpus_sha):
     ledger = p.pinned(manifest["fit_ledger_path"], manifest["fit_ledger_sha256"])
     p.need(ledger.get("output") == str(root.resolve()) and ledger.get("candidate") == manifest["candidate"]
            and ledger.get("training_protocol_sha256") == protocol_sha and ledger.get("corpus_sha256") == corpus_sha
-           and ledger.get("updates_reserved") == 2048, "GLOBAL_FIT_LEDGER_BINDING")
+           and ledger.get("updates_reserved") == 2048 and ledger.get("arm") == protocol.get("arm", p.ARM)
+           and all(ledger.get(k) == v for k, v in p.recovery_identity(protocol).items()), "GLOBAL_FIT_LEDGER_BINDING")
     return manifest
 
 
@@ -195,18 +201,20 @@ def run(protocol_path, protocol_sha, corpus_path, corpus_sha, root, model_direct
     protocol = p.pinned(protocol_path, protocol_sha)
     p.validate_protocol(protocol, root)
     corpus = p.pinned(corpus_path, corpus_sha)
-    model = validate_model(model_directory, model_manifest_sha, protocol_sha, corpus_sha)
+    model = validate_model(model_directory, model_manifest_sha, protocol_sha, corpus_sha, protocol)
     candidate = model["candidate"]
     ledger = Path(protocol["global_ledger"])
-    fits = [p.read_json(path) for path in ledger.glob("fit-*.json") if p.read_json(path).get("arm") == p.ARM]
+    fits = [p.read_json(path) for path in ledger.glob("fit-*.json")
+            if p.read_json(path).get("arm") in (p.ARM, p.RECOVERY_ARM)]
     p.need(len(fits) == 2 and {f["candidate"] for f in fits} == set(p.CANDIDATES), "BOTH_INDEPENDENT_FITS_BEFORE_HOLDOUT")
     for fit in fits:
         other = Path(fit["output"])
-        validate_model(other, p.file_sha(other / "MODEL_MANIFEST.json"), protocol_sha, corpus_sha)
+        validate_model(other, p.file_sha(other / "MODEL_MANIFEST.json"), protocol_sha, corpus_sha, protocol)
     output = Path(output)
     output.mkdir(exist_ok=False, mode=0o700)
     claim = ledger / ("holdout-" + candidate + ".json")
-    p.write_once(claim, {"schema": "kws-weak-holdout-once-v1", "candidate": candidate,
+    p.write_once(claim, {"schema": "kws-weak-holdout-once-v2" if p.is_recovery(protocol) else "kws-weak-holdout-once-v1",
+                        "arm": protocol["arm"], **p.recovery_identity(protocol), "candidate": candidate,
                         "model_manifest_sha256": model_manifest_sha, "protocol_sha256": protocol_sha,
                         "corpus_sha256": corpus_sha, "output": str(output.resolve()), "retry_allowed": False})
     counts = {"native_forwards_attempted": 0, "native_forwards_completed": 0}
@@ -252,7 +260,8 @@ def run(protocol_path, protocol_sha, corpus_path, corpus_sha, root, model_direct
             group["triggered"] += int(bool(row["event_samples"]))
             group["events"] += len(row["event_samples"])
             group["maximum_complete_scores"].append(row["maximum_complete_score"])
-        report = {"schema": "kws-weak-intent-holdout-readout-v1", "status": "ACTUAL_NATIVE_DIAGNOSTIC_READOUT_NOT_QUALIFIED",
+        report = {"schema": "kws-weak-intent-holdout-readout-v2" if p.is_recovery(protocol) else "kws-weak-intent-holdout-readout-v1",
+                  "arm": protocol["arm"], **p.recovery_identity(protocol), "status": "ACTUAL_NATIVE_DIAGNOSTIC_READOUT_NOT_QUALIFIED",
                   "candidate": candidate, "model_manifest_sha256": model_manifest_sha,
                   "protocol_sha256": protocol_sha, "corpus_sha256": corpus_sha,
                   "working_point": protocol["working_point"], "threshold_selected": False,

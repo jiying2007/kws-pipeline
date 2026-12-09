@@ -32,6 +32,10 @@ CANDIDATES = {"MERO": 2, "VOSEN": 1}
 SEEDS = {"MERO": 75001, "VOSEN": 75002}
 CHECKPOINTS = (192, 512, 1024, 2048)
 ARM = "W1-positive-intent-unlabeled-consistency-v1"
+RECOVERY_SCHEMA = "kws-weak-intent-recovery-protocol-v2"
+RECOVERY_MODEL_SCHEMA = "kws-weak-intent-recovery-trained-model-v2"
+RECOVERY_CORPUS_SCHEMA = "kws-weak-intent-recovery-corpus-v2"
+RECOVERY_ARM = "W1R-short-input-native-pcm-v2"
 POINT = {"decoder": "ctc-sequence-score-v1", "min_window_frames": 3,
          "max_window_frames": 160, "cooldown_samples": 16000,
          "score_threshold": 0.0, "min_complete_margin": 0.0}
@@ -64,6 +68,36 @@ SPEC = {
     "parity_atol": .0002, "parity_rtol": .0002,
     "automatic_retries": 0,
 }
+RECOVERY_SPEC = {
+    **SPEC, "arm": RECOVERY_ARM,
+    "recovery_timing": "post_generation_pre_fit",
+    "input_geometry": {"minimum_pcm_samples": 832, "minimum_frames": 3,
+                       "maximum_pcm_samples": 256000, "n_fft": 512, "win_length": 400,
+                       "hop_length": 160, "mel_bands": 40, "center": False,
+                       "ctc_tokens": [1, 2, 3], "waveform_modification": "none"},
+    "recovery_scope": "short-input reader and weak frontend only; original FAILED remains FAILED",
+}
+RECOVERY_REFS = ("source_protocol", "source_custody_input", "incomplete_corpus", "failed_terminal",
+                 "custody_stderr", "source_configuration", "original_implementation_retention")
+
+
+def is_recovery(protocol):
+    return protocol.get("schema") == RECOVERY_SCHEMA
+
+
+def model_schema(protocol):
+    return RECOVERY_MODEL_SCHEMA if is_recovery(protocol) else MODEL_SCHEMA
+
+
+def candidate_id(protocol, candidate):
+    return "weak-hey-" + candidate.lower() + ("-w1r" if is_recovery(protocol) else "-w1")
+
+
+def recovery_identity(protocol):
+    if not is_recovery(protocol):
+        return {}
+    return {"source_protocol_sha256": protocol["recovery"]["source_protocol_sha256"],
+            "recovery_binding_sha256": digest(canonical(protocol["recovery"]))}
 
 
 def file_sha(path):
@@ -268,9 +302,95 @@ def freeze(design_path, root, ledger, budget_audit_path, budget_audit_sha, outpu
     return file_sha(output)
 
 
+def validate_recovery_binding(document, root):
+    """Metadata/custody identities only: never open a corpus WAV or native array.
+
+    The original protocol's code pins are checked against retained original
+    bytes. It is not reinterpreted as having run the revised implementation.
+    Actual native-to-PCM validation belongs to validate_corpus(role=...).
+    """
+    recovery = document.get("recovery")
+    need(type(recovery) is dict and recovery.get("schema") == "kws-w1-short-input-recovery-binding-v2"
+         and recovery.get("original_status") == "FAILED_NO_RETRY", "EXPLICIT_W1R_RECOVERY_BINDING")
+    original = json_member(root, recovery["source_protocol"])
+    source_sha = recovery["source_protocol"]["sha256"]
+    need(recovery.get("source_protocol_sha256") == source_sha and original.get("schema") == SCHEMA
+         and all(original.get(k) == v for k, v in SPEC.items()), "ORIGINAL_W1_PROTOCOL_AND_SPEC_REQUIRED")
+    retained = json_member(root, recovery["original_implementation_retention"])
+    need(retained.get("schema") == "kws-w1-original-implementation-retention-v1"
+         and retained.get("original_protocol") == recovery["source_protocol"], "ORIGINAL_CODE_RETENTION_BINDING")
+    files = retained.get("files")
+    old_pins = original.get("implementation_sha256")
+    need(type(files) is list and type(old_pins) is dict and
+         len(files) == len(old_pins) and {f.get("path") for f in files} == set(old_pins)
+         and set(old_pins) == set(implementation_pins()), "COMPLETE_ORIGINAL_IMPLEMENTATION_RETENTION")
+    for item in files:
+        raw = member(root, item["retained_path"], item["sha256"])
+        need(item["sha256"] == old_pins[item["path"]] and item.get("bytes") == len(raw),
+             "ORIGINAL_IMPLEMENTATION_BYTES_CHANGED")
+    for key in ("design", "design_file_sha256", "global_ledger", "global_budget_audit",
+                "global_budget_audit_sha256", "global_budget_audit_path"):
+        need(document.get(key) == original.get(key), "W1R_CANNOT_CHANGE_SOURCE_DESIGN_OR_BUDGET")
+    configuration = json_member(root, recovery["source_configuration"])
+    need(configuration.get("schema") == "kws-w1-source-controller-config-v1"
+         and configuration.get("protocol") == recovery["source_protocol"]
+         and configuration.get("source_exclusions") == original["design"]["source_exclusions"]
+         and configuration["design"]["sha256"] == original["design_file_sha256"]
+         and json_member(root, configuration["design"]) == original["design"], "ORIGINAL_SOURCE_CONFIGURATION_BINDING")
+    source_corpus = json_member(root, recovery["source_custody_input"])
+    incomplete = json_member(root, recovery["incomplete_corpus"])
+    need(source_corpus.get("schema") == CORPUS_SCHEMA
+         and incomplete.get("schema") == "kws-weak-intent-corpus-outcomes-v1",
+         "ORIGINAL_SOURCE_OUTCOME_SCHEMAS")
+    for corpus in (source_corpus, incomplete):
+        need(corpus.get("protocol_sha256") == source_sha
+             and corpus.get("configuration_sha256") == recovery["source_configuration"]["sha256"]
+             and corpus.get("source_evidence_status") == "UNKNOWN" and corpus.get("human_gold") is False
+             and corpus.get("promotion_allowed") is False, "ORIGINAL_SOURCE_CORPUS_BINDING")
+    rows = source_corpus.get("rows")
+    need(type(rows) is list and len(rows) == 144 and rows == incomplete.get("rows")
+         and digest(canonical(rows)) == recovery.get("original_rows_sha256"), "ALL_144_ORIGINAL_ROWS_ORDERED_EQUAL")
+    terminal = json_member(root, recovery["failed_terminal"])
+    need(terminal.get("schema") == "kws-w1-source-batch-terminal-v1"
+         and terminal.get("status") == "FAILED_NO_RETRY" and terminal.get("fit_allowed") is False
+         and terminal.get("source_custody_verified") is False
+         and terminal.get("configuration_sha256") == recovery["source_configuration"]["sha256"]
+         and terminal.get("corpus") == recovery["incomplete_corpus"]
+         and terminal.get("failure", {}).get("phase") == "source_custody_validation"
+         and terminal.get("custody_process", {}).get("returncode") == 1
+         and terminal.get("custody_process", {}).get("verification_model_calls") == 0,
+         "ORIGINAL_FAILED_CUSTODY_MUST_BE_PRESERVED")
+    expected_counts = {"planned_logical_utterances": 144, "logical_starts": 144, "logical_returned": 144,
+                       "logical_failed": 0, "logical_not_dispatched": 0, "logical_unknown_consumed": 0,
+                       "component_starts": 288, "component_start_files": 288, "component_returns": 288,
+                       "component_declared_returns": 288, "component_unknown_consumed": 0,
+                       "model_initializations_budget_charged": 75, "model_initializations_returned": 75,
+                       "model_initializations_unknown_consumed": 0,
+                       "initialization_groups_started": 74, "initialization_groups_returned": 74}
+    need(terminal.get("counts") == expected_counts, "NO_SOURCE_RETRY_OR_INCOMPLETE_GENERATION_RECOVERY")
+    stderr = member(root, recovery["custody_stderr"]["path"], recovery["custody_stderr"]["sha256"])
+    need(stderr.rstrip().endswith(b"ValueError: BOUNDED_REAL_WAVEFORM"), "ONLY_SHORT_INPUT_CUSTODY_FAILURE_RECOVERABLE")
+    short = [{"row_id": r["row_id"], "pcm_samples": r["pcm_samples"]}
+             for r in rows if type(r.get("pcm_samples")) is int and r["pcm_samples"] < 6400]
+    need(short and all(832 <= r["pcm_samples"] < 6400 for r in short)
+         and recovery.get("short_input_rows") == short, "EXACT_UNMODIFIED_SHORT_INPUT_ROSTER")
+    audit = recovery.get("pre_fit_zero_audit")
+    need(type(audit) is dict and audit == {
+        "schema": "kws-w1r-pre-fit-budget-snapshot-v2", "global_ledger": original["global_ledger"],
+        "global_budget_audit_sha256": original["global_budget_audit_sha256"],
+        "historical_target_fits": 0, "historical_target_updates": 0,
+        "fit_record_inventory": [], "target_fits_before_recovery": 0, "reserved_updates_before_recovery": 0,
+        "recovery_model_calls": 0, "source_regeneration_calls": 0}, "EXPLICIT_ZERO_FIT_RECOVERY_SNAPSHOT")
+    need(original["global_budget_audit"]["historical_target_fits"] == 0
+         and original["global_budget_audit"]["historical_target_updates"] == 0,
+         "W1R_MUST_PRECEDE_ANY_TARGET_FIT")
+    return rows
+
+
 def validate_protocol(document, root):
-    need(document.get("schema") == SCHEMA and all(document.get(k) == v for k, v in SPEC.items()),
-         "FROZEN_W1_SPEC_CHANGED")
+    spec = RECOVERY_SPEC if is_recovery(document) else SPEC
+    need(document.get("schema") in (SCHEMA, RECOVERY_SCHEMA)
+         and all(document.get(k) == v for k, v in spec.items()), "FROZEN_W1_SPEC_CHANGED")
     validate_procedural_seeds(document)
     need(document.get("implementation_sha256") == implementation_pins(), "W1_IMPLEMENTATION_CHANGED_AFTER_FREEZE")
     need(type(document.get("global_ledger")) is str and Path(document["global_ledger"]).is_absolute(), "GLOBAL_LEDGER_REQUIRED")
@@ -278,7 +398,63 @@ def validate_protocol(document, root):
     need(is_digest(document.get("global_budget_audit_sha256")), "GLOBAL_BUDGET_AUDIT_PIN")
     need(pinned(document["global_budget_audit_path"], document["global_budget_audit_sha256"]) ==
          document["global_budget_audit"], "ORIGINAL_GLOBAL_BUDGET_AUDIT_CHANGED")
+    if is_recovery(document):
+        validate_recovery_binding(document, root)
     return validate_design(document["design"], root)
+
+
+def freeze_recovery(request_path, request_sha, root, output, corpus_output):
+    """Zero-model, both-role custody recovery; write new files, never old outcomes."""
+    request = pinned(request_path, request_sha)
+    need(request.get("schema") == "kws-weak-intent-recovery-request-v2"
+         and set(request) == {"schema", *RECOVERY_REFS}, "EXPLICIT_RECOVERY_REQUEST")
+    original = json_member(root, request["source_protocol"])
+    source_corpus = json_member(root, request["source_custody_input"])
+    ledger = Path(original["global_ledger"])
+    need(ledger.is_dir() and not ledger.is_symlink(), "ORIGINAL_GLOBAL_LEDGER_REQUIRED")
+    output, corpus_output = Path(output), Path(corpus_output)
+    need(output.resolve() != corpus_output.resolve() and not output.exists() and not corpus_output.exists(),
+         "NEW_RECOVERY_OUTPUT_PATHS_REQUIRED")
+    # The same allocation lock used by fits also makes the zero-fit snapshot
+    # contemporaneous with this freeze, rather than an unchecked declaration.
+    lock = ledger / ".allocation-lock"
+    lock.mkdir()
+    try:
+        need(not list(ledger.glob("fit-*.json")) and not list(ledger.glob("holdout-*.json")),
+             "W1R_MUST_PRECEDE_ANY_TARGET_FIT")
+        audit = validate_budget_audit(original["global_budget_audit"], root, ledger)
+        need(audit["historical_target_fits"] == audit["historical_target_updates"] == 0,
+             "W1R_MUST_PRECEDE_ANY_TARGET_FIT")
+        recovery = {"schema": "kws-w1-short-input-recovery-binding-v2",
+            **{k: request[k] for k in RECOVERY_REFS},
+            "source_protocol_sha256": request["source_protocol"]["sha256"],
+            "original_status": "FAILED_NO_RETRY",
+            "original_rows_sha256": digest(canonical(source_corpus["rows"])),
+            "short_input_rows": [{"row_id": r["row_id"], "pcm_samples": r["pcm_samples"]}
+                                 for r in source_corpus["rows"] if r["pcm_samples"] < 6400],
+            "pre_fit_zero_audit": {"schema": "kws-w1r-pre-fit-budget-snapshot-v2",
+                "global_ledger": str(ledger), "global_budget_audit_sha256": original["global_budget_audit_sha256"],
+                "historical_target_fits": audit["historical_target_fits"],
+                "historical_target_updates": audit["historical_target_updates"],
+                "fit_record_inventory": [], "target_fits_before_recovery": 0,
+                "reserved_updates_before_recovery": 0, "recovery_model_calls": 0, "source_regeneration_calls": 0}}
+        protocol = {**original, "schema": RECOVERY_SCHEMA, **RECOVERY_SPEC,
+                    "recovery": recovery, "implementation_sha256": implementation_pins()}
+        protocol_sha = digest(canonical(protocol) + b"\n")
+        corpus = {**source_corpus, "schema": RECOVERY_CORPUS_SCHEMA, "protocol_sha256": protocol_sha,
+                  "source_protocol_sha256": recovery["source_protocol_sha256"], "recovery": recovery}
+        # Only this independent recovery stage opens both roles. Training's
+        # metadata validator below never opens HOLDOUT audio/native tensors.
+        for role in ("train", "holdout"):
+            validate_corpus(corpus, protocol, protocol_sha, root, role)
+        write_once(output, protocol)
+        need(file_sha(output) == protocol_sha, "ACTUAL_RECOVERY_PROTOCOL_FILE_IDENTITY")
+        write_once(corpus_output, corpus)
+        return {"protocol_sha256": protocol_sha, "corpus_sha256": file_sha(corpus_output),
+                "original_status": "FAILED_NO_RETRY", "verified_original_rows": 144,
+                "recovery_model_calls": 0, "source_regeneration_calls": 0, "target_fits": 0}
+    finally:
+        lock.rmdir()
 
 
 def supervision_role(row, candidate):
@@ -299,23 +475,36 @@ def procedural_pcm(seed, np):
 
 
 def wav_pcm(raw):
+    """Original W1 reader: its 6400-sample gate is deliberately unchanged."""
+    return _wav_pcm(raw, 6400)
+
+
+def recovery_wav_pcm(raw):
+    """W1R only: 512 + 2*160 samples yield three complete frontend frames."""
+    return _wav_pcm(raw, 832)
+
+
+def _wav_pcm(raw, minimum_samples):
     with wave.open(io.BytesIO(raw), "rb") as stream:
         need(stream.getnchannels() == 1 and stream.getsampwidth() == 2
              and stream.getframerate() == 16000 and stream.getcomptype() == "NONE", "PCM16_MONO_16K_REQUIRED")
         count = stream.getnframes()
-        need(6400 <= count <= 256000, "BOUNDED_REAL_WAVEFORM")
+        need(minimum_samples <= count <= 256000, "BOUNDED_REAL_WAVEFORM")
         pcm = stream.readframes(count)
     need(len(pcm) == 2 * count, "COMPLETE_WAV_DATA")
     return pcm
 
 
-def validate_generation(root, row, planned, source, runtime, protocol_sha, ancestry_audit_sha):
+def validate_generation(root, row, planned, source, runtime, protocol_sha, ancestry_audit_sha,
+                        input_contract=SCHEMA):
     """Verify original two-session artifacts, not a caller's verified flag.
 
     The explicit native receipt contract is shared with the prospective source
     controller. Its hashes bind real input IDs, speaker ID, mel and vocoder
     float outputs to the returned 16 kHz waveform.
     """
+    need(input_contract in (SCHEMA, RECOVERY_SCHEMA), "EXPLICIT_NATIVE_INPUT_CONTRACT")
+    reader = recovery_wav_pcm if input_contract == RECOVERY_SCHEMA else wav_pcm
     import numpy as np
     receipt = json_member(root, row["generation"])
     folder = PurePosixPath(row["generation"]["path"]).parent
@@ -434,7 +623,7 @@ def validate_generation(root, row, planned, source, runtime, protocol_sha, ances
                             16000 // divisor, rate // divisor, window=("kaiser", 5.0),
                             padtype="constant", cval=0.0)
     recomputed = np.rint(np.clip(samples, -1.0, 32767.0 / 32768) * 32768).astype("<i2").tobytes()
-    supplied = wav_pcm(member(root, row["wav"]["path"], row["wav"]["sha256"], 1024 * 1024))
+    supplied = reader(member(root, row["wav"]["path"], row["wav"]["sha256"], 1024 * 1024))
     need(recomputed == supplied, "CANONICAL_PCM_NOT_REPRODUCIBLE_FROM_NATIVE_RETURN")
     return receipt
 
@@ -442,8 +631,17 @@ def validate_generation(root, row, planned, source, runtime, protocol_sha, ances
 def validate_corpus(document, protocol, protocol_sha, root, role):
     source_map, planned = validate_protocol(protocol, root)
     need(role in ("train", "holdout"), "ONE_EXPLICIT_AUDIO_ROLE")
-    need(document.get("schema") == CORPUS_SCHEMA and document.get("protocol_sha256") == protocol_sha,
+    recovered = is_recovery(protocol)
+    schema = RECOVERY_CORPUS_SCHEMA if recovered else CORPUS_SCHEMA
+    source_sha = protocol["recovery"]["source_protocol_sha256"] if recovered else protocol_sha
+    reader = recovery_wav_pcm if recovered else wav_pcm
+    need(document.get("schema") == schema and document.get("protocol_sha256") == protocol_sha,
          "CORPUS_PROTOCOL_BINDING")
+    if recovered:
+        original = json_member(root, protocol["recovery"]["source_custody_input"])
+        need(document == {**original, "schema": RECOVERY_CORPUS_SCHEMA, "protocol_sha256": protocol_sha,
+                          "source_protocol_sha256": source_sha, "recovery": protocol["recovery"]},
+             "W1R_CORPUS_MUST_PRESERVE_ORIGINAL_ORDERED_ROWS_AND_METADATA")
     rows = document.get("rows")
     need(type(rows) is list and len(rows) == len(planned) and
          len({r.get("row_id") for r in rows}) == len(planned)
@@ -467,9 +665,10 @@ def validate_corpus(document, protocol, protocol_sha, root, role):
             continue  # Never open held-out waveform/tensors during training.
         need(row["outcome"] == "returned", "INCOMPLETE_W1_ROLE_NO_AUTOMATIC_REPLACEMENT")
         runtime = next(r for r in protocol["design"]["runtimes"] if r["engine_family"] == source["engine_family"])
-        validate_generation(root, row, design_row, source, runtime, protocol_sha,
-                            protocol["design"]["source_exclusions"]["sha256"])
-        pcm = wav_pcm(member(root, row["wav"]["path"], row["wav"]["sha256"], 1024 * 1024))
+        validate_generation(root, row, design_row, source, runtime, source_sha,
+                            protocol["design"]["source_exclusions"]["sha256"],
+                            input_contract=RECOVERY_SCHEMA if recovered else SCHEMA)
+        pcm = reader(member(root, row["wav"]["path"], row["wav"]["sha256"], 1024 * 1024))
         need(type(row.get("pcm_samples")) is int and len(pcm) == 2 * row["pcm_samples"]
              and digest(pcm) == row["pcm_sha256"], "ACTUAL_PCM_IDENTITY")
         selected.append(row)
@@ -489,7 +688,11 @@ def reserve_fit(protocol, protocol_sha, corpus_sha, candidate, output):
         records = [read_json(p) for p in ledger.glob("fit-*.json") if p.is_file()]
         for old in records:
             need(type(old.get("updates_reserved")) is int and old["updates_reserved"] > 0, "UNACCOUNTED_GLOBAL_FIT")
-        same = [r for r in records if r.get("arm") == ARM]
+        # W1R replaces an unstarted W1 training contract; it is not another
+        # allowance. Both identities share the original two-fit ceiling.
+        same = [r for r in records if r.get("arm") in (ARM, RECOVERY_ARM)]
+        arm = protocol.get("arm", ARM)
+        need(arm in (ARM, RECOVERY_ARM), "EXPLICIT_WEAK_STUDY_ARM")
         audit = protocol["global_budget_audit"]
         prior_fits = audit["historical_target_fits"] + len(records)
         prior_updates = audit["historical_target_updates"] + sum(r["updates_reserved"] for r in records)
@@ -499,11 +702,12 @@ def reserve_fit(protocol, protocol_sha, corpus_sha, candidate, output):
         need(not any(r.get("candidate") == candidate for r in same), "W1_FIT_ALREADY_STARTED_NO_RETRY")
         need(all(r.get("training_protocol_sha256") == protocol_sha and r.get("corpus_sha256") == corpus_sha for r in same),
              "W1_PROSPECTIVE_PROTOCOL_OR_CORPUS_CHANGED")
-        record = {"arm": ARM, "candidate": candidate, "seed": SEEDS[candidate], "seed_index": 0,
+        record = {"arm": arm, "candidate": candidate, "seed": SEEDS[candidate], "seed_index": 0,
                   "training_protocol_sha256": protocol_sha, "corpus_sha256": corpus_sha,
                   "updates_reserved": 2048, "output": str(Path(output).resolve()),
                   "global_budget_audit_sha256": protocol["global_budget_audit_sha256"],
-                  "previous_global_fits": prior_fits, "previous_global_reserved_updates": prior_updates}
+                  "previous_global_fits": prior_fits, "previous_global_reserved_updates": prior_updates,
+                  **recovery_identity(protocol)}
         path = ledger / ("fit-" + digest(canonical(record)) + ".json")
         write_once(path, record)
         return record, str(path), file_sha(path)
@@ -518,9 +722,17 @@ def main():
     for name in ("design", "root", "ledger", "budget-audit", "output"):
         freeze_parser.add_argument("--" + name, type=Path, required=True)
     freeze_parser.add_argument("--budget-audit-sha256", required=True)
+    recovery_parser = sub.add_parser("freeze-recovery")
+    for name in ("request", "root", "output", "corpus-output"):
+        recovery_parser.add_argument("--" + name, type=Path, required=True)
+    recovery_parser.add_argument("--request-sha256", required=True)
     args = parser.parse_args()
-    print("protocol_sha256=" + freeze(args.design, args.root, args.ledger,
-                                     args.budget_audit, args.budget_audit_sha256, args.output))
+    if args.command == "freeze-recovery":
+        print(json.dumps(freeze_recovery(args.request, args.request_sha256, args.root,
+                                        args.output, args.corpus_output), sort_keys=True))
+    else:
+        print("protocol_sha256=" + freeze(args.design, args.root, args.ledger,
+                                         args.budget_audit, args.budget_audit_sha256, args.output))
 
 
 if __name__ == "__main__":

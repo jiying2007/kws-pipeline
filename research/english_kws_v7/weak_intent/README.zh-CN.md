@@ -139,6 +139,51 @@ VOSEN 对应另一模型及新的输出。每模型实际执行 48 条 HOLDOUT �
 
 此结果可以证明权重、导出和 native 路径实际运行，并测量新声型上的生成意图一致性；是否识别了正确发音、是否满足真实产品误唤/远场指标，仍需独立来源与整轨/实板证据。
 
+## W1R v2：保留原始短输入的独立恢复协议
+
+W1 v1 的 WAV reader 与共享训练前端要求至少 6400 个采样点。这个合同下限比实际 FFT512、hop160 和三个不同 CTC 标签所需的几何下限更长：完整帧数为 `1 + floor((N − 512) / 160)`，因此 `N = 832` 正好有 3 帧，能够容纳 `[1,2,3]` 的 CTC 路径。W1R 为已完整生成、仅因该最短输入检查而未通过 custody 的固定语料提供单独版本；它属于**生成后、首次拟合前的透明协议修订**。它不会把原失败记录改成成功。
+
+| 身份 | W1 v1 | W1R v2 |
+| --- | --- | --- |
+| 协议 schema | `kws-weak-intent-protocol-v1` | `kws-weak-intent-recovery-protocol-v2` |
+| 研究臂 | `W1-positive-intent-unlabeled-consistency-v1` | `W1R-short-input-native-pcm-v2` |
+| 语料 schema | `kws-weak-intent-corpus-v1` | `kws-weak-intent-recovery-corpus-v2` |
+| 模型 schema | `kws-weak-intent-trained-model-v1` | `kws-weak-intent-recovery-trained-model-v2` |
+| WAV / 前端下限 | 原 6400 样本要求 | 832 样本、3 个完整前端帧 |
+| 实际原生生成身份 | 原 source protocol SHA | 同一个原 source protocol SHA；新 training protocol SHA 单列 |
+
+v1 的 reader 默认值和共享强训练器保持原规则。v2 的弱研究前端独立实现相同的 Hann400/FFT512/hop160/40-Mel/`center=False` 数值公式，参数形状、模型、优化器、目标函数、种子、固定最终权重、工作点及真实 C11 内核不变。恢复不对原 PCM 补零、剪裁、变速、重新合成或弃样；完整 144 行的顺序、来源、角色、意图、原始回执和 WAV/PCM 摘要必须与原两份语料清单完全相同。语音证据仍为 `UNKNOWN`。
+
+恢复请求只包含以下文件引用，均为相对 `--root` 的真实 `{path,sha256}`：
+
+```json
+{
+  "schema": "kws-weak-intent-recovery-request-v2",
+  "source_protocol": {"path": "ORIGINAL-PROTOCOL.json", "sha256": "ACTUAL_SHA256"},
+  "source_custody_input": {"path": "original/SOURCE_CUSTODY_INPUT.json", "sha256": "ACTUAL_SHA256"},
+  "incomplete_corpus": {"path": "original/INCOMPLETE_CORPUS.json", "sha256": "ACTUAL_SHA256"},
+  "failed_terminal": {"path": "original/TERMINAL.json", "sha256": "ACTUAL_SHA256"},
+  "custody_stderr": {"path": "original/custody.stderr.log", "sha256": "ACTUAL_SHA256"},
+  "source_configuration": {"path": "ORIGINAL-SOURCE-CONFIG.json", "sha256": "ACTUAL_SHA256"},
+  "original_implementation_retention": {"path": "ORIGINAL-IMPLEMENTATION-RETENTION.json", "sha256": "ACTUAL_SHA256"}
+}
+```
+
+原实现保留清单 schema 为 `kws-w1-original-implementation-retention-v1`。它的 `original_protocol` 引用原协议，`files` 完整覆盖原协议的 `implementation_sha256`：每项含原 repo 相对 `path`、相对 workspace 的 `retained_path`、原 `sha256` 与 `bytes`。验证器逐个读取保留的真实源码字节，不把修订后的文件冒充旧实现。原 source config/design、全局预算审计、原 `FAILED_NO_RETRY`、原 custody 错误及全分母均继续核验。
+
+```bash
+python research/english_kws_v7/weak_intent/protocol.py freeze-recovery \
+  --request W1R-RECOVERY-REQUEST.json --request-sha256 "$RECOVERY_REQUEST_SHA256" \
+  --root /ABS/WORKSPACE \
+  --output W1R-TRAINING-PROTOCOL.json --corpus-output W1R-CORPUS.json
+```
+
+此操作不调用模型。它锁住原全局账本，核实历史目标 fits/updates 为零且没有新 fit/holdout 记录；随后对 TRAIN 与 HOLDOUT 全部原始请求、两级首返回、实际张量、mel 交接及完整 native→PCM 转换做真实核验，全部通过才写两个新文件。`recovery.pre_fit_zero_audit` 保存这次冻结时的零拟合快照，`original_rows_sha256` 固定有序行对象。原失败文件保留在原路径，新协议和新语料写到新路径。
+
+后续 `validate_protocol` 的 recovery 检查只读取来源元数据、保留源码及配置资产，不打开语料 WAV 或 native 数组。`validate_corpus(..., role='train')` 只对 96 条 TRAIN 执行音频/张量验证，HOLDOUT 的首次 KWS 前向仍须等两个独立 fit 完成。独立 custody 阶段读过 HOLDOUT 音频不构成训练、模型选择或留源 KWS 读出。
+
+训练与回放使用前述同一 CLI，替换成新 W1R protocol/corpus 的实际文件 SHA 和全新输出目录。模型 `candidate_id` 后缀变为 `-w1r`，manifest 同时记录原 `source_protocol_sha256`、新 `training_protocol_sha256` 和恢复绑定的摘要。`reserve_fit` 将 W1/W1R 两个身份合并计入同一 2 fits/4096 更新限额，同时继续占用原 16 fits/32768 更新全局额度；版本变更不会重新分配预算或允许重试。正式 G5 继续拒绝两个弱研究模型 schema。
+
 ## 验证范围
 
 ```bash
@@ -146,3 +191,5 @@ python -m unittest tests.test_english_kws_v7_weak_intent -v
 ```
 
 小测试验证 UNKNOWN 不进 blank、双视图梯度、全局预算不重置、源根/SID 拒绝、两级原生数组与重采样防篡改、弱 schema 被正式 G5 拒绝，以及非语音零权重 C11 解析夹具。夹具测试没有目标模型优化更新或 TTS 调用；任何测试通过都不能记成实际训练或来源资格成果。
+
+W1R 回归还验证 831 拒绝、832→3 帧、原 v1 仍拒绝短波形、完整长度前端与共享公式逐元素一致，以及解析构造的 Mel 透传参数在实际 C11 中得到同一短输入输出。该参数包由手写恒等映射和零记忆权重构成，不是训练权重。元数据防读测试不创建任何 HOLDOUT WAV/native 文件，确认协议校验与 TRAIN 路径能保持隔离，并拒绝改序行、改写原失败身份、替换旧 source SHA 和篡改保留源码。
