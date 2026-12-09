@@ -17,6 +17,8 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_request_normalized_budget.py
       - tests/test_english_kws_v7_learning_rate_contract.py
       - tests/test_english_kws_v7_learning_rate_budget.py
+      - tests/test_english_kws_v7_step_size_contract.py
+      - tests/test_english_kws_v7_step_size_budget.py
       - tools/statistical_bounds.py
       - training/english_kws_dual_track_v7_silver.py
       - automation/english_kws_dual_track_v7_admit.py
@@ -87,6 +89,8 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_request_normalized_budget.py -v
           python3 -I -S -B tests/test_english_kws_v7_learning_rate_contract.py -v
           python3 -I -S -B tests/test_english_kws_v7_learning_rate_budget.py -v
+          python3 -I -S -B tests/test_english_kws_v7_step_size_contract.py -v
+          python3 -I -S -B tests/test_english_kws_v7_step_size_budget.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_g2.py -v
           python3 -I -S -B tests/test_english_kws_v7_custody.py -v
