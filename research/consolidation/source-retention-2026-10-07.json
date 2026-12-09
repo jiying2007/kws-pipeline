@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 87081,
-      "git_blob_sha1": "1a93ed0a69316ca663c7ea29843802e533fcb486",
-      "sha256": "0a90247623aa6d41be9823ed27d6b9f79d7d5ef7f4c32ae41dbe7088d8942346"
+      "bytes": 88359,
+      "git_blob_sha1": "2a7f8f86b11347f223141fcf084cbb49a544641a",
+      "sha256": "54ac3e6cc8e724a3c3f0161617cf56682e622490a3aa68d3acbcde6f1d497c42"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55315,6 +55315,53 @@
         }
       ],
       "execution_authority": "Constructed numeric and process fixtures only; no new TTS, ASR, encoder or product training. Actual optimization audit execution is governed by its separate sealed private plan."
+    },
+    {
+      "id": "english-v7-exploration-scored-sdk-ci-retention-20261209",
+      "date": "2026-12-09",
+      "base_commit": "f1b451bae73219cdb7d16d368cb3c83695e8b61d",
+      "source_commit": "2edc782ab5a56fd738de62a45b829e4bfe2dca77",
+      "previous_manifest_sha256": "5bb4872d0dbe8438f800b84ba3ac7f13b565bc8dfaad46d8ffbc6aaee7533455",
+      "workflow_source_changed": true,
+      "scope": "Register the current CI bytes for the standalone V7 scored SDK ARMv7 build, four CTests, installed consumer under QEMU, and the V7 source and constructed numeric contract checks.",
+      "rationale": "PR 909 already contains both workflow updates at the exact source commit above. Bind their actual byte counts, SHA256 and Git blob identities in the existing current-workflow registries. Preserve all 718 retained files, 834 provenance rows, 235 prior maintenance entries, the original PR 485 CI archive, all other active workflows and registered research source groups. This metadata repair changes no verifier, test expectation, execution gate, frozen acoustic source or historical identity.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 87081,
+            "git_blob_sha1": "1a93ed0a69316ca663c7ea29843802e533fcb486",
+            "sha256": "0a90247623aa6d41be9823ed27d6b9f79d7d5ef7f4c32ae41dbe7088d8942346"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 88359,
+            "git_blob_sha1": "2a7f8f86b11347f223141fcf084cbb49a544641a",
+            "sha256": "54ac3e6cc8e724a3c3f0161617cf56682e622490a3aa68d3acbcde6f1d497c42"
+          }
+        },
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 7174,
+            "sha256": "6b9e86e0bfa8098b4b5bf986029e8207563cff5821b267719389990593e2b12d",
+            "git_blob_sha1": "49c3e278f59ec5d060ce6645006f733ece9a6186"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 8684,
+            "sha256": "0f32c38dd50649776e14575d7fddfe1315d325917ee78f24e4087093b3312c96",
+            "git_blob_sha1": "c812ee86a3c1ab7df9f3287944a5572868b8c5a8"
+          }
+        }
+      ],
+      "execution_authority": "Continuous engineering checks use constructed fixtures and QEMU. This registration grants no source generation, observer inference, experiment training or qualification authority and does not claim SSC305 board performance."
     }
   ],
   "current_added_active_workflows": [
@@ -55489,9 +55536,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 7174,
-      "sha256": "6b9e86e0bfa8098b4b5bf986029e8207563cff5821b267719389990593e2b12d",
-      "git_blob_sha1": "49c3e278f59ec5d060ce6645006f733ece9a6186"
+      "bytes": 8684,
+      "sha256": "0f32c38dd50649776e14575d7fddfe1315d325917ee78f24e4087093b3312c96",
+      "git_blob_sha1": "c812ee86a3c1ab7df9f3287944a5572868b8c5a8"
     }
   ],
   "current_source_revision": {
