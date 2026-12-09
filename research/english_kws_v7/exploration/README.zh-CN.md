@@ -2,6 +2,15 @@
 
 本目录落实2026-12-09方案中的来源证据、候选快照、有限学习曲线和真实导出。它不改变历史R17/R40失败，不打开旧V7训练配置，也不签发旧G1 ENTRY。`promotion_allowed=false` 始终保留。
 
+## 2026-12-09 E1-A repair1 终态
+
+[公开全局聚合](results/e1-a-repair1-20261209-summary.json)按原始字节保留，SHA256：
+`785f86b2a50bc7558049e30316db3f52a4c056feaa1849ee7a3920c40ad9aa02`。
+
+本轮84次生成均完成并通过生成回执复核，四观察器共336次原生观察完成。冻结规则支持0/84条，84/84条保留UNKNOWN；UNKNOWN表示固定证据规则未提供充分支持，不能等同于84条发音错误。分析新增模型调用为0，没有拟合阈值，也没有人工真值。
+
+唯一的配置修复研究预算已耗用，不自动补样。E1-B及两候选真实研究训练尚未启动，本轮不建立新来源资格或训练权限。公开聚合继续保持 `screening_only=true`、`source_qualification=false`、`training_authority=false`、`old_g1_modified=false` 和 `promotion_allowed=false`；旧G1及历史失败状态不变。
+
 ## 可执行入口
 
 所有命令从仓库根目录运行；输入须为真实生成和原生观察产物。未满足依赖时命令失败，不能用测试夹具替代科研样本。
