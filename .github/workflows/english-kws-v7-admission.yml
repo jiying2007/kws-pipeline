@@ -11,6 +11,8 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_exploration_observe.py
       - tests/test_english_kws_v7_weak_intent.py
       - tests/test_english_kws_v7_path_mean.py
+      - tests/test_english_kws_v7_weak_phone_python.py
+      - tests/test_english_kws_v7_weak_phone_native.py
       - tools/statistical_bounds.py
       - training/english_kws_dual_track_v7_silver.py
       - automation/english_kws_dual_track_v7_admit.py
@@ -75,6 +77,8 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_exploration_observe.py -v
           python3 -I -S -B tests/test_english_kws_v7_scored.py -v
           python3 -I -S -B tests/test_english_kws_v7_path_mean.py -v
+          python3 -I -S -B tests/test_english_kws_v7_weak_phone_native.py -v
+          python3 -I -S -B research/english_kws_v7/weak_phone/test_budget.py
           python3 -I -S -B tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_g2.py -v
           python3 -I -S -B tests/test_english_kws_v7_custody.py -v
@@ -109,6 +113,12 @@ jobs:
           python3 -I -S -B -OO tests/test_english_kws_v7_device_callbacks.py -v
           git diff --check
           test -z "$(git status --porcelain)"
+      - name: Build and install the standalone weak-phone C11 SDK without model inputs
+        run: |
+          cmake -S research/english_kws_v7/weak_phone -B "$RUNNER_TEMP/weak-phone-host" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/weak-phone-sdk"
+          cmake --build "$RUNNER_TEMP/weak-phone-host" --parallel 2
+          cmake --install "$RUNNER_TEMP/weak-phone-host"
   exploration-numeric-contracts:
     if: github.repository == 'jiying2007/kws-pipeline'
     runs-on: ubuntu-24.04
@@ -135,6 +145,7 @@ jobs:
         run: |
           python3 -I -B tests/test_english_kws_v7_exploration.py -v
           python3 -I -B tests/test_english_kws_v7_weak_intent.py -v
+          python3 -I -B tests/test_english_kws_v7_weak_phone_python.py -v
           git diff --check
           test -z "$(git status --porcelain)"
   sequence-numeric-contracts:

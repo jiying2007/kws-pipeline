@@ -1436,6 +1436,17 @@ jobs:
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/v7-arm-sdk"
           cmake --build build-v7-arm-consumer --parallel 2
           /usr/bin/qemu-arm-static -L "$KWS_ARM_SYSROOT" ./build-v7-arm-consumer/v7_sdk_consumer
+      - name: Cross build and install the independent weak-phone C11 SDK without model inputs
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          cmake -S research/english_kws_v7/weak_phone -B "$RUNNER_TEMP/weak-phone-arm" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=armv7 \
+            -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc \
+            -DCMAKE_C_FLAGS="-mcpu=cortex-a32 -mfpu=neon-vfpv4 -mfloat-abi=hard" \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/weak-phone-arm-sdk"
+          cmake --build "$RUNNER_TEMP/weak-phone-arm" --parallel 2
+          cmake --install "$RUNNER_TEMP/weak-phone-arm"
       - name: Frontend C/spec parity on the Cortex-A32 build
         run: |
           set -euo pipefail
