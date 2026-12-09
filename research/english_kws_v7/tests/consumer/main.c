@@ -1,19 +1,26 @@
 #include "v7_device_binding.h"
+#include "v7_device_binding_scored.h"
 
 _Static_assert(EN_V7_BINDING_BYTES == 220u, "V7 device binding ABI");
+_Static_assert(EN_V7_SCORED_BINDING_BYTES == 236u, "V7 scored device binding ABI");
 
 /* Keep the device entry point linked even in optimized consumer builds.
  * Only its address is read: no model is loaded and no audio is processed. */
 static int (*volatile device_start_entry)(
     en_v7_kws_stream *, en_v7_kws_model *, const void *, size_t,
     const uint8_t *, size_t, const en_v7_device_identity *) = en_v7_device_start;
+static int (*volatile scored_device_start_entry)(
+    en_v7_kws_scored_stream *, en_v7_kws_model *, const void *, size_t,
+    const uint8_t *, size_t, const en_v7_device_identity *) = en_v7_scored_device_start;
 
 int main(void) {
-    if (device_start_entry == NULL) {
+    if (device_start_entry == NULL || scored_device_start_entry == NULL) {
         return 1;
     }
     if (en_v7_kws_model_bytes() != sizeof(en_v7_kws_model) ||
-        en_v7_kws_stream_bytes() != sizeof(en_v7_kws_stream)) {
+        en_v7_kws_stream_bytes() != sizeof(en_v7_kws_stream) ||
+        en_v7_kws_scored_stream_bytes() != sizeof(en_v7_kws_scored_stream) ||
+        en_v7_ctc_scored_state_bytes() != sizeof(en_v7_ctc_scored_state)) {
         return 2;
     }
     return 0;

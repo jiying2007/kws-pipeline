@@ -5,6 +5,10 @@ name: English KWS V7 candidate-relative admission contracts
     paths:
       - tests/test_english_kws_v7_g5_replay.py
       - tests/test_english_kws_v7_g5_metrics.py
+      - tests/test_english_kws_v7_e1_source.py
+      - tests/test_english_kws_v7_scored.py
+      - tests/test_english_kws_v7_exploration.py
+      - tests/test_english_kws_v7_exploration_observe.py
       - tools/statistical_bounds.py
       - training/english_kws_dual_track_v7_silver.py
       - automation/english_kws_dual_track_v7_admit.py
@@ -65,6 +69,9 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_r40_formal.py -v
           python3 -I -S -B tests/test_english_kws_v7_r41_sequence.py -v
           python3 -I -S -B tests/test_english_kws_v7_paired_source.py -v
+          python3 -I -S -B tests/test_english_kws_v7_e1_source.py -v
+          python3 -I -S -B tests/test_english_kws_v7_exploration_observe.py -v
+          python3 -I -S -B tests/test_english_kws_v7_scored.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B tests/test_english_kws_v7_r35_g2.py -v
           python3 -I -S -B tests/test_english_kws_v7_custody.py -v
@@ -97,6 +104,33 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_native_events.py -v
           python3 -I -S -B tests/test_english_kws_v7_device_callbacks.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_device_callbacks.py -v
+          git diff --check
+          test -z "$(git status --porcelain)"
+  exploration-numeric-contracts:
+    if: github.repository == 'jiying2007/kws-pipeline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only mathematical test dependencies
+        run: |
+          python3 -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+          python3 -m pip install --only-binary=:all: torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify ancestry, evidence release, budgets and actual gradient/C11 parity
+        run: |
+          python3 -I -B tests/test_english_kws_v7_exploration.py -v
           git diff --check
           test -z "$(git status --porcelain)"
   sequence-numeric-contracts:

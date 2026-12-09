@@ -1,7 +1,7 @@
 # V7 C runtime SDK package
 
 This standalone CMake project packages the existing V7 research runtime as an
-installable static C11 library. It contains the runtime, three public headers,
+installable static C11 library. It contains the runtime, six public headers,
 and a relocatable CMake package. It carries no model weights, frozen device
 binding record, calibration result, or release qualification.
 
@@ -50,6 +50,8 @@ The install tree contains:
 - `lib/libEnglishKwsV7.a`;
 - `include/v7_ctc.h`, `include/v7_kws_stream.h`, and
   `include/v7_device_binding.h`;
+- `include/v7_ctc_scored.h`, `include/v7_kws_scored.h`, and
+  `include/v7_device_binding_scored.h` for the separately versioned scored path;
 - `lib/cmake/EnglishKwsV7/EnglishKwsV7Config.cmake` and its exported target files.
 
 `GNUInstallDirs` may select a different library directory. Both library and
@@ -102,6 +104,22 @@ one declared native token intervention with shared source settings. The
 learns from complete archived phoneme-posterior sequences, with whole-person
 and joint source/person holdouts. Its host observer dependency and development
 weights do not replace the deployable V7 KWS model or grant G1 admission.
+
+## Bounded synthetic exploration (2026-12-09)
+
+The [new exploration path](exploration/README.zh-CN.md) connects fixed-budget
+source generation, [four native observers](exploration/OBSERVERS.md), raw
+phoneme evidence, transitive source ancestry, externally pinned TRAIN/DEV
+snapshots and independent 43,876-parameter candidate training. Historical
+failed source studies and disabled training configurations retain their
+original status. Test fixtures are mathematical implementation checks only.
+
+The [scored streaming decoder](scored_decoder.md) sums complete CTC paths,
+requires a complete-word margin and replays the entire state machine for
+each working point. Its new binding is separate from the existing greedy ABI.
+Numerical CAL/LOCKED replay does not establish source admission; the new
+research qualification remains unavailable until independent phrase and
+whole-track source evidence is implemented and supplied.
 
 ## Prospective R35 entry
 
