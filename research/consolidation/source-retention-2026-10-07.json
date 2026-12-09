@@ -55514,6 +55514,35 @@
         }
       ],
       "execution_authority": "Only metadata fixtures, temporary-ledger fixtures and C11 SDK compilation/packaging are added. No training, learned-model inference, audio generation, source qualification or physical-device performance claim is authorized by these CI steps."
+    },
+    {
+      "id": "english-v7-step-size-paired-contrasts-20261209",
+      "date": "2026-12-09",
+      "base_commit": "1ad331fa65cf5c31af5d3db260d2e11eb57ed9a2",
+      "previous_manifest_sha256": "f0253cf47a3a779d32066a1cf976fdc28e7c7f0011009fc8ccb7337142c7daef",
+      "workflow_source_changed": true,
+      "scope": "Register the two isolated generic W5/W6 step-size contract and temporary-ledger test entries with matching V7 source-only path filters.",
+      "rationale": "Publish six frozen source/test files byte-for-byte. Preserve all prior workflow behavior, SDK packaging, archived sources, provenance and maintenance. Only the current V7 workflow identity and one appended maintenance receipt change; no verifier, required check or gate is relaxed.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14005,
+            "sha256": "55d66e482385766d2f0444c7c432b375c46fa126fe0d857b1509c91e94db16f2",
+            "git_blob_sha1": "1dca316273c7c433908b8a84a34593d721ed6594"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14269,
+            "sha256": "21654a26b43d26f2ec07c5d16f81aebe3e4a067cd6ecf587ec8fea12b819ca93",
+            "git_blob_sha1": "3276758ad4b6526a13b6740030dbb52d69a7cb4d"
+          }
+        }
+      ],
+      "execution_authority": "The added tests use metadata, scalar runtime doubles and temporary ledgers only. They do not initialize a learned model, reserve a real fit, read experiment audio, run inference or establish source/device qualification."
     }
   ],
   "current_added_active_workflows": [
@@ -55688,9 +55717,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 14005,
-      "sha256": "55d66e482385766d2f0444c7c432b375c46fa126fe0d857b1509c91e94db16f2",
-      "git_blob_sha1": "1dca316273c7c433908b8a84a34593d721ed6594"
+      "bytes": 14269,
+      "sha256": "21654a26b43d26f2ec07c5d16f81aebe3e4a067cd6ecf587ec8fea12b819ca93",
+      "git_blob_sha1": "3276758ad4b6526a13b6740030dbb52d69a7cb4d"
     }
   ],
   "current_source_revision": {
