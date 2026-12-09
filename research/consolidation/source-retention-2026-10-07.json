@@ -55392,6 +55392,36 @@
         }
       ],
       "execution_authority": "Continuous engineering checks use constructed offline fixtures. This metadata registration grants no model execution or qualification authority."
+    },
+    {
+      "id": "english-v7-path-mean-ci-retention-20261209",
+      "date": "2026-12-09",
+      "base_commit": "aacbe8b3a9f179619d7945ff953763e89b6156a3",
+      "source_commit": "0c9a29a27bb62197305ad990a575148096629777",
+      "previous_manifest_sha256": "be7da2d4616646f43bfc49eea3fda5f1dc732d213bdd531d53d83c817632729c",
+      "workflow_source_changed": true,
+      "scope": "Register the current source-only path-mean mathematical test trigger and invocation.",
+      "rationale": "Bind the active workflow bytes added in PR 912. Preserve every original retained source, provenance entry, historical workflow and previous maintenance record. No verifier, qualification gate or acoustic model is changed.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 8801,
+            "sha256": "8e81723689cda1841b112f03cf065e1f7af9b5b7def9bdfd1bcf407d3382662c",
+            "git_blob_sha1": "2960d52f6245a633a3b005ff161f0e9670e03802"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 8917,
+            "sha256": "0fb05e7433e83877168b54cef9e8d35c87c49e26f74936de73134fc0c70573ff",
+            "git_blob_sha1": "53cf072404692adfdbf5ba37f1673500bfbe96da"
+          }
+        }
+      ],
+      "execution_authority": "Constructed numerical and C11 decoder fixtures only; no audio, learned model inference, fitting or qualification authority."
     }
   ],
   "current_added_active_workflows": [
@@ -55566,9 +55596,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 8801,
-      "sha256": "8e81723689cda1841b112f03cf065e1f7af9b5b7def9bdfd1bcf407d3382662c",
-      "git_blob_sha1": "2960d52f6245a633a3b005ff161f0e9670e03802"
+      "bytes": 8917,
+      "sha256": "0fb05e7433e83877168b54cef9e8d35c87c49e26f74936de73134fc0c70573ff",
+      "git_blob_sha1": "53cf072404692adfdbf5ba37f1673500bfbe96da"
     }
   ],
   "current_source_revision": {
