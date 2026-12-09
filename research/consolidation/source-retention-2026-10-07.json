@@ -55362,6 +55362,36 @@
         }
       ],
       "execution_authority": "Continuous engineering checks use constructed fixtures and QEMU. This registration grants no source generation, observer inference, experiment training or qualification authority and does not claim SSC305 board performance."
+    },
+    {
+      "id": "english-v7-weak-intent-ci-retention-20261209",
+      "date": "2026-12-09",
+      "base_commit": "510561bfe3f5d3cec61db7162d1d69c4453ecca5",
+      "source_commit": "8f98f269d920972b3f282d064489f929dfb2bec9",
+      "previous_manifest_sha256": "0c3d80f929ed416f8a23a3febfb26977c48ef765a7a63c9b05332fcecabb2b22",
+      "workflow_source_changed": true,
+      "scope": "Register the existing V7 weak-intent offline contract test trigger and invocation in the active workflow.",
+      "rationale": "PR 911 already contains the workflow bytes at the exact source commit. Bind their current byte count, SHA256 and Git blob identity. Preserve all 718 retained files, 834 provenance rows and 236 prior maintenance entries. The verifier, historical archives, qualification gates and frozen W1 execution code are unchanged.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 8684,
+            "sha256": "0f32c38dd50649776e14575d7fddfe1315d325917ee78f24e4087093b3312c96",
+            "git_blob_sha1": "c812ee86a3c1ab7df9f3287944a5572868b8c5a8"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 8801,
+            "sha256": "8e81723689cda1841b112f03cf065e1f7af9b5b7def9bdfd1bcf407d3382662c",
+            "git_blob_sha1": "2960d52f6245a633a3b005ff161f0e9670e03802"
+          }
+        }
+      ],
+      "execution_authority": "Continuous engineering checks use constructed offline fixtures. This metadata registration grants no model execution or qualification authority."
     }
   ],
   "current_added_active_workflows": [
@@ -55536,9 +55566,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 8684,
-      "sha256": "0f32c38dd50649776e14575d7fddfe1315d325917ee78f24e4087093b3312c96",
-      "git_blob_sha1": "c812ee86a3c1ab7df9f3287944a5572868b8c5a8"
+      "bytes": 8801,
+      "sha256": "8e81723689cda1841b112f03cf065e1f7af9b5b7def9bdfd1bcf407d3382662c",
+      "git_blob_sha1": "2960d52f6245a633a3b005ff161f0e9670e03802"
     }
   ],
   "current_source_revision": {
