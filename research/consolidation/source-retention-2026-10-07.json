@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 88359,
-      "git_blob_sha1": "2a7f8f86b11347f223141fcf084cbb49a544641a",
-      "sha256": "54ac3e6cc8e724a3c3f0161617cf56682e622490a3aa68d3acbcde6f1d497c42"
+      "bytes": 89042,
+      "sha256": "85a7844c66bc379b252742b95979cca99c155534fdeec369f7b40f39e3775212",
+      "git_blob_sha1": "c0a3a104bd56da63b68ccf8029e5737749a9eca5"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55422,6 +55422,52 @@
         }
       ],
       "execution_authority": "Constructed numerical and C11 decoder fixtures only; no audio, learned model inference, fitting or qualification authority."
+    },
+    {
+      "id": "english-v7-weak-phone-ci-20261209",
+      "date": "2026-12-09",
+      "base_commit": "3a22d375022f80d8a10a6e08f02559e715d05057",
+      "previous_manifest_sha256": "e46da68af437d69af2e54df1cbe7b330e0ba937a3ba7b95ae78fb729bfcae8fa",
+      "workflow_source_changed": true,
+      "scope": "Add constructed weak-phone Python/C11/budget contracts and standalone hosted/ARMv7 SDK compilation.",
+      "rationale": "Exercise the new independent 26-class research implementation without private data or learned model execution. Current workflow identities are updated with exact before/after records; retained source, archives, provenance, historical maintenance and qualification gates stay unchanged.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 88359,
+            "git_blob_sha1": "2a7f8f86b11347f223141fcf084cbb49a544641a",
+            "sha256": "54ac3e6cc8e724a3c3f0161617cf56682e622490a3aa68d3acbcde6f1d497c42"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 89042,
+            "sha256": "85a7844c66bc379b252742b95979cca99c155534fdeec369f7b40f39e3775212",
+            "git_blob_sha1": "c0a3a104bd56da63b68ccf8029e5737749a9eca5"
+          }
+        },
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 8917,
+            "sha256": "0fb05e7433e83877168b54cef9e8d35c87c49e26f74936de73134fc0c70573ff",
+            "git_blob_sha1": "53cf072404692adfdbf5ba37f1673500bfbe96da"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 9664,
+            "sha256": "606e7f2410831e656a01ed55ee3d61119efc7070eb3157dd59cf409003125501",
+            "git_blob_sha1": "d6417feb4b28c1f93fd53cf5665c92ddac653507"
+          }
+        }
+      ],
+      "execution_authority": "New weak-phone commands compile sources and run constructed mathematical/temporary-ledger fixtures only. They do not acquire inputs, synthesize speech, execute learned weights, fit or qualify candidates."
     }
   ],
   "current_added_active_workflows": [
@@ -55596,9 +55642,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 8917,
-      "sha256": "0fb05e7433e83877168b54cef9e8d35c87c49e26f74936de73134fc0c70573ff",
-      "git_blob_sha1": "53cf072404692adfdbf5ba37f1673500bfbe96da"
+      "bytes": 9664,
+      "sha256": "606e7f2410831e656a01ed55ee3d61119efc7070eb3157dd59cf409003125501",
+      "git_blob_sha1": "d6417feb4b28c1f93fd53cf5665c92ddac653507"
     }
   ],
   "current_source_revision": {
