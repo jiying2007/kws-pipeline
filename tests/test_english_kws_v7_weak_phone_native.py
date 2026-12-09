@@ -4,13 +4,16 @@ import json
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from research.english_kws_v7.weak_phone.decoder import GreedyPhoneDecoder
 from research.english_kws_v7.weak_phone import format as fmt
 
-ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'research/english_kws_v7/weak_phone'
 UNITS = ['_CTC_BLANK_', 'b', 'd', 'eɪ', 'f', 'h', 'i', 'k', 'l', 'm', 'n', 'oʊ', 'p', 's', 't', 'uː', 'v', 'w', 'z', 'æ', 'ɑ', 'ə', 'ɛ', 'ɹ', 'ʃ', 'ʌ']
 VOCAB = bytes.fromhex('efea7dafa2393f2ec0b06eee371da02d832812378ea2f61d80ce48e909acc68b')
