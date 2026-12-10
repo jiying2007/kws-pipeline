@@ -34,6 +34,7 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_r35_formal.py
       - tests/test_english_kws_v7_r40_formal.py
       - tests/test_english_kws_v7_r41_sequence.py
+      - tests/test_english_kws_v7_sequence_readout.py
       - tests/test_english_kws_v7_paired_source.py
       - tests/test_english_kws_v7_ordered_posterior.py
       - tests/test_english_kws_v7_ordered_development.py
@@ -80,6 +81,7 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_r35_formal.py -v
           python3 -I -S -B tests/test_english_kws_v7_r40_formal.py -v
           python3 -I -S -B tests/test_english_kws_v7_r41_sequence.py -v
+          python3 -I -S -B tests/test_english_kws_v7_sequence_readout.py -v
           python3 -I -S -B tests/test_english_kws_v7_paired_source.py -v
           python3 -I -S -B tests/test_english_kws_v7_e1_source.py -v
           python3 -I -S -B tests/test_english_kws_v7_exploration_observe.py -v
@@ -116,7 +118,9 @@ jobs:
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_formal.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r40_formal.py -v
           python3 -I -S -B -O tests/test_english_kws_v7_r41_sequence.py -v
+          python3 -I -S -B -O tests/test_english_kws_v7_sequence_readout.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r41_sequence.py -v
+          python3 -I -S -B -OO tests/test_english_kws_v7_sequence_readout.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_paired_source.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_entry.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_r35_g2.py -v
