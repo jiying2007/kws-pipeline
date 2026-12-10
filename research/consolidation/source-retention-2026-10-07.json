@@ -55572,6 +55572,35 @@
         }
       ],
       "execution_authority": "The added tests use metadata, scalar runtime doubles and temporary ledgers only. They do not initialize a learned model, reserve a real fit, read experiment audio, run inference or establish source/device qualification."
+    },
+    {
+      "id": "english-v7-counted-sequence-readout-contracts-20261210",
+      "date": "2026-12-10",
+      "base_commit": "334924757949c798e0357447b5a0dd6c10476594",
+      "previous_manifest_sha256": "e53dd394278170f75e7badc3f1b27b7d92f5f5cd14ecaf3bbe7a28d67da710c6",
+      "workflow_source_changed": true,
+      "scope": "Register the fixed saved-logit sequence readout constructed tests under normal, optimized and stripped interpreters, with its explicit V7 source-only path filter.",
+      "rationale": "Update only the current V7 workflow identity and append this maintenance receipt for the four-line test integration. Preserve every prior workflow behavior, SDK packaging step, archived source, provenance entry and maintenance record. No verifier, required check or gate is relaxed.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14565,
+            "sha256": "20334caf511ad30a5b7dcfa3068aaac2558aab4f12ab33178c1422b4c4166647",
+            "git_blob_sha1": "37648176d3b29602228e4183e1661ad917345ec8"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14854,
+            "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
+            "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+          }
+        }
+      ],
+      "execution_authority": "The added tests use constructed in-memory logits and temporary generated f32 fixtures only. They do not read private experiment inputs, run a neural model, fit or calibrate a candidate, authorize scientific execution, or establish model/device qualification."
     }
   ],
   "current_added_active_workflows": [
@@ -55746,9 +55775,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 14565,
-      "sha256": "20334caf511ad30a5b7dcfa3068aaac2558aab4f12ab33178c1422b4c4166647",
-      "git_blob_sha1": "37648176d3b29602228e4183e1661ad917345ec8"
+      "bytes": 14854,
+      "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
+      "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
     }
   ],
   "current_source_revision": {
