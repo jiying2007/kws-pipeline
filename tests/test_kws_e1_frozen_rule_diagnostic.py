@@ -92,6 +92,43 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
         self.assertEqual(result["speech_evidence_status"]["MERO"], "UNKNOWN")
         self.assertEqual(result["speech_evidence_status"]["VOSEN"], "UNKNOWN")
 
+    def test_ctc_forward_backward_matches_frozen_exact_sequence_mass(self):
+        labels = ["", "", "", "", "a", "b"]
+        rng = np.random.default_rng(17)
+        logits = rng.normal(size=(7, len(labels))).astype(np.float64)
+        log_probs = logits - __import__("scipy").special.logsumexp(
+            logits, axis=1, keepdims=True)
+        result = diagnostic.ctc_alignment_occupancy(log_probs, labels, "ab")
+        exact = source_evidence.exact_logp(log_probs, labels, "ab")
+        self.assertAlmostEqual(result["conditional_target_log_mass"], exact, places=10)
+        self.assertAlmostEqual(
+            result["expected_nonblank_frames"] + result["expected_blank_frames"],
+            len(log_probs), places=7)
+
+    def test_ctc_expected_occupancy_can_exceed_greedy_run_length(self):
+        labels = ["", "", "", "", "a", "b"]
+        logits = np.full((3, len(labels)), -10.0, dtype=np.float64)
+        logits[0, 4], logits[1, 4], logits[1, 0], logits[2, 5] = 5.0, 1.0, 1.2, 5.0
+        path = logits.argmax(axis=1)
+        self.assertEqual(path.tolist(), [4, 0, 5])
+        log_probs = logits - __import__("scipy").special.logsumexp(
+            logits, axis=1, keepdims=True)
+        result = diagnostic.ctc_alignment_occupancy(log_probs, labels, "ab")
+        a_rows = [row for row in result["expected_token_occupancy"] if row["token"] == "a"]
+        self.assertEqual(len(a_rows), 1)
+        self.assertGreater(a_rows[0]["expected_frames"], 1.3)
+        self.assertEqual(
+            result["interpretation"],
+            "CTC conditional alignment occupancy; not physical phone duration")
+
+    def test_ctc_alignment_rejects_unreachable_target(self):
+        labels = ["", "", "", "", "a", "b"]
+        logits = np.full((2, len(labels)), -10.0, dtype=np.float64)
+        log_probs = logits - __import__("scipy").special.logsumexp(
+            logits, axis=1, keepdims=True)
+        with self.assertRaisesRegex(ValueError, "TARGET_HAS_NO_CTC_ALIGNMENT"):
+            diagnostic.ctc_alignment_occupancy(log_probs, labels, "abx")
+
     def test_unregistered_greedy_sequence_is_unknown(self):
         logits = np.full((8, len(self.vocab)), -10.0, dtype=np.float32)
         logits[:, 0] = 10.0
