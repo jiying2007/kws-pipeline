@@ -143,7 +143,7 @@ def ctc_alignment_occupancy(log_probs: np.ndarray, labels: list[str], target: st
     }
 
 
-def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict) -> dict:
+def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,\n                    requested_condition: str | None = None) -> dict:
     """Explain which existing gates pass/fail without changing their verdict."""
     frozen.validate_rules(rules)
     need = frozen.need
@@ -172,6 +172,8 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict) -> dict:
     owners = frozen.validate_rules(rules)
     winner = owners.get(greedy)
     threshold = rules["thresholds"]
+    need(requested_condition is None or requested_condition in frozen.PHONES,
+         "REGISTERED_REQUESTED_CONDITION")
 
     gates = {
         "registered_greedy_sequence": winner is not None,
@@ -193,9 +195,17 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict) -> dict:
         gates["minimum_phone_posterior"] = min(probabilities) >= threshold["min_phone_posterior"]
         gates["minimum_phone_frames"] = min(lengths) >= threshold["min_phone_frames"]
 
-    alignment = None
-    if winner in frozen.PHONES:
-        alignment = ctc_alignment_occupancy(lp, labels, frozen.PHONES[winner])
+    analysis_condition = requested_condition or (winner if winner in frozen.PHONES else None)
+    analysis_logp = analysis_margin = alignment = None
+    if analysis_condition is not None:
+        target = frozen.PHONES[analysis_condition]
+        analysis_logp = frozen.exact_logp(lp, labels, target) / len(lp)
+        alternatives = [
+            frozen.exact_logp(lp, labels, phones) / len(lp)
+            for name, phones in frozen.PHONES.items() if name != analysis_condition
+        ]
+        analysis_margin = analysis_logp - max(alternatives)
+        alignment = ctc_alignment_occupancy(lp, labels, target)
 
     original = frozen.classify_logits(logits, vocab, rules)
     passes = all(gates.values())
@@ -208,6 +218,9 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict) -> dict:
         "decision": original["decision"],
         "decision_preserved": True,
         "condition_id": winner,
+        "analysis_condition_id": analysis_condition,
+        "analysis_target_logp_per_frame": analysis_logp,
+        "analysis_target_margin_per_frame": analysis_margin,
         "frames": int(len(lp)),
         "greedy_phone_run_count": len(units),
         "minimum_phone_posterior": min(probabilities) if probabilities else None,
@@ -234,6 +247,8 @@ def main() -> None:
     parser.add_argument("--frames", type=int, required=True)
     parser.add_argument("--vocab", type=Path, required=True)
     parser.add_argument("--rules", type=Path, required=True)
+    parser.add_argument("--condition-id", choices=sorted(frozen.PHONES),
+                        help="requested corpus condition for diagnostic-only target alignment")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     for path in (args.logits, args.vocab, args.rules, args.output):
@@ -248,7 +263,7 @@ def main() -> None:
     frozen.need(type(args.frames) is int and 1 <= args.frames <= 3000, "FRAME_COUNT")
     frozen.need(len(raw) == args.frames * len(vocab) * 4, "LOGITS_BYTE_GEOMETRY")
     logits = np.frombuffer(raw, dtype="<f4").reshape(args.frames, len(vocab))
-    result = diagnose_logits(logits, vocab, rules)
+    result = diagnose_logits(logits, vocab, rules, requested_condition=args.condition_id)
     result["inputs"] = {
         "logits_sha256": _sha(raw),
         "logits_bytes": len(raw),
