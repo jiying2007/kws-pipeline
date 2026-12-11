@@ -1,0 +1,46 @@
+name: KWS CPU dispatch receipt v2
+on:
+  push:
+    branches: [dot/kws-dispatch-smoke-20261211]
+    paths: ['.github/kws-smoke/requests/kws-gh-receipt-20261211-b.json']
+permissions: {}
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify new immutable request and emit receipt
+        env:
+          REQUEST_PATH: '.github/kws-smoke/requests/kws-gh-receipt-20261211-b.json'
+          EVENT_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          git init -q source
+          git -C source remote add origin "https://github.com/jiying2007/kws-pipeline.git"
+          git -C source -c protocol.version=2 fetch -q --depth=2 origin "$GITHUB_SHA"
+          test "$(git -C source rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git -C source rev-parse "$GITHUB_SHA^")" = "$EVENT_BEFORE"
+          git -C source diff --name-status "$EVENT_BEFORE" "$GITHUB_SHA" | grep -Fx "$(printf 'A\t%s' "$REQUEST_PATH")"
+          ! git -C source cat-file -e "$EVENT_BEFORE:$REQUEST_PATH"
+          git -C source show "$GITHUB_SHA:$REQUEST_PATH" > request.json
+          python3 -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          payload = Path('request.json').read_bytes()
+          expected = "{\"schema\":1,\"task_id\":\"kws-gh-receipt-20261211-b\",\"operation\":\"sha256\",\"input_hex\":\"0000000400fcff7f008064009cff0000\"}\n"
+          if payload != expected.encode():
+              raise SystemExit('request does not match frozen contract')
+          req = json.loads(payload)
+          receipt = {
+              'task_id': req['task_id'],
+              'request_sha256': hashlib.sha256(payload).hexdigest(),
+              'input_sha256': hashlib.sha256(bytes.fromhex(req['input_hex'])).hexdigest(),
+              'commit_sha': os.environ['GITHUB_SHA'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'exit': 0,
+          }
+          data = json.dumps(receipt, sort_keys=True, separators=(',', ':')).encode() + b'\n'
+          print('RECEIPT=' + data.decode().strip())
+          print('RECEIPT_SHA256=' + hashlib.sha256(data).hexdigest())
+          PY
