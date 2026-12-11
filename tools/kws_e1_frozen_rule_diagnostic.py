@@ -174,7 +174,9 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,
     owners = frozen.validate_rules(rules)
     winner = owners.get(greedy)
     threshold = rules["thresholds"]
-    need(requested_condition is None or requested_condition in frozen.PHONES,
+    open_phones = rules["open_phones"]
+    registered_conditions = set(frozen.PHONES) | set(open_phones)
+    need(requested_condition is None or requested_condition in registered_conditions,
          "REGISTERED_REQUESTED_CONDITION")
 
     gates = {
@@ -197,17 +199,37 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,
         gates["minimum_phone_posterior"] = min(probabilities) >= threshold["min_phone_posterior"]
         gates["minimum_phone_frames"] = min(lengths) >= threshold["min_phone_frames"]
 
-    analysis_condition = requested_condition or (winner if winner in frozen.PHONES else None)
-    analysis_logp = analysis_margin = alignment = None
+    analysis_condition = requested_condition or (winner if winner in registered_conditions else None)
+    analysis_targets = []
     if analysis_condition is not None:
-        target = frozen.PHONES[analysis_condition]
-        analysis_logp = frozen.exact_logp(lp, labels, target) / len(lp)
-        alternatives = [
-            frozen.exact_logp(lp, labels, phones) / len(lp)
-            for name, phones in frozen.PHONES.items() if name != analysis_condition
+        variants = ([frozen.PHONES[analysis_condition]] if analysis_condition in frozen.PHONES
+                    else open_phones[analysis_condition])
+        all_registered = [
+            (condition, target)
+            for condition, targets in {
+                **{name: [phones] for name, phones in frozen.PHONES.items()},
+                **open_phones,
+            }.items()
+            for target in targets
         ]
-        analysis_margin = analysis_logp - max(alternatives)
-        alignment = ctc_alignment_occupancy(lp, labels, target)
+        for variant_index, target in enumerate(variants):
+            target_logp = frozen.exact_logp(lp, labels, target) / len(lp)
+            alternatives = [
+                frozen.exact_logp(lp, labels, other) / len(lp)
+                for condition, other in all_registered if other != target
+            ]
+            target_margin = target_logp - max(alternatives)
+            analysis_targets.append({
+                "variant_index": variant_index,
+                "target_phones": target,
+                "target_logp_per_frame": target_logp,
+                "target_margin_per_frame": target_margin,
+                "ctc_alignment_occupancy": ctc_alignment_occupancy(lp, labels, target),
+            })
+    single_target = analysis_targets[0] if len(analysis_targets) == 1 else None
+    analysis_logp = single_target["target_logp_per_frame"] if single_target else None
+    analysis_margin = single_target["target_margin_per_frame"] if single_target else None
+    alignment = single_target["ctc_alignment_occupancy"] if single_target else None
 
     original = frozen.classify_logits(logits, vocab, rules)
     passes = all(gates.values())
@@ -223,6 +245,7 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,
         "analysis_condition_id": analysis_condition,
         "analysis_target_logp_per_frame": analysis_logp,
         "analysis_target_margin_per_frame": analysis_margin,
+        "analysis_targets": analysis_targets,
         "frames": int(len(lp)),
         "greedy_phone_run_count": len(units),
         "minimum_phone_posterior": min(probabilities) if probabilities else None,
