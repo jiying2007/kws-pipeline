@@ -1,0 +1,49 @@
+# E1 frozen evidence-rule diagnostic (CPU-only)
+
+This tool decomposes the existing E1 acoustic-rule decision from an already-saved
+phoneme-observer `logits.f32`. It does not execute TTS, ASR, a neural model,
+training, calibration, or source qualification.
+
+## Why it exists
+
+The E1-A repair1 report retained 84/84 rows as `UNKNOWN`. Its post-hoc
+summary found that sequence-score and competitor-margin checks often passed,
+while every row failed at least one greedy phone-run posterior or run-length
+check. This tool makes those existing gate outcomes inspectable per saved input
+without changing the frozen classifier or its thresholds.
+
+A greedy CTC run length is a property of the encoder's argmax path. It is not a
+measurement of physical phoneme duration. In particular, a one-frame run must
+not be interpreted as proof that the spoken phone was physically short.
+
+## Run against private saved evidence
+
+From the repository root, provide absolute paths and the exact saved-logit SHA:
+
+```sh
+python3 tools/kws_e1_frozen_rule_diagnostic.py \
+  --logits /private/e1/row/logits.f32 \
+  --logits-sha256 EXACT_SAVED_LOGITS_SHA256 \
+  --frames EXACT_FRAME_COUNT \
+  --vocab /private/e1/vocab.json \
+  --rules /private/e1/ACOUSTIC_RULES.json \
+  --output /private/e1/diagnostics/row.json
+```
+
+The output is created exclusively; an existing output path is rejected. The
+tool checks the raw logits hash, byte geometry, vocabulary hash, frozen rule
+schema, and evaluator source pins before reporting the five original gates.
+It recomputes the original classifier and fails if its decision differs.
+
+## Output and limits
+
+- `diagnostic_only=true` and `decision_preserved=true` are mandatory.
+- Gate failures are explanatory diagnostics, not new labels.
+- `UNKNOWN` remains `UNKNOWN`; the encoder contributes one evidence source.
+- The tool never searches thresholds, changes phone mappings, or promotes a row.
+- `source_qualification`, `training_authority`, and
+  `promotion_allowed` remain false.
+
+Constructed-logit CI tests verify software behavior only. They are not acoustic
+evidence and cannot change the status of the 84 E1-A rows. The original
+`source_evidence.py` and its frozen rules remain unmodified.
