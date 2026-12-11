@@ -28,8 +28,16 @@ python3 tools/kws_e1_frozen_rule_diagnostic.py \
   --frames EXACT_FRAME_COUNT \
   --vocab /private/e1/vocab.json \
   --rules /private/e1/ACOUSTIC_RULES.json \
+  --condition-id MERO \
   --output /private/e1/diagnostics/row.json
 ```
+
+When analyzing a corpus row, pass its frozen `condition_id` as
+`--condition-id`. This asks the offline diagnostic to compute the requested
+sequence's exact CTC mass and conditional alignment occupancy even when the
+greedy path is blank or decodes to another sequence. The condition is generation
+metadata, not proof that the produced audio actually contains that pronunciation.
+These requested-target metrics never change the original classifier decision.
 
 The output is created exclusively; an existing output path is rejected. The
 tool checks the raw logits hash, exact frozen-rules hash, byte geometry,
