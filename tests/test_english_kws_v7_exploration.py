@@ -18,6 +18,8 @@ import common
 import source_evidence as evidence
 import snapshot
 import train as exploration
+sys.path.insert(0, str(ROOT / "tests"))
+from test_kws_e1_frozen_rule_diagnostic import FrozenRuleDiagnosticTests
 
 
 def row(ident, source, role="train", ancestors=None):
