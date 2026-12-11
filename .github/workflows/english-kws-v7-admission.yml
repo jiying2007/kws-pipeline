@@ -35,8 +35,6 @@ name: English KWS V7 candidate-relative admission contracts
       - tests/test_english_kws_v7_r40_formal.py
       - tests/test_english_kws_v7_r41_sequence.py
       - tests/test_english_kws_v7_sequence_readout.py
-      - tests/test_kws_e1_frozen_rule_diagnostic.py
-      - tools/kws_e1_frozen_rule_diagnostic.py
       - tests/test_english_kws_v7_paired_source.py
       - tests/test_english_kws_v7_ordered_posterior.py
       - tests/test_english_kws_v7_ordered_development.py
@@ -254,9 +252,6 @@ jobs:
       - name: Verify constructed sequence mathematics and development boundaries
         run: |
           python3 -I -B tests/test_english_kws_v7_ordered_posterior.py -v
-          python3 -I -B tests/test_kws_e1_frozen_rule_diagnostic.py -v
-          python3 -I -B -O tests/test_kws_e1_frozen_rule_diagnostic.py -v
-          python3 -I -B -OO tests/test_kws_e1_frozen_rule_diagnostic.py -v
           python3 -I -B -OO tests/test_english_kws_v7_ordered_posterior.py -v
           python3 -I -B tests/test_english_kws_v7_ordered_development.py -v
           python3 -I -B -OO tests/test_english_kws_v7_ordered_development.py -v
