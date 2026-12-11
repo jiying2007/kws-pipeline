@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from itertools import groupby
 from pathlib import Path
 import sys
