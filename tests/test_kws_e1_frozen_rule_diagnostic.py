@@ -1,0 +1,116 @@
+"""Constructed-logit tests: no audio, model loading or observer inference."""
+from pathlib import Path
+import hashlib
+import sys
+import unittest
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "research/english_kws_v7/exploration"))
+import kws_e1_frozen_rule_diagnostic as diagnostic
+import common
+import source_evidence
+
+
+def fixture():
+    symbols = sorted(set("".join(source_evidence.PHONES.values())))
+    vocab = {f"<blank-{i}>": i for i in range(4)}
+    vocab.update({symbol: i + 4 for i, symbol in enumerate(symbols)})
+    rules = {
+        "schema": "kws-exploration-acoustic-rule-v1",
+        "evaluator_sha256": {
+            name: common.digest((source_evidence.HERE / name).read_bytes())
+            for name in ("source_evidence.py", "common.py")
+        },
+        "phones": source_evidence.PHONES,
+        "asr_use": "diagnostic_only",
+        "human_gold": False,
+        "promotion_allowed": False,
+        "observer_model_identity_sha256": {name: (str(i + 1) * 64) for i, name in enumerate(common.PROVIDERS)},
+        "vocab_sha256": "a" * 64,
+        "thresholds": {
+            "min_logp_per_frame": -1.0,
+            "min_margin_per_frame": 0.015,
+            "min_phone_posterior": 0.55,
+            "min_phone_frames": 2,
+        },
+        "open_phones": {
+            condition: ["open" + str(i)]
+            for i, condition in enumerate(set(common.CONDITIONS) - set(source_evidence.PHONES))
+        },
+    }
+    return vocab, rules
+
+
+def logits_for(text, vocab, repeats=2, sharp=True):
+    frames = []
+    for symbol in text:
+        for _ in range(repeats):
+            row = np.full(len(vocab), -10.0 if sharp else 0.0, dtype=np.float32)
+            row[vocab[symbol]] = 8.0 if sharp else 0.1
+            frames.append(row)
+    return np.stack(frames)
+
+
+class FrozenRuleDiagnosticTests(unittest.TestCase):
+    def setUp(self):
+        self.vocab, self.rules = fixture()
+
+    def test_diagnostic_preserves_frozen_positive_decision(self):
+        text = source_evidence.PHONES["MERO"]
+        logits = logits_for(text, self.vocab)
+        frozen = source_evidence.classify_logits(logits, self.vocab, self.rules)
+        result = diagnostic.diagnose_logits(logits, self.vocab, self.rules)
+        self.assertEqual(result["decision"], frozen["decision"])
+        self.assertEqual(result["condition_id"], "MERO")
+        self.assertTrue(all(result["gates"].values()))
+        self.assertEqual(result["failure_reasons"], [])
+        self.assertFalse(result["source_qualification"])
+        self.assertFalse(result["promotion_allowed"])
+
+    def test_short_greedy_phone_runs_are_reported_not_relabelled(self):
+        text = source_evidence.PHONES["MERO"]
+        logits = logits_for(text, self.vocab, repeats=1)
+        result = diagnostic.diagnose_logits(logits, self.vocab, self.rules)
+        self.assertIn("minimum_phone_frames", result["failure_reasons"])
+        self.assertEqual(result["decision"], source_evidence.classify_logits(
+            logits, self.vocab, self.rules)["decision"])
+        self.assertEqual(result["minimum_phone_frames"], 1)
+
+    def test_low_frame_posterior_is_reported_without_threshold_search(self):
+        text = source_evidence.PHONES["VOSEN"]
+        logits = logits_for(text, self.vocab, sharp=False)
+        result = diagnostic.diagnose_logits(logits, self.vocab, self.rules)
+        self.assertIn("minimum_phone_posterior", result["failure_reasons"])
+        self.assertEqual(result["decision"], source_evidence.classify_logits(
+            logits, self.vocab, self.rules)["decision"])
+        self.assertEqual(result["speech_evidence_status"]["MERO"], "UNKNOWN")
+        self.assertEqual(result["speech_evidence_status"]["VOSEN"], "UNKNOWN")
+
+    def test_unregistered_greedy_sequence_is_unknown(self):
+        logits = np.full((8, len(self.vocab)), -10.0, dtype=np.float32)
+        logits[:, 0] = 10.0
+        result = diagnostic.diagnose_logits(logits, self.vocab, self.rules)
+        self.assertFalse(result["gates"]["registered_greedy_sequence"])
+        self.assertIsNone(result["decision"])
+        self.assertEqual(result["encoder_evidence_count"], 1)
+
+    def test_nonfinite_logits_fail_closed(self):
+        logits = logits_for(source_evidence.PHONES["MERO"], self.vocab)
+        logits[0, 0] = np.nan
+        with self.assertRaisesRegex(ValueError, "FINITE_TWO_DIMENSIONAL_LOGITS"):
+            diagnostic.diagnose_logits(logits, self.vocab, self.rules)
+
+    def test_rule_tamper_is_rejected(self):
+        rules = dict(self.rules)
+        rules["thresholds"] = dict(self.rules["thresholds"])
+        rules["thresholds"]["min_phone_posterior"] = 0.1
+        with self.assertRaisesRegex(ValueError, "CONSERVATIVE_EVIDENCE_THRESHOLDS"):
+            diagnostic.diagnose_logits(logits_for(source_evidence.PHONES["MERO"], self.vocab),
+                                       self.vocab, rules)
+
+
+if __name__ == "__main__":
+    unittest.main()
