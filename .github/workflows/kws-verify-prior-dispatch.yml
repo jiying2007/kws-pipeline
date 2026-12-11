@@ -19,7 +19,7 @@ jobs:
           test "$GITHUB_RUN_ATTEMPT" = 1
           gh api repos/jiying2007/kws-pipeline/actions/runs/48697917220 > run.json
           gh api repos/jiying2007/kws-pipeline/actions/jobs/149689792085 > job.json
-          gh api repos/jiying2007/kws-pipeline/actions/jobs/149689792085/logs > job.log
+          gh api --allow-escape-sequences repos/jiying2007/kws-pipeline/actions/jobs/149689792085/logs > job.log
           python3 -I - <<'PY'
           import hashlib, json, os
           from pathlib import Path
