@@ -54,6 +54,13 @@ not a new label, and not a substitute for the frozen minimum-run gate.
 - `source_qualification`, `training_authority`, and
   `promotion_allowed` remain false.
 
+The forward-backward implementation is independently cross-checked against
+brute-force enumeration of every CTC path on a small fixed vocabulary. Additional
+tests verify equality with the repository's exact-sequence mass, frame-mass
+conservation, and a case where expected token occupancy exceeds the greedy
+argmax run width. These are mathematical/software controls, not speech-quality
+evidence.
+
 Constructed-logit CI tests verify software behavior only. They are not acoustic
 evidence and cannot change the status of the 84 E1-A rows. The original
 `source_evidence.py` and its frozen rules remain unmodified.
