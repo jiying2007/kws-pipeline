@@ -8,6 +8,9 @@ on:
       - "tests/test_authorized_voice_cloning.py"
       - "tools/README.md"
       - "docs/AUTHORIZED_VOICE_CLONING.md"
+      - "tools/kws_e1_frozen_rule_diagnostic.py"
+      - "tests/test_kws_e1_frozen_rule_diagnostic.py"
+      - "docs/KWS_E1_FROZEN_RULE_DIAGNOSTIC.md"
   workflow_dispatch:
 
 permissions:
@@ -38,3 +41,26 @@ jobs:
           git diff --exit-code HEAD --
           git diff --quiet --cached
           test -z "$(git status --porcelain --untracked-files=no)"
+
+  e1-frozen-rule-cpu-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned CPU-only numeric dependencies
+        run: python3 -m pip install --only-binary=:all: numpy==2.3.2 scipy==1.17.1
+      - name: Run frozen-rule and CTC alignment tests under three interpreter modes
+        run: |
+          set -euo pipefail
+          python3 -B tests/test_kws_e1_frozen_rule_diagnostic.py
+          python3 -O -B tests/test_kws_e1_frozen_rule_diagnostic.py
+          python3 -OO -B tests/test_kws_e1_frozen_rule_diagnostic.py
+      - name: Verify no tracked worktree changes
+        run: |
+          git diff --check
+          test -z "$(git status --porcelain)"
