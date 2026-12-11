@@ -143,7 +143,8 @@ def ctc_alignment_occupancy(log_probs: np.ndarray, labels: list[str], target: st
     }
 
 
-def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,\n                    requested_condition: str | None = None) -> dict:
+def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,
+                    requested_condition: str | None = None) -> dict:
     """Explain which existing gates pass/fail without changing their verdict."""
     frozen.validate_rules(rules)
     need = frozen.need
