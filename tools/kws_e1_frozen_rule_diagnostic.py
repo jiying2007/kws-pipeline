@@ -25,6 +25,124 @@ def _sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def ctc_alignment_occupancy(log_probs: np.ndarray, labels: list[str], target: str) -> dict:
+    """Return CTC state-occupancy expectations conditional on an exact target.
+
+    This is a diagnostic over all legal CTC alignments, not a physical phone
+    duration estimate and not a replacement for the frozen classifier.
+    """
+    need = frozen.need
+    need(isinstance(log_probs, np.ndarray) and log_probs.ndim == 2
+         and 1 <= log_probs.shape[0] <= 3000 and np.isfinite(log_probs).all(),
+         "FINITE_LOG_PROBS")
+    need(isinstance(target, str) and bool(target), "NONEMPTY_TARGET")
+    need(len(labels) == log_probs.shape[1] and sum(not x for x in labels) >= 1,
+         "LABELS_AND_BLANKS_MATCH")
+    need(all(isinstance(x, str) for x in labels), "STRING_LABELS")
+
+    ended = [[] for _ in range(len(target) + 1)]
+    states = [(pos, None) for pos in range(len(target) + 1)]
+    for pos in range(len(target) + 1):
+        ended[pos].append(pos)
+    for token_id, symbol in enumerate(labels):
+        if not symbol:
+            continue
+        for start in range(len(target)):
+            if target.startswith(symbol, start):
+                end = start + len(symbol)
+                ended[end].append(len(states))
+                states.append((end, token_id))
+
+    incoming = []
+    spans = []
+    emits = []
+    for state, (pos, token_id) in enumerate(states):
+        if token_id is None:
+            incoming.append(ended[pos])
+            spans.append(None)
+            emits.append(len(labels))
+        else:
+            start = pos - len(labels[token_id])
+            incoming.append([state] + [
+                previous for previous in ended[start]
+                if states[previous][1] != token_id
+            ])
+            spans.append((start, pos, labels[token_id]))
+            emits.append(token_id)
+
+    state_count = len(states)
+    pred_width = max(map(len, incoming))
+    predecessors = np.full((state_count, pred_width), state_count, dtype=np.intp)
+    for state, values in enumerate(incoming):
+        predecessors[state, :len(values)] = values
+
+    blank_ids = [i for i, symbol in enumerate(labels) if not symbol]
+    emissions = np.empty((len(log_probs), state_count), dtype=np.float64)
+    emissions[:, :len(target) + 1] = logsumexp(log_probs[:, blank_ids], axis=1)[:, None]
+    for state in range(len(target) + 1, state_count):
+        emissions[:, state] = log_probs[:, emits[state]]
+
+    forward = np.full((len(log_probs), state_count), -np.inf, dtype=np.float64)
+    previous = np.full(state_count + 1, -np.inf, dtype=np.float64)
+    previous[0] = 0.0
+    for frame in range(len(log_probs)):
+        forward[frame] = logsumexp(previous[predecessors], axis=1) + emissions[frame]
+        previous[:state_count] = forward[frame]
+
+    final_states = ended[-1]
+    log_mass = float(logsumexp(forward[-1, final_states]))
+    need(math.isfinite(log_mass), "TARGET_HAS_NO_CTC_ALIGNMENT")
+
+    outgoing = [[] for _ in range(state_count)]
+    for destination, sources in enumerate(incoming):
+        for source in sources:
+            outgoing[source].append(destination)
+    out_width = max(map(len, outgoing))
+    successors = np.full((state_count, out_width), state_count, dtype=np.intp)
+    for state, values in enumerate(outgoing):
+        successors[state, :len(values)] = values
+
+    backward = np.full_like(forward, -np.inf)
+    backward[-1, final_states] = 0.0
+    for frame in range(len(log_probs) - 2, -1, -1):
+        next_values = np.append(backward[frame + 1], -np.inf)
+        next_emissions = np.append(emissions[frame + 1], -np.inf)
+        backward[frame] = logsumexp(
+            next_values[successors] + next_emissions[successors], axis=1
+        )
+
+    posterior = np.exp(forward + backward - log_mass)
+    frame_mass = posterior.sum(axis=1)
+    need(np.all(np.isfinite(frame_mass)) and np.allclose(frame_mass, 1.0, atol=1e-7, rtol=1e-7),
+         "CTC_ALIGNMENT_POSTERIOR_MASS")
+
+    expected = {}
+    blank_expected = 0.0
+    for state, span in enumerate(spans):
+        occupancy = float(posterior[:, state].sum())
+        if span is None:
+            blank_expected += occupancy
+        else:
+            key = span
+            expected[key] = expected.get(key, 0.0) + occupancy
+
+    token_rows = [
+        {"target_start": start, "target_end": end, "token": token,
+         "expected_frames": value}
+        for (start, end, token), value in sorted(expected.items())
+    ]
+    nonblank_expected = sum(row["expected_frames"] for row in token_rows)
+    need(abs(nonblank_expected + blank_expected - len(log_probs)) <= 1e-6,
+         "CTC_EXPECTED_FRAME_CONSERVATION")
+    return {
+        "conditional_target_log_mass": log_mass,
+        "expected_nonblank_frames": nonblank_expected,
+        "expected_blank_frames": blank_expected,
+        "expected_token_occupancy": token_rows,
+        "interpretation": "CTC conditional alignment occupancy; not physical phone duration",
+    }
+
+
 def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict) -> dict:
     """Explain which existing gates pass/fail without changing their verdict."""
     frozen.validate_rules(rules)
@@ -75,6 +193,10 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict) -> dict:
         gates["minimum_phone_posterior"] = min(probabilities) >= threshold["min_phone_posterior"]
         gates["minimum_phone_frames"] = min(lengths) >= threshold["min_phone_frames"]
 
+    alignment = None
+    if winner in frozen.PHONES:
+        alignment = ctc_alignment_occupancy(lp, labels, frozen.PHONES[winner])
+
     original = frozen.classify_logits(logits, vocab, rules)
     passes = all(gates.values())
     need((winner if passes else None) == original["decision"],
@@ -92,6 +214,7 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict) -> dict:
         "minimum_phone_frames": min(lengths) if lengths else None,
         "sequence_logp_per_frame": own,
         "competitor_margin_per_frame": margin,
+        "ctc_alignment_occupancy": alignment,
         "gates": gates,
         "failure_reasons": failures,
         "encoder_evidence_count": 1,
