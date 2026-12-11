@@ -369,8 +369,12 @@ class SourceCompletionAndTimeout(unittest.TestCase):
             status = Path("/proc") / path.read_text() / "stat"
             # An already dead child can briefly remain a zombie until init reaps
             # it; it must never remain a running/sleeping native worker.
-            if status.exists():
-                self.assertEqual(status.read_text().split(") ", 1)[1][0], "Z")
+            try:
+                process_state = status.read_text().split(") ", 1)[1][0]
+            except FileNotFoundError:
+                process_state = None  # The init reaper won the race; no child remains.
+            if process_state is not None:
+                self.assertEqual(process_state, "Z")
 
 
 class EncoderRuntime(unittest.TestCase):
