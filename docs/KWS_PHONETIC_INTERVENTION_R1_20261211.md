@@ -169,3 +169,16 @@ A read-only inspection of the preserved `KWS-N5-Source-Selection-and-Research-20
 The previous R1 panel size of 4 roots / 2 engines / 2 paired seeds / 32 pairs / 64 PCM is a conditional design only. It is not executable until a new complete source-history audit identifies fresh eligible roots and an independent reviewer confirms the role exclusions. If no such roots exist, stop the VCTK route and assess a genuinely new, licensed synthetic source family; do not rename or remap existing roots.
 
 Resource receipts were also re-read. Dot Linux and Kaggle evidence is CPU integer smoke only; Colab T4 evidence is a CUDA integer smoke and explicitly records runtime released. None establishes a currently available model inference environment. No model task may be dispatched from these historical smoke receipts.
+
+
+## 10. Correction: exact N5 role allocation recovered
+
+The prior addendum's wording that "all 24 roots were consumed" was imprecise. The exact frozen role allocation was recovered from `KWS-N5-Frozen-Sources-Preparation-20261210.zip` and independently matched to the N5 completion record:
+
+- The 24 candidates in `REMAINING-NAMED-ROOT-CANDIDATES.json` were allocated as 16 TRAIN roots and 8 reserved diagnostic roots.
+- TRAIN: p231, p233, p240, p246, p248, p251, p254, p258, p260, p272, p278, p288, p298, p302, p303, p311.
+- Diagnostic: p318, p323, p329, p335, p339, p340, p345, p374.
+- N5 then generated 384 TRAIN rows and 192 diagnostic rows, 576 total, with native first returns complete. The diagnostic eight roots are now exposed and cannot be used as independent R1 confirmation.
+- All 24 roots in that bounded candidate pool are therefore consumed for new independent R1 purposes. This does **not** establish that the entire VCTK corpus has zero unused roots. The original candidate audit explicitly covered a bounded W1/R17 ancestry basis, re-read eleven selected original source/ancestry documents, and did not claim complete all-history or biometric independence.
+
+Corrected source status: `NO_FRESH_ROOTS_YET_PROVEN; FULL_HISTORICAL_SOURCE_AUDIT_REQUIRED`. Search beyond the 24-row bounded candidate pool is permitted only through a new complete source/ancestry audit with exact source pins and independent review. No root may be called fresh based solely on absence from the prior 24 candidates.
