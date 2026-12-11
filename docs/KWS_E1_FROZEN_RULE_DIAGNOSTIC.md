@@ -43,6 +43,8 @@ This accepts all 12 registered E1 conditions, including `OPEN_HEY`, `OPEN_PLAIN`
 `HEY`, and `PARTIAL`. If a condition has multiple registered open-phone variants,
 each variant is reported separately; scalar summary fields are omitted rather than
 silently selecting the best variant.
+A registered target that has no legal path in the observer vocabulary is retained with
+`alignment_status=no_legal_ctc_alignment`; it does not abort the rest of the row.
 
 The output is created exclusively; an existing output path is rejected. The
 tool checks the raw logits hash, exact frozen-rules hash, byte geometry,
