@@ -8,6 +8,7 @@ import unittest
 from unittest import mock
 
 import numpy as np
+from scipy.special import logsumexp
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -96,7 +97,7 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
         labels = ["", "", "", "", "a", "b"]
         rng = np.random.default_rng(17)
         logits = rng.normal(size=(7, len(labels))).astype(np.float64)
-        log_probs = logits - __import__("scipy").special.logsumexp(
+        log_probs = logits - logsumexp(
             logits, axis=1, keepdims=True)
         result = diagnostic.ctc_alignment_occupancy(log_probs, labels, "ab")
         exact = source_evidence.exact_logp(log_probs, labels, "ab")
