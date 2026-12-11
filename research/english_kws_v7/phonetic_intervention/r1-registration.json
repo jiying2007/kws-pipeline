@@ -19,10 +19,12 @@
       "status": "SECOND"
     },
     {
-      "contrast": "VOZEN-BOSEN_Z",
+      "contrast": "VOSEN-VOZEN",
       "target_phone": "s",
       "near_phone": "z",
-      "status": "DEFERRED"
+      "status": "DEFERRED",
+      "secondary": "BOSEN_S-BOSEN_Z",
+      "secondary_context": "b"
     }
   ],
   "planned_development_panel": {
@@ -46,12 +48,15 @@
     },
     "candidate_independent_observer": {
       "model": "espnet/powsm_ctc",
-      "revision_candidate": "e51d1a0ac0ebcfecb6e79f8924ee8c1bc4f572f",
+      "revision_candidate": "e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f",
       "license_claim": "CC-BY-4.0",
       "architecture_family": "OWSM-CTC",
       "asset_sha256_verified": false,
       "download_authorized": false,
-      "status": "CANDIDATE_ONLY"
+      "status": "CANDIDATE_ONLY",
+      "weight_path": "exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth",
+      "expected_weight_sha256": "d9d56a166e5dfe3088ca2080c8c3e2eb8124827166a68cd41b673963f99c9ef8",
+      "expected_weight_bytes": 1702754550
     },
     "required_controls": [
       "ray",
@@ -114,7 +119,7 @@
     "source17_protected_blind_piper_roots": 6,
     "source17_previously_opened_calibration_roots": 6,
     "source17_vctk_vits_remaining_count": 72,
-    "source17_vctk_vits_remaining_count_scope": "separate Coqui VITS study only; not admitted to FastPitch/Paddle R1",
+    "source17_vctk_vits_remaining_count_scope": "Historical SOURCE17 snapshot for Coqui VITS, not a current reserve or R1 admission",
     "source17_status": "FINAL_SOURCE_READY_CODE_ONLY_NOT_REGISTERED",
     "r1_fresh_admissible_roots": 0,
     "reason": "N5 24-root candidate pool consumed; SOURCE17 blind/calibration roles protected; separate VITS pool requires new rights, assets, runtime and role registration"

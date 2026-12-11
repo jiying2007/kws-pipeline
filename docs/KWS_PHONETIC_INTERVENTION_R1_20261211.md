@@ -51,7 +51,7 @@ W11 科研报告显示，原始解码器在 N5 开发面板上：
 ### 2.4 观察器已知失败
 
 2026-12-10 的 XLSR onset-control 预注册实验为 6/9 通过：
-- ray、rake 的首音素 /r/ 被识别为 /b/；
+- ray、rake 的首个非空输出为 /b/，持续一帧，随后均为 /ɹ/。记录与前插相符，不能认定 /ɹ/ 被替换；
 - best 的首音素 /b/ 被识别为 /v/；
 - 静音通过。
 
@@ -72,11 +72,11 @@ W11 科研报告显示，原始解码器在 N5 开发面板上：
 
 保留既有 XLSR 作为观察器 A，但不赋予单独真值权。
 
-观察器 B 候选：`espnet/powsm_ctc`，其公开模型说明为 phone-recognition CTC，基于 OWSM-CTC/IPAPack++，与 XLSR-53 不是同一预训练架构；模型卡标注 CC-BY-4.0。模型说明要求 16 kHz、20 秒输入，推理需 ESPnet。候选 revision 暂锁 `e51d1a0ac0ebcfecb6e79f8924ee8c1bc4f572f`，但权重 SHA、完整资产清单、运行依赖和资源预算尚未核验，故不得下载或运行。
+观察器 B 候选：`espnet/powsm_ctc`，其公开模型说明为 phone-recognition CTC，基于 OWSM-CTC/IPAPack++，与 XLSR-53 不是同一预训练架构；模型卡标注 CC-BY-4.0。模型说明要求 16 kHz、20 秒输入，推理需 ESPnet。候选 revision 暂锁 `e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f`，已登记官方 LFS 指针，权重本体、完整资产清单、运行依赖和资源预算尚未核验，故不得下载或运行。
 
 参考：
 - https://huggingface.co/espnet/powsm_ctc
-- https://huggingface.co/espnet/powsm_ctc/blob/e51d1a0ac0ebcfecb6e79f8924ee8c1bc4f572f/README.md
+- https://huggingface.co/espnet/powsm_ctc/blob/e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f/README.md
 
 ### 4.2 控制验证
 
@@ -199,3 +199,9 @@ Important role protections:
 Decision: do not take any SOURCE17 scorer-blind or calibration root into R1. Do not assume the 72 VCTK VITS parents are available for the FastPitch/Paddle R1 design. Any new VITS source path requires its own rights review, exact asset and environment verification, complete role-history join, and separate prospective registration. R1 remains unstarted.
 
 This reconciliation corrects the earlier overbroad statement that all VCTK candidates were exhausted: only the specific 24-root N5 candidate pool is exhausted. It does not establish a presently admissible new R1 pool.
+
+## 11. 2026-12-12 配对和候选版本校正
+
+固定 /v/ 比较 VOSEN 与 VOZEN 才能考察 /s/ 和 /z/。固定 /b/ 时使用 BOSEN_S 和 BOSEN_Z。此前的 VOZEN 与 BOSEN_Z 保持 /z/ 不变，考察的是 /v/ 和 /b/。第三组依然推迟，R1 的 64 条设计及执行状态保持不变。
+
+候选观察器采用[官方提交](https://huggingface.co/espnet/powsm_ctc/commit/e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f)的完整版本号。登记中的预期大小与 SHA-256 来自[权重指针](https://huggingface.co/espnet/powsm_ctc/raw/main/exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth)。下载后仍需逐字节校验。未执行观察器，未授予下载或生成权限。
