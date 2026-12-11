@@ -24,6 +24,7 @@ From the repository root, provide absolute paths and the exact saved-logit SHA:
 python3 tools/kws_e1_frozen_rule_diagnostic.py \
   --logits /private/e1/row/logits.f32 \
   --logits-sha256 EXACT_SAVED_LOGITS_SHA256 \
+  --rules-sha256 EXACT_FROZEN_RULES_SHA256 \
   --frames EXACT_FRAME_COUNT \
   --vocab /private/e1/vocab.json \
   --rules /private/e1/ACOUSTIC_RULES.json \
