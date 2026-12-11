@@ -37,6 +37,14 @@ vocabulary hash, frozen rule schema, and evaluator source pins before reporting
 the five original gates.
 It recomputes the original classifier and fails if its decision differs.
 
+For a registered target sequence, the diagnostic also computes forward-backward
+CTC state occupancy over every legal alignment of that exact sequence. It
+reports expected token-state frames and blank frames conditional on the target
+sequence, and verifies that their sum equals the input frame count. This can
+show whether a one-frame greedy argmax run hides probability mass in alternative
+valid alignments. The result is explicitly **not physical phoneme duration**,
+not a new label, and not a substitute for the frozen minimum-run gate.
+
 ## Output and limits
 
 - `diagnostic_only=true` and `decision_preserved=true` are mandatory.
