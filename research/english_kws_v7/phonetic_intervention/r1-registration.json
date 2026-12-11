@@ -101,7 +101,23 @@
       "p374"
     ],
     "full_corpus_unused_root_count": "UNKNOWN",
-    "status": "NO_FRESH_ROOTS_YET_PROVEN_FULL_HISTORICAL_SOURCE_AUDIT_REQUIRED"
+    "status": "NO_FRESH_ROOTS_YET_PROVEN_FULL_HISTORICAL_SOURCE_AUDIT_REQUIRED",
+    "source17_reconciled": true,
+    "source17_protected_blind_vctk_roots": [
+      "vctk-speaker:p228",
+      "vctk-speaker:p230",
+      "vctk-speaker:p232",
+      "vctk-speaker:p234",
+      "vctk-speaker:p236",
+      "vctk-speaker:p237"
+    ],
+    "source17_protected_blind_piper_roots": 6,
+    "source17_previously_opened_calibration_roots": 6,
+    "source17_vctk_vits_remaining_count": 72,
+    "source17_vctk_vits_remaining_count_scope": "separate Coqui VITS study only; not admitted to FastPitch/Paddle R1",
+    "source17_status": "FINAL_SOURCE_READY_CODE_ONLY_NOT_REGISTERED",
+    "r1_fresh_admissible_roots": 0,
+    "reason": "N5 24-root candidate pool consumed; SOURCE17 blind/calibration roles protected; separate VITS pool requires new rights, assets, runtime and role registration"
   },
   "resource_gate": {
     "dot_linux_model_runtime_verified": false,
