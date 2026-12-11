@@ -175,6 +175,26 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
         self.assertIsNone(result["decision"])
         self.assertEqual(result["encoder_evidence_count"], 1)
 
+    def test_requested_target_alignment_is_available_when_greedy_path_is_blank(self):
+        logits = np.full((12, len(self.vocab)), -10.0, dtype=np.float32)
+        logits[:, 0] = 10.0
+        result = diagnostic.diagnose_logits(
+            logits, self.vocab, self.rules, requested_condition="MERO")
+        self.assertIsNone(result["decision"])
+        self.assertIsNone(result["condition_id"])
+        self.assertEqual(result["analysis_condition_id"], "MERO")
+        self.assertIsNotNone(result["analysis_target_logp_per_frame"])
+        self.assertIsNotNone(result["analysis_target_margin_per_frame"])
+        self.assertIsNotNone(result["ctc_alignment_occupancy"])
+        self.assertFalse(result["training_authority"])
+        self.assertFalse(result["promotion_allowed"])
+
+    def test_requested_condition_must_be_registered(self):
+        with self.assertRaisesRegex(ValueError, "REGISTERED_REQUESTED_CONDITION"):
+            diagnostic.diagnose_logits(
+                logits_for(source_evidence.PHONES["MERO"], self.vocab),
+                self.vocab, self.rules, requested_condition="UNKNOWN")
+
     def test_nonfinite_logits_fail_closed(self):
         logits = logits_for(source_evidence.PHONES["MERO"], self.vocab)
         logits[0, 0] = np.nan
