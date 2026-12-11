@@ -29,6 +29,7 @@ boundary testing, not product approval or publication.
 - [`kws_trace_io.h`](kws_trace_io.h)
 - [`kws_trace_slice.c`](kws_trace_slice.c)
 - [`kws_wav.c`](kws_wav.c)
+- [`kws_e1_frozen_rule_diagnostic.py`](kws_e1_frozen_rule_diagnostic.py) — CPU-only decomposition of the frozen E1 evidence gates from saved logits; preserves the original decision and never grants qualification. [Usage and limits](../docs/KWS_E1_FROZEN_RULE_DIAGNOSTIC.md).
 - [`sha256.c`](sha256.c)
 - [`sha256.h`](sha256.h)
 - [`tool_io.c`](tool_io.c)
