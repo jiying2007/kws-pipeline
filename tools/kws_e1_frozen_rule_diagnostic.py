@@ -106,6 +106,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--logits", type=Path, required=True)
     parser.add_argument("--logits-sha256", required=True)
+    parser.add_argument("--rules-sha256", required=True,
+                        help="exact rules SHA from the frozen E1 registration")
     parser.add_argument("--frames", type=int, required=True)
     parser.add_argument("--vocab", type=Path, required=True)
     parser.add_argument("--rules", type=Path, required=True)
@@ -116,6 +118,7 @@ def main() -> None:
     raw = args.logits.read_bytes()
     frozen.need(_sha(raw) == args.logits_sha256, "LOGITS_SHA256_MISMATCH")
     vocab_raw, rules_raw = args.vocab.read_bytes(), args.rules.read_bytes()
+    frozen.need(_sha(rules_raw) == args.rules_sha256, "RULES_SHA256_MISMATCH")
     vocab = json.loads(vocab_raw)
     rules = json.loads(rules_raw)
     frozen.need(_sha(vocab_raw) == rules["vocab_sha256"], "VOCAB_SHA256_MISMATCH")
