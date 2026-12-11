@@ -42,8 +42,10 @@ def fixture():
             "min_phone_frames": 2,
         },
         "open_phones": {
-            condition: ["open" + str(i)]
-            for i, condition in enumerate(set(common.CONDITIONS) - set(source_evidence.PHONES))
+            "OPEN_HEY": ["heɪb"],
+            "OPEN_PLAIN": ["heɪs"],
+            "HEY": ["heɪ"],
+            "PARTIAL": ["heɪm"],
         },
     }
     return vocab, rules
@@ -204,20 +206,20 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
         self.assertIsNone(result["condition_id"])
         self.assertEqual(result["analysis_condition_id"], "OPEN_HEY")
         self.assertEqual(len(result["analysis_targets"]), 1)
-        self.assertEqual(result["analysis_targets"][0]["target_phones"], "open0")
+        self.assertEqual(result["analysis_targets"][0]["target_phones"], "heɪb")
         self.assertIsNotNone(result["analysis_targets"][0]["ctc_alignment_occupancy"])
         self.assertFalse(result["training_authority"])
         self.assertFalse(result["promotion_allowed"])
 
     def test_open_condition_variants_are_reported_separately(self):
-        self.rules["open_phones"]["OPEN_HEY"].append("open_variant")
+        self.rules["open_phones"]["OPEN_HEY"].append("heɪz")
         logits = np.full((12, len(self.vocab)), -10.0, dtype=np.float32)
         logits[:, 0] = 10.0
         result = diagnostic.diagnose_logits(
             logits, self.vocab, self.rules, requested_condition="OPEN_HEY")
         self.assertEqual(
             [row["target_phones"] for row in result["analysis_targets"]],
-            ["open0", "open_variant"])
+            ["heɪb", "heɪz"])
         self.assertIsNone(result["analysis_target_logp_per_frame"])
         self.assertIsNone(result["analysis_target_margin_per_frame"])
         self.assertIsNone(result["ctc_alignment_occupancy"])
