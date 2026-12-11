@@ -6,15 +6,33 @@
   "repository": "jiying2007/kws-pipeline",
   "base_commit": "76b588ecf362aa27958b277ba4c879fd84889117",
   "priority": [
-    {"contrast": "MERO-MEMO", "target_phone": "r", "near_phone": "m", "status": "FIRST"},
-    {"contrast": "VOSEN-BOSEN_S", "target_phone": "v", "near_phone": "b", "status": "SECOND"},
-    {"contrast": "VOZEN-BOSEN_Z", "target_phone": "s", "near_phone": "z", "status": "DEFERRED"}
+    {
+      "contrast": "MERO-MEMO",
+      "target_phone": "r",
+      "near_phone": "m",
+      "status": "FIRST"
+    },
+    {
+      "contrast": "VOSEN-BOSEN_S",
+      "target_phone": "v",
+      "near_phone": "b",
+      "status": "SECOND"
+    },
+    {
+      "contrast": "VOZEN-BOSEN_Z",
+      "target_phone": "s",
+      "near_phone": "z",
+      "status": "DEFERRED"
+    }
   ],
   "planned_development_panel": {
     "new_synthetic_roots": 4,
     "independent_tts_engines": 2,
     "paired_seeds": 2,
-    "contrasts": ["MERO-MEMO", "VOSEN-BOSEN_S"],
+    "contrasts": [
+      "MERO-MEMO",
+      "VOSEN-BOSEN_S"
+    ],
     "pairs": 32,
     "audio_rows": 64,
     "role": "DEVELOPMENT_ONLY",
@@ -35,7 +53,17 @@
       "download_authorized": false,
       "status": "CANDIDATE_ONLY"
     },
-    "required_controls": ["ray", "rake", "may", "make", "van", "vest", "ban", "best", "1s-digital-silence"],
+    "required_controls": [
+      "ray",
+      "rake",
+      "may",
+      "make",
+      "van",
+      "vest",
+      "ban",
+      "best",
+      "1s-digital-silence"
+    ],
     "rule": "No target generation until observer controls are frozen and returned; disagreements remain UNKNOWN"
   },
   "source_gate": {
@@ -43,7 +71,37 @@
     "reuse_allowed": false,
     "previous_24_candidate_audit_consumed_by_n5": true,
     "fresh_full_history_audit_required": true,
-    "biometric_independence_claim": false
+    "biometric_independence_claim": false,
+    "n5_train_roots": [
+      "p231",
+      "p233",
+      "p240",
+      "p246",
+      "p248",
+      "p251",
+      "p254",
+      "p258",
+      "p260",
+      "p272",
+      "p278",
+      "p288",
+      "p298",
+      "p302",
+      "p303",
+      "p311"
+    ],
+    "n5_diagnostic_roots": [
+      "p318",
+      "p323",
+      "p329",
+      "p335",
+      "p339",
+      "p340",
+      "p345",
+      "p374"
+    ],
+    "full_corpus_unused_root_count": "UNKNOWN",
+    "status": "NO_FRESH_ROOTS_YET_PROVEN_FULL_HISTORICAL_SOURCE_AUDIT_REQUIRED"
   },
   "resource_gate": {
     "dot_linux_model_runtime_verified": false,
