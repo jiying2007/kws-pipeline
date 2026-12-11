@@ -32,8 +32,9 @@ python3 tools/kws_e1_frozen_rule_diagnostic.py \
 ```
 
 The output is created exclusively; an existing output path is rejected. The
-tool checks the raw logits hash, byte geometry, vocabulary hash, frozen rule
-schema, and evaluator source pins before reporting the five original gates.
+tool checks the raw logits hash, exact frozen-rules hash, byte geometry,
+vocabulary hash, frozen rule schema, and evaluator source pins before reporting
+the five original gates.
 It recomputes the original classifier and fails if its decision differs.
 
 ## Output and limits
