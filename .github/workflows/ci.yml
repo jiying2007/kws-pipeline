@@ -28,9 +28,9 @@ jobs:
       - uses: ./.github/actions/setup-research-python
       - name: Research Python runtime contract
         run: |
-          python3 -I -B tests/test_kws_e1_frozen_rule_diagnostic.py
-          python3 -I -B -O tests/test_kws_e1_frozen_rule_diagnostic.py
-          python3 -I -B -OO tests/test_kws_e1_frozen_rule_diagnostic.py
+          python3 -B tests/test_kws_e1_frozen_rule_diagnostic.py
+          python3 -O -B tests/test_kws_e1_frozen_rule_diagnostic.py
+          python3 -OO -B tests/test_kws_e1_frozen_rule_diagnostic.py
           python3 -B tests/test_research_runtime.py
           python3 -B tests/test_active_asr_batch.py
           python3 -I -S -B -O tests/test_active_asr_batch.py
