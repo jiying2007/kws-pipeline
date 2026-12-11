@@ -182,3 +182,20 @@ The prior addendum's wording that "all 24 roots were consumed" was imprecise. Th
 - All 24 roots in that bounded candidate pool are therefore consumed for new independent R1 purposes. This does **not** establish that the entire VCTK corpus has zero unused roots. The original candidate audit explicitly covered a bounded W1/R17 ancestry basis, re-read eleven selected original source/ancestry documents, and did not claim complete all-history or biometric independence.
 
 Corrected source status: `NO_FRESH_ROOTS_YET_PROVEN; FULL_HISTORICAL_SOURCE_AUDIT_REQUIRED`. Search beyond the 24-row bounded candidate pool is permitted only through a new complete source/ancestry audit with exact source pins and independent review. No root may be called fresh based solely on absence from the prior 24 candidates.
+
+
+## 10. Additional source-history reconciliation (2026-12-11)
+
+A second preserved source-preparation record, `SOURCE17_PREPARATION.json`, was recovered and read. It contains a distinct, scoped source-role ledger and clarifies that the earlier N5 24-root candidate list is not the complete VCTK universe.
+
+Important role protections:
+- Six VCTK roots `p228,p230,p232,p234,p236,p237` are explicitly assigned `scorer_blind` in SOURCE17; they are not available for R1 development or training.
+- Six Piper/LibriTTS roots are also assigned `scorer_blind` and must not be repurposed.
+- Three Amphion and three Piper calibration parents are previously opened calibration sources, not fresh independent roots.
+- SOURCE17 reports 72 VCTK parents remaining after its proposed six-parent blind selection for a separate Coqui VITS study. This is a scoped count, not a permission or a new R1 role allocation.
+- The Coqui FastPitch official weights in that preparation are CC BY-NC-ND 4.0; the package scope is private noncommercial research and does not establish commercial redistribution rights. The environment archive is not standalone and depends on an external sourceenv/CPython runtime.
+- SOURCE17 is `FINAL_SOURCE_READY_CODE_ONLY_NOT_REGISTERED`; its admission entry, calibration result and blind result are null, and training authority is false.
+
+Decision: do not take any SOURCE17 scorer-blind or calibration root into R1. Do not assume the 72 VCTK VITS parents are available for the FastPitch/Paddle R1 design. Any new VITS source path requires its own rights review, exact asset and environment verification, complete role-history join, and separate prospective registration. R1 remains unstarted.
+
+This reconciliation corrects the earlier overbroad statement that all VCTK candidates were exhausted: only the specific 24-root N5 candidate pool is exhausted. It does not establish a presently admissible new R1 pool.
