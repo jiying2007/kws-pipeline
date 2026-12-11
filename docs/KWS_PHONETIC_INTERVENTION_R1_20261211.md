@@ -154,3 +154,18 @@ N5 已消耗 24 个 VCTK 命名根，其中 16 个进入训练、8 个进入已�
 - 生产/SSC305 修改：0
 
 本次提交只归档研究协议和历史证据分析，不代表 R1 实验已经开始或完成。
+
+
+## 9. 2026-12-11 continuation audit addendum
+
+A read-only inspection of the preserved `KWS-N5-Source-Selection-and-Research-20261210.zip` and `KWS-N5-576-Native-First-Returns-20261210.zip` confirms:
+
+- The prior bounded audit found 24 prospective VCTK roots, status `24_BOUNDED_NAMESPACE_SUPPORTED_CANDIDATES_UNASSIGNED_1_NOT_DUAL_ENGINE`.
+- The subsequent N5 role allocation assigned 16 of those roots to TRAIN and the remaining 8 to reserved diagnostics. All 24 are now consumed/exposed for this study; none can be reused as R1 independent roots.
+- The prior audit itself was scoped, not a complete semantic scan of every historical source document. Its limits explicitly state that only 11 selected original source/ancestry documents were reread and that empty search matches are not proof of no prior use.
+- Therefore R1 currently has **zero proven fresh VCTK roots**. Do not carry forward the old 24-candidate list or infer a fresh pool from unassigned status in its historical snapshot.
+- No source generation, observer inference, model initialization, or training was started in this continuation.
+
+The previous R1 panel size of 4 roots / 2 engines / 2 paired seeds / 32 pairs / 64 PCM is a conditional design only. It is not executable until a new complete source-history audit identifies fresh eligible roots and an independent reviewer confirms the role exclusions. If no such roots exist, stop the VCTK route and assess a genuinely new, licensed synthetic source family; do not rename or remap existing roots.
+
+Resource receipts were also re-read. Dot Linux and Kaggle evidence is CPU integer smoke only; Colab T4 evidence is a CUDA integer smoke and explicitly records runtime released. None establishes a currently available model inference environment. No model task may be dispatched from these historical smoke receipts.
