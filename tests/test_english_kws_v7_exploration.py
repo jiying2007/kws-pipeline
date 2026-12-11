@@ -6,6 +6,7 @@ import copy
 import itertools
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 
@@ -20,6 +21,20 @@ import snapshot
 import train as exploration
 sys.path.insert(0, str(ROOT / "tests"))
 from test_kws_e1_frozen_rule_diagnostic import FrozenRuleDiagnosticTests
+
+
+class E1FrozenRuleInterpreterModes(unittest.TestCase):
+    def test_frozen_rule_diagnostics_under_optimized_interpreters(self):
+        script = ROOT / "tests/test_kws_e1_frozen_rule_diagnostic.py"
+        for mode in ("-O", "-OO"):
+            completed = subprocess.run(
+                [sys.executable, mode, "-B", str(script)],
+                check=False, capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(
+                completed.returncode, 0,
+                f"{mode} E1 diagnostics failed:\\n{completed.stdout}\\n{completed.stderr}",
+            )
 
 
 def row(ident, source, role="train", ancestors=None):
