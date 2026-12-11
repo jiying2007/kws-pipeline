@@ -224,6 +224,23 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
         self.assertIsNone(result["analysis_target_margin_per_frame"])
         self.assertIsNone(result["ctc_alignment_occupancy"])
 
+    def test_unrepresentable_open_variant_is_retained_without_aborting_row(self):
+        self.rules["open_phones"]["OPEN_HEY"].append("xylophone")
+        logits = np.full((12, len(self.vocab)), -10.0, dtype=np.float32)
+        logits[:, 0] = 10.0
+        result = diagnostic.diagnose_logits(
+            logits, self.vocab, self.rules, requested_condition="OPEN_HEY")
+        unreachable = [
+            row for row in result["analysis_targets"]
+            if row["target_phones"] == "xylophone"
+        ]
+        self.assertEqual(len(unreachable), 1)
+        self.assertEqual(unreachable[0]["alignment_status"], "no_legal_ctc_alignment")
+        self.assertIsNone(unreachable[0]["target_logp_per_frame"])
+        self.assertIsNone(unreachable[0]["ctc_alignment_occupancy"])
+        self.assertIsNone(result["decision"])
+        self.assertFalse(result["training_authority"])
+
     def test_nonfinite_logits_fail_closed(self):
         logits = logits_for(source_evidence.PHONES["MERO"], self.vocab)
         logits[0, 0] = np.nan
