@@ -1,0 +1,174 @@
+name: KWS G1 second-renderer fixed controls
+on:
+  push:
+    branches: [dot/kws-dispatch-smoke-20261211]
+    paths: ['.github/workflows/kws-g1-mimic3-controls.yml']
+permissions: {}
+concurrency:
+  group: kws-g1-mimic3-controls-20261211
+  cancel-in-progress: false
+jobs:
+  source_gate:
+    permissions:
+      actions: read
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Verify exact CPU predecessor and negative lane
+        env:
+          RECEIPT_API_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, urllib.request
+          base = 'https://api.github.com/repos/jiying2007/kws-pipeline/actions/runs/48683311968'
+          def get(url):
+              req = urllib.request.Request(url, headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+os.environ['RECEIPT_API_TOKEN']})
+              with urllib.request.urlopen(req, timeout=15) as result:
+                  return json.load(result)
+          run = get(base)
+          if (run['head_sha'], run['conclusion'], run['run_attempt']) != ('85a6904c594026f29bd90420a0b8c535790d1f46','success',1):
+              raise SystemExit('predecessor identity or result changed')
+          jobs = {job['name']:job['conclusion'] for job in get(base+'/attempts/1/jobs')['jobs']}
+          expected = {'admission':'success','pass_successor':'success','fail_successor':'skipped','audit':'success'}
+          if jobs != expected:
+              raise SystemExit('predecessor gate incomplete')
+          print('Exact CPU prerequisite verified')
+          PY
+  renderer_controls:
+    needs: source_gate
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - name: Prepare pinned CPU renderer
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'started kws-g1-mimic3-controls-20261211; max eight renderer calls, no observer or training'
+          test "$(python3 -c 'import sys;print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = '3.12'
+          python3 -m venv .venv
+          cat > constraints.txt <<'PINS'
+          Babel==2.19.0
+          PyYaml==6.0.4
+          aiofiles==25.1.0
+          blinker==1.9.0
+          certifi==2026.11.20
+          charset_normalizer==3.5.3
+          click==8.5.1
+          dataclasses-json==0.6.7
+          dateparser==1.1.8
+          docopt==0.6.2
+          editdistance==0.8.1
+          epitran==1.17
+          espeak-phonemizer==1.3.1
+          flask==3.1.3
+          flatbuffers==25.12.19
+          gruut==2.4.0
+          gruut-ipa==0.13.0
+          gruut_lang_en==2.0.1
+          h11==0.16.0
+          h2==4.4.1
+          hpack==4.2.0
+          hypercorn==0.18.0
+          hyperframe==6.1.0
+          idna==3.22
+          itsdangerous==2.2.0
+          jinja2==3.1.6
+          jsonlines==1.2.0
+          marisa-trie==1.4.2
+          markupsafe==3.0.4
+          marshmallow==3.26.2
+          munkres==3.0.0
+          mypy-extensions==1.2.0
+          networkx==3.7
+          num2words==0.5.14
+          numpy==1.26.4
+          onnxruntime==1.32.0
+          packaging==26.4
+          pandas==3.0.6
+          panphon==0.22.2
+          phonemes2ids==1.2.2
+          priority==2.0.0
+          protobuf==7.37.0
+          python-crfsuite==0.9.12
+          python-dateutil==4.0.0
+          pytz==2026.6
+          quart==0.22.0
+          quart-cors==0.8.0
+          regex==2026.12.10
+          requests==2.34.2
+          setuptools==80.9.0
+          six==1.17.0
+          swagger-ui-py==21.12.8
+          tqdm==4.70.1
+          typing-extensions==4.16.0
+          typing-inspect==0.9.0
+          tzdata==2026.6
+          tzlocal==5.4.5
+          unicodecsv==0.14.1
+          urllib3==2.8.0
+          werkzeug==3.1.9
+          wsproto==1.3.2
+          xdgenvpy==2.4.0
+          PINS
+          timeout 210 .venv/bin/pip install -c constraints.txt setuptools==80.9.0 --retries 0 --timeout 20 'git+https://github.com/MycroftAI/mimic3.git@da0f2fcbed5e8e6ada23739e39556408bd4d1bcc'
+          .venv/bin/python -I -c 'import pkg_resources; from mimic3_tts.tts import Mimic3TextToSpeechSystem'
+          .venv/bin/pip freeze
+          voice=voices/en_US/ljspeech_low
+          mkdir -p "$voice"
+          pin=b239a9084e21fbaa7ac78ea6e31f5de1c31c8f42
+          path="MycroftAI/mimic3-voices/$pin/voices/en_US/ljspeech_low"
+          for file in config.json phonemes.txt LICENSE; do
+            curl -fsSL --max-time 20 --max-filesize 65536 "https://raw.githubusercontent.com/$path/$file" -o "$voice/$file"
+          done
+          test "$(git hash-object "$voice/config.json")" = 35877ab550dbc6c508e0cec12d5733592008420e
+          test "$(git hash-object "$voice/phonemes.txt")" = 5a8e3f9cd3545608014641e3e374583d35dc16ab
+          curl -fsSL --max-time 85 --max-filesize 62792219 "https://media.githubusercontent.com/media/$path/generator.onnx" -o "$voice/generator.onnx"
+          test "$(wc -c < "$voice/generator.onnx")" = 62792219
+          echo "d178e03b43b41da49f337626a7024826e79fe7deb7db102a5deedb027f9caa37  $voice/generator.onnx" | sha256sum -c
+      - name: Test eight frozen onset controls
+        run: |
+          set -euo pipefail
+          cat > controls.py <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          import numpy as np
+          from mimic3_tts.tts import AudioResult, Mimic3Phonemes, Mimic3Settings, Mimic3TextToSpeechSystem
+
+          controls = tuple(zip(("ray","may","rake","make","van","ban","vest","best"),"ɹmɹmvbvb"))
+          skip = frozenset(("", "ˈ", "ˌ", "_", "#", "^", "$", "·", ".", ","))
+          tts = Mimic3TextToSpeechSystem(Mimic3Settings(
+              voice="en_US/ljspeech_low", voices_directories=[Path("voices").resolve()],
+              no_download=True, use_cuda=False, use_deterministic_compute=True,
+              noise_scale=0.0, noise_w=0.0))
+          outcomes = []
+          for i, (word, expected) in enumerate(controls, 1):
+              tts.begin_utterance()
+              tts.speak_text(word)
+              tokens = [t for pending in tts._results if isinstance(pending, Mimic3Phonemes)
+                        for group in pending.phonemes for t in group if t not in skip]
+              packets = [p for p in tts.end_utterance() if isinstance(p, AudioResult)]
+              if len(packets) != 1:
+                  raise SystemExit(f"unexpected packet count at control {i}: {len(packets)}")
+              p = packets[0]
+              if (p.sample_rate_hz,p.sample_width_bytes,p.num_channels) != (22050,2,1):
+                  raise SystemExit(f"unexpected frame format at control {i}")
+              pcm = np.frombuffer(p.audio_bytes,dtype="<i2")
+              if not 2205 <= len(pcm) <= 132300 or not np.any(pcm):
+                  raise SystemExit(f"invalid PCM at control {i}")
+              outcomes.append(dict(control=i, onset_match=bool(tokens and tokens[0]==expected),
+                                   frames=int(len(pcm)), pcm_sha256=hashlib.sha256(p.audio_bytes).hexdigest(),
+                                   clipped_samples=int(np.count_nonzero((pcm==32767)|(pcm==-32768)))))
+          silence = bytes(2*16000)
+          result = dict(task_id="kws-g1-mimic3-controls-20261211", frontend_matches=sum(x["onset_match"] for x in outcomes),
+                        synth_calls=len(outcomes), observer_calls=0, training_calls=0,
+                        digital_silence_sha256=hashlib.sha256(silence).hexdigest(), results=outcomes)
+          receipt = json.dumps(result,sort_keys=True,separators=(",",":"))
+          print("CONTROL_RECEIPT="+receipt)
+          print("CONTROL_RECEIPT_SHA256="+hashlib.sha256((receipt+"\n").encode()).hexdigest())
+          PY
+          timeout 90 .venv/bin/python -I controls.py
