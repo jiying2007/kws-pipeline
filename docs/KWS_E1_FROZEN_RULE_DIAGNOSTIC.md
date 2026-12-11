@@ -39,6 +39,11 @@ greedy path is blank or decodes to another sequence. The condition is generation
 metadata, not proof that the produced audio actually contains that pronunciation.
 These requested-target metrics never change the original classifier decision.
 
+This accepts all 12 registered E1 conditions, including `OPEN_HEY`, `OPEN_PLAIN`,
+`HEY`, and `PARTIAL`. If a condition has multiple registered open-phone variants,
+each variant is reported separately; scalar summary fields are omitted rather than
+silently selecting the best variant.
+
 The output is created exclusively; an existing output path is rejected. The
 tool checks the raw logits hash, exact frozen-rules hash, byte geometry,
 vocabulary hash, frozen rule schema, and evaluator source pins before reporting
