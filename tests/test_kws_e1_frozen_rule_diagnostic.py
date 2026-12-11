@@ -1,8 +1,11 @@
 """Constructed-logit tests: no audio, model loading or observer inference."""
 from pathlib import Path
 import hashlib
+import json
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -102,6 +105,52 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
         logits[0, 0] = np.nan
         with self.assertRaisesRegex(ValueError, "FINITE_TWO_DIMENSIONAL_LOGITS"):
             diagnostic.diagnose_logits(logits, self.vocab, self.rules)
+
+    def _cli_fixture(self, root):
+        vocab_path = root / "vocab.json"
+        rules_path = root / "rules.json"
+        logits_path = root / "logits.f32"
+        output_path = root / "diagnostic.json"
+        vocab_raw = json.dumps(self.vocab, sort_keys=True, ensure_ascii=False).encode()
+        self.rules["vocab_sha256"] = hashlib.sha256(vocab_raw).hexdigest()
+        rules_raw = json.dumps(self.rules, sort_keys=True, ensure_ascii=False).encode()
+        logits = logits_for(source_evidence.PHONES["MERO"], self.vocab)
+        logits_raw = logits.astype("<f4", copy=False).tobytes()
+        vocab_path.write_bytes(vocab_raw)
+        rules_path.write_bytes(rules_raw)
+        logits_path.write_bytes(logits_raw)
+        argv = [
+            "kws_e1_frozen_rule_diagnostic.py",
+            "--logits", str(logits_path),
+            "--logits-sha256", hashlib.sha256(logits_raw).hexdigest(),
+            "--rules-sha256", hashlib.sha256(rules_raw).hexdigest(),
+            "--frames", str(len(logits)),
+            "--vocab", str(vocab_path),
+            "--rules", str(rules_path),
+            "--output", str(output_path),
+        ]
+        return argv, output_path
+
+    def test_cli_verifies_all_input_hashes_and_writes_once(self):
+        with tempfile.TemporaryDirectory() as directory:
+            argv, output = self._cli_fixture(Path(directory))
+            with mock.patch.object(sys, "argv", argv):
+                diagnostic.main()
+            result = json.loads(output.read_bytes())
+            self.assertEqual(result["decision"], "MERO")
+            self.assertTrue(result["diagnostic_only"])
+            with mock.patch.object(sys, "argv", argv):
+                with self.assertRaises(FileExistsError):
+                    diagnostic.main()
+
+    def test_cli_rejects_changed_frozen_rules_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            argv, output = self._cli_fixture(Path(directory))
+            argv[argv.index("--rules-sha256") + 1] = "f" * 64
+            with mock.patch.object(sys, "argv", argv):
+                with self.assertRaisesRegex(ValueError, "RULES_SHA256_MISMATCH"):
+                    diagnostic.main()
+            self.assertFalse(output.exists())
 
     def test_rule_tamper_is_rejected(self):
         rules = dict(self.rules)
