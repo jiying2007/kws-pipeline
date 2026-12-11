@@ -1,0 +1,101 @@
+name: KWS dispatch contract smoke
+on:
+  push:
+    branches: [dot/kws-dispatch-smoke-20261211]
+    paths: ['.github/workflows/kws-dispatch-smoke.yml']
+permissions: {}
+concurrency:
+  group: kws-dispatch-contract-smoke
+  cancel-in-progress: false
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      admitted: ${{ steps.contract.outputs.admitted }}
+      rejected: ${{ steps.contract.outputs.rejected }}
+      receipt: ${{ steps.contract.outputs.receipt }}
+    steps:
+      - id: contract
+        env:
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, tempfile
+          from pathlib import Path
+
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          require(os.environ['RUN_ATTEMPT'] == '1', 'rerun refused')
+          frozen = 'cd0fc5df5f8094391612efd5db076782d15f75c7d5ca73c30c4145082c2345e3'
+
+          def claim(root, name):
+              try:
+                  (root / name).mkdir()
+              except FileExistsError:
+                  return False
+              return True
+
+          with tempfile.TemporaryDirectory() as root:
+              root = Path(root)
+              name = 'kws-cpu-dispatch-20261210-a'
+              require(claim(root, name), 'new claim not admitted')
+              state = root / name
+              (state / 'started').write_text(os.environ['GITHUB_SHA'] + '\n')
+              require(not claim(root, name), 'started without return was replayed')
+              inputs = b'jing-free-cpu-dispatch-v1'
+              receipt = {
+                  'schema': 1, 'job_id': name,
+                  'input_sha256': hashlib.sha256(inputs).hexdigest(),
+                  'result': sum(((i * 17 + 29) % 257) ** 2 for i in range(4096)),
+              }
+              payload = json.dumps(receipt, sort_keys=True, separators=(',', ':')) + '\n'
+
+              def verdict(value):
+                  return 'PASS' if hashlib.sha256(value.encode()).hexdigest() == frozen else 'FAIL'
+
+              admitted = verdict(payload)
+              rejected = verdict(payload.replace('89657057', '89657058'))
+              require((admitted, rejected) == ('PASS', 'FAIL'), 'digest gate mismatch')
+              (state / 'returned').write_text(payload)
+              require(not claim(root, name), 'completed claim was replayed')
+              print('payload:', payload.strip(), 'duplicate controls: refused twice')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+                  print('admitted=' + admitted, 'rejected=' + rejected,
+                        'receipt=' + payload.strip(), sep='\n', file=output)
+          PY
+  pass_successor:
+    needs: admission
+    if: needs.admission.outputs.admitted == 'PASS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          RECEIPT: ${{ needs.admission.outputs.receipt }}
+        run: |
+          printf '%s\n' "$RECEIPT" | sha256sum | grep -Fx 'cd0fc5df5f8094391612efd5db076782d15f75c7d5ca73c30c4145082c2345e3  -'
+          echo 'Passed: CPU receipt arrived in the next runner. This is not G1.'
+  fail_successor:
+    needs: admission
+    if: needs.admission.outputs.rejected == 'PASS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: exit 1
+  audit:
+    needs: [admission, pass_successor, fail_successor]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      ADMISSION: ${{ needs.admission.result }}
+      NEXT_GOOD: ${{ needs.pass_successor.result }}
+      NEXT_BAD: ${{ needs.fail_successor.result }}
+    steps:
+      - run: |
+          printf 'admission=%s pass_successor=%s fail_successor=%s\n' "$ADMISSION" "$NEXT_GOOD" "$NEXT_BAD"
+          test "$ADMISSION" = success
+          test "$NEXT_GOOD" = success
+          test "$NEXT_BAD" = skipped
