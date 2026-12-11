@@ -1,0 +1,95 @@
+name: KWS G1 second-renderer readiness
+on:
+  push:
+    branches: [dot/kws-dispatch-smoke-20261211]
+    paths: ['.github/workflows/kws-g1-renderer-readiness.yml']
+permissions: {}
+concurrency:
+  group: kws-g1-mimic3-readiness-20261211
+  cancel-in-progress: false
+jobs:
+  source_gate:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Verify exact CPU predecessor and negative lane
+        run: |
+          python3 -I - <<'PY'
+          import json, urllib.request
+          base = 'https://api.github.com/repos/jiying2007/kws-pipeline/actions/runs/48683311968'
+          def get(url):
+              req = urllib.request.Request(url, headers={'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=15) as result:
+                  return json.load(result)
+          run = get(base)
+          if (run['head_sha'], run['conclusion'], run['run_attempt']) != ('85a6904c594026f29bd90420a0b8c535790d1f46','success',1):
+              raise SystemExit('predecessor identity or result changed')
+          jobs = {job['name']:job['conclusion'] for job in get(base+'/attempts/1/jobs')['jobs']}
+          expected = {'admission':'success','pass_successor':'success','fail_successor':'skipped','audit':'success'}
+          if jobs != expected:
+              raise SystemExit('predecessor gate incomplete')
+          print('Exact CPU prerequisite verified')
+          PY
+  renderer_smoke:
+    needs: source_gate
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - name: Register one unrelated utterance and prepare exact sources
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'started kws-g1-mimic3-readiness-20261211; max two forwards, not G1 controls'
+          test "$(python3 -c 'import sys;print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = '3.12'
+          python3 -m venv .venv
+          timeout 210 .venv/bin/pip install --retries 0 --timeout 20 'git+https://github.com/MycroftAI/mimic3.git@da0f2fcbed5e8e6ada23739e39556408bd4d1bcc'
+          .venv/bin/pip freeze
+          voice=voices/en_US/ljspeech_low
+          mkdir -p "$voice"
+          pin=b239a9084e21fbaa7ac78ea6e31f5de1c31c8f42
+          path="MycroftAI/mimic3-voices/$pin/voices/en_US/ljspeech_low"
+          for file in config.json phonemes.txt LICENSE; do
+            curl -fsSL --max-time 20 --max-filesize 65536 "https://raw.githubusercontent.com/$path/$file" -o "$voice/$file"
+          done
+          test "$(git hash-object "$voice/config.json")" = 35877ab550dbc6c508e0cec12d5733592008420e
+          test "$(git hash-object "$voice/phonemes.txt")" = 5a8e3f9cd3545608014641e3e374583d35dc16ab
+          curl -fsSL --max-time 85 --max-filesize 62792219 "https://media.githubusercontent.com/media/$path/generator.onnx" -o "$voice/generator.onnx"
+          test "$(wc -c < "$voice/generator.onnx")" = 62792219
+          echo "d178e03b43b41da49f337626a7024826e79fe7deb7db102a5deedb027f9caa37  $voice/generator.onnx" | sha256sum -c
+      - name: Execute bounded CPU renderer readiness
+        run: |
+          set -euo pipefail
+          cat > smoke.py <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          import numpy as np
+          import onnxruntime
+          from mimic3_tts.tts import AudioResult, Mimic3Settings, Mimic3TextToSpeechSystem
+
+          if 'CPUExecutionProvider' not in onnxruntime.get_available_providers():
+              raise SystemExit('ONNX CPU provider unavailable')
+          tts = Mimic3TextToSpeechSystem(Mimic3Settings(
+              voice='en_US/ljspeech_low', voices_directories=[Path('voices').resolve()],
+              no_download=True, use_cuda=False, use_deterministic_compute=True,
+              noise_scale=0.0, noise_w=0.0))
+          tts.begin_utterance()
+          tts.speak_text('The clock is ticking.')
+          packets = [p for p in tts.end_utterance() if isinstance(p, AudioResult)]
+          if len(packets) != 1 or (packets[0].sample_rate_hz, packets[0].sample_width_bytes, packets[0].num_channels) != (22050,2,1):
+              raise SystemExit('unexpected renderer audio format')
+          data = packets[0].audio_bytes
+          if not 2205 <= len(data)//2 <= 132300 or not np.any(np.frombuffer(data,dtype='<i2')):
+              raise SystemExit('empty, silent or unexpectedly long smoke')
+          print(json.dumps({'sha256_pcm_s16le':hashlib.sha256(data).hexdigest(),
+                            'frames':len(data)//2,'rate':22050},sort_keys=True))
+          PY
+          timeout 45 .venv/bin/python -I smoke.py > first.json
+          timeout 45 .venv/bin/python -I smoke.py > second.json
+          cmp first.json second.json
+          cat first.json
+          echo 'returned: CPU_RENDERER_READINESS_ONLY; no frozen G1 controls, observation or KWS training'
