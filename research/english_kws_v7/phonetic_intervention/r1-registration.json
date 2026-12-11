@@ -28,7 +28,7 @@
     },
     "candidate_independent_observer": {
       "model": "espnet/powsm_ctc",
-      "revision_candidate": "e51d1a0ac0ebcfecb6e79f8924ee8c1bc2c6b6e79f8924ee8c1bc4f572f",
+      "revision_candidate": "e51d1a0ac0ebcfecb6e79f8924ee8c1bc4f572f",
       "license_claim": "CC-BY-4.0",
       "architecture_family": "OWSM-CTC",
       "asset_sha256_verified": false,
