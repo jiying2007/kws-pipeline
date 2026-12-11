@@ -1,6 +1,7 @@
 """Constructed-logit tests: no audio, model loading or observer inference."""
 from pathlib import Path
 import hashlib
+import itertools
 import json
 import sys
 import tempfile
@@ -121,6 +122,42 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
         self.assertEqual(
             result["interpretation"],
             "CTC conditional alignment occupancy; not physical phone duration")
+
+    def test_ctc_occupancy_matches_bruteforce_all_paths(self):
+        labels = ["", "", "", "", "a", "b"]
+        rng = np.random.default_rng(29)
+        logits = rng.normal(size=(4, len(labels))).astype(np.float64)
+        log_probs = logits - logsumexp(logits, axis=1, keepdims=True)
+        result = diagnostic.ctc_alignment_occupancy(log_probs, labels, "ab")
+
+        total = 0.0
+        weighted = {"a": 0.0, "b": 0.0}
+        for path in itertools.product(range(len(labels)), repeat=len(log_probs)):
+            collapsed = []
+            previous = None
+            for token_id in path:
+                symbol = labels[token_id]
+                if not symbol:
+                    previous = None
+                else:
+                    if token_id != previous:
+                        collapsed.append(symbol)
+                    previous = token_id
+            if "".join(collapsed) != "ab":
+                continue
+            weight = float(np.exp(sum(log_probs[t, token_id]
+                                      for t, token_id in enumerate(path))))
+            total += weight
+            for token_id in path:
+                if labels[token_id]:
+                    weighted[labels[token_id]] += weight
+
+        self.assertGreater(total, 0.0)
+        self.assertAlmostEqual(result["conditional_target_log_mass"], np.log(total), places=10)
+        actual = {row["token"]: row["expected_frames"]
+                  for row in result["expected_token_occupancy"]}
+        for token in ("a", "b"):
+            self.assertAlmostEqual(actual[token], weighted[token] / total, places=10)
 
     def test_ctc_alignment_rejects_unreachable_target(self):
         labels = ["", "", "", "", "a", "b"]
