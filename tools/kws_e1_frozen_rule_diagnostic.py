@@ -213,7 +213,18 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,
             for target in targets
         ]
         for variant_index, target in enumerate(variants):
-            target_logp = frozen.exact_logp(lp, labels, target) / len(lp)
+            target_mass = frozen.exact_logp(lp, labels, target)
+            if not math.isfinite(target_mass):
+                analysis_targets.append({
+                    "variant_index": variant_index,
+                    "target_phones": target,
+                    "alignment_status": "no_legal_ctc_alignment",
+                    "target_logp_per_frame": None,
+                    "target_margin_per_frame": None,
+                    "ctc_alignment_occupancy": None,
+                })
+                continue
+            target_logp = target_mass / len(lp)
             alternatives = [
                 frozen.exact_logp(lp, labels, other) / len(lp)
                 for condition, other in all_registered if other != target
@@ -222,6 +233,7 @@ def diagnose_logits(logits: np.ndarray, vocab: dict, rules: dict,
             analysis_targets.append({
                 "variant_index": variant_index,
                 "target_phones": target,
+                "alignment_status": "computed",
                 "target_logp_per_frame": target_logp,
                 "target_margin_per_frame": target_margin,
                 "ctc_alignment_occupancy": ctc_alignment_occupancy(lp, labels, target),
