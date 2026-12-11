@@ -1,0 +1,44 @@
+name: KWS native ARM64 free runner receipt
+on:
+  push:
+    branches: [dot/kws-dispatch-smoke-20261211]
+    paths: ['.github/workflows/kws-native-arm64-receipt.yml']
+permissions: {}
+jobs:
+  arm64:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 3
+    steps:
+      - name: Compare native C11 result with frozen CPU dispatch receipt
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          uname -m
+          cc --version | sed -n '1p'
+          cat > receipt.c <<'C'
+          #include <inttypes.h>
+          #include <stdint.h>
+          #include <stdio.h>
+          #include <string.h>
+          int main(int argc, char **argv) {
+          #if !defined(__aarch64__)
+          #error "This fixture requires an AArch64 compiler"
+          #endif
+              if (argc != 2 || strlen(argv[1]) != 64) return 2;
+              uint64_t sum = 0;
+              for (uint64_t i = 0; i < 4096; ++i) {
+                  uint64_t x = (i * 17 + 29) % 257;
+                  sum += x * x;
+              }
+              if (sum != 89657057) return 3;
+              return printf("{\"input_sha256\":\"%s\",\"job_id\":\"kws-cpu-dispatch-20261210-a\",\"result\":%" PRIu64 ",\"schema\":1}\n", argv[1], sum) < 0 ? 4 : 0;
+          }
+          C
+          cc -O2 -std=c11 -pedantic -Wall -Wextra -Werror receipt.c -o receipt
+          LC_ALL=C readelf -h receipt | grep -E 'Machine:.*AArch64'
+          input_sha="$(printf %s jing-free-cpu-dispatch-v1 | sha256sum | cut -d ' ' -f 1)"
+          ./receipt "$input_sha" > receipt.json
+          printf '%s\n' 'cd0fc5df5f8094391612efd5db076782d15f75c7d5ca73c30c4145082c2345e3  receipt.json' | sha256sum --check
+          cat receipt.json
+          echo 'PASS_NATIVE_ARM64_CPU_RECEIPT_ONLY; no SSC305, acoustic G1, GPU, or training.'
