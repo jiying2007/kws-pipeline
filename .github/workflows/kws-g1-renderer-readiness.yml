@@ -51,7 +51,72 @@ jobs:
           printf '%s\n' 'started kws-g1-mimic3-readiness-20261211; max two forwards, not G1 controls'
           test "$(python3 -c 'import sys;print(f"{sys.version_info.major}.{sys.version_info.minor}")')" = '3.12'
           python3 -m venv .venv
-          timeout 210 .venv/bin/pip install --retries 0 --timeout 20 'git+https://github.com/MycroftAI/mimic3.git@da0f2fcbed5e8e6ada23739e39556408bd4d1bcc'
+          cat > constraints.txt <<'PINS'
+          Babel==2.19.0
+          PyYaml==6.0.4
+          aiofiles==25.1.0
+          blinker==1.9.0
+          certifi==2026.11.20
+          charset_normalizer==3.5.3
+          click==8.5.1
+          dataclasses-json==0.6.7
+          dateparser==1.1.8
+          docopt==0.6.2
+          editdistance==0.8.1
+          epitran==1.17
+          espeak-phonemizer==1.3.1
+          flask==3.1.3
+          flatbuffers==25.12.19
+          gruut==2.4.0
+          gruut-ipa==0.13.0
+          gruut_lang_en==2.0.1
+          h11==0.16.0
+          h2==4.4.1
+          hpack==4.2.0
+          hypercorn==0.18.0
+          hyperframe==6.1.0
+          idna==3.22
+          itsdangerous==2.2.0
+          jinja2==3.1.6
+          jsonlines==1.2.0
+          marisa-trie==1.4.2
+          markupsafe==3.0.4
+          marshmallow==3.26.2
+          munkres==3.0.0
+          mypy-extensions==1.2.0
+          networkx==3.7
+          num2words==0.5.14
+          numpy==1.26.4
+          onnxruntime==1.32.0
+          packaging==26.4
+          pandas==3.0.6
+          panphon==0.22.2
+          phonemes2ids==1.2.2
+          priority==2.0.0
+          protobuf==7.37.0
+          python-crfsuite==0.9.12
+          python-dateutil==4.0.0
+          pytz==2026.6
+          quart==0.22.0
+          quart-cors==0.8.0
+          regex==2026.12.10
+          requests==2.34.2
+          setuptools==80.9.0
+          six==1.17.0
+          swagger-ui-py==21.12.8
+          tqdm==4.70.1
+          typing-extensions==4.16.0
+          typing-inspect==0.9.0
+          tzdata==2026.6
+          tzlocal==5.4.5
+          unicodecsv==0.14.1
+          urllib3==2.8.0
+          werkzeug==3.1.9
+          wsproto==1.3.2
+          xdgenvpy==2.4.0
+          PINS
+          timeout 210 .venv/bin/pip install -c constraints.txt setuptools==80.9.0 --retries 0 --timeout 20 'git+https://github.com/MycroftAI/mimic3.git@da0f2fcbed5e8e6ada23739e39556408bd4d1bcc'
+          .venv/bin/python -I -c 'import pkg_resources; from mimic3_tts.tts import Mimic3TextToSpeechSystem'
           .venv/bin/pip freeze
           voice=voices/en_US/ljspeech_low
           mkdir -p "$voice"
