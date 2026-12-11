@@ -1,0 +1,39 @@
+name: KWS project dispatch acceptance
+on:
+  push:
+    branches: [dot/kws-dispatch-smoke-20261211]
+    paths: ['.github/kws-smoke/requests/kws-project-dispatch-20261211-c.json']
+permissions: {}
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      BEFORE: ${{ github.event.before }}
+      REQUEST_PATH: '.github/kws-smoke/requests/kws-project-dispatch-20261211-c.json'
+    steps:
+      - name: Accept only the exact new request and emit receipt
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          git init -q src
+          git -C src fetch -q --depth=2 https://github.com/jiying2007/kws-pipeline.git "$GITHUB_SHA"
+          test "$(git -C src rev-parse FETCH_HEAD^)" = "$BEFORE"
+          test "$(git -C src diff --name-status "$BEFORE" "$GITHUB_SHA")" = "$(printf 'A\t%s' "$REQUEST_PATH")"
+          git -C src show "$GITHUB_SHA:$REQUEST_PATH" > request.json
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os
+          frozen = '{"schema":1,"task_id":"kws-project-dispatch-20261211-c","operation":"sha256","input":"kws-project-entry-v1"}'
+          raw = Path('request.json').read_bytes()
+          if raw not in (frozen.encode(), (frozen+'\n').encode()):
+              raise SystemExit('request does not match frozen entry test')
+          req = json.loads(raw)
+          out = dict(task_id=req['task_id'], run_id=os.environ['GITHUB_RUN_ID'],
+                     commit_sha=os.environ['GITHUB_SHA'], exit=0,
+                     request_sha256=hashlib.sha256(raw).hexdigest(),
+                     input_sha256=hashlib.sha256(req['input'].encode()).hexdigest())
+          receipt = (json.dumps(out, sort_keys=True, separators=(',', ':'))+'\n').encode()
+          print('RECEIPT='+receipt.decode().strip())
+          print('RECEIPT_SHA256='+hashlib.sha256(receipt).hexdigest())
+          PY
