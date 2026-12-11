@@ -195,6 +195,33 @@ class FrozenRuleDiagnosticTests(unittest.TestCase):
                 logits_for(source_evidence.PHONES["MERO"], self.vocab),
                 self.vocab, self.rules, requested_condition="UNKNOWN")
 
+    def test_registered_open_condition_can_be_aligned_without_changing_decision(self):
+        logits = np.full((12, len(self.vocab)), -10.0, dtype=np.float32)
+        logits[:, 0] = 10.0
+        result = diagnostic.diagnose_logits(
+            logits, self.vocab, self.rules, requested_condition="OPEN_HEY")
+        self.assertIsNone(result["decision"])
+        self.assertIsNone(result["condition_id"])
+        self.assertEqual(result["analysis_condition_id"], "OPEN_HEY")
+        self.assertEqual(len(result["analysis_targets"]), 1)
+        self.assertEqual(result["analysis_targets"][0]["target_phones"], "open0")
+        self.assertIsNotNone(result["analysis_targets"][0]["ctc_alignment_occupancy"])
+        self.assertFalse(result["training_authority"])
+        self.assertFalse(result["promotion_allowed"])
+
+    def test_open_condition_variants_are_reported_separately(self):
+        self.rules["open_phones"]["OPEN_HEY"].append("open_variant")
+        logits = np.full((12, len(self.vocab)), -10.0, dtype=np.float32)
+        logits[:, 0] = 10.0
+        result = diagnostic.diagnose_logits(
+            logits, self.vocab, self.rules, requested_condition="OPEN_HEY")
+        self.assertEqual(
+            [row["target_phones"] for row in result["analysis_targets"]],
+            ["open0", "open_variant"])
+        self.assertIsNone(result["analysis_target_logp_per_frame"])
+        self.assertIsNone(result["analysis_target_margin_per_frame"])
+        self.assertIsNone(result["ctc_alignment_occupancy"])
+
     def test_nonfinite_logits_fail_closed(self):
         logits = logits_for(source_evidence.PHONES["MERO"], self.vocab)
         logits[0, 0] = np.nan
