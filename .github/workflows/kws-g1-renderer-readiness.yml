@@ -9,17 +9,21 @@ concurrency:
   cancel-in-progress: false
 jobs:
   source_gate:
+    permissions:
+      actions: read
     if: github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       - name: Verify exact CPU predecessor and negative lane
+        env:
+          RECEIPT_API_TOKEN: ${{ github.token }}
         run: |
           python3 -I - <<'PY'
-          import json, urllib.request
+          import json, os, urllib.request
           base = 'https://api.github.com/repos/jiying2007/kws-pipeline/actions/runs/48683311968'
           def get(url):
-              req = urllib.request.Request(url, headers={'Accept':'application/vnd.github+json'})
+              req = urllib.request.Request(url, headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+os.environ['RECEIPT_API_TOKEN']})
               with urllib.request.urlopen(req, timeout=15) as result:
                   return json.load(result)
           run = get(base)
