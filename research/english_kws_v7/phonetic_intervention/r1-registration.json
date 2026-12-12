@@ -1,0 +1,147 @@
+{
+  "schema": "kws-phonetic-intervention-registration-v1",
+  "task_id": "KWS-PHONETIC-INTERVENTION-R1-20261211",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "created_date": "2026-12-11",
+  "repository": "jiying2007/kws-pipeline",
+  "base_commit": "76b588ecf362aa27958b277ba4c879fd84889117",
+  "priority": [
+    {
+      "contrast": "MERO-MEMO",
+      "target_phone": "r",
+      "near_phone": "m",
+      "status": "FIRST"
+    },
+    {
+      "contrast": "VOSEN-BOSEN_S",
+      "target_phone": "v",
+      "near_phone": "b",
+      "status": "SECOND"
+    },
+    {
+      "contrast": "VOSEN-VOZEN",
+      "target_phone": "s",
+      "near_phone": "z",
+      "status": "DEFERRED",
+      "secondary": "BOSEN_S-BOSEN_Z",
+      "secondary_context": "b"
+    }
+  ],
+  "planned_development_panel": {
+    "new_synthetic_roots": 4,
+    "independent_tts_engines": 2,
+    "paired_seeds": 2,
+    "contrasts": [
+      "MERO-MEMO",
+      "VOSEN-BOSEN_S"
+    ],
+    "pairs": 32,
+    "audio_rows": 64,
+    "role": "DEVELOPMENT_ONLY",
+    "reuse_exposed_n5_roots": false
+  },
+  "observer_gate": {
+    "existing_xlsr": {
+      "revision": "2c733782da5604684829819a5eb744c193fe9398",
+      "prior_control_status": "FAIL_6_OF_9",
+      "sole_labeler_allowed": false
+    },
+    "candidate_independent_observer": {
+      "model": "espnet/powsm_ctc",
+      "revision_candidate": "e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f",
+      "license_claim": "CC-BY-4.0",
+      "architecture_family": "OWSM-CTC",
+      "asset_sha256_verified": false,
+      "download_authorized": false,
+      "status": "CANDIDATE_ONLY",
+      "weight_path": "exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth",
+      "expected_weight_sha256": "d9d56a166e5dfe3088ca2080c8c3e2eb8124827166a68cd41b673963f99c9ef8",
+      "expected_weight_bytes": 1702754550
+    },
+    "required_controls": [
+      "ray",
+      "rake",
+      "may",
+      "make",
+      "van",
+      "vest",
+      "ban",
+      "best",
+      "1s-digital-silence"
+    ],
+    "rule": "No target generation until observer controls are frozen and returned; disagreements remain UNKNOWN"
+  },
+  "source_gate": {
+    "n5_exposed_roots": 24,
+    "reuse_allowed": false,
+    "previous_24_candidate_audit_consumed_by_n5": true,
+    "fresh_full_history_audit_required": true,
+    "biometric_independence_claim": false,
+    "n5_train_roots": [
+      "p231",
+      "p233",
+      "p240",
+      "p246",
+      "p248",
+      "p251",
+      "p254",
+      "p258",
+      "p260",
+      "p272",
+      "p278",
+      "p288",
+      "p298",
+      "p302",
+      "p303",
+      "p311"
+    ],
+    "n5_diagnostic_roots": [
+      "p318",
+      "p323",
+      "p329",
+      "p335",
+      "p339",
+      "p340",
+      "p345",
+      "p374"
+    ],
+    "full_corpus_unused_root_count": "UNKNOWN",
+    "status": "NO_FRESH_ROOTS_YET_PROVEN_FULL_HISTORICAL_SOURCE_AUDIT_REQUIRED",
+    "source17_reconciled": true,
+    "source17_protected_blind_vctk_roots": [
+      "vctk-speaker:p228",
+      "vctk-speaker:p230",
+      "vctk-speaker:p232",
+      "vctk-speaker:p234",
+      "vctk-speaker:p236",
+      "vctk-speaker:p237"
+    ],
+    "source17_protected_blind_piper_roots": 6,
+    "source17_previously_opened_calibration_roots": 6,
+    "source17_vctk_vits_remaining_count": 72,
+    "source17_vctk_vits_remaining_count_scope": "Historical SOURCE17 snapshot for Coqui VITS, not a current reserve or R1 admission",
+    "source17_status": "FINAL_SOURCE_READY_CODE_ONLY_NOT_REGISTERED",
+    "r1_fresh_admissible_roots": 0,
+    "reason": "N5 24-root candidate pool consumed; SOURCE17 blind/calibration roles protected; separate VITS pool requires new rights, assets, runtime and role registration"
+  },
+  "resource_gate": {
+    "dot_linux_model_runtime_verified": false,
+    "kaggle_cpu_model_runtime_verified": false,
+    "colab_t4_model_runtime_verified": false,
+    "paid_compute_allowed": false,
+    "chatgpt_work_allowed": false,
+    "codex_shared_quota_allowed": false,
+    "credentials_in_chat_or_repo_allowed": false
+  },
+  "execution_ledger": {
+    "started": false,
+    "returned": false,
+    "tts_calls": 0,
+    "observer_calls": 0,
+    "model_initializations": 0,
+    "fits": 0,
+    "optimizer_updates": 0,
+    "ssc305_runs": 0
+  },
+  "promotion_allowed": false
+}
