@@ -49,6 +49,7 @@ target_compile_options(v7_c11_dump_scored_logits PRIVATE
 
 include(CTest)
 if(BUILD_TESTING)
+    add_subdirectory(paired_stream)
     add_executable(test_v7_ctc_state test_v7_ctc_state.c)
     target_link_libraries(test_v7_ctc_state PRIVATE EnglishKwsV7)
     target_compile_options(test_v7_ctc_state PRIVATE -Wall -Wextra -Werror)
