@@ -503,6 +503,8 @@ def main() -> int:
     )
     assert "governance/" in cleanup_workflow
 
+    subprocess.run([sys.executable, "-B", str(ROOT / "tools/verify_research_asset_catalog.py"), "--require-mirror"], check=True)
+
     print("test_terminal_docs: ok")
     return 0
 
