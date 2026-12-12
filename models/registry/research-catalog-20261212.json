@@ -1,0 +1,335 @@
+{
+  "schema": "kws-research-asset-catalog-v1",
+  "snapshot_date": "2026-12-12",
+  "source_base_sha": "76b588ecf362aa27958b277ba4c879fd84889117",
+  "scope": "research_only",
+  "catalog_status": "RESEARCH_GIT_MIRROR_WITH_SPLIT_CHECKPOINT",
+  "production_qualified": false,
+  "historical_comparator": {
+    "id": "model-749187ec1d66",
+    "path": "models/registry/model-749187ec1d66",
+    "policy": "unchanged; existing verifier and 5 MB bound retained"
+  },
+  "entries": [
+    {
+      "id": "R1-DEV-FSMN-20261107",
+      "language": "zh-CN",
+      "keywords": [
+        "你好小窝",
+        "小窝小窝"
+      ],
+      "role": "mandarin_primary_research",
+      "model_parameters": 756415,
+      "source_sha": "7bfcb33a47a1df3e317c835b81e419d14e07dbf8",
+      "data_sha": "ec2ff456d08b4142233b61f1071402c41cadf60b",
+      "recipe_sha256": "769f9e9c5aef304be643f3da5a15cb19b2270cb74da012e326511155d5485274",
+      "seed": 20261105,
+      "upstream": {
+        "model": "thuduj12/kws_wenwen_fsmn_ctc",
+        "revision": "cd0c18d0dda6742c371fbb72ec66185906a9885d",
+        "checkpoint_sha256": "d3d89b5dde08c2926d46a97eab6f7179a87b1946ccebd16c02e77042ea8389fe",
+        "declared_license": "Apache-2.0",
+        "license_source": "https://modelscope.cn/models/thuduj12/kws_wenwen_fsmn_ctc",
+        "redistribution": "Owner authorized research publication; preserve pinned upstream license and original notices. No expanded downstream rights to training data or voices are asserted."
+      },
+      "evidence": "exposed synthetic development; per keyword 10/10 hits and 0/24 weak-negative hits; original FP32/Torch gate FAIL_UNCHANGED; independent acoustic and physical SSC305 NOT_RUN",
+      "assets": [
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/model.pt",
+          "bytes": 6813941,
+          "sha256": "99ac2239807ce5a93c8723a01df2e53c446f868245caccb2e7809deb6e943571",
+          "role": "checkpoint",
+          "storage": "git_split",
+          "parts": [
+            {
+              "path": "zh-cn/xiaowo-fsmn-r1-20261107/model.pt.part-000",
+              "bytes": 2400000,
+              "sha256": "139e751b32cc34c39a4eec35a3e4e31a24daefdc019803875f88ac572d90369c",
+              "git_blob": "3cb16f9e1c2b5efcdf5afbe2458bc33a0b431bf7"
+            },
+            {
+              "path": "zh-cn/xiaowo-fsmn-r1-20261107/model.pt.part-001",
+              "bytes": 2400000,
+              "sha256": "7838e921cf7a98e7b4a7907b8567705a695df72535fdc70bff363eb2be96f8bf",
+              "git_blob": "45444f1b757ca9fd4a156ac2d3e4deb7111cc778"
+            },
+            {
+              "path": "zh-cn/xiaowo-fsmn-r1-20261107/model.pt.part-002",
+              "bytes": 2013941,
+              "sha256": "7e9615d88d2433bacf1723a7202ba96cfd7bcebc03fbf44049ad0f03932c2408",
+              "git_blob": "f4cb11ce21d17bbc3c60f2de03817cae06bee9ea"
+            }
+          ],
+          "restored_git_blob": "9766ced0aa6a90ffaa2590a2d99d1d854ae5772a"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/model.f32le",
+          "bytes": 3028860,
+          "sha256": "e9a3c3360bab0485b309eb2a3ef50869a8e917f50f28dbfd30673f57a88c86bb",
+          "role": "c_float_weights",
+          "storage": "git_direct",
+          "git_blob": "18561dd8567d1bf9ce9d98d4f2a12f3fccca5af3"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/model-int8.r1hq8",
+          "bytes": 1960140,
+          "sha256": "63f18045c64f95e0a57776a2860a2714fdf3fd8f21472d59fe865608030f3ed4",
+          "role": "c_mixed_quantized_weights",
+          "storage": "git_direct",
+          "git_blob": "5586ef2692a05a41f677f3dde77fe364cf1e1213"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/frontend.f32le",
+          "bytes": 83840,
+          "sha256": "49c42226c617fad81c5edb683a6332bdb82b52e37040f724eac23522a504db49",
+          "role": "frontend",
+          "storage": "git_direct",
+          "git_blob": "eb380bf2a2960109beb07b5c3dc8e7f62b983722"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/vocabulary.json",
+          "bytes": 28781,
+          "sha256": "7cfd3e1f62ef1700be65123257a3073083fafaf50e4615533d82ad002e19203e",
+          "role": "vocabulary",
+          "storage": "git_direct",
+          "git_blob": "1bd0762b7d98725ade97763cf9d69c850e3d11b4"
+        }
+      ],
+      "notices": [
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/rights/LICENSE-Apache-2.0-source.txt",
+          "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/rights/NOTICE.md",
+          "git_blob": "2f457e7afa4469cb7961bfa0701c1989d2f3cdb4",
+          "bytes": 1063,
+          "sha256": "bf0478cd577693af36142baa419ab79bf1026a0b86606b6c95c4309016e9d403"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/rights/official/README.md",
+          "git_blob": "835e781b1f803393b0d583f802fc3910c2256787",
+          "bytes": 923,
+          "sha256": "f6995b667243217033c7b9a5fb080b03096ed8d30b65eb81a5e10a9c4f37c73e"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/rights/official/upstream/LICENSE.torchaudio",
+          "git_blob": "1bec23eaf1dd562ae3d3216420b1b1bbfbd39cbc",
+          "bytes": 1338,
+          "sha256": "93a58861a858cc108e6b6b833e08e76e8b2a66339e4a8007c8a5a8c1ff9c40d6"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/rights/official/upstream/LICENSE.wekws",
+          "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "id": "W11-MERO-seed76001-final6144",
+      "language": "en",
+      "keywords": [
+        "Hey Mero"
+      ],
+      "ipa": "/heɪ ˈmɛroʊ/",
+      "role": "independent_english_research_candidate",
+      "candidate_id": 2,
+      "seed": 76001,
+      "training_registration_sha256": "4dfdbf61452f66f8fa6edfc824f9b63e657128c73c9bd80fc0113fbcefc2e6a9",
+      "evidence": "actual trained W11 candidate; no qualified operating point or physical SSC305 pass; not E1-B admission",
+      "assets": [
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/final-6144.pt",
+          "bytes": 190695,
+          "sha256": "ca358e3f555b19da2c04e89dcefd481b1694f308c9bdb8e01ac43aea4b97cb90",
+          "role": "checkpoint",
+          "storage": "git_direct",
+          "git_blob": "cdb597c227cbadb562b3654ba23af6c1644056d2"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/model.pack",
+          "bytes": 225640,
+          "sha256": "11c6f0f5c95cdebb2b5da93ed0ebb469b0ae5ffa28fa5709a0bb3cedabfd9e79",
+          "role": "c_weights",
+          "storage": "git_direct",
+          "git_blob": "bb9aa6e1a036c6dc8385b35dde5e0af6672aab3b"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/candidate.npz",
+          "bytes": 231666,
+          "sha256": "05759f9e5e1ecb7af8820de9c1fb38a4871ea67b4d2d0794e96a1062d7d523ba",
+          "role": "tensor_export",
+          "storage": "git_direct",
+          "git_blob": "0dc376ace5d12dc073611fb05db4a8c55f1529dd"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/normalization.f32",
+          "bytes": 320,
+          "sha256": "d2eb4a3e0fac6f45552fba81ce8b72ad66ba4dd64419cc3f237b730a47783b8c",
+          "role": "frontend_normalization",
+          "storage": "git_direct",
+          "git_blob": "407165afae2365566e7056b54e557d174af16af7"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/VOCAB.json",
+          "bytes": 192,
+          "sha256": "efea7dafa2393f2ec0b06eee371da02d832812378ea2f61d80ce48e909acc68b",
+          "role": "vocabulary",
+          "storage": "git_direct",
+          "git_blob": "94ce8cdf446568b31d2a342cfedcef1906ab184b"
+        }
+      ]
+    },
+    {
+      "id": "W11-VOSEN-seed76002-final6144",
+      "language": "en",
+      "keywords": [
+        "Hey Vosen"
+      ],
+      "ipa": "/heɪ ˈvoʊsən/",
+      "role": "independent_english_research_candidate",
+      "candidate_id": 1,
+      "seed": 76002,
+      "training_registration_sha256": "4dfdbf61452f66f8fa6edfc824f9b63e657128c73c9bd80fc0113fbcefc2e6a9",
+      "evidence": "actual trained W11 candidate; no qualified operating point or physical SSC305 pass; not E1-B admission",
+      "assets": [
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/final-6144.pt",
+          "bytes": 190695,
+          "sha256": "a994ee58fc8954a49cb30b5e4ec06c914f4283c26109da12d37f06a6342d0811",
+          "role": "checkpoint",
+          "storage": "git_direct",
+          "git_blob": "25f245464907befe073172232cf85e00f993f131"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/model.pack",
+          "bytes": 225640,
+          "sha256": "5191704e3415d43dc9518c762db70d6634360088bbe8f06286b8400ff58d14b8",
+          "role": "c_weights",
+          "storage": "git_direct",
+          "git_blob": "9b7e03134f5c4f86aa2e0b29c912a3f435e33a6d"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/candidate.npz",
+          "bytes": 231666,
+          "sha256": "ef8591f40b117755787a73941dd6ea9c979644cc607560f416469c71c5e6ebfe",
+          "role": "tensor_export",
+          "storage": "git_direct",
+          "git_blob": "103910537537af175a2eb3dc1fdfb64365e41323"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/normalization.f32",
+          "bytes": 320,
+          "sha256": "d2eb4a3e0fac6f45552fba81ce8b72ad66ba4dd64419cc3f237b730a47783b8c",
+          "role": "frontend_normalization",
+          "storage": "git_direct",
+          "git_blob": "407165afae2365566e7056b54e557d174af16af7"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/VOCAB.json",
+          "bytes": 192,
+          "sha256": "efea7dafa2393f2ec0b06eee371da02d832812378ea2f61d80ce48e909acc68b",
+          "role": "vocabulary",
+          "storage": "git_direct",
+          "git_blob": "94ce8cdf446568b31d2a342cfedcef1906ab184b"
+        }
+      ]
+    },
+    {
+      "id": "CG-DG-EG-20261212",
+      "language": "en",
+      "keywords": [
+        "Hey Mero",
+        "Hey Vosen"
+      ],
+      "role": "paired_development_comparators",
+      "source_sha": "b75e60d4f1f6bf624034587ce0349eb3fb2fbf65",
+      "evidence": "development only; no acoustic or SSC305 qualification; not independent model replacements",
+      "assets": [
+        {
+          "path": "en/paired/cg-dg-eg-20261212/CG.bin",
+          "bytes": 202344,
+          "sha256": "27be348aa1ec6895fa50e2f88dfab6a7c4ba9f94b49aae0f655b8e89f61bf64c",
+          "role": "c_weights",
+          "storage": "git_direct",
+          "git_blob": "687b9a315cb729f348b4cce92e656b3326af7d25"
+        },
+        {
+          "path": "en/paired/cg-dg-eg-20261212/DG.bin",
+          "bytes": 202344,
+          "sha256": "cb1b1df1476415d09d59099f69f9616b660791284535eccbea5d0ca14c7767c3",
+          "role": "c_weights",
+          "storage": "git_direct",
+          "git_blob": "57bb55cd05c7d21f2e87764cc6afb769a039b55d"
+        },
+        {
+          "path": "en/paired/cg-dg-eg-20261212/EG.bin",
+          "bytes": 202344,
+          "sha256": "3ce67817b138472ea7796a844e9b1404ce3a912d004aed41ada097fde4c9607f",
+          "role": "c_weights",
+          "storage": "git_direct",
+          "git_blob": "b19e3f1132502715349e559376b84aac14ce75f6"
+        }
+      ]
+    },
+    {
+      "id": "J15r1-20261212",
+      "language": "en",
+      "keywords": [
+        "Hey Mero",
+        "Hey Vosen"
+      ],
+      "role": "paired_development_comparator",
+      "source_sha": "e3eb255762430c1cc94a9a57c901e93827c7541d",
+      "evidence": "development only; no acoustic or SSC305 qualification",
+      "assets": [
+        {
+          "path": "en/paired/j15r1-20261212/J15.bin",
+          "bytes": 202344,
+          "sha256": "a90b77a71ca8a916dcebbb4c42124ae155399238a7320e15644b65140967aeb0",
+          "role": "c_weights",
+          "storage": "git_direct",
+          "git_blob": "7e168872687ae5c9253a8276d500d013030988d4"
+        }
+      ]
+    },
+    {
+      "id": "L34-20261212",
+      "language": "en",
+      "keywords": [
+        "Hey Mero",
+        "Hey Vosen"
+      ],
+      "role": "paired_development_comparator",
+      "source_sha": "c64de4719f094ca228e54b54219c7629b1575ef8",
+      "evidence": "development only; no acoustic or SSC305 qualification",
+      "assets": [
+        {
+          "path": "en/paired/l34-20261212/L34.bin",
+          "bytes": 468088,
+          "sha256": "d57f942cf2fd806c5b378f27e1d12cfbcc216a5aa5f595b4f705005b8f3c1f24",
+          "role": "c_weights",
+          "storage": "git_direct",
+          "git_blob": "ffd191500a77bbb9b6a49179993d56c84a14d44f"
+        }
+      ]
+    }
+  ],
+  "storage_policy": {
+    "format": "git_binary",
+    "new_research_entry_max_logical_bytes": 16000000,
+    "historical_policy_unchanged": true
+  },
+  "transfer": {
+    "id": "KWS-REGISTRY-20261212-BINARY-MIRROR-01",
+    "source_archive_sha256": "c572f9eda20b7b2753fb77767f8f609e1936bcce3ce16f0f4ad67fac4f985639",
+    "logical_assets": 20,
+    "physical_payloads": 22,
+    "logical_bytes": 14490052,
+    "method": "authenticated private staging and Git blob upload; no model execution",
+    "scope": "byte_integrity_only"
+  }
+}

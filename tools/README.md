@@ -237,6 +237,7 @@ not create a GitHub schedule or retrospectively claim earlier model executions.
 - [`verify_model_promotion_bundle.py`](verify_model_promotion_bundle.py) — Retired product-promotion manifest/checksum CLI, `--historical-replay-only` required; original strict source and metric tests retained.
 - [`verify_model_registry.py`](verify_model_registry.py) — Current Git-registered immutable research comparator verifier; no Release import.
 - [`verify_research_model_assets.py`](verify_research_model_assets.py)
+- [`verify_research_asset_catalog.py`](verify_research_asset_catalog.py) — Verify exact research-only mirrored model payloads, split checkpoint reconstruction, source notices and byte identities; does not grant product qualification.
 
 ## Repository verification and maintenance
 

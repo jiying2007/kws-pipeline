@@ -1,0 +1,5 @@
+# Source and research-scope notice
+
+The retained host implementation originates from jiying2007/kws-pipeline. Individual frozen source SHA-256 identities are in training/plan.json. The donor model is ModelScope thuduj12/kws_wenwen_fsmn_ctc revision cd0c18d0dda6742c371fbb72ec66185906a9885d, original avg_30.pt SHA-256 d3d89b5dde08c2926d46a97eab6f7179a87b1946ccebd16c02e77042ea8389fe. WeKWS implementation attribution and Apache-2.0 source license, and torchaudio source license, remain under official/upstream. The existing package extends the output vocabulary from2599 to2601 with the unchanged repository initializer; it does not claim the additional classes existed in the donor.
+
+This package is provided to the project owner for noncommercial technical research. It contains no raw source/reference voice or original ASR transcript payload. The model weights are derived from the donor and machine-weak research data. Source license does not automatically expand weights, dataset, privacy, or voice rights. This is not a new broad downstream license grant.
