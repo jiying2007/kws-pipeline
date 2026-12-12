@@ -23,6 +23,7 @@ typedef struct {
     uint64_t overlong, candidates, conflicts, floor_updates, finished;
     uint64_t max_buffered_lag_samples;
     double last_floor;
+    uint64_t voiced_holds; /* Upward estimator windows vetoed by periodicity. */
 } guard;
 /* Output time is the logical endpoint, including any final padding.
  * During upward noise estimation up to 19 prior hops (190 ms) can be held.

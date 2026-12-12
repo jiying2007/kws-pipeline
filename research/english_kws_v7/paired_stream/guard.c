@@ -77,9 +77,63 @@ static double rms(const int16_t *x,unsigned count){
     for(unsigned i=0;i<count;i++)a+=(double)x[i]*x[i];
     return sqrt(a/count);
 }
+/* Prove a single coherent sinusoid before exempting a periodic window.
+ * For a fixed frequency the symmetric sum at displacement d is a constant
+ * times the center value. Two coprime displacements avoid a single-lag
+ * degeneracy. Allow PCM quantization error, not amplitude or pitch drift. */
+static int stationary_sine(const int16_t *x,unsigned n){
+    static const unsigned offsets[2]={7,23};
+    for(unsigned k=0;k<2;k++){
+        unsigned d=offsets[k];
+        double xx=0,xy=0,yy=0;
+        for(unsigned i=d;i<n-d;i++){
+            double a=x[i],b=(double)x[i-d]+x[i+d];
+            xx+=a*a;xy+=a*b;yy+=b*b;
+        }
+        if(xx<=0 || yy-xy*xy/xx>4.0*(n-2*d)+1.e-6*xx)return 0;
+    }
+    return 1;
+}
+/* One 40 ms window at 16 kHz. Short box averaging before decimation
+ * reduces sensitivity to high-frequency noise. The lag range corresponds
+ * to about 65-400 Hz. Use a centered normalized overlap correlation. */
+static int pitch_window(const int16_t *x,double min_corr){
+    enum { WIDTH=160 };
+    int32_t a[WIDTH];
+    for(unsigned i=0;i<WIDTH;i++)
+        a[i]=(int32_t)x[4*i]+x[4*i+1]+x[4*i+2]+x[4*i+3];
+    for(unsigned lag=10;lag<=62;lag++){
+        int64_t ax=0,ay=0,xx=0,yy=0,xy=0;
+        unsigned n=WIDTH-lag;
+        for(unsigned i=0;i<n;i++){
+            int32_t u=a[i],v=a[i+lag];
+            ax+=u;ay+=v;
+            xx+=(int64_t)u*u;yy+=(int64_t)v*v;xy+=(int64_t)u*v;
+        }
+        double px=(double)n*xx-(double)ax*ax;
+        double py=(double)n*yy-(double)ay*ay;
+        double dot=(double)n*xy-(double)ax*ay;
+        if(px>0 && py>0 && dot>0 && dot*dot>=min_corr*min_corr*px*py)return 1;
+    }
+    return 0;
+}
+/* An exclusion from upward noise learning, never an acceptance rule.
+ * All four windows lie within unpadded held PCM. No extra lookahead. */
+static int voiced_hold(const guard *g,unsigned samples){
+    const int16_t *x=g->samples;
+    if(stationary_sine(x,samples))return 0;
+    int continuation=g->s.active_end!=0 && g->s.active_end<=PAIR_MAX && g->s.gap==0;
+    unsigned votes=0;
+    for(unsigned i=0;i<4;i++){
+        unsigned start=i*(samples-4*PAIR_HOP)/3;
+        votes+=(unsigned)pitch_window(x+start,continuation?.45:.55);
+        if(votes>=(continuation?1u:2u))return 1;
+    }
+    return 0;
+}
 /* Same RMS cap and relative dispersion limit as the original startup
  * estimator. Update from contiguous stable low-level runs only. */
-static int learn(guard *g,const double *v,unsigned n){
+static int learn(guard *g,const double *v,unsigned n,unsigned samples){
     double mean=0,sq=0;
     if(n<18 || n>20)return 0;
     for(unsigned i=0;i<n;++i){
@@ -87,6 +141,12 @@ static int learn(guard *g,const double *v,unsigned n){
         sq+=v[i]*v[i]/n;
     }
     if(mean<5 || mean>900 || sq>=1.0225*mean*mean)return 0;
+    /* Update from the held PCM only after excluding voiced sound.
+     * The separate, already quiet path retains its RMS-only tracker. */
+    if(samples && mean>g->floor && voiced_hold(g,samples)){
+        ++g->voiced_holds;
+        return 0;
+    }
     g->floor=mean;
     g->ready=1;
     ++g->floor_updates;
@@ -122,7 +182,7 @@ static void complete(guard *g,unsigned valid,int final){
         release(g,n);
         g->quiet[g->quiet_n++]=v;
         if(g->quiet_n==20){
-            if(learn(g,g->quiet,20))g->quiet_n=0;
+            if(learn(g,g->quiet,20,0))g->quiet_n=0;
             else {
                 memmove(g->quiet,g->quiet+1,19*sizeof(double));
                 g->quiet_n=19;
@@ -137,7 +197,7 @@ static void complete(guard *g,unsigned valid,int final){
         return;
     }
     if(n==20 || final){
-        if(learn(g,g->candidate,n) || final)release(g,n);
+        if(learn(g,g->candidate,n,(n-1)*PAIR_HOP+valid) || final)release(g,n);
         else release(g,1);
     }
 }
@@ -168,7 +228,7 @@ void guard_finish(guard *g){
         complete(g,rem,1);
     }else if(g->pos){
         unsigned n=g->pos/PAIR_HOP;
-        (void)learn(g,g->candidate,n);
+        (void)learn(g,g->candidate,n,g->pos);
         release(g,n);
     }
     pair_drain(&g->s,g->model,check,g);

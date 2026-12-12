@@ -39,6 +39,25 @@ static void signal_run(int amplitude,size_t n){
         waveform[length++]=(int16_t)(amplitude*sin(6.283185307179586*(double)(i%16u)/16.0));
 }
 
+/* Uniform-RMS harmonic activity. No speech samples or learned parameters. */
+static void harmonic(double f0,double f1,size_t n){
+    ENSURE(length+n<=sizeof waveform/sizeof waveform[0]);
+    double phase=0;
+    for(size_t i=0;i<n;i++){
+        double f=f0+(f1-f0)*(double)i/n;
+        phase+=6.283185307179586*f/16000.0;
+        waveform[length++]=(int16_t)(550.*sin(phase)+265.*sin(2*phase+.35)
+                                      +110.*sin(3*phase+.55));
+    }
+}
+static void noise_run(size_t n){
+    ENSURE(length+n<=sizeof waveform/sizeof waveform[0]);
+    uint32_t state=1234567;
+    for(size_t i=0;i<n;i++){
+        state=state*1664525u+1013904223u;
+        waveform[length++]=(int16_t)((int)(state>>22)-512);
+    }
+}
 static void exercise(unsigned expect,unsigned mask,uint64_t last,unsigned overflow){
     trace reference;
     memset(&reference,0,sizeof reference);
@@ -99,6 +118,28 @@ int main(void){
     ENSURE(g.last_floor>165 && g.last_floor<185);
     signal_run(500,3200);signal_run(8000,6400);signal_run(1550,32000);
     signal_run(8000,6400);signal_run(1550,32000);exercise(0,0,0,1);
+    /* Reject stable pitch as an estimate of the low-energy background. */
+    harmonic(100.,100.,3199);exercise(1,1,5120,0);
+    ENSURE(g.voiced_holds && !g.floor_updates);
+    harmonic(100.,100.,3200);exercise(1,1,5120,0);
+    ENSURE(g.voiced_holds && !g.floor_updates);
+    harmonic(200.,200.,6400);exercise(1,1,8320,0);
+    ENSURE(g.voiced_holds && !g.floor_updates);
+    harmonic(300.,300.,6400);exercise(1,1,8320,0);
+    ENSURE(g.voiced_holds && !g.floor_updates);
+    harmonic(145.,195.,6400);exercise(1,1,8320,0);
+    ENSURE(g.voiced_holds && !g.floor_updates);
+    signal_run(6000,3200);harmonic(150.,150.,6400);
+    exercise(1,1,11520,0);
+    ENSURE(g.voiced_holds && !g.floor_updates);
+    signal_run(200,3200);signal_run(6000,3200);harmonic(200.,200.,6400);
+    exercise(1,1,14720,0);
+    ENSURE(g.voiced_holds && g.last_floor>130 && g.last_floor<150);
+    noise_run(6400);exercise(0,0,0,0);
+    ENSURE(g.floor_updates && !g.voiced_holds);
+    signal_run(6000,3200);noise_run(6400);signal_run(5000,3200);
+    exercise(2,1,14720,0);
+    ENSURE(g.floor_updates);
     weights[PAIR_SHARED+14*PAIR_STRIDE-1]=.7f;
     signal_run(8000,6400);exercise(1,3,8320,0);
     signal_run(0,3200);signal_run(6000,3199);exercise(1,3,8320,0);
