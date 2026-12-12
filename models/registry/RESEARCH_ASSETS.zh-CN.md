@@ -1,20 +1,27 @@
 # 中英文唤醒模型：科研资产目录（2026-12-12）
 
-[机器可读目录](research-catalog-20261212.json)独立登记中文 R1、英文 W11 的两个独立模型及后续双词开发对照。中文 R1 不是历史小 RNN；Mero 与 Vosen 不共享候选 ID。后续双词实验不能替换各自的独立模型身份。
+[机器可读目录](research-catalog-20261212.json)登记并镜像中文 R1 FSMN、两个独立英文 W11 模型及后续双词开发对照。历史 `model-749187ec1d66` 与原有 5 MB 约束不变。新科研身份采用独立 16 MB 逻辑资产上限，不使用 LFS、过期 Artifact 或付费存储。
 
-- 保留原 model-749187ec1d66、已有冻结训练协议、失败记录和历史验证器；不改历史 5 MB 直接 Git 上限。
-- 目录只记录真实恢复的资产身份。当前新增目录不含权重本体；公开登记不等于公开二进制发布。
-- 中文 checkpoint、C 浮点/混合量化权重、前端和词表分别校验。英文 W11 保留原 checkpoint、C pack、NPZ、归一化和词表。CG/DG/EG、J15r1、L34 只登记其已恢复的 C 权重，不能宣称已登记全部训练产物。
-- 每个模型目录按不可变训练身份命名。后续允许科研发布的模型使用单独受审查的资产提交；中文 tuple 大于历史 5 MB 限额，因此在直接 Git 镜像之前须明确新的存储策略（建议新科研候选每个身份上限 16 MB，不改历史策略，不默认 LFS 或付费存储）。
-- 所有者已授权科研公开。上游 ModelScope 模型卡声明 Apache-2.0；保留原许可和 NOTICE、训练数据来源与适用条款。不要整体上传私有 SDK、原始 WAV、原始转写、逐条分数、诊断或运行日志。公开权重前完成对应资产的再分发与隐私审查，不把代码许可自动扩展到数据或模型。
-- 中文和英文均保留独立 CAL/LOCKED、连续负流、最终 AFE 与 SSC305 物理验收边界。R1 原 FP32/Torch 数值门仍 FAIL；W11 和后续成对开发候选不代表 E1-B 来源准入或产品通过。
+本次 Git 镜像含 20 个逻辑资产、14,490,052 字节：19 个完整文件及中文训练 checkpoint 的三个无损二进制分段。每个 Git blob 与原始本地字节身份逐一匹配；分段的大小及 SHA256 和恢复后的原始 checkpoint SHA256 均固定在清单中。传输任务 KWS-REGISTRY-20261212-BINARY-MIRROR-01 不运行训练或模型推理。
 
-## 离线恢复检查
+- [中文 R1](zh-cn/xiaowo-fsmn-r1-20261107/)：真实 checkpoint、C FP32、INT8 混合量化、前端及词表。
+- [Hey Mero](en/hey-mero/w11-seed76001-final6144/) 与 [Hey Vosen](en/hey-vosen/w11-seed76002-final6144/)：保持独立候选身份，真实 checkpoint、C pack、NPZ、归一化、词表。
+- [双词开发对照](en/paired/)：CG/DG/EG、J15r1、L34 的 C 权重；不声称包含全部训练产物。
 
-从原所有者持久化归档只提取目录所列文件到独立目录，保持相对路径及原字节，使用已审核提交中的目录与校验器：
+## 完整性校验及中文 checkpoint 恢复
 
-    python3 -B tools/verify_research_asset_catalog.py --root /path/to/restored/models/registry
+在仓库根目录运行：
 
-缺失、错长、错哈希或符号链接均失败；不反序列化 checkpoint、不下载、不重训、不调用模型。该校验只证明资产字节完整性，不证明声学、CI、授权或设备资格。仓库未实际镜像资产前，默认 root 的校验应失败，不能伪造空权重或用清单代替真实文件。
+    python3 -B tools/verify_research_asset_catalog.py --require-mirror
 
-下一次二进制提交应保留对应来源/许可、固定源 SHA、真实回读哈希；保护主分支，不更改原有 CI 或新增定期任务。旧历史对照继续由原 model-registry-contract 验证。此新目录不是旧发布门禁的替代，也不恢复退役的自动发布流程。
+将中文原始 checkpoint 恢复到仓库外的独立路径：
+
+    d=models/registry/zh-cn/xiaowo-fsmn-r1-20261107
+    cat "$d/model.pt.part-000" "$d/model.pt.part-001" "$d/model.pt.part-002" > /tmp/xiaowo-r1-model.pt
+    printf '%s  %s\n' 99ac2239807ce5a93c8723a01df2e53c446f868245caccb2e7809deb6e943571 /tmp/xiaowo-r1-model.pt | sha256sum -c -
+
+中文 C 权重和全部英文权重无需拼接。无需联网下载其他模型、重新训练或反序列化 checkpoint 即可核验字节。
+
+## 研究公开与证据边界
+
+所有者明确授权科研公开；中文模型保留[原始来源、上游许可和 NOTICE](zh-cn/xiaowo-fsmn-r1-20261107/rights/)。不扩大训练数据、语音或其他第三方权利，不公开原始音频、原始转写、逐条诊断或运行日志。原 FP32/Torch 数值门保持 FAIL，独立 CAL/LOCKED、连续负流、最终 AFE 和 SSC305 实物验收均未因此通过。公开权重不等于量产发布；旧 registry 与历史失败结果保留。
