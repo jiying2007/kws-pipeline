@@ -1,0 +1,229 @@
+{
+  "schema": "kws-research-asset-catalog-v1",
+  "snapshot_date": "2026-12-12",
+  "source_base_sha": "76b588ecf362aa27958b277ba4c879fd84889117",
+  "scope": "research_only",
+  "catalog_status": "OWNER_BYTES_HASHED_PUBLIC_PAYLOAD_NOT_UPLOADED",
+  "production_qualified": false,
+  "historical_comparator": {
+    "id": "model-749187ec1d66",
+    "path": "models/registry/model-749187ec1d66",
+    "policy": "unchanged; existing verifier and 5 MB bound retained"
+  },
+  "entries": [
+    {
+      "id": "R1-DEV-FSMN-20261107",
+      "language": "zh-CN",
+      "keywords": [
+        "你好小窝",
+        "小窝小窝"
+      ],
+      "role": "mandarin_primary_research",
+      "model_parameters": 756415,
+      "source_sha": "7bfcb33a47a1df3e317c835b81e419d14e07dbf8",
+      "data_sha": "ec2ff456d08b4142233b61f1071402c41cadf60b",
+      "recipe_sha256": "769f9e9c5aef304be643f3da5a15cb19b2270cb74da012e326511155d5485274",
+      "seed": 20261105,
+      "upstream": {
+        "model": "thuduj12/kws_wenwen_fsmn_ctc",
+        "revision": "cd0c18d0dda6742c371fbb72ec66185906a9885d",
+        "checkpoint_sha256": "d3d89b5dde08c2926d46a97eab6f7179a87b1946ccebd16c02e77042ea8389fe",
+        "declared_license": "Apache-2.0",
+        "license_source": "https://modelscope.cn/models/thuduj12/kws_wenwen_fsmn_ctc",
+        "redistribution": "owner authorizes research publication; retain upstream notices and check training-source rights before public binary mirroring"
+      },
+      "evidence": "exposed synthetic development; per keyword 10/10 hits and 0/24 weak-negative hits; original FP32/Torch gate FAIL_UNCHANGED; independent acoustic and physical SSC305 NOT_RUN",
+      "assets": [
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/model.pt",
+          "bytes": 6813941,
+          "sha256": "99ac2239807ce5a93c8723a01df2e53c446f868245caccb2e7809deb6e943571",
+          "role": "checkpoint"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/model.f32le",
+          "bytes": 3028860,
+          "sha256": "e9a3c3360bab0485b309eb2a3ef50869a8e917f50f28dbfd30673f57a88c86bb",
+          "role": "c_float_weights"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/model-int8.r1hq8",
+          "bytes": 1960140,
+          "sha256": "63f18045c64f95e0a57776a2860a2714fdf3fd8f21472d59fe865608030f3ed4",
+          "role": "c_mixed_quantized_weights"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/frontend.f32le",
+          "bytes": 83840,
+          "sha256": "49c42226c617fad81c5edb683a6332bdb82b52e37040f724eac23522a504db49",
+          "role": "frontend"
+        },
+        {
+          "path": "zh-cn/xiaowo-fsmn-r1-20261107/vocabulary.json",
+          "bytes": 28781,
+          "sha256": "7cfd3e1f62ef1700be65123257a3073083fafaf50e4615533d82ad002e19203e",
+          "role": "vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "W11-MERO-seed76001-final6144",
+      "language": "en",
+      "keywords": [
+        "Hey Mero"
+      ],
+      "ipa": "/heɪ ˈmɛroʊ/",
+      "role": "independent_english_research_candidate",
+      "candidate_id": 2,
+      "seed": 76001,
+      "training_registration_sha256": "4dfdbf61452f66f8fa6edfc824f9b63e657128c73c9bd80fc0113fbcefc2e6a9",
+      "evidence": "actual trained W11 candidate; no qualified operating point or physical SSC305 pass; not E1-B admission",
+      "assets": [
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/final-6144.pt",
+          "bytes": 190695,
+          "sha256": "ca358e3f555b19da2c04e89dcefd481b1694f308c9bdb8e01ac43aea4b97cb90",
+          "role": "checkpoint"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/model.pack",
+          "bytes": 225640,
+          "sha256": "11c6f0f5c95cdebb2b5da93ed0ebb469b0ae5ffa28fa5709a0bb3cedabfd9e79",
+          "role": "c_weights"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/candidate.npz",
+          "bytes": 231666,
+          "sha256": "05759f9e5e1ecb7af8820de9c1fb38a4871ea67b4d2d0794e96a1062d7d523ba",
+          "role": "tensor_export"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/normalization.f32",
+          "bytes": 320,
+          "sha256": "d2eb4a3e0fac6f45552fba81ce8b72ad66ba4dd64419cc3f237b730a47783b8c",
+          "role": "frontend_normalization"
+        },
+        {
+          "path": "en/hey-mero/w11-seed76001-final6144/VOCAB.json",
+          "bytes": 192,
+          "sha256": "efea7dafa2393f2ec0b06eee371da02d832812378ea2f61d80ce48e909acc68b",
+          "role": "vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "W11-VOSEN-seed76002-final6144",
+      "language": "en",
+      "keywords": [
+        "Hey Vosen"
+      ],
+      "ipa": "/heɪ ˈvoʊsən/",
+      "role": "independent_english_research_candidate",
+      "candidate_id": 1,
+      "seed": 76002,
+      "training_registration_sha256": "4dfdbf61452f66f8fa6edfc824f9b63e657128c73c9bd80fc0113fbcefc2e6a9",
+      "evidence": "actual trained W11 candidate; no qualified operating point or physical SSC305 pass; not E1-B admission",
+      "assets": [
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/final-6144.pt",
+          "bytes": 190695,
+          "sha256": "a994ee58fc8954a49cb30b5e4ec06c914f4283c26109da12d37f06a6342d0811",
+          "role": "checkpoint"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/model.pack",
+          "bytes": 225640,
+          "sha256": "5191704e3415d43dc9518c762db70d6634360088bbe8f06286b8400ff58d14b8",
+          "role": "c_weights"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/candidate.npz",
+          "bytes": 231666,
+          "sha256": "ef8591f40b117755787a73941dd6ea9c979644cc607560f416469c71c5e6ebfe",
+          "role": "tensor_export"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/normalization.f32",
+          "bytes": 320,
+          "sha256": "d2eb4a3e0fac6f45552fba81ce8b72ad66ba4dd64419cc3f237b730a47783b8c",
+          "role": "frontend_normalization"
+        },
+        {
+          "path": "en/hey-vosen/w11-seed76002-final6144/VOCAB.json",
+          "bytes": 192,
+          "sha256": "efea7dafa2393f2ec0b06eee371da02d832812378ea2f61d80ce48e909acc68b",
+          "role": "vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "CG-DG-EG-20261212",
+      "language": "en",
+      "keywords": [
+        "Hey Mero",
+        "Hey Vosen"
+      ],
+      "role": "paired_development_comparators",
+      "source_sha": "b75e60d4f1f6bf624034587ce0349eb3fb2fbf65",
+      "evidence": "development only; no acoustic or SSC305 qualification; not independent model replacements",
+      "assets": [
+        {
+          "path": "en/paired/cg-dg-eg-20261212/CG.bin",
+          "bytes": 202344,
+          "sha256": "27be348aa1ec6895fa50e2f88dfab6a7c4ba9f94b49aae0f655b8e89f61bf64c",
+          "role": "c_weights"
+        },
+        {
+          "path": "en/paired/cg-dg-eg-20261212/DG.bin",
+          "bytes": 202344,
+          "sha256": "cb1b1df1476415d09d59099f69f9616b660791284535eccbea5d0ca14c7767c3",
+          "role": "c_weights"
+        },
+        {
+          "path": "en/paired/cg-dg-eg-20261212/EG.bin",
+          "bytes": 202344,
+          "sha256": "3ce67817b138472ea7796a844e9b1404ce3a912d004aed41ada097fde4c9607f",
+          "role": "c_weights"
+        }
+      ]
+    },
+    {
+      "id": "J15r1-20261212",
+      "language": "en",
+      "keywords": [
+        "Hey Mero",
+        "Hey Vosen"
+      ],
+      "role": "paired_development_comparator",
+      "source_sha": "e3eb255762430c1cc94a9a57c901e93827c7541d",
+      "evidence": "development only; no acoustic or SSC305 qualification",
+      "assets": [
+        {
+          "path": "en/paired/j15r1-20261212/J15.bin",
+          "bytes": 202344,
+          "sha256": "a90b77a71ca8a916dcebbb4c42124ae155399238a7320e15644b65140967aeb0",
+          "role": "c_weights"
+        }
+      ]
+    },
+    {
+      "id": "L34-20261212",
+      "language": "en",
+      "keywords": [
+        "Hey Mero",
+        "Hey Vosen"
+      ],
+      "role": "paired_development_comparator",
+      "source_sha": "c64de4719f094ca228e54b54219c7629b1575ef8",
+      "evidence": "development only; no acoustic or SSC305 qualification",
+      "assets": [
+        {
+          "path": "en/paired/l34-20261212/L34.bin",
+          "bytes": 468088,
+          "sha256": "d57f942cf2fd806c5b378f27e1d12cfbcc216a5aa5f595b4f705005b8f3c1f24",
+          "role": "c_weights"
+        }
+      ]
+    }
+  ]
+}
