@@ -98,9 +98,17 @@ def main() -> int:
 
     problems: list[str] = []
     captures = 0
+    scanned = 0
     for path in files:
+        text = path.read_text(encoding="utf-8")
+        # This gate validates deferred exit-code captures, not every workflow's
+        # YAML syntax. Ignore unrelated workflows before parsing; any file that
+        # advertises both capture markers is still parsed fail-closed.
+        if CAPTURE_MARKER not in text or OUTPUT_MARKER not in text:
+            continue
+        scanned += 1
         try:
-            jobs = ((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("jobs") or {})
+            jobs = ((yaml.safe_load(text) or {}).get("jobs") or {})
         except yaml.YAMLError as exc:
             raise ValueError(f"{path.name}: invalid YAML: {exc}") from None
         for job in jobs.values():
@@ -117,7 +125,7 @@ def main() -> int:
         for problem in problems:
             print(problem, file=sys.stderr)
         return 1
-    print(f"check_deferred_verdicts: ok workflows={len(files)} deferred_verdicts={captures}")
+    print(f"check_deferred_verdicts: ok workflows={scanned} deferred_verdicts={captures}")
     return 0
 
 
