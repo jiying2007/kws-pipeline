@@ -256,8 +256,10 @@ class FakeAPTTests(unittest.TestCase):
         self.assertEqual(self.kinds(), ['index', 'download', 'install'])
         for row in self.calls():
             args = row['args']
-            for option in ('Acquire::Retries=0', 'Acquire::http::Timeout=20',
-                           'Acquire::https::Timeout=20', 'APT::Get::Fix-Missing=false',
+            for option in ('Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources',
+                           'Dir::Etc::sourceparts=-', 'Acquire::Retries=0',
+                           'Acquire::http::Timeout=20', 'Acquire::https::Timeout=20',
+                           'APT::Get::Fix-Missing=false',
                            'APT::Get::AllowUnauthenticated=false'):
                 self.assertIn(option, args)
             self.assertNotIn('--ignore-missing', args)
