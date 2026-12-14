@@ -254,7 +254,18 @@ def generate(
     requests: list[dict],
     output_root: pathlib.Path,
     workers: int = 1,
+    model_asset_role: str | None = None,
 ) -> dict:
+    provider_fields = {}
+    if model_asset_role is not None:
+        if not model_asset_role or model_asset_role not in provider["assets"]:
+            raise ValueError("model asset role must identify a pinned provider asset")
+        if not any("{asset:" + model_asset_role + "}" in arg for arg in provider["argv_template"]):
+            raise ValueError("model asset must be used by the provider command")
+        provider_fields = {
+            "provider_identity_sha256": canonical_sha256(provider["identity"]),
+            "provider_model_sha256": provider["assets"][model_asset_role]["sha256"],
+        }
     if workers <= 0 or workers > 4:
         raise ValueError("generation workers must be in [1,4]")
     output_root.mkdir(parents=True, exist_ok=True)
@@ -305,6 +316,7 @@ def generate(
             "synthetic": True,
             "provider_kind": "offline-tts",
             "provider_name": provider["provider_name"],
+            **provider_fields,
             "provider_version": provider["provider_version"],
             "license_id": provider["license_id"],
             "voice_id": row["voice_id"],
@@ -381,6 +393,7 @@ def main() -> int:
     parser.add_argument("--output-root", required=True, type=pathlib.Path)
     parser.add_argument("--summary", required=True, type=pathlib.Path)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--model-asset-role", help="Record the pinned TTS weights for split isolation checks")
     args = parser.parse_args()
     policy = load_policy(args.policy.resolve())
     provider_path = args.provider.resolve()
@@ -392,6 +405,7 @@ def main() -> int:
         requests=requests,
         output_root=args.output_root.resolve(),
         workers=args.workers,
+        model_asset_role=args.model_asset_role,
     )
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import sys
 import wave
@@ -537,6 +538,37 @@ def _consensus_admissions(path: pathlib.Path, intent_map: dict, generated: dict,
                         "evaluation_gold_allowed": False}
 
 
+def validate_cross_provider_holdout(intent_map: dict, generated: dict) -> dict:
+    """Compare declared identities only. This cannot establish model family independence."""
+    providers = {split: {} for split in SPLITS}
+    owners = {}
+    for key, intent in intent_map.items():
+        split = intent["split"]
+        cohort = "search" if split in ("calibration", "test") else split
+        row = generated[key]
+        if row.get("provider_kind") != "offline-tts":
+            raise ValueError("provider isolation requires offline-tts")
+        name = require_text(row.get("provider_name"), "provider_name").casefold()
+        identity = {}
+        for field in ("provider_identity_sha256", "provider_model_sha256"):
+            value = row.get(field)
+            if not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value):
+                raise ValueError(f"invalid or missing {field}")
+            identity[field] = value
+        for field, value in (("provider_name", name), *identity.items()):
+            if owners.setdefault((field, value), (cohort, name)) != (cohort, name):
+                raise ValueError(f"reused {field} across providers or cohorts")
+        if providers[split].setdefault(name, identity) != identity:
+            raise ValueError(f"provider identity drift in {split}")
+    if not all(providers.values()):
+        raise ValueError("provider isolation requires all four splits")
+    if any(len(providers[s]) != 1 for s in SPLITS if s != "train"):
+        raise ValueError("each non-training split requires one provider")
+    if providers["calibration"] != providers["test"]:
+        raise ValueError("calibration/test must share one pinned provider")
+    return providers
+
+
 def _admitted_recordings(intents_path, intent_map, generated, manifests, *, audio_review=None,
                          asr_consensus=None, evidence_dir=None, verification_session=None):
     if audio_review is None and asr_consensus is None:
@@ -606,27 +638,32 @@ def _admitted_recordings(intents_path, intent_map, generated, manifests, *, audi
 
 def admit_reviewed_recordings(intents_path: pathlib.Path, generated_root: pathlib.Path,
                               audio_review: pathlib.Path | None = None, *, expected_count: int | None = None,
-                              asr_consensus: pathlib.Path | None = None, evidence_dir=None) -> dict:
+                              asr_consensus: pathlib.Path | None = None, evidence_dir=None,
+                              require_cross_provider_holdout: bool = False) -> dict:
     """Read-only integrity gate for supplied human or trusted-source machine labels."""
     with source_verification_session(evidence_dir) as session:
         intent_map, generated, manifests = load_planned_recordings(
             intents_path, generated_root, planned_groups_only=True)
         if expected_count is not None and (type(expected_count) is not int or expected_count < 1 or len(generated) != expected_count):
             raise ValueError("recording count differs from expected count")
-        return _admitted_recordings(intents_path, intent_map, generated, manifests, audio_review=audio_review,
-                                    asr_consensus=asr_consensus, evidence_dir=evidence_dir,
-                                    verification_session=session)[1]
+        _, summary = _admitted_recordings(
+            intents_path, intent_map, generated, manifests, audio_review=audio_review,
+            asr_consensus=asr_consensus, evidence_dir=evidence_dir, verification_session=session)
+        if require_cross_provider_holdout:
+            summary["declared_providers_by_split"] = validate_cross_provider_holdout(intent_map, generated)
+        return summary
 
 
 def materialize_labels(intents_path: pathlib.Path, generated_root: pathlib.Path,
                        output_root: pathlib.Path, *, audio_review: pathlib.Path | None = None,
                        admission_mode: str = REAL_MODE, asr_consensus: pathlib.Path | None = None,
-                       evidence_dir=None) -> dict:
+                       evidence_dir=None, require_cross_provider_holdout: bool = False) -> dict:
     with source_verification_session(evidence_dir) as session:
         summary, payloads, targets = _materialize_labels(
             intents_path, generated_root, output_root, audio_review=audio_review,
             admission_mode=admission_mode, asr_consensus=asr_consensus,
-            evidence_dir=evidence_dir, verification_session=session)
+            evidence_dir=evidence_dir, verification_session=session,
+            require_cross_provider_holdout=require_cross_provider_holdout)
     # The context's final strong recheck must succeed before formal admissions
     # are published. No further evidence-dependent validation follows writes.
     created = []
@@ -660,7 +697,8 @@ def _check_materialized_audio(targets: list[tuple[pathlib.Path, str]]) -> None:
 
 
 def _materialize_labels(intents_path, generated_root, output_root, *, audio_review,
-                        admission_mode, asr_consensus, evidence_dir, verification_session):
+                        admission_mode, asr_consensus, evidence_dir, verification_session,
+                        require_cross_provider_holdout=False):
     if admission_mode not in {REAL_MODE, FIXTURE_MODE}:
         raise ValueError("new materialization must use reviewed-real-v1 or synthetic-fixture-v1")
     if admission_mode == REAL_MODE and audio_review is None and asr_consensus is None:
@@ -669,6 +707,7 @@ def _materialize_labels(intents_path, generated_root, output_root, *, audio_revi
         raise ValueError("fixture lane cannot claim human review or machine consensus")
     intent_map, generated, source_manifest_sha = load_planned_recordings(
         intents_path, generated_root, planned_groups_only=asr_consensus is not None)
+    providers = validate_cross_provider_holdout(intent_map, generated) if require_cross_provider_holdout else None
     admissions, admission = ({}, None)
     if admission_mode == REAL_MODE:
         admissions, admission = _admitted_recordings(
@@ -802,6 +841,7 @@ def _materialize_labels(intents_path, generated_root, output_root, *, audio_revi
         "recordings": sum(item["recordings"] for item in split_summary.values()),
         "protected_evidence_used": False,
         **({"reviewed_admission": admission} if admission is not None else {}),
+        **({"declared_providers_by_split": providers} if providers else {}),
     }
     return summary, payloads, targets
 
@@ -837,6 +877,9 @@ def main() -> int:
     admission.add_argument("--expected-count", required=True, type=int)
 
     consensus = sub.add_parser("inspect-three-asr", help="Read-only prospective machine-label check; never training admission")
+    for command in (admission, materialize):
+        command.add_argument("--require-cross-provider-holdout", action="store_true",
+                             help="Check declared TTS names, identities and weight hashes across four splits")
     consensus.add_argument("--intents", required=True, type=pathlib.Path)
     consensus.add_argument("--generated-root", required=True, type=pathlib.Path)
     consensus.add_argument("--consensus-receipts", required=True, type=pathlib.Path)
@@ -852,6 +895,7 @@ def main() -> int:
         summary = admit_reviewed_recordings(args.intents.resolve(), args.generated_root.resolve(),
                                             args.audio_review.resolve() if args.audio_review else None,
                                             expected_count=args.expected_count,
+                                            require_cross_provider_holdout=args.require_cross_provider_holdout,
                                             asr_consensus=args.asr_consensus.resolve() if args.asr_consensus else None,
                                             evidence_dir=args.asr_evidence_dir)
         print(json.dumps(summary, ensure_ascii=False, sort_keys=True, indent=2))
@@ -871,6 +915,7 @@ def main() -> int:
     summary = materialize_labels(args.intents.resolve(), args.generated_root.resolve(), args.output_root.resolve(),
                                  audio_review=args.audio_review.resolve() if args.audio_review else None,
                                  admission_mode=args.admission_mode,
+                                 require_cross_provider_holdout=args.require_cross_provider_holdout,
                                  asr_consensus=args.asr_consensus.resolve() if args.asr_consensus else None,
                                  evidence_dir=args.asr_evidence_dir)
     args.summary.parent.mkdir(parents=True, exist_ok=True)

@@ -500,6 +500,7 @@ jobs:
           python3 -S -B -O tests/test_corpus_identity.py
           python3 -S -B -OO tests/test_corpus_identity.py
           python3 tests/test_reviewed_corpus_admission.py
+          python3 tests/test_phonetic_negative_materialize.py
           python3 -S -B -O tests/test_reviewed_corpus_admission.py AdmissionTests
           python3 -S -B -OO tests/test_reviewed_corpus_admission.py AdmissionTests
           python3 tests/test_training_admission.py
