@@ -62,7 +62,13 @@
         "scope": "single pinned public asset download for independent observer validation only",
         "does_not_authorize": "model inference, target TTS generation, training, source admission, or paid compute"
       },
-      "download_status": "NOT_STARTED_RUNTIME_PREFLIGHT_BLOCKED"
+      "download_status": "NOT_STARTED_RUNTIME_PREFLIGHT_BLOCKED",
+      "inference_authorization": {
+        "date": "2026-12-14",
+        "scope": "single frozen nine-control inference run for POWSM-CTC observer admission using the registered anonymous 16kHz control set only",
+        "does_not_authorize": "target-word TTS generation, new source admission, training, calibration fitting, paid compute, or any reuse beyond the frozen admission controls"
+      },
+      "inference_status": "AUTHORIZED_NOT_STARTED_FREE_RUNTIME_PREFLIGHT_BLOCKED"
     },
     "required_controls": [
       "ray",
@@ -147,7 +153,9 @@
     "model_initializations": 0,
     "fits": 0,
     "optimizer_updates": 0,
-    "ssc305_runs": 0
+    "ssc305_runs": 0,
+    "observer_inference_authorized": true,
+    "observer_inference_started": false
   },
   "promotion_allowed": false
 }
