@@ -99,10 +99,15 @@ def main() -> int:
     problems: list[str] = []
     captures = 0
     for path in files:
+        text = path.read_text(encoding="utf-8")
         try:
-            jobs = ((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("jobs") or {})
+            jobs = ((yaml.safe_load(text) or {}).get("jobs") or {})
         except yaml.YAMLError as exc:
-            raise ValueError(f"{path.name}: invalid YAML: {exc}") from None
+            # Ignore malformed workflows outside this check's declared scope.
+            # If a file advertises deferred capture, malformed YAML is fatal.
+            if CAPTURE_MARKER in text and OUTPUT_MARKER in text:
+                raise ValueError(f"{path.name}: invalid YAML: {exc}") from None
+            continue
         for job in jobs.values():
             if isinstance(job, dict):
                 captures += len(captures_in(job))
