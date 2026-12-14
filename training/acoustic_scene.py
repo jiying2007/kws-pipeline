@@ -86,7 +86,10 @@ def _simulated_rir(
     rt60_s: float,
     mic_spacing_m: float,
     rng: random.Random,
+    reflection_window_s: tuple[float, float] | None = None,
 ) -> tuple[list[float], list[float], dict]:
+    if reflection_window_s is not None and not 0 <= reflection_window_s[0] < reflection_window_s[1]:
+        raise ValueError("Invalid reflection delay window")
     if distance_m <= 0.05 or distance_m > 20.0:
         raise ValueError("distance_m must be in (0.05,20]")
     if rt60_s < 0.05 or rt60_s > 2.0:
@@ -116,6 +119,9 @@ def _simulated_rir(
         gain = reflection_gain_total * decay / math.sqrt(reflection_count)
         gain *= rng.uniform(0.55, 1.05)
         side_jitter = rng.uniform(-0.00035, 0.00035) * SAMPLE_RATE_HZ
+        # Preserve every delay, channel length and random draw for matched ablations.
+        if reflection_window_s is not None and not reflection_window_s[0] <= delay_s < reflection_window_s[1]:
+            gain = 0.0
         source = _delay(base, direct_delay_s * SAMPLE_RATE_HZ + delay_s * SAMPLE_RATE_HZ)
         lref = _delay(source, max(0.0, 0.5 * side_jitter))
         rref = _delay(source, max(0.0, -0.5 * side_jitter))
