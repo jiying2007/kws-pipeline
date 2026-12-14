@@ -1,5 +1,6 @@
 build/
 build-*/
+/Testing/Temporary/
 *.kwm
 *.pt
 *.pth
