@@ -760,6 +760,12 @@ jobs:
           python3 -I -S -B -OO research/tts-quality-remaining-v1/run_tests.py
       - name: Verify tracked worktree after remaining TTS contracts
         run: '"$RUNNER_TEMP/check-tracked-worktree.sh" "Remaining TTS contracts"'
+      - name: PCR02 and IFORD host tests
+        run: |
+          python3 -B -m unittest discover -s tests -p 'test_pcr02_*.py'
+          python3 -B -m unittest discover -s tests -p 'test_npu_*.py'
+      - name: Verify tracked worktree after PCR02 and IFORD host tests
+        run: '"$RUNNER_TEMP/check-tracked-worktree.sh" "PCR02 and IFORD host tests"'
       - name: Python test inventory
         run: python3 tools/test_inventory.py --official-workflows
       - name: Verify tracked worktree after Python test inventory

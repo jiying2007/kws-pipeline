@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 92947,
-      "sha256": "37d635bac96b29fb6cbe6f8c6046f88264a13140cac5888adc62b9212613028f",
-      "git_blob_sha1": "f5d2e758e736bb56c7fddf5f0088659240fa1609"
+      "bytes": 93301,
+      "sha256": "1f71f6a96bf47274a02f7ea4032eb8225c85970c8bc5602ddf6c2080f38769b4",
+      "git_blob_sha1": "08c14281d35f1f0dd30edf5fd8040d06f7cb84bb"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55630,6 +55630,35 @@
         }
       ],
       "execution_authority": "The test uses temporary synthetic WAV and metadata fixtures. It grants no training, publication or device authorization."
+    },
+    {
+      "id": "pcr02-iford-host-test-discovery-20261214",
+      "date": "2026-12-14",
+      "base_commit": "5b390db3903bb6a872976c12eca9f8d1fb658464",
+      "previous_manifest_sha256": "0b81b547e5d30a5cc7c8cfcf4a0e8843737fb2475c942bd0d5d8cf9ae72f73d0",
+      "workflow_source_changed": true,
+      "scope": "Run PCR02 and IFORD unittest discovery before the Python inventory check.",
+      "rationale": "Execute both host suites in the Python contracts job and verify the tracked worktree. Keep all existing inventory checks, retention rules and earlier receipts.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 92947,
+            "sha256": "37d635bac96b29fb6cbe6f8c6046f88264a13140cac5888adc62b9212613028f",
+            "git_blob_sha1": "f5d2e758e736bb56c7fddf5f0088659240fa1609"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93301,
+            "sha256": "1f71f6a96bf47274a02f7ea4032eb8225c85970c8bc5602ddf6c2080f38769b4",
+            "git_blob_sha1": "08c14281d35f1f0dd30edf5fd8040d06f7cb84bb"
+          }
+        }
+      ],
+      "execution_authority": "Host tests only. The existing optional dependency checks apply. No device access or production qualification."
     }
   ],
   "current_added_active_workflows": [
