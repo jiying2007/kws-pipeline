@@ -55601,6 +55601,35 @@
         }
       ],
       "execution_authority": "The added tests use constructed in-memory logits and temporary generated f32 fixtures only. They do not read private experiment inputs, run a neural model, fit or calibrate a candidate, authorize scientific execution, or establish model/device qualification."
+    },
+    {
+      "id": "e1-frozen-rule-diagnostic-workflow-20261214",
+      "date": "2026-12-14",
+      "base_commit": "76b588ecf362aa27958b277ba4c879fd84889117",
+      "previous_manifest_sha256": "6a269280c578bf4d7cb8b3e8a1cb643f1a1bd51174e38b3994fd1faa8bb7f94d",
+      "workflow_source_changed": true,
+      "scope": "Restore the registered E1 frozen-rule CPU diagnostic workflow and its three-mode constructed-logit test invocation after preserving the original voice-clone workflow byte identity.",
+      "rationale": "Restore the E1 workflow required to execute tests/test_kws_e1_frozen_rule_diagnostic.py and satisfy executable test inventory. Preserve the original offline voice-clone contracts and all existing checks. This is a constructed-logit diagnostic only; no audio, model load, observer inference, training, or qualification is authorized.",
+      "files": [
+        {
+          "path": ".github/workflows/authorized-voice-clone-contracts.yml",
+          "before": {
+            "path": ".github/workflows/authorized-voice-clone-contracts.yml",
+            "mode": "100644",
+            "bytes": 1325,
+            "sha256": "9ac9eded8c99686555900dde53489f17aa3a7f0e8af49cc1168800b9f3aaf3fd",
+            "git_blob_sha1": "6447b780ace7062db71814e341d3f183f080131d"
+          },
+          "after": {
+            "path": ".github/workflows/authorized-voice-clone-contracts.yml",
+            "mode": "100644",
+            "bytes": 2436,
+            "sha256": "d046006b6dc2c216d9b94714b0026069fc3854dffcd695e004dbfe445499d1ec",
+            "git_blob_sha1": "f52b211b29d2b6575a48c152395871faf2274c3a"
+          }
+        }
+      ],
+      "execution_authority": "The E1 test uses constructed logits and temporary fixtures only. It does not read private evidence or audio, initialize learned models, call observers, fit or calibrate candidates, or establish source/device qualification."
     }
   ],
   "current_added_active_workflows": [
@@ -55696,13 +55725,6 @@
       "git_blob_sha1": "a78c27e814f0add055daafddd4d8edc7e0a87590"
     },
     {
-      "path": ".github/workflows/authorized-voice-clone-contracts.yml",
-      "mode": "100644",
-      "bytes": 1325,
-      "sha256": "1ee1bbab8324c38516446a121a86c72c1f4d7d8940fed812e6ac1dc0cf3e4027",
-      "git_blob_sha1": "6447b780ace7062db71814e341d3f183f080131d"
-    },
-    {
       "path": ".github/workflows/public-zh64-asr-once.yml",
       "mode": "100644",
       "bytes": 24346,
@@ -55778,6 +55800,13 @@
       "bytes": 14854,
       "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
       "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+    },
+    {
+      "path": ".github/workflows/authorized-voice-clone-contracts.yml",
+      "mode": "100644",
+      "bytes": 2436,
+      "sha256": "d046006b6dc2c216d9b94714b0026069fc3854dffcd695e004dbfe445499d1ec",
+      "git_blob_sha1": "f52b211b29d2b6575a48c152395871faf2274c3a"
     }
   ],
   "current_source_revision": {
