@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 92885,
-      "sha256": "b90c4a168f5bdb3e1a829c2c4977f5cac4c1abaa611b586d519c40fbc1786a11",
-      "git_blob_sha1": "b4341c86c650488202977afda72f0b8dd2eb6aa3"
+      "bytes": 93375,
+      "sha256": "3597a85e31c76bb4dda9b673bbbe5fb977e16b979d19a03772e894f6d472e2a1",
+      "git_blob_sha1": "60c72fbf81bc86b482fd85397da1120394aeb96d"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55601,6 +55601,93 @@
         }
       ],
       "execution_authority": "The added tests use constructed in-memory logits and temporary generated f32 fixtures only. They do not read private experiment inputs, run a neural model, fit or calibrate a candidate, authorize scientific execution, or establish model/device qualification."
+    },
+    {
+      "id": "pcr02-phonetic-negative-review-contract-20261214",
+      "date": "2026-12-14",
+      "base_commit": "523634e34447515477924fe11e9d2bd41f230fd6",
+      "previous_manifest_sha256": "79f9f568e9c59e4d0162d389d1d16149fdea7b676011249f308db5aee7e908d9",
+      "workflow_source_changed": true,
+      "scope": "Run the phonetic negative review test in the existing corpus admission step.",
+      "rationale": "Record the active CI identity after adding one test command. Preserve the original archived workflow, earlier receipts and required checks.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 92885,
+            "sha256": "b90c4a168f5bdb3e1a829c2c4977f5cac4c1abaa611b586d519c40fbc1786a11",
+            "git_blob_sha1": "b4341c86c650488202977afda72f0b8dd2eb6aa3"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 92947,
+            "sha256": "37d635bac96b29fb6cbe6f8c6046f88264a13140cac5888adc62b9212613028f",
+            "git_blob_sha1": "f5d2e758e736bb56c7fddf5f0088659240fa1609"
+          }
+        }
+      ],
+      "execution_authority": "The test uses temporary synthetic WAV and metadata fixtures. It grants no training, publication or device authorization."
+    },
+    {
+      "id": "pcr02-iford-host-test-discovery-20261214",
+      "date": "2026-12-14",
+      "base_commit": "5b390db3903bb6a872976c12eca9f8d1fb658464",
+      "previous_manifest_sha256": "0b81b547e5d30a5cc7c8cfcf4a0e8843737fb2475c942bd0d5d8cf9ae72f73d0",
+      "workflow_source_changed": true,
+      "scope": "Run PCR02 and IFORD unittest discovery before the Python inventory check.",
+      "rationale": "Execute both host suites in the Python contracts job and verify the tracked worktree. Keep all existing inventory checks, retention rules and earlier receipts.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 92947,
+            "sha256": "37d635bac96b29fb6cbe6f8c6046f88264a13140cac5888adc62b9212613028f",
+            "git_blob_sha1": "f5d2e758e736bb56c7fddf5f0088659240fa1609"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93301,
+            "sha256": "1f71f6a96bf47274a02f7ea4032eb8225c85970c8bc5602ddf6c2080f38769b4",
+            "git_blob_sha1": "08c14281d35f1f0dd30edf5fd8040d06f7cb84bb"
+          }
+        }
+      ],
+      "execution_authority": "Host tests only. The existing optional dependency checks apply. No device access or production qualification."
+    },
+    {
+      "id": "pcr02-iford-numeric-environment-20261214",
+      "date": "2026-12-14",
+      "base_commit": "f6bf89119b8d8f1fc1c49b15c1baa327afe8580e",
+      "previous_manifest_sha256": "f56eb292a4936a14b05a5006dc1755d489c12d55a865369cda87c1d18adaf57a",
+      "workflow_source_changed": true,
+      "scope": "Run the PCR02 and IFORD host suites in the existing hosted-build acoustic environment.",
+      "rationale": "Use the hash-pinned NumPy and SciPy wheels for numeric tests. Leave the compiler-independent job offline and keep discovery, inventory and tracked worktree checks.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93301,
+            "sha256": "1f71f6a96bf47274a02f7ea4032eb8225c85970c8bc5602ddf6c2080f38769b4",
+            "git_blob_sha1": "08c14281d35f1f0dd30edf5fd8040d06f7cb84bb"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93375,
+            "sha256": "3597a85e31c76bb4dda9b673bbbe5fb977e16b979d19a03772e894f6d472e2a1",
+            "git_blob_sha1": "60c72fbf81bc86b482fd85397da1120394aeb96d"
+          }
+        }
+      ],
+      "execution_authority": "Only host tests are moved. No additional dependency downloads, device access or product qualification."
     }
   ],
   "current_added_active_workflows": [

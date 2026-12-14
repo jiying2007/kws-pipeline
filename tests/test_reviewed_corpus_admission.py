@@ -108,6 +108,73 @@ class AdmissionTests(unittest.TestCase):
         self.review_path.write_text(''.join(json.dumps(row)+'\n' for row in reviews))
         return intents, reviews, groups
 
+    def test_cross_provider_holdout_is_opt_in_and_precedes_publication(self):
+        _, _, groups = self.four_splits()
+        out = self.root / "isolated"
+        options = dict(audio_review=self.review_path, require_cross_provider_holdout=True)
+
+        def publish():
+            for group, rows in groups.items():
+                plan.write_jsonl(self.generated / group / "manifest.jsonl", rows)
+
+        with self.assertRaisesRegex(ValueError, "provider_identity_sha256"):
+            plan.admit_reviewed_recordings(self.intents_path, self.generated, **options)
+        for index, (group, rows) in enumerate(groups.items()):
+            for row in rows:
+                row.update(provider_name=group, provider_identity_sha256=str(index)*64,
+                           provider_model_sha256=str(index+4)*64)
+        publish()
+        admitted = plan.admit_reviewed_recordings(self.intents_path, self.generated, **options)
+        self.assertFalse(admitted["generator_family_independence_verified"])
+        self.assertFalse(admitted["qualification_allowed"])
+        search = groups["generalization-search"]
+        for field in ("provider_name", "provider_identity_sha256", "provider_model_sha256"):
+            with self.subTest(field=field):
+                original = search[0][field]
+                search[0][field] = groups["train"][0][field]
+                publish()
+                with self.assertRaisesRegex(ValueError, "reused"):
+                    plan.materialize_labels(self.intents_path, self.generated, out, **options)
+                self.assertFalse(out.exists())
+                search[0][field] = original
+        search[1]["provider_model_sha256"] = "e"*64
+        publish()
+        with self.assertRaisesRegex(ValueError, "calibration/test"):
+            plan.admit_reviewed_recordings(self.intents_path, self.generated, **options)
+        search[1]["provider_model_sha256"] = search[0]["provider_model_sha256"]
+        publish()
+        result = plan.materialize_labels(self.intents_path, self.generated, out, **options)
+        self.assertEqual(result["declared_providers_by_split"], admitted["declared_providers_by_split"])
+
+    def test_command_provider_emits_weights_only_when_requested(self):
+        import generate_speech_like_command_provider as generator
+        from unittest.mock import patch
+        self.write()
+        model = self.generated / "train" / "fixture.wav"
+        provider = dict(provider_name="fixture", provider_version="1", locale="zh",
+                        executable=pathlib.Path(sys.executable).resolve(), timeout_seconds=1,
+                        license_id="fixture-only", identity={"name": "fixture"},
+                        assets={"weights": {"path": model, "sha256": plan.sha256_file(model)}},
+                        argv_template=["{executable}", "{asset:weights}", "{output}"])
+        kwargs = dict(policy={"allowed_request_groups": ["train"]}, provider=provider,
+                      requests=[dict(self.rows[0], group="train", parameters={})])
+
+        def render(argv, **options):
+            pathlib.Path(argv[2]).write_bytes(pathlib.Path(argv[1]).read_bytes())
+
+        with patch.object(generator.subprocess, "run", side_effect=render):
+            for role in (None, "weights"):
+                summary = generator.generate(**kwargs, output_root=self.root / str(role), model_asset_role=role)
+                row, = plan.load_jsonl(pathlib.Path(summary["groups"]["train"]))
+                if role:
+                    self.assertEqual(row["provider_model_sha256"], plan.sha256_file(model))
+                    self.assertEqual(row["provider_identity_sha256"], summary["provider_identity_sha256"])
+                else:
+                    self.assertNotIn("provider_identity_sha256", row)
+                    self.assertNotIn("provider_model_sha256", row)
+            with self.assertRaisesRegex(ValueError, "pinned"):
+                generator.generate(**kwargs, output_root=self.root / "invalid", model_asset_role="missing")
+
     def test_fixture_and_reviewed_materialization(self):
         self.four_splits()
         with self.assertRaisesRegex(ValueError, "mandatory human"):

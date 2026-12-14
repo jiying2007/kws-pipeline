@@ -500,6 +500,7 @@ jobs:
           python3 -S -B -O tests/test_corpus_identity.py
           python3 -S -B -OO tests/test_corpus_identity.py
           python3 tests/test_reviewed_corpus_admission.py
+          python3 tests/test_phonetic_negative_materialize.py
           python3 -S -B -O tests/test_reviewed_corpus_admission.py AdmissionTests
           python3 -S -B -OO tests/test_reviewed_corpus_admission.py AdmissionTests
           python3 tests/test_training_admission.py
@@ -1145,6 +1146,12 @@ jobs:
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -OO tests/test_research_acoustic_augment.py
       - name: Verify tracked worktree after observed acoustic contracts
         run: '"$RUNNER_TEMP/check-tracked-worktree.sh" "Observed acoustic contracts"'
+      - name: PCR02 and IFORD host tests
+        run: |
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -m unittest discover -s tests -p 'test_pcr02_*.py'
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -m unittest discover -s tests -p 'test_npu_*.py'
+      - name: Verify tracked worktree after PCR02 and IFORD host tests
+        run: '"$RUNNER_TEMP/check-tracked-worktree.sh" "PCR02 and IFORD host tests"'
       - name: Deferred verdict contract
         run: python3 tests/test_deferred_verdicts.py
       - name: Verify tracked worktree after Deferred verdict contract
