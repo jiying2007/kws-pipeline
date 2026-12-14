@@ -55624,7 +55624,7 @@
             "path": ".github/workflows/authorized-voice-clone-contracts.yml",
             "mode": "100644",
             "bytes": 2436,
-            "sha256": "d046006b6dc2c216d9b94714b0026069fc3854dffcd695e004dbfe445499d1ec",
+            "sha256": "cd3248743f1db7c2bab844eea0e581f3506ee5fe8f285b29c83ed158eebaf7bf",
             "git_blob_sha1": "f52b211b29d2b6575a48c152395871faf2274c3a"
           }
         }
@@ -55805,7 +55805,7 @@
       "path": ".github/workflows/authorized-voice-clone-contracts.yml",
       "mode": "100644",
       "bytes": 2436,
-      "sha256": "d046006b6dc2c216d9b94714b0026069fc3854dffcd695e004dbfe445499d1ec",
+      "sha256": "cd3248743f1db7c2bab844eea0e581f3506ee5fe8f285b29c83ed158eebaf7bf",
       "git_blob_sha1": "f52b211b29d2b6575a48c152395871faf2274c3a"
     }
   ],
