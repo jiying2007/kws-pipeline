@@ -139,7 +139,17 @@ def main() -> int:
 
         # Malformed YAML is an error, never a silent pass.
         bad = write(root, "bad.yml", "jobs: [unclosed\n")
-        assert run(root, bad) == 2, "invalid YAML must be an error"
+        assert run(root, bad) == 2, "no relevant deferred verdict is not a pass"
+        assert run(root, redeemed, bad) == 0, (
+            "malformed YAML in an unrelated workflow must not block this scoped gate"
+        )
+        bad_capture = write(
+            root, "bad-capture.yml",
+            "jobs: [unclosed # exit_code and GITHUB_OUTPUT\n",
+        )
+        assert run(root, bad_capture) == 2, (
+            "malformed YAML in a workflow advertising a deferred capture must fail"
+        )
 
         # A missing path is an error, never a skip.
         assert run(root, root / "absent.yml") == 2
