@@ -52,11 +52,17 @@
       "license_claim": "CC-BY-4.0",
       "architecture_family": "OWSM-CTC",
       "asset_sha256_verified": false,
-      "download_authorized": false,
+      "download_authorized": true,
       "status": "CANDIDATE_ONLY",
       "weight_path": "exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth",
       "expected_weight_sha256": "d9d56a166e5dfe3088ca2080c8c3e2eb8124827166a68cd41b673963f99c9ef8",
-      "expected_weight_bytes": 1702754550
+      "expected_weight_bytes": 1702754550,
+      "authorization": {
+        "date": "2026-12-13",
+        "scope": "single pinned public asset download for independent observer validation only",
+        "does_not_authorize": "model inference, target TTS generation, training, source admission, or paid compute"
+      },
+      "download_status": "NOT_STARTED_RUNTIME_PREFLIGHT_BLOCKED"
     },
     "required_controls": [
       "ray",
