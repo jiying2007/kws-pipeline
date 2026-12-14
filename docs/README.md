@@ -7,6 +7,7 @@
 - [Completed 264-condition saved CTC diagnostic](KWS_SAVED_CTC264_20261106.md) and [aggregate execution index](../research/saved-ctc264-20261106/execution-index.json): both keywords, all four positions and repeated mentions; no new model calls or threshold selection.
 - [Current model and engineering summary](KWS_LANDING_STATUS.md#current-model-and-engineering-status) and [historical research roadmap](KWS_RESEARCH_PRODUCT_ROADMAP.md)
 - [Reusable research modules and outcomes](../research/README.md)
+- [E1 frozen evidence-rule diagnostic](KWS_E1_FROZEN_RULE_DIAGNOSTIC.md): CPU-only saved-logit gate decomposition; preserves UNKNOWN and does not change frozen rules.
 - [2026-10-10 parallel optimization review](KWS_PARALLEL_OPTIMIZATION_REVIEW_2026-10-10.md): evidence-based candidate shortlist, fair comparison and final-AFE/target closure; proposed plan only, no new run authority
 - [Public research evidence in kws-data](https://github.com/jiying2007/kws-data/blob/main/docs/RESEARCH_INDEX.md)
 - [Engineering tool index](../tools/README.md)
