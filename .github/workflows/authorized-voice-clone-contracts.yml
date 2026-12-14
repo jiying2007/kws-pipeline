@@ -11,9 +11,6 @@ on:
       - "tools/kws_e1_frozen_rule_diagnostic.py"
       - "tests/test_kws_e1_frozen_rule_diagnostic.py"
       - "docs/KWS_E1_FROZEN_RULE_DIAGNOSTIC.md"
-      - "tools/kws_e1_frozen_rule_diagnostic.py"
-      - "tests/test_kws_e1_frozen_rule_diagnostic.py"
-      - "docs/KWS_E1_FROZEN_RULE_DIAGNOSTIC.md"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +37,6 @@ jobs:
           python3 -I -S -B -OO tests/test_authorized_voice_cloning.py
       - name: Verify tracked-worktree integrity
         run: |
-          set -euo pipefail
           git diff --exit-code HEAD --
           git diff --quiet --cached
           test -z "$(git status --porcelain --untracked-files=no)"
