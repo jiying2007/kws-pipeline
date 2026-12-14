@@ -21,6 +21,11 @@ import time
 
 PACKAGES = ('gcc-arm-linux-gnueabihf', 'g++-arm-linux-gnueabihf', 'qemu-user-static')
 APT_OPTIONS = (
+    # Restrict package metadata to the runner's signed Ubuntu 24.04 source.
+    # Third-party image feeds (e.g. packages.microsoft.com) are not needed for
+    # these Ubuntu packages and can be blocked by runner egress policy.
+    '-o', 'Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources',
+    '-o', 'Dir::Etc::sourceparts=-',
     '-o', 'Acquire::Retries=0',
     '-o', 'Acquire::http::Timeout=20',
     '-o', 'Acquire::https::Timeout=20',
