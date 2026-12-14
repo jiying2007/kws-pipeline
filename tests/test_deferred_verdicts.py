@@ -11,7 +11,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 
 # A deferred verdict that IS redeemed: the loop captures the code, and a later
 # step's `if:` references it. This is the shape most of the repository uses.
-REDEEMED = """\\
+REDEEMED = """\
 name: redeemed
 on: {workflow_dispatch: null}
 jobs:
@@ -36,7 +36,7 @@ jobs:
 """
 
 # The hole this checker exists for: captured, never asserted.
-ORPHAN = """\\
+ORPHAN = """\
 name: orphan
 on: {workflow_dispatch: null}
 jobs:
@@ -58,7 +58,7 @@ jobs:
 
 # Two jobs: the capture is in one, the assertion in the other. Cross-job
 # redemption is legal, so this must pass.
-CROSS_JOB = """\\
+CROSS_JOB = """\
 name: cross
 on: {workflow_dispatch: null}
 jobs:
@@ -82,7 +82,7 @@ jobs:
 
 # A step that mentions exit_code but does not capture it must be ignored, or the
 # checker would report every workflow that merely reads a captured code.
-NO_CAPTURE = """\\
+NO_CAPTURE = """\
 name: nocapture
 on: {workflow_dispatch: null}
 jobs:
@@ -138,7 +138,7 @@ def main() -> int:
         assert run(root, root) == 1, "a directory scan must catch the orphan"
 
         # Malformed YAML is an error, never a silent pass.
-        bad = write(root, "bad.yml", "jobs: [unclosed\\n")
+        bad = write(root, "bad.yml", "jobs: [unclosed\n")
         assert run(root, bad) == 2, "invalid YAML must be an error"
 
         # A missing path is an error, never a skip.
@@ -152,9 +152,9 @@ def main() -> int:
         check=False, capture_output=True, text=True,
     )
     assert repository_check.returncode == 0, (
-        "repository deferred-verdict scan failed\\n"
-        f"stdout:\\n{repository_check.stdout}\\n"
-        f"stderr:\\n{repository_check.stderr}"
+        "repository deferred-verdict scan failed\n"
+        f"stdout:\n{repository_check.stdout}\n"
+        f"stderr:\n{repository_check.stderr}"
     )
 
     print("test_deferred_verdicts: ok")
