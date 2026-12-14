@@ -55785,9 +55785,9 @@
     {
       "path": ".github/workflows/authorized-voice-clone-contracts.yml",
       "mode": "100644",
-      "bytes": 1325,
-      "sha256": "1ee1bbab8324c38516446a121a86c72c1f4d7d8940fed812e6ac1dc0cf3e4027",
-      "git_blob_sha1": "6447b780ace7062db71814e341d3f183f080131d"
+      "bytes": 2408,
+      "sha256": "7c2f2c413093646cdc9909be77a2e7b7ffed3e7cce808b4ed2cb0b230abe102f",
+      "git_blob_sha1": "6d9b39394973f3f2702bf8960b1ba190105b8453"
     },
     {
       "path": ".github/workflows/public-zh64-asr-once.yml",
