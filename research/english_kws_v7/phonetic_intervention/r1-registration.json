@@ -81,7 +81,65 @@
       "best",
       "1s-digital-silence"
     ],
-    "rule": "No target generation until observer controls are frozen and returned; disagreements remain UNKNOWN"
+    "rule": "No target generation until observer controls are frozen and returned; disagreements remain UNKNOWN",
+    "control_recovery": {
+      "status": "ORIGINAL_NINE_CONTROLS_RECOVERED_AND_HASH_VERIFIED",
+      "recovered_date": "2026-12-15",
+      "original_study": "G1-ONSET-CONTROL-HF-20261210",
+      "original_archive_bytes": 744129,
+      "original_archive_sha256": "a56696fcf29803501ab63354528772d344713712061c2d9e85bddcb4c8f5d94b",
+      "original_protocol_sha256": "0d65f95487e5f6ffeb213dfa09b645944309c799fbab2107635ea319c2906ae2",
+      "input_manifest_sha256": "d968442e15acde22e8b168429856694c832175d75a04dc4a579dbacf64ce77ff",
+      "private_rule_manifest_sha256": "4d4961ebcaecd918bf299b8d3221ed3a01fdd4e1c814ac05187caff65c6c2dd1",
+      "waveforms_verified": 9,
+      "pcm_hashes_verified": 9,
+      "prior_logit_hashes_verified": 9,
+      "prior_native_decodes_recovered": 9,
+      "prior_xlsr_decision_unchanged": "FAIL_6_OF_9",
+      "new_waveforms_generated": 0,
+      "new_model_forwards": 0,
+      "public_waveforms_or_private_mapping": false,
+      "scope": "recovered exposed onset controls only; no source or product qualification"
+    },
+    "controls_execution": {
+      "dispatch_id": "KWS-R1-POWSM-CONTROLS-20261215",
+      "parent_task_id": "KWS-PHONETIC-INTERVENTION-R1-20261211",
+      "status": "REGISTERED_NOT_STARTED",
+      "assigned_environment": null,
+      "runtime_binding_sha256": null,
+      "started": false,
+      "returned": false,
+      "model_initialization_cap": 1,
+      "acoustic_forward_cap": 9,
+      "asset_bundle_download_attempt_cap": 1,
+      "max_wall_seconds": 5400,
+      "dtype": "float32",
+      "device": "cpu",
+      "seed": 0,
+      "target_duration_samples": 320000,
+      "pad_shorter_right": true,
+      "truncate_longer": false,
+      "phone_task": "<pr>",
+      "language": "<unk>",
+      "prompt": "<na>",
+      "structural_prefix_frames": 2,
+      "full_vocabulary_logits": true,
+      "token_filtering": false,
+      "original_rule": "exact first native phone for eight controls; empty native decode for digital silence",
+      "observed_sample_retries_allowed": false,
+      "cross_platform_duplicate_dispatch_allowed": false,
+      "private_results_required": true,
+      "promotion_allowed": false,
+      "implementation_contracts": {
+        "run_id": 49427741296,
+        "job_id": 152144472559,
+        "source_sha": "a51923cc8553187529c2ee64ddb7c4602710a2f8",
+        "constructed_tests_passed": 57,
+        "constructed_tests_total": 57,
+        "actual_control_inferences": 0,
+        "scope": "stdlib constructed fixtures only; not acoustic admission or full repository CI"
+      }
+    }
   },
   "source_gate": {
     "n5_exposed_roots": 24,
@@ -143,7 +201,34 @@
     "paid_compute_allowed": false,
     "chatgpt_work_allowed": false,
     "codex_shared_quota_allowed": false,
-    "credentials_in_chat_or_repo_allowed": false
+    "credentials_in_chat_or_repo_allowed": false,
+    "github_public_cpu_dependency_preflight": {
+      "task_id": "KWS-R1-POWSM-CPU-DEPENDENCY-PREFLIGHT-20261215",
+      "status": "DEPENDENCY_IMPORT_PASSED_NO_MODEL_EXECUTION",
+      "run_id": 49425484097,
+      "source_sha": "ba40715814060017b417911c42e151b8949cf014",
+      "cpu_count": 4,
+      "memory_available_bytes": 15407472640,
+      "disk_available_bytes": 92143333376,
+      "elapsed_seconds_before_import_completion": 53.13127040863037,
+      "model_runtime_verified": false,
+      "private_audio_loaded": false,
+      "artifact_sha256": "69762925a23cffa231010330c42d0def44edfa046f0c8169a5e6fe9eb95e2634",
+      "remaining_blocker": "private input delivery and actual runtime binding; initialization and inference unstarted",
+      "elapsed_total_seconds": 56.43584728240967
+    },
+    "github_public_catalog_preflight": {
+      "task_id": "KWS-R1-POWSM-CATALOG-PREFLIGHT-20261215",
+      "status": "PINNED_CATALOG_VERIFIED_NO_ASSET_DOWNLOAD",
+      "run_id": 49427741296,
+      "source_sha": "a51923cc8553187529c2ee64ddb7c4602710a2f8",
+      "artifact_sha256": "328af9d94dab7235f6d5117d9c7f76f4ec2c47365337de07974666244cea549b",
+      "catalog_sha256": "9c4df98186c5f4701c88ae8daeafd9b49aa2f896bb8fe0132714401925f9abcc",
+      "model_assets_downloaded": false,
+      "model_runtime_verified": false,
+      "model_initializations": 0,
+      "acoustic_forwards": 0
+    }
   },
   "execution_ledger": {
     "started": false,
@@ -158,7 +243,7 @@
     "observer_inference_started": false
   },
   "promotion_allowed": false,
-  "last_reconciled_date": "2026-12-14",
+  "last_reconciled_date": "2026-12-15",
   "audit_references": {
     "nv40_first_gate_audit": "KWS-NV40-83-FIRST-GATE-AUDIT-20261214",
     "nv40_status": "COMPLETED_ON_EXPOSED_DEVELOPMENT_PANEL_NOT_PRODUCT_QUALIFICATION",

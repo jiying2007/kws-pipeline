@@ -15605,7 +15605,8 @@
     ".github/workflows/english-v5-mero-contract.yml",
     ".github/workflows/english-v6-delivery-contract.yml",
     ".github/workflows/english-v6-b28-delivery-contract.yml",
-    ".github/workflows/english-kws-v7-admission.yml"
+    ".github/workflows/english-kws-v7-admission.yml",
+    ".github/workflows/powsm-controls-preparation.yml"
   ],
   "base_tree": "a9a07847b3c778a8385762b6bbf3ef2087db7e82",
   "active_workflow_maintenance": [
@@ -55865,6 +55866,13 @@
       "bytes": 14854,
       "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
       "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+    },
+    {
+      "path": ".github/workflows/powsm-controls-preparation.yml",
+      "mode": "100644",
+      "bytes": 4790,
+      "sha256": "2bcad160a45ef15ccbbe4fa1595a6e4f796ed7266ccc14cf2f24d88416fe9e63",
+      "git_blob_sha1": "f7c52a9795b2ee77a846730e9102c41c0449fa6a"
     }
   ],
   "current_source_revision": {

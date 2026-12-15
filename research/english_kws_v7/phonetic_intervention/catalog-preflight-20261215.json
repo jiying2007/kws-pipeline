@@ -1,0 +1,50 @@
+{
+  "schema": "kws-powsm-public-catalog-preflight-evidence-v1",
+  "run_url": "https://github.com/jiying2007/kws-pipeline/actions/runs/49427741296",
+  "run_id": 49427741296,
+  "source_sha": "a51923cc8553187529c2ee64ddb7c4602710a2f8",
+  "artifact_id": 16826878875,
+  "artifact_bytes": 2307,
+  "artifact_sha256": "328af9d94dab7235f6d5117d9c7f76f4ec2c47365337de07974666244cea549b",
+  "started": {
+    "task_id": "KWS-R1-POWSM-CATALOG-PREFLIGHT-20261215",
+    "started_unix": 1797293892.3464224,
+    "lock_sha256": "7a7cac39cc1e3c893dafa1d54d33ba5c7c82fd97f6388f590c932c5f367927b8",
+    "asset_downloads": 0,
+    "model_initializations": 0,
+    "acoustic_forwards": 0
+  },
+  "returned": {
+    "task_id": "KWS-R1-POWSM-CATALOG-PREFLIGHT-20261215",
+    "status": "PINNED_CATALOG_VERIFIED_NO_ASSET_DOWNLOAD",
+    "asset_downloads": 0,
+    "model_initializations": 0,
+    "acoustic_forwards": 0,
+    "catalog_sha256": "9c4df98186c5f4701c88ae8daeafd9b49aa2f896bb8fe0132714401925f9abcc",
+    "entries": [
+      {
+        "role": "config",
+        "path": "exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/config.yaml",
+        "bytes": 400831,
+        "git_blob_sha1": "2b55f4d722d1e910de0055a8fa703aae41200c7b",
+        "lfs_sha256": null
+      },
+      {
+        "role": "normalization",
+        "path": "exp/s2t_stats_raw_bpe40000/train/feats_stats.npz",
+        "bytes": 1402,
+        "git_blob_sha1": "607fa726c72e2bd12cb94260f9c060e3a806de74",
+        "lfs_sha256": "f3ca2ef68be502a75a646c8da36847375964a0d6499fd9ee2d7d620a0f31d746"
+      },
+      {
+        "role": "weights",
+        "path": "exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth",
+        "bytes": 1702754550,
+        "git_blob_sha1": "fad83b09b9eef08945020d44bb57f184266dbd5e",
+        "lfs_sha256": "d9d56a166e5dfe3088ca2080c8c3e2eb8124827166a68cd41b673963f99c9ef8"
+      }
+    ],
+    "elapsed_seconds": 0.06916642189025879
+  },
+  "scope": "public fixed-revision metadata only; zero asset byte download, initialization or acoustic inference"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "kws-powsm-dependency-preflight-evidence-v1",
+  "run_url": "https://github.com/jiying2007/kws-pipeline/actions/runs/49425484097",
+  "artifact_sha256": "69762925a23cffa231010330c42d0def44edfa046f0c8169a5e6fe9eb95e2634",
+  "started": {
+    "acoustic_forwards": 0,
+    "model_downloads": 0,
+    "model_initializations": 0,
+    "private_audio_loaded": false,
+    "resources": {
+      "cpu_count": 4,
+      "free_disk_bytes": 94093000704,
+      "memory": {
+        "MemAvailable_bytes": 15375040512,
+        "MemTotal_bytes": 16464273408
+      },
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "runner_arch": "X64",
+      "runner_environment": "github-hosted",
+      "runner_os": "Linux"
+    },
+    "run_attempt": "1",
+    "run_id": "49425484097",
+    "scope": "dependency installation and import only",
+    "source_revision": "05ad0c9925926da2a705435a6e09d2937124ec38",
+    "source_sha": "ba40715814060017b417911c42e151b8949cf014",
+    "started_unix": 1797293051.7077954,
+    "task_id": "KWS-R1-POWSM-CPU-DEPENDENCY-PREFLIGHT-20261215"
+  },
+  "returned": {
+    "acoustic_forwards": 0,
+    "elapsed_seconds": 53.13127040863037,
+    "imports": [
+      {
+        "module": "torch",
+        "source_sha256": "0387d8b811b289287479c8bfdf4e1dac3a71b246f938d82da1331cf2dc8bf001"
+      },
+      {
+        "module": "torchaudio",
+        "source_sha256": "f0e07710f18256217b2e0056cbf6d4c99505e872542296d323ca2e446c27ea55"
+      },
+      {
+        "module": "numpy",
+        "source_sha256": "6ae17b070c0f70a8e3cad89a510a256942e5a1f37ea5feb120cec167ed2a6236"
+      },
+      {
+        "module": "yaml",
+        "source_sha256": "377e52d351cc7ac1537b469144c5a43e3d0f6bc2046c7a44f452bb72be4176dc"
+      },
+      {
+        "module": "soundfile",
+        "source_sha256": "e349c3858d6a0481fe8078d7a0132603261e7bef2b0facfb9596aeb44c51c563"
+      },
+      {
+        "module": "espnet2.tasks.s2t_ctc",
+        "source_sha256": "6a560d00d1905c665900b7bef790a338c6763e1a4b39a935da5f82b4c2a51a5e"
+      }
+    ],
+    "installed_versions": {
+      "PyYAML": "6.0.2",
+      "editdistance": "0.8.1",
+      "espnet": "202612.post1",
+      "espnet_model_zoo": "0.1.13",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "soundfile": "0.13.1",
+      "torch": "2.11.0+cpu",
+      "torchaudio": "2.11.0+cpu"
+    },
+    "model_downloads": 0,
+    "model_initializations": 0,
+    "model_runtime_verified": false,
+    "private_audio_loaded": false,
+    "resources": {
+      "cpu_count": 4,
+      "free_disk_bytes": 92143333376,
+      "memory": {
+        "MemAvailable_bytes": 15407472640,
+        "MemTotal_bytes": 16464273408
+      },
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "runner_arch": "X64",
+      "runner_environment": "github-hosted",
+      "runner_os": "Linux"
+    },
+    "returned_unix": 1797293108.1436427,
+    "started_sha256": "a06e35c3391897355cc9f26a90156b8635c3d0ca86e3b929c2c029788bd0e9e1",
+    "status": "DEPENDENCY_IMPORT_PASSED_NO_MODEL_EXECUTION",
+    "task_id": "KWS-R1-POWSM-CPU-DEPENDENCY-PREFLIGHT-20261215"
+  },
+  "scope": "real installation and import only; no model execution or acoustic admission"
+}

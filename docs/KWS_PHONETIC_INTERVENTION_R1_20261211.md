@@ -1,6 +1,7 @@
 # KWS R1：/r/-/m/ 与 /v/-/b/ 关键辅音干预研究
 
-日期：2026-12-11  
+登记日期：2026-12-11  
+执行前提核对：2026-12-15（北京时间；未启动声学实验）  
 仓库：`jiying2007/kws-pipeline`  
 研究 ID：`KWS-PHONETIC-INTERVENTION-R1-20261211`  
 状态：`PREPARED_NOT_DISPATCHED`
@@ -68,17 +69,23 @@ W11 科研报告显示，原始解码器在 N5 开发面板上：
 
 ## 4. 前置门禁：先修复观察器准入
 
-### 4.1 独立观察器候选
+### 4.1 独立观察器候选及已授权范围
 
 保留既有 XLSR 作为观察器 A，但不赋予单独真值权。
 
-观察器 B 候选：`espnet/powsm_ctc`，其公开模型说明为 phone-recognition CTC，基于 OWSM-CTC/IPAPack++，与 XLSR-53 不是同一预训练架构；模型卡标注 CC-BY-4.0。模型说明要求 16 kHz、20 秒输入，推理需 ESPnet。候选 revision 暂锁 `e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f`，已登记官方 LFS 指针，权重本体、完整资产清单、运行依赖和资源预算尚未核验，故不得下载或运行。
+观察器 B 候选为 `espnet/powsm_ctc`，登记的架构族为 OWSM-CTC，模型卡标注 CC-BY-4.0。候选 revision 固定为 `e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f`。权重路径、预期大小和 SHA-256 见[执行登记](../research/english_kws_v7/phonetic_intervention/r1-registration.json)；这些值来自公开资产元数据，不等于权重本体已经下载或核验。
+
+现有授权已经覆盖：
+- 2026-12-13：为独立观察器验证下载一次已固定的公开资产；
+- 2026-12-14：使用已登记匿名 16 kHz 控制集，执行一次冻结的九控制 POWSM-CTC 准入推理。
+
+因此，下载和上述九控制推理不再因旧版协议的未授权描述而阻塞。授权范围不包括目标词 TTS、新来源准入、训练、校准拟合、付费计算或控制集以外的重用。执行前仍须恢复输入原件，固定完整资产与依赖身份，并通过实际运行环境预检。当前候选仍为 `CANDIDATE_ONLY`，不得提前宣称模型初始化、推理或准入已经完成。
 
 参考：
 - https://huggingface.co/espnet/powsm_ctc
 - https://huggingface.co/espnet/powsm_ctc/blob/e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f/README.md
 
-### 4.2 控制验证
+### 4.2 冻结控制输入与判定
 
 在任何 R1 目标音频生成之前，先冻结并验证独立观察器控制：
 - /r/：ray、rake；
@@ -87,16 +94,23 @@ W11 科研报告显示，原始解码器在 N5 开发面板上：
 - /b/：ban、best；
 - 一秒数字静音。
 
-控制波形必须由新的、已登记的纯合成控制任务生成；观察器看不到目标文本、请求标签、引擎和声源身份。至少两个观察器逐条保存原始 logits、自由解码和模型身份。控制失败不调阈值；该观察器退出标签链。两个观察器冲突则 UNKNOWN。
+最新授权指定的是已登记的匿名 16 kHz 控制集。2026-12-15 已回收历史任务 `G1-ONSET-CONTROL-HF-20261210` 的完整原包：九条原始 WAV、九份原始 logits、九份 started、九份 returned 及原协议/回执等元数据。原包 744,129 字节、SHA-256 `a56696fcf29803501ab63354528772d344713712061c2d9e85bddcb4c8f5d94b`。回读复现了原 XLSR 6/9 判定，没有新增生成或模型前向。
 
-### 4.3 资源预检
+这些 WAV 已逐字节保留并构造匿名输入清单，SHA-256 `d968442e15acde22e8b168429856694c832175d75a04dc4a579dbacf64ce77ff`。原控制协议 SHA-256 为 `0d65f95487e5f6ffeb213dfa09b645944309c799fbab2107635ea319c2906ae2`。派发时须将清单、原协议和实际运行配置绑定到本次唯一执行任务，再对所交付文件重新验哈希；不能按同名词重新合成，也不能替换失败控制。这是历史输入恢复与执行准备，不代表 POWSM 已运行或已准入。
 
-截至 2026-12-11 可回读的 Dot Linux、Kaggle CPU 与 Colab T4 收据只证明整数 smoke：
-- Dot Linux：无 GPU、无模型、无网络、无训练；
-- Kaggle：无 Accelerator，CPU fixture 尚未提交；
-- Colab T4：Tesla T4 整数 smoke 后 runtime 已释放。
+执行前固定匿名条目 ID、WAV 与 PCM SHA-256、采样率、声道、帧数、原始生成任务和派生关系，以及控制协议、判定代码和依赖版本。推理侧只读取匿名音频与身份信息，看不到目标文本、预期音素、请求标签、引擎或声源身份；判定侧在推理返回后按原冻结映射评分。至少两个观察器分别保存原始声学输出、自由解码和模型身份。不得因某条控制失败而改变首音素处理、删除一帧前插、调整阈值或替换历史结果；观察器冲突保留 UNKNOWN。
 
-因此当前没有可派发的、已验证的模型推理运行时。先重新核验免费环境的实际登录、可用额度、CPU/GPU、时长、存储和安全入口；不使用付费端点、Work、Codex 共享额度或凭据写入仓库/Notebook/聊天。
+完整执行前提、单次执行回执和输出要求见 [POWSM 九控制执行约定](KWS_POWSM_CONTROLS_EXECUTION.md)。
+
+### 4.3 实际资源预检
+
+历史 Dot Linux、Kaggle CPU 与 Colab T4 收据只证明当时的整数 smoke；Colab 收据还记录 runtime 已释放。它们不能证明当前有可用模型运行时。
+
+2026-12-15 已取得一次真实的 [GitHub 标准免费 CPU 依赖预检](https://github.com/jiying2007/kws-pipeline/actions/runs/49425484097)：4 CPU、CPython 3.12.3，回执资源快照显示可用内存约 15.4 GB、空闲磁盘约 92.1 GB；固定 Torch/ESPnet 安装及导入检查从 started 到 returned 共 56.44 秒。原回执中的 elapsed_seconds=53.13 在导入检查前采集，不应当作完整预检耗时。实际下载的 66 个运行依赖已按原 pip 报告锁定 URL 与 SHA-256，但这份派生锁文件没有再次执行安装。回执明确记录模型下载、初始化、声学前向均为 0，且 `model_runtime_verified=false`。它证明原安装流程的依赖可行性，不能把已结束的临时 runner 当成仍在线的模型运行时。
+
+CPU 是需要实测的运行候选，不能仅因没有 GPU 就判定九控制推理不可执行，也不能把依赖可导入当作模型运行条件已经满足。应按当前任务核对可用免费环境的账号权限、免费资格或余额、CPU/GPU、可用内存、磁盘、网络、安全输入入口和剩余时长，再选定唯一执行平台。GitHub 标准免费 CPU runner 的使用还须符合公开仓库免费条件及该任务的授权范围；不能自动改用收费 runner。Kaggle 免费 GPU 优先留给已经登记的训练；其它 GPU、TPU 或临时环境只有实际通过免费预检后才能登记使用。
+
+资源检查与依赖检查不得偷偷加载权重或拿控制音频做试推理。首次模型加载、每次实际声学前向及其失败均须计入同一任务回执。没有安全输入入口、免费资格或足够资源时，记录具体未满足项，继续不依赖该运行时的工作。不使用付费端点、ChatGPT Work、Codex 共享额度，也不把凭据写入仓库、Notebook、聊天或日志。
 
 ## 5. 来源审计与样本设计
 
@@ -184,7 +198,7 @@ The prior addendum's wording that "all 24 roots were consumed" was imprecise. Th
 Corrected source status: `NO_FRESH_ROOTS_YET_PROVEN; FULL_HISTORICAL_SOURCE_AUDIT_REQUIRED`. Search beyond the 24-row bounded candidate pool is permitted only through a new complete source/ancestry audit with exact source pins and independent review. No root may be called fresh based solely on absence from the prior 24 candidates.
 
 
-## 10. Additional source-history reconciliation (2026-12-11)
+## 11. Additional source-history reconciliation (2026-12-11)
 
 A second preserved source-preparation record, `SOURCE17_PREPARATION.json`, was recovered and read. It contains a distinct, scoped source-role ledger and clarifies that the earlier N5 24-root candidate list is not the complete VCTK universe.
 
@@ -200,8 +214,9 @@ Decision: do not take any SOURCE17 scorer-blind or calibration root into R1. Do 
 
 This reconciliation corrects the earlier overbroad statement that all VCTK candidates were exhausted: only the specific 24-root N5 candidate pool is exhausted. It does not establish a presently admissible new R1 pool.
 
-## 11. 2026-12-12 配对和候选版本校正
+## 12. 2026-12-12 配对和候选版本校正
 
 固定 /v/ 比较 VOSEN 与 VOZEN 才能考察 /s/ 和 /z/。固定 /b/ 时使用 BOSEN_S 和 BOSEN_Z。此前的 VOZEN 与 BOSEN_Z 保持 /z/ 不变，考察的是 /v/ 和 /b/。第三组依然推迟，R1 的 64 条设计及执行状态保持不变。
 
-候选观察器采用[官方提交](https://huggingface.co/espnet/powsm_ctc/commit/e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f)的完整版本号。登记中的预期大小与 SHA-256 来自[权重指针](https://huggingface.co/espnet/powsm_ctc/raw/main/exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth)。下载后仍需逐字节校验。未执行观察器，未授予下载或生成权限。
+候选观察器采用[官方提交](https://huggingface.co/espnet/powsm_ctc/commit/e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f)的完整版本号。登记中的预期大小与 SHA-256 来自该版本的[权重指针](https://huggingface.co/espnet/powsm_ctc/raw/e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f/exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth)。下载后仍需逐字节校验。下载及九控制推理已按第 4 节获授权，实际下载、初始化与推理仍未开始；目标音频生成权限不由这些授权推导。
+
