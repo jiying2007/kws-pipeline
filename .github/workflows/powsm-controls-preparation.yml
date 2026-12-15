@@ -1,0 +1,66 @@
+name: POWSM controls preparation
+
+on:
+  push:
+    branches: [research/powsm-controls-recovered-20261215]
+  pull_request:
+    paths:
+      - research/english_kws_v7/phonetic_intervention/**
+      - .github/workflows/powsm-controls-preparation.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: powsm-preparation-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dependency-preflight-once:
+    if: github.repository == 'jiying2007/kws-pipeline' && github.event.repository.private == false && github.event_name == 'push' && github.event.before == '4be38b583110204058708d4684750e826e0784e8' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      KWS_PUBLIC_STANDARD_RUNNER: 'true'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PIP_NO_CACHE_DIR: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record actual standard CPU resources before installation
+        run: python3 -I -S -B research/english_kws_v7/phonetic_intervention/powsm_dependency_preflight.py start --output "$RUNNER_TEMP/powsm-dependency-preflight"
+      - name: Install exact CPU Torch pair and registered ESPnet source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/powsm-env"
+          "$RUNNER_TEMP/powsm-env/bin/pip" install --index-url https://download.pytorch.org/whl/cpu \
+            'torch==2.11.0+cpu' 'torchaudio==2.11.0+cpu' \
+            --report "$RUNNER_TEMP/powsm-dependency-preflight/torch-install.json"
+          "$RUNNER_TEMP/powsm-env/bin/pip" install \
+            'numpy==2.2.6' 'scipy==1.15.3' 'PyYAML==6.0.2' \
+            'soundfile==0.13.1' 'editdistance==0.8.1' 'espnet_model_zoo==0.1.13' \
+            'espnet @ https://github.com/espnet/espnet/archive/05ad0c9925926da2a705435a6e09d2937124ec38.zip' \
+            --report "$RUNNER_TEMP/powsm-dependency-preflight/espnet-install.json"
+          "$RUNNER_TEMP/powsm-env/bin/pip" check
+          "$RUNNER_TEMP/powsm-env/bin/pip" freeze --all > "$RUNNER_TEMP/powsm-dependency-preflight/requirements-resolved.txt"
+      - name: Verify actual imports without model or audio execution
+        if: always()
+        env:
+          KWS_PREVIOUS_JOB_STATUS: ${{ job.status }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe_python="$RUNNER_TEMP/powsm-env/bin/python"
+          if [ ! -x "$probe_python" ]; then probe_python=python3; fi
+          "$probe_python" -I -B research/english_kws_v7/phonetic_intervention/powsm_dependency_preflight.py finish --output "$RUNNER_TEMP/powsm-dependency-preflight"
+      - name: Retain public dependency receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: powsm-cpu-dependency-preflight-${{ github.run_id }}
+          path: ${{ runner.temp }}/powsm-dependency-preflight
+          retention-days: 7
+          if-no-files-found: error
