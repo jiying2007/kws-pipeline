@@ -1,0 +1,28 @@
+{
+  "schema": "kws-powsm-pinned-assets-v1",
+  "repo_id": "espnet/powsm_ctc",
+  "revision": "e51d1a0ac0ebcfec6b6e79f8924ee8c1bc4f572f",
+  "espnet_source_sha": "05ad0c9925926da2a705435a6e09d2937124ec38",
+  "license": "CC-BY-4.0",
+  "assets": [
+    {
+      "role": "config",
+      "path": "exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/config.yaml",
+      "max_bytes": 524288
+    },
+    {
+      "role": "normalization",
+      "path": "exp/s2t_stats_raw_bpe40000/train/feats_stats.npz",
+      "max_bytes": 4096
+    },
+    {
+      "role": "weights",
+      "path": "exp/s2t_train_conv2d_size768_e9_d9_mel80_raw_bpe40000/valid.total_count.ave_5best.till70epoch.pth",
+      "bytes": 1702754550,
+      "sha256": "d9d56a166e5dfe3088ca2080c8c3e2eb8124827166a68cd41b673963f99c9ef8"
+    }
+  ],
+  "integrity_rule": "The Hub catalog must resolve exactly the pinned revision. Verify every LFS SHA256 or Git blob SHA1 and byte count, then freeze actual SHA256 values before model initialization.",
+  "tokenizer_rule": "The original complete token list is embedded in config.yaml. Raw CTC token-ID decoding uses that list directly, without BPE text conversion or a G2P model.",
+  "unused_asset_note": "The config references a non_linguistic_symbols path that is absent from this revision. Direct numerical <na> prompt encoding and raw token-ID decoding do not open it. Do not fabricate it."
+}

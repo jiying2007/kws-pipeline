@@ -16,6 +16,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  catalog-preflight-once:
+    if: github.repository == 'jiying2007/kws-pipeline' && github.event.repository.private == false && github.event_name == 'push' && github.event.before == 'ba40715814060017b417911c42e151b8949cf014' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check pinned public Hub metadata without model asset downloads
+        run: python3 -I -S -B research/english_kws_v7/phonetic_intervention/powsm_catalog_preflight.py "$RUNNER_TEMP/powsm-catalog-preflight"
+      - name: Preserve public catalog evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: powsm-catalog-preflight-${{ github.run_id }}
+          path: ${{ runner.temp }}/powsm-catalog-preflight
+          retention-days: 7
+          if-no-files-found: error
+  source-contracts:
+    if: github.repository == 'jiying2007/kws-pipeline' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check input, one-shot execution, evidence readback and public projection
+        run: python3 -I -S -B -m unittest discover -s research/english_kws_v7/phonetic_intervention -p 'test_*.py' -v
   dependency-preflight-once:
     if: github.repository == 'jiying2007/kws-pipeline' && github.event.repository.private == false && github.event_name == 'push' && github.event.before == '4be38b583110204058708d4684750e826e0784e8' && github.run_attempt == 1
     runs-on: ubuntu-24.04

@@ -1,0 +1,3 @@
+# Exact distributions and archive SHA256 values from the successful free CPU
+# dependency preflight, GitHub Actions run 49425484097. No model was loaded there.
+-r requirements-powsm-resolved-cpu.txt
