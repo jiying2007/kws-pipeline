@@ -129,7 +129,16 @@
       "observed_sample_retries_allowed": false,
       "cross_platform_duplicate_dispatch_allowed": false,
       "private_results_required": true,
-      "promotion_allowed": false
+      "promotion_allowed": false,
+      "implementation_contracts": {
+        "run_id": 49427741296,
+        "job_id": 152144472559,
+        "source_sha": "a51923cc8553187529c2ee64ddb7c4602710a2f8",
+        "constructed_tests_passed": 57,
+        "constructed_tests_total": 57,
+        "actual_control_inferences": 0,
+        "scope": "stdlib constructed fixtures only; not acoustic admission or full repository CI"
+      }
     }
   },
   "source_gate": {
@@ -207,6 +216,18 @@
       "artifact_sha256": "69762925a23cffa231010330c42d0def44edfa046f0c8169a5e6fe9eb95e2634",
       "remaining_blocker": "private input delivery and actual runtime binding; initialization and inference unstarted",
       "elapsed_total_seconds": 56.43584728240967
+    },
+    "github_public_catalog_preflight": {
+      "task_id": "KWS-R1-POWSM-CATALOG-PREFLIGHT-20261215",
+      "status": "PINNED_CATALOG_VERIFIED_NO_ASSET_DOWNLOAD",
+      "run_id": 49427741296,
+      "source_sha": "a51923cc8553187529c2ee64ddb7c4602710a2f8",
+      "artifact_sha256": "328af9d94dab7235f6d5117d9c7f76f4ec2c47365337de07974666244cea549b",
+      "catalog_sha256": "9c4df98186c5f4701c88ae8daeafd9b49aa2f896bb8fe0132714401925f9abcc",
+      "model_assets_downloaded": false,
+      "model_runtime_verified": false,
+      "model_initializations": 0,
+      "acoustic_forwards": 0
     }
   },
   "execution_ledger": {

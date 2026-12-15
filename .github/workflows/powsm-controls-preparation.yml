@@ -42,6 +42,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Verify registered source and workflow identities
+        run: python3 -I -S -B tools/verify_research_sources.py
       - name: Check input, one-shot execution, evidence readback and public projection
         run: python3 -I -S -B -m unittest discover -s research/english_kws_v7/phonetic_intervention -p 'test_*.py' -v
   dependency-preflight-once:
