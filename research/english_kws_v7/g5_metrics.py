@@ -20,6 +20,8 @@ NEAR = ("MIRO", "NERO", "MEMO", "VOZEN", "BOSEN_S", "BOSEN_Z")
 OPEN = ("OPEN_HEY", "OPEN_PLAIN", "HEY", "PARTIAL")
 CONDITIONS = (*TARGETS, *NEAR, *OPEN)
 SAMPLE_RATE = 16000
+RUNTIME_SCOPE_SCHEMA = "english-kws-v7-g5-runtime-scope-v1"
+RUNTIME_SCOPE_SHARED = ("runner_sha256", "frontend_sha256", "firmware_sha256")
 
 
 def require(test, message):
@@ -34,6 +36,22 @@ def digest(value):
 
 def hash_id(value):
     return isinstance(value, str) and len(value) == 64 and set(value) <= set("0123456789abcdef")
+
+
+def runtime_scope(plan):
+    if "runtime_scope" not in plan:
+        return None
+    scope = plan["runtime_scope"]
+    require(isinstance(scope, dict)
+            and set(scope) == {"schema", "model_manifest_sha256", *RUNTIME_SCOPE_SHARED}
+            and scope["schema"] == RUNTIME_SCOPE_SCHEMA,
+            "invalid G5 runtime scope")
+    manifests = scope["model_manifest_sha256"]
+    require(isinstance(manifests, dict) and set(manifests) == set(TARGETS)
+            and all(hash_id(v) and v != "0"*64 for v in
+                    [*(scope[k] for k in RUNTIME_SCOPE_SHARED), *manifests.values()]),
+            "invalid G5 runtime identity")
+    return scope
 
 
 def exact_int(value, minimum=0):
@@ -80,6 +98,8 @@ def validate_trace(plan, receipts, stage):
     require(set(plan["packs"]) == set(TARGETS) and all(hash_id(p) for p in plan["packs"].values())
             and len(set(plan["packs"].values())) == 2 and receipts["packs"] == plan["packs"],
             "two independent frozen weights required")
+    require(receipts.get("runtime_scope") == runtime_scope(plan),
+            "G5 replay runtime scope differs from design")
     phrases, sessions = cells(plan, stage)
     audio = receipts["audio"]
     require(set(audio) == set(phrases), "missing generation outcome")
@@ -164,6 +184,10 @@ def calibrate(plan, receipts):
     require(grid and len(set(map(point_parameters, grid))) == len(grid), "empty or duplicated working-point grid")
     require(len({p.get("decoder", "legacy-greedy-v1") for p in grid}) == 1,
             "calibration grid cannot mix historical and scored decoder protocols")
+    scope = runtime_scope(plan)
+    if scope is not None:
+        require(grid[0].get("decoder") == scored.DECODER,
+                "G5 runtime scope is scored-only")
     wins = {}
     require(set(receipts["replays"]) == set(TARGETS), "two candidate replay sets required")
     for candidate in TARGETS:
@@ -192,6 +216,8 @@ def calibrate(plan, receipts):
                                "pack_sha256": plan["packs"][candidate], **grid[idx]}
     result = {"stage": "calibration", "ready": set(wins) == set(TARGETS), "working_points": wins,
               "calibration_design_sha256": digest(plan), "calibration_receipts_sha256": digest(receipts)}
+    if scope is not None:
+        result["runtime_scope"] = scope
     if grid[0].get("decoder") == scored.DECODER:
         # ready means the numeric working point can be replayed; it is not
         # admission of a new CAL/LOCKED corpus or a research qualification.
@@ -228,6 +254,8 @@ def paired_interval(left, right):
 
 def locked(plan, receipts, cal_plan, cal_receipts):
     lock = calibrate(cal_plan, cal_receipts)
+    require(runtime_scope(plan) == lock.get("runtime_scope"),
+            "G5 runtime scope changed after calibration")
     require(lock["ready"] and plan["calibration_lock_sha256"] == digest(lock)
             and plan["packs"] == cal_plan["packs"], "frozen calibration must reproduce")
     phrases, sessions, audio = validate_trace(plan, receipts, "locked")
