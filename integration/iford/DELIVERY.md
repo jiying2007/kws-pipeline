@@ -29,7 +29,9 @@ LD_LIBRARY_PATH=/config/lib nice -n 10 ./iford-replay compact.img smoke.pcm5 smo
 LD_LIBRARY_PATH=/config/lib nice -n 10 ./iford-replay compact.img pair.pcm5 pair.trace "$PID"
 ```
 
-拉回 trace 并对照两端哈希。在主机包根目录运行以下命令。
+可选的双帧回放模式在上面两条命令的 PID 后追加 `--paired`。每段从 720 点开始，后续每包 640 点，末包保留余数。第一帧特征需要 400 点，后续步长为 320 点，模型每两帧推理一次。合包后每次完整推理需要的最后一个采样点与原方案相同。生产者仍按实际采样点数定时。四包上限与 160 ms 过期保护不变。推送失败日志中 -1 表示队满或非法输入，-2 表示消费者失败，-3 表示生产者时钟或调度超限。
+
+拉回 trace 并对照两端哈希。在主机包根目录运行以下命令。双帧模式也要在两条校验命令的末尾追加 `--paired`，校验器会逐包核对段号、结束点、解码帧数和回调位置。
 
 ```sh
 rtk python3 -B tools/codex_assets/npu_delivery.py trace smoke ../smoke.trace
@@ -37,3 +39,18 @@ rtk python3 -B tools/codex_assets/npu_delivery.py trace pair ../pair.trace
 ```
 
 预期短测无事件，完整 26 段与 R9 逐事件一致。时延从包应到时刻到消费完成，统计触发推理的包。超过 40 ms 单列，CPU 为进程 CPU 时间相对 PCM 时长的单核百分比，包含关闭开销。检查退出码、PID 和启动时间、通道回收、复位计数。失败也要核对回放已退出，逐文件清理本次目录并用 rmdir 确认空目录删除。禁止重启业务、替换库或连接麦克风。
+
+PCR02 双核均在线时将 cpu_pct 除以二得到整机口径。双帧模式的 pair 输入预期 1426 包、1426 次推理及 12 次回调。独立进程数据不包含实际业务转发和跨进程通信，也不能用于推算真人唤醒率。
+
+### 固定 40 ms 分包与调度对照
+
+在独立测试机上对照调度时，仅修改回放命令的 nice 值。保留业务调度及队列和过期保护。以下命令逐条运行，按上文先校验短测并复核业务，再运行完整输入。
+
+```sh
+LD_LIBRARY_PATH=/config/lib nice -n 3 ./iford-replay compact.img smoke.pcm5 fixed-smoke.trace "$PID" --business40
+LD_LIBRARY_PATH=/config/lib nice -n 3 ./iford-replay compact.img pair.pcm5 fixed-pair.trace "$PID" --business40
+```
+
+主机 trace 命令末尾也传入 `--business40`，与 `--paired` 互斥。每段从首包起均取 640 点，末包保留余数。首包只产生一帧特征，末包可能同时执行双帧推理和单帧补齐。pair 的 1426 包中有 1400 包触发推理，按解码帧数推算 1426 次推理。P99 和 over_40ms 只统计触发推理的包。从包应到时刻计时，不能覆盖分包前的采集等待。固定分包下完整双帧相对 720 点首包模式通常要再等 35 ms 才收到数据。
+
+启用 trace 时，SDK 工作线程结束后向 stderr 输出一行 profile_ns。n 为完成计时的包数，cpu 和 work 分别累计处理期间的线程 CPU 时间和墙钟时间。其余字段均来自应到至完成时间最长的同一个包。worst 包含应到至开始的 wait，busy 是处理期间线程 CPU 时间，invoke 和 invoke_cpu 分别为含张量读写的调用墙钟和 CPU 时间，driver 为其内部 MI_IPU_Invoke 的墙钟时间。字段单位均为纳秒。等待时间包含调度与排队，无法仅凭上述差值区分抢占和阻塞。

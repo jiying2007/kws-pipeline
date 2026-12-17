@@ -1150,6 +1150,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -m unittest discover -s tests -p 'test_pcr02_*.py'
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -m unittest discover -s tests -p 'test_npu_*.py'
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -m unittest discover -s tests -p 'test_iford_*.py'
       - name: Verify tracked worktree after PCR02 and IFORD host tests
         run: '"$RUNNER_TEMP/check-tracked-worktree.sh" "PCR02 and IFORD host tests"'
       - name: Deferred verdict contract

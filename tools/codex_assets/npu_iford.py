@@ -9,23 +9,26 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "configs/research/npu-iford-ctc.ini"
 
 
-def frames(x):
+def frames(x, context=0):
     import numpy as np
+    if context not in (0,11):
+        raise ValueError("unsupported feature context")
+    padded = np.pad(x, ((context,1),(0,0)))
     for start in range(0, len(x), 2):
-        block = x[start:start+2]
-        yield np.pad(block, ((0, 2-len(block)), (0, 0)))[None, None], len(block)
+        yield padded[start:start+context+2][None, None], min(2,len(x)-start)
 
 
 def feedback(sim, reference, x):
     import numpy as np
     h = np.zeros((1, 1, 254, 64), np.float32)
     ref_h = h.copy()
-    for block, n in frames(x):
+    width = reference.get_inputs()[0].shape[-1]
+    for block, n in frames(x, width-2):
         sim.set_input(0, block)
         sim.set_input(1, h)
         sim.invoke()
         logits, state = [sim.get_output(i).copy() for i in range(2)]
-        if logits.shape != (1, 1, 2, 5) or state.shape != h.shape:
+        if logits.shape != (1, 1, 2, 6 if width==13 else 5) or state.shape != h.shape:
             raise ValueError("unexpected output dimensions")
         if not np.isfinite(logits).all() or not np.isfinite(state).all():
             raise ValueError("nonfinite IFORD output")
@@ -36,11 +39,11 @@ def feedback(sim, reference, x):
         h = state
 
 
-def calibrate(sdk, model, target, feeds):
+def calibrate(sdk, model, target, feeds, config=CONFIG):
     class Network(sdk.SIM_Calibrator):
         def __init__(self):
             super().__init__()
-            self.model = sdk.calibrator(str(model), str(CONFIG), show_log=False)
+            self.model = sdk.calibrator(str(model), str(config), show_log=False)
 
         def forward(self, inputs):
             for i, v in enumerate(inputs):
@@ -88,7 +91,10 @@ def main():
         sim = getattr(sdk, args.phase + "_simulator")(model, show_log=False)
     ports = sim.get_input_details() + sim.get_output_details()
     print([(q["name"], list(q["shape"]), str(q["dtype"])) for q in ports], flush=True)
-    shapes = [(1,1,2,32), (1,1,254,64), (1,1,2,5), (1,1,254,64)]
+    width = reference.get_inputs()[0].shape[-1]
+    if width not in (2,13):
+        raise ValueError("unknown input width")
+    shapes = [(1,1,width,32), (1,1,254,64), (1,1,2,6 if width==13 else 5), (1,1,254,64)]
     if [tuple(q["shape"]) for q in ports] != shapes or any(q["dtype"] != np.float32 for q in ports):
         raise ValueError("expected NHWC FP32 I/O")
     rows = groups["development_a"] + groups["development_b"]
@@ -104,6 +110,7 @@ def main():
                             changes=int((a.argmax(1) != b.argmax(1)).sum()),
                             actual=npu_events.events("ctc", a), reference=npu_events.events("ctc", b)))
     summary = dict(phase=args.phase, sdk=sdk.utils.get_entire_sdk_version(), board_tested=False,
+                   feature_frames=width, classes=shapes[2][-1],
                    model=pair.sha(args.model.read_bytes()), reference=pair.sha(args.reference.read_bytes()),
                    config=pair.sha(CONFIG.read_bytes()), tool=pair.sha(Path(__file__).read_bytes()),
                    catalog=pair.CATALOG, results=results)

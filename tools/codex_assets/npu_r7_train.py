@@ -85,10 +85,49 @@ def main():
     parser.add_argument("--adapt", type=int, choices=(8, 24, 48))
     parser.add_argument("--paired", action="store_true")
     parser.add_argument("--joint", choices=("head", "tail"), help="R8 train-only negative joins")
-    parser.add_argument("--distill", choices=("mean", "aligned", "prefix"), help="R9 single graph student")
+    parser.add_argument("--distill", choices=("mean", "aligned", "prefix", "fsmn"), help="R9 single graph student")
+    parser.add_argument("--fsmn-package", type=Path)
+    parser.add_argument("--fsmn-lib", type=Path)
+    parser.add_argument("--fsmn-graph", type=Path)
+    parser.add_argument("--wide-base", type=Path, help="Pinned 128-channel CTC base directory for FSMN distillation")
+    parser.add_argument("--hard-negatives", action="store_true", help="Mine weak prefix links in training negatives")
+    parser.add_argument("--repeat-base", type=Path, help="Adapt the pinned 64-channel FSMN student for repeated xiao-wo")
+    parser.add_argument("--weak-xiao", action="store_true", help="Weaken second xiao and re-align augmented syllables")
+    parser.add_argument("--repeat-blocks", type=int, choices=(1, 2, 4), help="Fine-tune the final causal blocks with CTC and distillation")
+    parser.add_argument("--voice-depth", type=int, choices=(2, 4, 7), help="Train on separate Mandarin voices, with frozen student anchors")
+    parser.add_argument("--voice-base96", type=Path, help="Adapt pinned 96-channel base using a frozen 64-channel mentor")
+    parser.add_argument("--substitutions", action="store_true", help="Include train-only xiao-X-xiao-wo negatives")
+    parser.add_argument("--hidden-kd", action="store_true", help="Transfer FSMN hidden frame relations")
+    parser.add_argument("--wo-contrast", type=float, choices=(.25,.5,1.), help="Fold a train-only competing projection into wo")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if args.wo_contrast:
+        if not args.repeat_base or args.weak_xiao or args.repeat_blocks or args.voice_depth or args.hidden_kd or args.voice_base96:
+            parser.error("--wo-contrast requires --repeat-base without other adaptation modes")
+        args.substitutions = True
+    if (args.substitutions or args.hidden_kd) and not (args.voice_depth or args.wo_contrast):
+        parser.error("voice augmentation and hidden distillation require --voice-depth")
+    if args.voice_base96 and not args.voice_depth:
+        parser.error("--voice-base96 requires --voice-depth")
+    if args.voice_depth and (not args.repeat_base or args.weak_xiao or args.repeat_blocks):
+        parser.error("--voice-depth requires --repeat-base without repeat adaptation flags")
+    if args.repeat_blocks and not args.weak_xiao:
+        parser.error("--repeat-blocks requires --weak-xiao")
+    if args.weak_xiao and not args.repeat_base:
+        parser.error("--weak-xiao requires --repeat-base")
+    if args.repeat_base and (args.distill != "fsmn" or args.wide_base or args.hard_negatives):
+        parser.error("--repeat-base requires --distill fsmn without wide or prefix-negative adaptation")
+    if args.hard_negatives and args.distill != "fsmn":
+        parser.error("--hard-negatives requires --distill fsmn")
+    if args.wide_base is not None and args.distill != "fsmn":
+        parser.error("--wide-base requires --distill fsmn")
+    if args.wide_base is not None:
+        from tools.codex_assets.npu_r9_distill import WIDE_BASE
+        pair.bound(args.wide_base/"ctc.pt", WIDE_BASE)
+    inputs = args.fsmn_package, args.fsmn_lib, args.fsmn_graph
+    if (args.distill == "fsmn" and not all(inputs)) or (args.distill != "fsmn" and any(inputs)):
+        parser.error("use --fsmn-package, --fsmn-lib and --fsmn-graph together with --distill fsmn")
     if args.distill and (not args.adapt or args.joint or args.paired):
         parser.error("--distill requires --adapt without --joint or --paired")
     if args.paired and not args.adapt:
@@ -102,7 +141,26 @@ def main():
     if args.joint or args.distill:
         from tools.codex_assets import npu_r8_joint
         provenance = npu_r8_joint.extend(rows, groups, pair.sha)
-    print("train", len(rows), "scene additions", len(extra), flush=True)
+    scene_count = len(extra)
+    if args.repeat_base:
+        import torch
+        from tools.codex_assets import npu_r9_distill
+        pair.bound(args.repeat_base/"ctc.pt", npu_r9_distill.REPEAT_BASE)
+        torch.set_num_threads(2)
+        torch.use_deterministic_algorithms(True)
+        if args.voice_depth or args.wo_contrast:
+            from tools.codex_assets import iford_voices
+            if args.voice_base96:
+                pair.bound(args.voice_base96/"ctc.pt", iford_voices.BASE96)
+            if args.hidden_kd:
+                pair.bound(args.fsmn_graph, iford_voices.HAO4)
+            voices = iford_voices.rows(groups, args.substitutions)
+            rows.extend(voices)
+            extra.extend((v[0]["name"], v[3], v[0]["pcm_sha256"]) for v in voices)
+        else:
+            extra.extend(npu_r9_distill.repeat_views(torch, groups, rows, *inputs, weak_xiao=args.weak_xiao))
+    print("train", len(rows), "scene additions", scene_count,
+          "voice additions" if args.voice_depth or args.wo_contrast else "repeat additions", len(extra)-scene_count, flush=True)
     if args.dry_run:
         return
     import torch
@@ -111,7 +169,8 @@ def main():
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     args.output.mkdir(parents=True, exist_ok=False)
-    spec = DirectKWSSpec(64, (3,)*7, (1, 2, 4, 8, 16, 32, 64))
+    channels = 96 if args.voice_base96 else (128 if args.wide_base else 64)
+    spec = DirectKWSSpec(channels, (3,)*7, (1, 2, 4, 8, 16, 32, 64))
     batch = pair.acoustic(torch, rows)
     model = paired_models(spec, args.seed, torch)["ctc"]
     class Chunked(torch.nn.Module):
@@ -131,7 +190,41 @@ def main():
                   additions=extra)
     if args.distill:
         from tools.codex_assets import npu_r9_distill
-        losses, params = npu_r9_distill.fit(torch, Chunked(model), batch, args.distill, args.adapt)
+        peaks = None
+        if args.wo_contrast:
+            losses, params = iford_voices.fit_competitor(torch, Chunked(model), batch, rows,
+                                                          args.repeat_base, args.adapt, args.wo_contrast)
+            recipe["substitutions"] = 96
+        elif args.voice_depth:
+            mentor = None
+            if args.voice_base96:
+                small = DirectKWSSpec(64, (3,)*7, (1, 2, 4, 8, 16, 32, 64))
+                mentor = Chunked(paired_models(small, args.seed, torch)["ctc"])
+            hidden = None
+            if args.hidden_kd:
+                hidden = iford_voices.hidden_frames(torch, rows, batch[1], *inputs)
+                recipe["frontend_lib"] = pair.sha(args.fsmn_lib.read_bytes())
+            if args.substitutions:
+                recipe["substitutions"] = 96
+            losses, params = iford_voices.fit(torch, Chunked(model), batch, args.repeat_base,
+                                              args.adapt, len(voices), args.voice_depth,
+                                              wide=args.voice_base96, mentor=mentor, hidden=hidden)
+        if args.voice_depth or args.wo_contrast:
+            params["voice_source"] = pair.sha(Path(iford_voices.__file__).read_bytes())
+            params["synthesis_source"] = pair.sha(Path(iford_voices.iford_cascade.__file__).read_bytes())
+        elif args.repeat_base:
+            losses, params = npu_r9_distill.fit_repeat(torch, Chunked(model), batch, rows,
+                                                       args.repeat_base, args.adapt, *inputs, realign=args.weak_xiao,
+                                                       blocks=args.repeat_blocks or 0)
+        else:
+            if args.distill == "fsmn":
+                peaks = npu_r9_distill.fsmn_peaks(torch, rows, *inputs)
+            losses, params = npu_r9_distill.fit(torch, Chunked(model), batch, args.distill, args.adapt,
+                                                peaks, wide_base=args.wide_base, hard_negatives=args.hard_negatives)
+        if args.distill == "fsmn" and not (args.voice_depth or args.wo_contrast):
+            recipe.update(fsmn_graph=npu_r9_distill.R1, frontend_lib=pair.sha(args.fsmn_lib.read_bytes()))
+        if args.wide_base:
+            recipe["channels"] = channels
         recipe.update(params, joins=provenance,
                       joint_source=pair.sha(Path(npu_r8_joint.__file__).read_bytes()),
                       distill_source=pair.sha(Path(npu_r9_distill.__file__).read_bytes()))

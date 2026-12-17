@@ -9,6 +9,7 @@
 #include <sys/resource.h>
 #include <time.h>
 #include <unistd.h>
+#ifndef IFORD_SHARED_CHANNEL
 static int app_stat = -1;
 
 /* Hold the original procfs object across replay. A new PID must not replace it. */
@@ -26,6 +27,7 @@ static int app_alive(void) {
     char status = comm[sizeof expected - 1];
     return status == 'R' || status == 'S' || status == 'D';
 }
+#endif
 _Static_assert(sizeof(float) == 4 && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__, "LE FP32 required");
 
 static uint64_t nanos(clockid_t clock_id) {

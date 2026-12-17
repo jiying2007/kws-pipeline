@@ -1,0 +1,126 @@
+--- a/modules/ai/wakeup_test/chenyf/native_wakeup.inc
++++ b/modules/ai/wakeup_test/chenyf/native_wakeup.inc
+@@ -1,6 +1,13 @@
+ // Native Mandarin wakeup for PCR02. The SHM poller only copies complete AFE frames.
+ #include "pcr02_wake.h"
+ #include "kws_quiet_gate.hpp"
++#include "shared_kws.h"
++#include <time.h>
++static uint64_t live_time() {
++    struct timespec ts;
++    if (clock_gettime(CLOCK_MONOTONIC, &ts)) return 0;
++    return uint64_t(ts.tv_sec)*1000000000 + ts.tv_nsec;
++}
+ #include <sys/prctl.h>
+ #include <chrono>
+ #include "hdi_ai.h"
+@@ -44,6 +51,7 @@
+     close(fd);
+ }
+ struct Frame {
++    uint64_t due;
+     uint64_t seq;
+     unsigned size;
+     uint8_t bytes[common::kShmAudioPcmConfig.max_payload];
+@@ -88,6 +96,7 @@
+     }
+     if (queued == capacity) invalidateLocked();
+     auto &frame = frames[(first + queued++) % capacity];
++    frame.due = live_time();
+     frame.seq = view.seq();
+     frame.size = static_cast<unsigned>(view.size());
+     std::memcpy(frame.bytes, view.data(), frame.size);
+@@ -127,7 +136,9 @@
+ }
+-
++
+ void run() {
+-    prctl(PR_SET_NAME, "kws-fsmn", 0, 0, 0);
++    prctl(PR_SET_NAME, "kws-native", 0, 0, 0);
++    bool useIpu = false;
++    unsigned retry = 1;
+     quietGate.clear();
+     staleHits = 0;
+     using Clock = std::chrono::steady_clock;
+@@ -153,7 +164,8 @@
+         lock.unlock();
+         if (framesSeen && frame.seq != last + 1) ++gaps;
+         ++framesSeen;
+-        if (!contiguous || previousGeneration != feedingGeneration || frame.seq != last + 1) {
++        const bool reset = !contiguous || previousGeneration != feedingGeneration || frame.seq != last + 1;
++        if (reset) {
+             ++resets;
+             quietGate.clear();
+             pcr02_reset(engine);
+@@ -174,7 +186,39 @@
+             bool voice = recentSpeech.exchange(false, std::memory_order_relaxed);
+             voiceFrames += voice;
+             const auto priorFed = fed;
+-            contiguous = quietGate.submit(frame.bytes, frame.size, continuous || voice,
++            if (!useIpu && framesSeen >= retry && live_time()-frame.due <= 80000000ULL) {
++                int ch = shared_kws_poll_open();
++                useIpu = ch >= 0;
++                if (useIpu) {
++                    kwsPrint("IPU1212 ready channel=%d keywords=你好小窝,小窝小窝", ch);
++                } else if (retry == 1) {
++                    kwsPrint("IPU not ready, R1 active");
++                }
++                retry = framesSeen + (ch == -2 ? 1 : 125);
++            }
++            if (useIpu) {
++                shared_result reply{};
++                contiguous = shared_kws_feed(frame.bytes, frame.size, frame.due, reset, &reply) == 0;
++                if (contiguous) {
++                    ++fed;
++                    if (reply.word) {
++                        pcr02_hit event{reply.word, reply.word == 1 ? 1u : 0u,
++                            reply.word == 1 ? "你好小窝" : "小窝小窝", reply.confidence, reply.end};
++                        hit(nullptr, &event);
++                    }
++                } else {
++                    ++errors;
++                    useIpu = false;
++                    kwsPrint("IPU fallback R1 seq=%llu size=%u age_us=%llu",
++                        (unsigned long long)frame.seq, frame.size,
++                        (unsigned long long)((live_time()-frame.due)/1000));
++                    shared_kws_close();
++                    retry = framesSeen + 750;
++                    quietGate.clear();
++                    pcr02_reset(engine);
++                }
++            }
++            if (!useIpu) contiguous = quietGate.submit(frame.bytes, frame.size, continuous || voice,
+                 [&](const uint8_t *data, unsigned size, bool replay) {
+                     if (pcr02_feed(engine, data, size) != 0) return false;
+                     if (replay) ++restored;
+@@ -192,10 +236,10 @@
+         }
+         if (framesSeen == 1 || framesSeen % 750 == 0) {
+             kwsPrint("PCM frames=%u fed=%u enabled=%d gaps=%u errors=%u gate=%d replay=%u resets=%u stale=%u queue=%u mean_us=%llu max_us=%u over40=%u",
+-                     framesSeen, fed, int(evaluate), gaps, errors, int(!continuous), restored,
++                     framesSeen, fed, int(evaluate), gaps, errors, int(!useIpu && !continuous), restored,
+                      resets, staleHits, peakQueue, static_cast<unsigned long long>(totalUs/framesSeen), peakUs, over);
+-            kwsPrint("activity voice=%u deferred=%u replay=%u noise=%u level=%u",
+-                     voiceFrames, skipped, restored, quietGate.noiseLevel(), quietGate.latest);
++            kwsPrint("engine=%s voice=%u deferred=%u replay=%u noise=%u level=%u",
++                     useIpu ? "IPU1212" : "R1", voiceFrames, skipped, restored, quietGate.noiseLevel(), quietGate.latest);
+         }
+         if (auto cb = forwardAudio.load()) cb(frame.bytes, frame.size);
+         lock.lock();
+@@ -243,7 +287,7 @@
+         return -1;
+     }
+     AI_LOG_INFO("KWS", "native model=%s pack=%s", pcr02_model_sha256(), pcr02_pack_sha256());
+-    kwsPrint("FSMN R1 ready keywords=你好小窝,小窝小窝 model=%s pack=%s",
++    kwsPrint("R1 standby model=%s pack=%s",
+              pcr02_model_sha256(), pcr02_pack_sha256());
+     return 0;
+ }
+@@ -260,6 +304,7 @@
+     }
+     subscription.reset();
+     worker.join();
++    shared_kws_close();
+     const int rc = VSHDIAI_UnRegisterEventCallback(onVad);
+     pcr02_close(engine);
+     engine = nullptr;
