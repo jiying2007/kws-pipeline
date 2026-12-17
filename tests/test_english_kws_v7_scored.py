@@ -382,6 +382,59 @@ class NativeScored(unittest.TestCase):
             self.assertEqual((result["native_forwards"], result["frames"]), (1, 49))
             self.assertEqual(result, json.loads((root / "after/returned.json").read_bytes()))
 
+    def test_scoped_checkpoint_distinguishes_native_exit_from_final_validation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack, audio, manifest, _, plan, request = self.replay_fixture(root)
+            plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                         **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                         model_manifest_sha256={"VOSEN": request["model_manifest_sha256"],
+                                                                "MERO": sha(b"unused fixture manifest")})
+            request["schema"] = replay.SCOPED_SCHEMA
+
+            def invoke(name, runner):
+                request["runner_sha256"] = sha(runner.read_bytes())
+                plan["runtime_scope"]["runner_sha256"] = request["runner_sha256"]
+                request["design_sha256"] = metrics.digest(plan)
+                return replay.run(request, metrics.digest(request), plan, "VOSEN", pack, manifest,
+                                  runner, audio, root / name)
+
+            invalid = root / "failing-executable"
+            invalid.write_text('#!/bin/sh\nprintf x > "$8"\nexit 73\n')
+            invalid.chmod(0o700)
+            with self.assertRaises(subprocess.CalledProcessError) as cm:
+                invoke("failed-native", invalid)
+            self.assertEqual(cm.exception.returncode, 73)
+            self.assertTrue((root / "failed-native/started.json").is_file())
+            self.assertEqual((root / "failed-native/native-logits.f32").read_bytes(), b"x")
+            self.assertFalse((root / "failed-native/native-completed.json").exists())
+            self.assertFalse((root / "failed-native/returned.json").exists())
+
+            with patch.object(replay, "inspect_frames", side_effect=ValueError("injected verification failure")):
+                with self.assertRaisesRegex(ValueError, "injected verification failure"):
+                    invoke("failed-verification", self.runner)
+            run_dir = root / "failed-verification"
+            receipt = json.loads((run_dir / "native-completed.json").read_bytes())
+            self.assertEqual(receipt["schema"], replay.NATIVE_COMPLETED_SCHEMA)
+            self.assertEqual((receipt["state"], receipt["native_exit_status"]), ("pending_validation", 0))
+            self.assertEqual(receipt["original_start"], json.loads((run_dir / "started.json").read_bytes()))
+            for name in ("native-logits.f32", "native-scored-events.tsv"):
+                data = (run_dir / name).read_bytes()
+                self.assertEqual(receipt["outputs"][name], dict(bytes=len(data), sha256=sha(data)))
+            self.assertEqual(receipt["outputs"]["native-logits.f32"]["bytes"], 49 * 16)
+            self.assertFalse((run_dir / "returned.json").exists())
+
+            existing_callbacks_check = replay.check_callbacks
+            def alter_callbacks_after_check(path, expected):
+                existing_callbacks_check(path, expected)
+                with path.open("ab") as data:
+                    data.write(b"changed raw file")
+            with patch.object(replay, "check_callbacks", side_effect=alter_callbacks_after_check):
+                with self.assertRaisesRegex(ValueError, "native output changed after checkpoint"):
+                    invoke("changed-output", self.runner)
+            self.assertTrue((root / "changed-output/native-completed.json").is_file())
+            self.assertFalse((root / "changed-output/returned.json").exists())
+
     def check_assembly(self, scoped):
         # Only the transport factorial is reduced. The unchanged G5 statistical
         # tests exercise its full registered 192/1152 and 20/40h shapes.
@@ -428,6 +481,13 @@ class NativeScored(unittest.TestCase):
                 result = replay.assemble(plan, audio, index, root)
                 self.assertEqual(result.get("runtime_scope"), plan.get("runtime_scope"))
                 if scoped:
+                    ready = root / "MEROtone/returned.json"
+                    pending = ready.with_suffix(".test-hidden")
+                    ready.rename(pending)
+                    self.assertTrue((ready.parent / "native-completed.json").exists())
+                    with self.assertRaises(FileNotFoundError):
+                        replay.assemble(plan, audio, index, root)
+                    pending.rename(ready)
                     index["runner_sha256"] = sha(b"unfrozen runner")
                     with self.assertRaisesRegex(ValueError, "runtime identity"):
                         replay.assemble(plan, audio, index, root)
@@ -450,6 +510,10 @@ class NativeScored(unittest.TestCase):
                             self.assertFalse((root / "rejected").exists())
                     path.write_bytes(original)
                     loc["request_sha256"] = sha(original)
+                else:
+                    self.assertEqual({p.name for p in (root / "MEROtone").iterdir()},
+                                     {"started.json", "returned.json", "model-manifest.json", "request.json",
+                                      "scored-working-point.binding", "native-logits.f32", "native-scored-events.tsv"})
                 for candidate in models:
                     self.assertTrue(result["replays"][candidate][0]["phrases"]["tone"])
                     self.assertEqual(result["replays"][candidate][1]["phrases"]["tone"], [])

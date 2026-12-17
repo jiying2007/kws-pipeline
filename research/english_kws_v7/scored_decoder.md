@@ -106,6 +106,14 @@ python3 research/english_kws_v7/v7_device_binding_scored.py --help
 按原范围回读，不追溯变更旧结果。前端、固件值是冻结声明，不是对实际烧录
 状态的认证；源数据资格、晋升与 SSC305 实机验收条件不变。
 
+v3 的 C11 进程正常退出且两个原始输出都能同步、哈希后，POSIX 文件系统上
+会原子写入 `native-completed.json`，状态为 `pending_validation`。它记录原始
+启动收据和 logits/回调文件的字节数与 SHA-256，表示 C11 已返回，不表示后续
+独立评分已完成。如果随后验证失败或中断，保留该文件和原始输出，不覆盖、
+自动重跑或拼接残缺结果。不从此文件生成成绩：`returned.json` 仍须等独立
+解码、原生回调一致性和原始哈希复核通过后才写；归档读取仍要求完整的
+`returned.json`。v2 归档不增加文件。
+
 CMake增加新的dump目标，并把新API安装到同一SDK。无CMake环境可用已有
 GCC工具链编译；测试通过标准库unittest自动构建C11共享库和runner：
 
