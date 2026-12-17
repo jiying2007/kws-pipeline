@@ -14,6 +14,7 @@ add_library(EnglishKwsV7 STATIC
     v7_device_binding.c
     v7_ctc_scored.c
     v7_kws_scored.c
+    v7_capture_epoch.c
     v7_device_binding_scored.c
     ../../tools/sha256.c
 )
@@ -66,6 +67,10 @@ if(BUILD_TESTING)
     target_link_libraries(test_v7_scored_state PRIVATE EnglishKwsV7)
     target_compile_options(test_v7_scored_state PRIVATE -Wall -Wextra -Werror)
     add_test(NAME v7_scored_state_and_clock COMMAND test_v7_scored_state)
+    add_executable(test_v7_capture_epoch test_v7_capture_epoch.c)
+    target_link_libraries(test_v7_capture_epoch PRIVATE EnglishKwsV7)
+    target_compile_options(test_v7_capture_epoch PRIVATE -Wall -Wextra -Werror)
+    add_test(NAME v7_capture_epoch_pcm_continuity COMMAND test_v7_capture_epoch)
 endif()
 
 foreach(directory IN ITEMS CMAKE_INSTALL_LIBDIR CMAKE_INSTALL_INCLUDEDIR)
@@ -80,7 +85,7 @@ install(TARGETS EnglishKwsV7 EXPORT EnglishKwsV7Targets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(FILES v7_ctc.h v7_kws_stream.h v7_device_binding.h
-    v7_ctc_scored.h v7_kws_scored.h v7_device_binding_scored.h
+    v7_ctc_scored.h v7_kws_scored.h v7_device_binding_scored.h v7_capture_epoch.h
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 configure_package_config_file(
     cmake/EnglishKwsV7Config.cmake.in
