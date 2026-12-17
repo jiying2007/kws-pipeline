@@ -1,5 +1,6 @@
 #include "v7_device_binding.h"
 #include "v7_device_binding_scored.h"
+#include "v7_capture_binding.h"
 
 _Static_assert(EN_V7_BINDING_BYTES == 220u, "V7 device binding ABI");
 _Static_assert(EN_V7_SCORED_BINDING_BYTES == 236u, "V7 scored device binding ABI");
@@ -13,7 +14,14 @@ static int (*volatile scored_device_start_entry)(
     en_v7_kws_scored_stream *, en_v7_kws_model *, const void *, size_t,
     const uint8_t *, size_t, const en_v7_device_identity *) = en_v7_scored_device_start;
 
+static en_v7_capture_epoch capture;
+
 int main(void) {
+    if (en_v7_scored_capture_device_start(&capture, NULL, NULL, 0u, NULL, 0u, NULL, 1u)
+        != EN_V7_KWS_BAD_ARGUMENT || en_v7_capture_epoch_restart(&capture, 2u)
+        != EN_V7_KWS_BAD_STATE) {
+        return 3;
+    }
     if (device_start_entry == NULL || scored_device_start_entry == NULL) {
         return 1;
     }
