@@ -187,11 +187,22 @@ static int frame_logits(en_v7_kws_stream *s, float logits[4]) {
         const float *linear_bias=linear+V7_LINEAR;
         const float *memory_weight=linear_bias+EN_V7_KWS_HIDDEN;
         const float *memory_bias=memory_weight+V7_MEMORY;
-        for (i=0u;i<EN_V7_KWS_HIDDEN;++i) {
-            float value=linear_bias[i];
-            for (j=0u;j<EN_V7_KWS_HIDDEN;++j)
-                value+=linear[i*EN_V7_KWS_HIDDEN+j]*activ[j];
-            proj[i]=value;
+        /* Four independent rows expose arithmetic parallelism without
+         * changing the addition order within any output channel. */
+        _Static_assert(EN_V7_KWS_HIDDEN%4u==0u, "four-row projection");
+        for (i=0u;i<EN_V7_KWS_HIDDEN;i+=4u) {
+            const float *rows=linear+i*EN_V7_KWS_HIDDEN;
+            float a=linear_bias[i],b=linear_bias[i+1u];
+            float c=linear_bias[i+2u],d=linear_bias[i+3u];
+            for (j=0u;j<EN_V7_KWS_HIDDEN;++j) {
+                const float x=activ[j];
+                a+=rows[j]*x;
+                b+=rows[EN_V7_KWS_HIDDEN+j]*x;
+                c+=rows[2u*EN_V7_KWS_HIDDEN+j]*x;
+                d+=rows[3u*EN_V7_KWS_HIDDEN+j]*x;
+            }
+            proj[i]=a;proj[i+1u]=b;
+            proj[i+2u]=c;proj[i+3u]=d;
         }
         /* Preserve ordered projected history, oldest at slot 0. */
         memmove(s->memory[layer],s->memory[layer]+1,
