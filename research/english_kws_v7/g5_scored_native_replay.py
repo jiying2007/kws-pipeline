@@ -27,6 +27,7 @@ import v7_device_binding_scored as binding
 
 SCHEMA = "english-kws-v7-native-g5-input-v2"
 SCOPED_SCHEMA = "english-kws-v7-native-g5-input-v3"
+NATIVE_COMPLETED_SCHEMA = "english-kws-v7-native-completed-v1"
 file_sha = legacy.file_sha
 
 
@@ -118,6 +119,47 @@ def snapshot_runner(runner, target, pin):
     return target
 
 
+def fsync_directory(directory):
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def native_completed(output, temporary, journal, logits, callbacks):
+    # Flush the original receipts and hash both raw outputs before exposing
+    # the marker. Hash the same file descriptor that was flushed.
+    identities = {}
+    for path in (logits, callbacks):
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK), "rb") as artifact:
+            info = os.fstat(artifact.fileno())
+            metrics.require(stat.S_ISREG(info.st_mode), "native output must be a regular file")
+            os.fsync(artifact.fileno())
+            h, size = hashlib.sha256(), 0
+            for block in iter(lambda: artifact.read(1024 * 1024), b""):
+                h.update(block)
+                size += len(block)
+            metrics.require(size == info.st_size, "native output size changed")
+            identities[path.name] = dict(bytes=size, sha256=h.hexdigest())
+    for name in ("request.json", "model-manifest.json", "scored-working-point.binding", "started.json"):
+        with (output / name).open("rb") as record:
+            os.fsync(record.fileno())
+    marker = temporary / "native-completed.json"
+    with marker.open("x", encoding="utf-8") as target:
+        json.dump(dict(schema=NATIVE_COMPLETED_SCHEMA, state="pending_validation",
+                       native_exit_status=0, original_start=journal, outputs=identities),
+                  target, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        target.write("\n")
+        target.flush()
+        os.fsync(target.fileno())
+    # Atomic, no overwrite; both paths are inside one output filesystem.
+    os.link(marker, output / marker.name)
+    fsync_directory(output)
+    fsync_directory(output.parent)
+    return identities
+
+
 def run(request, request_sha, plan, candidate, pack, manifest, runner, source, output, raw_request=None):
     if raw_request is None:
         raw_request = json.dumps(request, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
@@ -172,11 +214,17 @@ def run(request, request_sha, plan, candidate, pack, manifest, runner, source, o
         subprocess.run([executable.resolve(), record_path, file_sha(record_path), request["frontend_sha256"],
                         request["firmware_sha256"], checked_pack, pcm, str(keyword_id), logits, callbacks],
                        check=True, timeout=timeout)
+        completed = native_completed(output, temporary, journal, logits, callbacks) if scope is not None else None
         sequences = inspect_frames(logits, points, samples, keyword_id)
         check_callbacks(callbacks, sequences[0])
+        logits_hash, callbacks_hash = file_sha(logits), file_sha(callbacks)
+        if completed is not None:
+            metrics.require(completed[logits.name]["sha256"] == logits_hash and
+                            completed[callbacks.name]["sha256"] == callbacks_hash,
+                            "native output changed after checkpoint")
         result = dict(**journal, stage=request["stage"], trial_id=request["trial_id"],
                       design_sha256=request["design_sha256"], samples=samples, native_forwards=1,
-                      native_logits_sha256=file_sha(logits), native_events_sha256=file_sha(callbacks),
+                      native_logits_sha256=logits_hash, native_events_sha256=callbacks_hash,
                       frames=logits.stat().st_size // legacy.LOGITS.size,
                       points=[dict(parameters=p, event_samples=[e["available_after_sample"] for e in seq])
                               for p, seq in zip(points, sequences)])
