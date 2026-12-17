@@ -50,10 +50,38 @@ def iford_style_counts(events: list, spans: list[list]) -> dict:
     }
 
 
+def event_confidences(npz_path: pathlib.Path, events: list,
+                      expected_pcm: str | None = None) -> list[float]:
+    """Two-frame primary-stage softmax score for each event (IFORD candidates())."""
+    import numpy as np
+
+    with np.load(npz_path, allow_pickle=True) as src:
+        z = np.asarray(src["z"], dtype=np.float64)
+        pcm = str(src["pcm"])
+    if expected_pcm is not None and pcm != expected_pcm:
+        raise ValueError(f"{npz_path}: PCM drift vs frozen slot table")
+    highest_block = max((int(item[0]) for item in events), default=-1)
+    if z.ndim != 2 or z.shape[1] < 3 or 2 * highest_block + 1 >= z.shape[0]:
+        raise ValueError(f"{npz_path}: logits shape {z.shape} cannot cover events")
+    logits = z[:, :3] - z[:, :3].max(axis=1, keepdims=True)
+    exp = np.exp(logits)
+    probs = exp / exp.sum(axis=1, keepdims=True)
+    scores: list[float] = []
+    for item in events:
+        block, word = int(item[0]), int(item[1])
+        scores.append(
+            float(min(probs[2 * block, word], probs[2 * block + 1, word]))
+            if word in (1, 2) else 0.0
+        )
+    return scores
+
+
 def reproduce(ref_dir: pathlib.Path, report_template: str, variant: str,
               out_dir: pathlib.Path, target_far: float = 0.10,
               suites: tuple[str, ...] = spans_tool.SUITES,
-              pre_ms: float = 150.0, post_ms: float = 500.0) -> dict:
+              pre_ms: float = 150.0, post_ms: float = 500.0,
+              logits_template: str | None = None,
+              logits_variant: str | None = None) -> dict:
     out_dir = pathlib.Path(out_dir)
     span_data = spans_tool.extract_all(pathlib.Path(ref_dir), out_dir / "spans",
                                        suites)
@@ -81,8 +109,16 @@ def reproduce(ref_dir: pathlib.Path, report_template: str, variant: str,
             raise ValueError(
                 f"{suite}: IFORD report metrics {expected} != converted {actual}"
             )
+        scores = None
+        if logits_template is not None:
+            logits_path = pathlib.Path(
+                logits_template.format(suite=suite,
+                                       variant=logits_variant or variant)
+            )
+            scores = event_confidences(logits_path, events,
+                                       span_data[suite].get("pcm"))
         refs, dets, meta = ca.convert_events(
-            events, spans, suite=suite, prefix="baseline"
+            events, spans, suite=suite, prefix="baseline", confidences=scores
         )
         ca.write_outputs(out_dir / suite, refs, dets, meta)
         refs_all.extend(refs)
@@ -94,6 +130,10 @@ def reproduce(ref_dir: pathlib.Path, report_template: str, variant: str,
             "iford_metrics": actual,
             "harness_expected": len([row for row in refs if row["expected"]]),
             "harness_detections": len(dets),
+            "confidence_source": meta["confidence_source"],
+            "logits": str(logits_template.format(
+                suite=suite, variant=logits_variant or variant
+            )) if logits_template is not None else None,
         }
 
     se.write_jsonl(out_dir / "references.jsonl", refs_all)
@@ -114,9 +154,13 @@ def reproduce(ref_dir: pathlib.Path, report_template: str, variant: str,
             "negative_far_per_hour": summary["negative_recording_far_per_hour"],
         },
         "limitations": [
+            ("confidences from frozen primary-stage two-frame softmax; "
+             "second-stage verifier scores unavailable")
+            if logits_template is not None else
             "chain replay stores no per-event confidence: single operating point, no threshold curve",
             "chain replay stores no word-end timing: latency_ms is not meaningful",
             "chain replay is host reconstruction, not real-time board CPU/RSS evidence",
+            "development suites were reused for tuning; FAR/hour uses compressed replay exposure",
         ],
     }
     (out_dir / "baseline-reproduction.json").write_text(
@@ -134,11 +178,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--target-far", type=float, default=0.10)
     parser.add_argument("--suites", default=",".join(spans_tool.SUITES))
+    parser.add_argument("--logits-template", default=None,
+                        help="optional npz template, e.g. gate56/{variant}-{suite}.npz")
+    parser.add_argument("--logits-variant", default=None,
+                        help="override the variant used in --logits-template")
     args = parser.parse_args(argv)
     suites = tuple(item.strip() for item in args.suites.split(",") if item.strip())
     result = reproduce(pathlib.Path(args.ref_dir), args.report_template,
                        args.variant, pathlib.Path(args.out_dir),
-                       args.target_far, suites)
+                       args.target_far, suites,
+                       logits_template=args.logits_template,
+                       logits_variant=args.logits_variant)
     summary = result["summary"]
     print(json.dumps({
         "variant": result["variant"],

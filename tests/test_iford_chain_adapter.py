@@ -47,6 +47,15 @@ class ChainAdapterTests(unittest.TestCase):
         self.assertEqual(summary["matched"], 2)
         self.assertEqual(summary["negative_recording_false_accepts"], 1)
 
+    def test_per_event_confidences(self):
+        refs, dets, meta = ca.convert_events(
+            EVENTS, SPANS, confidences=[0.9, 0.2, 0.7]
+        )
+        self.assertEqual(meta["confidence_source"], "per-event")
+        self.assertEqual([item["confidence"] for item in dets], [0.9, 0.2, 0.7])
+        with self.assertRaises(ValueError):
+            ca.convert_events(EVENTS, SPANS, confidences=[0.5])
+
     def test_event_outside_slot_table_rejected(self):
         with self.assertRaises(ValueError):
             ca.convert_events([[99, 1]], SPANS)

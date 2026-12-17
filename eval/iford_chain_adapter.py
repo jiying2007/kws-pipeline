@@ -70,11 +70,14 @@ def select_events(report: dict, variant: str | None = None,
 def convert_events(events: list, spans: list[list], *,
                    block_s: float = BLOCK_SECONDS, prefix: str = "iford",
                    suite: str = "", scenario: str | None = None,
-                   confidence: float = 1.0) -> tuple[list[dict], list[dict], dict]:
+                   confidence: float = 1.0,
+                   confidences: list[float] | None = None) -> tuple[list[dict], list[dict], dict]:
     if not (isinstance(block_s, (int, float)) and block_s > 0):
         raise ValueError("block_s must be positive")
     if not 0.0 <= confidence <= 1.0:
         raise ValueError("confidence must be in [0,1]")
+    if confidences is not None and len(confidences) != len(events):
+        raise ValueError("confidences length must match events")
 
     tag = f"{prefix}-{suite}" if suite else prefix
     references: list[dict] = []
@@ -101,10 +104,13 @@ def convert_events(events: list, spans: list[list], *,
         references.append(row)
 
     detections: list[dict] = []
-    for item in events:
+    for index, item in enumerate(events):
         if not isinstance(item, (list, tuple)) or len(item) < 2:
             raise ValueError(f"event {item!r} must be [block, keyword_id]")
         block, word = int(item[0]), int(item[1])
+        score = (float(confidences[index]) if confidences is not None
+                 else float(confidence))
+        score = min(max(score, 0.0), 1.0)
         owner = None
         for index, (start, end, _label, _pcm) in enumerate(spans):
             if start <= block < end:
@@ -119,7 +125,7 @@ def convert_events(events: list, spans: list[list], *,
             "recording": references[owner]["recording"],
             "keyword_id": word,
             "time_s": time_s,
-            "confidence": float(confidence),
+            "confidence": score,
         })
 
     meta = {
@@ -132,6 +138,7 @@ def convert_events(events: list, spans: list[list], *,
         "events": len(events),
         "detections": len(detections),
         "confidence": float(confidence),
+        "confidence_source": "per-event" if confidences is not None else "constant",
     }
     return references, detections, meta
 
