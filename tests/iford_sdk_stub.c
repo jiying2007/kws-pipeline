@@ -59,4 +59,20 @@ int main(void) {
     assert(iford_kws_close(s, 1) && hits == 1);
     s = iford_kws_open("ok", getpid(), hit, &hits, NULL);
     assert(s && !iford_kws_close(s, 0));
+    /* The timing summary goes to stderr, leaving the Q7 format intact. */
+    FILE *trace = tmpfile();
+    assert(trace);
+    fault = 0;
+    s = iford_kws_open("ok", getpid(), hit, &hits, trace);
+    assert(s);
+    iford_kws_enable(s, 1);
+    f.end_sample = 720;
+    assert(iford_kws_push(s, f, x, 1440) == 1);
+    assert(!iford_kws_close(s, 1) && hits == 1);
+    rewind(trace);
+    char line[256];
+    assert(fgets(line, sizeof line, trace));
+    assert(strstr(line, "Q7 3 720 1 2 ") == line);
+    assert(fgetc(trace) == EOF);
+    assert(!fclose(trace));
 }

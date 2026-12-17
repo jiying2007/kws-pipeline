@@ -2,6 +2,7 @@
 #include "iford_kws.h"
 #include <errno.h>
 #include <stdlib.h>
+#include <string.h>
 #include <inttypes.h>
 #include <time.h>
 #include <sys/resource.h>
@@ -22,6 +23,7 @@ typedef struct {
     FILE *src;
     unsigned streams;
     uint64_t epoch, max_send;
+    unsigned stride, prefix;
 } feeder;
 
 static int feed(feeder *p) {
@@ -31,8 +33,10 @@ static int feed(feeder *p) {
         if (!fread(&len, sizeof len, 1, p->src) || !len || len > 960000 ||
             total + len > 2880000) return 1;
         for (unsigned pos = 0; pos < len;) {
-            int16_t x[400];
-            unsigned n = pos ? 320 : 400;
+            /* Aligned modes include 80 extra samples in the first packet.
+             * The business reader instead supplies fixed 40 ms frames. */
+            int16_t x[720];
+            unsigned n = p->stride + (pos ? 0 : p->prefix);
             if (n > len-pos) n = len-pos;
             if (fread(x, sizeof *x, n, p->src) != n) return 1;
             uint64_t due = p->epoch + (total+n)*62500;
@@ -43,7 +47,13 @@ static int feed(feeder *p) {
             if (rc) return 1;
             uint64_t start = nanos(CLOCK_MONOTONIC);
             iford_frame s = {seq++, total/16, due, i, pos+n, pos+n == len};
-            if (start < due || start-due > 160000000 || iford_kws_push(p->q, s, x, 2*n) != 1) return 1;
+            int sent = start < due || start-due > 160000000 ? -3 :
+                       iford_kws_push(p->q, s, x, 2*n);
+            if (sent != 1) {
+                fprintf(stderr, "push=%d stream=%u end=%u late_ns=%" PRIu64 "\n",
+                        sent, i, pos+n, start < due ? 0 : start-due);
+                return 1;
+            }
             uint64_t elapsed = nanos(CLOCK_MONOTONIC) - start;
             if (elapsed > p->max_send) p->max_send = elapsed;
             total += n;
@@ -54,7 +64,8 @@ static int feed(feeder *p) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 5) return 2;
+    int fixed = argc == 6 && !strcmp(argv[5], "--business40");
+    if (argc != 5 && (argc != 6 || (!fixed && strcmp(argv[5], "--paired")))) return 2;
     char *tail;
     errno = 0;
     unsigned long pid = strtoul(argv[4], &tail, 10);
@@ -71,7 +82,8 @@ int main(int argc, char **argv) {
     int16_t zero = 0;
     int rc = iford_kws_push(q, probe, &zero, sizeof zero) != 0;
     iford_kws_enable(q, 1);
-    feeder p = {q, src, header[1], nanos(CLOCK_MONOTONIC)+200000000, 0};
+    feeder p = {q, src, header[1], nanos(CLOCK_MONOTONIC)+200000000, 0,
+                argc == 6 ? 640u : 320u, fixed ? 0u : 80u};
     fprintf(dst, "T %" PRIu64 "\n", p.epoch);
     uint64_t cpu = nanos(CLOCK_PROCESS_CPUTIME_ID);
     rc = rc || feed(&p);

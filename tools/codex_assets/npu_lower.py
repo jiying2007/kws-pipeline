@@ -11,8 +11,10 @@ def lower(graph):
     model = onnx.load_from_string(graph)
     g = model.graph
     shapes = [[d.dim_value for d in x.type.tensor_type.shape.dim] for x in g.input]
-    if shapes != [[1,32,1,2], [1,64,1,254]]:
+    if shapes not in ([[1,32,1,2], [1,64,1,254]], [[1,32,1,13], [1,64,1,254]]):
         raise ValueError("expected two-frame packed graph")
+    if shapes[0][-1]==13 and [d.dim_value for d in g.output[0].type.tensor_type.shape.dim]!=[1,6,1,2]:
+        raise ValueError("expected six-class logits")
     def constant(name, v):
         g.initializer.append(helper.make_tensor(name, TensorProto.INT64, [1], [v]))
         return name
@@ -71,7 +73,7 @@ def main():
     rng = np.random.default_rng(1212)
     state = rng.standard_normal((1,64,1,254)).astype(np.float32)
     for _ in range(160):
-        feed = dict(features=rng.standard_normal((1,32,1,2)).astype(np.float32), history=state)
+        feed = dict(features=rng.standard_normal(sessions[0].get_inputs()[0].shape).astype(np.float32), history=state)
         (a, state), (b, test) = [s.run(None, feed) for s in sessions]
         np.testing.assert_allclose(a, b, atol=2e-5, rtol=2e-5)
         np.testing.assert_allclose(state, test, atol=2e-5, rtol=2e-5)

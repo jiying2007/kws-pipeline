@@ -26,6 +26,24 @@ class VendorLogTest(unittest.TestCase):
 @unittest.skipUnless(all(importlib.util.find_spec(name) for name in
                          ("numpy", "torch", "onnx", "onnxruntime")), "optional ML stack")
 class R3Test(unittest.TestCase):
+    def test_wide_host_only(self):
+        import torch
+        from research.direct_fit.runner import paired_models
+        from research.direct_kws.model import DirectKWSSpec
+        spec = DirectKWSSpec(192, (3,)*7, (1, 2, 4, 8, 16, 32, 64))
+        model = paired_models(spec, 123, torch)["ctc"].eval()
+        x = torch.randn(16, 9, 32)
+        pred = npu_ctc_r3.forward_streams(torch, model, x)
+        with torch.no_grad():
+            self.assertTrue(torch.allclose(pred, model(x), atol=1e-5))
+        pred.sum().backward()
+        self.assertTrue(torch.isfinite(model.in_proj.weight.grad).all())
+        graph = npu_tcn.export_graph(torch, model, 2)
+        with self.assertRaises(ValueError):
+            npu_ptq.packed_graph(graph)
+        packed = npu_ptq.packed_graph(graph, 192)
+        self.assertEqual(npu_ptq.session(packed).get_inputs()[1].shape, [1, 192, 1, 254])
+
     @classmethod
     def setUpClass(cls):
         import torch

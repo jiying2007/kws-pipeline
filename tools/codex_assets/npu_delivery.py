@@ -57,7 +57,9 @@ def verify():
     list(assets())
 
 
-def trace_check(path, case):
+def trace_check(path, case, paired=False, business40=False):
+    if paired and business40:
+        raise ValueError("conflicting packet modes")
     verify()
     data = (ROOT / (case + ".pcm5")).read_bytes()
     count = struct.unpack_from("<I", data, 4)[0]
@@ -76,6 +78,7 @@ def trace_check(path, case):
         raise ValueError("epoch")
     offset, peak, packets, total = 8, 0, 0, 0
     costs = []
+    blocks = 0
     expected = PAIR if case == "pair" else {}
     for index in range(count):
         length = struct.unpack_from("<I", data, offset)[0]
@@ -83,7 +86,8 @@ def trace_check(path, case):
         total += length
         pos = frames = 0
         while pos < length:
-            pos = min(length, pos + (320 if pos else 400))
+            step = 640 if paired or business40 else 320
+            pos = min(length, pos + step + (0 if pos or business40 else 80))
             available = max(0, (pos - 400) // 320 + 1)
             decoded = available if pos == length else available // 2 * 2
             if index in expected:
@@ -100,6 +104,8 @@ def trace_check(path, case):
                 if not ipu:
                     raise ValueError("missing inference time")
                 costs.append(done)
+                # A fixed 40 ms EOF packet can run a pair and flush one frame.
+                blocks += (decoded - frames + 1) // 2
             elif ipu:
                 raise ValueError("unexpected inference")
             frames = decoded
@@ -109,7 +115,8 @@ def trace_check(path, case):
     if next(rows, None) is not None or not cpu or not send or offset != len(data):
         raise ValueError("incomplete or extra data")
     return dict(case=case, streams=count, callbacks=len(expected), packets=packets,
-                blocks=len(costs), over_40ms=sum(x > 40000000 for x in costs),
+                blocks=blocks, inference_packets=len(costs),
+                over_40ms=sum(x > 40000000 for x in costs),
                 p99_ms=sorted(costs)[(99*len(costs)-1)//100]/1e6, max_ms=max(costs)/1e6,
                 queue_peak=peak, max_push_us=send/1000, cpu_pct=round(cpu/total/625, 3),
                 trace_sha256=digest(path))
@@ -185,6 +192,9 @@ def main():
     t = sub.add_parser("trace")
     t.add_argument("case", choices=["pair", "smoke"])
     t.add_argument("path", type=Path)
+    mode = t.add_mutually_exclusive_group()
+    mode.add_argument("--paired", action="store_true")
+    mode.add_argument("--business40", action="store_true")
     args = ap.parse_args()
     if args.action == "build":
         build(args)
@@ -192,7 +202,8 @@ def main():
         verify()
         print("kit OK")
     else:
-        print(json.dumps(trace_check(args.path, args.case), sort_keys=True))
+        print(json.dumps(trace_check(args.path, args.case, args.paired, args.business40),
+                         sort_keys=True))
 
 
 if __name__ == "__main__":

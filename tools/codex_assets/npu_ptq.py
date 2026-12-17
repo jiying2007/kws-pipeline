@@ -17,23 +17,25 @@ def session(graph):
     return ort.InferenceSession(graph, options, providers=["CPUExecutionProvider"])
 
 
-def packed_graph(graph):
+def packed_graph(graph, channels=64):
     """Combine histories only. Preserve input, output and independent layer order."""
     import onnx
     from onnx import helper, TensorProto
+    if channels not in (64, 96, 128, 192):
+        raise ValueError("unsupported experiment channels")
     model = onnx.load_from_string(graph)
     g = model.graph
     widths = []
     for i, port in enumerate(g.input[1:]):
         dims = [d.dim_value for d in port.type.tensor_type.shape.dim]
-        if (port.name != f"history_{i}" or dims[:3] != [1, 64, 1] or
+        if (port.name != f"history_{i}" or dims[:3] != [1, channels, 1] or
                 g.output[i+1].name != f"next_{i}" or
                 g.output[i+1].type != port.type):
             raise ValueError("state ABI mismatch")
         widths.append(dims[3])
     if widths != [2, 4, 8, 16, 32, 64, 128] or len(g.output) != 8:
         raise ValueError("need the 255-frame pair")
-    shape = [1, 64, 1, sum(widths)]
+    shape = [1, channels, 1, sum(widths)]
     g.initializer.append(helper.make_tensor("widths", TensorProto.INT64, [7], widths))
     g.node.insert(0, helper.make_node("Split", ["history", "widths"],
                                      [p.name for p in g.input[1:]], axis=3))
@@ -51,11 +53,14 @@ def replay(runner, sequence, calibration=None, control=None, stride=12):
     states = [np.zeros(p.shape, dtype=np.float32) for p in ports[1:]]
     outputs = []
     width = ports[0].shape[-1]
-    for start in range(0, len(sequence), width):
-        x = sequence[start:start+width]
+    context = 11 if width==13 and runner.get_outputs()[0].shape==[1,6,1,2] else 0
+    padded = np.pad(sequence, ((context,0),(0,0))) if context else sequence
+    step = width-context
+    for start in range(0, len(sequence), step):
+        x = padded[start:start+width]
         block = np.pad(x, ((0, width-len(x)), (0, 0))).T[None, :, None, :]
         feed = {p.name: v for p, v in zip(ports, [block, *states])}
-        if calibration is not None and (start % (width*stride) == 0 or start+width >= len(sequence)):
+        if calibration is not None and (start % (step*stride) == 0 or start+step >= len(sequence)):
             calibration.append(feed)
         logits, *states = runner.run(None, feed)
         if control is not None:
@@ -67,11 +72,11 @@ def replay(runner, sequence, calibration=None, control=None, stride=12):
                                        rtol=2e-5, atol=2e-5)
         if len(states) != len(ports)-1 or not all(np.isfinite(v).all() for v in [logits, *states]):
             raise ValueError("invalid stream outputs")
-        outputs.append(logits[0, :, 0, :len(x)].T)
+        outputs.append(logits[0, :, 0, :len(x)-context].T)
     return np.concatenate(outputs)
 
 
-def quantize(graph, feeds, target, float_head=False):
+def quantize(graph, feeds, target, float_head=False, expected_convs=16):
     import onnx
     from onnxruntime.quantization import CalibrationDataReader, QuantType, quantize_static
     from onnxruntime.quantization.shape_inference import quant_pre_process
@@ -102,7 +107,7 @@ def quantize(graph, feeds, target, float_head=False):
     nodes = onnx.load(str(target)).graph.node
     dequant = {n.output[0] for n in nodes if n.op_type == "DequantizeLinear"}
     conv = [n for n in nodes if n.op_type == "Conv" and n.name not in exclude]
-    if len(conv) != 16-len(exclude) or any(not set(n.input[:2]) <= dequant for n in conv):
+    if len(conv) != expected_convs-len(exclude) or any(not set(n.input[:2]) <= dequant for n in conv):
         raise ValueError("incomplete convolution QDQ coverage")
     return len(conv)
 
@@ -149,7 +154,8 @@ def main():
         control = None
         if args.packed:
             control = session(graph)
-            graph = packed_graph(graph)
+            graph = packed_graph(graph, (source.get("recipe") or {}).get("channels", 64)
+                                 if isinstance(source.get("recipe"), dict) else 64)
             (args.output / (arm + ".packed.onnx")).write_bytes(graph)
         float_runner = session(graph)
         feeds = []

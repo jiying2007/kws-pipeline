@@ -94,7 +94,7 @@ def train(torch, model, batch, seed, steps, width, augment, hints=None, views=()
             features = torch.lerp(features, torch.where(offset < 0, left, right), offset.abs())
             features = features + torch.randn_like(features)*.04
         hidden = F.dropout1d(features.transpose(1, 2), p=.12).transpose(1, 2)
-        pred, n = temporal_mean(model(hidden), lengths, width)
+        pred, n = temporal_mean(forward_streams(torch, model, hidden), lengths, width)
         logp = pred.log_softmax(-1)
         if n.min() < max(map(len, candidates)):
             raise ValueError("candidate alignment too short")
@@ -118,12 +118,24 @@ def train(torch, model, batch, seed, steps, width, augment, hints=None, views=()
     return model.eval(), losses
 
 
+def forward_streams(torch, model, x):
+    # Preserve one loss and optimizer update across all independent streams.
+    if model.in_proj.out_features <= 128:
+        return model(x)
+    from torch.utils.checkpoint import checkpoint
+    return torch.cat([checkpoint(model, part, use_reentrant=False)
+                      if torch.is_grad_enabled() else model(part)
+                      for part in x.split(15)], dim=1)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--output", type=Path)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--width", type=int, choices=(1, 2, 4, 8), default=4)
+    p.add_argument("--channels", type=int, choices=(64, 96, 128, 192), default=64,
+                   help="Host-only capacity experiment. The board ABI requires 64.")
     p.add_argument("--augment", action="store_true")
     p.add_argument("--train-noise", action="store_true", help="R4 train-only 15/25 dB waveform mixing")
     p.add_argument("--hints", action="store_true", help="sparse training-only weak timing prior")
@@ -140,7 +152,7 @@ def main():
     groups, audit = pair.corpus(args.data)
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
-    spec = DirectKWSSpec(64, (3,)*7, (1, 2, 4, 8, 16, 32, 64))
+    spec = DirectKWSSpec(args.channels, (3,)*7, (1, 2, 4, 8, 16, 32, 64))
     train_batch = pair.acoustic(torch, groups["train"])
     if args.hints and args.width != 1:
         p.error("--hints requires --width 1")
@@ -162,6 +174,8 @@ def main():
         "research/direct_kws/model.py", "research/candidate_encoders/torch_models.py",
         "training/frontend.py", "training/frontend_spec.py", "training/audit_dataset.py")}
     recipe = dict(seed=args.seed, width=args.width, augment=args.augment, steps=args.steps, hints=args.hints)
+    if args.channels != 64:
+        recipe["channels"] = args.channels
     if args.train_noise:
         recipe["noise"] = "pcm-white-smoothed-15-25db-half-v1"
     ckpt = args.output / "ctc.pt"
@@ -175,7 +189,7 @@ def main():
         metrics, streams = {}, []
         for key, rows in groups.items():
             x, lengths, labels, _, _ = pair.acoustic(torch, rows)
-            logits = model(x)
+            logits = forward_streams(torch, model, x)
             metrics[key] = pair.scores_for("ctc", [logits[:n, i] for i,n in enumerate(lengths)], labels)
             streams.extend(x[i:i+1, :n] for i,n in enumerate(lengths))
         parity = npu_tcn.compare(torch, model, graph, 2, streams)
