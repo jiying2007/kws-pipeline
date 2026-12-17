@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Tests for the iteration evaluation harness (plan week 1-2 foundation)."""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import math
+import pathlib
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "eval"))
+
+import iteration_report as ir  # noqa: E402
+import manifest_check as mc  # noqa: E402
+import score_events as se  # noqa: E402
+
+PRE_MS = 150.0
+POST_MS = 500.0
+
+
+def make_fixture():
+    """4 speakers: each has one positive recording (2 keywords) and 1h negative."""
+    refs, base_dets, cand_dets = [], [], []
+    for index, speaker in enumerate(("s1", "s2", "s3", "s4")):
+        recording = f"pos-{speaker}"
+        refs.append(
+            {
+                "recording": recording,
+                "duration_s": 60.0,
+                "speaker_id": speaker,
+                "scenario": "near" if index < 2 else "far",
+                "expected": [
+                    {"keyword_id": 1, "start_s": 10.0, "end_s": 10.8},
+                    {"keyword_id": 2, "start_s": 30.0, "end_s": 30.8},
+                ],
+            }
+        )
+        base_dets.append({"recording": recording, "keyword_id": 1,
+                          "time_s": 11.0, "confidence": 0.9})
+        cand_dets.append({"recording": recording, "keyword_id": 1,
+                          "time_s": 11.0, "confidence": 0.9})
+        if speaker != "s1":  # baseline misses keyword 2 for s1
+            base_dets.append({"recording": recording, "keyword_id": 2,
+                              "time_s": 31.0, "confidence": 0.9})
+        cand_dets.append({"recording": recording, "keyword_id": 2,
+                          "time_s": 31.0, "confidence": 0.9})
+        negative = f"neg-{speaker}"
+        refs.append({"recording": negative, "duration_s": 3600.0,
+                     "speaker_id": speaker, "scenario": "near", "expected": []})
+    return refs, base_dets, cand_dets
+
+
+class ScoreTests(unittest.TestCase):
+    def test_score_summary_and_bounds(self):
+        refs, base_dets, _ = make_fixture()
+        summary, _, _ = ir._evaluate(refs, base_dets, PRE_MS, POST_MS)
+        self.assertEqual(summary["expected"], 8)
+        self.assertEqual(summary["matched"], 7)
+        self.assertEqual(summary["false_rejects"], 1)
+        self.assertAlmostEqual(summary["frr"], 0.125)
+        self.assertAlmostEqual(summary["worst_keyword_frr"], 0.25)
+        self.assertEqual(summary["negative_recording_audio_hours"], 4.0)
+        self.assertEqual(summary["negative_recording_false_accepts"], 0)
+        # zero events over 4h -> -ln(0.05)/4 = 0.7489 /h
+        self.assertAlmostEqual(
+            summary["negative_recording_far_upper_95_per_hour"],
+            -math.log(0.05) / 4.0, places=6,
+        )
+        self.assertGreater(summary["frr_upper95"], summary["frr"])
+        self.assertIn("near", summary["slices"]["scenario"])
+        self.assertEqual(summary["slices"]["scenario"]["far"]["expected"], 4)
+
+    def test_wilson_upper(self):
+        self.assertAlmostEqual(ir.wilson_upper(0, 0), 1.0)
+        bound = ir.wilson_upper(0, 600)
+        self.assertGreater(bound, 0.0)
+        self.assertLess(bound, 0.006)
+        self.assertGreater(ir.wilson_upper(6, 600), 0.01)
+
+    def test_threshold_filter(self):
+        refs, base_dets, _ = make_fixture()
+        dets = list(base_dets) + [{"recording": "neg-s1", "keyword_id": 1,
+                                   "time_s": 100.0, "confidence": 0.5}]
+        low, _, _ = ir._evaluate(refs, dets, PRE_MS, POST_MS, threshold=0.4)
+        high, _, _ = ir._evaluate(refs, dets, PRE_MS, POST_MS, threshold=0.8)
+        self.assertEqual(low["negative_recording_false_accepts"], 1)
+        self.assertEqual(high["negative_recording_false_accepts"], 0)
+
+
+class CurveTests(unittest.TestCase):
+    def test_curve_selects_operating_point(self):
+        refs, base_dets, _ = make_fixture()
+        dets = list(base_dets) + [{"recording": "neg-s1", "keyword_id": 1,
+                                   "time_s": 100.0, "confidence": 0.5}]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            ref_path = tmp / "refs.jsonl"
+            det_path = tmp / "dets.jsonl"
+            out_path = tmp / "curve.json"
+            ref_path.write_text("\n".join(json.dumps(r) for r in refs) + "\n",
+                                encoding="utf-8")
+            det_path.write_text("\n".join(json.dumps(d) for d in dets) + "\n",
+                                encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = ir.main(["curve", "--references", str(ref_path),
+                                "--detections", str(det_path),
+                                "--target-far", "0.1",
+                                "--out", str(out_path)])
+            self.assertEqual(code, 0)
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertIsNotNone(report["selected"])
+            self.assertLessEqual(report["selected"]["negative_far_per_hour"], 0.1)
+            self.assertEqual(report["selected"]["threshold"], 0.9)
+
+
+class CompareTests(unittest.TestCase):
+    def test_compare_promotes_better_candidate(self):
+        refs, base_dets, cand_dets = make_fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            paths = {}
+            for name, rows in (("refs", refs), ("base", base_dets), ("cand", cand_dets)):
+                path = tmp / f"{name}.jsonl"
+                path.write_text("\n".join(json.dumps(r) for r in rows) + "\n",
+                                encoding="utf-8")
+                paths[name] = path
+            out_path = tmp / "compare.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = ir.main(["compare", "--references", str(paths["refs"]),
+                                "--baseline-detections", str(paths["base"]),
+                                "--candidate-detections", str(paths["cand"]),
+                                "--samples", "500", "--out", str(out_path)])
+            self.assertEqual(code, 0)
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["verdict"], "PROMOTE")
+            self.assertLess(report["difference_point"], 0.0)
+            self.assertLess(report["difference_ci"][1], 0.01)
+
+    def test_compare_identical_is_non_inferior(self):
+        refs, base_dets, _ = make_fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            paths = {}
+            for name, rows in (("refs", refs), ("base", base_dets)):
+                path = tmp / f"{name}.jsonl"
+                path.write_text("\n".join(json.dumps(r) for r in rows) + "\n",
+                                encoding="utf-8")
+                paths[name] = path
+            out_path = tmp / "compare.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = ir.main(["compare", "--references", str(paths["refs"]),
+                                "--baseline-detections", str(paths["base"]),
+                                "--candidate-detections", str(paths["base"]),
+                                "--samples", "300", "--out", str(out_path)])
+            self.assertEqual(code, 0)
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["verdict"], "NON_INFERIOR")
+            self.assertAlmostEqual(report["difference_point"], 0.0)
+
+
+class GateTests(unittest.TestCase):
+    def _summary(self):
+        return {
+            "frr": 0.01, "frr_upper95": 0.015,
+            "negative_recording_audio_hours": 24.0,
+            "negative_recording_false_accepts": 0,
+            "negative_recording_far_per_hour": 0.0,
+            "negative_recording_far_upper_95_per_hour": 0.12,
+            "p95_post_end_latency_ms": 200.0,
+            "per_keyword": {
+                "1": {"expected": 600, "false_rejects": 6, "frr": 0.01,
+                      "frr_upper95": 0.015},
+                "2": {"expected": 600, "false_rejects": 6, "frr": 0.01,
+                      "frr_upper95": 0.015},
+            },
+        }
+
+    def test_gates_pass(self):
+        gates = ir.load_json(ir.DEFAULT_GATES)
+        report = ir.evaluate_gates(
+            self._summary(), gates,
+            {"speakers": 40, "p99_inference_ms": 35.0, "cpu_pct": 3.5,
+             "rss_mb": 70.0},
+        )
+        self.assertTrue(report["passed"], report["failed"])
+
+    def test_gates_fail_on_frr_and_latency(self):
+        gates = ir.load_json(ir.DEFAULT_GATES)
+        summary = self._summary()
+        summary["frr"] = 0.06
+        summary["p95_post_end_latency_ms"] = 600.0
+        report = ir.evaluate_gates(
+            summary, gates,
+            {"speakers": 40, "p99_inference_ms": 50.0, "cpu_pct": 5.0},
+        )
+        self.assertFalse(report["passed"])
+        self.assertIn("overall_frr", report["failed"])
+        self.assertIn("p95_word_end_latency_ms", report["failed"])
+        self.assertIn("p99_inference_ms", report["failed"])
+        self.assertIn("cpu_pct", report["failed"])
+
+
+class ManifestTests(unittest.TestCase):
+    def _row(self, item_id, split, digest, speaker, source="src-a", room="room-1"):
+        return {"id": item_id, "split": split, "pcm_sha256": digest,
+                "speaker_id": speaker, "source_id": source, "room_id": room,
+                "engine": "piper"}
+
+    def test_clean_manifest(self):
+        digest = "a" * 64
+        rows = [self._row("t1", "train", digest, "s1"),
+                self._row("d1", "dev", "b" * 64, "s2",
+                          source="src-b", room="room-2")]
+        report = mc.check_manifest(rows)
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertTrue(report["engine_cross_split"])
+
+    def test_speaker_leak_and_duplicate_pcm(self):
+        rows = [self._row("t1", "train", "a" * 64, "s1"),
+                self._row("d1", "dev", "a" * 64, "s1")]
+        report = mc.check_manifest(rows)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any(leak["field"] == "speaker_id"
+                            for leak in report["group_leaks"]))
+        self.assertEqual(len(report["pcm_duplicate_leaks"]), 1)
+
+
+class RecordTests(unittest.TestCase):
+    def test_template_is_valid(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        report = ir.validate_record(record)
+        self.assertTrue(report["valid"], report["errors"])
+
+    def test_promote_requires_metrics(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        record["decision"] = "promote"
+        report = ir.validate_record(record)
+        self.assertFalse(report["valid"])
+        record["dev_syn"]["worst_keyword_frr"] = 0.02
+        record["dev_syn"]["negative_far_per_hour"] = 0.0
+        self.assertTrue(ir.validate_record(record)["valid"])
+
+    def test_bad_digest_rejected(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        record["config_sha256"] = "xyz"
+        self.assertFalse(ir.validate_record(record)["valid"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,26 @@
+{
+  "schema": "kws-iteration-record-v1",
+  "id": "iford-iter-000",
+  "date": "2026-12-17",
+  "hypothesis": "one sentence: what changes and what should improve",
+  "config_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "model_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "data_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dev_syn": {
+    "worst_keyword_frr": null,
+    "negative_far_per_hour": null,
+    "p95_latency_ms": null
+  },
+  "dev_real": {
+    "worst_keyword_frr": null,
+    "negative_far_per_hour": null,
+    "p95_latency_ms": null
+  },
+  "system": {
+    "p99_inference_ms": null,
+    "cpu_pct": null,
+    "rss_mb": null
+  },
+  "decision": "keep",
+  "notes": ""
+}
