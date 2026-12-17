@@ -85,7 +85,8 @@ class NativeScored(unittest.TestCase):
             raise unittest.SkipTest("C compiler unavailable")
         args = [compiler, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-ffp-contract=off", "-fno-fast-math",
                 *[SOURCE / name for name in ("v7_ctc.c", "v7_kws_stream.c", "v7_ctc_scored.c", "v7_kws_scored.c",
-                                             "v7_device_binding_scored.c")], ROOT / "tools/sha256.c"]
+                                             "v7_device_binding_scored.c", "v7_capture_epoch.c",
+                                             "v7_capture_binding.c")], ROOT / "tools/sha256.c"]
         cls.runner = cls.build / "scored-dump"
         subprocess.run([*args, SOURCE / "v7_c11_dump_scored_logits.c", "-lm", "-o", cls.runner], check=True)
         library = cls.build / "scored.so"

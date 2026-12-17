@@ -1,6 +1,6 @@
 #include "v7_capture_epoch.h"
 
-enum { CAPTURE_INACTIVE, CAPTURE_READY, CAPTURE_FEEDING };
+#include "v7_capture_epoch_internal.h"
 
 typedef struct {
     uint64_t epoch;

@@ -1,4 +1,4 @@
-#include "v7_device_binding_scored.h"
+#include "v7_capture_binding.h"
 
 #include <inttypes.h>
 #include <stdio.h>
@@ -17,12 +17,12 @@ static int read_exact(const char *path, uint8_t *output, size_t count)
     return status;
 }
 
-static void on_frame(void *user, const float logits[4], uint64_t frame, uint64_t clock,
+static void on_frame(void *user, uint64_t epoch, const float logits[4], uint64_t frame, uint64_t clock,
                      const en_v7_ctc_scored_event *event)
 {
     dump_context *context = (dump_context *)user;
     if (context->failed) return;
-    if (event->available_after_sample != clock || fwrite(logits, sizeof(float), 4u, context->logits) != 4u) {
+    if (epoch != 0u || event->available_after_sample != clock || fwrite(logits, sizeof(float), 4u, context->logits) != 4u) {
         context->failed = 1;
         return;
     }
@@ -39,7 +39,7 @@ int main(int argc, char **argv)
     int16_t samples[EN_V7_KWS_MAX_FEED];
     uint8_t *pack = NULL;
     en_v7_kws_model *model = NULL;
-    en_v7_kws_scored_stream *stream = NULL;
+    en_v7_capture_epoch *stream = NULL;
     en_v7_device_identity device;
     FILE *pcm = NULL;
     dump_context context = {0};
@@ -54,11 +54,11 @@ int main(int argc, char **argv)
     device.binding_sha256 = argv[2]; device.frontend_sha256 = argv[3]; device.firmware_sha256 = argv[4];
     pack = (uint8_t *)malloc(EN_V7_KWS_PACK_BYTES);
     model = (en_v7_kws_model *)calloc(1u, sizeof(*model));
-    stream = (en_v7_kws_scored_stream *)calloc(1u, sizeof(*stream));
+    stream = (en_v7_capture_epoch *)calloc(1u, sizeof(*stream));
     if (!pack || !model || !stream || read_exact(argv[1], record, sizeof(record)) != 0 ||
         read_exact(argv[5], pack, EN_V7_KWS_PACK_BYTES) != 0 ||
-        en_v7_scored_device_start(stream, model, pack, EN_V7_KWS_PACK_BYTES,
-                                 record, sizeof(record), &device) != EN_V7_KWS_OK) {
+        en_v7_scored_capture_device_start(stream, model, pack, EN_V7_KWS_PACK_BYTES,
+                                         record, sizeof(record), &device, 0u) != EN_V7_KWS_OK) {
         fprintf(stderr, "scored frozen binding or model rejected\n");
         goto done;
     }
@@ -76,7 +76,7 @@ int main(int argc, char **argv)
             uint32_t value = (uint32_t)bytes[2u * i] | ((uint32_t)bytes[2u * i + 1u] << 8u);
             samples[i] = (int16_t)((value & 0x8000u) ? (int32_t)value - 65536 : (int32_t)value);
         }
-        if (en_v7_kws_scored_feed(stream, samples, count / 2u, offset, on_frame, &context) != EN_V7_KWS_OK ||
+        if (en_v7_capture_epoch_feed(stream, 0u, samples, count / 2u, offset, on_frame, &context) != EN_V7_KWS_OK ||
             context.failed) { fprintf(stderr, "scored stream failed\n"); goto done; }
         offset += count / 2u;
     }
