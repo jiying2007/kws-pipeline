@@ -15,8 +15,9 @@ int en_v7_kws_scored_init(en_v7_kws_scored_stream *s, const en_v7_kws_model *m,
                           const en_v7_ctc_scored_parameters *p)
 {
     int status;
-    if (!s || !m || en_v7_ctc_scored_validate(p) != EN_V7_CTC_OK) return EN_V7_KWS_BAD_ARGUMENT;
+    if (!s) return EN_V7_KWS_BAD_ARGUMENT;
     s->magic = 0u;
+    if (!m || en_v7_ctc_scored_validate(p) != EN_V7_CTC_OK) return EN_V7_KWS_BAD_ARGUMENT;
     status = en_v7_kws_stream_init(&s->acoustic, m, UINT64_MAX / 2u, 0u);
     if (status != EN_V7_KWS_OK) return status;
     if (en_v7_ctc_scored_init(&s->decoder, m->candidate_id, p) != EN_V7_CTC_OK)

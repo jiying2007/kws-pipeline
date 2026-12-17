@@ -153,6 +153,36 @@ static size_t events(const trace *t, unsigned id)
     return count;
 }
 
+static int rejected_low_level_reinit(unsigned id)
+{
+    en_v7_ctc_scored_parameters wrong = parameters;
+    unsigned rejected = 0u;
+    wrong.min_window_frames = 2u;
+    for (unsigned i = 0u; i < 3u; ++i) {
+        trace t = {0};
+        int status;
+        CHECK(en_v7_kws_scored_init(&low_level, &model, &parameters) == EN_V7_KWS_OK);
+        CHECK(en_v7_kws_scored_feed(&low_level, phrase, 2048u, 0u, record_low, &t) == EN_V7_KWS_OK);
+        CHECK(events(&t, id) == 0u && low_level.decoder.window_count > 1u);
+        CHECK(en_v7_kws_scored_init(&low_level, i == 0u ? NULL : &model,
+                                    i == 1u ? &wrong : i == 2u ? NULL : &parameters) == EN_V7_KWS_BAD_ARGUMENT);
+        t.n = 0u;
+        status = en_v7_kws_scored_feed(&low_level, terminal, 1024u, 2048u, record_low, &t);
+        printf("candidate %u rejected init %u: feed status=%d frames=%zu events=%zu\n",
+               id, i, status, t.n, events(&t, id));
+        rejected += status == EN_V7_KWS_BAD_STATE && t.n == 0u &&
+                    en_v7_kws_scored_reset(&low_level) == EN_V7_KWS_BAD_STATE &&
+                    en_v7_kws_scored_discontinuity(&low_level, 4096u) == EN_V7_KWS_BAD_STATE;
+
+        t.n = 0u;
+        CHECK(en_v7_kws_scored_init(&low_level, &model, &parameters) == EN_V7_KWS_OK);
+        CHECK(en_v7_kws_scored_feed(&low_level, phrase, 3072u, 0u, record_low, &t) == EN_V7_KWS_OK);
+        CHECK(events(&t, id) == 1u);
+    }
+    CHECK(rejected == 3u);
+    return 0;
+}
+
 typedef struct {
     unsigned attempts;
     unsigned violations;
@@ -183,6 +213,7 @@ static int run(unsigned id)
     const size_t chunks[] = {1u, 159u, 160u, 511u, 512u, 0u};
     const uint64_t old = 5u, renewed = 6u, offset = 1023u;
     CHECK(fixture(id) == EN_V7_KWS_OK);
+    CHECK(rejected_low_level_reinit(id) == 0);
     CHECK(en_v7_capture_epoch_init(&oracle, &model, &parameters, old) == EN_V7_KWS_OK);
     CHECK(feed(&oracle, old, suffix, SUFFIX, 0u, SUFFIX, &b) == 0);
     CHECK(b.n == 37u && b.rows[0].clock == 512u && b.rows[36].clock == 6272u);
