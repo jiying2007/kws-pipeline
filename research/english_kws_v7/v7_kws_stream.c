@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <math.h>
 #include <stddef.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -14,7 +15,29 @@ _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,
 _Static_assert(sizeof(int16_t)==2 && CHAR_BIT==8,
                "PCM and model pack require 8-bit bytes and PCM16");
 
-#define V7_MAGIC UINT32_C(0x4b575337)
+/* Keep the ABI's existing magic fields. Their tag identifies initialized
+ * objects and their low bits identify one successful load, not a keyword. */
+#define V7_LOAD_TAG UINT32_C(0x4b000000)
+#define V7_LOAD_LIMIT UINT32_C(0x00ffffff)
+static _Atomic(uint32_t) v7_last_load = 0u;
+
+static uint32_t next_load_magic(void) {
+    uint32_t previous=atomic_load_explicit(&v7_last_load,memory_order_relaxed);
+    do {
+        /* Never wrap and let old streams accept a different set of weights. */
+        if (previous==V7_LOAD_LIMIT) return 0u;
+    } while (!atomic_compare_exchange_weak_explicit(&v7_last_load,&previous,
+                         previous+1u,memory_order_relaxed,memory_order_relaxed));
+    return V7_LOAD_TAG|(previous+1u);
+}
+
+static int valid_load_magic(uint32_t value) {
+    return (value&~V7_LOAD_LIMIT)==V7_LOAD_TAG && (value&V7_LOAD_LIMIT)!=0u;
+}
+
+static int stream_has_bound_model(const en_v7_kws_stream *s) {
+    return s && valid_load_magic(s->magic) && s->model && s->model->magic==s->magic;
+}
 #define V7_INPUT_BIAS (EN_V7_KWS_MELS*EN_V7_KWS_HIDDEN)
 #define V7_BLOCK_START (V7_INPUT_BIAS+EN_V7_KWS_HIDDEN)
 #define V7_LINEAR (EN_V7_KWS_HIDDEN*EN_V7_KWS_HIDDEN)
@@ -36,7 +59,7 @@ size_t en_v7_kws_stream_bytes(void) {return sizeof(en_v7_kws_stream);}
 int en_v7_kws_model_load(en_v7_kws_model *model, const void *bytes,
                          size_t length, uint32_t candidate_id) {
     const uint8_t *src=(const uint8_t *)bytes;
-    uint32_t i,positive[EN_V7_KWS_MELS]={0u};
+    uint32_t i,magic,positive[EN_V7_KWS_MELS]={0u};
     if (!model || !bytes) return EN_V7_KWS_BAD_ARGUMENT;
     model->magic=0u;
     model->candidate_id=0u;
@@ -67,8 +90,10 @@ int en_v7_kws_model_load(en_v7_kws_model *model, const void *bytes,
     }
     for (i=0u;i<EN_V7_KWS_MELS;++i)
         if (!positive[i]) return EN_V7_KWS_BAD_MODEL;
+    magic=next_load_magic();
+    if (!magic) return EN_V7_KWS_BAD_STATE;
     model->candidate_id=candidate_id;
-    model->magic=V7_MAGIC;
+    model->magic=magic;
     return EN_V7_KWS_OK;
 }
 
@@ -78,7 +103,7 @@ int en_v7_kws_stream_init(en_v7_kws_stream *s,
                           uint64_t cooldown_samples) {
     static const double PI=3.1415926535897932384626433832795;
     unsigned i;
-    if (!s || !model || model->magic!=V7_MAGIC || (model->candidate_id!=1u && model->candidate_id!=2u))
+    if (!s || !model || !valid_load_magic(model->magic) || (model->candidate_id!=1u && model->candidate_id!=2u))
         return EN_V7_KWS_BAD_ARGUMENT;
     memset(s,0,sizeof(*s));
     s->model=model;
@@ -92,12 +117,12 @@ int en_v7_kws_stream_init(en_v7_kws_stream *s,
     for (i=0u;i<EN_V7_KWS_WINDOW;++i)
         s->hann[i]=(float)(0.5-0.5*cos(2.0*PI*(double)i/
                                                (double)EN_V7_KWS_WINDOW));
-    s->magic=V7_MAGIC;
+    s->magic=model->magic;
     return EN_V7_KWS_OK;
 }
 
 int en_v7_kws_stream_reset(en_v7_kws_stream *s) {
-    if (!s || s->magic!=V7_MAGIC) return EN_V7_KWS_BAD_STATE;
+    if (!stream_has_bound_model(s)) return EN_V7_KWS_BAD_STATE;
     if (en_v7_ctc_reset(&s->ctc)!=EN_V7_CTC_OK) return EN_V7_KWS_BAD_DECODER;
     s->buffered=0u;
     s->next_sample=0u;
@@ -109,7 +134,7 @@ int en_v7_kws_stream_reset(en_v7_kws_stream *s) {
 
 int en_v7_kws_discontinuity(en_v7_kws_stream *s,
                             uint64_t next_sample) {
-    if (!s || s->magic!=V7_MAGIC) return EN_V7_KWS_BAD_STATE;
+    if (!stream_has_bound_model(s)) return EN_V7_KWS_BAD_STATE;
     if (next_sample<=s->next_sample) return EN_V7_KWS_BAD_CLOCK;
     if (en_v7_ctc_discontinuity(&s->ctc,next_sample)!=EN_V7_CTC_OK)
         return EN_V7_KWS_BAD_CLOCK;
@@ -220,8 +245,7 @@ static int frame_logits(en_v7_kws_stream *s, float logits[4]) {
 int en_v7_kws_feed(en_v7_kws_stream *s, const int16_t *pcm,
                    size_t count, uint64_t first_sample,
                    en_v7_kws_frame_callback callback, void *user) {
-    if (!s || s->magic!=V7_MAGIC || !s->model ||
-        s->model->magic!=V7_MAGIC) return EN_V7_KWS_BAD_STATE;
+    if (!stream_has_bound_model(s)) return EN_V7_KWS_BAD_STATE;
     if (!pcm || !callback || !count || count>EN_V7_KWS_MAX_FEED)
         return EN_V7_KWS_BAD_ARGUMENT;
     if (first_sample!=s->next_sample ||
