@@ -59,7 +59,10 @@ python3 eval/manifest_check.py --manifest manifest.jsonl --out manifest-check.js
 # 7) IFORD 回放报告转 harness 输入（continuous / reset / quarter_gain ...）
 python3 eval/iford_report_adapter.py --report iford-report.json --mode continuous --out-dir out/
 
-# 8) 自测
+# 8) 一键基线复现（报告 → summary + FRR@FAR 曲线）
+python3 plan/reproduce_baseline.py --report iford-report.json --mode continuous --out-dir build/baseline --target-far 0.10
+
+# 9) 自测
 python3 tests/test_iteration_harness.py -v
 python3 tests/test_iford_report_adapter.py -v
 ```

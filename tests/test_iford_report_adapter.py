@@ -15,6 +15,8 @@ sys.path.insert(0, str(ROOT / "eval"))
 
 import iford_report_adapter as adapter  # noqa: E402
 import iteration_report as ir  # noqa: E402
+sys.path.insert(0, str(ROOT / "plan"))
+import reproduce_baseline as rb  # noqa: E402
 
 
 def synthetic_report():
@@ -77,6 +79,19 @@ class AdapterTests(unittest.TestCase):
             self.assertTrue((out_dir / "adapter-meta.json").exists())
             lines = (out_dir / "references.jsonl").read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(lines), 3)
+
+
+    def test_reproduce_baseline_end_to_end(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            report_path = tmp / "report.json"
+            report_path.write_text(json.dumps(synthetic_report()), encoding="utf-8")
+            result = rb.reproduce(report_path, "continuous", tmp / "out", 0.10)
+            self.assertEqual(result["summary"]["expected"], 2)
+            self.assertEqual(result["summary"]["matched"], 1)
+            self.assertEqual(result["adapter"]["slots"], 3)
+            self.assertIsNotNone(result["selected"])
+            self.assertTrue((tmp / "out" / "baseline-reproduction.json").exists())
 
 
 if __name__ == "__main__":
