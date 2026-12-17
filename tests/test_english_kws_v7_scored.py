@@ -435,6 +435,49 @@ class NativeScored(unittest.TestCase):
             self.assertTrue((root / "changed-output/native-completed.json").is_file())
             self.assertFalse((root / "changed-output/returned.json").exists())
 
+    def test_scoped_final_write_interruption_never_exposes_partial_returned(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack, audio, manifest, _, plan, request = self.replay_fixture(root)
+            plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                         **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                         model_manifest_sha256={"VOSEN": request["model_manifest_sha256"],
+                                                                "MERO": sha(b"unused fixture manifest")})
+            request.update(schema=replay.SCOPED_SCHEMA, design_sha256=metrics.digest(plan))
+            output = root / "interrupted-final"
+            final = output / "returned.json"
+            original_dump = replay.json.dump
+            public_during_dump = []
+
+            def interrupt(value, target, *args, **kwargs):
+                if "native_logits_sha256" in value:
+                    public_during_dump.append(final.exists())
+                    target.write('{"interrupted":')
+                    target.flush()
+                    raise OSError("injected final receipt store failure")
+                return original_dump(value, target, *args, **kwargs)
+
+            with patch.object(replay.json, "dump", side_effect=interrupt):
+                with self.assertRaisesRegex(OSError, "injected final receipt store failure"):
+                    replay.run(request, metrics.digest(request), plan, "VOSEN", pack, manifest,
+                               self.runner, audio, output)
+            self.assertFalse(final.exists(), f"partial authoritative receipt published: {final.read_bytes()!r}"
+                             if final.exists() else "")
+            self.assertEqual(public_during_dump, [False])
+            marker = json.loads((output / "native-completed.json").read_bytes())
+            self.assertEqual(marker["state"], "pending_validation")
+            self.assertEqual(marker["native_exit_status"], 0)
+            for filename, identity in marker["outputs"].items():
+                payload = (output / filename).read_bytes()
+                self.assertEqual(identity, dict(bytes=len(payload), sha256=sha(payload)))
+            # These diagnostic recomputations require no second C process and
+            # do not issue the missing authoritative receipt.
+            events = replay.inspect_frames(output / "native-logits.f32", request["parameters"],
+                                           request["samples"], 1)
+            replay.check_callbacks(output / "native-scored-events.tsv", events[0])
+            self.assertEqual(marker["outputs"]["native-logits.f32"]["bytes"], 49 * 16)
+            self.assertFalse(final.exists())
+
     def check_assembly(self, scoped):
         # Only the transport factorial is reduced. The unchanged G5 statistical
         # tests exercise its full registered 192/1152 and 20/40h shapes.

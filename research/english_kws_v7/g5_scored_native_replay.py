@@ -127,6 +127,19 @@ def fsync_directory(directory):
         os.close(fd)
 
 
+def publish_scoped_receipt(output, temporary, name, receipt):
+    staged = temporary / name
+    with staged.open("x", encoding="utf-8") as target:
+        json.dump(receipt, target, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        target.write("\n")
+        target.flush()
+        os.fsync(target.fileno())
+    # Atomic, no overwrite; both paths are inside one output filesystem.
+    os.link(staged, output / name)
+    fsync_directory(output)
+    fsync_directory(output.parent)
+
+
 def native_completed(output, temporary, journal, logits, callbacks):
     # Flush the original receipts and hash both raw outputs before exposing
     # the marker. Hash the same file descriptor that was flushed.
@@ -145,18 +158,9 @@ def native_completed(output, temporary, journal, logits, callbacks):
     for name in ("request.json", "model-manifest.json", "scored-working-point.binding", "started.json"):
         with (output / name).open("rb") as record:
             os.fsync(record.fileno())
-    marker = temporary / "native-completed.json"
-    with marker.open("x", encoding="utf-8") as target:
-        json.dump(dict(schema=NATIVE_COMPLETED_SCHEMA, state="pending_validation",
-                       native_exit_status=0, original_start=journal, outputs=identities),
-                  target, sort_keys=True, separators=(",", ":"), allow_nan=False)
-        target.write("\n")
-        target.flush()
-        os.fsync(target.fileno())
-    # Atomic, no overwrite; both paths are inside one output filesystem.
-    os.link(marker, output / marker.name)
-    fsync_directory(output)
-    fsync_directory(output.parent)
+    publish_scoped_receipt(output, temporary, "native-completed.json",
+                           dict(schema=NATIVE_COMPLETED_SCHEMA, state="pending_validation",
+                                native_exit_status=0, original_start=journal, outputs=identities))
     return identities
 
 
@@ -228,9 +232,12 @@ def run(request, request_sha, plan, candidate, pack, manifest, runner, source, o
                       frames=logits.stat().st_size // legacy.LOGITS.size,
                       points=[dict(parameters=p, event_samples=[e["available_after_sample"] for e in seq])
                               for p, seq in zip(points, sequences)])
-        with (output / "returned.json").open("x") as target:
-            json.dump(result, target, sort_keys=True, separators=(",", ":"), allow_nan=False)
-            target.write("\n")
+        if scope is not None:
+            publish_scoped_receipt(output, temporary, "returned.json", result)
+        else:
+            with (output / "returned.json").open("x") as target:
+                json.dump(result, target, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                target.write("\n")
     return result
 
 
