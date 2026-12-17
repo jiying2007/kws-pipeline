@@ -115,6 +115,23 @@ v3 的 C11 进程正常退出且两个原始输出都能同步、哈希后，POS
 露出半写入的最终收据。归档读取仍要求完整的 `returned.json`，未提供自动
 恢复。v2 归档不增加文件。
 
+只有当三份文件 SHA-256 已由外部可信来源另行固定，才可用只读诊断核对待
+验证的 v3 证据目录：
+
+```sh
+python3 -I -S -B research/english_kws_v7/g5_scored_native_replay.py verify-pending \
+  --bundle PENDING_TRIAL --design ORIGINAL_DESIGN.json \
+  --design-sha256 DESIGN_FILE_SHA --request-sha256 ORIGINAL_REQUEST_FILE_SHA \
+  --checkpoint-sha256 NATIVE_COMPLETED_FILE_SHA
+```
+
+该命令在私有临时目录核验副本，复算 Python 解码和首个点的 C 回调一致性；
+不会改动证据目录、启动 C 或生成最终收据。它不能重新证明原始 PCM、执行器
+或板端身份，也不能用于归档通过、准入或晋升。诊断中的
+`design_file_sha256` 是原始设计文件字节的外部固定哈希，
+`design_sha256` 是回放中使用的规范化 JSON 哈希。计算耗时仍取决于
+原始帧数及已注册点数。
+
 CMake增加新的dump目标，并把新API安装到同一SDK。无CMake环境可用已有
 GCC工具链编译；测试通过标准库unittest自动构建C11共享库和runner：
 
