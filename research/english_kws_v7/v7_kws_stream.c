@@ -6,8 +6,8 @@
 #include <stdint.h>
 #include <string.h>
 
-#ifdef __FAST_MATH__
-#error "V7 model parity prohibits -ffast-math"
+#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)
+#error "V7 model parity prohibits -ffast-math and -ffinite-math-only"
 #endif
 _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,
                "model requires IEEE754 binary32");
