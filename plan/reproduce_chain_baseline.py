@@ -63,10 +63,13 @@ def reproduce(ref_dir: pathlib.Path, report_template: str, variant: str,
     for suite in suites:
         report_path = pathlib.Path(report_template.format(suite=suite))
         report = json.loads(report_path.read_text(encoding="utf-8"))
-        events = ca.select_events(report, variant=variant)
+        node = report
+        if variant not in node and suite in node and isinstance(node[suite], dict):
+            node = node[suite]
+        events = ca.select_events(node, variant=variant)
         spans = span_data[suite]["slots"]
         actual = iford_style_counts(events, spans)
-        declared = list(report[variant]["metrics"][:4]) if variant in report else None
+        declared = list(node[variant]["metrics"][:4]) if variant in node else None
         expected = {
             "hits_1": declared[0] if declared else None,
             "hits_2": declared[1] if declared else None,
