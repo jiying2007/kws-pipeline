@@ -84,7 +84,18 @@ python3 eval/iteration_report.py compare \
   --candidate-detections build/baseline-57-candidate/detections.jsonl \
   --out build/baseline-57-candidate/compare.json
 
-# 12) 自测（30 项）
+# 12) 首份 FRR@FAR 曲线（给定冻结 logits 时给事件附一级置信度）
+python3 plan/reproduce_chain_baseline.py \
+  --ref-dir build/iford-gate49 \
+  --report-template "build/iford-gate56/chain-{suite}-calibrated.json" \
+  --variant old_cal --logits-template "build/iford-gate56/{variant}-{suite}.npz" \
+  --logits-variant old --out-dir build/baseline-56-conf --target-far 0.10
+python3 eval/iteration_report.py curve \
+  --references build/baseline-56-conf/references.jsonl \
+  --detections build/baseline-56-conf/detections.jsonl \
+  --target-far 0.10 --out build/baseline-56-conf/curve.json
+
+# 13) 自测（31 项）
 python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter \
   tests.test_build_manifest tests.test_iford_chain_adapter
 ```
@@ -130,3 +141,4 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 - 限制：回放无逐事件置信度 → 单一工作点、无阈值曲线；无词尾真实时标 → 延迟不可评；开发集多次复用 → 不得作为放行证据
 - 44B：`build/iford-gate44b` 有程序，`build/iford-gate44/*.json` 只有阈值组合聚合表，无逐项事件；需重跑研究流程保存逐项结果后才能进 harness
 - 数据：qwen3 中文 TTS 42 条（kw1 9 / kw2 11 / 易混 22）在 41 上过 `build_manifest.py` 全部通过（pcm 哈希与发布清单逐条一致）；按旧发布划分建 3 split 时 5 名说话人跨 split，被 `manifest_check` 拦截，详见 `plan/data-inventory-20261217.md`
+- 首份 FRR@FAR 曲线：用 `build/iford-gate56/old-{suite}.npz` 双帧一级 softmax 给出事件置信度，265 个阈值点；FAR ≤0.10/h 时 worst-keyword FRR 87%（负例曝光仅 0.173 h，即使 0 误触上界仍 17.3/h）；FAR ≤10/h → 81%，≤50/h → 58.6%，≤100/h → 44%。结果在 `build/baseline-56-conf/curve.json`
