@@ -20,14 +20,16 @@
 - [x] 数据清单隔离检查（说话人 / 声源 / 房间 跨 split；PCM 重复）
 - [x] 机器可读门禁 `plan/gates.json`（FRR ≤5%、FAR ≤0.10/h、上界 ≤0.13/h、P95 ≤500ms、P99 ≤40ms、CPU ≤4%）
 - [x] 实验记录模板 + 校验
-- [x] IFORD 回放报告 → harness JSONL 适配器（`eval/iford_report_adapter.py`）
+- [x] IFORD 回放报告 → harness JSONL 适配器（`eval/iford_report_adapter.py`、`eval/iford_chain_adapter.py`）
 - [x] 基线冻结清单 `plan/baseline-freeze.json`（44B / 56 / acoustic28 身份）
 - [x] 数据采集协议 `plan/data-collection-protocol.md` + 记录表
 - [x] 清单构建器 `plan/build_manifest.py`（算 SHA256 / 时长 → 生成 manifest → 过隔离检查）
 - [x] 归档标签推送 `archive/v7-r1-20261217`
 - [x] aiot22 远程验证：分支检出 `e1dd43bc`、Python 测试 24 项通过、CMake 构建 + ctest 7/7 通过
-- [ ] 44B / 56 基线在同一 harness 上复现（aiot22 无 `build/iford-*` 与回放报告，需在 IFORD 实验机执行）
-- [ ] 73 → ≤10 条 workflow（单独 PR；测试大量引用 workflow 文件，需同步改测试）
+- [x] 56 基线在 192.168.1.41 上用统一 harness 复现：7 组流 / 537 区间，逐项 IFORD 指标交叉核对通过
+- [x] 57 候选配对比较跑通：`candidate57` = REJECT、`old57` = NON_INFERIOR（与原人工判定一致）
+- [ ] 44B 逐条回放（41 上只有 `build/iford-gate44/*.json` 聚合表与程序哈希，无逐项事件；需在研究环境重跑）
+- [ ] 73 → ≤10 条 workflow（单独 PR；27 个测试文件含 63 处引用，需同步改测试）
 
 ## 工具用法
 
@@ -68,10 +70,23 @@ python3 plan/reproduce_baseline.py --report iford-report.json --mode continuous 
 python3 plan/build_manifest.py --metadata data/collection/metadata.jsonl \
   --root data/collection --out data/manifest.jsonl --check-out data/manifest-check.json
 
-# 10) 自测
-python3 tests/test_iteration_harness.py -v
-python3 tests/test_iford_report_adapter.py -v
-python3 tests/test_build_manifest.py -v
+# 10) 汇总 IFORD gate49 冻结区间表 → spans JSON（需要 numpy）
+python3 plan/extract_iford_spans.py --ref-dir build/iford-gate49 --out-dir build/baseline-56/spans
+
+# 11) 复现 gate56 old_cal / gate57 候选（逐项指标与报告交叉核对）
+python3 plan/reproduce_chain_baseline.py \
+  --ref-dir build/iford-gate49 \
+  --report-template "build/iford-gate56/chain-{suite}-calibrated.json" \
+  --variant old_cal --out-dir build/baseline-56 --target-far 0.10
+python3 eval/iteration_report.py compare \
+  --references build/baseline-56/references.jsonl \
+  --baseline-detections build/baseline-56/detections.jsonl \
+  --candidate-detections build/baseline-57-candidate/detections.jsonl \
+  --out build/baseline-57-candidate/compare.json
+
+# 12) 自测（29 项）
+python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter \
+  tests.test_build_manifest tests.test_iford_chain_adapter
 ```
 
 ## 数据格式
@@ -91,9 +106,9 @@ python3 tests/test_build_manifest.py -v
 
 ## 下一步（W2）
 
-1. 把 44B / 56 的逐条回放结果转成 `detections.jsonl`，跑 `score` + `curve`，得到第一份基线 FRR@FAR 曲线与连续流 FA/h。
+1. 56 已完成：见下方 41 记录；44B 只有聚合表，需重跑 `iford_pair44` 并保存逐项事件后才能进同一 harness。
 2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`（用 `plan/build_manifest.py`）。
-3. 启动合成正例扩量（多 TTS、多声线）与真人采集。
+3. 启动合成正例扩量（多 TTS、多声线）与真人采集；用独立样本做真正的固定 FAR 曲线，不用开发集回放替代。
 
 ## 远程执行记录（aiot22，2026-12-17）
 
@@ -102,3 +117,14 @@ python3 tests/test_build_manifest.py -v
 - `build_manifest.py` 在 aiot22 上以 `scratch/kws-smoke-6/dataset-line/ds-v1` 烟测集跑通：跨 split 重复 PCM 被拦截（exit 1），同 split 通过（exit 0）；该烟测集 15 个 wav 全部字节相同（静音占位），只能当格式夹具
 - 环境：Python 3.10.12、20 核、31 GB 内存、ffmpeg 可用；无 torch / numpy / TTS
 - 阻塞：`/work/aiot03`、`/home/aiot03` 下无 `build/iford-*`、无 `*iford*.json` 回放报告；IFORD 基线复现需在产生这些制品的实验机上执行
+
+## 远程执行记录（192.168.1.41，2026-12-17）
+
+- 制品位置：`/vsdata/leiwenjun/work/audio_process/kws-pipeline`；工作分支检出到 `kws-pipeline-plan` worktree（`732defb0` → `196122cf`），29 项 Python 测试通过
+- 身份核对：`build/iford-gate44b/prog_pcr02` SHA256 = `79488e90...`（与冻结清单一致）；`build/iford-gate56/old-cal/prog_pcr02` SHA256 = `09d0a691...`（已回填清单）
+- 区间表：`build/iford-gate49/{suite}-0.npz["info"]["spans"]`，7 组共 537 区间；56 回放 `build/iford-gate56/chain-{suite}-calibrated.json["old_cal"]`，57 回放 `build/iford-gate57/full.json`
+- 56 基线（harness，逐项 IFORD 指标 7/7 组交叉核对通过）：正例 257，命中 219，FRR 14.8%（上界 18.8%）；你好小窝 89/100（FRR 11.0%），小窝小窝 130/157（FRR 17.2%，worst）；负例 624 s 内 43 次误触，折算 248 次/h（仅开发集压缩回放，不能当现场误触率）
+- 切片：repeat 42/57、clean 24/24、overlap 16/24、transfer 23/24、mixed 114/128；误触 speech 19、mixed 17、transfer 6、background 1。harness 命中比 IFORD 严格口径每词多 1 次（含额外事件的正例仍计 1 次命中），交叉核对按 IFORD 严格口径执行
+- 57 配对比较：56 → `candidate57` 的 worst-keyword FRR 差 +0.64pp，95% CI [0, +2.07pp] > +1pp 门 → **REJECT**；56 → `old57` 差 0、CI [0,0] → **NON_INFERIOR**。与原第 57 轮人工判定一致
+- 限制：回放无逐事件置信度 → 单一工作点、无阈值曲线；无词尾真实时标 → 延迟不可评；开发集多次复用 → 不得作为放行证据
+- 44B：`build/iford-gate44b` 有程序，`build/iford-gate44/*.json` 只有阈值组合聚合表，无逐项事件；需重跑研究流程保存逐项结果后才能进 harness

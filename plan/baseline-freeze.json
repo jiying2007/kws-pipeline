@@ -28,11 +28,24 @@
     },
     "56_old_cal": {
       "role": "offline_reference_2026-12-16",
-      "program_sha256": null,
+      "program_sha256": "09d0a691a6ddd5d13626d4463f0da8116aff56633891bf27ab0e5fc75126de34",
       "build_id": "db29e1680a0a01438b17df0e156f5cc603d33920",
-      "note": "program sha256 not recorded in BOARD-56.md; fill from build/iford-gate56/identity.txt",
+      "note": "program sha256 measured on 192.168.1.41 from build/iford-gate56/old-cal/prog_pcr02",
       "source": "integration/iford/BOARD-56.md"
     }
+  },
+  "eval_artifacts": {
+    "host": "192.168.1.41",
+    "root": "/vsdata/leiwenjun/work/audio_process/kws-pipeline",
+    "slot_tables": "build/iford-gate49/{suite}-0.npz -> info.spans",
+    "gate56_replay": "build/iford-gate56/chain-{suite}-calibrated.json [old_cal]",
+    "gate57_replay": "build/iford-gate57/full.json [{suite}][old56|candidate57]",
+    "gate44b": "build/iford-gate44b/prog_pcr02 (sha256 79488e90...); only aggregate tables in build/iford-gate44/*.json - no per-slot replay",
+    "reproductions": [
+      "build/baseline-56/baseline-reproduction.json",
+      "build/baseline-57-candidate/baseline-reproduction.json",
+      "build/baseline-57-old/baseline-reproduction.json"
+    ]
   },
   "eval_sets": {
     "dev_syn": null,
