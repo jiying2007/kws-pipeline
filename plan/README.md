@@ -23,9 +23,11 @@
 - [x] IFORD 回放报告 → harness JSONL 适配器（`eval/iford_report_adapter.py`）
 - [x] 基线冻结清单 `plan/baseline-freeze.json`（44B / 56 / acoustic28 身份）
 - [x] 数据采集协议 `plan/data-collection-protocol.md` + 记录表
+- [x] 清单构建器 `plan/build_manifest.py`（算 SHA256 / 时长 → 生成 manifest → 过隔离检查）
 - [x] 归档标签推送 `archive/v7-r1-20261217`
-- [ ] 44B / 56 基线在同一 harness 上复现（需要 build/iford-* 与 PCM）
-- [ ] 73 → ≤10 条 workflow（单独 PR）
+- [x] aiot22 远程验证：分支检出 `e1dd43bc`、Python 测试 24 项通过、CMake 构建 + ctest 7/7 通过
+- [ ] 44B / 56 基线在同一 harness 上复现（aiot22 无 `build/iford-*` 与回放报告，需在 IFORD 实验机执行）
+- [ ] 73 → ≤10 条 workflow（单独 PR；测试大量引用 workflow 文件，需同步改测试）
 
 ## 工具用法
 
@@ -62,9 +64,14 @@ python3 eval/iford_report_adapter.py --report iford-report.json --mode continuou
 # 8) 一键基线复现（报告 → summary + FRR@FAR 曲线）
 python3 plan/reproduce_baseline.py --report iford-report.json --mode continuous --out-dir build/baseline --target-far 0.10
 
-# 9) 自测
+# 9) 采集元数据 → manifest（自动算 pcm_sha256 / duration_s 并跑隔离检查）
+python3 plan/build_manifest.py --metadata data/collection/metadata.jsonl \
+  --root data/collection --out data/manifest.jsonl --check-out data/manifest-check.json
+
+# 10) 自测
 python3 tests/test_iteration_harness.py -v
 python3 tests/test_iford_report_adapter.py -v
+python3 tests/test_build_manifest.py -v
 ```
 
 ## 数据格式
@@ -85,5 +92,12 @@ python3 tests/test_iford_report_adapter.py -v
 ## 下一步（W2）
 
 1. 把 44B / 56 的逐条回放结果转成 `detections.jsonl`，跑 `score` + `curve`，得到第一份基线 FRR@FAR 曲线与连续流 FA/h。
-2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`。
+2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`（用 `plan/build_manifest.py`）。
 3. 启动合成正例扩量（多 TTS、多声线）与真人采集。
+
+## 远程执行记录（aiot22，2026-12-18）
+
+- 工作区 `/work/aiot03/workbuddy/workspaces/kws-pipeline`：原为 `main`@`bb3843a`（领先 56 / 落后 618），已切到 `plan/iteration-foundation-20261217`@`e1dd43bc`，工作树干净
+- 验证：Python 测试 24 项通过；`cmake --build build -j16` 成功，`ctest --test-dir build` 7/7 通过
+- 环境：Python 3.10.12、20 核、31 GB 内存、ffmpeg 可用；无 torch / numpy / TTS
+- 阻塞：`/work/aiot03`、`/home/aiot03` 下无 `build/iford-*`、无 `*iford*.json` 回放报告；IFORD 基线复现需在产生这些制品的实验机上执行
