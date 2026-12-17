@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 93375,
-      "sha256": "3597a85e31c76bb4dda9b673bbbe5fb977e16b979d19a03772e894f6d472e2a1",
-      "git_blob_sha1": "60c72fbf81bc86b482fd85397da1120394aeb96d"
+      "bytes": 93484,
+      "sha256": "cc7afb606b5ee95cd6fbcea01bb0da228194fbc9e61820581fdee03c093ac4be",
+      "git_blob_sha1": "465bcaf3194d41e7d6cde1a350eda28b45c23f63"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55689,6 +55689,35 @@
         }
       ],
       "execution_authority": "Only host tests are moved. No additional dependency downloads, device access or product qualification."
+    },
+    {
+      "id": "iford-research-host-tests-20261217",
+      "date": "2026-12-17",
+      "base_commit": "87706dd9a501c34403831577aae1c727edff82a3",
+      "previous_manifest_sha256": "49ebf02c4dec8531dbe09c98fd043261b44fb42dfa196edc3155e5808e392202",
+      "workflow_source_changed": true,
+      "scope": "Discover the new IFORD research tests in the existing hosted-build acoustic environment.",
+      "rationale": "Register the active CI identity for the added unittest discovery command while retaining archived workflow identities and all required checks.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93375,
+            "sha256": "3597a85e31c76bb4dda9b673bbbe5fb977e16b979d19a03772e894f6d472e2a1",
+            "git_blob_sha1": "60c72fbf81bc86b482fd85397da1120394aeb96d"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93484,
+            "sha256": "cc7afb606b5ee95cd6fbcea01bb0da228194fbc9e61820581fdee03c093ac4be",
+            "git_blob_sha1": "465bcaf3194d41e7d6cde1a350eda28b45c23f63"
+          }
+        }
+      ],
+      "execution_authority": "Existing hosted test environment only. Tests with optional dependencies retain their skip guards. This change grants no device or publication authority."
     }
   ],
   "current_added_active_workflows": [
