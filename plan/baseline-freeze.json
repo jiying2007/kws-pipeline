@@ -1,0 +1,46 @@
+{
+  "schema": "kws-baseline-freeze-v1",
+  "date": "2026-12-17",
+  "source_commit": "58d45a8aabdbecbbbd332f69826d1c960aa074e9",
+  "lines": {
+    "english_v7_r1_b": {
+      "status": "archived",
+      "tag": "archive/v7-r1-20261217",
+      "note": "English V7 / R1 / B series frozen; no further investment"
+    },
+    "iford_pcr02": {
+      "status": "active_mainline",
+      "goal": "Chinese two-word KWS on PCR02 (dual-core Cortex-A32 + IFORD NPU)"
+    }
+  },
+  "iford_baselines": {
+    "acoustic28": {
+      "role": "reference_baseline",
+      "program_sha256": "b7815d192bb2954eebbab9aae691bc3787c1bd49c44e27b8616c16d7cabc1b88",
+      "source": "integration/iford/BENCHMARK-31.md; integration/iford/FSMN-CASCADE.md"
+    },
+    "44b": {
+      "role": "deployed_research_machine_A_2026-12-16",
+      "program_sha256": "79488e90926b086e624268167be627695492a4606a4bab7e7ed0a06fee4144b6",
+      "build_id": "f70cb34b4a28101ee9230e374afe86611691b336",
+      "image_sha256": "03c5f1833348d027c823dd5543cdc641706d1f751c15ff9e54195c42cafadba0",
+      "source": "integration/iford/LIVE-44.md; integration/iford/BOARD-44B.md"
+    },
+    "56_old_cal": {
+      "role": "offline_reference_2026-12-16",
+      "program_sha256": null,
+      "build_id": "db29e1680a0a01438b17df0e156f5cc603d33920",
+      "note": "program sha256 not recorded in BOARD-56.md; fill from build/iford-gate56/identity.txt",
+      "source": "integration/iford/BOARD-56.md"
+    }
+  },
+  "eval_sets": {
+    "dev_syn": null,
+    "dev_real": null,
+    "sealed": null
+  },
+  "gates": "plan/gates.json",
+  "harness": "eval/iteration_report.py",
+  "manifest_check": "eval/manifest_check.py",
+  "adapter": "eval/iford_report_adapter.py"
+}

@@ -8,8 +8,8 @@
 | 阶段 | 周 | 状态 | 产物 |
 |---|---|---|---|
 | 0 冻结止损 | W1 | 进行中 | 归档标签 `archive/v7-r1-20261217`；44B/56 基线冻结清单（待补 SHA） |
-| 1 评测基建 | W1–W2 | **已交付工具** | `eval/iteration_report.py`、`eval/manifest_check.py`、`plan/gates.json`、`plan/experiment-template.json`、`tests/test_iteration_harness.py` |
-| 2 数据基建 | W2–W5 | 待启动 | 合成正例 ≥10k/词；真人 ≥2k/词；负例 ≥1000h；manifest 过 `manifest_check` |
+| 1 评测基建 | W1–W2 | **已交付工具** | `eval/iteration_report.py`、`eval/manifest_check.py`、`eval/iford_report_adapter.py`、`plan/gates.json`、`plan/experiment-template.json`、`plan/baseline-freeze.json`、测试 2 个文件 |
+| 2 数据基建 | W2–W5 | **协议已交付** | `plan/data-collection-protocol.md`、`plan/collection-sheet.csv`；待采集：合成正例 ≥10k/词；真人 ≥2k/词；负例 ≥1000h |
 | 3 模型三路线 | W3–W9 | 待启动 | A 现有 64ch 对齐训练 / B 蒸馏 sherpa / C 两阶段关键词偏置 |
 | 4 实时性板端 | W6–W11 | 待启动 | P99 ≤40ms、CPU ≤4%、24h soak |
 | 5 盲测放行 | W11–W12 | 待启动 | 冻结 + SEALED 一次 + 3 台 DUT |
@@ -20,7 +20,10 @@
 - [x] 数据清单隔离检查（说话人 / 声源 / 房间 跨 split；PCM 重复）
 - [x] 机器可读门禁 `plan/gates.json`（FRR ≤5%、FAR ≤0.10/h、上界 ≤0.13/h、P95 ≤500ms、P99 ≤40ms、CPU ≤4%）
 - [x] 实验记录模板 + 校验
-- [ ] 归档标签推送
+- [x] IFORD 回放报告 → harness JSONL 适配器（`eval/iford_report_adapter.py`）
+- [x] 基线冻结清单 `plan/baseline-freeze.json`（44B / 56 / acoustic28 身份）
+- [x] 数据采集协议 `plan/data-collection-protocol.md` + 记录表
+- [x] 归档标签推送 `archive/v7-r1-20261217`
 - [ ] 44B / 56 基线在同一 harness 上复现（需要 build/iford-* 与 PCM）
 - [ ] 73 → ≤10 条 workflow（单独 PR）
 
@@ -53,8 +56,12 @@ python3 eval/iteration_report.py validate-record --record record.json
 # 6) 数据清单隔离检查
 python3 eval/manifest_check.py --manifest manifest.jsonl --out manifest-check.json
 
-# 7) 自测
+# 7) IFORD 回放报告转 harness 输入（continuous / reset / quarter_gain ...）
+python3 eval/iford_report_adapter.py --report iford-report.json --mode continuous --out-dir out/
+
+# 8) 自测
 python3 tests/test_iteration_harness.py -v
+python3 tests/test_iford_report_adapter.py -v
 ```
 
 ## 数据格式
