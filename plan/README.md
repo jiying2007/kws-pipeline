@@ -84,7 +84,7 @@ python3 eval/iteration_report.py compare \
   --candidate-detections build/baseline-57-candidate/detections.jsonl \
   --out build/baseline-57-candidate/compare.json
 
-# 12) 自测（29 项）
+# 12) 自测（30 项）
 python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter \
   tests.test_build_manifest tests.test_iford_chain_adapter
 ```
@@ -94,7 +94,8 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 - references：`{"recording","duration_s","expected":[{"keyword_id","start_s","end_s"}],"speaker_id","scenario","distance_m"}`
   （与 `eval/score_events.py` 一致；`speaker_id` / `scenario` / `distance_m` 用于切片与聚类 bootstrap）
 - detections：`{"recording","keyword_id","time_s","confidence"}`
-- manifest：`{"id","split":"train|dev|sealed","pcm_sha256","speaker_id","source_id","room_id","engine"}`
+- manifest：`{"id","split":"train|dev|sealed","pcm_sha256","file_sha256","speaker_id","source_id","room_id","engine"}`；`pcm_sha256` = WAV `data` 块 raw PCM 哈希，`file_sha256` = 容器字节哈希
+- 数据现状与缺口见 `plan/data-inventory-20261217.md`（41 上 42 条中文 TTS 种子已验清单；旧划分有 5 名说话人跨 split，不可直接复用）
 
 ## 判胜规则（替代旧"逐条件零退化"门）
 
@@ -128,3 +129,4 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 - 57 配对比较：56 → `candidate57` 的 worst-keyword FRR 差 +0.64pp，95% CI [0, +2.07pp] > +1pp 门 → **REJECT**；56 → `old57` 差 0、CI [0,0] → **NON_INFERIOR**。与原第 57 轮人工判定一致
 - 限制：回放无逐事件置信度 → 单一工作点、无阈值曲线；无词尾真实时标 → 延迟不可评；开发集多次复用 → 不得作为放行证据
 - 44B：`build/iford-gate44b` 有程序，`build/iford-gate44/*.json` 只有阈值组合聚合表，无逐项事件；需重跑研究流程保存逐项结果后才能进 harness
+- 数据：qwen3 中文 TTS 42 条（kw1 9 / kw2 11 / 易混 22）在 41 上过 `build_manifest.py` 全部通过（pcm 哈希与发布清单逐条一致）；按旧发布划分建 3 split 时 5 名说话人跨 split，被 `manifest_check` 拦截，详见 `plan/data-inventory-20261217.md`
