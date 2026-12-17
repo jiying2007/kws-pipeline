@@ -91,6 +91,21 @@ python3 research/english_kws_v7/g5_scored_native_replay.py assemble --help
 python3 research/english_kws_v7/v7_device_binding_scored.py --help
 ```
 
+### 后续实验的运行环境绑定
+
+新实验可在单独封存的 CAL 和 LOCKED 设计中冻结完全相同的
+`runtime_scope` 对象。其 `schema` 为
+`english-kws-v7-g5-runtime-scope-v1`，字段为 `runner_sha256`、
+`frontend_sha256`、`firmware_sha256` 和以 `MERO`、`VOSEN` 为键的
+`model_manifest_sha256`。原始请求及归档索引使用
+`english-kws-v7-native-g5-input-v3`。执行时校验 runner 与模型清单的原始
+文件。v3 在私有临时目录中复制并校验原生可执行文件，再运行该副本，避免
+在校验后从原路径加载其他内容。它不固定系统动态库，也不支持依赖
+`$ORIGIN` 相对位置的外部运行组件。回读时要求每个请求、归档和 CAL 锁与
+设计同一元组。已有 v2 归档仍可
+按原范围回读，不追溯变更旧结果。前端、固件值是冻结声明，不是对实际烧录
+状态的认证；源数据资格、晋升与 SSC305 实机验收条件不变。
+
 CMake增加新的dump目标，并把新API安装到同一SDK。无CMake环境可用已有
 GCC工具链编译；测试通过标准库unittest自动构建C11共享库和runner：
 
