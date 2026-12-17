@@ -164,6 +164,15 @@ def native_completed(output, temporary, journal, logits, callbacks):
     return identities
 
 
+def started_evidence(request, request_sha, candidate, model, binding_sha):
+    return dict(schema=request["schema"], input_sha256=request_sha, candidate=candidate,
+                pack_sha256=model["pack_sha256"], pcm_sha256=request["pcm_sha256"],
+                runner_sha256=request["runner_sha256"], binding_sha256=binding_sha,
+                frontend_sha256=request["frontend_sha256"], firmware_sha256=request["firmware_sha256"],
+                model_manifest_sha256=request["model_manifest_sha256"],
+                **{field: model[field] for field in binding.PROVENANCE_FIELDS})
+
+
 def run(request, request_sha, plan, candidate, pack, manifest, runner, source, output, raw_request=None):
     if raw_request is None:
         raw_request = json.dumps(request, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
@@ -195,11 +204,7 @@ def run(request, request_sha, plan, candidate, pack, manifest, runner, source, o
     samples = request["samples"]
     metrics.require(metrics.exact_int(samples, legacy.FRAME_SAMPLES), "no complete native frame")
     output.mkdir(parents=True, exist_ok=False)
-    journal = dict(schema=request["schema"], input_sha256=request_sha, candidate=candidate, pack_sha256=model["pack_sha256"],
-                   pcm_sha256=request["pcm_sha256"], runner_sha256=request["runner_sha256"],
-                   binding_sha256=hashlib.sha256(record).hexdigest(), frontend_sha256=request["frontend_sha256"],
-                   firmware_sha256=request["firmware_sha256"], model_manifest_sha256=request["model_manifest_sha256"],
-                   **{field: model[field] for field in binding.PROVENANCE_FIELDS})
+    journal = started_evidence(request, request_sha, candidate, model, hashlib.sha256(record).hexdigest())
     with tempfile.TemporaryDirectory(dir=output) as folder:
         temporary = Path(folder)
         executable = (snapshot_runner(runner, temporary / "checked-runner", request["runner_sha256"])
@@ -239,6 +244,96 @@ def run(request, request_sha, plan, candidate, pack, manifest, runner, source, o
                 json.dump(result, target, sort_keys=True, separators=(",", ":"), allow_nan=False)
                 target.write("\n")
     return result
+
+
+def verify_pending(root, design, design_file_sha, request_sha, checkpoint_sha):
+    """Diagnostic only. Never execute native code or write an authoritative return."""
+    root = root.resolve(strict=True)
+    metrics.require(root.is_dir() and not os.path.lexists(root / "returned.json"), "evidence is not pending")
+    plan = metrics.read_pinned(design, design_file_sha)
+    metrics.require(isinstance(plan, dict), "pending design must be a JSON object")
+    scope = metrics.runtime_scope(plan)
+    metrics.require(scope is not None, "pending verification requires scoped v3")
+    with tempfile.TemporaryDirectory() as folder:
+        scratch = Path(folder)
+
+        def snapshot(name, pin, size=None):
+            metrics.require(metrics.hash_id(pin), f"invalid independent hash for {name}")
+            path = scratch / name
+            fd = os.open(root / name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+            with os.fdopen(fd, "rb") as source:
+                info = os.fstat(source.fileno())
+                metrics.require(stat.S_ISREG(info.st_mode) and (size is None or
+                                metrics.exact_int(size) and info.st_size == size),
+                                f"invalid size or nonregular pending artifact: {name}")
+                with path.open("xb") as target:
+                    shutil.copyfileobj(source, target)
+            metrics.require((size is None or path.stat().st_size == size) and file_sha(path) == pin,
+                            f"pending artifact digest differs: {name}")
+            return path
+
+        checkpoint = json.loads(snapshot("native-completed.json", checkpoint_sha).read_bytes())
+        metrics.require(isinstance(checkpoint, dict) and
+                        set(checkpoint) == {"schema", "state", "native_exit_status", "original_start", "outputs"}
+                        and checkpoint["schema"] == NATIVE_COMPLETED_SCHEMA
+                        and checkpoint["state"] == "pending_validation"
+                        and type(checkpoint["native_exit_status"]) is int and checkpoint["native_exit_status"] == 0,
+                        "not a completed scoped native checkpoint")
+        request = json.loads(snapshot("request.json", request_sha).read_bytes())
+        metrics.require(isinstance(request, dict), "pending request must be a JSON object")
+        start = checkpoint["original_start"]
+        metrics.require(isinstance(start, dict), "pending original start must be a JSON object")
+        timeout = request.get("timeout_seconds")
+        metrics.require(type(timeout) is int and 1 <= timeout <= 86400,
+                        "register a bounded native replay timeout")
+        metrics.require(request.get("format") in ("wav", "s16le-16k-mono"),
+                        "supply mono 16 kHz signed int16 PCM")
+        candidate = start["candidate"]
+        metrics.require(candidate in binding.CANDIDATES, "wrong pending candidate")
+        verify_runtime_scope(plan, request, candidate)
+        legacy.verify_trial(request, plan, candidate)
+        if request["stage"] == "locked":
+            metrics.require(request["calibration_lock"].get("runtime_scope") == scope,
+                            "G5 runtime scope changed after calibration")
+        manifest = snapshot("model-manifest.json", request["model_manifest_sha256"])
+        model = json.loads(manifest.read_bytes())
+        metrics.require(isinstance(model, dict), "pending model manifest must be a JSON object")
+        binding.validate_manifest(model)
+        metrics.require(model["candidate"] == candidate and model["pack_sha256"] == request["pack_sha256"]
+                        and model["candidate_manifest_sha256"] == request["source_candidate_manifest_sha256"]
+                        and metrics.hash_id(request["pcm_sha256"]) and
+                        metrics.exact_int(request["samples"], legacy.FRAME_SAMPLES),
+                        "pending model, PCM declaration or request identity differs")
+        points = frozen_points(request, model, candidate)
+        record = expected_record(candidate, points[0], model["pack_sha256"],
+                                 request["frontend_sha256"], request["firmware_sha256"])
+        record_sha = hashlib.sha256(record).hexdigest()
+        snapshot("scored-working-point.binding", record_sha, len(record))
+        expected = started_evidence(request, request_sha, candidate, model, record_sha)
+        metrics.require(start == expected, "pending checkpoint start identity differs")
+        started = (json.dumps(expected, sort_keys=True) + "\n").encode()
+        snapshot("started.json", hashlib.sha256(started).hexdigest(), len(started))
+
+        names = ("native-logits.f32", "native-scored-events.tsv")
+        metrics.require(isinstance(checkpoint["outputs"], dict) and set(checkpoint["outputs"]) == set(names),
+                        "pending checkpoint outputs missing or changed")
+        files = []
+        for name in names:
+            identity = checkpoint["outputs"][name]
+            metrics.require(isinstance(identity, dict) and set(identity) == {"bytes", "sha256"}
+                            and metrics.exact_int(identity["bytes"]), "invalid pending artifact identity")
+            files.append(snapshot(name, identity["sha256"], identity["bytes"]))
+        logits, callbacks = files
+        events = inspect_frames(logits, points, request["samples"], binding.CANDIDATES[candidate][1])
+        check_callbacks(callbacks, events[0])
+        metrics.require(not os.path.lexists(root / "returned.json"), "evidence is no longer pending")
+        return dict(schema="english-kws-v7-pending-diagnostic-v1", state="verified_pending_only",
+                    candidate=candidate, stage=request["stage"], trial_id=request["trial_id"],
+                    design_file_sha256=design_file_sha, design_sha256=metrics.digest(plan),
+                    request_sha256=request_sha, checkpoint_sha256=checkpoint_sha,
+                    frames=logits.stat().st_size // legacy.LOGITS.size,
+                    point_event_counts=[len(seq) for seq in events], new_native_forwards=0,
+                    authoritative_return_written=False, promotion_allowed=False)
 
 
 def assemble(plan, audio, index, root, rate_review=None):
@@ -335,6 +430,19 @@ def journal_fields():
 
 
 def main():
+    if sys.argv[1:2] == ["verify-pending"]:
+        parser = argparse.ArgumentParser(description="Verify a pinned pending v3 trial without running native code.")
+        parser.add_argument("--bundle", type=Path, required=True)
+        parser.add_argument("--design", type=Path, required=True)
+        for name in ("design", "request", "checkpoint"):
+            parser.add_argument("--" + name + "-sha256", required=True)
+        a = parser.parse_args(sys.argv[2:])
+        try:
+            result = verify_pending(a.bundle, a.design, a.design_sha256, a.request_sha256, a.checkpoint_sha256)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            parser.exit(2, f"Pending verification refused: {exc}\n")
+        print(json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False))
+        return
     if sys.argv[1:2] == ["assemble"]:
         parser = argparse.ArgumentParser(description="Recompute scored G5 events from original native artifacts.")
         for name in ("design", "audio-outcomes", "index"):

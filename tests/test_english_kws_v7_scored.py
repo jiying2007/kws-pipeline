@@ -478,6 +478,140 @@ class NativeScored(unittest.TestCase):
             self.assertEqual(marker["outputs"]["native-logits.f32"]["bytes"], 49 * 16)
             self.assertFalse(final.exists())
 
+    def test_pending_cli_rebinds_original_artifacts_without_native_or_final_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack, audio, manifest, _, plan, request = self.replay_fixture(root)
+            runner = root / "one-time-runner"
+            runner.write_bytes(self.runner.read_bytes())
+            runner.chmod(0o700)
+            plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                         **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                         model_manifest_sha256={"VOSEN": request["model_manifest_sha256"],
+                                                                "MERO": sha(b"unused fixture manifest")})
+            request.update(schema=replay.SCOPED_SCHEMA, design_sha256=metrics.digest(plan))
+            output = root / "only-start-once"
+            with patch.object(replay, "inspect_frames", side_effect=ValueError("pause after native")):
+                with self.assertRaisesRegex(ValueError, "pause after native"):
+                    replay.run(request, metrics.digest(request), plan, "VOSEN", pack, manifest,
+                               runner, audio, output)
+            # The offline verifier cannot use these: the original native
+            # executable, pack, and PCM are no longer available.
+            for transient in (runner, pack, audio):
+                transient.unlink()
+            preserved = {p.name: p.read_bytes() for p in output.iterdir()}
+            design = root / "frozen-design.json"
+            design.write_text(json.dumps(plan, indent=2) + "\n")
+            design_bytes = design.read_bytes()
+            command = [sys.executable, "-I", "-S", "-B", str(Path(replay.__file__)),
+                       "verify-pending", "--bundle", str(output), "--design", str(design)]
+            pins = [sha(design.read_bytes()), sha(preserved["request.json"]),
+                    sha(preserved["native-completed.json"])]
+
+            def verify(p=tuple(pins)):
+                args = [a for label, digest in zip(("design", "request", "checkpoint"), p)
+                        for a in ("--" + label + "-sha256", digest)]
+                return subprocess.run(command + args, capture_output=True, text=True, timeout=30)
+
+            success = verify()
+            self.assertEqual(success.returncode, 0, success.stderr)
+            doc = json.loads(success.stdout)
+            self.assertEqual((doc["state"], doc["frames"], doc["new_native_forwards"]),
+                             ("verified_pending_only", 49, 0))
+            self.assertFalse(doc["authoritative_return_written"])
+            self.assertFalse(doc["promotion_allowed"])
+            self.assertEqual(len(doc["point_event_counts"]), len(request["parameters"]))
+            self.assertEqual(doc["design_file_sha256"], pins[0])
+            self.assertEqual(doc["design_sha256"], metrics.digest(plan))
+            self.assertNotEqual(doc["design_file_sha256"], doc["design_sha256"])
+            self.assertEqual({p.name: p.read_bytes() for p in output.iterdir()}, preserved)
+
+            def reject(p, message):
+                result = verify(p)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(message, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
+            request_path = output / "request.json"
+            marker_path = output / "native-completed.json"
+            manifest_path = output / "model-manifest.json"
+            design.write_bytes(b"[]")
+            reject([sha(b"[]"), *pins[1:]], "pending design must be a JSON object")
+            design.write_bytes(design_bytes)
+            request_path.write_bytes(b"[]")
+            reject([pins[0], sha(b"[]"), pins[2]], "pending request must be a JSON object")
+            request_path.write_bytes(preserved[request_path.name])
+            wrong_start = json.loads(preserved[marker_path.name])
+            wrong_start["original_start"] = []
+            marker_path.write_text(json.dumps(wrong_start))
+            reject(pins[:2] + [sha(marker_path.read_bytes())], "pending original start must be a JSON object")
+            marker_path.write_bytes(preserved[marker_path.name])
+
+            for field, values, message in (("timeout_seconds", (0, True, 86401, "15"), "bounded native replay timeout"),
+                                           ("format", ("mp3", ["wav"]), "mono 16 kHz signed int16 PCM")):
+                for value in values:
+                    invalid = dict(request, **{field: value})
+                    request_path.write_text(json.dumps(invalid))
+                    reject([pins[0], sha(request_path.read_bytes()), pins[2]], message)
+            request_path.write_bytes(preserved[request_path.name])
+
+            bad_plan = copy.deepcopy(plan)
+            bad_plan["runtime_scope"]["model_manifest_sha256"]["VOSEN"] = sha(b"[]")
+            bad_request = dict(request, design_sha256=metrics.digest(bad_plan), model_manifest_sha256=sha(b"[]"))
+            design.write_text(json.dumps(bad_plan))
+            request_path.write_text(json.dumps(bad_request))
+            manifest_path.write_bytes(b"[]")
+            reject([sha(design.read_bytes()), sha(request_path.read_bytes()), pins[2]],
+                   "pending model manifest must be a JSON object")
+            design.write_bytes(design_bytes)
+            request_path.write_bytes(preserved[request_path.name])
+            manifest_path.write_bytes(preserved[manifest_path.name])
+
+            for i in range(len(pins)):
+                bad = list(pins)
+                bad[i] = sha(b"wrong independent hash")
+                failure = verify(bad)
+                self.assertEqual(failure.returncode, 2)
+                self.assertEqual(failure.stdout, "")
+
+            for name in ("native-logits.f32", "started.json", "model-manifest.json",
+                         "scored-working-point.binding"):
+                path = output / name
+                original = preserved[name]
+                path.write_bytes(bytes((original[0] ^ 1,)) + original[1:])
+                failure = verify()
+                self.assertEqual(failure.returncode, 2, failure.stdout)
+                self.assertIn(name, failure.stderr)
+                path.write_bytes(original)
+
+            event_name = "native-scored-events.tsv"
+            events = output / event_name
+            outside = root / "not-bundled.tsv"
+            outside.write_bytes(preserved[event_name])
+            events.unlink()
+            events.symlink_to(outside)
+            self.assertEqual(verify().returncode, 2)
+            events.unlink()
+            # Even when the modified callback bytes have a matching supplied
+            # checkpoint hash, independent replay must reject their content.
+            events.write_bytes(b"")
+            marker_path = output / "native-completed.json"
+            marker = json.loads(preserved[marker_path.name])
+            marker["outputs"][event_name] = dict(bytes=0, sha256=sha(b""))
+            marker_path.write_text(json.dumps(marker))
+            mismatch = verify(pins[:2] + [sha(marker_path.read_bytes())])
+            self.assertEqual(mismatch.returncode, 2)
+            self.assertIn("callback count differs", mismatch.stderr)
+            events.write_bytes(preserved[event_name])
+            marker_path.write_bytes(preserved[marker_path.name])
+
+            (output / "returned.json").write_text("already present")
+            self.assertIn("not pending", verify().stderr)
+            self.assertEqual((output / "returned.json").read_text(), "already present")
+            (output / "returned.json").unlink()
+            self.assertEqual({p.name: p.read_bytes() for p in output.iterdir()}, preserved)
+
     def check_assembly(self, scoped):
         # Only the transport factorial is reduced. The unchanged G5 statistical
         # tests exercise its full registered 192/1152 and 20/40h shapes.
