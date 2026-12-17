@@ -8,8 +8,10 @@
       --check-out data/manifest-check.json
 
 Input rows follow plan/data-collection-protocol.md. `path` is resolved
-relative to --root. The builder computes pcm_sha256 (and duration_s for
-.wav / 16 kHz mono s16le .pcm when absent), then runs eval/manifest_check.py.
+relative to --root. pcm_sha256 hashes the raw PCM payload (the WAVE `data`
+chunk, or the whole .pcm file); file_sha256 hashes the container bytes.
+duration_s is filled for .wav / 16 kHz mono s16le .pcm when absent.
+Then eval/manifest_check.py runs on the result.
 
 Exit 0 when every clip resolved and the isolation check passed, 1 otherwise.
 """
@@ -31,19 +33,12 @@ GROUP_HINTS = ("speaker_id", "source_id", "room_id")
 RAW_PCM_BYTES_PER_SECOND = 16000 * 2
 
 
-def sha256_file(path: pathlib.Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
-
-
-def wav_duration_s(data: bytes) -> float | None:
+def wav_info(data: bytes) -> tuple[bytes | None, float | None]:
+    """Return (raw PCM payload, duration) for a RIFF/WAVE file."""
     if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
-        return None
+        return None, None
     byte_rate = None
-    data_size = None
+    payload = None
     offset = 12
     while offset + 8 <= len(data):
         chunk_id = data[offset:offset + 4]
@@ -52,12 +47,17 @@ def wav_duration_s(data: bytes) -> float | None:
         if chunk_id == b"fmt " and chunk_size >= 12 and body + 12 <= len(data):
             byte_rate = struct.unpack_from("<I", data, body + 8)[0]
         elif chunk_id == b"data":
-            data_size = min(chunk_size, max(len(data) - body, 0))
+            count = min(chunk_size, max(len(data) - body, 0))
+            payload = data[body:body + count]
             break
         offset = body + chunk_size + (chunk_size & 1)
-    if not byte_rate or data_size is None:
-        return None
-    return data_size / byte_rate
+    if payload is None or not byte_rate:
+        return payload, None
+    return payload, len(payload) / byte_rate
+
+
+def wav_duration_s(data: bytes) -> float | None:
+    return wav_info(data)[1]
 
 
 def pcm_duration_s(data: bytes) -> float:
@@ -89,7 +89,19 @@ def build_rows(metadata_rows: list[dict], root: pathlib.Path,
         if not file_path.is_file():
             errors.append(f"{item_id}: file not found: {raw_path}")
             continue
-        digest = sha256_file(file_path)
+        data = file_path.read_bytes()
+        file_digest = hashlib.sha256(data).hexdigest()
+        suffix = file_path.suffix.lower()
+        if suffix == ".wav":
+            payload, duration = wav_info(data)
+            pcm_bytes = data if payload is None else payload
+        elif suffix == ".pcm":
+            pcm_bytes = data
+            duration = pcm_duration_s(data)
+        else:
+            pcm_bytes = data
+            duration = None
+        digest = hashlib.sha256(pcm_bytes).hexdigest()
         declared = meta.get("pcm_sha256")
         if declared is not None and declared != digest:
             errors.append(
@@ -99,17 +111,10 @@ def build_rows(metadata_rows: list[dict], root: pathlib.Path,
             continue
         row = dict(meta)
         row["path"] = rel.as_posix()
+        row["file_sha256"] = file_digest
         row["pcm_sha256"] = digest
-        if row.get("duration_s") is None:
-            suffix = file_path.suffix.lower()
-            if suffix == ".wav":
-                duration = wav_duration_s(file_path.read_bytes())
-            elif suffix == ".pcm":
-                duration = pcm_duration_s(file_path.read_bytes())
-            else:
-                duration = None
-            if duration is not None:
-                row["duration_s"] = round(duration, 6)
+        if row.get("duration_s") is None and duration is not None:
+            row["duration_s"] = round(duration, 6)
         missing = [field for field in GROUP_HINTS if not row.get(field)]
         if missing:
             warnings.append(f"{item_id}: missing {','.join(missing)}")

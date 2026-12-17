@@ -54,11 +54,31 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(report["counts"], {"train": 1, "dev": 1, "sealed": 0})
             rows = [json.loads(line) for line in
                     (root / "manifest.jsonl").read_text(encoding="utf-8").splitlines()]
+            wav = wav_bytes(8000)
+            payload = wav[wav.index(b"data") + 8:]
             self.assertEqual(rows[0]["pcm_sha256"],
-                             hashlib.sha256(wav_bytes(8000)).hexdigest())
+                             hashlib.sha256(payload).hexdigest())
+            self.assertEqual(rows[0]["file_sha256"],
+                             hashlib.sha256(wav).hexdigest())
             self.assertAlmostEqual(rows[0]["duration_s"], 0.5)
             self.assertAlmostEqual(rows[1]["duration_s"], 2.0)
             self.assertTrue((root / "check.json").exists())
+
+    def test_declared_payload_hash_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            wav = wav_bytes(1600)
+            (root / "a.wav").write_bytes(wav)
+            payload = wav[wav.index(b"data") + 8:]
+            metadata = root / "metadata.jsonl"
+            write_jsonl(metadata, [
+                {"id": "t1", "split": "train", "path": "a.wav",
+                 "pcm_sha256": hashlib.sha256(payload).hexdigest(),
+                 "speaker_id": "spk-1", "source_id": "src-1", "room_id": "room-1"},
+            ])
+            report = bm.build(metadata, root, root / "manifest.jsonl")
+            self.assertTrue(report["valid"], report["errors"])
+            self.assertEqual(report["rows"], 1)
 
     def test_missing_file_and_bad_hash_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
