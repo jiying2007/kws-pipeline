@@ -95,9 +95,10 @@ python3 tests/test_build_manifest.py -v
 2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`（用 `plan/build_manifest.py`）。
 3. 启动合成正例扩量（多 TTS、多声线）与真人采集。
 
-## 远程执行记录（aiot22，2026-12-18）
+## 远程执行记录（aiot22，2026-12-17）
 
 - 工作区 `/work/aiot03/workbuddy/workspaces/kws-pipeline`：原为 `main`@`bb3843a`（领先 56 / 落后 618），已切到 `plan/iteration-foundation-20261217`@`e1dd43bc`，工作树干净
 - 验证：Python 测试 24 项通过；`cmake --build build -j16` 成功，`ctest --test-dir build` 7/7 通过
+- `build_manifest.py` 在 aiot22 上以 `scratch/kws-smoke-6/dataset-line/ds-v1` 烟测集跑通：跨 split 重复 PCM 被拦截（exit 1），同 split 通过（exit 0）；该烟测集 15 个 wav 全部字节相同（静音占位），只能当格式夹具
 - 环境：Python 3.10.12、20 核、31 GB 内存、ffmpeg 可用；无 torch / numpy / TTS
 - 阻塞：`/work/aiot03`、`/home/aiot03` 下无 `build/iford-*`、无 `*iford*.json` 回放报告；IFORD 基线复现需在产生这些制品的实验机上执行
