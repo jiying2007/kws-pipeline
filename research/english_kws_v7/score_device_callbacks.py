@@ -273,6 +273,19 @@ def resources(root, item, budget, setup, *, binding_sha256=None):
     first_ready = first_frames = None
     cadence_violations = 0
     if paced:
+        ref = item.get("producer_seal")
+        require(isinstance(ref, dict), "missing independent producer seal")
+        producer = load_json(checked_file(root, ref))
+        require(
+            producer.get("schema") == "ssc305-v7-producer-seal-v1"
+            and producer.get("session_id") == item["session_id"]
+            and producer.get("clock_id") == clock,
+            "producer seal belongs to a different session or clock",
+        )
+        capture_epoch = json_int(producer.get("capture_epoch"), "producer capture epoch")
+        produced_blocks = json_int(producer.get("produced_blocks"), "produced blocks", 1)
+        produced_frames = json_int(producer.get("produced_frames"), "produced frames", 1)
+        require(type(producer.get("loss_seen")) is bool, "missing producer loss flag")
         window = raw_soak.get("monotonic_window")
         require(
             isinstance(window, dict) and window.get("clock_id") == clock,
@@ -310,6 +323,11 @@ def resources(root, item, budget, setup, *, binding_sha256=None):
         peak = max(peak, elapsed)
         overdue += elapsed * rate > samples * 1_000_000_000
         if paced:
+            require(
+                json_int(row.get("capture_epoch"), "block capture epoch") == capture_epoch
+                and json_int(row.get("first_sample"), "producer block sample index") == frames,
+                "producer sample gap or different capture epoch",
+            )
             ready = json_int(row["ready_ns"], "producer ready timestamp")
             start = json_int(row["processing_start_ns"], "processing start timestamp")
             complete = json_int(row["processing_complete_ns"], "processing complete timestamp")
@@ -359,6 +377,9 @@ def resources(root, item, budget, setup, *, binding_sha256=None):
     if paced:
         coverage_ns = last_ready - first_ready
         metrics.update(
+            produced_blocks=produced_blocks,
+            produced_frames=produced_frames,
+            producer_loss_seen=producer["loss_seen"],
             producer_ready_span_ns=coverage_ns,
             producer_cadence_violations=cadence_violations,
             cpu_leading_edge_ns=first_ready - soak_start,
@@ -366,6 +387,9 @@ def resources(root, item, budget, setup, *, binding_sha256=None):
             max_queue_wait_ns=max_wait,
             max_ready_to_complete_ns=max_ready_to_complete,
             paced_deadline_violations=paced_overdue,
+        )
+        checks["producer_continuity"] = (
+            not producer["loss_seen"] and produced_blocks == blocks and produced_frames == frames
         )
         checks["paced_deadline"] = paced_overdue == 0
         checks["capture_cadence"] = (

@@ -254,6 +254,12 @@ def scored_fixture(root, fixture_pack_digests=None):
         soak = json.loads((root / soak_path).read_text())
         soak["monotonic_window"] = dict(clock_id="paced-input-clock", start_ns=0, stop_ns=1_000_000_000)
         entry["resources"]["runtime_soak"].update(save(root, soak_path, soak))
+        entry["resources"]["producer_seal"] = save(
+            root, word + "-producer-seal.json",
+            dict(schema="ssc305-v7-producer-seal-v1", session_id=session,
+                 clock_id="paced-input-clock", capture_epoch=42, produced_blocks=100,
+                 produced_frames=16000, loss_seen=False),
+        )
         entry["resources"]["blocks"] = dict(
             lines(root, word + "-scored-blocks.jsonl", paced_blocks(session, entry["loaded_binding_sha256"])),
             session_id=session, clock_id="paced-input-clock",
@@ -279,6 +285,8 @@ def paced_blocks(session, binding):
     return [
         {
             "sequence": i,
+            "capture_epoch": 42,
+            "first_sample": 160 * i,
             "session_id": session,
             "clock_id": "paced-input-clock",
             "loaded_binding_sha256": binding,
@@ -563,6 +571,55 @@ class DeviceCallbacks(unittest.TestCase):
             resources["runtime_soak"].update(save(root, p.name, soak))
             with self.assertRaisesRegex(ValueError, "disagrees with the monotonic soak window"):
                 evaluate(good)
+
+    def test_producer_gap_and_tail_are_not_hidden_by_sequential_consumer_rows(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan, index, _ = scored_fixture(root)
+            entry = index["runs"]["MERO"]
+            resource = entry["resources"]
+            ref = resource["producer_seal"]
+            producer = json.loads((root / ref["path"]).read_text())
+
+            def evaluate():
+                pin = save(root, "evidence.json", index)["sha256"]
+                return score.score(root / "plan.json", index["plan_sha256"], root, pin)
+
+            self.assertTrue(evaluate()["candidates"]["MERO"]["numeric_gate_passed"])
+            clean = paced_blocks(resource["session_id"], entry["loaded_binding_sha256"])
+            sequential = [dict(row) for row in clean]
+            for row in sequential[50:]:
+                row["first_sample"] += 160
+            resource["blocks"].update(lines(root, "commit-seq-still-continuous.jsonl", sequential))
+            with self.assertRaisesRegex(ValueError, "producer sample gap"):
+                evaluate()
+            resource["blocks"].update(lines(root, "delivered-still-continuous.jsonl", clean))
+
+            # Last produced block never reaches the subscriber: all delivered rows
+            # still look exact, no downstream error, no missing sequence number.
+            tail = dict(producer, produced_blocks=101, produced_frames=16160)
+            resource["producer_seal"] = save(root, "tail.json", tail)
+            report = evaluate()["candidates"]
+            self.assertFalse(report["MERO"]["numeric_gate_passed"])
+            self.assertTrue(report["VOSEN"]["numeric_gate_passed"])
+            self.assertTrue(report["MERO"]["resources"]["checks"]["continuity"])
+            self.assertFalse(report["MERO"]["resources"]["checks"]["producer_continuity"])
+
+            # An upstream XRUN can be reported even without a verifiable frame count.
+            resource["producer_seal"] = save(root, "loss.json", dict(producer, loss_seen=True))
+            result = evaluate()["candidates"]["MERO"]
+            self.assertFalse(result["numeric_gate_passed"])
+            self.assertTrue(result["resources"]["metrics"]["producer_loss_seen"])
+
+            resource["producer_seal"] = save(root, "wrong.json", dict(producer, capture_epoch=43))
+            with self.assertRaisesRegex(ValueError, "different capture epoch"):
+                evaluate()
+            resource["producer_seal"] = save(root, "wrong.json", dict(producer, clock_id="elsewhere"))
+            with self.assertRaisesRegex(ValueError, "different session or clock"):
+                evaluate()
+            del resource["producer_seal"]
+            with self.assertRaisesRegex(ValueError, "missing independent producer seal"):
+                evaluate()
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux clock SDK consumer")
     def test_relocated_sdk_links_external_c_and_cxx_owners(self):

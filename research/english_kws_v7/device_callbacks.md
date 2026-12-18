@@ -76,3 +76,26 @@ different libc can reference a different time ABI (for example
 `__clock_gettime64`); a successful emulator run does not make that archive
 suitable for firmware linking. A static diagnostic is separate from the
 product-linked owner executable.
+
+### Producer loss before publication and stream close
+
+A v2 evidence bundle requires a separately captured `resources.producer_seal`
+file reference (relative path and SHA-256). Create it once, in the AFE producer,
+after capture has stopped and every publish attempt has a terminal outcome.
+The Linux producer helper stamps the actual CLOCK_MONOTONIC handoff, increments
+the producer frame index and counts the block **before** requesting a FramePool
+slot. Carry the ticket's epoch, first-sample index, count and ready time unchanged
+to the consumer. Record sticky loss on XRUN, failed allocation/commit or upstream
+loss, even when the last attempted block is the one that was lost. Do not
+substitute publication sequence, receiver arrival time, truncated driver PTS
+or totals reconstructed from the consumer.
+
+The consumer's rows now record `capture_epoch` and `first_sample`. The reader
+rejects a gap or mixed epoch, and requires a zero producer loss flag and exact
+agreement of produced blocks/frames with consumed blocks/frames to pass. This
+guards the terminal drop for which no subsequent gap can be observed. A short
+capture with normal stop and an explicit pre-publication rejection drill must
+both behave as expected before a long soak. Never regenerate a missing seal or
+relax the edge margin to account for a gap. Legacy v1 is unchanged; older
+synthetic v2 experiments without producer receipts are not admissible evidence
+for the revised reader.

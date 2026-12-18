@@ -117,6 +117,41 @@ static int test_resource(const en_v7_device_identity *good, const char *hash, ui
                                        try_retire, &r, &row) == EN_V7_KWS_BAD_STATE);
     return 0;
 }
+static int test_producer_loss(const en_v7_device_identity *good, uint64_t epoch)
+{
+    en_v7_scored_resource_producer producer = {0};
+    en_v7_scored_resource_ticket ticket = {0};
+    en_v7_scored_resource_row row = {0};
+    receipt r = {0, 0, epoch, 512};
+    FILE *seal = tmpfile();
+    char line[512];
+    REQUIRE(seal != NULL);
+    REQUIRE(en_v7_scored_resource_producer_begin(&producer, epoch) == EN_V7_KWS_OK);
+    REQUIRE(en_v7_scored_resource_start(&resource, &model, pack, sizeof(pack), record,
+        sizeof(record), good, epoch) == EN_V7_KWS_OK);
+    REQUIRE(en_v7_scored_resource_producer_stamp(&producer, 512u, &ticket) == EN_V7_KWS_OK);
+    REQUIRE(en_v7_scored_resource_feed(&resource, ticket.capture_epoch, pcm, ticket.samples,
+        ticket.first_sample, ticket.ready_ns, try_retire, &r, &row) == EN_V7_KWS_OK);
+    REQUIRE(row.capture_epoch == epoch && row.first_sample == 0 && r.count == 1);
+    /* Simulated frame-pool refusal: 160 frames were produced before allocation
+     * but not committed. The next committed sequence would still be 1. */
+    REQUIRE(en_v7_scored_resource_producer_stamp(&producer, 160u, &ticket) == EN_V7_KWS_OK);
+    REQUIRE(en_v7_scored_resource_producer_loss(&producer) == EN_V7_KWS_OK);
+    REQUIRE(en_v7_scored_resource_producer_stamp(&producer, 160u, &ticket) == EN_V7_KWS_OK);
+    REQUIRE(ticket.first_sample == 672u && resource.sequence == 1u);
+    REQUIRE(en_v7_scored_resource_feed(&resource, ticket.capture_epoch, pcm, ticket.samples,
+        ticket.first_sample, ticket.ready_ns, try_retire, &r, &row) == EN_V7_KWS_BAD_CLOCK);
+    REQUIRE(row.sequence == 0 && row.first_sample == 0 && r.count == 1);
+    REQUIRE(en_v7_scored_resource_producer_seal(seal, &producer, "fx", "linux") == EN_V7_KWS_OK);
+    REQUIRE(en_v7_scored_resource_producer_seal(seal, &producer, "fx", "linux") == EN_V7_KWS_BAD_STATE);
+    REQUIRE(en_v7_scored_resource_producer_begin(&producer, epoch) == EN_V7_KWS_BAD_STATE);
+    REQUIRE(en_v7_scored_resource_producer_stamp(&producer, 160u, &ticket) == EN_V7_KWS_BAD_STATE);
+    rewind(seal);
+    REQUIRE(fgets(line, sizeof(line), seal) && strstr(line, "\"produced_blocks\":3") &&
+            strstr(line, "\"produced_frames\":832") && strstr(line, "\"loss_seen\":true"));
+    REQUIRE(fclose(seal) == 0);
+    return 0;
+}
 #endif
 
 static int run(unsigned id)
@@ -193,6 +228,7 @@ static int run(unsigned id)
     }
 #ifdef EN_V7_LINUX_RESOURCE_CAPTURE
     REQUIRE(test_resource(&good, binding, 100u * id) == 0);
+    REQUIRE(test_producer_loss(&good, 100u * id + 10u) == 0);
 #endif
     printf("ID %u: frozen parameters + PCM gap/reopen verified; 6/6 binding negatives fail closed\n", id);
     return 0;

@@ -77,6 +77,8 @@ int en_v7_scored_resource_feed(en_v7_scored_resource_capture *ctx, uint64_t epoc
         goto fail;
     }
     r.sequence = ctx->sequence++;
+    r.capture_epoch = epoch;
+    r.first_sample = first_sample;
     r.ready_ns = ready_ns;
     r.samples = count;
     memcpy(r.loaded_binding_sha256, ctx->loaded_binding_sha256, sizeof(r.loaded_binding_sha256));
@@ -90,6 +92,50 @@ fail:
     return status;
 }
 
+enum { PRODUCER_NEW, PRODUCER_OPEN, PRODUCER_SEALED };
+
+int en_v7_scored_resource_producer_begin(en_v7_scored_resource_producer *producer, uint64_t epoch)
+{
+    if (!producer) return EN_V7_KWS_BAD_ARGUMENT;
+    if (producer->state == PRODUCER_OPEN ||
+        (producer->state == PRODUCER_SEALED && epoch <= producer->epoch))
+        return EN_V7_KWS_BAD_STATE;
+    producer->epoch = epoch;
+    producer->blocks = producer->frames = 0u;
+    producer->loss_seen = 0u;
+    producer->state = PRODUCER_OPEN;
+    return EN_V7_KWS_OK;
+}
+
+int en_v7_scored_resource_producer_stamp(en_v7_scored_resource_producer *producer,
+    size_t count, en_v7_scored_resource_ticket *ticket)
+{
+    uint64_t ready;
+    if (!producer) return EN_V7_KWS_BAD_ARGUMENT;
+    if (producer->state != PRODUCER_OPEN) return EN_V7_KWS_BAD_STATE;
+    if (!ticket || !count || count > EN_V7_KWS_MAX_FEED) {
+        producer->loss_seen = 1u;
+        return EN_V7_KWS_BAD_ARGUMENT;
+    }
+    if (producer->blocks == UINT64_MAX || count > UINT64_MAX - producer->frames ||
+        en_v7_scored_resource_now(&ready) != EN_V7_KWS_OK) {
+        producer->loss_seen = 1u;
+        return EN_V7_KWS_BAD_CLOCK;
+    }
+    *ticket = (en_v7_scored_resource_ticket){producer->epoch, producer->frames, ready, count};
+    ++producer->blocks;
+    producer->frames += count;
+    return EN_V7_KWS_OK;
+}
+
+int en_v7_scored_resource_producer_loss(en_v7_scored_resource_producer *producer)
+{
+    if (!producer) return EN_V7_KWS_BAD_ARGUMENT;
+    if (producer->state != PRODUCER_OPEN) return EN_V7_KWS_BAD_STATE;
+    producer->loss_seen = 1u;
+    return EN_V7_KWS_OK;
+}
+
 static int valid_id(const char *p)
 {
     if (!p || !*p) return 0;
@@ -100,6 +146,21 @@ static int valid_id(const char *p)
             return 0;
     }
     return 1;
+}
+
+int en_v7_scored_resource_producer_seal(FILE *stream, en_v7_scored_resource_producer *producer,
+    const char *session_id, const char *clock_id)
+{
+    if (!stream || !producer || !valid_id(session_id) || !valid_id(clock_id))
+        return EN_V7_KWS_BAD_ARGUMENT;
+    if (producer->state != PRODUCER_OPEN) return EN_V7_KWS_BAD_STATE;
+    producer->state = PRODUCER_SEALED;
+    return fprintf(stream,
+        "{\"schema\":\"ssc305-v7-producer-seal-v1\",\"session_id\":\"%s\",\"clock_id\":\"%s\""
+        ",\"capture_epoch\":%" PRIu64 ",\"produced_blocks\":%" PRIu64
+        ",\"produced_frames\":%" PRIu64 ",\"loss_seen\":%s}\n",
+        session_id, clock_id, producer->epoch, producer->blocks, producer->frames,
+        producer->loss_seen ? "true" : "false") < 0 ? EN_V7_KWS_BAD_STATE : EN_V7_KWS_OK;
 }
 
 static int valid_sha(const char p[65])
@@ -120,10 +181,12 @@ int en_v7_scored_resource_write(FILE *stream, const en_v7_scored_resource_row *r
         return EN_V7_KWS_BAD_ARGUMENT;
     return fprintf(stream,
         "{\"session_id\":\"%s\",\"clock_id\":\"%s\",\"sequence\":%" PRIu64
+        ",\"capture_epoch\":%" PRIu64 ",\"first_sample\":%" PRIu64
         ",\"samples\":%zu,\"ready_ns\":%" PRIu64 ",\"processing_start_ns\":%" PRIu64
         ",\"processing_complete_ns\":%" PRIu64 ",\"processing_ns\":%" PRIu64
         ",\"dropped_samples\":0,\"resets\":0,\"loaded_binding_sha256\":\"%s\"}\n",
-        session_id, clock_id, row->sequence, row->samples, row->ready_ns,
+        session_id, clock_id, row->sequence, row->capture_epoch, row->first_sample,
+        row->samples, row->ready_ns,
         row->processing_start_ns, row->processing_complete_ns,
         row->processing_complete_ns - row->processing_start_ns, row->loaded_binding_sha256) < 0
         ? EN_V7_KWS_BAD_STATE : EN_V7_KWS_OK;
