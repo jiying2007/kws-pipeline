@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory executable test declarations; never claim they prove execution.
+"""Inventory executable and archived test declarations; never claim they prove execution.
 
 Run blocks are inspected, rather than comments/path filters/arbitrary mentions.
 Actual case IDs, Python modes, discovery counts and skip outcomes are validated
@@ -30,6 +30,7 @@ OFFICIAL_WORKFLOWS = (
     '.github/workflows/repository-cleanup.yml',
     '.github/workflows/training-integration.yml',
 )
+ARCHIVED_WORKFLOW_ROOT = pathlib.Path('research/consolidation/archive/workflows/20261217')
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -154,7 +155,9 @@ def declared_paths(block):
     return paths
 
 
-def scope(workflow, job, text, gated=False):
+def scope(workflow, job, text, gated=False, archived=False):
+    if archived:
+        return 'archived-not-executable'
     if workflow.name == 'ci.yml':
         return 'conditional-mainline' if gated else 'mainline-required'
     if 'self-hosted' in text:
@@ -164,7 +167,7 @@ def scope(workflow, job, text, gated=False):
     return 'manual-or-scheduled'
 
 
-def inventory(root, workflows, excluded=()):
+def inventory(root, workflows, excluded=(), archived=()):
     tests = sorted(path.name for path in root.glob('test_*.py'))
     if not tests:
         raise ValueError('no Python tests discovered')
@@ -172,7 +175,8 @@ def inventory(root, workflows, excluded=()):
     if excluded - set(tests):
         raise ValueError('inventory exclusions do not exist: ' + ', '.join(sorted(excluded - set(tests))))
     entries = {name: [] for name in tests}
-    for workflow in workflows:
+
+    def collect(workflow, archived_declaration=False):
         source = workflow.read_text(encoding='utf-8')
         for job, block, gated in run_blocks(source):
             for declared, kind in declared_paths(block):
@@ -184,10 +188,17 @@ def inventory(root, workflows, excluded=()):
                     else:
                         matches = fnmatch.fnmatch(target.as_posix(), declared)
                     if matches:
-                        entries[name].append(dict(workflow=str(workflow), job=job,
-                                                  scope=scope(workflow, job, source, gated), kind=kind))
+                        entries[name].append(dict(
+                            workflow=str(workflow), job=job, kind=kind,
+                            scope=scope(workflow, job, source, gated, archived_declaration)))
+
+    for workflow in workflows:
+        collect(workflow)
+    for workflow in archived:
+        collect(workflow, archived_declaration=True)
     missing = [name for name, routes in entries.items() if not routes and name not in excluded]
-    return dict(schema=1, evidence='executable-declarations-only', root=str(root),
+    evidence = 'executable-and-archived-declarations' if tuple(archived) else 'executable-declarations-only'
+    return dict(schema=1, evidence=evidence, root=str(root),
                 execution_coverage_proven=False, files=entries,
                 externally_executed=sorted(excluded), missing=missing)
 
@@ -201,8 +212,13 @@ def main():
     parser.add_argument('--exclude', action='append', default=[])
     parser.add_argument('--output', type=pathlib.Path, help='write declaration scopes; not execution evidence')
     args = parser.parse_args()
-    paths = [pathlib.Path(path) for path in OFFICIAL_WORKFLOWS] if args.official_workflows else args.workflow
-    report = inventory(args.root, paths, args.exclude)
+    archived = ()
+    if args.official_workflows:
+        paths = [pathlib.Path(path) for path in OFFICIAL_WORKFLOWS]
+        archived = sorted((ROOT / ARCHIVED_WORKFLOW_ROOT).glob('*.yml.txt'))
+    else:
+        paths = args.workflow
+    report = inventory(args.root, paths, args.exclude, archived)
     if args.output:
         args.output.write_text(json.dumps(report, indent=2) + '\n')
     if report['missing']:
@@ -216,6 +232,8 @@ def main():
         if not any(route['scope'] == 'mainline-required' for route in routes):
             print('  non-mainline: ' + name + ' [' + ', '.join(sorted({r['scope'] for r in routes})) + ']')
     print('Declarations are not proof of execution; checked_unittest reports cover only their contracted suites.')
+    if archived:
+        print('Archived workflow declarations are retained as archived-not-executable evidence only.')
     return 0
 
 

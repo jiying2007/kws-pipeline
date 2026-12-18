@@ -129,6 +129,15 @@ class Inventory(unittest.TestCase):
             self.assertEqual({r['kind'] for r in report['files'][name]}, {'checked-unittest'})
         self.assertEqual(inventory.declared_paths('python3 tools/checked_unittest.py --verify-reports /tmp --suite promotion-source'), [])
 
+    def test_archived_declarations_are_not_executable(self):
+        archived = self.root / 'archived.yml.txt'
+        archived.write_text('run: python3 tests/test_ok.py\n')
+        report = inventory.inventory(self.tests, [], [], [archived])
+        self.assertEqual(report['missing'], [])
+        self.assertFalse(report['execution_coverage_proven'])
+        self.assertEqual(report['evidence'], 'executable-and-archived-declarations')
+        self.assertEqual(report['files']['test_ok.py'][0]['scope'], 'archived-not-executable')
+
 
 if __name__ == '__main__':
     unittest.main()
