@@ -27,11 +27,16 @@
 - `holdout-references.jsonl`：7,006 行，speaker 全在 15 名 holdout 内，约 2.8 h。这是唯一可作独立负例的子集。
 - 结论：**独立负例 = 15 holdout speakers / 7,006 条 / 约 2.8 h**，不是全包 6.65 h。
 
+## 独立负例检测实测（41，2026-12-18）
+
+- 41 上重跑 `tools/codex_assets/iford_negative57.py --root <scratch> --phase float`：15 流、5 个模型（old / joint1212 / joint2346 / margin1212 / margin2346）**全部 [0,0] 误触**；与 `build/iford-gate57/negative-float.json` 逐字节一致（`identical_to_existing=true`，SHA256 `cd69be761c9bc7c3…`）。这是真正独立的 holdout 负例，无训练污染。
+- 实际曝光：`sum(samples)/2/16000/3600 = 1.4035 h`，只有名义 2.8 h 的一半——拼接流只覆盖了部分 holdout 片段。`clips=7006` 是片段数，不是时长。
+
 ## 对 FAR 门槛的影响
 
-- 可用独立负例约 2.8 h：0 误触 one-sided 95% FAR 上界 ≈ `2.996 / 2.8 ≈ 1.07 /h`；与 gate57 负例流的观测口径一致。
+- 独立负例实际 1.4035 h、0 误触：one-sided 95% FAR 上界 = `2.996 / 1.4035 = 2.13 /h`。
 - 目标 FAR ≤ 0.10/h 需 ≥ 29.96 h（0 误触）或 47.44 h（1 误触）。
-- 缺口约 10.7 倍。**这条源不能单独放行**；但它是干净的 holdout 负例基线，可接进 harness 做独立 FRR@FAR 曲线。
+- **缺口 21.3 倍**。这条源验证了"0 误触"的观测，但统计上远不足以放行 0.1/h；必须扩独立负例曝光。
 
 ## 已验证：全包 manifest 构建（41 实测，非放行数据）
 
@@ -41,10 +46,9 @@
 
 ## 下一步
 
-1. 按 15 名 holdout speakers 过滤 manifest（7,006 条 / 2.8 h），在 41 上跑 IFORD 56 / 44B 检测（`iford_negative57.py` 同款路径），输出 `references.jsonl` / `detections.jsonl` 进 `eval/iteration_report.py curve`，得独立 FRR@FAR 曲线。
-2. 扩负例到 ≥30 h（0 误触）或 ≥47 h（1 误触）**：当前干净源仅 2.8 h，缺 ~10.7 倍；需接入未进训练的新负例源（新数据集或未标 train 的说话人），并重新做说话人级 zero-overlap 检查。
-2. 用 IFORD 56 / 44B 在 `DEV-NEG` 上重跑检测，产出 `references.jsonl` / `detections.jsonl`，进 `eval/iteration_report.py curve` 得到真正独立的 FRR@FAR 曲线。
-3. 继续扩负例到 ≥30 h（0 误触）或 ≥47 h（允许 1 次误触）；可用 HI-MIA 其余子集或其他开源负例，须重新做 zero-overlap 检查。
+1. 修正拼接流只覆盖一半片段的问题：按 15 名 holdout speakers 重建 `DEV-NEG` 流（7,006 条 / 名义 2.8 h），让实际曝光接近名义值。
+2. 扩负例到 ≥30 h（0 误触）或 ≥47 h（1 误触）：当前干净源实际 1.4035 h，缺 21.3 倍；需接入未进训练的新负例源（新数据集或未标 train 的说话人），重新做说话人级 zero-overlap 检查。
+3. 用 IFORD 56 / 44B 在扩量后的 `DEV-NEG` 上跑检测，产出 `references.jsonl` / `detections.jsonl` 进 `eval/iteration_report.py curve`，得独立 FRR@FAR 曲线（当前 0 误触点 FAR 上界 2.13/h，不足以放行）。
 4. SEALED 负例单独留 ≥24 h，用 `plan/sealed_gate.py` 一次放行。
 
 脚本复现（41 上）：`python3 plan/inventory_himia_bundle.py`，输出 `kws-himia-negative-inventory-v1` JSON。
