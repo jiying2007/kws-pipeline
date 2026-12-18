@@ -564,6 +564,33 @@ class DeviceCallbacks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "disagrees with the monotonic soak window"):
                 evaluate(good)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux clock SDK consumer")
+    def test_relocated_sdk_links_external_c_and_cxx_owners(self):
+        cmake = shutil.which("cmake")
+        if not cmake or not shutil.which(os.environ.get("CXX", "c++")):
+            self.skipTest("CMake and a C++ compiler are required for installed SDK linkage")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = ROOT / "research/english_kws_v7"
+            build, first, relocated = (root / name for name in ("build", "install", "relocated"))
+
+            def run(*argv):
+                p = subprocess.run(argv, capture_output=True, text=True, check=False, timeout=120)
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+            run(cmake, "-S", str(source), "-B", str(build), "-DBUILD_TESTING=OFF",
+                "-DCMAKE_BUILD_TYPE=Release")
+            run(cmake, "--build", str(build), "--parallel", "2")
+            run(cmake, "--install", str(build), "--prefix", str(first))
+            first.rename(relocated)
+            consumer = root / "consumer"
+            run(cmake, "-S", str(source / "tests/consumer"), "-B", str(consumer),
+                "-DCMAKE_BUILD_TYPE=Release", "-DEN_V7_TEST_CXX_CONSUMER=ON",
+                "-DCMAKE_PREFIX_PATH=" + str(relocated))
+            run(cmake, "--build", str(consumer), "--parallel", "2")
+            run(str(consumer / "v7_sdk_consumer"))
+            run(str(consumer / "v7_sdk_cxx_consumer"))
+
     def test_native_start_and_scored_reader_bind_the_same_original_records(self):
         compiler = shutil.which(os.environ.get("CC", "cc"))
         if compiler is None:
