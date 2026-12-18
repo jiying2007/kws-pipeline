@@ -56543,5 +56543,524 @@
       "sha256": "4ba130121df4a3697974b4adecd72c8a22b0fcd289dc081254e8c8040c73bfbd",
       "git_blob_sha1": "20a6ab1049a1eda7d264f43507bd9abe82bba652"
     }
-  ]
+  ],
+  "workflow_consolidation": {
+    "schema": "workflow-consolidation-v1",
+    "date": "2026-12-18",
+    "active_workflows": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "mode": "100644",
+        "bytes": 93484,
+        "sha256": "cc7afb606b5ee95cd6fbcea01bb0da228194fbc9e61820581fdee03c093ac4be",
+        "git_blob_sha1": "465bcaf3194d41e7d6cde1a350eda28b45c23f63"
+      },
+      {
+        "path": ".github/workflows/dataset-driven-iteration.yml",
+        "mode": "100644",
+        "bytes": 16472,
+        "sha256": "4cd0b632dce6c281b5df5f9da5502e3ae5ce9f0a2a8da0d267abd4fb410c5fa5",
+        "git_blob_sha1": "bd04f500968774ba2082ce341345feca9f84d2b2"
+      },
+      {
+        "path": ".github/workflows/far-nightly.yml",
+        "mode": "100644",
+        "bytes": 15714,
+        "sha256": "af5629886679dee1bf810a99bb2efe1bd6dfdf6a010e35487091316da672dcab",
+        "git_blob_sha1": "93c0569eaaf324757bca292309150511b8b0e1c4"
+      },
+      {
+        "path": ".github/workflows/kws-landing-status.yml",
+        "mode": "100644",
+        "bytes": 3005,
+        "sha256": "d57894c3190841c8fa6e4edb1cf86798c8eff8aa708c4a93f15d6194032c2c3c",
+        "git_blob_sha1": "4e25c58c998fc86591ffba5f82fa50665f97849c"
+      },
+      {
+        "path": ".github/workflows/model-training-preflight.yml",
+        "mode": "100644",
+        "bytes": 15759,
+        "sha256": "89590d90a95055668c6c7f90a0392850bf1b6153745c75968cd137eb5863d150",
+        "git_blob_sha1": "4a9a426e1198d2f7d65c4d289973b2447ad7fcf0"
+      },
+      {
+        "path": ".github/workflows/model-training.yml",
+        "mode": "100644",
+        "bytes": 13370,
+        "sha256": "c6f08641082d6e0915903c487aee6ef78f71dbbca0f9480572d78dc032f2e036",
+        "git_blob_sha1": "88a5239e956f153001f2099ba46ad23afad28496"
+      },
+      {
+        "path": ".github/workflows/product-development-experiment.yml",
+        "mode": "100644",
+        "bytes": 35282,
+        "sha256": "55c6485d8e5d204fdf027df6a32d1128e8a631cc37cd53ea30da033ef76bf117",
+        "git_blob_sha1": "2a1a7853335e493900bcc58ddbc0b68cd6611acb"
+      },
+      {
+        "path": ".github/workflows/product-training-data-contract.yml",
+        "mode": "100644",
+        "bytes": 89876,
+        "sha256": "5896d84462393c8696d3376aff0ccc39a9614a3c31edc10e5e8abb7e6c3a03ac",
+        "git_blob_sha1": "091cef20100ac8ac4dfe64421b5863acc0206901"
+      },
+      {
+        "path": ".github/workflows/repository-cleanup.yml",
+        "mode": "100644",
+        "bytes": 18351,
+        "sha256": "f076967b173bde1af114d38bb37fed4c998d92f2240150fb4633838ff384ace5",
+        "git_blob_sha1": "3223397bc7db40e8f8c530283d74daeb7ac97584"
+      },
+      {
+        "path": ".github/workflows/training-integration.yml",
+        "mode": "100644",
+        "bytes": 4706,
+        "sha256": "a635d739a20bb60581dee0daee34684d709736d63577483a8cea43d5d715a2fc",
+        "git_blob_sha1": "9b450a29b43ff1ed4b882c454eda6d4e4dbb6054"
+      }
+    ],
+    "archived_workflows": [
+      {
+        "path": "research/consolidation/archive/workflows/20261217/acoustic-boundary-segmentation.yml.txt",
+        "mode": "100644",
+        "bytes": 9064,
+        "sha256": "030c1b11ef517ea9229f2dfea02d18eccbe2d575978e85d29ca62ca5d701ea95",
+        "git_blob_sha1": "862ffd4797bd8427de0d97299cee404c7df8c2ca"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/authorized-voice-clone-contracts.yml.txt",
+        "mode": "100644",
+        "bytes": 2408,
+        "sha256": "7c2f2c413093646cdc9909be77a2e7b7ffed3e7cce808b4ed2cb0b230abe102f",
+        "git_blob_sha1": "6d9b39394973f3f2702bf8960b1ba190105b8453"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/decoder-boundary-requalification.yml.txt",
+        "mode": "100644",
+        "bytes": 12471,
+        "sha256": "d8457ba8ed238d76346c2dbd799d3a063a0216fb01f414b37c4acca5f232e887",
+        "git_blob_sha1": "b346da390f7fc52bf11b95dac692689cbe4646e5"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/decoder-boundary-separability.yml.txt",
+        "mode": "100644",
+        "bytes": 9100,
+        "sha256": "c27fc6ab9d8e4d9fa0df8e7dd97f8c673f340eb64c4d5f018bbb6803a25404d1",
+        "git_blob_sha1": "0f6b34520c2eaf85abf22ebdc1f54c26525d29cd"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-backbone-parity-once.yml.txt",
+        "mode": "100644",
+        "bytes": 12158,
+        "sha256": "8bc672a1183a570b90e9826f877c81f17abc58e0a74f08700bd2dfb844f694e2",
+        "git_blob_sha1": "2281041685ebd024ab6b0ca29909320d18983517"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-embedding-backbone-assets-once.yml.txt",
+        "mode": "100644",
+        "bytes": 7985,
+        "sha256": "a752d0cfeb706f5d191eeb81781dfc28716601f076ebc18caa58ca555cb2df8c",
+        "git_blob_sha1": "bce6c7c3743ac65c9e02406edd06f4ad6057812c"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-head-calibrated-threshold.yml.txt",
+        "mode": "100644",
+        "bytes": 1731,
+        "sha256": "f0811645f9a822e9c0d6e6a2acce83da256a095675a9c2fe85fa8641135c96c5",
+        "git_blob_sha1": "51f2549a2d0080acae6ee181aca54a17c313024f"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-kws-v7-admission.yml.txt",
+        "mode": "100644",
+        "bytes": 14854,
+        "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
+        "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-mel-specialization-once.yml.txt",
+        "mode": "100644",
+        "bytes": 11531,
+        "sha256": "60df84c116932dac7f181e4a1a0757cda45a826b9b2fa03e1d8f4c6dc6d884c6",
+        "git_blob_sha1": "191a454f248dd6546022f4731ec18bf33aa8a8e9"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-research-stream-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 2857,
+        "sha256": "17c1235f1e6d7835e4e0ec10bedab44263791299a59ac3f98874a2955c26f457",
+        "git_blob_sha1": "d9a53ee7678b2e63856640b16bfce47ec5f667aa"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-stream-performance-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 3244,
+        "sha256": "162ac47bab7d4898c4fad92de3fe44ccb1ff214069991a368890f0538936cbb3",
+        "git_blob_sha1": "1036a84c91249cbc16c3ecf6e77a6954f08f5331"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-v5-mero-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 1893,
+        "sha256": "58c1c58741f81041ea353bb1a48a5808ee23085e9d94eaae5271d443b48df852",
+        "git_blob_sha1": "5efe89288326d83ab6379ff2538120f06f0e65f1"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-v6-b28-delivery-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 964,
+        "sha256": "301ca2af782019ef24b85291b2502cf6109474b4e4adeedcb7e71db396e540c6",
+        "git_blob_sha1": "024c5141bbb119a855d31108349a6289058ff252"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/english-v6-delivery-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 1873,
+        "sha256": "ee6a9ed0263ca43a6955753dda84e7ceda01c80b881e9504d2c7516719e70d3f",
+        "git_blob_sha1": "f182c419bcb1647621613e6cbdbb57e07833d9db"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/experiment-quality-guards.yml.txt",
+        "mode": "100644",
+        "bytes": 2985,
+        "sha256": "c6bc8084c0919a199c1d45e645718e8174f649f5129607c7c031a2ce010141ff",
+        "git_blob_sha1": "af0d2ff56d7fd8df5698e65f670ae86cfb154557"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/frozen-far-source-replay.yml.txt",
+        "mode": "100644",
+        "bytes": 21184,
+        "sha256": "a7f6956f30477d84b4aed78e73b7a6791b837e144191b8373bc47c3b18e93f92",
+        "git_blob_sha1": "e8a6f9ac3852b5e43e1ba09a65ef39df005eac19"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/github-hosted-resource-probe.yml.txt",
+        "mode": "100644",
+        "bytes": 14299,
+        "sha256": "666249d17d51a660fe0cd247bd6013323202d329cd2f3566fe1e95c89d948bdd",
+        "git_blob_sha1": "22e4e7d1562a704f8a565917ccbf4e619c149b3a"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/k1-atomic-claim-qualification-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 2973,
+        "sha256": "9c224ad06a41c072f2e6c35e7c0766a9023ea3e98089d3cc41e8e0125f7939f6",
+        "git_blob_sha1": "27787da7620dc5aed8fe849eae4a421c5de0d407"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/k1-evidence-transfer-qualification-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 2421,
+        "sha256": "0a0f5b24b917962b644fb4fc6aaa67decbc70d347f9bc1b8edd63091d2cb04df",
+        "git_blob_sha1": "77bd8f58ac862d4c36807722f8407202ff181fa6"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/k1-fixed-slot-math.yml.txt",
+        "mode": "100644",
+        "bytes": 1391,
+        "sha256": "86e40d74698431884dee7b167a729d10ac53dfba48e745be60df38e5d4ea2896",
+        "git_blob_sha1": "ecbd1a9a70281120e3aa44872c42d85ab66bd611"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/k1-punctuation6-asr18-r4.yml.txt",
+        "mode": "100644",
+        "bytes": 4534,
+        "sha256": "e50635715606371d0cd11be2484a2687116dae7add37b1bc0741cec605b37786",
+        "git_blob_sha1": "80d01376dbe94d80abfc661f8d04488cc5f83f9d"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/k1-punctuation6-asr18-r5.yml.txt",
+        "mode": "100644",
+        "bytes": 4534,
+        "sha256": "36b03d910cbf5ff480f5f346d372672d59d0cfd5f596b1560ec9dc83ed248618",
+        "git_blob_sha1": "2f5ce5606df850b5b067c157023de54163765070"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/k1-punctuation6-asr18-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 4534,
+        "sha256": "f6b90ee09de9875f888cc3e42bfa10f8351e824132690a5770da7649dfdbce95",
+        "git_blob_sha1": "5a7ad5e0dcbe8030ad3357e1bb0ed26e639e19ea"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/k1-punctuation6-prepare-diagnostic-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 2871,
+        "sha256": "37516a899d95b688d4d75b297fa02f3e0b98b05a2a4c4e73ab58b72b83cec9df",
+        "git_blob_sha1": "9e85399ae28a14b0012c6e88ae0b4d3e101c3d3b"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/kw1-preset-supplement-20261014-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 3200,
+        "sha256": "d31048e6c4a01517befa831778d0216620d1ec162916d49476bf0e7396253f39",
+        "git_blob_sha1": "0ff6b41063dacbf4749f694f347b4a6f2be4baa7"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/kw1-supplement-observation.yml.txt",
+        "mode": "100644",
+        "bytes": 2940,
+        "sha256": "830b19d64b4584d5ff8ae589b589c5e71abbe5c85f21026964e9da44d6ec4a5e",
+        "git_blob_sha1": "a78c27e814f0add055daafddd4d8edc7e0a87590"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/model-family-resource-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 2721,
+        "sha256": "2ec85a39696b7ce724e0b75de225801ce3cb92b7620866848ceebe79dc634927",
+        "git_blob_sha1": "979e08ad3d5ea1901be27a3d65d2d7f59ad04096"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/model-registry-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 3787,
+        "sha256": "d7480c0a2af6a64ac68b7b9dcd7868d7a0cf0a7faa7e3190b747fa4521c1f4ec",
+        "git_blob_sha1": "6414df255470cd7f02f3611090be706d6b3002cb"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/native-a20-quality-tools.yml.txt",
+        "mode": "100644",
+        "bytes": 1409,
+        "sha256": "baa0c9726f587807ab062d561e493b4fa25d8f6b35019bb4d5f543cae2ef155b",
+        "git_blob_sha1": "882c5451e9d248f87258bfd4164cc58362ed9d77"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/powsm-controls-preparation.yml.txt",
+        "mode": "100644",
+        "bytes": 4790,
+        "sha256": "2bcad160a45ef15ccbbe4fa1595a6e4f796ed7266ccc14cf2f24d88416fe9e63",
+        "git_blob_sha1": "f7c52a9795b2ee77a846730e9102c41c0449fa6a"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/product-development-pair-analysis.yml.txt",
+        "mode": "100644",
+        "bytes": 4510,
+        "sha256": "9e4881dc63725e785a3d785645d1ce06d710e8dbd49fec87772fd8119cd9b131",
+        "git_blob_sha1": "43839f30dd32c1c0531a91e841d461811d9113bf"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/product-development-paired-experiment.yml.txt",
+        "mode": "100644",
+        "bytes": 15939,
+        "sha256": "a788abadf1daa5238ec64bd5f17969ca7e9712161c6b3f0c4d8b0e06a8a5fc00",
+        "git_blob_sha1": "6f9432b9f776b451730098d3cb84eb6760fdbf68"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/public-zh64-asr-once.yml.txt",
+        "mode": "100644",
+        "bytes": 24346,
+        "sha256": "68efe17d2bda047c4b86811ca1ec46e7e4e776480a13146d35bc8c0b7ffe4048",
+        "git_blob_sha1": "e5b5c6775cff99bfa3a6f80dee9ff777c5aef313"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/qwen12-native-admission-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 6513,
+        "sha256": "e73ff340badc870dcd318f7d3a2945bea16b3b6464c923235aea30b13a6cb4e0",
+        "git_blob_sha1": "6627c9f35234efa832bed2ff2193a87c26192bfd"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-arm-runtime.yml.txt",
+        "mode": "100644",
+        "bytes": 1050,
+        "sha256": "8b181d5df0638247f3e40e67f2b0d38651cbb61cf615050c7ed9f7e518004bd7",
+        "git_blob_sha1": "822f83e1ed052507d0150f245cd9214ea5006e99"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-asr-evidence.yml.txt",
+        "mode": "100644",
+        "bytes": 1091,
+        "sha256": "e7922a911be2367c323024865c3ae38333a9de133fbd5d62020baaebbad498d2",
+        "git_blob_sha1": "b3094b048815538ce88c4e6c5d8063a5720ef0cf"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-consolidation.yml.txt",
+        "mode": "100644",
+        "bytes": 894,
+        "sha256": "fd2d609dda23ba18799e87286d99a3f13d79cf6510c738c63c02476ab7cecb94",
+        "git_blob_sha1": "3d1b871cb5e9802356a7778286f15f161309474b"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-donor-fbank.yml.txt",
+        "mode": "100644",
+        "bytes": 3618,
+        "sha256": "b5f944199bb64fef67caed2d36d4f5d2b081fb0456392b49095d08fb98bb1490",
+        "git_blob_sha1": "c060426c38963d99758cdf44bba0ae40d7221c1a"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-donor-fsmn.yml.txt",
+        "mode": "100644",
+        "bytes": 1636,
+        "sha256": "a434297f12cc0f9bd3d29d86c6761510486a0b8af586871a9abf4e6920cb6d99",
+        "git_blob_sha1": "6bfa8afcb054f9567a3bc705ff47e2a34e77b873"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-native-a20.yml.txt",
+        "mode": "100644",
+        "bytes": 3743,
+        "sha256": "8ea8f3f61271e59996fbf231349bd4c902160cc4500d69a6d4f56701beda4040",
+        "git_blob_sha1": "0088e2dbbf647f74c6055095a80dbe1362aabf3d"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-sherpa-host.yml.txt",
+        "mode": "100644",
+        "bytes": 1027,
+        "sha256": "c7e76130c9f775ed51c585077e5f1d3f9911c160a70a1c8da08b5da857241093",
+        "git_blob_sha1": "c9feebc22fea14caeaf10309a363259f33c93ca9"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-sherpa-pcm.yml.txt",
+        "mode": "100644",
+        "bytes": 1108,
+        "sha256": "cf1cf4fe443519bd33540814b48b0d49405982cdc7dde12f2bb015c619db2b50",
+        "git_blob_sha1": "1ff1e1b2b8ded0771e47aa0c89f9facb426226d3"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/research-source-consolidation.yml.txt",
+        "mode": "100644",
+        "bytes": 5342,
+        "sha256": "d9fc9620f80ebc563aaaf55fc21bd1979a29b7b6519c4575236a9538ba62c1ee",
+        "git_blob_sha1": "1323f74386d21479be8a8c211ed3e6984ce81e73"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/retained-ctc-keyword-competition-gradient.yml.txt",
+        "mode": "100644",
+        "bytes": 9999,
+        "sha256": "8898b18f1171b1d4d237d741d5850587833ae4361d070e17586a474626ff7768",
+        "git_blob_sha1": "8a3bbcad05d813a7fb53abe3114709ed1a046400"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/retained-ctc-label-prior-gradient.yml.txt",
+        "mode": "100644",
+        "bytes": 9073,
+        "sha256": "763b22f1cb0966bad6eeb96db21fe3138cb76f55c7f731893ae16a74acf68c5f",
+        "git_blob_sha1": "6d5839cde228f247ccdaa9d8b8a2fc62cb97cf66"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/retained-ctc-token-state-blank-gradient.yml.txt",
+        "mode": "100644",
+        "bytes": 9200,
+        "sha256": "d47b531980e0a8cef5fca89b7fff0a5feb6daa292d551d9f1116e3c0bb45bf4d",
+        "git_blob_sha1": "ba97bac52d088e1c30bf3bfa400f06119061ec28"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/retained-decoder-search-path-decomposition.yml.txt",
+        "mode": "100644",
+        "bytes": 13228,
+        "sha256": "7f25c490fa4ca739c5e1a999986c4bb905f33316222d41bd520288db6de1d6ba",
+        "git_blob_sha1": "e36a3949fe316e222ba01cecdae816203c24c3f5"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/retained-frozen-far-context-path-summary.yml.txt",
+        "mode": "100644",
+        "bytes": 5427,
+        "sha256": "17528a186e9ca21d20ab7e69955942be97e9aebf7102b4f71c643792bfc03905",
+        "git_blob_sha1": "c6e6bc2a06d8cea23aabdc9906c6a7f9fcf4f89c"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/retained-full-speech-objective-gradient.yml.txt",
+        "mode": "100644",
+        "bytes": 10334,
+        "sha256": "bdf086f33c02dc80110f9351405fae06ac5ddb7bae500af908248b85aeb655e3",
+        "git_blob_sha1": "1ab1c49b9b4fc484a2512f1f8644b010cac3fa74"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/retained-sequence-margin-runtime-gap-decomposition.yml.txt",
+        "mode": "100644",
+        "bytes": 9516,
+        "sha256": "eed2eb0617ba4508a2952e071967f02d8dff2153ed7b7d28d546e651b9e5c330",
+        "git_blob_sha1": "7ad042339aa60c979e2146222f5f6ace46bc94bf"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-base-index-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 6757,
+        "sha256": "9192ff54afb607b3065ab2aeb3046b35a9cd9ed461f2721e25dd73b701d9a6e3",
+        "git_blob_sha1": "c31801c47a8c22614bde4caddbf6329a0b6caf24"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-command-provider-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 9008,
+        "sha256": "988d5ef88d5484f88f4dc01a1b74fa4bcd6e5ba181e6a171ee8affce32372cd4",
+        "git_blob_sha1": "6656d982a00a57d875bef6d0b73bccfd0445d98a"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-corpus-generation-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 17644,
+        "sha256": "648c4df25bb30917d96a177d37612c74da8b8a1fdf306cc077217f24273c2366",
+        "git_blob_sha1": "88e585df3dd4a9ffa286621af875b0edbe7c3218"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-corpus-plan-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 11889,
+        "sha256": "912e44066dd65ee6145298f39c429083857a28d6e7bd03c27ec33e9e3b41bd26",
+        "git_blob_sha1": "0e4c4d1c376b15d63310f473924e4a51ff6fa17a"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-external-base-bundle-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 7741,
+        "sha256": "9f42e413d4e6720112e379b5084294cd34c87eac0a0fad05a6fe4f169086649e",
+        "git_blob_sha1": "3aff09fe17860b7f3c5b8d22291b1ed5062d0ec1"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-label-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 5435,
+        "sha256": "455e1a0bf859f4031aa8dafcfd2db55ee6b27dcffa4353793d53383f6594bb32",
+        "git_blob_sha1": "4fecc39ee859f3bce070fc8e6897e3cedc300b98"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-provider-materialization-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 34837,
+        "sha256": "040ad24d31dfd7a5f5a8c422ed8ffca61f712fbd53357ea39875dcd07018e730",
+        "git_blob_sha1": "41bf3f99396580104b5380d402ca1b8ca2e2e93b"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-stage-a-bootstrap-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 20125,
+        "sha256": "5d50b854cc134cd7d0cd2cf6f58505f4f32fe6391755808958be5b9bd7193399",
+        "git_blob_sha1": "2f796e473f78f41accd04fdac79fb792341ed69a"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/speech-like-synthetic-contract.yml.txt",
+        "mode": "100644",
+        "bytes": 6841,
+        "sha256": "4183be98169b345f924b983374266bb06204e687898acf96fac341a90b6f079b",
+        "git_blob_sha1": "7b9a3075b17bcc34bef165126214b892ff65455d"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/training-audit-closure.yml.txt",
+        "mode": "100644",
+        "bytes": 2835,
+        "sha256": "3c58d79babfcfe9c1e87d149e57310740cbcb4f8ff11bd336be15986624e5a4f",
+        "git_blob_sha1": "fcce78e9c4349ccf939bc8197ddacf1ca8ae3c76"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/tts-pilot-asr-20261014-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 5224,
+        "sha256": "d2db3f712ea86f74e0b9917e9513bf4cf6c187e7b579806c411ccb6ca70cc8dc",
+        "git_blob_sha1": "6248844206892a95e0722f20fbd3b70e7b15166c"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/tts-quality-probe-20261014-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 1198,
+        "sha256": "f516406eab52aacaf8e0ca2ec31705829bffc17a261c64b50e4522ba68e32106",
+        "git_blob_sha1": "054c47e166d6743ae724ce02a7f88afdd88b674b"
+      },
+      {
+        "path": "research/consolidation/archive/workflows/20261217/tts-quality-remaining-20261014-v1.yml.txt",
+        "mode": "100644",
+        "bytes": 1502,
+        "sha256": "eecf226fcf03fe0a5be29992fc54d440eac87f79fdfdb05132f8d71968f122ae",
+        "git_blob_sha1": "65d6964de0903330501b1a3946566560b7c3f068"
+      }
+    ]
+  }
 }

@@ -171,7 +171,7 @@ def main() -> int:
     assert mixed["leave_one_voice_out"]["accuracy"] < 1.0
 
     workflow = (
-        ROOT / ".github" / "workflows" / "decoder-boundary-separability.yml"
+        ROOT / "research" / "consolidation" / "archive" / "workflows" / "20261217" / "decoder-boundary-separability.yml.txt"
     ).read_text(encoding="utf-8")
     assert "bundle/train/dataset-index.jsonl" in workflow
     assert "bundle/calibration/dataset-index.jsonl" not in workflow

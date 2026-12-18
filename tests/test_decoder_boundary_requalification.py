@@ -74,7 +74,7 @@ def negative_metrics(*, false_accepts: int = 0) -> dict:
 
 
 def main() -> int:
-    workflow = (ROOT / ".github" / "workflows" / "decoder-boundary-requalification.yml").read_text(
+    workflow = (ROOT / "research" / "consolidation" / "archive" / "workflows" / "20261217" / "decoder-boundary-requalification.yml.txt").read_text(
         encoding="utf-8"
     )
     assert POLICY == "retained-decoder-grid-product-boundary-requalification-v3"
