@@ -30,9 +30,15 @@
 - 目标 FAR ≤ 0.10/h 需 ≥ 29.96 h（0 误触）或 47.44 h（1 误触）。
 - 即使全包 + 现有 2.8 h 全用上仍差约 4.5 倍。**这条源不能单独放行**，但可把 DEV 曲线的最低可验证 FAR 从 0.173 h 的 17.3/h 降到 0.45/h，是有意义的独立负例基线。
 
+## 已验证：DEV-NEG manifest（41 实测）
+
+- 解包到 `/vsdata/leiwenjun/work/audio_process/_scratch/himia-neg-raw-20261218`（**不要解到 `/tmp`**：根分区 `/` 已 100% 满，首次解到 `/tmp` 失败，清理后移到 `/vsdata`）；16,343 / 16,343 wav 完整。
+- `plan/build_himia_negative_manifest.py` 生成 metadata（split=dev、speaker_id=himia-<id>、source_id=openslr-120-himia-cw、room_id=himia-room），再过 `plan/build_manifest.py --allow-absolute`：`rows=16343`、`valid=true`、0 errors、0 warnings；16,343 条 `pcm_sha256` 全部 64 hex；实测总时长 6.645 h；35 speaker。
+- FAR 上界：6.645 h 下 0 误触 one-sided 95% = 0.451/h。仍不能放行 0.1/h，但可作独立 DEV-NEG 曲线数据。
+
 ## 下一步
 
-1. 从原始包取未进 holdout 的 9,337 条 + holdout 7,006 条，共 16,343 条，生成 `DEV-NEG` manifest（`split=dev`，`source_id=openslr-120-himia-cw`，`speaker_id=himia-<id>`），用 `plan/build_manifest.py` + `eval/manifest_check.py` 校验。
+1. 在 `DEV-NEG` 上跑 IFORD 56 / 44B 检测，输出 `references.jsonl` / `detections.jsonl`，进 `eval/iteration_report.py curve` 得独立 FRR@FAR；当前只有 manifest，尚无检测事件 → 曲线待跑。
 2. 用 IFORD 56 / 44B 在 `DEV-NEG` 上重跑检测，产出 `references.jsonl` / `detections.jsonl`，进 `eval/iteration_report.py curve` 得到真正独立的 FRR@FAR 曲线。
 3. 继续扩负例到 ≥30 h（0 误触）或 ≥47 h（允许 1 次误触）；可用 HI-MIA 其余子集或其他开源负例，须重新做 zero-overlap 检查。
 4. SEALED 负例单独留 ≥24 h，用 `plan/sealed_gate.py` 一次放行。
