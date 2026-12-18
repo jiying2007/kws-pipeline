@@ -138,11 +138,13 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 5. FAR 对齐硬门：候选 `negative_far_per_hour` 不得高于基线 + `far_parity_abs_per_hour`（默认 0.1/h）；不满足时无论 FRR CI 多好都 `REJECT`；
 6. `SEALED` 集只在 W11 用一次，不入库公开。
 
-## 下一步（W2）
+## 下一步（W2，量化）
 
-1. 56 已完成：见下方 41 记录；44B 只有聚合表，需重跑 `iford_pair44` 并保存逐项事件后才能进同一 harness。
-2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`（用 `plan/build_manifest.py`）。
-3. 启动合成正例扩量（多 TTS、多声线）与真人采集；用独立样本做真正的固定 FAR 曲线，不用开发集回放替代。
+1. 负例曝光：固定 FAR=0.10/h 的 one-sided 95% 上界要求：0 次误触时 ≥29.96 h 负例；1 次误触时 ≥47.44 h。当前开发回放仅 0.173 h，至少补 173 倍曝光；不能用开发集回放替代。
+2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`（用 `plan/build_manifest.py`）；`speaker_id` / `source_id` / `room_id` / `pcm_sha256` 不得跨 split。
+3. 正例扩量：合成 ≥10k/词、真人 ≥2k/词；qwen3 42 条仅作种子，旧发布划分有 5 名说话人跨 split，禁止直接复用。
+4. 在独立负例集上重做 56 / 44B 的 FRR@FAR 曲线；`SEALED` 只在 W11 用一次，不入库公开。
+5. 候选放行必须同时过 `compare` 的 worst-keyword FRR 配对区间与 FAR parity 硬门；FAR 超基线 +0.1/h 时无论 FRR 改善多少都 `REJECT`。
 
 ## 远程执行记录（aiot22，2026-12-17）
 
