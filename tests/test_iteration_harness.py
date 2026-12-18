@@ -13,9 +13,11 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "eval"))
+sys.path.insert(0, str(ROOT / "plan"))
 
 import iteration_report as ir  # noqa: E402
 import manifest_check as mc  # noqa: E402
+import negative_exposure_budget as neb  # noqa: E402
 import score_events as se  # noqa: E402
 
 PRE_MS = 150.0
@@ -273,6 +275,30 @@ class RecordTests(unittest.TestCase):
         record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
         record["config_sha256"] = "xyz"
         self.assertFalse(ir.validate_record(record)["valid"])
+
+
+class NegativeExposureBudgetTests(unittest.TestCase):
+    def test_known_budgets(self):
+        self.assertAlmostEqual(neb.required_hours(0, 0.1), 29.9573227355, places=6)
+        self.assertAlmostEqual(neb.required_hours(1, 0.1), 47.4386451839, places=6)
+
+    def test_budget_matches_scoring_bound(self):
+        for count in (0, 1, 2):
+            hours = neb.required_hours(count, 0.1)
+            with self.subTest(count=count):
+                self.assertLessEqual(
+                    se.poisson_rate_upper_bound_per_hour(count, hours), 0.1 + 1e-9)
+                self.assertGreater(
+                    se.poisson_rate_upper_bound_per_hour(count, hours * 0.99), 0.1)
+
+    def test_cli_json(self):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            code = neb.main(["--far", "0.1", "--false-alarms", "0", "1", "--json"])
+        self.assertEqual(code, 0)
+        report = json.loads(stdout.getvalue())
+        self.assertEqual(report["schema"], neb.SCHEMA)
+        self.assertEqual([row["false_alarms"] for row in report["exposure"]], [0, 1])
 
 
 if __name__ == "__main__":

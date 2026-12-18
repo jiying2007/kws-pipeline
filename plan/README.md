@@ -140,7 +140,7 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 
 ## 下一步（W2，量化）
 
-1. 负例曝光：固定 FAR=0.10/h 的 one-sided 95% 上界要求：0 次误触时 ≥29.96 h 负例；1 次误触时 ≥47.44 h。当前开发回放仅 0.173 h，至少补 173 倍曝光；不能用开发集回放替代。
+1. 负例曝光：固定 FAR=0.10/h 的 one-sided 95% 上界要求：0 次误触时 ≥29.96 h 负例；1 次误触时 ≥47.44 h。当前开发回放仅 0.173 h，至少补 173 倍曝光；不能用开发集回放替代。用 `python3 plan/negative_exposure_budget.py --far 0.10 --false-alarms 0 1 2` 复算预算。
 2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`（用 `plan/build_manifest.py`）；`speaker_id` / `source_id` / `room_id` / `pcm_sha256` 不得跨 split。
 3. 正例扩量：合成 ≥10k/词、真人 ≥2k/词；qwen3 42 条仅作种子，旧发布划分有 5 名说话人跨 split，禁止直接复用。
 4. 在独立负例集上重做 56 / 44B 的 FRR@FAR 曲线；`SEALED` 只在 W11 用一次，不入库公开。
