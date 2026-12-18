@@ -55718,6 +55718,37 @@
         }
       ],
       "execution_authority": "Existing hosted test environment only. Tests with optional dependencies retain their skip guards. This change grants no device or publication authority."
+    },
+    {
+      "id": "english-v7-common-word-evidence-readback-20261218",
+      "date": "2026-12-18",
+      "base_commit": "244b41d9f4ff971d34217c76fa1f55089513e698",
+      "workflow_source_commit": "1e9dbc2ccdd9d8c3c9daaeb901a81c332bc952c2",
+      "previous_manifest_sha256": "6578f80d7bf47c83cef81b6306260bcdfce29aaf17ab326bc302d54525a6bd71",
+      "workflow_source_changed": true,
+      "registration_changes_workflow_source": false,
+      "scope": "Register the active English KWS V7 admission workflow after adding normal and stripped/optimized offline evidence-readback tests.",
+      "rationale": "PR 942 CI run 50246273987 rejected the stale active workflow byte pin. Preserve the historical sources and all existing checks; register only the exact active workflow bytes already exercised by the candidate admission run.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14854,
+            "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
+            "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15020,
+            "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
+            "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
+          }
+        }
+      ],
+      "execution_authority": "Offline replay tests use constructed fixtures. This receipt does not authorize inference, training, promotion or device qualification."
     }
   ],
   "current_added_active_workflows": [
@@ -55892,9 +55923,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 14854,
-      "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
-      "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+      "bytes": 15020,
+      "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
+      "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
     },
     {
       "path": ".github/workflows/powsm-controls-preparation.yml",
