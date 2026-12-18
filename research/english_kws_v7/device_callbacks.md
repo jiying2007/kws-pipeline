@@ -102,3 +102,31 @@ both behave as expected before a long soak. Never regenerate a missing seal or
 relax the edge margin to account for a gap. Legacy v1 is unchanged; older
 synthetic v2 experiments without producer receipts are not admissible evidence
 for the revised reader.
+
+
+### Orderly end of a timed board capture
+
+Select a fresh CPU receipt path and use `collect_runtime_soak.py` with
+`--session-id`, `--clock-id` and `--drain-timeout-seconds` when the measured
+owner supports the Linux socket handshake. The tool passes the open descriptor
+number as `KWS_SOAK_DRAIN_FD`. The owner must not leak this descriptor to other
+processes. Control I/O runs off the capture and inference paths:
+
+1. At the scheduled stop request, the sampler sends one byte `D`. The owner
+   stops accepting new capture, resolves every in-flight publish outcome,
+   drains the consumer, checks the producer seal and closes both journals.
+2. Only after successful I/O does the still-live owner send one byte `A`. It
+   waits on the same socket; neither successful exit nor a signal is an ACK.
+3. The sampler takes the final CPU/RSS/thread sample, then sends one byte `R`.
+   The owner closes the socket and exits zero. Missing or invalid
+   acknowledgement, timeout, and unsuccessful exit do not produce a CPU
+   receipt. Sampling continues during drain; release and exit are excluded.
+
+Plan `--hours` so that the observed clock period, capture startup and shutdown
+phase can fit enough whole blocks for the frozen G0 sample minimum. Wall time
+at the minimum is not enough when the sample clock is slightly slow. Verify
+both existing CPU/audio edge margins from the short run, plus actual writer
+queue high-water, bytes per second and spool headroom. Do not pad samples,
+trim completed rows, extend frozen margins or switch on this protocol in a
+wrapper that does not own capture shutdown. This handshake does not change
+the room reader's raw count, loss, cadence or threshold checks.

@@ -9,6 +9,66 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
+def test_drain(root: pathlib.Path) -> None:
+    output = root / "drained.json"
+    closed = root / "producer-closed.json"
+    released = root / "released.txt"
+    cmd = [
+        sys.executable, str(ROOT / "tools" / "collect_runtime_soak.py"),
+        "--hours", "0.00004", "--sample-seconds", "0.015",
+        "--output", str(output), "--session-id", "paced",
+        "--clock-id", "board-clock", "--drain-timeout-seconds", "0.65",
+        "--command", sys.executable, "-c",
+    ]
+    opening = (
+        "import json, os, pathlib, socket, sys, time\n"
+        "sock = socket.socket(fileno=int(os.environ['KWS_SOAK_DRAIN_FD']))\n"
+        "if sock.recv(1) != b'D': raise RuntimeError('missing drain')\n"
+    )
+    child = opening + (
+        "request = time.monotonic_ns()\n"
+        "time.sleep(0.070)\n"
+        "pathlib.Path(sys.argv[1]).write_text(json.dumps(dict(blocks=10, frames=6400)))\n"
+        "closed = time.monotonic_ns()\n"
+        "sock.sendall(b'A')\n"
+        "if sock.recv(1) != b'R': raise RuntimeError('missing release')\n"
+        "pathlib.Path(sys.argv[2]).write_text(str(time.monotonic_ns()))\n"
+        "sock.close()\n"
+        "print(request, closed)\n"
+    )
+    run = subprocess.run(cmd + [child, str(closed), str(released)],
+                         text=True, capture_output=True, timeout=8, check=True)
+    request, last_close = map(int, run.stdout.splitlines()[0].split())
+    report = json.loads(output.read_text())
+    receipt = report["drain"]
+    window = report["monotonic_window"]
+    release = int(released.read_text())
+    assert json.loads(closed.read_text()) == {"blocks": 10, "frames": 6400}
+    assert receipt["protocol"] == "linux-fd-dar-v1"
+    assert window["start_ns"] < receipt["request_ns"] <= request < last_close
+    assert last_close <= receipt["ack_ns"] <= window["stop_ns"] <= receipt["release_ns"] <= release
+    assert report["termination_returncode"] == 0
+    assert any(receipt["request_ns"] < window["start_ns"] + round(row["elapsed_s"] * 1e9) < last_close
+               for row in report["samples"])
+    assert report["wall_seconds"] == (window["stop_ns"] - window["start_ns"]) / 1e9
+
+    repeat = subprocess.run(cmd + [child], capture_output=True, timeout=8)
+    assert repeat.returncode == 2 and b"fresh --output" in repeat.stderr
+    output.unlink()
+    for code, expected in (
+        ("pass", b"exited early"),
+        (opening + "time.sleep(5)", b"acknowledgement timed out"),
+        (opening + "sock.sendall(b'X'); time.sleep(5)", b"expected drain acknowledgement"),
+        (opening + "sock.sendall(b'AA'); time.sleep(5)", b"drain acknowledgement"),
+        (opening + "sock.sendall(b'A'); sock.recv(1); sys.exit(17)", b"failed after release: 17"),
+        (opening + "sock.sendall(b'A'); sock.recv(1); time.sleep(5)", b"timed out"),
+    ):
+        failed = subprocess.run(cmd + [code], capture_output=True, timeout=8)
+        assert failed.returncode != 0 and expected in failed.stderr, failed.stderr
+        assert not output.exists()
+
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         output = pathlib.Path(td) / "soak.json"
@@ -97,6 +157,7 @@ def main() -> int:
         assert child_id == bounds["clock_id"] == "captured-clock"
         assert bounds["start_ns"] < child_ns < bounds["stop_ns"]
         assert captured["wall_seconds"] == (bounds["stop_ns"] - bounds["start_ns"]) / 1e9
+        test_drain(pathlib.Path(td))
     print("test_runtime_soak: ok")
     return 0
 

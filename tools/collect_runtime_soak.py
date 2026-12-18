@@ -6,6 +6,7 @@ import json
 import math
 import os
 import pathlib
+import socket
 import subprocess
 import time
 
@@ -92,6 +93,8 @@ def main() -> int:
     parser.add_argument("--sample-seconds", type=float, default=60.0)
     parser.add_argument("--session-id", help="join this soak and the child's realtime block journal")
     parser.add_argument("--clock-id", help="capture clock namespace for a scored realtime journal (CLOCK_MONOTONIC)")
+    parser.add_argument("--drain-timeout-seconds", type=float,
+                        help="opt in to drain/ack/release on KWS_SOAK_DRAIN_FD (requires --clock-id)")
     parser.add_argument(
         "--command",
         required=True,
@@ -108,48 +111,104 @@ def main() -> int:
 
     if args.clock_id is not None and (not args.clock_id.strip() or args.session_id is None):
         parser.error("--clock-id requires a nonempty clock ID and --session-id")
+    drain_timeout = args.drain_timeout_seconds
+    if drain_timeout is not None:
+        if args.clock_id is None or not math.isfinite(drain_timeout) or not 0 < drain_timeout <= 60:
+            parser.error("--drain-timeout-seconds must be in (0, 60] and requires --clock-id")
+        if args.output.exists():
+            parser.error("drain mode requires a fresh --output")
     capacity_cpus = online_cpu_count()
     child_env = None
     if args.session_id is not None:
         child_env = dict(os.environ, KWS_SOAK_SESSION_ID=args.session_id)
     if args.clock_id is not None:
         child_env["KWS_SOAK_CLOCK_ID"] = args.clock_id
-    started_ns = time.monotonic_ns()
-    process = subprocess.Popen(args.command, env=child_env)
-    initial_cpu = process_cpu_seconds(process.pid)
+    control = None
+    if drain_timeout is None:
+        started_ns = time.monotonic_ns()
+        process = subprocess.Popen(args.command, env=child_env)
+    else:
+        control, child = socket.socketpair()
+        try:
+            with child:
+                child_env["KWS_SOAK_DRAIN_FD"] = str(child.fileno())
+                started_ns = time.monotonic_ns()
+                process = subprocess.Popen(args.command, env=child_env, pass_fds=(child.fileno(),))
+        except BaseException:
+            control.close()
+            raise
+
+    def sample(at_ns: int) -> dict:
+        return {
+            "elapsed_s": (at_ns - started_ns) / 1e9,
+            "rss_kib": process_rss_kib(process.pid),
+            "cpu_seconds": process_cpu_seconds(process.pid),
+            "thread_count": process_thread_count(process.pid),
+            "temp_c": thermal_max_c(),
+        }
+
     samples: list[dict] = []
     completed_requested_duration = False
+    drain = None
     try:
+        initial_cpu = process_cpu_seconds(process.pid)
         duration_s = args.hours * 3600.0
         while True:
-            elapsed_s = (time.monotonic_ns() - started_ns) / 1e9
+            now_ns = time.monotonic_ns()
+            elapsed_s = (now_ns - started_ns) / 1e9
             if process.poll() is not None:
                 raise RuntimeError(f"soak command exited early: {process.returncode}")
             if elapsed_s >= duration_s:
                 completed_requested_duration = True
                 break
-            samples.append(
-                {
-                    "elapsed_s": elapsed_s,
-                    "rss_kib": process_rss_kib(process.pid),
-                    "cpu_seconds": process_cpu_seconds(process.pid),
-                    "thread_count": process_thread_count(process.pid),
-                    "temp_c": thermal_max_c(),
-                }
-            )
+            samples.append(sample(now_ns))
             time.sleep(min(args.sample_seconds, max(0.0, duration_s - (time.monotonic_ns() - started_ns) / 1e9)))
 
+        if control is not None:
+            request_ns = time.monotonic_ns()
+            deadline_ns = request_ns + round(drain_timeout * 1e9)
+            control.settimeout(drain_timeout)
+            control.sendall(b"D")
+            while True:
+                remaining = (deadline_ns - time.monotonic_ns()) / 1e9
+                if remaining <= 0:
+                    raise RuntimeError("soak drain acknowledgement timed out")
+                control.settimeout(min(args.sample_seconds, remaining))
+                try:
+                    ack = control.recv(2)
+                except TimeoutError:
+                    now_ns = time.monotonic_ns()
+                    if now_ns < deadline_ns:
+                        samples.append(sample(now_ns))
+                    continue
+                ack_ns = time.monotonic_ns()
+                if ack_ns > deadline_ns:
+                    raise RuntimeError("soak drain acknowledgement timed out")
+                if ack != b"A" or process.poll() is not None:
+                    raise RuntimeError("expected drain acknowledgement from a live soak child")
+                break
+
         final_ns = time.monotonic_ns()
-        samples.append(
-            {
-                "elapsed_s": (final_ns - started_ns) / 1e9,
-                "rss_kib": process_rss_kib(process.pid),
-                "cpu_seconds": process_cpu_seconds(process.pid),
-                "thread_count": process_thread_count(process.pid),
-                "temp_c": thermal_max_c(),
-            }
-        )
+        samples.append(sample(final_ns))
+        if control is not None:
+            if process.poll() is not None or any(samples[-1][key] is None for key in
+                                                  ("rss_kib", "cpu_seconds", "thread_count")):
+                raise RuntimeError("soak child did not remain measurable through the final sample")
+            release_ns = time.monotonic_ns()
+            control.settimeout(drain_timeout)
+            control.sendall(b"R")
+            if control.recv(1) != b"":
+                raise RuntimeError("unexpected soak data after drain acknowledgement")
+            remaining = drain_timeout - (time.monotonic_ns() - release_ns) / 1e9
+            if remaining <= 0:
+                raise RuntimeError("soak child exit timed out after release")
+            if process.wait(timeout=remaining) != 0:
+                raise RuntimeError(f"soak child failed after release: {process.returncode}")
+            drain = {"protocol": "linux-fd-dar-v1", "request_ns": request_ns,
+                     "ack_ns": ack_ns, "release_ns": release_ns}
     finally:
+        if control is not None:
+            control.close()
         if process.poll() is None:
             process.terminate()
             try:
@@ -203,10 +262,11 @@ def main() -> int:
     if args.clock_id is not None:
         result["monotonic_window"] = {"clock_id": args.clock_id, "start_ns": started_ns, "stop_ns": final_ns}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n",
-        encoding="utf-8",
-    )
+    if drain is not None:
+        result["drain"] = drain
+    payload = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    with args.output.open("x" if drain is not None else "w", encoding="utf-8") as out:
+        out.write(payload)
     print(f"wrote soak evidence: {args.output}")
     return 0
 
