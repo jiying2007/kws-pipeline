@@ -145,6 +145,7 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 3. 正例扩量：合成 ≥10k/词、真人 ≥2k/词；qwen3 42 条仅作种子，旧发布划分有 5 名说话人跨 split，禁止直接复用。
 4. 在独立负例集上重做 56 / 44B 的 FRR@FAR 曲线；`SEALED` 只在 W11 用一次，不入库公开。
 5. 候选放行必须同时过 `compare` 的 worst-keyword FRR 配对区间与 FAR parity 硬门；FAR 超基线 +0.1/h 时无论 FRR 改善多少都 `REJECT`。
+6. 跨分支门禁依赖：当前主迭代分支仍是 73 条 active workflow，`tools/verify_research_sources.py` 报 `active workflow inventory changed`；收敛分支 `plan/workflow-consolidation-20261217` 已改为 10 active + 63 archived 并通过，应先合并该分支或将其 rebase 到迭代分支后再跑全量门禁。
 
 ## 远程执行记录（aiot22，2026-12-17）
 
