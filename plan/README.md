@@ -146,6 +146,7 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 4. 在独立负例集上重做 56 / 44B 的 FRR@FAR 曲线；`SEALED` 只在 W11 用一次，不入库公开。
 5. 候选放行必须同时过 `compare` 的 worst-keyword FRR 配对区间与 FAR parity 硬门；FAR 超基线 +0.1/h 时无论 FRR 改善多少都 `REJECT`。
 6. 跨分支门禁已收口：迭代分支已合并 workflow 收敛（10 active + 63 archived），并把本分支新增的 3 个测试声明加入 `ci.yml`；`python tools/verify_research_sources.py` 与 `python tools/test_inventory.py --official-workflows` 均通过。
+7. 工具侧统计功效门禁：Poisson 上界反解统一到 `eval/score_events.py`，`plan/negative_exposure_budget.py` 只保留 CLI；`plan/gates.json` 的 `min_negative_hours` 由 24 提升到 30，`check-gates` 新增 `gate_config_negative_hours_budget` 自洽检查——配置门槛低于 FAR=0.10/h 所需 29.96 h 即失败；`curve` 只从「FAR 达标且曝光充分」的点选 operating point，否则返回 `status=INSUFFICIENT_EXPOSURE`、`selected=null`。旧 44B 开发回放（0.173 h）因此不能被误读为固定 FAR 曲线。
 
 ## 远程执行记录（aiot22，2026-12-17）
 

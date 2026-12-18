@@ -1,54 +1,35 @@
 #!/usr/bin/env python3
-"""Compute negative exposure needed for an upper-bounded FAR target."""
+"""Compute negative exposure needed for an upper-bounded FAR target.
+
+The Poisson tail inversion lives in eval/score_events.py so the budget
+calculator and the evaluation gates cannot drift apart.
+"""
 from __future__ import annotations
 
 import argparse
 import json
-import math
+import pathlib
+import sys
 
+EVAL = pathlib.Path(__file__).resolve().parents[1] / "eval"
+if str(EVAL) not in sys.path:
+    sys.path.insert(0, str(EVAL))
+
+import score_events as se  # noqa: E402
 
 SCHEMA = "kws-negative-exposure-budget-v1"
 
-
-def poisson_cdf(count: int, lam: float) -> float:
-    """P(X <= count) for X ~ Poisson(lam)."""
-    if lam <= 0.0:
-        return 1.0
-    term = math.exp(-lam)
-    total = term
-    for index in range(1, count + 1):
-        term *= lam / index
-        total += term
-    return total
+poisson_cdf = se.poisson_cdf
 
 
-def poisson_upper_count(count: int, confidence: float) -> float:
-    """Upper Poisson mean with 1 - confidence tail above ``count``."""
-    if isinstance(count, bool) or count < 0:
-        raise ValueError("false-alarm count must be a non-negative integer")
-    if not math.isfinite(confidence) or not 0.0 < confidence < 1.0:
-        raise ValueError("confidence must be strictly between 0 and 1")
-    alpha = 1.0 - confidence
-    low = 0.0
-    high = max(1.0, float(count + 1))
-    while poisson_cdf(count, high) > alpha:
-        high *= 2.0
-        if high > 1.0e12:
-            raise ValueError("Poisson upper bound search did not converge")
-    for _ in range(200):
-        mid = (low + high) / 2.0
-        if poisson_cdf(count, mid) > alpha:
-            low = mid
-        else:
-            high = mid
-    return (low + high) / 2.0
+def poisson_upper_count(count: int, confidence: float = 0.95) -> float:
+    return se.poisson_upper_count(count, confidence=confidence)
 
 
-def required_hours(count: int, far_per_hour: float, confidence: float = 0.95) -> float:
-    """Hours of negative exposure needed for a one-sided FAR upper bound."""
-    if not math.isfinite(far_per_hour) or far_per_hour <= 0.0:
-        raise ValueError("far_per_hour must be finite and positive")
-    return poisson_upper_count(count, confidence) / far_per_hour
+def required_hours(count: int, far_per_hour: float,
+                   confidence: float = 0.95) -> float:
+    return se.required_negative_hours(count, far_per_hour,
+                                      confidence=confidence)
 
 
 def build_report(counts, far_per_hour: float, confidence: float) -> dict:
@@ -60,7 +41,8 @@ def build_report(counts, far_per_hour: float, confidence: float) -> dict:
             {
                 "false_alarms": count,
                 "poisson_upper_count": poisson_upper_count(count, confidence),
-                "required_negative_hours": required_hours(count, far_per_hour, confidence),
+                "required_negative_hours": required_hours(count, far_per_hour,
+                                                          confidence),
             }
             for count in counts
         ],

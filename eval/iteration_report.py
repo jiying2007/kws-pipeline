@@ -140,11 +140,18 @@ def cmd_curve(args) -> int:
         {item["confidence"] for items in detections.values() for item in items},
         reverse=True,
     )
+    gates = load_json(pathlib.Path(args.gates) if args.gates else DEFAULT_GATES)
+    confidence = gates.get("bootstrap", {}).get("confidence", 0.95)
     thresholds = args.threshold if args.threshold else [None] + scores
     points = []
     for threshold in thresholds:
         filtered = _filter_threshold(detections, threshold)
         summary, _, _ = se.score(recordings, filtered, pre_s, post_s)
+        hours = summary["negative_recording_audio_hours"]
+        false_accepts = summary["negative_recording_false_accepts"]
+        required = (se.required_negative_hours(false_accepts, args.target_far,
+                                              confidence=confidence)
+                    if hours and hours > 0 else None)
         points.append(
             {
                 "threshold": threshold,
@@ -156,20 +163,25 @@ def cmd_curve(args) -> int:
                      if stats["expected"]),
                     default=0.0,
                 ),
-                "negative_hours": summary["negative_recording_audio_hours"],
-                "negative_false_accepts": summary["negative_recording_false_accepts"],
+                "negative_hours": hours,
+                "negative_false_accepts": false_accepts,
                 "negative_far_per_hour": summary["negative_recording_far_per_hour"],
                 "negative_far_upper95_per_hour": summary[
                     "negative_recording_far_upper_95_per_hour"
                 ],
+                "required_negative_hours": required,
+                "exposure_ok": bool(hours and required is not None
+                                    and hours >= required),
                 "p95_post_end_latency_ms": summary["p95_post_end_latency_ms"],
             }
         )
-    feasible = [
+    far_feasible = [
         point for point in points
         if point["negative_far_per_hour"] is not None
         and point["negative_far_per_hour"] <= args.target_far
     ]
+    feasible = [point for point in far_feasible if point["exposure_ok"]]
+    exposure_limited = [point for point in far_feasible if not point["exposure_ok"]]
     selected = min(
         feasible,
         key=lambda point: (
@@ -178,9 +190,19 @@ def cmd_curve(args) -> int:
             -(point["threshold"] or 0.0),
         ),
     ) if feasible else None
+    if feasible:
+        status = "OK"
+    elif exposure_limited:
+        status = "INSUFFICIENT_EXPOSURE"
+    else:
+        status = "NO_OPERATING_POINT"
     report = {
         "schema": "kws-iteration-curve-v1",
         "target_far_per_hour": args.target_far,
+        "confidence": confidence,
+        "status": status,
+        "far_feasible_points": len(far_feasible),
+        "exposure_limited_points": len(exposure_limited),
         "points": points,
         "selected": selected,
     }
@@ -343,6 +365,20 @@ def evaluate_gates(summary: dict, gates: dict, system: dict | None = None) -> di
          qual.get("far_per_hour_max"))
     gate("negative_hours", summary.get("negative_recording_audio_hours"),
          qual.get("min_negative_hours"), "min")
+
+    # The configured exposure floor must itself support the configured FAR
+    # target at the configured confidence; otherwise a passing summary can
+    # still have a FAR upper bound above the target.
+    far_target = qual.get("far_per_hour_max")
+    min_hours = qual.get("min_negative_hours")
+    confidence = gates.get("bootstrap", {}).get("confidence", 0.95)
+    if (min_hours is not None and far_target is not None
+            and isinstance(far_target, (int, float)) and far_target > 0):
+        needed = se.required_negative_hours(0, far_target, confidence=confidence)
+        _check(checks, "gate_config_negative_hours_budget", min_hours, needed,
+               min_hours >= needed,
+               "configured exposure floor must bound FAR at target confidence")
+
     gate("p95_word_end_latency_ms", summary.get("p95_post_end_latency_ms"),
          qual.get("p95_word_end_latency_ms_max"))
 
@@ -444,6 +480,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("curve")
     common(p)
     p.add_argument("--target-far", type=float, default=0.10)
+    p.add_argument("--gates", default=None,
+                   help="gates JSON for confidence (default: plan/gates.json)")
     p.add_argument("--threshold", type=float, action="append", default=None)
     p.add_argument("--out")
     p.set_defaults(func=cmd_curve)

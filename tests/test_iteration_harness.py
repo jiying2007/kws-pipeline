@@ -96,6 +96,10 @@ class ScoreTests(unittest.TestCase):
 class CurveTests(unittest.TestCase):
     def test_curve_selects_operating_point(self):
         refs, base_dets, _ = make_fixture()
+        # 4 x 8h negatives: enough exposure to bound FAR at 0.10/h.
+        for row in refs:
+            if row["recording"].startswith("neg-"):
+                row["duration_s"] = 28800.0
         dets = list(base_dets) + [{"recording": "neg-s1", "keyword_id": 1,
                                    "time_s": 100.0, "confidence": 0.5}]
         with tempfile.TemporaryDirectory() as tmp:
@@ -117,6 +121,36 @@ class CurveTests(unittest.TestCase):
             self.assertIsNotNone(report["selected"])
             self.assertLessEqual(report["selected"]["negative_far_per_hour"], 0.1)
             self.assertEqual(report["selected"]["threshold"], 0.9)
+            self.assertEqual(report["status"], "OK")
+            self.assertTrue(report["selected"]["exposure_ok"])
+
+    def test_curve_rejects_operating_point_without_exposure(self):
+        refs, base_dets, _ = make_fixture()  # only 4h negative exposure
+        dets = list(base_dets) + [{"recording": "neg-s1", "keyword_id": 1,
+                                   "time_s": 100.0, "confidence": 0.5}]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            ref_path = tmp / "refs.jsonl"
+            det_path = tmp / "dets.jsonl"
+            out_path = tmp / "curve.json"
+            ref_path.write_text("\n".join(json.dumps(r) for r in refs) + "\n",
+                                encoding="utf-8")
+            det_path.write_text("\n".join(json.dumps(d) for d in dets) + "\n",
+                                encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = ir.main(["curve", "--references", str(ref_path),
+                                "--detections", str(det_path),
+                                "--target-far", "0.1",
+                                "--out", str(out_path)])
+            self.assertEqual(code, 0)
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "INSUFFICIENT_EXPOSURE")
+            self.assertIsNone(report["selected"])
+            self.assertGreater(report["far_feasible_points"], 0)
+            self.assertEqual(report["far_feasible_points"],
+                             report["exposure_limited_points"])
+            self.assertGreater(report["points"][0]["required_negative_hours"],
+                               report["points"][0]["negative_hours"])
 
 
 class CompareTests(unittest.TestCase):
@@ -193,7 +227,7 @@ class GateTests(unittest.TestCase):
     def _summary(self):
         return {
             "frr": 0.01, "frr_upper95": 0.015,
-            "negative_recording_audio_hours": 24.0,
+            "negative_recording_audio_hours": 32.0,
             "negative_recording_false_accepts": 0,
             "negative_recording_far_per_hour": 0.0,
             "negative_recording_far_upper_95_per_hour": 0.12,
@@ -229,6 +263,15 @@ class GateTests(unittest.TestCase):
         self.assertIn("p95_word_end_latency_ms", report["failed"])
         self.assertIn("p99_inference_ms", report["failed"])
         self.assertIn("cpu_pct", report["failed"])
+
+    def test_gate_config_exposure_floor_must_support_far(self):
+        gates = ir.load_json(ir.DEFAULT_GATES)
+        gates["qualification"]["min_negative_hours"] = 24.0
+        report = ir.evaluate_gates(self._summary(), gates)
+        self.assertFalse(report["passed"])
+        self.assertIn("gate_config_negative_hours_budget", report["failed"])
+        gates["qualification"]["min_negative_hours"] = 30.0
+        self.assertTrue(ir.evaluate_gates(self._summary(), gates)["passed"])
 
 
 class ManifestTests(unittest.TestCase):

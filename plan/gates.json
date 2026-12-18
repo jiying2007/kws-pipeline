@@ -16,7 +16,7 @@
     "per_keyword_frr_upper95_max": 0.08,
     "far_per_hour_max": 0.1,
     "far_upper95_per_hour_max": 0.13,
-    "min_negative_hours": 24.0,
+    "min_negative_hours": 30.0,
     "min_positive_per_keyword": 600,
     "min_speakers": 40,
     "p95_word_end_latency_ms_max": 500.0,
