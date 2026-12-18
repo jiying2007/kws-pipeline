@@ -1,4 +1,5 @@
 #include "v7_kws_stream.h"
+#include "v7_fp_contract.h"
 #include <float.h>
 #include <limits.h>
 #include <math.h>
@@ -6,9 +7,6 @@
 #include <stdint.h>
 #include <string.h>
 
-#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)
-#error "V7 model parity prohibits -ffast-math and -ffinite-math-only"
-#endif
 _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,
                "model requires IEEE754 binary32");
 _Static_assert(sizeof(int16_t)==2 && CHAR_BIT==8,
