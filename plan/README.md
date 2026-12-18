@@ -135,7 +135,8 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 2. `compare` 输出配对 bootstrap 95% 区间（按 `speaker_id` 聚类）；
 3. 区间上界 ≤ `non_inferiority_margin`（+1pp）且下界 < 0 → `PROMOTE`；
 4. 上界 ≤ +1pp 但下界 ≥ 0 → `NON_INFERIOR`；否则 `REJECT`；
-5. `SEALED` 集只在 W11 用一次，不入库公开。
+5. FAR 对齐硬门：候选 `negative_far_per_hour` 不得高于基线 + `far_parity_abs_per_hour`（默认 0.1/h）；不满足时无论 FRR CI 多好都 `REJECT`；
+6. `SEALED` 集只在 W11 用一次，不入库公开。
 
 ## 下一步（W2）
 
@@ -160,6 +161,6 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 - 切片：repeat 42/57、clean 24/24、overlap 16/24、transfer 23/24、mixed 114/128；误触 speech 19、mixed 17、transfer 6、background 1。harness 命中比 IFORD 严格口径每词多 1 次（含额外事件的正例仍计 1 次命中），交叉核对按 IFORD 严格口径执行
 - 57 配对比较：56 → `candidate57` 的 worst-keyword FRR 差 +0.64pp，95% CI [0, +2.07pp] > +1pp 门 → **REJECT**；56 → `old57` 差 0、CI [0,0] → **NON_INFERIOR**。与原第 57 轮人工判定一致
 - 限制：回放无逐事件置信度 → 单一工作点、无阈值曲线；无词尾真实时标 → 延迟不可评；开发集多次复用 → 不得作为放行证据
-- 44B：41 上新建 `/vsdata/leiwenjun/work/audio_process/.venv-kws44`（torch 2.4.1+cpu / onnxruntime 1.16.3 / numpy 1.24.4），把原仓库缺失的 218 个 build 子目录符号链接到 worktree；用 `build/iford-gate43` 作 root、`build/iford-gate44/L5` 作 traces、`roomB/word31.qdq.onnx` 作 primary，重跑 `--l5 --repeat-check --triple --events-out`，7/7 suite 聚合值与 `build/iford-gate44/triple.json` 完全一致。逐事件 JSON 经 `plan/convert_iford_gate44b_events.py` 进 harness：expected 257 / matched 204 / FRR 20.6%（worst-keyword 23.6%，上界 29.6%），负例 0.173 h 内 29 次 → 167 次/h；56 → 44B 配对比较 verdict=REJECT，差 +6.37pp、CI [+2.88pp, +10.53pp]
+- 44B：41 上新建 `/vsdata/leiwenjun/work/audio_process/.venv-kws44`（torch 2.4.1+cpu / onnxruntime 1.16.3 / numpy 1.24.4），把原仓库缺失的 218 个 build 子目录符号链接到 worktree；用 `build/iford-gate43` 作 root、`build/iford-gate44/L5` 作 traces、`roomB/word31.qdq.onnx` 作 primary，重跑 `--l5 --repeat-check --triple --events-out`，7/7 suite 聚合值与 `build/iford-gate44/triple.json` 完全一致。逐事件 JSON 经 `plan/convert_iford_gate44b_events.py` 进 harness：expected 257 / matched 204 / FRR 20.6%（worst-keyword 23.6%，上界 29.6%），负例 0.173 h 内 29 次 → 167 次/h；56 → 44B 未过滤配对 verdict=REJECT，差 +6.37pp、CI [+2.88pp, +10.53pp]。Gate42 基础事件也附了 soft score，85 个阈值点仍无法达到 FAR≤0.10/h（最低 150/h）；在 56 的 0.624 工作点上，44B FRR 29.9% 看似优于 56 的 88.0%，但 FAR 155.8/h vs 0，旧门会误报 PROMOTE；新 FAR parity 门已强制 REJECT
 - 数据：qwen3 中文 TTS 42 条（kw1 9 / kw2 11 / 易混 22）在 41 上过 `build_manifest.py` 全部通过（pcm 哈希与发布清单逐条一致）；按旧发布划分建 3 split 时 5 名说话人跨 split，被 `manifest_check` 拦截，详见 `plan/data-inventory-20261217.md`
 - 首份 FRR@FAR 曲线：用 `build/iford-gate56/old-{suite}.npz` 双帧一级 softmax 给出事件置信度，265 个阈值点；FAR ≤0.10/h 时 worst-keyword FRR 87%（负例曝光仅 0.173 h，即使 0 误触上界仍 17.3/h）；FAR ≤10/h → 81%，≤50/h → 58.6%，≤100/h → 44%。结果在 `build/baseline-56-conf/curve.json`
