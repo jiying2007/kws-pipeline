@@ -40,6 +40,9 @@ jobs:
           python3 -I -S -B -OO tests/test_active_asr_selective.py
           python3 -B tests/test_research_job_lock.py
           python3 -B tests/test_zipformer_system.py
+          python3 -B tests/test_build_manifest.py
+          python3 -B tests/test_convert_iford_gate44b_events.py
+          python3 -B tests/test_iteration_harness.py
           python3 -I -S -B tests/test_d1_zipformer_system.py
           python3 -I -S -B -O tests/test_d1_zipformer_system.py
           python3 -I -S -B -OO tests/test_d1_zipformer_system.py
