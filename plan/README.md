@@ -28,7 +28,7 @@
 - [x] aiot22 远程验证：分支检出 `e1dd43bc`、Python 测试 24 项通过、CMake 构建 + ctest 7/7 通过
 - [x] 56 基线在 192.168.1.41 上用统一 harness 复现：7 组流 / 537 区间，逐项 IFORD 指标交叉核对通过
 - [x] 57 候选配对比较跑通：`candidate57` = REJECT、`old57` = NON_INFERIOR（与原人工判定一致）
-- [ ] 44B 逐条回放（`tools/codex_assets/iford_pair44.py` 已支持 `--events-output`；41 上无 torch，需在研究环境重跑）
+- [x] 44B 逐条回放（41 上建 `.venv-kws44` 装 torch/onnxruntime，重跑后 7/7 suite 聚合表与 `triple.json` 一致；逐事件 JSON 已进 harness）
 - [ ] 73 → ≤10 条 workflow（单独分支 `plan/workflow-consolidation-20261217`；测试含 62 处 / 28 个路径引用，需同步改测试与 retention 门禁）
 
 ## 工具用法
@@ -160,6 +160,6 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 - 切片：repeat 42/57、clean 24/24、overlap 16/24、transfer 23/24、mixed 114/128；误触 speech 19、mixed 17、transfer 6、background 1。harness 命中比 IFORD 严格口径每词多 1 次（含额外事件的正例仍计 1 次命中），交叉核对按 IFORD 严格口径执行
 - 57 配对比较：56 → `candidate57` 的 worst-keyword FRR 差 +0.64pp，95% CI [0, +2.07pp] > +1pp 门 → **REJECT**；56 → `old57` 差 0、CI [0,0] → **NON_INFERIOR**。与原第 57 轮人工判定一致
 - 限制：回放无逐事件置信度 → 单一工作点、无阈值曲线；无词尾真实时标 → 延迟不可评；开发集多次复用 → 不得作为放行证据
-- 44B：`build/iford-gate44b` 有程序，`build/iford-gate44/*.json` 只有阈值组合聚合表，无逐项事件；`iford_pair44.py` 已加 `--events-output` 可导出逐事件 JSON，但 41 上 python3 / 现有 docker 镜像均无 torch，需换有 torch 的研究环境重跑后进入 harness
+- 44B：41 上新建 `/vsdata/leiwenjun/work/audio_process/.venv-kws44`（torch 2.4.1+cpu / onnxruntime 1.16.3 / numpy 1.24.4），把原仓库缺失的 218 个 build 子目录符号链接到 worktree；用 `build/iford-gate43` 作 root、`build/iford-gate44/L5` 作 traces、`roomB/word31.qdq.onnx` 作 primary，重跑 `--l5 --repeat-check --triple --events-out`，7/7 suite 聚合值与 `build/iford-gate44/triple.json` 完全一致。逐事件 JSON 经 `plan/convert_iford_gate44b_events.py` 进 harness：expected 257 / matched 204 / FRR 20.6%（worst-keyword 23.6%，上界 29.6%），负例 0.173 h 内 29 次 → 167 次/h；56 → 44B 配对比较 verdict=REJECT，差 +6.37pp、CI [+2.88pp, +10.53pp]
 - 数据：qwen3 中文 TTS 42 条（kw1 9 / kw2 11 / 易混 22）在 41 上过 `build_manifest.py` 全部通过（pcm 哈希与发布清单逐条一致）；按旧发布划分建 3 split 时 5 名说话人跨 split，被 `manifest_check` 拦截，详见 `plan/data-inventory-20261217.md`
 - 首份 FRR@FAR 曲线：用 `build/iford-gate56/old-{suite}.npz` 双帧一级 softmax 给出事件置信度，265 个阈值点；FAR ≤0.10/h 时 worst-keyword FRR 87%（负例曝光仅 0.173 h，即使 0 误触上界仍 17.3/h）；FAR ≤10/h → 81%，≤50/h → 58.6%，≤100/h → 44%。结果在 `build/baseline-56-conf/curve.json`

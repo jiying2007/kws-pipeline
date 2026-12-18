@@ -40,11 +40,14 @@
     "slot_tables": "build/iford-gate49/{suite}-0.npz -> info.spans",
     "gate56_replay": "build/iford-gate56/chain-{suite}-calibrated.json [old_cal]",
     "gate57_replay": "build/iford-gate57/full.json [{suite}][old56|candidate57]",
-    "gate44b": "build/iford-gate44b/prog_pcr02 (sha256 79488e90...); only aggregate tables in build/iford-gate44/*.json - no per-slot replay",
+    "gate44b": "build/iford-gate44b/prog_pcr02 (sha256 79488e90...); per-slot replay rebuilt on 2026-12-18 from build/iford-gate43 + build/iford-gate44/L5 with roomB/word31.qdq.onnx; aggregate table build/iford-gate44/triple.json matched 7/7 suites",
+    "gate44b_events": "build/iford-gate44b-events/pair-events.json (schema kws-iford-gate44b-events-v1)",
     "reproductions": [
       "build/baseline-56/baseline-reproduction.json",
       "build/baseline-57-candidate/baseline-reproduction.json",
-      "build/baseline-57-old/baseline-reproduction.json"
+      "build/baseline-57-old/baseline-reproduction.json",
+      "build/baseline-44b/summary.json",
+      "build/baseline-44b-cmp/compare-56-to-44b.json"
     ]
   },
   "eval_sets": {
