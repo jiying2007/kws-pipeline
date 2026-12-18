@@ -83,6 +83,8 @@ jobs:
           python3 -I -S -B tests/test_english_kws_v7_r41_sequence.py -v
           python3 -I -S -B tests/test_english_kws_v7_sequence_readout.py -v
           python3 -I -S -B tests/test_english_kws_v7_paired_source.py -v
+          python3 -I -S -B research/english_kws_v7/g1_evidence/test_replay.py -v
+          python3 -I -S -B -OO research/english_kws_v7/g1_evidence/test_replay.py -v
           python3 -I -S -B tests/test_english_kws_v7_e1_source.py -v
           python3 -I -S -B tests/test_english_kws_v7_exploration_observe.py -v
           python3 -I -S -B tests/test_english_kws_v7_scored.py -v
