@@ -5,6 +5,10 @@
 #include <stdint.h>
 #include "v7_ctc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* New research decoder. The historical greedy API and its ABI are unchanged.
  * Each window sums every legal CTC alignment of (1,2,3). Its score is
  * (log P(1,2,3) - log P(all blank)) / window_frames, in natural logs.
@@ -57,4 +61,8 @@ int en_v7_ctc_scored_discontinuity(en_v7_ctc_scored_state *state, uint64_t next_
  * event, so every threshold must replay this whole state machine. */
 int en_v7_ctc_scored_accept(en_v7_ctc_scored_state *state, const float logits[4],
                             uint64_t available_after_sample, en_v7_ctc_scored_event *event);
+#ifdef __cplusplus
+}
+#endif
+
 #endif
