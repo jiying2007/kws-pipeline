@@ -13,6 +13,8 @@ ROOT = pathlib.Path("/vsdata/leiwenjun/work/audio_process/kws-pipeline")
 BUNDLE = ROOT / "build/himia-hardneg-20260928/source-bundles/himia-cw-data.tgz"
 HOLDOUT = ROOT / "build/himia-hardneg-20260928/holdout-references.jsonl"
 PROV = ROOT / "build/himia-hardneg-20260928/reweighted600.kwm.provenance.json"
+SPLIT = ROOT / "build/himia-hardneg-20260928/speaker-split.json"
+ACCEPTED = ROOT / "build/himia-hardneg-20260928/real-hardneg-accepted.jsonl"
 
 SPEAKER = re.compile(r"/([0-9]{4})_[MF][0-9]{2}_")
 
@@ -56,6 +58,24 @@ def main() -> int:
     corpus = training.get("corpus_identity") or {}
     train_recordings = {row.get("recording") for row in corpus.get("recordings", [])}
 
+    # Speaker-level check: recording names in provenance are hashed paths, so
+    # name overlap alone misses train/val leakage. Use speaker-split.json +
+    # accepted hardneg rows, which feed training via real-hardneg-accepted.jsonl.
+    split = json.loads(SPLIT.read_text(encoding="utf-8"))
+    train_speakers = set(split.get("train_speakers", []))
+    holdout_speakers = set(split.get("holdout_speakers", []))
+    accepted_speakers = set()
+    with ACCEPTED.open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                accepted_speakers.add(json.loads(line).get("speaker_id", ""))
+    bundled_speakers = set(speakers)
+    contaminated = (train_speakers | accepted_speakers) & bundled_speakers
+    clean_speakers = bundled_speakers - contaminated
+    holdout_rows = [row for row in holdout
+                    if str(row.get("speaker_id", "")).replace("himia-", "")
+                    in holdout_speakers]
+
     report = {
         "schema": "kws-himia-negative-inventory-v1",
         "bundle": {
@@ -77,18 +97,28 @@ def main() -> int:
         "training_provenance": {
             "corpus_sha256": corpus.get("corpus_sha256"),
             "training_recordings": len(train_recordings),
-            "overlap_with_bundle": len(bundle_recordings & train_recordings),
+            "recording_name_overlap_with_bundle": len(bundle_recordings & train_recordings),
+        },
+        "speaker_isolation": {
+            "train_speakers": sorted(train_speakers),
+            "holdout_speakers": sorted(holdout_speakers),
+            "accepted_hardneg_speakers": sorted(accepted_speakers),
+            "contaminated_speakers": sorted(contaminated),
+            "clean_speakers": sorted(clean_speakers),
+            "holdout_rows": len(holdout_rows),
         },
         "assessment": {},
     }
-    overlap = len(bundle_recordings & train_recordings)
+    holdout_clean = len(clean_speakers) >= 2 and not (clean_speakers - holdout_speakers)
     report["assessment"] = {
-        "independent_of_training": overlap == 0,
-        "overlap_count": overlap,
-        "usable_as_dev_real_negative": overlap == 0 and len(speakers) >= 2,
-        "note": ("Bundle already reserved as holdout in build/himia-hardneg-20260928; "
-                 "no train overlap detected" if overlap == 0
-                 else "Bundle overlaps training provenance; not usable as independent negative"),
+        "bundle_fully_independent": not contaminated,
+        "contaminated_speaker_count": len(contaminated),
+        "clean_holdout_speakers": len(clean_speakers),
+        "usable_as_independent_negative_rows": len(holdout_rows) if holdout_clean else 0,
+        "note": ("Whole bundle is contaminated by train speakers; only "
+                 f"{len(clean_speakers)} holdout speakers ({len(holdout_rows)} rows) "
+                 "are usable as independent negatives" if contaminated
+                 else "Whole bundle is clean"),
     }
     print(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False))
     return 0
