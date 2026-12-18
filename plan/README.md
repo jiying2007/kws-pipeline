@@ -105,11 +105,20 @@ python3 tools/codex_assets/iford_pair44.py \
   --output build/iford-gate44b/pair-summary.json \
   --events-output build/iford-gate44b/pair-events.json
 # pair-events.json schema = kws-iford-gate44b-events-v1
-# spans/events 可直接交给 eval/iteration_report.py score
 
-# 14) 自测（31 项）
+# 14) Gate44B 逐事件 JSON → harness JSONL
+python3 plan/convert_iford_gate44b_events.py \
+  --events build/iford-gate44b-events/pair-events.json \
+  --out-dir build/baseline-44b
+python3 eval/iteration_report.py score \
+  --references build/baseline-44b/references.jsonl \
+  --detections build/baseline-44b/detections.jsonl \
+  --out build/baseline-44b/summary.json
+
+# 15) 自测（33 项）
 python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter \
-  tests.test_build_manifest tests.test_iford_chain_adapter
+  tests.test_build_manifest tests.test_iford_chain_adapter \
+  tests.test_convert_iford_gate44b_events
 ```
 
 ## 数据格式
