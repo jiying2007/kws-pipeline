@@ -14,6 +14,10 @@
  * Keep bound model storage alive and serialize reloads with all operations
  * on streams that refer to it, including callbacks. After reloading that
  * storage, initialize a new stream/binding; reset or a gap cannot rebind it.
+ * One linked runtime instance must own each model and all its bound streams.
+ * Do not pass SDK objects between separate copies of this static library
+ * (for example in two shared objects); their load ID allocators are distinct.
+ * Put load/start/feed/reset under one runtime owner if several modules use KWS.
  */
 #define EN_V7_KWS_FFT 512u
 #define EN_V7_KWS_WINDOW 400u
@@ -65,7 +69,7 @@ typedef struct {
  * active firmware/frontend identity, and frozen decoder settings.
  * This loader also rejects malformed sizes, nonfinite weights and scale<=0.
  * Caller must allocate model storage (e.g. static, not on small stack).
- * A validated load returns BAD_STATE if the process exhausts its load IDs.
+ * A validated load returns BAD_STATE if the runtime instance exhausts its load IDs.
  */
 int en_v7_kws_model_load(en_v7_kws_model *m, const void *bytes, size_t length, uint32_t candidate_id);
 size_t en_v7_kws_model_bytes(void);
