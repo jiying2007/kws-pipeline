@@ -2,6 +2,7 @@
   "schema": "kws-iteration-gates-v1",
   "primary_metric": "worst_keyword_frr_at_fixed_far",
   "non_inferiority_margin": 0.01,
+  "far_parity_abs_per_hour": 0.1,
   "bootstrap": {
     "samples": 2000,
     "seed": 12345,

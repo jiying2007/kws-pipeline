@@ -245,6 +245,7 @@ def cmd_compare(args) -> int:
     cand_dets = se.load_jsonl(pathlib.Path(args.candidate_detections))
     gates = load_json(pathlib.Path(args.gates)) if args.gates else load_json(DEFAULT_GATES)
     margin = float(gates.get("non_inferiority_margin", 0.01))
+    far_tolerance = float(gates.get("far_parity_abs_per_hour", 0.1))
     boot = gates.get("bootstrap", {})
     samples = int(args.samples or boot.get("samples", 2000))
     seed = int(args.seed if args.seed is not None else boot.get("seed", 12345))
@@ -280,6 +281,10 @@ def cmd_compare(args) -> int:
         verdict = "NON_INFERIOR"
     else:
         verdict = "REJECT"
+    far_ok = (cand_point["negative_far_per_hour"]
+              <= base_point["negative_far_per_hour"] + far_tolerance)
+    if not far_ok:
+        verdict = "REJECT"
     report = {
         "schema": "kws-iteration-compare-v1",
         "clusters": len(clusters),
@@ -294,6 +299,12 @@ def cmd_compare(args) -> int:
         "difference_ci": [lo, hi],
         "negative_far_difference_ci": [far_lo, far_hi],
         "non_inferiority_margin": margin,
+        "far_parity": {
+            "baseline_per_hour": base_point["negative_far_per_hour"],
+            "candidate_per_hour": cand_point["negative_far_per_hour"],
+            "tolerance_abs_per_hour": far_tolerance,
+            "ok": bool(far_ok),
+        },
         "verdict": verdict,
     }
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)

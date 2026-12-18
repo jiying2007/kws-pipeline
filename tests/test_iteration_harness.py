@@ -161,6 +161,31 @@ class CompareTests(unittest.TestCase):
             self.assertEqual(report["verdict"], "NON_INFERIOR")
             self.assertAlmostEqual(report["difference_point"], 0.0)
 
+    def test_compare_far_mismatch_overrides_promote(self):
+        refs, base_dets, cand_dets = make_fixture()
+        cand_dets.append({"recording": "neg-s1", "keyword_id": 1,
+                          "time_s": 100.0, "confidence": 0.9})
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            paths = {}
+            for name, rows in (("refs", refs), ("base", base_dets), ("cand", cand_dets)):
+                path = tmp / f"{name}.jsonl"
+                path.write_text("\n".join(json.dumps(r) for r in rows) + "\n",
+                                encoding="utf-8")
+                paths[name] = path
+            out_path = tmp / "compare.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = ir.main(["compare", "--references", str(paths["refs"]),
+                                "--baseline-detections", str(paths["base"]),
+                                "--candidate-detections", str(paths["cand"]),
+                                "--samples", "300", "--out", str(out_path)])
+            self.assertEqual(code, 2)
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["verdict"], "REJECT")
+            self.assertFalse(report["far_parity"]["ok"])
+            self.assertGreater(report["far_parity"]["candidate_per_hour"],
+                               report["far_parity"]["baseline_per_hour"])
+
 
 class GateTests(unittest.TestCase):
     def _summary(self):
