@@ -136,7 +136,7 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 3. 区间上界 ≤ `non_inferiority_margin`（+1pp）且下界 < 0 → `PROMOTE`；
 4. 上界 ≤ +1pp 但下界 ≥ 0 → `NON_INFERIOR`；否则 `REJECT`；
 5. FAR 对齐硬门：候选 `negative_far_per_hour` 不得高于基线 + `far_parity_abs_per_hour`（默认 0.1/h）；不满足时无论 FRR CI 多好都 `REJECT`；
-6. `SEALED` 集只在 W11 用一次，不入库公开。
+6. `SEALED` 集只在 W11 用一次，不入库公开；工具侧用 `python3 plan/sealed_gate.py init --manifest sealed-manifest.jsonl --operator <name>` 武装，最终评测后用 `consume --report final.json --commit <sha>` 消费，此后 `check` 恒失败。状态文件 `plan/sealed-use.json` 必须随最终报告一起提交，作为审计轨迹。
 
 ## 下一步（W2，量化）
 

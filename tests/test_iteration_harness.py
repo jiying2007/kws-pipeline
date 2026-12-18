@@ -19,6 +19,7 @@ import iteration_report as ir  # noqa: E402
 import manifest_check as mc  # noqa: E402
 import negative_exposure_budget as neb  # noqa: E402
 import score_events as se  # noqa: E402
+import sealed_gate as sg  # noqa: E402
 
 PRE_MS = 150.0
 POST_MS = 500.0
@@ -342,6 +343,55 @@ class NegativeExposureBudgetTests(unittest.TestCase):
         report = json.loads(stdout.getvalue())
         self.assertEqual(report["schema"], neb.SCHEMA)
         self.assertEqual([row["false_alarms"] for row in report["exposure"]], [0, 1])
+
+
+class SealedGateTests(unittest.TestCase):
+    def _files(self, tmp):
+        tmp = pathlib.Path(tmp)
+        manifest = tmp / "sealed.jsonl"
+        report = tmp / "final-report.json"
+        state = tmp / "state.json"
+        manifest.write_text('{"recording":"sealed-1","duration_s":1.0,'
+                            '"expected":[]}\n', encoding="utf-8")
+        report.write_text('{"passed":true}\n', encoding="utf-8")
+        return manifest, report, state
+
+    def test_lifecycle_is_one_shot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest, report, state = self._files(tmp)
+            self.assertEqual(sg.check(state_path=state)["status"], "NOT_ARMED")
+            sg.init(manifest, "tester", state)
+            self.assertTrue(sg.check(manifest, state)["ok"])
+            other = pathlib.Path(tmp) / "other.jsonl"
+            other.write_text("different manifest\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                sg.init(other, "tester", state)
+            sg.consume(report, "abc123", state)
+            self.assertFalse(sg.check(manifest, state)["ok"])
+            with self.assertRaises(ValueError):
+                sg.consume(report, "abc123", state)
+            saved = sg.load_state(state)
+            self.assertEqual(saved["status"], "CONSUMED")
+            self.assertEqual(saved["history"][0]["commit"], "abc123")
+
+    def test_manifest_change_after_arming_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest, _, state = self._files(tmp)
+            sg.init(manifest, "tester", state)
+            manifest.write_text('{"recording":"sealed-2","duration_s":2.0,'
+                                '"expected":[]}\n', encoding="utf-8")
+            result = sg.check(manifest, state)
+            self.assertFalse(result["ok"])
+            self.assertIn("manifest digest differs", result["errors"][0])
+
+    def test_cli_check_fails_when_not_armed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = pathlib.Path(tmp) / "state.json"
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                code = sg.main(["--state", str(state), "check"])
+            self.assertEqual(code, 1)
+            self.assertFalse(json.loads(stdout.getvalue())["ok"])
 
 
 if __name__ == "__main__":
