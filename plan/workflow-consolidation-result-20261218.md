@@ -54,3 +54,12 @@ Passed:
 - Three targeted pytest cases: archived identity, workflow boundary expectations, English v5 workflow registration.
 
 Known pre-existing Windows-only failures in the wider suite (mode-bit checks under `os.name == 'nt'`, `os.confstr` mocks, SDK build tests) remain unchanged by this migration.
+
+## Post-consolidation inventory fix
+
+- `tools/test_inventory.py --official-workflows` now also scans archived `.yml.txt` declarations and labels them `archived-not-executable`; it does not claim they are active or executed.
+- Added regression test `test_archived_declarations_are_not_executable` in `tests/test_test_inventory.py`.
+- Validated on a Linux checkout at `2adcbb0`:
+  - `python tests/test_test_inventory.py`: 13 tests, OK.
+  - `python tools/test_inventory.py --official-workflows`: exit 0; 363 test files declared; 44 archived-only declarations.
+  - `python tools/verify_research_sources.py`: `PASS: 718 exact retained files; historical workflows inactive; Cosy30 disarmed`.
