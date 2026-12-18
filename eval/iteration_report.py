@@ -427,7 +427,12 @@ RECORD_REQUIRED = (
 )
 
 
-def validate_record(record: dict) -> dict:
+def _is_hex64(value) -> bool:
+    return (isinstance(value, str) and len(value) == 64
+            and all(ch in "0123456789abcdef" for ch in value))
+
+
+def validate_record(record: dict, sealed_state: dict | None = None) -> dict:
     errors: list[str] = []
     for key in RECORD_REQUIRED:
         if key not in record:
@@ -435,9 +440,7 @@ def validate_record(record: dict) -> dict:
     if record.get("schema") != "kws-iteration-record-v1":
         errors.append("schema must be kws-iteration-record-v1")
     for key in ("config_sha256", "model_sha256", "data_manifest_sha256"):
-        value = record.get(key, "")
-        if not (isinstance(value, str) and len(value) == 64
-                and all(ch in "0123456789abcdef" for ch in value)):
+        if not _is_hex64(record.get(key, "")):
             errors.append(f"{key} must be a 64-char lowercase hex digest")
     if record.get("decision") not in ("keep", "drop", "promote"):
         errors.append("decision must be keep, drop or promote")
@@ -449,13 +452,46 @@ def validate_record(record: dict) -> dict:
             errors.append("promote requires dev_syn.worst_keyword_frr")
         if dev_syn.get("negative_far_per_hour") is None:
             errors.append("promote requires dev_syn.negative_far_per_hour")
+
+    if record.get("decision") == "promote":
+        sealed = record.get("sealed_evaluation")
+        if not isinstance(sealed, dict):
+            errors.append("promote requires sealed_evaluation")
+        else:
+            for key in ("manifest_sha256", "report_sha256"):
+                if not _is_hex64(sealed.get(key, "")):
+                    errors.append(f"sealed_evaluation.{key} must be a 64-char "
+                                  "lowercase hex digest")
+            if not isinstance(sealed.get("commit"), str) or not sealed["commit"]:
+                errors.append("sealed_evaluation.commit is required")
+            if sealed_state is None:
+                errors.append("promote requires a consumed sealed gate state")
+            else:
+                if sealed_state.get("status") != "CONSUMED":
+                    errors.append("sealed gate state is not CONSUMED")
+                history = sealed_state.get("history") or []
+                if len(history) != 1:
+                    errors.append("sealed gate history must have exactly one "
+                                  f"consumption, got {len(history)}")
+                else:
+                    item = history[0]
+                    if (item.get("report") or {}).get("sha256") != sealed.get(
+                            "report_sha256"):
+                        errors.append("sealed report digest does not match gate state")
+                    if (sealed_state.get("manifest") or {}).get("sha256") != sealed.get(
+                            "manifest_sha256"):
+                        errors.append("sealed manifest digest does not match gate state")
+                    if (sealed.get("commit") and item.get("commit") != sealed["commit"]):
+                        errors.append("sealed commit does not match gate state")
     return {"schema": "kws-iteration-record-check-v1", "valid": not errors,
             "errors": errors}
 
 
 def cmd_validate_record(args) -> int:
     record = load_json(pathlib.Path(args.record))
-    report = validate_record(record)
+    state_path = pathlib.Path(args.sealed_state)
+    sealed_state = load_json(state_path) if state_path.exists() else None
+    report = validate_record(record, sealed_state)
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     print(text)
     return 0 if report["valid"] else 1
@@ -508,6 +544,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("validate-record")
     p.add_argument("--record", required=True)
+    p.add_argument("--sealed-state",
+                   default=str(ROOT / "plan" / "sealed-use.json"),
+                   help="sealed gate state JSON (default: plan/sealed-use.json)")
     p.set_defaults(func=cmd_validate_record)
     return parser
 

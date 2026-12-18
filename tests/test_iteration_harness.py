@@ -306,14 +306,43 @@ class RecordTests(unittest.TestCase):
         report = ir.validate_record(record)
         self.assertTrue(report["valid"], report["errors"])
 
-    def test_promote_requires_metrics(self):
+    def test_promote_requires_metrics_and_sealed_evidence(self):
         record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
         record["decision"] = "promote"
         report = ir.validate_record(record)
         self.assertFalse(report["valid"])
         record["dev_syn"]["worst_keyword_frr"] = 0.02
         record["dev_syn"]["negative_far_per_hour"] = 0.0
-        self.assertTrue(ir.validate_record(record)["valid"])
+        report = ir.validate_record(record)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("sealed_evaluation" in error
+                             for error in report["errors"]), report["errors"])
+
+    def test_promote_requires_consumed_sealed_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            manifest = tmp / "sealed.jsonl"
+            final_report = tmp / "final.json"
+            state_file = tmp / "state.json"
+            manifest.write_text("sealed\n", encoding="utf-8")
+            final_report.write_text("final\n", encoding="utf-8")
+            record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+            record["decision"] = "promote"
+            record["dev_syn"]["worst_keyword_frr"] = 0.02
+            record["dev_syn"]["negative_far_per_hour"] = 0.0
+            record["sealed_evaluation"] = {
+                "manifest_sha256": sg.identity(manifest)["sha256"],
+                "report_sha256": sg.identity(final_report)["sha256"],
+                "commit": "deadbeef",
+            }
+            sg.init(manifest, "tester", state_file)
+            armed = ir.validate_record(record, sg.load_state(state_file))
+            self.assertFalse(armed["valid"])
+            self.assertIn("sealed gate state is not CONSUMED", armed["errors"])
+
+            sg.consume(final_report, "deadbeef", state_file)
+            consumed = ir.validate_record(record, sg.load_state(state_file))
+            self.assertTrue(consumed["valid"], consumed["errors"])
 
     def test_bad_digest_rejected(self):
         record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)

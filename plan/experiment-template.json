@@ -16,6 +16,11 @@
     "negative_far_per_hour": null,
     "p95_latency_ms": null
   },
+  "sealed_evaluation": {
+    "manifest_sha256": null,
+    "report_sha256": null,
+    "commit": null
+  },
   "system": {
     "p99_inference_ms": null,
     "cpu_pct": null,
