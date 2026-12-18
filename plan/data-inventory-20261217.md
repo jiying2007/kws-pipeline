@@ -19,6 +19,8 @@
 
 产物（41 上）：`build/iteration-dev-syn/{metadata.jsonl,manifest.jsonl,manifest-check.json,metadata-published-splits.jsonl,manifest-published-splits.jsonl,manifest-check-published-splits.json}`。
 
+2026-12-18 复验：在 worktree `kws-pipeline-plan` @ `f6e67069` 上用当前 `plan/build_manifest.py` 重建 `build/iteration-dev-syn/manifest.jsonl` 与 `manifest-check.json`：42 行、dev=42、valid=true、0 errors、0 warnings；声明 `pcm_sha256` 与实测 `pcm_sha256` 逐行 diff 为空。结论不变：只能作为流程夹具与 DEV-SYN 种子，不能作为独立验收集。
+
 ## 配额缺口
 
 | 集合 | 计划目标 | 现状 | 缺口 |
