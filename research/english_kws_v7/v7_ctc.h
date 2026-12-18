@@ -1,6 +1,10 @@
 #ifndef ENGLISH_V7_CTC_H
 #define ENGLISH_V7_CTC_H
 #include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 /* Research-only candidate-specific CTC token event decoder, not a calibrated
  * complete PCM/frontend/FSMN-CTC model. Candidate-relative blank+token-1+token-2+token-3. */
 #define EN_V7_CTC_TOKEN_COUNT 4u
@@ -43,4 +47,8 @@ int en_v7_ctc_discontinuity(en_v7_ctc_state *s,
 int en_v7_ctc_accept(en_v7_ctc_state *s, const float logits[4],
                        uint64_t available_after_sample,
                        en_v7_ctc_event *event);
+#ifdef __cplusplus
+}
+#endif
+
 #endif

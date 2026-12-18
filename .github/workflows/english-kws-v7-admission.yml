@@ -133,6 +133,19 @@ jobs:
           python3 -I -S -B -OO tests/test_english_kws_v7_device_callbacks.py -v
           git diff --check
           test -z "$(git status --porcelain)"
+      - name: Link and run independent C and C++ consumers of the installed scored SDK
+        run: |
+          cmake -S research/english_kws_v7 -B "$RUNNER_TEMP/v7-owner-sdk-build" \
+            -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build "$RUNNER_TEMP/v7-owner-sdk-build" --parallel 2
+          cmake --install "$RUNNER_TEMP/v7-owner-sdk-build" --prefix "$RUNNER_TEMP/v7-owner-sdk"
+          mv "$RUNNER_TEMP/v7-owner-sdk" "$RUNNER_TEMP/v7-owner-sdk-relocated"
+          cmake -S research/english_kws_v7/tests/consumer -B "$RUNNER_TEMP/v7-owner-consumer" \
+            -DCMAKE_BUILD_TYPE=Release -DEN_V7_TEST_CXX_CONSUMER=ON \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/v7-owner-sdk-relocated"
+          cmake --build "$RUNNER_TEMP/v7-owner-consumer" --parallel 2
+          "$RUNNER_TEMP/v7-owner-consumer/v7_sdk_consumer"
+          "$RUNNER_TEMP/v7-owner-consumer/v7_sdk_cxx_consumer"
       - name: Build and install the standalone weak-phone C11 SDK without model inputs
         run: |
           cmake -S research/english_kws_v7/weak_phone -B "$RUNNER_TEMP/weak-phone-host" \

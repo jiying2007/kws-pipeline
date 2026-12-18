@@ -4,6 +4,10 @@
 #include "v7_kws_stream.h"
 #include "v7_ctc_scored.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Separate caller-owned wrapper: no changes to the historical stream ABI. */
 typedef struct {
     uint32_t magic;
@@ -24,4 +28,8 @@ int en_v7_kws_scored_discontinuity(en_v7_kws_scored_stream *stream, uint64_t nex
 int en_v7_kws_scored_feed(en_v7_kws_scored_stream *stream, const int16_t *pcm,
                           size_t count, uint64_t first_sample,
                           en_v7_kws_scored_callback callback, void *user);
+#ifdef __cplusplus
+}
+#endif
+
 #endif

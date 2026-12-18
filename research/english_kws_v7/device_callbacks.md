@@ -66,3 +66,13 @@ belong to the product integration. Use retained time bounds and screen for
 edge buffers outside the CPU interval, not synthetic timestamps. The Linux
 adapter does not replace the actual AFE producer, product-load setup, or
 trusted hardware evidence.
+
+For a C++ owner, use the installed headers and `EnglishKwsV7::runtime`
+directly. The SDK exports the same C ABI; an external `extern "C"` wrapper
+is not required. Build from source with the product BSP toolchain. The SDK
+verifies that the BSP's actual headers and linker resolve CLOCK_MONOTONIC,
+using `librt` only when required. A precompiled ARM archive made against a
+different libc can reference a different time ABI (for example
+`__clock_gettime64`); a successful emulator run does not make that archive
+suitable for firmware linking. A static diagnostic is separate from the
+product-linked owner executable.

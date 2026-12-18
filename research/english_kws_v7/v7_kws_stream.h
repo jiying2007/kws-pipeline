@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include "v7_ctc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* 43,876-parameter candidate-relative causal FSMN-CTC research runtime.
  * Complete 16 kHz PCM16 -> periodic Hann512/400 -> 40 HTK log1p Mel ->
  * train-only normalization -> 4 x 96 causal FSMN -> candidate-specific CTC.
@@ -95,4 +99,8 @@ typedef void (*en_v7_kws_frame_callback)(
 int en_v7_kws_feed(en_v7_kws_stream *s, const int16_t *pcm,
                    size_t count, uint64_t first_sample,
                    en_v7_kws_frame_callback callback, void *user);
+#ifdef __cplusplus
+}
+#endif
+
 #endif

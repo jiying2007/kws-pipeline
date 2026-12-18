@@ -4,6 +4,10 @@
 #include "v7_capture_binding.h"
 #include <stdio.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Optional Linux acquisition adapter. Not a microphone, pacing simulator or
  * product evidence by itself. The AFE producer snapshots CLOCK_MONOTONIC
  * at ownership transfer of each completed block, before any queue. */
@@ -47,4 +51,8 @@ int en_v7_scored_resource_feed(en_v7_scored_resource_capture *ctx, uint64_t epoc
  * Check fflush/fclose as well. Writes only completed, continuous blocks. */
 int en_v7_scored_resource_write(FILE *stream, const en_v7_scored_resource_row *row,
     const char *session_id, const char *clock_id);
+#ifdef __cplusplus
+}
+#endif
+
 #endif

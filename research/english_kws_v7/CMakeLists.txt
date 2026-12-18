@@ -50,6 +50,33 @@ target_compile_options(v7_c11_dump_scored_logits PRIVATE
     -Wall -Wextra -Werror -ffp-contract=off -fno-fast-math)
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # Check the BSP's own headers and linker, including clock_gettime time64
+    # redirection on 32-bit glibc. Older BSPs may expose the clock in librt.
+    function(en_v7_check_linux_clock)
+        include(CheckCSourceCompiles)
+        include(CMakePushCheckState)
+        cmake_push_check_state(RESET)
+        set(CMAKE_TRY_COMPILE_TARGET_TYPE EXECUTABLE)
+        set(source [=[
+            #define _POSIX_C_SOURCE 200809L
+            #include <time.h>
+            int main(void) {
+                struct timespec t;
+                return clock_gettime(CLOCK_MONOTONIC, &t);
+            }
+        ]=])
+        check_c_source_compiles("${source}" EN_V7_MONOTONIC_IN_LIBC)
+        if(NOT EN_V7_MONOTONIC_IN_LIBC)
+            set(CMAKE_REQUIRED_LIBRARIES rt)
+            check_c_source_compiles("${source}" EN_V7_MONOTONIC_IN_LIBRT)
+            if(NOT EN_V7_MONOTONIC_IN_LIBRT)
+                message(FATAL_ERROR "Linux scored resource capture requires linkable CLOCK_MONOTONIC")
+            endif()
+            target_link_libraries(EnglishKwsV7 PUBLIC rt)
+        endif()
+        cmake_pop_check_state()
+    endfunction()
+    en_v7_check_linux_clock()
     target_sources(EnglishKwsV7 PRIVATE v7_scored_resource_capture.c)
     install(FILES v7_scored_resource_capture.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 endif()

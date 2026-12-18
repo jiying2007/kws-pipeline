@@ -3,6 +3,10 @@
 
 #include "v7_kws_stream.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Frozen G5/BSP provisioned record, little endian, with no padding:
  * magic "KWV7BND1", u32 keyword ID, u64 token gap, u64 cooldown,
  * then 3 x 64 lowercase hex ASCII: pack, product frontend/AFE, firmware.
@@ -23,5 +27,9 @@ int en_v7_device_start(en_v7_kws_stream *stream, en_v7_kws_model *model,
                        const void *pack, size_t pack_bytes,
                        const uint8_t *binding, size_t binding_bytes,
                        const en_v7_device_identity *device);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

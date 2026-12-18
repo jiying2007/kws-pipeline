@@ -1,6 +1,9 @@
 #include "v7_device_binding.h"
 #include "v7_device_binding_scored.h"
 #include "v7_capture_binding.h"
+#ifdef EN_V7_TEST_LINUX_CAPTURE
+#include "v7_scored_resource_capture.h"
+#endif
 
 _Static_assert(EN_V7_BINDING_BYTES == 220u, "V7 device binding ABI");
 _Static_assert(EN_V7_SCORED_BINDING_BYTES == 236u, "V7 scored device binding ABI");
@@ -31,5 +34,11 @@ int main(void) {
         en_v7_ctc_scored_state_bytes() != sizeof(en_v7_ctc_scored_state)) {
         return 2;
     }
+#ifdef EN_V7_TEST_LINUX_CAPTURE
+    uint64_t stamp;
+    if (en_v7_scored_resource_now(&stamp) != EN_V7_KWS_OK) {
+        return 4;
+    }
+#endif
     return 0;
 }
