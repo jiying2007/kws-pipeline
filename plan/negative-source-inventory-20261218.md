@@ -45,6 +45,20 @@
 - `plan/build_himia_negative_manifest.py` 生成 metadata，再过 `plan/build_manifest.py --allow-absolute`：`rows=16343`、`valid=true`、0 errors、0 warnings；16,343 条 `pcm_sha256` 全部 64 hex；实测总时长 6.645 h。
 - **注意**：这份全包 manifest 只验证构建链路，不能直接当独立负例——含 20 名已进训练的说话人。放行用 manifest 必须按 `speaker-split.json` 的 15 名 holdout speakers 过滤。
 
+## 独立负例逐事件分数（41，2026-12-18）
+
+`plan/export_negative57_events.py` 重跑同一 15 流但保留 `candidates()` 的逐事件置信度（不再只存 replay 后 count），输出 `kws-negative57-events-v1`：
+
+| 模型 | 候选事件数 | 置信度范围 | ≥0.65 | ≥0.60 | ≥0.55 | ≥0.50 | ≥0.45 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| old | 11 | 0.419–0.648 | 0 | 2 | 3 | 5 | 8 |
+| joint1212 | 6 | 0.478–0.630 | 0 | 2 | 3 | 3 | 6 |
+| margin1212 | 5 | 0.480–0.619 | 0 | 2 | 3 | 3 | 5 |
+
+- 默认 replay 阈值（50/70）下全部为 0 误触，与 `negative-float.json` 一致。
+- 但阈值降到 0.60 就有 2 个原始事件 → 说明 0 误触只在默认高阈值成立；这是第一份真正独立的 FAR-阈值关系，此前开发回放的 150–167/h 是污染数据。
+- 原始事件数是保守上界（未应用 replay 的 30 帧 cooldown）；精确口径要把事件进 harness 并按 `replay()` 复算。
+
 ## 下一步
 
 1. 扩负例到 ≥30 h（0 误触）或 ≥47 h（1 误触）：当前干净源实际 2.8071 h，缺 10.7 倍；需接入未进训练的新负例源（新数据集或未标 train 的说话人），重新做说话人级 zero-overlap 检查。
