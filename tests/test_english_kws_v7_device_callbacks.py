@@ -4,7 +4,9 @@ import copy
 import hashlib
 import itertools
 import json
+import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
@@ -228,6 +230,60 @@ def fixture(root):
     return plan, index, traces
 
 
+def scored_fixture(root, fixture_pack_digests=None):
+    plan, index, traces = fixture(root)
+    plan["schema"] = score.SCORED_PLAN
+    index["schema"] = "ssc305-v7-callback-evidence-v2"
+    for word, entry in index["runs"].items():
+        kid = score.CANDIDATES[word][1]
+        pack = (fixture_pack_digests or {}).get(word, entry["loaded_pack_sha256"])
+        entry["loaded_pack_sha256"] = pack
+        raw = score.SCORED_RECORD.pack(
+            b"KWV7S001", kid, 3, 10 + kid, 450, .25 * kid, .125,
+            pack.encode(), plan["setup"]["frontend_sha256"].encode(),
+            plan["setup"]["firmware_sha256"].encode(),
+        )
+        seal_binding(root, plan, index, traces, word, raw)
+        session = entry["resources"]["session_id"]
+        entry["resources"]["blocks"] = dict(
+            lines(root, word + "-scored-blocks.jsonl", paced_blocks(session)),
+            session_id=session, clock_id="paced-input-clock",
+        )
+    index["plan_sha256"] = save(root, "plan.json", plan)["sha256"]
+    return plan, index, traces
+
+
+def seal_binding(root, plan, index, traces, word, raw):
+    b = root / (word + ".bin")
+    b.write_bytes(raw)
+    pin = digest(raw)
+    entry = index["runs"][word]
+    entry["binding"] = {"path": b.name, "sha256": pin}
+    entry["loaded_binding_sha256"] = pin
+    plan["binding_sha256"][word] = pin
+    for row in traces[word]:
+        row["loaded_binding_sha256"] = pin
+    entry["trials"] = lines(root, word + ".jsonl", traces[word])
+
+
+def paced_blocks(session):
+    return [
+        {
+            "sequence": i,
+            "session_id": session,
+            "clock_id": "paced-input-clock",
+            "samples": 160,
+            "processing_ns": 10_000_000,
+            "ready_ns": i * 10_000_000,
+            "processing_start_ns": i * 10_000_000,
+            "processing_complete_ns": (i + 1) * 10_000_000,
+            "dropped_samples": 0,
+            "resets": 0,
+        }
+        for i in range(100)
+    ]
+
+
 class DeviceCallbacks(unittest.TestCase):
     def test_inclusive_window_early_late_duplicates_and_one_to_one(self):
         row = callback_row("MERO", [-101, -100, -5, 750, 751])
@@ -394,6 +450,144 @@ class DeviceCallbacks(unittest.TestCase):
             plan["cases"][0]["repeat"] = 2
             with self.assertRaisesRegex(ValueError, "192-cell"):
                 score.validate_plan(plan)
+
+
+    def test_scored_room_unchanged_callback_metrics_and_queue_deadline(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, index, _ = fixture(root)
+            legacy = score.score(root / "plan.json", index["plan_sha256"], root,
+                                 save(root, "evidence.json", index)["sha256"])
+            plan, index, _ = scored_fixture(root)
+
+            def evaluate():
+                ref = save(root, "evidence.json", index)
+                return score.score(root / "plan.json", index["plan_sha256"], root, ref["sha256"])
+
+            report = evaluate()
+            self.assertEqual(report["schema"], "ssc305-v7-callback-readback-v2")
+            self.assertEqual(report["candidate_replays"], 384)
+            self.assertFalse(report["shipping_approved"])
+            for word in score.WORDS:
+                row = report["candidates"][word]
+                self.assertEqual(row["distance_m"], legacy["candidates"][word]["distance_m"])
+                self.assertTrue(row["numeric_gate_passed"])
+                self.assertEqual(row["binding_sha256"], plan["binding_sha256"][word])
+                self.assertEqual(row["working_point"]["score_threshold"], .25 * score.CANDIDATES[word][1])
+                self.assertEqual(row["resources"]["metrics"]["max_ready_to_complete_ns"], 10_000_000)
+            resources = index["runs"]["MERO"]["resources"]
+            session = resources["session_id"]
+            blocks = paced_blocks(session)
+            blocks[1]["ready_ns"] -= 1
+            resources["blocks"].update(lines(root, "queue-wait.jsonl", blocks))
+            result = evaluate()["candidates"]["MERO"]
+            self.assertEqual(result["resources"]["metrics"]["max_queue_wait_ns"], 1)
+            self.assertEqual(result["resources"]["metrics"]["deadline_violations"], 0)
+            self.assertEqual(result["resources"]["metrics"]["paced_deadline_violations"], 1)
+            self.assertFalse(result["numeric_gate_passed"])
+            blocks[1]["processing_start_ns"] -= 1
+            blocks[1]["processing_complete_ns"] -= 1
+            resources["blocks"].update(lines(root, "overlap.jsonl", blocks))
+            with self.assertRaisesRegex(ValueError, "overlapping"):
+                evaluate()
+
+    def test_native_start_and_scored_reader_bind_the_same_original_records(self):
+        compiler = shutil.which(os.environ.get("CC", "cc"))
+        if compiler is None:
+            self.skipTest("C compiler unavailable")
+        source = ROOT / "research/english_kws_v7"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            native = root / "dump_scored"
+            subprocess.run(
+                [
+                    compiler, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                    "-ffp-contract=off", "-fno-fast-math",
+                    *(source / name for name in (
+                        "v7_ctc.c", "v7_kws_stream.c", "v7_ctc_scored.c",
+                        "v7_kws_scored.c", "v7_capture_epoch.c", "v7_capture_binding.c",
+                        "v7_device_binding_scored.c", "v7_c11_dump_scored_logits.c",
+                    )),
+                    ROOT / "tools/sha256.c", "-lm", "-o", native,
+                ],
+                check=True,
+                capture_output=True,
+            )
+            packs = {}
+            pcm = root / "zero.pcm"
+            pcm.write_bytes(bytes(32000))
+            for word in score.WORDS:
+                values = [0.0] * 54236
+                values[43872] = .125 * score.CANDIDATES[word][1]
+                values[43876:43876 + 257 * 40] = [.01] * (257 * 40)
+                values[-40:] = [1.0] * 40
+                pack = struct.pack("<8sII54236f", b"KWSV7C01", 1, len(values), *values)
+                (root / (word + ".pack")).write_bytes(pack)
+                packs[word] = digest(pack)
+            plan, index, _ = scored_fixture(root, packs)
+            for word, entry in index["runs"].items():
+                binding = root / entry["binding"]["path"]
+                logits = root / (word + ".logits")
+                events = root / (word + ".events")
+                result = subprocess.run(
+                    [
+                        native, binding, entry["loaded_binding_sha256"],
+                        plan["setup"]["frontend_sha256"], plan["setup"]["firmware_sha256"],
+                        root / (word + ".pack"), pcm, str(score.CANDIDATES[word][1]),
+                        logits, events,
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(logits.stat().st_size, 97 * 4 * 4)
+                # Still synthetic: the fixture room callbacks are not timestamps
+                # from the native CLI or measurements from a real board.
+                entry["startup_status"] = result.returncode
+            report = score.score(
+                root / "plan.json", index["plan_sha256"], root,
+                save(root, "evidence.json", index)["sha256"],
+            )
+            self.assertEqual(report["origin"], "synthetic-test-fixture")
+            self.assertEqual(report["candidate_replays"], 384)
+            self.assertFalse(report["shipping_approved"])
+            for word, entry in index["runs"].items():
+                self.assertEqual(
+                    report["candidates"][word]["binding_sha256"], entry["loaded_binding_sha256"]
+                )
+
+    def test_scored_refuses_legacy_candidate_and_nonfinite_resealed_records(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan, index, traces = scored_fixture(root)
+            path = root / "MERO.bin"
+            good = path.read_bytes()
+            legacy = score.RECORD.pack(
+                b"KWV7BND1", score.CANDIDATES["MERO"][1], 200, 450, good[44:108],
+                good[108:172], good[172:236],
+            )
+            wrong_id = struct.pack("<I", score.CANDIDATES["VOSEN"][1])
+            variants = (
+                (legacy, "scored G5 record length"),
+                (good[:8] + wrong_id + good[12:], "record magic or candidate"),
+                (good[:28] + struct.pack("<d", float("nan")) + good[36:], "nonfinite"),
+                (good[:36] + struct.pack("<d", -0.01) + good[44:], "completion"),
+                (good[:12] + struct.pack("<I", 2) + good[16:], "window or cooldown"),
+                (good[:108] + b"5" * 64 + good[172:], "runtime tuple"),
+            )
+            for raw, error in variants:
+                with self.subTest(error=error):
+                    seal_binding(root, plan, index, traces, "MERO", raw)
+                    index["plan_sha256"] = save(root, "plan.json", plan)["sha256"]
+                    with self.assertRaisesRegex(ValueError, error):
+                        score.score(root / "plan.json", index["plan_sha256"], root,
+                                    save(root, "evidence.json", index)["sha256"])
+            seal_binding(root, plan, index, traces, "MERO", good)
+            index["plan_sha256"] = save(root, "plan.json", plan)["sha256"]
+            index["schema"] = "ssc305-v7-callback-evidence-v1"
+            with self.assertRaisesRegex(ValueError, "capture plan"):
+                score.score(root / "plan.json", index["plan_sha256"], root,
+                            save(root, "evidence.json", index)["sha256"])
 
 
 if __name__ == "__main__":
