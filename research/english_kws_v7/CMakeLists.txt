@@ -49,6 +49,11 @@ target_link_libraries(v7_c11_dump_scored_logits PRIVATE EnglishKwsV7)
 target_compile_options(v7_c11_dump_scored_logits PRIVATE
     -Wall -Wextra -Werror -ffp-contract=off -fno-fast-math)
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_sources(EnglishKwsV7 PRIVATE v7_scored_resource_capture.c)
+    install(FILES v7_scored_resource_capture.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+endif()
+
 include(CTest)
 if(BUILD_TESTING)
     add_subdirectory(paired_stream)
@@ -76,6 +81,9 @@ if(BUILD_TESTING)
     target_link_libraries(test_v7_capture_binding PRIVATE EnglishKwsV7)
     target_compile_options(test_v7_capture_binding PRIVATE -Wall -Wextra -Werror)
     add_test(NAME v7_capture_secure_start_and_pcm COMMAND test_v7_capture_binding)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        target_compile_definitions(test_v7_capture_binding PRIVATE EN_V7_LINUX_RESOURCE_CAPTURE)
+    endif()
 endif()
 
 foreach(directory IN ITEMS CMAKE_INSTALL_LIBDIR CMAKE_INSTALL_INCLUDEDIR)

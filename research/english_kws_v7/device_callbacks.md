@@ -40,3 +40,29 @@ For a v2 resource session put the `clock_id` in its blocks reference and on ever
 Pass `--clock-id "$CLOCK_ID"` with `--session-id` into the soak collector. This writes the actual CLOCK_MONOTONIC `monotonic_window` to the CPU JSON and exports `KWS_SOAK_CLOCK_ID` to the runner. Use the same system monotonic clock and identifier for the block events, and log the currently loaded startup binding SHA-256 on every row (`loaded_binding_sha256`), not merely a copy of the plan. Retain only whole, ordered measurement blocks inside the CPU sampling window; capture the actual first/last block margins. Do not splice windows between boots, time namespaces or candidates.
 
 Freeze three nonnegative integer G0 limits before capturing: `max_capture_cadence_error_ns` (absolute scheduling allowance), `max_capture_clock_drift_ppm` (sample-clock error, less than 1,000,000 ppm), and `max_soak_edge_ns` (maximum unmeasured-audio margin on either side of the block journal). The production owner must define these tolerances; v2 has no fallback defaults. Successive producer-ready events represent completion of capture of the current block, so their difference is compared to the current block's frames and the registered rate. Check both adjacent and first-to-last spans (same absolute allowance plus rate drift), so many small timing offsets cannot accumulate unnoticed. Sample-count duration alone cannot certify realtime coverage. Besides the existing deadlines, the scorer fails accelerated replay, stalling, and CPU windows padded beyond the frozen edge limit. It rejects wrong clock IDs, intervals inconsistent with CPU elapsed duration, blocks outside the CPU window and changes to the loaded binding. These structural checks do not replace trusted on-board collection.
+
+### Linux BSP hookup
+
+The optional Linux SDK header `v7_scored_resource_capture.h` provides a
+single-owner, continuous-capture adapter for scored resource measurements.
+Zero-initialize the context once. Start with the exact provisioned startup
+record and the independently verified running identities. At the producer's
+actual AFE block handoff (before queueing), call `en_v7_scored_resource_now`.
+On the consumer, pass that timestamp and the actual epoch/sample index to
+`en_v7_scored_resource_feed`. It timestamps the real feed and returns a
+fixed-size row with the loaded record digest, without doing journal I/O in its
+measured path. Send complete rows to `en_v7_scored_resource_write` outside
+the measured feed, using the collector's session/clock IDs (ASCII letters,
+digits and `_.:-`). The producer and sampler must share the Linux
+CLOCK_MONOTONIC time namespace.
+
+Treat XRUN, unknown loss, queue/journal overflow, incomplete row writes and
+failed feeds as a failed measurement; don't fill gaps or resume the same
+journal. A failed feed can already have delivered callbacks for completed
+frames, but never returns a new resource row; retire explicitly for a normal
+stop and verify the final write/flush. Event callbacks should be bounded and
+nonblocking; room callback timestamp/alignment and raw dual-mic custody still
+belong to the product integration. Use retained time bounds and screen for
+edge buffers outside the CPU interval, not synthetic timestamps. The Linux
+adapter does not replace the actual AFE producer, product-load setup, or
+trusted hardware evidence.
