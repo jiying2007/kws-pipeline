@@ -83,8 +83,9 @@ def event_sources(base, stream, candidate):
     return origins
 
 
-def annotate_events(events, origins, stream_scores, candidate_scores):
+def annotate_events(events, origins, stream_scores, candidate_scores, base_scores=None):
     """Attach confidence and source to combined events for the new harness."""
+    base_scores = {} if base_scores is None else base_scores
     rows = []
     for t, k in events:
         t, k = int(t), int(k)
@@ -93,6 +94,8 @@ def annotate_events(events, origins, stream_scores, candidate_scores):
             confidence = float(stream_scores.get(t, 1.0))
         elif source == "candidate":
             confidence = float(candidate_scores.get(t, 1.0))
+        elif source == "gate42":
+            confidence = float(base_scores.get(t, 1.0))
         else:
             confidence = 1.0
         confidence = min(max(confidence, 0.0), 1.0)
@@ -192,6 +195,16 @@ def main():
                 rows = [(int(t), int(path.argmax())+1, 1., float(path.max()))
                         for t,path in zip(d["t"], seq)]
             base_events = {} if a.stream_only else dict(run["events"])
+            base_scores = {}
+            score_cache = src.get("scores", {})
+            for t, k in base_events.items():
+                row = score_cache.get(str(int(t)))
+                if (isinstance(row, (list, tuple)) and len(row) > 1
+                        and isinstance(row[1], (list, tuple, np.ndarray))):
+                    soft = row[1]
+                    index = int(k) - 1
+                    if 0 <= index < len(soft):
+                        base_scores[int(t)] = float(soft[index])
             for lo in allowed_lo:
                 for hi in allowed_hi:
                     candidate = {}
@@ -212,7 +225,8 @@ def main():
                         origins = event_sources(base_events, stream, candidate)
                         event_data.setdefault(name, {
                             "spans": plain(spans),
-                            "events": annotate_events(e, origins, stream_scores, candidate_scores),
+                            "events": annotate_events(
+                                e, origins, stream_scores, candidate_scores, base_scores),
                         })
             print(name, data["0.25-1.00"][name], data["0.25-0.55"][name], flush=True)
     if not a.dry_run:
