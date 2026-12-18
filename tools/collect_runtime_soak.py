@@ -91,6 +91,7 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=pathlib.Path)
     parser.add_argument("--sample-seconds", type=float, default=60.0)
     parser.add_argument("--session-id", help="join this soak and the child's realtime block journal")
+    parser.add_argument("--clock-id", help="capture clock namespace for a scored realtime journal (CLOCK_MONOTONIC)")
     parser.add_argument(
         "--command",
         required=True,
@@ -105,39 +106,43 @@ def main() -> int:
     if args.session_id is not None and not args.session_id.strip():
         parser.error("--session-id must contain a non-whitespace character")
 
+    if args.clock_id is not None and (not args.clock_id.strip() or args.session_id is None):
+        parser.error("--clock-id requires a nonempty clock ID and --session-id")
     capacity_cpus = online_cpu_count()
     child_env = None
     if args.session_id is not None:
         child_env = dict(os.environ, KWS_SOAK_SESSION_ID=args.session_id)
-    started = time.monotonic()
+    if args.clock_id is not None:
+        child_env["KWS_SOAK_CLOCK_ID"] = args.clock_id
+    started_ns = time.monotonic_ns()
     process = subprocess.Popen(args.command, env=child_env)
     initial_cpu = process_cpu_seconds(process.pid)
     samples: list[dict] = []
     completed_requested_duration = False
     try:
-        deadline = started + args.hours * 3600.0
+        duration_s = args.hours * 3600.0
         while True:
-            now = time.monotonic()
+            elapsed_s = (time.monotonic_ns() - started_ns) / 1e9
             if process.poll() is not None:
                 raise RuntimeError(f"soak command exited early: {process.returncode}")
-            if now >= deadline:
+            if elapsed_s >= duration_s:
                 completed_requested_duration = True
                 break
             samples.append(
                 {
-                    "elapsed_s": now - started,
+                    "elapsed_s": elapsed_s,
                     "rss_kib": process_rss_kib(process.pid),
                     "cpu_seconds": process_cpu_seconds(process.pid),
                     "thread_count": process_thread_count(process.pid),
                     "temp_c": thermal_max_c(),
                 }
             )
-            time.sleep(min(args.sample_seconds, max(0.0, deadline - time.monotonic())))
+            time.sleep(min(args.sample_seconds, max(0.0, duration_s - (time.monotonic_ns() - started_ns) / 1e9)))
 
-        final_now = time.monotonic()
+        final_ns = time.monotonic_ns()
         samples.append(
             {
-                "elapsed_s": final_now - started,
+                "elapsed_s": (final_ns - started_ns) / 1e9,
                 "rss_kib": process_rss_kib(process.pid),
                 "cpu_seconds": process_cpu_seconds(process.pid),
                 "thread_count": process_thread_count(process.pid),
@@ -195,6 +200,8 @@ def main() -> int:
     }
     if args.session_id is not None:
         result["session_id"] = args.session_id
+    if args.clock_id is not None:
+        result["monotonic_window"] = {"clock_id": args.clock_id, "start_ns": started_ns, "stop_ns": final_ns}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n",

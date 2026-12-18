@@ -244,7 +244,8 @@ def summarize(rows):
     }
 
 
-def resources(root, item, budget, setup, *, paced=False):
+def resources(root, item, budget, setup, *, binding_sha256=None):
+    paced = binding_sha256 is not None
     require(
         item["setup"] == setup
         and item["runtime_soak"]["session_id"]
@@ -269,6 +270,32 @@ def resources(root, item, budget, setup, *, paced=False):
     rate = setup["sample_rate_hz"]
     clock = require_text(item["blocks"]["clock_id"], "block clock") if paced else None
     last_ready = previous_complete = -1
+    first_ready = first_frames = None
+    cadence_violations = 0
+    if paced:
+        window = raw_soak.get("monotonic_window")
+        require(
+            isinstance(window, dict) and window.get("clock_id") == clock,
+            "CPU and audio journals need the same monotonic clock",
+        )
+        soak_start = json_int(window.get("start_ns"), "soak start timestamp")
+        soak_stop = json_int(window.get("stop_ns"), "soak stop timestamp")
+        require(
+            soak_stop > soak_start
+            and abs(soak_stop - soak_start - round(measured["wall_seconds"] * 1e9)) <= 1,
+            "CPU elapsed duration disagrees with the monotonic soak window",
+        )
+        jitter = json_int(limits.get("max_capture_cadence_error_ns"), "G0 cadence error")
+        drift = json_int(limits.get("max_capture_clock_drift_ppm"), "G0 capture drift")
+        edge = json_int(limits.get("max_soak_edge_ns"), "G0 soak edge")
+        require(drift < 1_000_000, "capture drift must be below one million ppm")
+
+    def cadence_ok(span, count):
+        nominal = count * 1_000_000_000
+        return abs(span * rate - nominal) * 1_000_000 <= (
+            jitter * rate * 1_000_000 + nominal * drift
+        )
+
     max_wait = max_ready_to_complete = paced_overdue = 0
     for row in json_lines(checked_file(root, item["blocks"])):
         require(
@@ -293,6 +320,14 @@ def resources(root, item, budget, setup, *, paced=False):
                 and complete - start == elapsed,
                 "nonmonotone, overlapping or inconsistent paced block clock",
             )
+            require(soak_start <= ready and complete <= soak_stop,
+                    "audio block lies outside the CPU sampling window")
+            require(row.get("loaded_binding_sha256") == binding_sha256,
+                    "resource block used a different loaded binding")
+            if first_ready is None:
+                first_ready, first_frames = ready, samples
+            else:
+                cadence_violations += not cadence_ok(ready - last_ready, samples)
             wall = complete - ready
             max_wait = max(max_wait, start - ready)
             max_ready_to_complete = max(max_ready_to_complete, wall)
@@ -322,12 +357,23 @@ def resources(root, item, budget, setup, *, paced=False):
         "continuity": dropped == resets == overdue == 0,
     }
     if paced:
+        coverage_ns = last_ready - first_ready
         metrics.update(
+            producer_ready_span_ns=coverage_ns,
+            producer_cadence_violations=cadence_violations,
+            cpu_leading_edge_ns=first_ready - soak_start,
+            cpu_trailing_edge_ns=soak_stop - previous_complete,
             max_queue_wait_ns=max_wait,
             max_ready_to_complete_ns=max_ready_to_complete,
             paced_deadline_violations=paced_overdue,
         )
         checks["paced_deadline"] = paced_overdue == 0
+        checks["capture_cadence"] = (
+            blocks > 1 and cadence_violations == 0 and cadence_ok(coverage_ns, frames - first_frames)
+        )
+        checks["cpu_audio_window"] = (
+            first_ready - soak_start <= edge and soak_stop - previous_complete <= edge
+        )
     return {"metrics": metrics, "checks": checks, "passed": all(checks.values())}
 
 
@@ -460,7 +506,10 @@ def score(plan_path, plan_pin, root, index_pin):
         metrics = {str(d): summarize(by_distance[d]) for d in DISTANCES}
         performance = all(metrics[str(d)]["target_metrics_pass"] for d in (3, 5))
         resource = (
-            resources(root, entry["resources"], budget, plan["setup"], paced=scored)
+            resources(
+                root, entry["resources"], budget, plan["setup"],
+                binding_sha256=entry["loaded_binding_sha256"] if scored else None,
+            )
             if budget and entry.get("resources")
             else None
         )

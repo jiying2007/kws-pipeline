@@ -234,6 +234,11 @@ def scored_fixture(root, fixture_pack_digests=None):
     plan, index, traces = fixture(root)
     plan["schema"] = score.SCORED_PLAN
     index["schema"] = "ssc305-v7-callback-evidence-v2"
+    budget = json.loads((root / "budget.json").read_text())
+    budget["limits"].update(max_capture_cadence_error_ns=1,
+                            max_capture_clock_drift_ppm=0, max_soak_edge_ns=0)
+    index["resource_budget"] = save(root, "budget.json", budget)
+    plan["resource_budget_sha256"] = index["resource_budget"]["sha256"]
     for word, entry in index["runs"].items():
         kid = score.CANDIDATES[word][1]
         pack = (fixture_pack_digests or {}).get(word, entry["loaded_pack_sha256"])
@@ -245,8 +250,12 @@ def scored_fixture(root, fixture_pack_digests=None):
         )
         seal_binding(root, plan, index, traces, word, raw)
         session = entry["resources"]["session_id"]
+        soak_path = word + "-soak.json"
+        soak = json.loads((root / soak_path).read_text())
+        soak["monotonic_window"] = dict(clock_id="paced-input-clock", start_ns=0, stop_ns=1_000_000_000)
+        entry["resources"]["runtime_soak"].update(save(root, soak_path, soak))
         entry["resources"]["blocks"] = dict(
-            lines(root, word + "-scored-blocks.jsonl", paced_blocks(session)),
+            lines(root, word + "-scored-blocks.jsonl", paced_blocks(session, entry["loaded_binding_sha256"])),
             session_id=session, clock_id="paced-input-clock",
         )
     index["plan_sha256"] = save(root, "plan.json", plan)["sha256"]
@@ -266,12 +275,13 @@ def seal_binding(root, plan, index, traces, word, raw):
     entry["trials"] = lines(root, word + ".jsonl", traces[word])
 
 
-def paced_blocks(session):
+def paced_blocks(session, binding):
     return [
         {
             "sequence": i,
             "session_id": session,
             "clock_id": "paced-input-clock",
+            "loaded_binding_sha256": binding,
             "samples": 160,
             "processing_ns": 10_000_000,
             "ready_ns": i * 10_000_000,
@@ -477,7 +487,7 @@ class DeviceCallbacks(unittest.TestCase):
                 self.assertEqual(row["resources"]["metrics"]["max_ready_to_complete_ns"], 10_000_000)
             resources = index["runs"]["MERO"]["resources"]
             session = resources["session_id"]
-            blocks = paced_blocks(session)
+            blocks = paced_blocks(session, plan["binding_sha256"]["MERO"])
             blocks[1]["ready_ns"] -= 1
             resources["blocks"].update(lines(root, "queue-wait.jsonl", blocks))
             result = evaluate()["candidates"]["MERO"]
@@ -490,6 +500,69 @@ class DeviceCallbacks(unittest.TestCase):
             resources["blocks"].update(lines(root, "overlap.jsonl", blocks))
             with self.assertRaisesRegex(ValueError, "overlapping"):
                 evaluate()
+
+    def test_scored_resource_rejects_burst_clock_splice_and_other_binding(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan, index, _ = scored_fixture(root)
+            entry = index["runs"]["MERO"]
+            resources = entry["resources"]
+
+            def evaluate(blocks):
+                resources["blocks"].update(lines(root, "modified-blocks.jsonl", blocks))
+                ref = save(root, "evidence.json", index)
+                return score.score(root / "plan.json", index["plan_sha256"], root, ref["sha256"])
+
+            good = paced_blocks(resources["session_id"], entry["loaded_binding_sha256"])
+            burst = [dict(row, ready_ns=i, processing_start_ns=i,
+                          processing_complete_ns=i + 1, processing_ns=1)
+                     for i, row in enumerate(good)]
+            result = evaluate(burst)["candidates"]
+            self.assertTrue(result["VOSEN"]["numeric_gate_passed"])
+            self.assertFalse(result["MERO"]["numeric_gate_passed"])
+            self.assertEqual(result["MERO"]["resources"]["metrics"]["deadline_violations"], 0)
+            self.assertEqual(result["MERO"]["resources"]["metrics"]["producer_cadence_violations"], 99)
+            self.assertFalse(result["MERO"]["resources"]["checks"]["cpu_audio_window"])
+
+            # Avoid reliance on endpoint checks: compress each pair but keep overall span,
+            # complete by the old deadline and keep all CPU samples/identities.
+            interior = [dict(row) for row in good]
+            for i in range(1, 99, 2):
+                interior[i-1]["processing_complete_ns"] -= 5_000_000
+                interior[i-1]["processing_ns"] -= 5_000_000
+                for key in ("ready_ns", "processing_start_ns"):
+                    interior[i][key] -= 5_000_000
+                interior[i]["processing_complete_ns"] -= 5_000_000
+            result = evaluate(interior)["candidates"]["MERO"]["resources"]
+            self.assertEqual(result["metrics"]["paced_deadline_violations"], 0)
+            self.assertTrue(result["checks"]["cpu_audio_window"])
+            self.assertFalse(result["checks"]["capture_cadence"])
+
+            drifted = [dict(row, ready_ns=row["ready_ns"] + i,
+                            processing_start_ns=row["processing_start_ns"] + i,
+                            processing_complete_ns=row["processing_complete_ns"] + i - 99,
+                            processing_ns=row["processing_ns"] - 99)
+                       for i, row in enumerate(good)]
+            result = evaluate(drifted)["candidates"]["MERO"]["resources"]
+            self.assertEqual(result["metrics"]["producer_cadence_violations"], 0)
+            self.assertTrue(result["checks"]["cpu_audio_window"])
+            self.assertFalse(result["checks"]["capture_cadence"])
+
+            fake = [dict(row) for row in good]
+            fake[51]["loaded_binding_sha256"] = plan["binding_sha256"]["VOSEN"]
+            with self.assertRaisesRegex(ValueError, "different loaded binding"):
+                evaluate(fake)
+            shifted = [dict(row, **{k: row[k] + 1_000_000_000 for k in
+                       ("ready_ns", "processing_start_ns", "processing_complete_ns")}) for row in good]
+            with self.assertRaisesRegex(ValueError, "outside the CPU sampling window"):
+                evaluate(shifted)
+
+            p = root / "MERO-soak.json"
+            soak = json.loads(p.read_text())
+            soak["monotonic_window"]["stop_ns"] += 2
+            resources["runtime_soak"].update(save(root, p.name, soak))
+            with self.assertRaisesRegex(ValueError, "disagrees with the monotonic soak window"):
+                evaluate(good)
 
     def test_native_start_and_scored_reader_bind_the_same_original_records(self):
         compiler = shutil.which(os.environ.get("CC", "cc"))

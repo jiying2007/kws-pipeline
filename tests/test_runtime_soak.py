@@ -69,6 +69,34 @@ def main() -> int:
         assert value["wall_seconds"] == value["samples"][-1]["elapsed_s"]
         assert value["process_cpu_seconds"] == cpu_values[-1] - value["initial_cpu_seconds"]
         assert abs(value["average_cpu_percent"] - expected_cpu) < 1e-9
+        assert "monotonic_window" not in value
+        child_clock = pathlib.Path(td) / "child-clock.json"
+        cmd = [
+            sys.executable, str(ROOT / "tools" / "collect_runtime_soak.py"),
+            "--hours", "0.00006", "--sample-seconds", "0.02",
+            "--output", str(output),
+        ]
+        invalid = subprocess.run(cmd + ["--clock-id", "captured-clock", "--command",
+                                        sys.executable, "-c", "pass"], capture_output=True)
+        assert invalid.returncode == 2 and b"requires" in invalid.stderr
+        subprocess.check_call(
+            cmd + [
+                "--session-id", "test-v7-candidate", "--clock-id", "captured-clock",
+                "--command", sys.executable, "-c",
+                "import json, os, pathlib, sys, time; "
+                "pathlib.Path(sys.argv[1]).write_text(json.dumps("
+                "[os.environ['KWS_SOAK_SESSION_ID'], os.environ['KWS_SOAK_CLOCK_ID'], "
+                "time.monotonic_ns()])); time.sleep(10)",
+                str(child_clock),
+            ]
+        )
+        captured = json.loads(output.read_text(encoding="utf-8"))
+        child_session, child_id, child_ns = json.loads(child_clock.read_text(encoding="utf-8"))
+        bounds = captured["monotonic_window"]
+        assert child_session == captured["session_id"] == "test-v7-candidate"
+        assert child_id == bounds["clock_id"] == "captured-clock"
+        assert bounds["start_ns"] < child_ns < bounds["stop_ns"]
+        assert captured["wall_seconds"] == (bounds["stop_ns"] - bounds["start_ns"]) / 1e9
     print("test_runtime_soak: ok")
     return 0
 
