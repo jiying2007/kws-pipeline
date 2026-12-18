@@ -109,7 +109,10 @@ for the revised reader.
 Select a fresh CPU receipt path and use `collect_runtime_soak.py` with
 `--session-id`, `--clock-id` and `--drain-timeout-seconds` when the measured
 owner supports the Linux socket handshake. The tool passes the open descriptor
-number as `KWS_SOAK_DRAIN_FD`. The owner must not leak this descriptor to other
+number as `KWS_SOAK_DRAIN_FD`. The Linux kernel must identify the ACK sender
+as the exact measured PID. Launch the owner directly or use an `exec` launcher,
+not a wrapper that waits on a separate worker. All measured owner work must
+still run within the declared process scope. Keep the descriptor out of other
 processes. Control I/O runs off the capture and inference paths:
 
 1. At the scheduled stop request, the sampler sends one byte `D`. The owner

@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import argparse
+import array
 import json
 import math
 import os
 import pathlib
 import socket
+import struct
 import subprocess
 import time
 
@@ -86,6 +88,32 @@ def thermal_max_c() -> float | None:
     return max(values) if values else None
 
 
+def receive_drain_ack(control: socket.socket, pid: int) -> int:
+    # Linux attaches the PID of the sender, not the process that created the
+    # socketpair. SO_PEERCRED would instead name the collector at creation.
+    ucred = struct.Struct("=iII")
+    message, control_messages, flags, _ = control.recvmsg(
+        2, socket.CMSG_SPACE(ucred.size), socket.MSG_CMSG_CLOEXEC
+    )
+    credentials = []
+    unexpected = False
+    for level, kind, data in control_messages:
+        if level == socket.SOL_SOCKET and kind == socket.SCM_CREDENTIALS and len(data) == ucred.size:
+            credentials.append(ucred.unpack(data)[0])
+        else:
+            unexpected = True
+            if level == socket.SOL_SOCKET and kind == socket.SCM_RIGHTS:
+                fds = array.array("i")
+                fds.frombytes(data[:len(data) - len(data) % fds.itemsize])
+                for fd in fds:
+                    os.close(fd)
+    if message != b"A":
+        raise RuntimeError("expected drain acknowledgement from a live soak child")
+    if unexpected or flags & socket.MSG_CTRUNC or credentials != [pid]:
+        raise RuntimeError("soak drain acknowledgement did not come from the measured process")
+    return credentials[0]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--hours", required=True, type=float)
@@ -115,6 +143,8 @@ def main() -> int:
     if drain_timeout is not None:
         if args.clock_id is None or not math.isfinite(drain_timeout) or not 0 < drain_timeout <= 60:
             parser.error("--drain-timeout-seconds must be in (0, 60] and requires --clock-id")
+        if not all(hasattr(socket, name) for name in ("SO_PASSCRED", "SCM_CREDENTIALS", "MSG_CMSG_CLOEXEC")):
+            parser.error("drain mode requires Linux sender credentials")
         if args.output.exists():
             parser.error("drain mode requires a fresh --output")
     capacity_cpus = online_cpu_count()
@@ -131,6 +161,7 @@ def main() -> int:
         control, child = socket.socketpair()
         try:
             with child:
+                control.setsockopt(socket.SOL_SOCKET, socket.SO_PASSCRED, 1)
                 child_env["KWS_SOAK_DRAIN_FD"] = str(child.fileno())
                 started_ns = time.monotonic_ns()
                 process = subprocess.Popen(args.command, env=child_env, pass_fds=(child.fileno(),))
@@ -175,7 +206,7 @@ def main() -> int:
                     raise RuntimeError("soak drain acknowledgement timed out")
                 control.settimeout(min(args.sample_seconds, remaining))
                 try:
-                    ack = control.recv(2)
+                    ack_pid = receive_drain_ack(control, process.pid)
                 except TimeoutError:
                     now_ns = time.monotonic_ns()
                     if now_ns < deadline_ns:
@@ -184,7 +215,7 @@ def main() -> int:
                 ack_ns = time.monotonic_ns()
                 if ack_ns > deadline_ns:
                     raise RuntimeError("soak drain acknowledgement timed out")
-                if ack != b"A" or process.poll() is not None:
+                if process.poll() is not None:
                     raise RuntimeError("expected drain acknowledgement from a live soak child")
                 break
 
@@ -204,8 +235,8 @@ def main() -> int:
                 raise RuntimeError("soak child exit timed out after release")
             if process.wait(timeout=remaining) != 0:
                 raise RuntimeError(f"soak child failed after release: {process.returncode}")
-            drain = {"protocol": "linux-fd-dar-v1", "request_ns": request_ns,
-                     "ack_ns": ack_ns, "release_ns": release_ns}
+            drain = {"protocol": "linux-fd-dar-v2", "request_ns": request_ns,
+                     "ack_ns": ack_ns, "ack_pid": ack_pid, "release_ns": release_ns}
     finally:
         if control is not None:
             control.close()

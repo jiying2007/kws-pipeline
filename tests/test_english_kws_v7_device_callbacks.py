@@ -509,6 +509,32 @@ class DeviceCallbacks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "overlapping"):
                 evaluate()
 
+    def test_scored_drain_is_bound_to_measured_process_and_completed_blocks(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, index, _ = scored_fixture(root)
+            entry = index["runs"]["MERO"]
+            ref = entry["resources"]["runtime_soak"]
+            raw = json.loads((root / ref["path"]).read_text())
+            raw.update(pid=42, termination_returncode=0)
+            good = dict(protocol="linux-fd-dar-v2", ack_pid=42, request_ns=950_000_000,
+                        ack_ns=1_000_000_000, release_ns=1_000_000_001)
+
+            def evaluate(drain):
+                ref.update(save(root, ref["path"], dict(raw, drain=drain)))
+                index_ref = save(root, "evidence.json", index)
+                return score.score(root / "plan.json", index["plan_sha256"], root, index_ref["sha256"])
+
+            self.assertTrue(evaluate(good)["candidates"]["MERO"]["numeric_gate_passed"])
+            for key, value, reason in (
+                ("protocol", "linux-fd-dar-v1", "unsupported scored drain"),
+                ("ack_pid", 43, "measured process"),
+                ("ack_ns", 999_999_999, "continued after drain"),
+                ("release_ns", 999_999_999, "monotonic soak window"),
+            ):
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, reason):
+                    evaluate(dict(good, **{key: value}))
+
     def test_scored_resource_rejects_burst_clock_splice_and_other_binding(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

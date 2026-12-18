@@ -44,7 +44,8 @@ def test_drain(root: pathlib.Path) -> None:
     window = report["monotonic_window"]
     release = int(released.read_text())
     assert json.loads(closed.read_text()) == {"blocks": 10, "frames": 6400}
-    assert receipt["protocol"] == "linux-fd-dar-v1"
+    assert receipt["protocol"] == "linux-fd-dar-v2"
+    assert receipt["ack_pid"] == report["pid"]
     assert window["start_ns"] < receipt["request_ns"] <= request < last_close
     assert last_close <= receipt["ack_ns"] <= window["stop_ns"] <= receipt["release_ns"] <= release
     assert report["termination_returncode"] == 0
@@ -67,6 +68,29 @@ def test_drain(root: pathlib.Path) -> None:
         assert failed.returncode != 0 and expected in failed.stderr, failed.stderr
         assert not output.exists()
 
+    # A launcher can exit zero while a grandchild owns the actual workload.
+    delegating = (
+        "import os, subprocess, sys\n"
+        "fd = int(os.environ['KWS_SOAK_DRAIN_FD'])\n"
+        "sys.exit(subprocess.call([sys.executable, '-c', sys.argv[1]], pass_fds=(fd,)))\n"
+    )
+    worker = opening + "sock.sendall(b'A'); sock.recv(1); sock.close()"
+    delegated = subprocess.run(cmd + [delegating, worker], capture_output=True, timeout=8)
+    assert delegated.returncode != 0 and b"measured process" in delegated.stderr, (
+        delegated.returncode, delegated.stdout, delegated.stderr
+    )
+    assert not output.exists()
+
+    # exec preserves the measured PID and is the supported launcher pattern.
+    replacing = (
+        "import os, sys\n"
+        "fd = int(os.environ['KWS_SOAK_DRAIN_FD'])\n"
+        "os.set_inheritable(fd, True)\n"
+        "os.execv(sys.executable, [sys.executable, '-c', sys.argv[1]])\n"
+    )
+    subprocess.run(cmd + [replacing, worker], check=True, capture_output=True, timeout=8)
+    replaced = json.loads(output.read_text())
+    assert replaced["drain"]["ack_pid"] == replaced["pid"]
 
 
 def main() -> int:

@@ -272,6 +272,7 @@ def resources(root, item, budget, setup, *, binding_sha256=None):
     last_ready = previous_complete = -1
     first_ready = first_frames = None
     cadence_violations = 0
+    drain_ack = None
     if paced:
         ref = item.get("producer_seal")
         require(isinstance(ref, dict), "missing independent producer seal")
@@ -298,6 +299,19 @@ def resources(root, item, budget, setup, *, binding_sha256=None):
             and abs(soak_stop - soak_start - round(measured["wall_seconds"] * 1e9)) <= 1,
             "CPU elapsed duration disagrees with the monotonic soak window",
         )
+        if "drain" in raw_soak:
+            drain = raw_soak["drain"]
+            require(isinstance(drain, dict) and drain.get("protocol") == "linux-fd-dar-v2",
+                    "unsupported scored drain receipt")
+            require(json_int(drain.get("ack_pid"), "drain acknowledgement PID", 1)
+                    == json_int(raw_soak.get("pid"), "measured process PID", 1)
+                    and json_int(raw_soak.get("termination_returncode"), "measured process exit status") == 0,
+                    "drain acknowledgement is not bound to the cleanly exited measured process")
+            request_ns = json_int(drain.get("request_ns"), "drain request timestamp")
+            drain_ack = json_int(drain.get("ack_ns"), "drain acknowledgement timestamp")
+            release_ns = json_int(drain.get("release_ns"), "drain release timestamp")
+            require(soak_start <= request_ns <= drain_ack <= soak_stop <= release_ns,
+                    "drain order disagrees with the monotonic soak window")
         jitter = json_int(limits.get("max_capture_cadence_error_ns"), "G0 cadence error")
         drift = json_int(limits.get("max_capture_clock_drift_ppm"), "G0 capture drift")
         edge = json_int(limits.get("max_soak_edge_ns"), "G0 soak edge")
@@ -356,6 +370,7 @@ def resources(root, item, budget, setup, *, binding_sha256=None):
         frames += samples
         blocks += 1
     require(blocks > 0, "empty realtime block journal")
+    require(drain_ack is None or previous_complete <= drain_ack, "processing continued after drain acknowledgement")
     metrics = {
         "one_core_cpu_percent": measured["cpu_percent"],
         "peak_rss_kib": measured["rss_kib"],
