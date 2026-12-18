@@ -20,12 +20,15 @@ import textwrap
 
 OFFICIAL_WORKFLOWS = (
     '.github/workflows/ci.yml',
-    '.github/workflows/authorized-voice-clone-contracts.yml',
-    '.github/workflows/training-integration.yml',
-    '.github/workflows/training-audit-closure.yml',
-    '.github/workflows/speech-like-external-base-bundle-contract.yml',
+    '.github/workflows/dataset-driven-iteration.yml',
+    '.github/workflows/model-training.yml',
+    '.github/workflows/model-training-preflight.yml',
+    '.github/workflows/product-development-experiment.yml',
     '.github/workflows/product-training-data-contract.yml',
-    '.github/workflows/english-kws-v7-admission.yml',
+    '.github/workflows/far-nightly.yml',
+    '.github/workflows/kws-landing-status.yml',
+    '.github/workflows/repository-cleanup.yml',
+    '.github/workflows/training-integration.yml',
 )
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 

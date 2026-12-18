@@ -14,7 +14,7 @@ import unittest
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / ".github/workflows/github-hosted-resource-probe.yml"
+WORKFLOW = ROOT / "research/consolidation/archive/workflows/20261217/github-hosted-resource-probe.yml.txt"
 SOURCE = WORKFLOW.read_text(encoding="utf-8")
 PREFIX = "          "
 START = PREFIX + "python3 -I -S - <<'PY'\n"
