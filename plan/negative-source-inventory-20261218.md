@@ -30,13 +30,14 @@
 ## 独立负例检测实测（41，2026-12-18）
 
 - 41 上重跑 `tools/codex_assets/iford_negative57.py --root <scratch> --phase float`：15 流、5 个模型（old / joint1212 / joint2346 / margin1212 / margin2346）**全部 [0,0] 误触**；与 `build/iford-gate57/negative-float.json` 逐字节一致（`identical_to_existing=true`，SHA256 `cd69be761c9bc7c3…`）。这是真正独立的 holdout 负例，无训练污染。
-- 实际曝光：`sum(samples)/2/16000/3600 = 1.4035 h`，只有名义 2.8 h 的一半——拼接流只覆盖了部分 holdout 片段。`clips=7006` 是片段数，不是时长。
+- 实际曝光：`sum(samples)/16000/3600 = 2.8071 h`（`samples` 已是 int16 采样点数，不能再除以 2），与名义 2.8 h 一致；拼接流覆盖全部 holdout 片段。`clips=7006` 是片段数，不是时长。
+- 口径纠错：曾写成 `samples/2/16000/3600 = 1.4035 h`（多除一次 2），导致 FAR 上界被高估一倍、缺口被夸大。已按 `iford_negative57.py` 的 `samples=len(raw)//2`（raw 是字节）确认正确口径。
 
 ## 对 FAR 门槛的影响
 
-- 独立负例实际 1.4035 h、0 误触：one-sided 95% FAR 上界 = `2.996 / 1.4035 = 2.13 /h`。
+- 独立负例实际 2.8071 h、0 误触：one-sided 95% FAR 上界 = `2.996 / 2.8071 = 1.07 /h`。
 - 目标 FAR ≤ 0.10/h 需 ≥ 29.96 h（0 误触）或 47.44 h（1 误触）。
-- **缺口 21.3 倍**。这条源验证了"0 误触"的观测，但统计上远不足以放行 0.1/h；必须扩独立负例曝光。
+- **缺口 10.7 倍**。这条源验证了"0 误触"的观测，但统计上不足以放行 0.1/h；必须扩独立负例曝光。
 
 ## 已验证：全包 manifest 构建（41 实测，非放行数据）
 
@@ -46,9 +47,8 @@
 
 ## 下一步
 
-1. 修正拼接流只覆盖一半片段的问题：按 15 名 holdout speakers 重建 `DEV-NEG` 流（7,006 条 / 名义 2.8 h），让实际曝光接近名义值。
-2. 扩负例到 ≥30 h（0 误触）或 ≥47 h（1 误触）：当前干净源实际 1.4035 h，缺 21.3 倍；需接入未进训练的新负例源（新数据集或未标 train 的说话人），重新做说话人级 zero-overlap 检查。
-3. 用 IFORD 56 / 44B 在扩量后的 `DEV-NEG` 上跑检测，产出 `references.jsonl` / `detections.jsonl` 进 `eval/iteration_report.py curve`，得独立 FRR@FAR 曲线（当前 0 误触点 FAR 上界 2.13/h，不足以放行）。
+1. 扩负例到 ≥30 h（0 误触）或 ≥47 h（1 误触）：当前干净源实际 2.8071 h，缺 10.7 倍；需接入未进训练的新负例源（新数据集或未标 train 的说话人），重新做说话人级 zero-overlap 检查。
+2. 用 IFORD 56 / 44B 在扩量后的 `DEV-NEG` 上跑检测，产出 `references.jsonl` / `detections.jsonl` 进 `eval/iteration_report.py curve`，得独立 FRR@FAR 曲线（当前 0 误触点 FAR 上界 1.07/h，不足以放行）。
 4. SEALED 负例单独留 ≥24 h，用 `plan/sealed_gate.py` 一次放行。
 
 脚本复现（41 上）：`python3 plan/inventory_himia_bundle.py`，输出 `kws-himia-negative-inventory-v1` JSON。

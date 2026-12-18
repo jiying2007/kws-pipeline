@@ -351,6 +351,13 @@ class RecordTests(unittest.TestCase):
 
 
 class NegativeExposureBudgetTests(unittest.TestCase):
+    def test_stream_hours_does_not_divide_sample_count(self):
+        # Gate57 negative-float.json: 15 streams, 161,688,053 int16 samples
+        # at 16 kHz -> 2.8071 h (not 1.4035 h).
+        self.assertAlmostEqual(se.stream_hours(161688053),
+                               161688053 / 16000 / 3600, places=9)
+        self.assertAlmostEqual(se.stream_hours(16000), 1.0 / 3600.0, places=9)
+
     def test_known_budgets(self):
         self.assertAlmostEqual(neb.required_hours(0, 0.1), 29.9573227355, places=6)
         self.assertAlmostEqual(neb.required_hours(1, 0.1), 47.4386451839, places=6)

@@ -21,6 +21,19 @@ AFE_TIMING_CONTRACT = "afe-output-sample-v1"
 AFE_SAMPLE_RATE_HZ = 16000
 
 
+def stream_hours(total_samples: int, sample_rate_hz: int = AFE_SAMPLE_RATE_HZ) -> float:
+    """Convert an int16 sample count to exposure hours.
+
+    Gate57 negative reports store `samples = len(pcm_bytes) // 2`, i.e. the
+    int16 sample count already. Do NOT divide by 2 again.
+    """
+    if isinstance(total_samples, bool) or total_samples < 0:
+        raise ValueError("sample count must be a non-negative integer")
+    if not isinstance(sample_rate_hz, int) or sample_rate_hz <= 0:
+        raise ValueError("sample rate must be a positive integer")
+    return total_samples / sample_rate_hz / 3600.0
+
+
 def sha256_file(path: pathlib.Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
