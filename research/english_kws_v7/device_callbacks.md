@@ -88,7 +88,10 @@ slot. Carry the ticket's epoch, first-sample index, count and ready time unchang
 to the consumer. Record sticky loss on XRUN, failed allocation/commit or upstream
 loss, even when the last attempted block is the one that was lost. Do not
 substitute publication sequence, receiver arrival time, truncated driver PTS
-or totals reconstructed from the consumer.
+or totals reconstructed from the consumer. The seal helper detects delayed
+stdio write errors at flush. Publish the seal hash only after a successful
+seal and close; discard the session on either error. This does not provide
+power-loss durability.
 
 The consumer's rows now record `capture_epoch` and `first_sample`. The reader
 rejects a gap or mixed epoch, and requires a zero producer loss flag and exact

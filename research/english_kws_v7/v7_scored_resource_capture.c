@@ -154,13 +154,16 @@ int en_v7_scored_resource_producer_seal(FILE *stream, en_v7_scored_resource_prod
     if (!stream || !producer || !valid_id(session_id) || !valid_id(clock_id))
         return EN_V7_KWS_BAD_ARGUMENT;
     if (producer->state != PRODUCER_OPEN) return EN_V7_KWS_BAD_STATE;
+    /* A partial write is terminal; do not serialize the same epoch twice. */
     producer->state = PRODUCER_SEALED;
-    return fprintf(stream,
+    if (ferror(stream) || fprintf(stream,
         "{\"schema\":\"ssc305-v7-producer-seal-v1\",\"session_id\":\"%s\",\"clock_id\":\"%s\""
         ",\"capture_epoch\":%" PRIu64 ",\"produced_blocks\":%" PRIu64
         ",\"produced_frames\":%" PRIu64 ",\"loss_seen\":%s}\n",
         session_id, clock_id, producer->epoch, producer->blocks, producer->frames,
-        producer->loss_seen ? "true" : "false") < 0 ? EN_V7_KWS_BAD_STATE : EN_V7_KWS_OK;
+        producer->loss_seen ? "true" : "false") < 0 || fflush(stream) != 0 || ferror(stream))
+        return EN_V7_KWS_BAD_STATE;
+    return EN_V7_KWS_OK;
 }
 
 static int valid_sha(const char p[65])

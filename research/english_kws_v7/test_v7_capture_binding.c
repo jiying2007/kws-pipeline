@@ -234,8 +234,37 @@ static int run(unsigned id)
     return 0;
 }
 
+#ifdef EN_V7_LINUX_RESOURCE_CAPTURE
+static int test_producer_seal_io(void)
+{
+    en_v7_scored_resource_producer producer = {0};
+    en_v7_scored_resource_ticket ticket;
+    char buffer[1024];
+    FILE *output = fopen("/dev/full", "w");
+    REQUIRE(output != NULL);
+    REQUIRE(setvbuf(output, buffer, _IOFBF, sizeof(buffer)) == 0);
+    REQUIRE(en_v7_scored_resource_producer_begin(&producer, 7u) == EN_V7_KWS_OK);
+    REQUIRE(en_v7_scored_resource_producer_stamp(&producer, 160u, &ticket) == EN_V7_KWS_OK);
+    const int result = en_v7_scored_resource_producer_seal(output, &producer, "fx", "linux");
+    const int io_error = ferror(output);
+    const int close_result = fclose(output);
+    if (result != EN_V7_KWS_BAD_STATE)
+        fprintf(stderr, "seal returned %d, ferror=%d, fclose=%d\n", result, io_error, close_result);
+    REQUIRE(result == EN_V7_KWS_BAD_STATE && io_error != 0);
+    output = tmpfile();
+    REQUIRE(output != NULL);
+    REQUIRE(en_v7_scored_resource_producer_seal(output, &producer, "fx", "linux") == EN_V7_KWS_BAD_STATE);
+    REQUIRE(en_v7_scored_resource_producer_stamp(&producer, 160u, &ticket) == EN_V7_KWS_BAD_STATE);
+    REQUIRE(fclose(output) == 0);
+    return 0;
+}
+#endif
+
 int main(void)
 {
+#ifdef EN_V7_LINUX_RESOURCE_CAPTURE
+    REQUIRE(test_producer_seal_io() == 0);
+#endif
     REQUIRE(run(1u) == 0);
     REQUIRE(run(2u) == 0);
     return 0;

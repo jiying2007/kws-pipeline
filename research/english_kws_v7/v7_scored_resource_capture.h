@@ -69,7 +69,9 @@ int en_v7_scored_resource_producer_loss(en_v7_scored_resource_producer *producer
 /* Call once at the producer after capture has stopped and all publish outcomes
  * are known. Retain the producer's exact seal and the separately flushed
  * consumer journal, including any failure. Never generate this at the consumer
- * from delivered rows. An I/O error invalidates the evidence. */
+ * from delivered rows. This flushes stdio; the caller must still check fclose
+ * before hashing or publishing the seal. An I/O error invalidates the evidence
+ * and must not be retried for the same epoch. This is not a durability sync. */
 int en_v7_scored_resource_producer_seal(FILE *stream, en_v7_scored_resource_producer *producer,
     const char *session_id, const char *clock_id);
 
