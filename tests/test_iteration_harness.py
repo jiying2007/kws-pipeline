@@ -15,9 +15,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "plan"))
 
+import convert_negative57_events as conv57  # noqa: E402
 import iteration_report as ir  # noqa: E402
 import manifest_check as mc  # noqa: E402
 import negative_exposure_budget as neb  # noqa: E402
+import negative57_far_curve as nfc  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -428,6 +430,91 @@ class SealedGateTests(unittest.TestCase):
                 code = sg.main(["--state", str(state), "check"])
             self.assertEqual(code, 1)
             self.assertFalse(json.loads(stdout.getvalue())["ok"])
+
+
+class Negative57ConversionTests(unittest.TestCase):
+    """Independent holdout per-event -> harness, with gate57 replay cooldown."""
+
+    def _event_data(self):
+        # Two streams; stream A has one acoustic event split across 4 adjacent
+        # frames (22514-22517) plus a distinct event at 16906.
+        return {
+            "schema": "kws-negative57-events-v1",
+            "models": {"old": "a" * 64, "joint1212": "b" * 64},
+            "streams": [
+                {
+                    "speaker": "0001", "samples": 16000 * 3600,
+                    "clips": 10,
+                    "events": {
+                        "old": [[22514, 2, 0.6472], [22515, 2, 0.6478],
+                                [22516, 2, 0.5936], [22517, 2, 0.5217],
+                                [16906, 2, 0.5048]],
+                        "joint1212": [[22514, 2, 0.6299], [22515, 2, 0.6290]],
+                    },
+                },
+                {
+                    "speaker": "0002", "samples": 16000 * 3600,
+                    "clips": 8,
+                    "events": {"old": [], "joint1212": []},
+                },
+            ],
+        }
+
+    def test_replay_cooldown_collapses_adjacent_frames(self):
+        pairs = [[22514, 2, 0.6472], [22515, 2, 0.6478],
+                 [22516, 2, 0.5936], [22517, 2, 0.5217],
+                 [16906, 2, 0.5048]]
+        kept = conv57.replay_events(pairs, (0.50, 0.70))
+        # At word2 threshold 0.70 none exceed -> 0 detections.
+        self.assertEqual(kept, [])
+        kept = conv57.replay_events(pairs, (0.50, 0.50))
+        # Adjacent frames collapse to one event (22514); 16906 is >30 frames
+        # away so it is a second event. Raw candidates would give 5.
+        self.assertEqual(len(kept), 2)
+        self.assertEqual([d["frame"] for d in kept], [16906, 22514])
+        self.assertAlmostEqual(kept[1]["time_s"], round(22514 * 0.02, 6))
+
+    def test_threshold_060_yields_one_not_two_events(self):
+        # Regression: memory once claimed "old has 2 events at 0.60" because
+        # raw candidates 22514/22515 were counted separately. Cooldown makes
+        # them one acoustic event, so the correct count is 1.
+        pairs = [[22514, 2, 0.6472], [22515, 2, 0.6478],
+                 [22516, 2, 0.5936], [22517, 2, 0.5217]]
+        kept = conv57.replay_events(pairs, (0.60, 0.60))
+        self.assertEqual(len(kept), 1)
+
+    def test_convert_maps_negatives_only_and_exposure(self):
+        data = self._event_data()
+        refs, dets, meta = conv57.convert(
+            data, "old", thresholds=(0.50, 0.70))
+        self.assertEqual(len(refs), 2)
+        self.assertTrue(all(r["expected"] == [] for r in refs))
+        self.assertEqual(meta["deduplicated_detections"], 0)
+        self.assertAlmostEqual(meta["exposure_hours"], 2.0, places=6)
+        self.assertEqual(meta["raw_candidates"], 5)
+
+    def test_curve_marks_insufficient_exposure(self):
+        data = self._event_data()
+        report = nfc.build_curve(
+            data, target_far=0.10, confidence=0.95,
+            thresholds=[(0.50, 0.50), (0.50, 0.70)])
+        self.assertAlmostEqual(report["exposure_hours"], 2.0, places=6)
+        for model, node in report["models"].items():
+            self.assertEqual(node["status"], "INSUFFICIENT_EXPOSURE")
+            for point in node["points"]:
+                self.assertFalse(point["exposure_ok"])
+
+    def test_curve_far_uses_single_implementation(self):
+        data = self._event_data()
+        report = nfc.build_curve(
+            data, target_far=0.10, confidence=0.95,
+            thresholds=[(0.50, 0.50)])
+        self.assertEqual(report["single_implementation"], "eval/score_events.py")
+        point = report["models"]["old"]["points"][0]
+        expected_upper = se.poisson_rate_upper_bound_per_hour(
+            point["false_accepts"], 2.0, confidence=0.95)
+        self.assertAlmostEqual(point["negative_far_upper95_per_hour"],
+                               expected_upper, places=9)
 
 
 if __name__ == "__main__":

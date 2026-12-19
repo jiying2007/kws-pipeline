@@ -140,7 +140,7 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 
 ## 下一步（W2，量化）
 
-1. 负例曝光：固定 FAR=0.10/h 的 one-sided 95% 上界要求：0 次误触时 ≥29.96 h 负例；1 次误触时 ≥47.44 h。当前开发回放仅 0.173 h，至少补 173 倍曝光；不能用开发集回放替代。用 `python3 plan/negative_exposure_budget.py --far 0.10 --false-alarms 0 1 2` 复算预算。
+1. 负例曝光：固定 FAR=0.10/h 的 one-sided 95% 上界要求：0 次误触时 ≥29.96 h 负例；1 次误触时 ≥47.44 h。当前干净独立负例（HI-MIA 15 holdout speaker）2.807 h，0 误触上界 1.067/h，距目标约 10.7×，仍缺 ≥27 h；旧开发回放 0.173 h 不可替代。用 `python3 plan/negative_exposure_budget.py --far 0.10 --false-alarms 0 1 2` 复算预算；独立负例曲线用 `python3 plan/negative57_far_curve.py --events <neg57-events.json> --out <curve.json>`，详见 `plan/negative57-far-curve-20261220.md`。
 2. 建 `DEV-SYN` / `DEV-REAL` / `SEALED` 三份 manifest，过 `manifest_check`（用 `plan/build_manifest.py`）；`speaker_id` / `source_id` / `room_id` / `pcm_sha256` 不得跨 split。
 3. 正例扩量：合成 ≥10k/词、真人 ≥2k/词；qwen3 42 条仅作种子，旧发布划分有 5 名说话人跨 split，禁止直接复用。
 4. 在独立负例集上重做 56 / 44B 的 FRR@FAR 曲线；`SEALED` 只在 W11 用一次，不入库公开。
@@ -168,3 +168,4 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 - 44B：41 上新建 `/vsdata/leiwenjun/work/audio_process/.venv-kws44`（torch 2.4.1+cpu / onnxruntime 1.16.3 / numpy 1.24.4），把原仓库缺失的 218 个 build 子目录符号链接到 worktree；用 `build/iford-gate43` 作 root、`build/iford-gate44/L5` 作 traces、`roomB/word31.qdq.onnx` 作 primary，重跑 `--l5 --repeat-check --triple --events-out`，7/7 suite 聚合值与 `build/iford-gate44/triple.json` 完全一致。逐事件 JSON 经 `plan/convert_iford_gate44b_events.py` 进 harness：expected 257 / matched 204 / FRR 20.6%（worst-keyword 23.6%，上界 29.6%），负例 0.173 h 内 29 次 → 167 次/h；56 → 44B 未过滤配对 verdict=REJECT，差 +6.37pp、CI [+2.88pp, +10.53pp]。Gate42 基础事件也附了 soft score，85 个阈值点仍无法达到 FAR≤0.10/h（最低 150/h）；在 56 的 0.624 工作点上，44B FRR 29.9% 看似优于 56 的 88.0%，但 FAR 155.8/h vs 0，旧门会误报 PROMOTE；新 FAR parity 门已强制 REJECT
 - 数据：qwen3 中文 TTS 42 条（kw1 9 / kw2 11 / 易混 22）在 41 上过 `build_manifest.py` 全部通过（pcm 哈希与发布清单逐条一致）；按旧发布划分建 3 split 时 5 名说话人跨 split，被 `manifest_check` 拦截，详见 `plan/data-inventory-20261217.md`
 - 首份 FRR@FAR 曲线：用 `build/iford-gate56/old-{suite}.npz` 双帧一级 softmax 给出事件置信度，265 个阈值点；FAR ≤0.10/h 时 worst-keyword FRR 87%（负例曝光仅 0.173 h，即使 0 误触上界仍 17.3/h）；FAR ≤10/h → 81%，≤50/h → 58.6%，≤100/h → 44%。结果在 `build/baseline-56-conf/curve.json`
+- 独立负例 FAR 曲线（2026-12-20）：`plan/export_negative57_events.py` 导出 15 holdout 流逐事件分数（2.807 h）；`plan/convert_negative57_events.py` 复刻 gate57 的 30 帧冷却去重（相邻帧合并为 1 事件，修正 0.60 阈值"2 事件"高估为 1），`plan/negative57_far_curve.py` 复用 `eval/score_events.py` 统计函数出曲线。全 5 模型在默认 word2≥0.70 工作点 0 误触，但 FAR 上界 1.067/h（需 29.96 h，实 2.807 h）→ `INSUFFICIENT_EXPOSURE`；0.60 阈值各 1 次误触。详见 `plan/negative57-far-curve-20261220.md`
