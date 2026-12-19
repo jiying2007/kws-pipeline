@@ -147,14 +147,12 @@ def write_outputs(out_dir: pathlib.Path, references: list[dict],
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, rows in (("references.jsonl", references),
                        ("detections.jsonl", detections)):
-        (out_dir / name).write_text(
+        (out_dir / name).write_bytes(
             "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
-                    for row in rows),
-            encoding="utf-8",
+                    for row in rows).encode("utf-8"),
         )
-    (out_dir / "adapter-meta.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
+    (out_dir / "adapter-meta.json").write_bytes(
+        (json.dumps(meta, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8"),
     )
 
 

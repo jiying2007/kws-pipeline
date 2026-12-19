@@ -135,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
                          confidence=args.confidence)
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(text + "\n", encoding="utf-8")
+    args.out.write_bytes((text + "\n").encode("utf-8"))
     summary = {
         "status_by_model": {m: v["status"] for m, v in report["models"].items()},
         "exposure_hours": report["exposure_hours"],
