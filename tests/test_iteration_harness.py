@@ -24,6 +24,7 @@ import manifest_check as mc  # noqa: E402
 import negative_exposure_budget as neb  # noqa: E402
 import negative57_far_curve as nfc  # noqa: E402
 import positive_frr_curve as pfc  # noqa: E402
+import retrain_isolation_gate as rig  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -868,6 +869,49 @@ class PositiveFrrCurveTests(unittest.TestCase):
         curve = pfc.frr_curve(events, grid=(0.90,))
         # worst-keyword FRR takes the max across models: model b misses -> 1.0.
         self.assertAlmostEqual(curve["points"][0]["worst_keyword_frr"], 1.0)
+
+
+class RetrainIsolationGateTests(unittest.TestCase):
+    """Cross-manifest isolation: speaker-level, not filename-level."""
+
+    def test_disjoint_speakers_pass(self):
+        train = [{"id": "a0", "speaker_id": "S1", "pcm_sha256": "a" * 64}]
+        sealed = [{"id": "b0", "speaker_id": "S2", "pcm_sha256": "b" * 64}]
+        report = rig.check(train, sealed)
+        self.assertTrue(report["valid"], report["errors"])
+
+    def test_speaker_overlap_rejected_even_with_distinct_hashes(self):
+        # Lesson from HI-MIA: hashed filenames + distinct PCM hashes still leak
+        # when speaker_id is shared. The gate must catch this.
+        train = [{"id": "h1", "speaker_id": "S1", "pcm_sha256": "a" * 64}]
+        sealed = [{"id": "h2", "speaker_id": "S1", "pcm_sha256": "b" * 64}]
+        report = rig.check(train, sealed)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("speaker_id overlaps" in e for e in report["errors"]))
+        self.assertIn("S1", report["overlaps"]["speaker_id"])
+
+    def test_pcm_hash_overlap_rejected(self):
+        train = [{"id": "h1", "speaker_id": "S1", "pcm_sha256": "a" * 64}]
+        sealed = [{"id": "h2", "speaker_id": "S2", "pcm_sha256": "a" * 64}]
+        report = rig.check(train, sealed)
+        self.assertFalse(report["valid"])
+        self.assertEqual(report["pcm_hash_overlap_count"], 1)
+
+    def test_missing_speaker_label_rejected(self):
+        train = [{"id": "h1", "pcm_sha256": "a" * 64}]
+        sealed = [{"id": "h2", "speaker_id": "S2", "pcm_sha256": "b" * 64}]
+        report = rig.check(train, sealed)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("without speaker_id" in e for e in report["errors"]))
+
+    def test_room_source_overlap_rejected(self):
+        train = [{"id": "h1", "speaker_id": "S1", "room_id": "R1",
+                  "pcm_sha256": "a" * 64}]
+        sealed = [{"id": "h2", "speaker_id": "S2", "room_id": "R1",
+                   "pcm_sha256": "b" * 64}]
+        report = rig.check(train, sealed)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("room_id overlaps" in e for e in report["errors"]))
 
 
 if __name__ == "__main__":

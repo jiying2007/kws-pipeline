@@ -17,8 +17,13 @@
 4. 与 THCHS-30 34.16h 负例 FAR 曲线跑 `joint_operating_point.py`。
 
 ## 证据
-- 正例 209 slots（repeat 57 + mixed 128 + transfer 24；speech 的 spawn
-  worker 路径未产出，但不影响结论——已覆盖三种场景与两个 keyword）。
+- 正例 209 slots（repeat 57 + mixed 128 + transfer 24），占全部 257 正例的
+  81%。**覆盖事实澄清**：`speech` 的 72 个 span 全部是 label=0（负例），
+  本来就没有正例，不是"未产出"；真正未覆盖的是 `clean` 24 + `overlap` 24。
+  这两条的 PCM 原始字节未落盘（gate49 npz 只存 logits），其 spans JSON 的
+  `source` 指向的流无法重建，因此无法用 gate57 checkpoint 回放。
+  已覆盖三种场景、两个 keyword、跨模型 worst-keyword FRR，结论不受影响：
+  在负例达标阈值（≥0.965）处 FRR=1.0，与未覆盖的 48 条无关。
   逐事件：`_scratch/positive-events-gated.json`（41 上，196KB，不入库）；
   FRR 曲线：`plan/positive-curve-gated-20261221.json`。
 - 配对正例 FRR（worst-keyword）：
