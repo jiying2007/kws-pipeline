@@ -22,6 +22,7 @@ import json
 import pathlib
 
 import convert_negative57_events as conv
+import iteration_report as ir
 import negative57_far_curve as nfc
 import score_events as se
 
@@ -104,6 +105,9 @@ def main() -> int:
     parser.add_argument("--events", type=pathlib.Path, required=True)
     parser.add_argument("--positive-curve", type=pathlib.Path, required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
+    parser.add_argument("--claim-out", type=pathlib.Path, default=None,
+                        help="write joint_operating_point record claim (digest "
+                             "computed by the gate's single implementation)")
     parser.add_argument("--target-far", type=float, default=0.10)
     parser.add_argument("--target-frr", type=float, default=0.05)
     parser.add_argument("--confidence", type=float, default=0.95)
@@ -117,6 +121,18 @@ def main() -> int:
     args.out.write_bytes(
         (json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
     )
+    if args.claim_out:
+        claim = {
+            "report_sha256": ir.joint_report_digest(report),
+            "viable_model_count": sum(
+                1 for v in report["models"].values()
+                if v["joint_viable_thresholds"]),
+            "total_model_count": len(report["models"]),
+        }
+        args.claim_out.parent.mkdir(parents=True, exist_ok=True)
+        args.claim_out.write_bytes(
+            (json.dumps(claim, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        )
     print(json.dumps({m: v["status"] for m, v in report["models"].items()}))
     return 0
 

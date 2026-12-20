@@ -305,6 +305,32 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(len(report["pcm_duplicate_leaks"]), 1)
 
 
+def make_joint_evidence(*, status="OK", viable=True, hours=31.0,
+                        far=0.05, upper=0.08, frr=0.03):
+    """Build a passing joint report + matching record claim."""
+    point = {
+        "threshold": 0.94, "false_accepts": 0, "far_per_hour": far,
+        "far_upper_per_hour": upper, "degenerate": False,
+        "worst_keyword_frr": frr, "joint_viable": viable,
+    }
+    model = {
+        "status": status,
+        "joint_viable_thresholds": [0.94] if viable and status == "OK" else [],
+        "points": [point],
+    }
+    report = {
+        "schema": "kws-joint-frr-far-v1", "negative_hours": hours,
+        "target_far_per_hour": 0.10, "target_frr": 0.05,
+        "models": {"old": model},
+    }
+    digest = ir.joint_report_digest(report)
+    claim = {
+        "report_sha256": digest, "viable_model_count": 1,
+        "total_model_count": 1,
+    }
+    return report, claim
+
+
 class RecordTests(unittest.TestCase):
     def test_template_is_valid(self):
         record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
@@ -345,9 +371,77 @@ class RecordTests(unittest.TestCase):
             self.assertFalse(armed["valid"])
             self.assertIn("sealed gate state is not CONSUMED", armed["errors"])
 
+            joint_report, joint_claim = make_joint_evidence()
+            record["joint_operating_point"] = joint_claim
             sg.consume(final_report, "deadbeef", state_file)
-            consumed = ir.validate_record(record, sg.load_state(state_file))
+            consumed = ir.validate_record(record, sg.load_state(state_file),
+                                          joint_report)
             self.assertTrue(consumed["valid"], consumed["errors"])
+
+    def test_promote_requires_joint_evidence(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        record["decision"] = "promote"
+        record["dev_syn"]["worst_keyword_frr"] = 0.02
+        record["dev_syn"]["negative_far_per_hour"] = 0.0
+        joint_report, joint_claim = make_joint_evidence()
+        record["joint_operating_point"] = joint_claim
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            manifest = tmp / "sealed.jsonl"
+            final_report = tmp / "final.json"
+            state_file = tmp / "state.json"
+            manifest.write_text("sealed\n", encoding="utf-8")
+            final_report.write_text("final\n", encoding="utf-8")
+            record["sealed_evaluation"] = {
+                "manifest_sha256": sg.identity(manifest)["sha256"],
+                "report_sha256": sg.identity(final_report)["sha256"],
+                "commit": "deadbeef",
+            }
+            sg.init(manifest, "tester", state_file)
+            sg.consume(final_report, "deadbeef", state_file)
+            state = sg.load_state(state_file)
+            no_report = ir.validate_record(record, state, None)
+            self.assertFalse(no_report["valid"])
+            self.assertTrue(any("joint" in e for e in no_report["errors"]))
+            ok = ir.validate_record(record, state, joint_report)
+            self.assertTrue(ok["valid"], ok["errors"])
+
+    def test_promote_rejects_no_operating_point(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        record["decision"] = "promote"
+        joint_report, joint_claim = make_joint_evidence(
+            status="NO_OPERATING_POINT", viable=False)
+        record["joint_operating_point"] = joint_claim
+        errors = ir.validate_joint_report(joint_report, record, ir.load_json(ir.DEFAULT_GATES))
+        self.assertTrue(any("status" in e for e in errors), errors)
+        self.assertTrue(any("no viable" in e for e in errors), errors)
+
+    def test_promote_rejects_insufficient_exposure(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        record["decision"] = "promote"
+        joint_report, joint_claim = make_joint_evidence(hours=2.8)
+        record["joint_operating_point"] = joint_claim
+        errors = ir.validate_joint_report(joint_report, record, ir.load_json(ir.DEFAULT_GATES))
+        self.assertTrue(any("exposure" in e for e in errors), errors)
+
+    def test_promote_rejects_tampered_joint_digest(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        record["decision"] = "promote"
+        joint_report, joint_claim = make_joint_evidence()
+        joint_claim["report_sha256"] = "0" * 64
+        record["joint_operating_point"] = joint_claim
+        errors = ir.validate_joint_report(joint_report, record, ir.load_json(ir.DEFAULT_GATES))
+        self.assertTrue(any("digest" in e for e in errors), errors)
+
+    def test_promote_rejects_degenerate_and_over_gate_points(self):
+        record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)
+        record["decision"] = "promote"
+        joint_report, joint_claim = make_joint_evidence(
+            far=0.50, upper=0.90, frr=0.40)
+        record["joint_operating_point"] = joint_claim
+        errors = ir.validate_joint_report(joint_report, record, ir.load_json(ir.DEFAULT_GATES))
+        self.assertTrue(any("FAR gate" in e for e in errors), errors)
+        self.assertTrue(any("FRR gate" in e for e in errors), errors)
 
     def test_bad_digest_rejected(self):
         record = ir.load_json(ir.DEFAULT_RECORD_TEMPLATE)

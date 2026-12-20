@@ -20,6 +20,7 @@ references may additionally carry speaker_id / scenario / distance_m for slices.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import pathlib
@@ -432,7 +433,93 @@ def _is_hex64(value) -> bool:
             and all(ch in "0123456789abcdef" for ch in value))
 
 
-def validate_record(record: dict, sealed_state: dict | None = None) -> dict:
+def joint_report_digest(report: dict) -> str:
+    """Canonical digest of a joint report. Single implementation used by both
+    the gate and the report emitter — never recompute this in a fixture."""
+    return hashlib.sha256(
+        json.dumps(report, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def validate_joint_report(report: dict, record: dict, gates: dict) -> list[str]:
+    """Independently verify a joint FRR@FAR report for a promote decision.
+
+    A record may claim ``joint_operating_point``; this re-derives every claim
+    from the report itself and the gates config so an unpromotable model cannot
+    be promoted by editing the record alone. Returns a list of errors (empty =
+    pass); a non-dict or missing report always fails.
+    """
+    errors: list[str] = []
+    claim = record.get("joint_operating_point")
+    if not isinstance(claim, dict):
+        return ["promote requires joint_operating_point evidence"]
+    if not isinstance(report, dict):
+        return ["promote requires a joint FRR@FAR report to verify"]
+    if report.get("schema") != "kws-joint-frr-far-v1":
+        errors.append("joint report schema must be kws-joint-frr-far-v1")
+
+    claim_report_sha = claim.get("report_sha256")
+    if not _is_hex64(claim_report_sha or ""):
+        errors.append("joint_operating_point.report_sha256 must be a 64-char "
+                      "lowercase hex digest")
+    else:
+        actual_sha = joint_report_digest(report)
+        if actual_sha != claim_report_sha:
+            errors.append("joint report digest does not match record")
+
+    q = gates.get("qualification") if isinstance(gates, dict) else None
+    if not isinstance(q, dict):
+        return errors + ["gates config missing qualification section"]
+
+    cfg_far = q.get("far_per_hour_max")
+    cfg_frr = q.get("overall_frr_max")
+    cfg_hours = q.get("min_negative_hours")
+    if report.get("target_far_per_hour") != cfg_far:
+        errors.append("joint report target_far_per_hour does not match gates")
+    if report.get("target_frr") != cfg_frr:
+        errors.append("joint report target_frr does not match gates")
+    hours = report.get("negative_hours")
+    if not isinstance(hours, (int, float)) or hours < cfg_hours:
+        errors.append(f"joint negative exposure {hours!r}h < required {cfg_hours}h")
+
+    models = report.get("models")
+    if not isinstance(models, dict) or not models:
+        return errors + ["joint report has no models"]
+    viable_models = 0
+    for name, model in sorted(models.items()):
+        if not isinstance(model, dict):
+            errors.append(f"joint model {name} is not an object")
+            continue
+        if model.get("status") != "OK":
+            errors.append(f"joint model {name} status is {model.get('status')!r}, "
+                          "not OK")
+        if not model.get("joint_viable_thresholds"):
+            errors.append(f"joint model {name} has no viable operating point")
+        else:
+            viable_models += 1
+        for point in model.get("points", []):
+            if point.get("joint_viable"):
+                if point.get("degenerate"):
+                    errors.append(f"joint model {name} viable point is degenerate")
+                if point.get("far_per_hour") is None or \
+                        point["far_per_hour"] > cfg_far:
+                    errors.append(f"joint model {name} viable point exceeds FAR gate")
+                if point.get("far_upper_per_hour") is None or \
+                        point["far_upper_per_hour"] > cfg_far:
+                    errors.append(f"joint model {name} viable point exceeds FAR "
+                                  "upper bound gate")
+                if point.get("worst_keyword_frr") is None or \
+                        point["worst_keyword_frr"] > cfg_frr:
+                    errors.append(f"joint model {name} viable point exceeds FRR gate")
+    if claim.get("viable_model_count") != viable_models or \
+            claim.get("total_model_count") != len(models):
+        errors.append("joint_operating_point model counts do not match report")
+    return errors
+
+
+def validate_record(record: dict, sealed_state: dict | None = None,
+                    joint_report: dict | None = None,
+                    gates: dict | None = None) -> dict:
     errors: list[str] = []
     for key in RECORD_REQUIRED:
         if key not in record:
@@ -483,6 +570,9 @@ def validate_record(record: dict, sealed_state: dict | None = None) -> dict:
                         errors.append("sealed manifest digest does not match gate state")
                     if (sealed.get("commit") and item.get("commit") != sealed["commit"]):
                         errors.append("sealed commit does not match gate state")
+        if gates is None:
+            gates = load_json(DEFAULT_GATES)
+        errors.extend(validate_joint_report(joint_report, record, gates))
     return {"schema": "kws-iteration-record-check-v1", "valid": not errors,
             "errors": errors}
 
@@ -491,7 +581,13 @@ def cmd_validate_record(args) -> int:
     record = load_json(pathlib.Path(args.record))
     state_path = pathlib.Path(args.sealed_state)
     sealed_state = load_json(state_path) if state_path.exists() else None
-    report = validate_record(record, sealed_state)
+    joint_report = None
+    if args.joint_report:
+        joint_path = pathlib.Path(args.joint_report)
+        if joint_path.exists():
+            joint_report = load_json(joint_path)
+    gates = load_json(pathlib.Path(args.gates)) if args.gates else load_json(DEFAULT_GATES)
+    report = validate_record(record, sealed_state, joint_report, gates)
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     print(text)
     return 0 if report["valid"] else 1
@@ -547,6 +643,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sealed-state",
                    default=str(ROOT / "plan" / "sealed-use.json"),
                    help="sealed gate state JSON (default: plan/sealed-use.json)")
+    p.add_argument("--joint-report", default=None,
+                   help="joint FRR@FAR report JSON (required for promote)")
+    p.add_argument("--gates", default=None,
+                   help="gates JSON (default: plan/gates.json)")
     p.set_defaults(func=cmd_validate_record)
     return parser
 
