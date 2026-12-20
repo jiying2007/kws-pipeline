@@ -57,6 +57,13 @@ def build_curve(data: dict, *, target_far: float, confidence: float,
 
     models = {}
     for model in sorted(data["models"]):
+        # A point whose threshold exceeds every observed confidence is degenerate:
+        # it yields 0 false accepts only because nothing can ever cross it, not
+        # because the model is safe at a usable operating point. Such a point must
+        # not be counted as a viable FAR solution.
+        model_scores = [float(e[2]) for s in streams
+                        for e in s["events"].get(model, [])]
+        max_score = max(model_scores) if model_scores else None
         points = []
         for w1, w2 in thresholds:
             detections = []
@@ -82,12 +89,18 @@ def build_curve(data: dict, *, target_far: float, confidence: float,
                 "negative_far_upper95_per_hour": upper,
                 "required_negative_hours": required,
                 "exposure_ok": bool(hours >= required),
+                "degenerate": bool(max_score is not None and w2 > max_score),
             })
-        feasible = [p for p in points
-                    if p["negative_far_per_hour"] is not None
-                    and p["negative_far_per_hour"] <= target_far]
-        exposure_limited = [p for p in feasible if not p["exposure_ok"]]
-        viable = [p for p in feasible if p["exposure_ok"]]
+        far_feasible = [p for p in points
+                        if p["negative_far_per_hour"] is not None
+                        and p["negative_far_per_hour"] <= target_far]
+        degenerate_feasible = [p for p in far_feasible if p["degenerate"]]
+        # Degenerate 0-FA points still count as exposure-limited (the honest
+        # statement is "even this point lacks exposure"), but they can never be
+        # a viable/OK operating point.
+        exposure_limited = [p for p in far_feasible if not p["exposure_ok"]]
+        viable = [p for p in far_feasible
+                  if p["exposure_ok"] and not p["degenerate"]]
         if viable:
             status = "OK"
         elif exposure_limited:
@@ -99,7 +112,8 @@ def build_curve(data: dict, *, target_far: float, confidence: float,
             "raw_candidates": sum(len(s["events"].get(model, [])) for s in streams),
             "points": points,
             "status": status,
-            "far_feasible_points": len(feasible),
+            "far_feasible_points": len(far_feasible),
+            "degenerate_feasible_points": len(degenerate_feasible),
             "exposure_limited_points": len(exposure_limited),
         }
 
@@ -128,11 +142,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--target-far", type=float, default=0.10)
     parser.add_argument("--confidence", type=float, default=0.95)
+    parser.add_argument("--checkpoints-only", action="store_true",
+                        help="scan only the named operating-point checkpoints instead of "
+                             "every observed score; much faster on large corpora and "
+                             "sufficient for the default-gate decision")
     args = parser.parse_args(argv)
 
     data = conv.load_events(args.events)
+    thresholds = None
+    if args.checkpoints_only:
+        thresholds = [(t, t) for t in CHECKPOINTS]
     report = build_curve(data, target_far=args.target_far,
-                         confidence=args.confidence)
+                         confidence=args.confidence, thresholds=thresholds)
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes((text + "\n").encode("utf-8"))

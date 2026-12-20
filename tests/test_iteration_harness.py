@@ -506,6 +506,28 @@ class Negative57ConversionTests(unittest.TestCase):
             for point in node["points"]:
                 self.assertFalse(point["exposure_ok"])
 
+    def test_curve_rejects_degenerate_above_max_score_point(self):
+        # A threshold above every observed confidence yields 0 FAs only because
+        # nothing can cross it. It must be flagged degenerate and must not make
+        # status OK, even with enough exposure.
+        data = self._event_data()
+        # inflate exposure so a non-degenerate 0-FA point could be viable
+        for s in data["streams"]:
+            s["samples"] = 16000 * 3600 * 31  # 31h per stream -> 62h total
+        report = nfc.build_curve(
+            data, target_far=0.10, confidence=0.95,
+            thresholds=[(0.70, 0.70), (1.0, 1.0)])
+        for model, node in report["models"].items():
+            p70, p100 = node["points"]
+            # max observed score is < 0.65, so both 0.70 and 1.0 are degenerate
+            self.assertTrue(p70["degenerate"])
+            self.assertTrue(p100["degenerate"])
+            self.assertEqual(p100["false_accepts"], 0)
+            self.assertEqual(node["degenerate_feasible_points"], 2)
+            # both 0-FA points are degenerate but exposure_ok -> not viable
+            self.assertEqual(node["exposure_limited_points"], 0)
+            self.assertEqual(node["status"], "NO_OPERATING_POINT")
+
     def test_curve_far_uses_single_implementation(self):
         data = self._event_data()
         report = nfc.build_curve(
