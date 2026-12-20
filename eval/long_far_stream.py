@@ -113,7 +113,11 @@ def generate_second(rng: random.Random, index: int) -> tuple[list[int], dict]:
     return result, {"profile": profile, "amplitude": amplitude, "mixed": mixed}
 
 
-def drain_events(events: queue.Queue, detections: list[dict]) -> None:
+def drain_events(
+    events: queue.Queue,
+    detections: list[dict],
+    consumption: list[dict],
+) -> None:
     while True:
         try:
             kind, payload = events.get_nowait()
@@ -126,6 +130,9 @@ def drain_events(events: queue.Queue, detections: list[dict]) -> None:
         row = json.loads(payload)
         if not isinstance(row, dict):
             raise ValueError("raw stream runner emitted non-object JSON")
+        if row.get("type") == "stats":
+            consumption.append(row)
+            continue
         detections.append(row)
 
 
@@ -196,6 +203,43 @@ def materialize_captures(
     return captures
 
 
+def verify_supply_consumption(
+    generated: int,
+    consumption: list[dict],
+    *,
+    allow_unverified: bool = False,
+) -> tuple[int | None, int | None]:
+    """Reconcile scheduler supply against engine-side consumption.
+
+    Returns (processed_samples, consumption_mismatch_samples). Raises
+    RuntimeError on a proof failure unless allow_unverified is set. Kept as a
+    pure function so the gate is unit-testable without a compiled runner.
+    """
+    if len(consumption) > 1:
+        raise RuntimeError(f"runner emitted {len(consumption)} stats records; expected at most one")
+    if consumption:
+        raw_processed = consumption[0].get("processed_samples")
+        if isinstance(raw_processed, bool) or not isinstance(raw_processed, int) or raw_processed < 0:
+            raise RuntimeError("runner stats.processed_samples must be a non-negative integer")
+        processed_samples = raw_processed
+        if processed_samples != generated:
+            mismatch = generated - processed_samples
+            if not allow_unverified:
+                raise RuntimeError(
+                    "supply/consumption mismatch: harness wrote "
+                    f"{generated} samples but engine accepted {processed_samples} "
+                    f"(delta {mismatch}); the stream was truncated"
+                )
+            return processed_samples, mismatch
+        return processed_samples, None
+    if not allow_unverified:
+        raise RuntimeError(
+            "runner emitted no consumption stats; use --allow-unverified-consumption "
+            "only for legacy runners whose exposure cannot be verified"
+        )
+    return None, None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runner", required=True, type=pathlib.Path)
@@ -210,6 +254,11 @@ def main() -> int:
     parser.add_argument("--hard-negative-rate-per-minute", type=float, default=0.0)
     parser.add_argument("--min-hard-negative-injections-per-clip", type=int)
     parser.add_argument("--coverage-hard-negative-gain", type=float, default=0.90)
+    parser.add_argument(
+        "--allow-unverified-consumption",
+        action="store_true",
+        help="allow runners that do not report processed_samples (legacy fallback)",
+    )
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be > 0")
@@ -299,6 +348,7 @@ def main() -> int:
     context = int(round(args.capture_context_seconds * SAMPLE_RATE_HZ))
     generated = 0
     detections: list[dict] = []
+    consumption: list[dict] = []
     captures: list[dict] = []
     profile_seconds: dict[str, int] = {}
     injections: list[dict] = []
@@ -381,13 +431,13 @@ def main() -> int:
             process.stdin.flush()
             spool.write(raw_samples)
             generated += len(samples)
-            drain_events(events, detections)
+            drain_events(events, detections, consumption)
     finally:
         spool.close()
         process.stdin.close()
     return_code = process.wait(timeout=30)
     thread.join(timeout=5)
-    drain_events(events, detections)
+    drain_events(events, detections, consumption)
     if return_code != 0:
         try:
             spool_path.unlink()
@@ -395,6 +445,15 @@ def main() -> int:
             pass
         stderr = process.stderr.read().decode("utf-8", errors="replace") if process.stderr else ""
         raise RuntimeError(f"raw stream runner failed ({return_code}): {stderr}")
+
+    # Supply/consumption proof: the samples the harness wrote must equal the
+    # samples the engine reports accepting. A runner that silently truncates
+    # its input (text-mode 0x1A, a read-error swallowed as EOF, a broken pipe)
+    # otherwise inflates the apparent exposure. This closes that gap with an
+    # engine-side measurement instead of trusting the scheduler's counter.
+    processed_samples, consumption_mismatch = verify_supply_consumption(
+        generated, consumption, allow_unverified=args.allow_unverified_consumption
+    )
 
     try:
         captures = materialize_captures(
@@ -438,7 +497,12 @@ def main() -> int:
         not negative_clips
         or min_observed_injections_per_clip >= min_injections_per_clip
     )
-    qualified = far <= args.max_far_per_hour and full_negative_manifest_coverage
+    consumption_verified = processed_samples is not None and processed_samples == generated
+    qualified = (
+        far <= args.max_far_per_hour
+        and full_negative_manifest_coverage
+        and consumption_verified
+    )
     summary = {
         "schema_version": 2,
         "evidence_class": "synthetic-streaming-far",
@@ -448,6 +512,10 @@ def main() -> int:
         "false_accepts": len(detections),
         "far_per_hour": far,
         "max_far_per_hour": args.max_far_per_hour,
+        "supplied_samples": generated,
+        "runner_processed_samples": processed_samples,
+        "consumption_mismatch_samples": consumption_mismatch,
+        "consumption_verified": consumption_verified,
         "qualified": qualified,
         "profile_seconds": profile_seconds,
         "hard_negative_rate_per_minute": args.hard_negative_rate_per_minute,

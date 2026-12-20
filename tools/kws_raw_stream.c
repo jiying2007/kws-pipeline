@@ -99,6 +99,18 @@ int main(int argc, char **argv) {
       break;
     }
   }
+  /* Supply/consumption proof: report the samples the engine actually accepted.
+   * The FAR harness compares this against the samples it wrote to stdin, so a
+   * runner that silently truncates (e.g. text-mode 0x1A on Windows) is caught
+   * instead of producing a longer-looking evidence stream. Emitted on success
+   * only; failed runs already exit non-zero. */
+  fprintf(stdout, "{\"type\":\"stats\",\"recording\":");
+  kws_tool_print_json_string(stdout, argv[3]);
+  fprintf(stdout, ",\"processed_samples\":%llu}\n",
+          (unsigned long long)kws_engine_processed_samples(engine));
+  if (fflush(stdout) != 0) {
+    goto cleanup;
+  }
   exit_code = 0;
 
 cleanup:

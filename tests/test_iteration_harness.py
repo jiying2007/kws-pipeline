@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "plan"))
 
 import convert_negative57_events as conv57  # noqa: E402
+import long_far_stream as lfs  # noqa: E402
 import iteration_report as ir  # noqa: E402
 import manifest_check as mc  # noqa: E402
 import negative_exposure_budget as neb  # noqa: E402
@@ -515,6 +516,80 @@ class Negative57ConversionTests(unittest.TestCase):
             point["false_accepts"], 2.0, confidence=0.95)
         self.assertAlmostEqual(point["negative_far_upper95_per_hour"],
                                expected_upper, places=9)
+
+
+class SupplyConsumptionProofTests(unittest.TestCase):
+    """Supply/consumption proof (audio-pipeline review H-1 follow-up).
+
+    long_far_stream used to trust the scheduler's injected_samples for
+    exposure. A runner that silently truncates stdin (text-mode 0x1A, a
+    swallowed read error, a broken pipe) inflated the apparent FAR exposure.
+    The harness now requires the runner to report engine-side
+    processed_samples and rejects supply != consumption.
+    """
+
+    def test_honest_runner_verified(self):
+        processed, mismatch = lfs.verify_supply_consumption(
+            2 * 16000, [{"type": "stats", "processed_samples": 2 * 16000}]
+        )
+        self.assertEqual(processed, 2 * 16000)
+        self.assertIsNone(mismatch)
+
+    def test_truncating_runner_rejected(self):
+        with self.assertRaises(RuntimeError) as ctx:
+            lfs.verify_supply_consumption(
+                2 * 16000, [{"type": "stats", "processed_samples": 16000}]
+            )
+        self.assertIn("supply/consumption mismatch", str(ctx.exception))
+        self.assertIn("truncated", str(ctx.exception))
+
+    def test_truncating_runner_allow_flag_reports_mismatch(self):
+        processed, mismatch = lfs.verify_supply_consumption(
+            2 * 16000, [{"type": "stats", "processed_samples": 16000}],
+            allow_unverified=True,
+        )
+        self.assertEqual(processed, 16000)
+        self.assertEqual(mismatch, 16000)
+
+    def test_no_stats_runner_rejected_by_default(self):
+        with self.assertRaises(RuntimeError) as ctx:
+            lfs.verify_supply_consumption(2 * 16000, [])
+        self.assertIn("no consumption stats", str(ctx.exception))
+
+    def test_no_stats_runner_allowed_with_opt_in(self):
+        processed, mismatch = lfs.verify_supply_consumption(
+            2 * 16000, [], allow_unverified=True
+        )
+        self.assertIsNone(processed)
+        self.assertIsNone(mismatch)
+
+    def test_multiple_stats_records_rejected(self):
+        with self.assertRaises(RuntimeError) as ctx:
+            lfs.verify_supply_consumption(
+                2 * 16000,
+                [{"processed_samples": 32000}, {"processed_samples": 32000}],
+            )
+        self.assertIn("2 stats records", str(ctx.exception))
+
+    def test_invalid_processed_samples_rejected(self):
+        for value in (True, -1, 1.5, "32000", None):
+            with self.subTest(value=value), self.assertRaises(RuntimeError):
+                lfs.verify_supply_consumption(
+                    2 * 16000, [{"processed_samples": value}]
+                )
+
+    def test_drain_events_separates_stats_from_detections(self):
+        events = __import__("queue").Queue()
+        events.put(("detection", '{"keyword_id":2,"time_s":1.0,"confidence":0.9}'))
+        events.put(("detection", '{"type":"stats","processed_samples":32000}'))
+        events.put(("eof", ""))
+        detections: list[dict] = []
+        consumption: list[dict] = []
+        lfs.drain_events(events, detections, consumption)
+        self.assertEqual(len(detections), 1)
+        self.assertEqual(detections[0]["keyword_id"], 2)
+        self.assertEqual(len(consumption), 1)
+        self.assertEqual(consumption[0]["processed_samples"], 32000)
 
 
 if __name__ == "__main__":
