@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "plan"))
 
 import convert_negative57_events as conv57  # noqa: E402
+import export_negative_events as expneg  # noqa: E402
 import long_far_stream as lfs  # noqa: E402
 import iteration_report as ir  # noqa: E402
 import manifest_check as mc  # noqa: E402
@@ -590,6 +591,71 @@ class SupplyConsumptionProofTests(unittest.TestCase):
         self.assertEqual(detections[0]["keyword_id"], 2)
         self.assertEqual(len(consumption), 1)
         self.assertEqual(consumption[0]["processed_samples"], 32000)
+
+
+class GenericNegativeExportTests(unittest.TestCase):
+    """Pure-function checks for the corpus-agnostic negative exporter."""
+
+    def _wav(self, path: pathlib.Path, n_frames: int) -> None:
+        import wave
+        with wave.open(str(path), "wb") as wav:
+            wav.setnchannels(1)
+            wav.setsampwidth(2)
+            wav.setframerate(16000)
+            wav.writeframes(b"\x00\x00" * n_frames)
+
+    def test_manifest_groups_by_speaker_sorted(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            manifest = root / "m.jsonl"
+            rows = [
+                {"speaker_id": "s1", "path": "b.wav", "expected": []},
+                {"speaker_id": "s2", "path": "c.wav"},
+                {"speaker_id": "s1", "path": "a.wav", "expected": []},
+            ]
+            manifest.write_text(
+                "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+            )
+            groups = expneg.load_manifest(manifest)
+            self.assertEqual(set(groups), {"s1", "s2"})
+            self.assertEqual([p.as_posix() for p in groups["s1"]], ["a.wav", "b.wav"])
+
+    def test_manifest_rejects_labelled_negative(self):
+        with tempfile.TemporaryDirectory() as td:
+            manifest = pathlib.Path(td) / "m.jsonl"
+            manifest.write_text(
+                json.dumps({"speaker_id": "s1", "path": "a.wav",
+                            "expected": [{"keyword_id": 1}]}) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                expneg.load_manifest(manifest)
+
+    def test_read_pcm16_format_check(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "a.wav"
+            self._wav(p, 16000)
+            raw = expneg.read_pcm16(p)
+            self.assertEqual(len(raw), 32000)
+            # wrong sample rate
+            import wave
+            with wave.open(str(p), "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(8000)
+                wav.writeframes(b"\x00\x00" * 100)
+            with self.assertRaises(ValueError):
+                expneg.read_pcm16(p)
+
+    def test_model_paths_schema_compatible(self):
+        old = pathlib.Path("/root/old/word31.onnx")
+        paths = expneg.model_paths(pathlib.Path("/root/models"), old_model=old)
+        self.assertEqual(set(paths), {"old", "joint1212", "joint2346",
+                                      "margin1212", "margin2346"})
+        self.assertEqual(paths["old"], old)
+        self.assertEqual(paths["joint1212"],
+                         pathlib.Path("/root/models/joint1212/word31.onnx"))
+        self.assertEqual(expneg.SCHEMA, "kws-negative57-events-v1")
 
 
 if __name__ == "__main__":
