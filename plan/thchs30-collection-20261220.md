@@ -25,6 +25,13 @@ Apache-2.0，与 HI-MIA / qwen3 种子无 speaker 交集，且从未用于本模
    - 检查 `exposure_ok` 与目标 FAR=0.10/h 下是否存在可行工作点。
 6. 验收：`eval/iteration_report.py check-gates` + `manifest_check.py` 跨 split 零重复。
 
+## 曝光达标策略（合并双源）
+THCHS-30 标称 30 h 但 wav 精确时长待测；若仅 ~30 h，对门槛 29.957 h 余量不足。
+达标路径 = **HI-MIA holdout 2.807 h + THCHS-30 ~30 h ≈ 32.8 h**，两源 speaker 天然隔离
+（HI-MIA `0004` 数字前缀 vs THCHS `A2`/`B1` 字母前缀，零冲突）。
+实现：把两份 manifest 拼接为一个 `combined-manifest.jsonl`（speaker_id 全局唯一即可），
+喂 `export_negative_events.py` → 曲线自动按总曝光计算，无需改工具。
+
 ## 隔离硬约束
 - THCHS-30 speaker 与 HI-MIA 20 train / 15 holdout、qwen3 种子零交集（不同语料库，天然隔离）。
 - 仅用 `data/` 朗读语音；`test-noise.tgz` 属噪声增强，不计入独立语音曝光。
