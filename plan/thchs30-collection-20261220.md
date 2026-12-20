@@ -37,12 +37,24 @@ THCHS-30 标称 30 h 但 wav 精确时长待测；若仅 ~30 h，对门槛 29.95
 - 仅用 `data/` 朗读语音；`test-noise.tgz` 属噪声增强，不计入独立语音曝光。
 - 不得与 DEV / SEALED 同说话人；全程 `split=dev` 独立负例，不进训练。
 
+## 实测数据（2026-12-20）
+- 下载：`thchs30.tgz` 6,453,425,169 bytes，gzip 校验 OK，trmal 镜像均速 3.81 MB/s / 26m53s。
+- 解包：`data_thchs30/data/` 权威全量 13,388 wav / 60 speaker / **34.1591 h**，格式全为 mono/16bit/16k，bad=0。
+- 重复排查：`train/`(10000)+`dev/`(893)+`test/`(2495)=13388 与 `data/` basename 100% 重叠且字节相同（sha256 核对），故只用 `data/` 单一目录，不重复计入。
+- 源隔离：THCHS speaker 前缀 `A11`/`B31`/`C12` 与 HI-MIA `0004` 数字前缀、qwen3 合成声线零交集。
+- 曝光：单 THCHS 34.16 h > 29.957 h 门槛（余量 4.2 h）；合并 HI-MIA 2.807 h 后 36.97 h 更稳。
+
 ## 状态（2026-12-20）
 - [x] 通用导出脚本 `plan/export_negative_events.py` + manifest builder（提交 `2516882`）
 - [x] HI-MIA holdout 20 clips 端到端验证：导出→曲线 schema 兼容，`INSUFFICIENT_EXPOSURE` 符合预期
-- [ ] THCHS-30 下载中（41 scratch，wget 断点续传）
-- [ ] 解包 → manifest → 全量导出 → FAR 曲线
-- [ ] 验收门禁全绿后，才允许重新评估 `promote`
+- [x] THCHS-30 下载 + 校验 + 解包 + manifest（13,388 rows / 60 speakers）
+- [ ] 全量逐事件导出（后台运行中，5 模型 × 34 h，预计 2-3 h）
+- [ ] FAR 曲线 + 验收门禁
+- [ ] 全绿后，才允许重新评估 `promote`
+
+## 初现观察（待导出完成后确认）
+前 3 个 speaker 的旧模型误触显著高于候选（如 A2：old 312 vs joint1212 269；A33：old 43 vs joint 37），
+说明 THCHS 朗读语音含近音素硬负例，有区分度。数值需全量导出 + replay 去重后由曲线脚本定论。
 
 ## 注意
 - 曝光达标是**必要非充分**条件：FAR 曲线达标后仍需 FRR@FAR 配对比较与 SEALED 一次性放行。
