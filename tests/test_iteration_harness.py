@@ -23,6 +23,7 @@ import iteration_report as ir  # noqa: E402
 import manifest_check as mc  # noqa: E402
 import negative_exposure_budget as neb  # noqa: E402
 import negative57_far_curve as nfc  # noqa: E402
+import positive_frr_curve as pfc  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -810,6 +811,63 @@ class JointOperatingPointTests(unittest.TestCase):
         p95 = [p for p in node["points"] if p["threshold"] == 0.95][0]
         self.assertTrue(p95["degenerate"])
         self.assertAlmostEqual(p95["worst_keyword_frr"], 1.0)
+
+
+class PositiveFrrCurveTests(unittest.TestCase):
+    """Paired positive FRR uses the same replay axis as negative FAR."""
+
+    def test_two_frame_peak_counts_as_hit(self):
+        # Candidates come in two-frame runs; replay keeps the min and maps
+        # block = i//2. A 2-frame run at frames 10/11 -> time 0.20s.
+        events = {
+            "schema": "kws-positive-events-v1",
+            "models": {"old": "a" * 64},
+            "frame_seconds": 0.02,
+            "suites": [{"suite": "repeat", "slots": [{
+                "recording": "r0", "duration_s": 2.0,
+                "expected": [{"keyword_id": 2, "start_s": 0.0, "end_s": 2.0}],
+                "events": {"old": [[10, 2, 0.95], [11, 2, 0.95]]},
+            }]}],
+        }
+        curve = pfc.frr_curve(events, grid=(0.90, 0.94))
+        rows = {p["threshold"]: p["worst_keyword_frr"] for p in curve["points"]}
+        self.assertAlmostEqual(rows[0.90], 0.0)
+        self.assertAlmostEqual(rows[0.94], 0.0)
+        # confidence 0.95 must miss a 0.96 threshold.
+        curve96 = pfc.frr_curve(events, grid=(0.96,))
+        self.assertAlmostEqual(curve96["points"][0]["worst_keyword_frr"], 1.0)
+
+    def test_wrong_keyword_and_below_threshold_are_misses(self):
+        events = {
+            "schema": "kws-positive-events-v1",
+            "models": {"old": "a" * 64},
+            "frame_seconds": 0.02,
+            "suites": [{"suite": "repeat", "slots": [{
+                "recording": "r0", "duration_s": 2.0,
+                "expected": [{"keyword_id": 2, "start_s": 0.0, "end_s": 2.0}],
+                "events": {"old": [[10, 1, 0.99], [11, 1, 0.99]]},
+            }]}],
+        }
+        curve = pfc.frr_curve(events, grid=(0.90,))
+        self.assertAlmostEqual(curve["points"][0]["worst_keyword_frr"], 1.0)
+
+    def test_worst_keyword_across_models(self):
+        events = {
+            "schema": "kws-positive-events-v1",
+            "models": {"a": "a" * 64, "b": "b" * 64},
+            "frame_seconds": 0.02,
+            "suites": [{"suite": "repeat", "slots": [{
+                "recording": "r0", "duration_s": 2.0,
+                "expected": [{"keyword_id": 1, "start_s": 0.0, "end_s": 2.0}],
+                "events": {
+                    "a": [[10, 1, 0.95], [11, 1, 0.95]],
+                    "b": [],
+                },
+            }]}],
+        }
+        curve = pfc.frr_curve(events, grid=(0.90,))
+        # worst-keyword FRR takes the max across models: model b misses -> 1.0.
+        self.assertAlmostEqual(curve["points"][0]["worst_keyword_frr"], 1.0)
 
 
 if __name__ == "__main__":
