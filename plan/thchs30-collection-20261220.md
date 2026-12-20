@@ -44,17 +44,18 @@ THCHS-30 标称 30 h 但 wav 精确时长待测；若仅 ~30 h，对门槛 29.95
 - 源隔离：THCHS speaker 前缀 `A11`/`B31`/`C12` 与 HI-MIA `0004` 数字前缀、qwen3 合成声线零交集。
 - 曝光：单 THCHS 34.16 h > 29.957 h 门槛（余量 4.2 h）；合并 HI-MIA 2.807 h 后 36.97 h 更稳。
 
-## 状态（2026-12-20）
+## 状态（2026-12-20，已完成）
 - [x] 通用导出脚本 `plan/export_negative_events.py` + manifest builder（提交 `2516882`）
-- [x] HI-MIA holdout 20 clips 端到端验证：导出→曲线 schema 兼容，`INSUFFICIENT_EXPOSURE` 符合预期
-- [x] THCHS-30 下载 + 校验 + 解包 + manifest（13,388 rows / 60 speakers）
-- [ ] 全量逐事件导出（后台运行中，5 模型 × 34 h，预计 2-3 h）
-- [ ] FAR 曲线 + 验收门禁
-- [ ] 全绿后，才允许重新评估 `promote`
+- [x] HI-MIA holdout 20 clips 端到端验证：导出→曲线 schema 兼容
+- [x] THCHS-30 下载 + 校验 + 解包 + manifest（13,388 rows / 60 speakers / 34.159 h）
+- [x] 全量逐事件导出（57 min，60 speakers × 5 模型）
+- [x] FAR 曲线 + 退化点门禁修复（`2372fc0`）
+- [x] 结果：**NO_OPERATING_POINT**，`plan/thchs30-far-result-20261220.md`
 
-## 初现观察（待导出完成后确认）
-前 3 个 speaker 的旧模型误触显著高于候选（如 A2：old 312 vs joint1212 269；A33：old 43 vs joint 37），
-说明 THCHS 朗读语音含近音素硬负例，有区分度。数值需全量导出 + replay 去重后由曲线脚本定论。
+## 实测结果（关键）
+默认工作点 0.70 在 34.16h 自然朗读语音上 FAR 15.5/h（超目标 155×），全模型无可行工作点。
+唯一 FAR=0 点是阈值 1.0 的退化解（超过所有观测分数 0.9662），已由门禁排除。
+**禁止 promote**；需重标定工作点并配对评估 FRR。详见 `plan/thchs30-far-result-20261220.md`。
 
 ## 注意
 - 曝光达标是**必要非充分**条件：FAR 曲线达标后仍需 FRR@FAR 配对比较与 SEALED 一次性放行。
