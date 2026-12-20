@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "plan"))
 
 import convert_negative57_events as conv57  # noqa: E402
 import export_negative_events as expneg  # noqa: E402
+import joint_operating_point as jop  # noqa: E402
 import long_far_stream as lfs  # noqa: E402
 import iteration_report as ir  # noqa: E402
 import manifest_check as mc  # noqa: E402
@@ -678,6 +679,43 @@ class GenericNegativeExportTests(unittest.TestCase):
         self.assertEqual(paths["joint1212"],
                          pathlib.Path("/root/models/joint1212/word31.onnx"))
         self.assertEqual(expneg.SCHEMA, "kws-negative57-events-v1")
+
+
+class JointOperatingPointTests(unittest.TestCase):
+    """FRR/FAR threshold-axis alignment (no joint viable point => no promote)."""
+
+    def test_frr_at_threshold_and_above_max(self):
+        rows = [(0.60, 0.10), (0.70, 0.30), (0.90, 0.80)]
+        self.assertAlmostEqual(jop.frr_at(rows, 0.90, 0.65), 0.10)
+        self.assertAlmostEqual(jop.frr_at(rows, 0.90, 0.85), 0.30)
+        self.assertAlmostEqual(jop.frr_at(rows, 0.90, 0.95), 1.0)
+
+    def test_no_joint_point_when_scores_do_not_overlap(self):
+        # positives max out at 0.70 (FRR already 90% there); negatives need
+        # threshold 0.95 for FAR<=0.10. FRR at 0.95 = 1.0 -> no joint point.
+        events = {
+            "schema": "kws-negative57-events-v1",
+            "models": {"old": "a" * 64},
+            "streams": [{
+                "speaker": "s1", "samples": 16000 * 3600 * 31, "clips": 5,
+                "events": {"old": [[10, 2, 0.90], [20, 2, 0.85]]},
+            }],
+        }
+        positive = {"points": [
+            {"threshold": None, "worst_keyword_frr": 0.10},
+            {"threshold": 0.60, "worst_keyword_frr": 0.10},
+            {"threshold": 0.70, "worst_keyword_frr": 0.90},
+        ]}
+        report = jop.analyze(events, positive, target_far=0.10,
+                             target_frr=0.05, confidence=0.95,
+                             grid=(0.70, 0.90, 0.95))
+        node = report["models"]["old"]
+        self.assertEqual(node["status"], "NO_OPERATING_POINT")
+        self.assertEqual(node["joint_viable_thresholds"], [])
+        # 0.95 exceeds max negative score 0.90 -> degenerate
+        p95 = [p for p in node["points"] if p["threshold"] == 0.95][0]
+        self.assertTrue(p95["degenerate"])
+        self.assertAlmostEqual(p95["worst_keyword_frr"], 1.0)
 
 
 if __name__ == "__main__":
