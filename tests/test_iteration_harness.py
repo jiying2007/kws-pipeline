@@ -26,6 +26,7 @@ import negative57_far_curve as nfc  # noqa: E402
 import positive_frr_curve as pfc  # noqa: E402
 import retrain_isolation_gate as rig  # noqa: E402
 import retrain_split_feasibility as rsf  # noqa: E402
+import retrain_acceptance as rac  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -956,6 +957,60 @@ class RetrainSplitFeasibilityTests(unittest.TestCase):
         self.assertEqual(sol["speakers_needed"], 3)
         self.assertTrue(sol["reached"])
         self.assertEqual(sol["chosen_speakers"], ["A", "B", "C"])
+
+
+class RetrainAcceptanceTests(unittest.TestCase):
+    """All three data-side gates must pass; a missing report is a FAIL."""
+
+    def _passing(self):
+        gates = ir.load_json(ir.DEFAULT_GATES)
+        joint, claim = make_joint_evidence()
+        record = {"joint_operating_point": claim}
+        iso = rig.check(
+            [{"id": "t", "speaker_id": "S1", "pcm_sha256": "a" * 64}],
+            [{"id": "s", "speaker_id": "S2", "pcm_sha256": "b" * 64}],
+        )
+        split = rsf.evaluate(
+            {"S1": 35.0, "S2": 35.0}, ["S2"], 30.0, 5.0, 1)
+        self.assertTrue(iso["valid"], iso["errors"])
+        self.assertTrue(split["valid"], split["errors"])
+        return joint, iso, split, record, gates
+
+    def test_all_pass(self):
+        joint, iso, split, record, gates = self._passing()
+        report = rac.check(joint, iso, split, record, gates)
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertTrue(report["all_checks_ran"])
+
+    def test_missing_report_fails_and_says_so(self):
+        joint, iso, split, record, gates = self._passing()
+        report = rac.check(joint, None, split, record, gates)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("isolation report missing" in e
+                            for e in report["errors"]))
+        self.assertFalse(report["all_checks_ran"])
+
+    def test_no_joint_point_blocks_acceptance(self):
+        joint, iso, split, record, gates = self._passing()
+        no_point, claim = make_joint_evidence(status="NO_OPERATING_POINT",
+                                              viable=False)
+        rec = {"joint_operating_point": claim}
+        report = rac.check(no_point, iso, split, rec, gates)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("no viable operating point" in e
+                            for e in report["errors"]))
+
+    def test_leaked_isolation_blocks_acceptance(self):
+        joint, _, split, record, gates = self._passing()
+        iso = rig.check(
+            [{"id": "t", "speaker_id": "S1", "pcm_sha256": "a" * 64}],
+            [{"id": "s", "speaker_id": "S1", "pcm_sha256": "b" * 64}],
+        )
+        self.assertFalse(iso["valid"])
+        report = rac.check(joint, iso, split, record, gates)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("isolation gate did not pass" in e
+                            for e in report["errors"]))
 
 
 if __name__ == "__main__":
