@@ -31,12 +31,27 @@
 THCHS 目前**同时是 sealed FAR 的证据源和提议的训练负例**——这正是泄漏。
 重训时不能沿用 THCHS 作 sealed 评测：一旦 THCHS 进训练集，它就不能再
 单独证明"未训练数据上的 FAR"。两种合规路径：
-- **路径 A**：THCHS 拆分——部分 speaker 进训练，保留的 speaker 作 sealed；
-  用 `manifest_check.py` 保证 split 隔离，再用本门禁做跨文件核验。
+- **路径 A**：THCHS 拆分——部分 speaker 进训练，保留的 speaker 作 sealed。
 - **路径 B**：THCHS 全部进训练，另找新的独立普通话负例作 sealed
-  （需另采 ≥30h，成本较高）。
-推荐路径 A：在 60 speaker 上按 speaker 切分（如 45 训练 / 15 sealed），
-sealed 侧曝光需重新核算 ≥29.96h。
+  （需另采 ≥30h）。
+
+### 路径 A 已实测不可行（2026-12-21，工具侧硬证据）
+原方案"45 训练 / 15 sealed"按 speaker 数量看似合理，但曝光按**小时**计，
+THCHS speaker 时长高度偏斜（0.014h~0.746h，中位 0.63h）。实测：
+- sealed=15 speaker（最低时长，最大化训练）：sealed 仅 **4.85h**（需 ≥30h）→ FAIL。
+- sealed=15 speaker（最高时长，最大化 sealed）：sealed 仅 **10.55h** → FAIL。
+- 要用 THCHS 单独凑满 30h sealed，需保留 **47 个 speaker**（30.45h），
+  训练侧只剩 **13 speaker / 3.71h**——不够重训。
+- 结论：**单一 THCHS 语料无法同时满足 sealed≥30h 与训练负例充足**。
+- 证据：`plan/retrain-split-pathA-20261221.json`；
+  门禁 `plan/retrain_split_feasibility.py`（按实际时长核算，非 speaker 数量），
+  +5 测试锁定"数量≠曝光"陷阱（tests 62 OK）。
+
+### 修正后的推荐：路径 B
+THCHS 全量进训练作自然普通话负例；sealed 另采**独立 ≥30h 普通话负例**
+（新数据源，speaker 与 THCHS 零重叠）。用 `retrain_isolation_gate.py`
+做跨文件核验，`retrain_split_feasibility.py` 确认 sealed 曝光达标。
+路径 A 只有在后续补充另一独立语料扩大总量后才可能成立。
 
 ## 重训后验收（沿用现有门禁，不放宽）
 1. 负例曝光 ≥30h（`plan/gates.json`，`min_negative_hours`）。

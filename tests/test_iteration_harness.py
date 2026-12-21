@@ -25,6 +25,7 @@ import negative_exposure_budget as neb  # noqa: E402
 import negative57_far_curve as nfc  # noqa: E402
 import positive_frr_curve as pfc  # noqa: E402
 import retrain_isolation_gate as rig  # noqa: E402
+import retrain_split_feasibility as rsf  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -912,6 +913,49 @@ class RetrainIsolationGateTests(unittest.TestCase):
         report = rig.check(train, sealed)
         self.assertFalse(report["valid"])
         self.assertTrue(any("room_id overlaps" in e for e in report["errors"]))
+
+
+class RetrainSplitFeasibilityTests(unittest.TestCase):
+    def test_speaker_count_is_not_exposure(self):
+        # THCHS-like skew: 15 speakers but far under 30h. The core trap:
+        # "45/15 split" sounds fine by count but fails by hours.
+        hours = {f"S{i}": 0.5 for i in range(45)}
+        hours.update({f"T{i}": 0.3 for i in range(15)})
+        sealed = [f"T{i}" for i in range(15)]  # 15 speakers, 4.5h
+        report = rsf.evaluate(hours, sealed, 30.0, 5.0, 30)
+        self.assertFalse(report["valid"])
+        self.assertFalse(report["sealed"]["hours_ok"])
+        self.assertTrue(any("sealed exposure" in e for e in report["errors"]))
+
+    def test_feasible_split_passes(self):
+        hours = {f"S{i}": 0.7 for i in range(50)}
+        hours.update({f"T{i}": 0.7 for i in range(10)})  # 10 speakers, 7h
+        sealed = [f"T{i}" for i in range(10)]
+        report = rsf.evaluate(hours, sealed, 5.0, 5.0, 5)
+        self.assertTrue(report["valid"], report["errors"])
+
+    def test_train_floor_enforced(self):
+        hours = {f"S{i}": 1.0 for i in range(60)}
+        sealed = [f"S{i}" for i in range(50)]  # 50h sealed, 10h train, 10 spk
+        report = rsf.evaluate(hours, sealed, 30.0, 5.0, 30)  # need 30 train spk
+        self.assertFalse(report["valid"])
+        self.assertFalse(report["train"]["speakers_ok"])
+
+    def test_unknown_sealed_speaker_rejected(self):
+        hours = {"S1": 1.0, "S2": 1.0}
+        report = rsf.evaluate(hours, ["S1", "GHOST"], 1.0, 0.5, 1)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("absent from speaker-hours" in e
+                            for e in report["errors"]))
+
+    def test_solve_reports_speakers_needed_by_hours(self):
+        # Sorted by duration: 3 speakers of 1.0h reach 3.0h; tiny speakers first
+        # would mislead, so greedy must take the largest.
+        hours = {"A": 1.0, "B": 1.0, "C": 1.0, "d": 0.01, "e": 0.01}
+        sol = rsf.min_speakers_for_hours(hours, 3.0)
+        self.assertEqual(sol["speakers_needed"], 3)
+        self.assertTrue(sol["reached"])
+        self.assertEqual(sol["chosen_speakers"], ["A", "B", "C"])
 
 
 if __name__ == "__main__":
