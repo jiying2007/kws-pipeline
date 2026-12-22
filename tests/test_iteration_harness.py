@@ -27,6 +27,7 @@ import positive_frr_curve as pfc  # noqa: E402
 import retrain_isolation_gate as rig  # noqa: E402
 import retrain_split_feasibility as rsf  # noqa: E402
 import retrain_acceptance as rac  # noqa: E402
+import sealed_source_admission as ssa  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1011,6 +1012,49 @@ class RetrainAcceptanceTests(unittest.TestCase):
         self.assertFalse(report["valid"])
         self.assertTrue(any("isolation gate did not pass" in e
                             for e in report["errors"]))
+
+
+class SealedSourceAdmissionTests(unittest.TestCase):
+    """External sealed source must be license-clean, long, independent."""
+
+    def _gates(self):
+        return ir.load_json(ir.DEFAULT_GATES)
+
+    def test_aishell_apache2_passes(self):
+        cand = {"name": "aishell-1", "license": "Apache-2.0", "hours": 178,
+                "speakers": 400, "sample_rate_hz": 16000,
+                "source_id": "SLR33", "independent_of_training": True}
+        rep = ssa.evaluate(cand, self._gates())
+        self.assertTrue(rep["valid"], rep["errors"])
+
+    def test_stcmds_nc_license_rejected(self):
+        # Real case: ST-CMDS is CC BY-NC-ND 4.0 -> cannot back a KWS product.
+        cand = {"name": "stcmds", "license": "CC BY-NC-ND 4.0", "hours": 102,
+                "speakers": 855, "sample_rate_hz": 16000,
+                "source_id": "SLR38", "independent_of_training": True}
+        rep = ssa.evaluate(cand, self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertFalse(rep["checks"]["license"])
+        self.assertTrue(any("disallows product use" in e
+                            for e in rep["errors"]))
+
+    def test_training_source_cannot_self_certify(self):
+        cand = {"name": "thchs30", "license": "Apache-2.0", "hours": 34,
+                "speakers": 60, "sample_rate_hz": 16000,
+                "source_id": "SLR18", "independent_of_training": False}
+        rep = ssa.evaluate(cand, self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertFalse(rep["checks"]["independent"])
+
+    def test_short_or_wrong_rate_rejected(self):
+        base = {"name": "x", "license": "CC-BY-4.0", "hours": 40,
+                "speakers": 100, "sample_rate_hz": 16000,
+                "source_id": "X1", "independent_of_training": True}
+        short = dict(base, hours=10)
+        self.assertFalse(ssa.evaluate(short, self._gates())["checks"]["hours"])
+        wrong_rate = dict(base, sample_rate_hz=8000)
+        self.assertFalse(ssa.evaluate(wrong_rate,
+                                      self._gates())["checks"]["sample_rate"])
 
 
 if __name__ == "__main__":
