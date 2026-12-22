@@ -6,6 +6,7 @@ import importlib.util
 import io
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -490,6 +491,35 @@ class Mathematics(unittest.TestCase):
             # A valid run really produced complete frame and callback artifacts.
             self.assertGreaterEqual(result["score_frames"], 1)
             self.assertTrue(all(x >= 512 for x in result["event_samples"]))
+
+
+@unittest.skipUnless(importlib.util.find_spec("torch"), "math runtime required")
+class PrefixTailNumericalTests(unittest.TestCase):
+    # The pinned V7 exploration job supplies CPU Torch. Run each independent
+    # fixture in a child interpreter, keeping global Torch/RNG state isolated.
+    def test_objective_and_paired_primary_loss(self):
+        base = ROOT / "research/english_kws_v7/prefix_tail"
+        for name in ("test_objective.py", "test_paired_loss.py"):
+            with self.subTest(name=name):
+                subprocess.run([sys.executable, "-I", "-B", str(base / name), "-v"],
+                               check=True, timeout=60)
+
+    def test_full_matched_random_feature_optimizer_budget(self):
+        base = ROOT / "research/english_kws_v7/prefix_tail"
+        with tempfile.TemporaryDirectory() as folder:
+            report = Path(folder) / "budget.json"
+            subprocess.run([sys.executable, "-I", "-B", str(base / "budget_fixture.py"),
+                            "--output", str(report)], check=True, timeout=180)
+            import json
+            result = json.loads(report.read_text())
+            self.assertEqual(set(result["candidates"]), {"MERO", "VOSEN"})
+            for candidate in result["candidates"].values():
+                self.assertTrue(candidate["zero_weight_first_update_exact"])
+                self.assertEqual(len(candidate["arms"]), 2)
+                for arm in candidate["arms"]:
+                    self.assertEqual(arm["logical_updates"], 96)
+                    self.assertEqual(arm["row_presentations"], 384)
+                    self.assertTrue(arm["other_model_unchanged"])
 
 
 if __name__ == "__main__":
