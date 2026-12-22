@@ -3,8 +3,8 @@
 #include <limits.h>
 #include <math.h>
 #include <string.h>
-#ifdef __FAST_MATH__
-#error "Weak phone parity prohibits -ffast-math"
+#if defined(__FAST_MATH__) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)
+#error "Weak phone parity requires NaN/Inf checks; disable fast-math and finite-math-only"
 #endif
 _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,"IEEE754 binary32 required");
 _Static_assert(sizeof(int16_t)==2 && CHAR_BIT==8,"PCM16 and 8-bit bytes required");
