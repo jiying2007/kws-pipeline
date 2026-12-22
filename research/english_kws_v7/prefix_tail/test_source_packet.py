@@ -1,11 +1,12 @@
 """Constructed non-speech WAV fixtures ONLY. Never outputs a release."""
 from __future__ import annotations
 import copy, hashlib, io, json, random, struct, tempfile, unittest, wave
+from unittest.mock import patch
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from contract import canonical, sha, ROLES
-from normalization import FIXTURE_ID, FFMPEG_ID, fixture_box3, fixture_transform, ffmpeg_recompute
+from normalization import FIXTURE_ID, FFMPEG_ID, PROFILE_SHA, fixture_box3, fixture_transform, ffmpeg_recompute
 from source_packet import (prepare_packet, verify_registered_packet, expected_phones,
                            expected_stress, PACKET_SCHEMA, PLAN_SCHEMA, REVIEW_SCHEMA)
 
@@ -231,6 +232,16 @@ class PacketTests(unittest.TestCase):
                                   {"untrusted_claim":"fixture-only"})
         with self.assertRaisesRegex(ValueError,"TRUSTED_NORMALIZER_REQUIRED"):
             prepare(self.m,"MERO",pins)
+    def test_wrong_runtime_binary_rejected_before_any_execution(self):
+        # A non-executable fixture file is enough to prove no version/decoder
+        # invocation occurs on a mismatched pin. No actual program is launched.
+        wrong=self.root/"not-a-normalizer";wrong.write_bytes(b"fixture-not-an-executable")
+        trusted={"binary_sha256":"a"*64,"version_stdout_sha256":"b"*64,"profile_sha256":PROFILE_SHA}
+        with patch("normalization.subprocess.run") as run:
+            with self.assertRaisesRegex(ValueError,"NORMALIZER_BINARY_PIN_MISMATCH"):
+                ffmpeg_recompute(makewav(impulses(),48000),input_samples=48000,input_rate=48000,
+                    window_samples=N,path=str(wrong),trusted_runtime=trusted)
+            run.assert_not_called()
     def test_lineage_overlap_even_with_different_speakers(self):
         p=readjson(self.m,"PLAN.json")
         for row in p["rows"]:

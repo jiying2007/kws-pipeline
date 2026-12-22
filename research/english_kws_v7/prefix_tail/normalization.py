@@ -73,11 +73,19 @@ def _exec_path(path):
     return p.resolve()
 
 
-def ffmpeg_identity(path):
-    """Observation only; caller approval/pin must be external to the packet."""
+def ffmpeg_identity(path, *, expected_binary_sha256=None):
+    """Observation only; caller approval/pin must be external to the packet.
+
+    If an expected binary is supplied, reject mismatched bytes BEFORE executing
+    even the version command. A trusted installed path is still required.
+    """
     p=_exec_path(path)
+    binary_sha=hashlib.sha256(p.read_bytes()).hexdigest()
+    if expected_binary_sha256 is not None:
+        need(digest(expected_binary_sha256) and binary_sha==expected_binary_sha256,
+             "NORMALIZER_BINARY_PIN_MISMATCH")
     version=subprocess.run([str(p),"-version"],check=True,capture_output=True,timeout=10).stdout
-    return {"binary_sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
+    return {"binary_sha256":binary_sha,
             "version_stdout_sha256":sha(version),"profile_sha256":PROFILE_SHA}
 
 
@@ -87,7 +95,8 @@ def ffmpeg_recompute(wav_bytes, *, input_samples, input_rate, window_samples, pa
          {"binary_sha256","version_stdout_sha256","profile_sha256"}
          and all(digest(x) for x in trusted_runtime.values())
          and trusted_runtime["profile_sha256"]==PROFILE_SHA,"TRUSTED_NORMALIZER_PIN_REQUIRED")
-    need(ffmpeg_identity(path)==trusted_runtime,"NORMALIZER_RUNTIME_PIN_MISMATCH")
+    need(ffmpeg_identity(path,expected_binary_sha256=trusted_runtime["binary_sha256"])==trusted_runtime,
+         "NORMALIZER_RUNTIME_PIN_MISMATCH")
     need(isinstance(wav_bytes,bytes) and 0<len(wav_bytes)<=1_000_000,"NORMALIZER_INPUT_BOUND")
     want=sample_count(input_samples,input_rate)
     need(want<=window_samples,"NORMALIZATION_NO_TRIM")
