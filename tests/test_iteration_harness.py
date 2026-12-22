@@ -29,6 +29,7 @@ import retrain_split_feasibility as rsf  # noqa: E402
 import retrain_acceptance as rac  # noqa: E402
 import sealed_source_admission as ssa  # noqa: E402
 import training_env_check as tec  # noqa: E402
+import training_data_audit as tda  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1082,6 +1083,40 @@ class TrainingEnvCheckTests(unittest.TestCase):
         report = tec.check(None, None, [])
         self.assertFalse(report["info"]["cuda_is_gating"])
         self.assertIn("cuda_is_gating", report["info"])
+
+
+class TrainingDataAuditTests(unittest.TestCase):
+    """Label-based research manifests are not CTC-trainable (no keyword id)."""
+
+    def test_label_manifest_not_trainable(self):
+        rows = [{"kind": "development", "label": 1, "wav": "a.wav"},
+                {"kind": "development", "label": 0, "wav": "b.wav"}]
+        rep = tda.audit(rows, None)
+        self.assertEqual(rep["verdict"], "NO_TARGETS")
+        self.assertFalse(rep["trainable"])
+        self.assertEqual(rep["counts"]["label_based"], 2)
+
+    def test_targets_but_no_audio(self):
+        rows = [{"audio": "/no/such.wav", "target_ids": [1, 2, 3, 4],
+                 "speaker_id": "s1"}]
+        rep = tda.audit(rows, None)
+        self.assertEqual(rep["verdict"], "NO_AUDIO")
+        self.assertFalse(rep["trainable"])
+
+    def test_ready_with_real_audio(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            wav = pathlib.Path(d) / "a.wav"
+            wav.write_bytes(b"\x00" * 16)
+            rows = [{"audio": str(wav), "target_ids": [1, 2, 3, 4],
+                     "speaker_id": "s1"}]
+            rep = tda.audit(rows, pathlib.Path(d))
+            self.assertEqual(rep["verdict"], "READY")
+            self.assertTrue(rep["trainable"])
+
+    def test_empty_manifest(self):
+        rep = tda.audit([], None)
+        self.assertEqual(rep["verdict"], "EMPTY")
 
 
 if __name__ == "__main__":
