@@ -28,6 +28,7 @@ import retrain_isolation_gate as rig  # noqa: E402
 import retrain_split_feasibility as rsf  # noqa: E402
 import retrain_acceptance as rac  # noqa: E402
 import sealed_source_admission as ssa  # noqa: E402
+import training_env_check as tec  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1055,6 +1056,32 @@ class SealedSourceAdmissionTests(unittest.TestCase):
         wrong_rate = dict(base, sample_rate_hz=8000)
         self.assertFalse(ssa.evaluate(wrong_rate,
                                       self._gates())["checks"]["sample_rate"])
+
+
+class TrainingEnvCheckTests(unittest.TestCase):
+    """Trainer is CPU-only; readiness is torch+import+assets, not GPU."""
+
+    def test_version_parse(self):
+        self.assertEqual(tec._parse_version("2.4.1+cpu"), (2, 4, 1))
+        self.assertEqual(tec._parse_version("1.13.0"), (1, 13, 0))
+        self.assertEqual(tec._parse_version("abc"), ())
+
+    def test_missing_assets_fail(self):
+        # torch/trainer may or may not be installed; assets check is independent
+        # and must fail clearly when files are absent.
+        report = tec.check(pathlib.Path("/nonexistent/tokens"),
+                           pathlib.Path("/nonexistent/keywords"),
+                           [pathlib.Path("/nonexistent/manifest.jsonl")])
+        self.assertFalse(report["valid"])
+        self.assertFalse(report["checks"]["tokens"])
+        self.assertFalse(report["checks"]["manifest"])
+        self.assertTrue(any("tokens missing" in e for e in report["errors"]))
+
+    def test_cuda_never_gating(self):
+        # The verdict must never include a CUDA requirement.
+        report = tec.check(None, None, [])
+        self.assertFalse(report["info"]["cuda_is_gating"])
+        self.assertIn("cuda_is_gating", report["info"])
 
 
 if __name__ == "__main__":
