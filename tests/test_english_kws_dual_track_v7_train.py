@@ -613,5 +613,14 @@ class V7TrainingPlanTests(unittest.TestCase):
             self.assertFalse((root / "audio/locked-secret.pcm").exists())
 
 
+class PrefixTailAdmissionTests(unittest.TestCase):
+    def test_crossed_quartet_metadata_contract(self):
+        # Keep the pinned CI workflow byte-identical; this existing source-only
+        # training suite owns the new prospective admission contract.
+        path = ROOT / "research/english_kws_v7/prefix_tail/test_contract.py"
+        flags = ["-I", "-S", "-B"] + (["-" + "O" * sys.flags.optimize] if sys.flags.optimize else [])
+        subprocess.run([sys.executable, *flags, str(path), "-v"], check=True, timeout=60)
+
+
 if __name__ == "__main__":
     unittest.main()

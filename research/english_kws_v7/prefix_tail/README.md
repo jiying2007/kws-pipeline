@@ -52,6 +52,16 @@ No model parameters, thresholds, or deployment gates are changed here.
 - test_objective.py: constructed CPU tensor tests only; includes exhaustive
   CTC and gradient reference, mean-margin shortcuts, and invalid alignments.
 
-CI runs the two fixture paths using the existing V7 admission workflow.
+- paired_loss.py: paired primary G3 loss and optional auxiliary objective on
+  the same logits; no actual qualified speech data or export path.
+- test_paired_loss.py: five independent fixture tests for value/gradient parity.
+- budget_fixture.py: full matched 96-step per-arm random-feature fixture,
+  using the exact existing FSMN builder; no acoustic performance claim.
+
+The existing V7 workflow remains byte-identical to its retained source pin.
+The existing source-only training test suite invokes test_contract.py with
+its interpreter mode preserved. The existing CPU numerical suite runs the
+two mathematical test files and the full-budget fixture in child processes.
+All generated output goes into a temporary directory.
 Tests are not evidence that a real qualified source was obtained, that the
 objective improves speech or that a product model is ready.
