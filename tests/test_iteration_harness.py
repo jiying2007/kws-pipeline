@@ -33,6 +33,7 @@ import training_data_audit as tda  # noqa: E402
 import build_train_manifest as btm  # noqa: E402
 import build_synthetic_train_manifest as bstm  # noqa: E402
 import build_aishell_sealed_manifest as basm  # noqa: E402
+import enrich_manifest_hashes as emh  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1262,6 +1263,36 @@ class TestAishellSealedManifest(unittest.TestCase):
             res = basm.screen_transcript(t)
             self.assertEqual(res["lines"], 2)
             self.assertEqual(res["keyword_hits"]["你好小窝"], 1)
+
+
+class TestEnrichManifestHashes(unittest.TestCase):
+    def test_enrich_adds_real_pcm_hash(self):
+        import wave
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            wav = root / "A11_0.wav"
+            with wave.open(str(wav), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(16000)
+                w.writeframes(b"\x11\x22" * 100)
+            m = root / "in.jsonl"
+            m.write_text(json.dumps({"id": "A11_0", "speaker_id": "A11",
+                                     "path": "A11_0.wav", "expected": []}) + "\n",
+                         encoding="utf-8")
+            out = root / "out.jsonl"
+            emh.main(["--manifest", str(m), "--wav-dir", str(root),
+                      "--source-id", "openslr-18-thchs30", "--split", "train",
+                      "--out", str(out)])
+            row = json.loads(out.read_text(encoding="utf-8").strip())
+            self.assertEqual(row["pcm_sha256"], hashlib_sha256(wav.read_bytes()))
+            self.assertEqual(row["source_id"], "openslr-18-thchs30")
+            self.assertEqual(row["split"], "train")
+
+
+def hashlib_sha256(data: bytes) -> str:
+    import hashlib
+    return hashlib.sha256(data).hexdigest()
 
 
 if __name__ == "__main__":
