@@ -32,6 +32,7 @@ import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
 import build_train_manifest as btm  # noqa: E402
 import build_synthetic_train_manifest as bstm  # noqa: E402
+import build_aishell_sealed_manifest as basm  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1210,6 +1211,57 @@ class SyntheticTrainManifestTest(unittest.TestCase):
                              index_dir=pathlib.Path(d), limit=1)
             self.assertTrue(rep["valid"], rep["errors"])
             self.assertEqual(rep["rows"], 1)
+
+
+class TestAishellSealedManifest(unittest.TestCase):
+    def _write_wav(self, path: pathlib.Path, frames: int = 16000) -> None:
+        import wave
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with wave.open(str(path), "wb") as wav:
+            wav.setnchannels(1)
+            wav.setsampwidth(2)
+            wav.setframerate(16000)
+            wav.writeframes(b"\x00\x00" * frames)
+
+    def test_build_namespaced_and_isolated(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            self._write_wav(root / "train" / "S0002" / "BAC009S0002W0122.wav", 16000)
+            self._write_wav(root / "train" / "S0002" / "BAC009S0002W0123.wav", 32000)
+            self._write_wav(root / "train" / "S0003" / "BAC009S0003W0001.wav", 16000)
+            rows, hours = basm.build(root)
+            self.assertEqual(len(rows), 3)
+            self.assertEqual(set(hours), {"aishell-S0002", "aishell-S0003"})
+            self.assertAlmostEqual(hours["aishell-S0002"], 3.0 / 3600.0, places=6)
+            for r in rows:
+                self.assertEqual(r["split"], "sealed")
+                self.assertEqual(r["expected"], [])
+                self.assertEqual(r["source_id"], "openslr-33-aishell1")
+                self.assertEqual(len(r["pcm_sha256"]), 64)
+                self.assertTrue(r["speaker_id"].startswith("aishell-"))
+
+    def test_rejects_wrong_sample_rate(self):
+        import wave
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = root / "train" / "S0002" / "bad.wav"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with wave.open(str(p), "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(8000)
+                wav.writeframes(b"\x00\x00" * 8000)
+            with self.assertRaises(ValueError):
+                basm.build(root)
+
+    def test_transcript_screen(self):
+        with tempfile.TemporaryDirectory() as d:
+            t = pathlib.Path(d) / "tr.txt"
+            t.write_text("BAC009S0002W0122 你 好 小 窝\nBAC009S0002W0123 今天 天气 不错\n",
+                         encoding="utf-8")
+            res = basm.screen_transcript(t)
+            self.assertEqual(res["lines"], 2)
+            self.assertEqual(res["keyword_hits"]["你好小窝"], 1)
 
 
 if __name__ == "__main__":
