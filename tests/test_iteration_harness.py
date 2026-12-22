@@ -31,6 +31,7 @@ import sealed_source_admission as ssa  # noqa: E402
 import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
 import build_train_manifest as btm  # noqa: E402
+import build_synthetic_train_manifest as bstm  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1158,6 +1159,57 @@ class BuildTrainManifestTests(unittest.TestCase):
             tsv.write_text("# id\ttext\tth\tpinyin\n1\t你好小窝\t0.55\tni3 hao3 xiao3 wo1\n")
             kw = btm.keyword_tokens_from_tsv(tsv)
             self.assertEqual(kw[1], ["ni3", "hao3", "xiao3", "wo1"])
+
+
+class SyntheticTrainManifestTest(unittest.TestCase):
+    def setUp(self):
+        self.token_map = {"ni3": 1, "hao3": 2, "xiao3": 3, "wo1": 4}
+
+    def test_preserves_hard_negative_tokens(self):
+        with tempfile.TemporaryDirectory() as d:
+            wav = pathlib.Path(d) / "a.wav"
+            wav.write_bytes(b"\x00" * 16)
+            rows = [{
+                "split": "train", "kind": "confusable", "family_id": "train-confusable-1",
+                "variant": 0, "keyword_id": None,
+                "tokens": ["ni3", "hao3", "wo1"], "target_ids": [1, 2, 4],
+                "path": "a.wav",
+            }]
+            rep = bstm.build(rows, self.token_map, split="train",
+                             index_dir=pathlib.Path(d))
+            self.assertTrue(rep["valid"], rep["errors"])
+            self.assertEqual(rep["rows"], 1)
+            item = rep["manifests"][0]
+            self.assertEqual(item["target_ids"], [1, 2, 4])
+            self.assertEqual(item["kind"], "confusable")
+            self.assertEqual(item["source_id"], "synthetic:train-confusable-1")
+
+    def test_target_token_mismatch_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            wav = pathlib.Path(d) / "a.wav"
+            wav.write_bytes(b"\x00" * 16)
+            rows = [{
+                "split": "train", "kind": "positive", "family_id": "p",
+                "tokens": ["ni3", "hao3"], "target_ids": [1, 9], "path": "a.wav",
+            }]
+            rep = bstm.build(rows, self.token_map, split="train",
+                             index_dir=pathlib.Path(d))
+            self.assertFalse(rep["valid"])
+            self.assertTrue(any("target_ids differ" in e for e in rep["errors"]))
+
+    def test_split_filter_and_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            wav = pathlib.Path(d) / "a.wav"
+            wav.write_bytes(b"\x00" * 16)
+            base = {"kind": "positive", "family_id": "p", "tokens": ["ni3"],
+                    "target_ids": [1], "path": "a.wav"}
+            rows = [{**base, "split": "train", "variant": 0},
+                    {**base, "split": "train", "variant": 1},
+                    {**base, "split": "test", "variant": 0}]
+            rep = bstm.build(rows, self.token_map, split="train",
+                             index_dir=pathlib.Path(d), limit=1)
+            self.assertTrue(rep["valid"], rep["errors"])
+            self.assertEqual(rep["rows"], 1)
 
 
 if __name__ == "__main__":
