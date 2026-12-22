@@ -30,6 +30,7 @@ import retrain_acceptance as rac  # noqa: E402
 import sealed_source_admission as ssa  # noqa: E402
 import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
+import build_train_manifest as btm  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1117,6 +1118,46 @@ class TrainingDataAuditTests(unittest.TestCase):
     def test_empty_manifest(self):
         rep = tda.audit([], None)
         self.assertEqual(rep["verdict"], "EMPTY")
+
+
+class BuildTrainManifestTests(unittest.TestCase):
+    """keyword-labeled manifest -> train_ctc rows with target_ids."""
+
+    def test_keyword_to_target_ids(self):
+        import tempfile
+        token_map = {"ni3": 1, "hao3": 2, "xiao3": 3, "wo1": 4}
+        with tempfile.TemporaryDirectory() as d:
+            wav = pathlib.Path(d) / "a.wav"
+            wav.write_bytes(b"\x00" * 16)
+            rows = [{"keyword_id": 1, "path": "a.wav", "speaker_id": "s1"}]
+            rep = btm.build(rows, [pathlib.Path(d)], token_map,
+                            btm.DEFAULT_KEYWORD_TOKENS)
+            self.assertTrue(rep["valid"], rep["errors"])
+            self.assertEqual(rep["rows"], 1)
+            self.assertEqual(rep["manifests"][0]["target_ids"], [1, 2, 3, 4])
+            self.assertEqual(rep["manifests"][0]["speaker_id"], "s1")
+
+    def test_unknown_keyword_rejected(self):
+        rep = btm.build([{"keyword_id": 9, "path": "x.wav"}], [], {},
+                        btm.DEFAULT_KEYWORD_TOKENS)
+        self.assertFalse(rep["valid"])
+        self.assertTrue(any("unknown keyword_id" in e for e in rep["errors"]))
+        self.assertEqual(rep["rejected"], 1)
+
+    def test_missing_audio_rejected_not_skipped(self):
+        rep = btm.build([{"keyword_id": 1, "path": "no.wav"}], [],
+                        {"ni3": 1, "hao3": 2, "xiao3": 3, "wo1": 4},
+                        btm.DEFAULT_KEYWORD_TOKENS)
+        self.assertFalse(rep["valid"])
+        self.assertTrue(any("audio not found" in e for e in rep["errors"]))
+
+    def test_keyword_tsv_parse(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            tsv = pathlib.Path(d) / "kw.tsv"
+            tsv.write_text("# id\ttext\tth\tpinyin\n1\t你好小窝\t0.55\tni3 hao3 xiao3 wo1\n")
+            kw = btm.keyword_tokens_from_tsv(tsv)
+            self.assertEqual(kw[1], ["ni3", "hao3", "xiao3", "wo1"])
 
 
 if __name__ == "__main__":

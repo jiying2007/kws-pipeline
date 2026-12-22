@@ -1,0 +1,2 @@
+epoch=1 loss=2.062986 ctc=1.407020 ordered=1.469083 margin=0.577920 completion=0.000000 release=1.679911 suffix_root=0.000000 path_purity=0.000000 ordered_token_acc=0.512500
+saved /vsdata/leiwenjun/work/audio_process/_scratch/train-smoke/model42: examples=42 vocab=5 frontend=logmel fingerprint=0x316aea1a94b303bf corpus=335ae1b562286e5048ce32e8efab5f778801c8a89ca18172339ce0f2ccbd31fb ctc_primary=standard-v1 repo_sha=58d45a8aabdbecbbbd332f69826d1c960aa074e9 image=None
