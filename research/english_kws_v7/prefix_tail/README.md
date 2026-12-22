@@ -65,3 +65,48 @@ two mathematical test files and the full-budget fixture in child processes.
 All generated output goes into a temporary directory.
 Tests are not evidence that a real qualified source was obtained, that the
 objective improves speech or that a product model is ready.
+
+## Prospective crossed source packet / verified PCM bridge
+
+The legacy G3 roster has no crossed Say cells and remains unchanged. The
+distinct prospective packet uses an externally pinned FILES inventory,
+candidate-specific PLAN and two independent open review receipts, original
+WAV, generation receipt and exact reviewed 16 kHz mono PCM16 WAV for every
+row. The source packet builder verifies exact file bytes, bounds, role and
+speaker ancestry split, reviewer order/identity declarations and exact
+full-phrase phones/stress/PCM correspondence. These checks do not authenticate
+reviewers, establish consent, or certify pronunciation.
+
+- Each candidate requires six TRAIN source groups with 2–5 complete quartets,
+  exactly two DEV groups with two quartets each (16 DEV rows) and two other-wake
+  controls per DEV group (4 separate cross-wake rows). No cross-wake control
+  enters the optimizer. Minimum 68 distinct WAVs/candidate; matched DEV plus
+  cross-wake fits the legacy 24-row evaluation cap, but the legacy evaluator
+  and release are not used here. Renderer family/revision and speaker ancestry
+  are distinguished; matching IDs are not independent acoustic truth.
+- The deterministic new snapshot binds the existing scheduling projection and
+  byte-verified source packet, qualification and disjoint immutable PCM views.
+  It has explicit no optimizer/promotion authority. The existing scheduler
+  runs only prospective metadata binding, never real training. Existing
+  G3/CAL/LOCKED gates are neither replaced nor modified.
+- Identity views are byte-recomputed. A separately registered FFmpeg profile
+  may recompute an entire original WAV from sample zero with exact executable
+  and version-output identity plus fixed Swr settings, no gain or dither, exact
+  expected output length and trailing zero padding only. No per-chunk reset or
+  trimming. Caller supplies the trusted runtime pin; packet cannot select a
+  binary. Output byte agreement is mandatory. Dynamic library identity is
+  represented by the version report, not an independently hashed dependency
+  closure. Scope is prospective corpus normalization, not continuous ART.
+- Externally reviewed final PCM without independently recomputed original-to-
+  final transformation is explicitly labelled as such in the snapshot; its
+  original and final bytes are pinned, but no transformation proof is claimed.
+  A real release requires appropriate independent provenance and authority.
+- `test_source_packet.py` exercises actual non-speech fixture WAV files and
+  both candidate schedules; the box3 decimation canary is explicitly fixture-
+  only and cannot be a production speech resampler. `ffmpeg_canary.py` is a
+  separate reproducible local test taking exact trusted runtime hashes and
+  a caller-supplied installed path; it tests real whole-file vs intentionally
+  restarted/forced-length conversion but does not supply an audio release.
+  No speech PCM, weights, private review results or real source registration
+  are committed. Normal and optimized source-only CI invokes the fixture
+  suite through the existing pinned V7 training tests.

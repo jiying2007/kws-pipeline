@@ -621,6 +621,11 @@ class PrefixTailAdmissionTests(unittest.TestCase):
         flags = ["-I", "-S", "-B"] + (["-" + "O" * sys.flags.optimize] if sys.flags.optimize else [])
         subprocess.run([sys.executable, *flags, str(path), "-v"], check=True, timeout=60)
 
+    def test_reviewed_source_packet_byte_bridge(self):
+        path = ROOT / "research/english_kws_v7/prefix_tail/test_source_packet.py"
+        flags = ["-I", "-S", "-B"] + (["-" + "O" * sys.flags.optimize] if sys.flags.optimize else [])
+        subprocess.run([sys.executable, *flags, str(path), "-v"], check=True, timeout=90)
+
 
 if __name__ == "__main__":
     unittest.main()
