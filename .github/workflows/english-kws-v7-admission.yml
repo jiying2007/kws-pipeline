@@ -71,6 +71,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 -I -S -B research/english_kws_v7/prefix_tail/test_contract.py -v
+          python3 -I -S -B -OO research/english_kws_v7/prefix_tail/test_contract.py -v
           python3 -I -S -B tests/test_english_kws_v7_g5_replay.py -v
           python3 -I -S -B -OO tests/test_english_kws_v7_g5_replay.py -v
           python3 -I -S -B tests/test_english_kws_v7_g5_metrics.py -v
@@ -224,6 +226,7 @@ jobs:
       - name: Verify ancestry, evidence release, budgets and actual gradient/C11 parity
         run: |
           python3 -I -B tests/test_english_kws_v7_exploration.py -v
+          python3 -I -B research/english_kws_v7/prefix_tail/test_objective.py -v
           python3 -I -B tests/test_english_kws_v7_weak_intent.py -v
           python3 -I -B tests/test_english_kws_v7_weak_phone_python.py -v
           git diff --check

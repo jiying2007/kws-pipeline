@@ -1,0 +1,11 @@
+{
+  "schema": "kws-v7-prefix-tail-registration-v1",
+  "enabled": false,
+  "status": "NOT_BOUND",
+  "scope": "research-only",
+  "promotion_allowed": false,
+  "logical_updates": 96,
+  "row_presentations": 384,
+  "arms": ["baseline", "auxiliary"],
+  "candidates": {"MERO": null, "VOSEN": null}
+}
