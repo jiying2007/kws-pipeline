@@ -74,6 +74,15 @@ class WeakPhoneNative(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    def test_nonfinite_runtime_checks_cannot_be_compiled_out(self):
+        for flags in (('-ffinite-math-only',), ('-ffast-math',), ('-Ofast',)):
+            with self.subTest(flags=flags):
+                build = subprocess.run(
+                    ['cc', '-std=c11', '-O2', *flags, '-fsyntax-only',
+                     str(SOURCE / 'v7_weak_phone.c')], capture_output=True, text=True, check=False)
+                self.assertNotEqual(build.returncode, 0)
+                self.assertIn('Weak phone parity requires NaN/Inf checks', build.stderr)
+
     def test_public_layout_and_bound_vocabulary(self):
         self.assertEqual(c.sizeof(Decoder), self.lib.en_wp_decoder_bytes())
         self.assertEqual(c.sizeof(Result), self.lib.en_wp_frame_result_bytes())
