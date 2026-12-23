@@ -14,6 +14,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "plan"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 import convert_negative57_events as conv57  # noqa: E402
 import export_negative_events as expneg  # noqa: E402
@@ -29,6 +30,8 @@ import retrain_split_feasibility as rsf  # noqa: E402
 import retrain_acceptance as rac  # noqa: E402
 import sealed_far_gate as sfg  # noqa: E402
 import sealed_source_admission as ssa  # noqa: E402
+import training_label_source_preflight as tlsp  # noqa: E402
+import asr_consensus_fixtures as acf  # noqa: E402
 import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
 import build_train_manifest as btm  # noqa: E402
@@ -1386,6 +1389,76 @@ class TestSelectFarSubset(unittest.TestCase):
     def test_insufficient_total_raises(self):
         with self.assertRaises(ValueError):
             sfs.select({"aishell-S1": 0.5}, 10.0)
+
+
+class TrainingLabelSourcePreflightTests(unittest.TestCase):
+    """Both legal REAL_MODE label paths must be reported honestly."""
+
+    def _gates(self, floor=2):
+        return {"qualification": {"min_positive_per_keyword": floor}}
+
+    def _review(self, index, keyword=1):
+        text = {1: "你好小窝", 2: "小窝小窝"}[keyword]
+        tokens = {1: ["ni3", "hao3", "xiao3", "wo1"],
+                  2: ["xiao3", "wo1", "xiao3", "wo1"]}[keyword]
+        return {"schema_version": 2, "evidence_class": "speech-like-audio-review-v2",
+                "source_id": f"src-{index}", "file_sha256": f"{index:064x}",
+                "pcm_sha256": f"{index + 1000:064x}", "source_family_id": "fam",
+                "reviewer_id": "schema-test-only", "intended_text": text,
+                "actual_text": text, "actual_tokens": tokens,
+                "transcript_policy": "xiaowo-four-syllable-transcript-v1",
+                "review_origin": "human", "allowed_purpose": "ctc-training-only",
+                "speech_present": True, "review_revision": 1,
+                "supersedes_review_sha256": None, "acoustic_complete": True,
+                "kind": "positive", "keyword_id": keyword, "verdict": "accepted"}
+
+    def test_empty_inputs_honest_fail(self):
+        rep = tlsp.evaluate([], [], self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertEqual(len(rep["blockers"]), 2)
+
+    def test_human_v2_reviews_meet_floor(self):
+        rows = [self._review(i, 1) for i in range(2)] + \
+               [self._review(i + 10, 2) for i in range(2)]
+        rep = tlsp.evaluate(rows, [], self._gates())
+        self.assertTrue(rep["valid"], rep["blockers"])
+        self.assertTrue(rep["paths"]["human_v2_review"]["ready"])
+        self.assertFalse(rep["paths"]["three_asr_consensus"]["ready"])
+
+    def test_consensus_labels_meet_floor(self):
+        rows = []
+        for kw in (1, 2):
+            for i in range(2):
+                rec = acf.consensus_fixture()
+                rec["keyword_id"] = kw
+                rec["intended_text"] = rec["actual_text"] = {1: "你好小窝", 2: "小窝小窝"}[kw]
+                rec["actual_tokens"] = {1: ["ni3", "hao3", "xiao3", "wo1"],
+                                        2: ["xiao3", "wo1", "xiao3", "wo1"]}[kw]
+                rec["source_id"] = f"c-src-{kw}-{i}"
+                for obs in rec["observations"]:
+                    obs["source_id"] = rec["source_id"]
+                if kw == 2:
+                    for oi, obs in enumerate(rec["observations"]):
+                        obs["actual_text"] = "小窝，小窝。" if oi == 0 else "小窝小窝"
+                acf.rebind_fixture(rec)
+                rows.append(rec)
+        rep = tlsp.evaluate([], rows, self._gates())
+        self.assertTrue(rep["valid"], rep["blockers"])
+        self.assertTrue(rep["paths"]["three_asr_consensus"]["ready"])
+
+    def test_v1_review_rejected(self):
+        v1 = {"schema_version": 1, "evidence_class": "speech-like-audio-review-v1",
+              "verdict": "accepted", "kind": "positive", "keyword_id": 1}
+        rep = tlsp.evaluate([v1], [], self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertEqual(rep["paths"]["human_v2_review"]["invalid_records"], 1)
+
+    def test_broken_revision_chain_rejected(self):
+        r1 = self._review(1, 1)
+        r2 = dict(r1, review_revision=2, supersedes_review_sha256=None)
+        rep = tlsp.evaluate([r1, r2], [], self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertEqual(rep["paths"]["human_v2_review"]["invalid_records"], 1)
 
 
 if __name__ == "__main__":
