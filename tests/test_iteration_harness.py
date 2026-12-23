@@ -27,6 +27,7 @@ import positive_frr_curve as pfc  # noqa: E402
 import retrain_isolation_gate as rig  # noqa: E402
 import retrain_split_feasibility as rsf  # noqa: E402
 import retrain_acceptance as rac  # noqa: E402
+import sealed_far_gate as sfg  # noqa: E402
 import sealed_source_admission as ssa  # noqa: E402
 import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
@@ -967,8 +968,69 @@ class RetrainSplitFeasibilityTests(unittest.TestCase):
         self.assertEqual(sol["chosen_speakers"], ["A", "B", "C"])
 
 
+def make_sealed_far_curve(*, hours=35.0, false_accepts=0, target_far=0.10,
+                          model="m", degenerate=False):
+    """Build a genuine curve via the authoritative gate (no forged status)."""
+    samples = int(round(hours * 16000 * 3600))
+    # [frame, word, confidence], spaced beyond replay cooldown so each
+    # candidate is an independent detection.
+    events = [[i * 1000, (i % 2) + 1, 0.9] for i in range(false_accepts)]
+    if degenerate:
+        events = [[0, 1, 0.9]]  # threshold 1.0 > max observed score 0.9
+    data = {
+        "streams": [{"samples": samples, "clips": 100,
+                     "events": {model: events}}],
+        "models": {model: "a" * 64},
+    }
+    threshold = 1.0 if degenerate else 0.70
+    return nfc.build_curve(data, target_far=target_far, confidence=0.95,
+                           thresholds=[(threshold, threshold)])
+
+
+class SealedFarGateTests(unittest.TestCase):
+    """Sealed FAR curve must have a non-degenerate viable point at gate FAR."""
+
+    def _gates(self):
+        return ir.load_json(ir.DEFAULT_GATES)
+
+    def test_clean_curve_passes(self):
+        curve = make_sealed_far_curve()
+        rep = sfg.check(curve, self._gates())
+        self.assertTrue(rep["valid"], rep["errors"])
+        self.assertEqual(rep["models_checked"], ["m"])
+
+    def test_missing_curve_fails_and_says_so(self):
+        rep = sfg.check(None, self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertTrue(any("sealed far report missing" in e
+                            for e in rep["errors"]))
+
+    def test_high_far_blocks(self):
+        # 200 false accepts / 35h = 5.71/h >> 0.10/h
+        curve = make_sealed_far_curve(false_accepts=200)
+        rep = sfg.check(curve, self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertTrue(any("status='NO_OPERATING_POINT'" in e
+                            for e in rep["errors"]))
+
+    def test_insufficient_exposure_blocks(self):
+        # 0 FA needs 29.96h for FAR=0.10/h @95%; 10h is not enough.
+        curve = make_sealed_far_curve(hours=10.0)
+        rep = sfg.check(curve, self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertTrue(any("status='INSUFFICIENT_EXPOSURE'" in e
+                            for e in rep["errors"]))
+
+    def test_forged_ok_status_with_degenerate_points_blocked(self):
+        curve = make_sealed_far_curve(degenerate=True)
+        curve["models"]["m"]["status"] = "OK"  # forged
+        rep = sfg.check(curve, self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertTrue(any("no viable point" in e for e in rep["errors"]))
+
+
 class RetrainAcceptanceTests(unittest.TestCase):
-    """All three data-side gates must pass; a missing report is a FAIL."""
+    """All four data-side gates must pass; a missing report is a FAIL."""
 
     def _passing(self):
         gates = ir.load_json(ir.DEFAULT_GATES)
@@ -980,45 +1042,62 @@ class RetrainAcceptanceTests(unittest.TestCase):
         )
         split = rsf.evaluate(
             {"S1": 35.0, "S2": 35.0}, ["S2"], 30.0, 5.0, 1)
+        curve = make_sealed_far_curve()
         self.assertTrue(iso["valid"], iso["errors"])
         self.assertTrue(split["valid"], split["errors"])
-        return joint, iso, split, record, gates
+        self.assertTrue(sfg.check(curve, gates)["valid"])
+        return joint, iso, split, record, gates, curve
 
     def test_all_pass(self):
-        joint, iso, split, record, gates = self._passing()
-        report = rac.check(joint, iso, split, record, gates)
+        joint, iso, split, record, gates, curve = self._passing()
+        report = rac.check(joint, iso, split, record, gates, curve)
         self.assertTrue(report["valid"], report["errors"])
         self.assertTrue(report["all_checks_ran"])
 
     def test_missing_report_fails_and_says_so(self):
-        joint, iso, split, record, gates = self._passing()
-        report = rac.check(joint, None, split, record, gates)
+        joint, iso, split, record, gates, curve = self._passing()
+        report = rac.check(joint, None, split, record, gates, curve)
         self.assertFalse(report["valid"])
         self.assertTrue(any("isolation report missing" in e
                             for e in report["errors"]))
         self.assertFalse(report["all_checks_ran"])
 
+    def test_missing_sealed_far_blocks_acceptance(self):
+        joint, iso, split, record, gates, curve = self._passing()
+        report = rac.check(joint, iso, split, record, gates, None)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("sealed far report missing" in e
+                            for e in report["errors"]))
+        self.assertFalse(report["all_checks_ran"])
+
     def test_no_joint_point_blocks_acceptance(self):
-        joint, iso, split, record, gates = self._passing()
+        joint, iso, split, record, gates, curve = self._passing()
         no_point, claim = make_joint_evidence(status="NO_OPERATING_POINT",
                                               viable=False)
         rec = {"joint_operating_point": claim}
-        report = rac.check(no_point, iso, split, rec, gates)
+        report = rac.check(no_point, iso, split, rec, gates, curve)
         self.assertFalse(report["valid"])
         self.assertTrue(any("no viable operating point" in e
                             for e in report["errors"]))
 
     def test_leaked_isolation_blocks_acceptance(self):
-        joint, _, split, record, gates = self._passing()
+        joint, _, split, record, gates, curve = self._passing()
         iso = rig.check(
             [{"id": "t", "speaker_id": "S1", "pcm_sha256": "a" * 64}],
             [{"id": "s", "speaker_id": "S1", "pcm_sha256": "b" * 64}],
         )
         self.assertFalse(iso["valid"])
-        report = rac.check(joint, iso, split, record, gates)
+        report = rac.check(joint, iso, split, record, gates, curve)
         self.assertFalse(report["valid"])
         self.assertTrue(any("isolation gate did not pass" in e
                             for e in report["errors"]))
+
+    def test_sealed_far_no_operating_point_blocks_acceptance(self):
+        joint, iso, split, record, gates, _ = self._passing()
+        bad_curve = make_sealed_far_curve(false_accepts=200)
+        report = rac.check(joint, iso, split, record, gates, bad_curve)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("sealed FAR model" in e for e in report["errors"]))
 
 
 class SealedSourceAdmissionTests(unittest.TestCase):

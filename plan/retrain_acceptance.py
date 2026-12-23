@@ -11,6 +11,8 @@ composable:
      (reuse plan.retrain_isolation_gate.check — no re-derivation)
   3. sealed-side exposure meets the negative-hours floor (reuse
      plan.retrain_split_feasibility.evaluate — no re-derivation)
+  4. sealed-side FAR curve has a non-degenerate viable operating point at the
+     gate FAR target (reuse plan.sealed_far_gate.check — no re-derivation)
 
 Every decision table is imported from its owning module. This tool never
 recomputes a gate's verdict; it only aggregates. A missing report is a FAIL,
@@ -21,6 +23,7 @@ Usage:
         --joint-report <joint.json> \
         --isolation-report <isolation.json> \
         --split-report <split.json> \
+        --sealed-far-report <aishell-far-curve.json> \
         --record <record.json> \
         --gates <plan/gates.json> \
         --out <acceptance.json>
@@ -39,6 +42,7 @@ sys.path.insert(0, str(ROOT / "plan"))
 import iteration_report as ir  # noqa: E402
 import retrain_isolation_gate as rig  # noqa: E402
 import retrain_split_feasibility as rsf  # noqa: E402
+import sealed_far_gate as sfg  # noqa: E402
 
 
 def load(path: pathlib.Path | None) -> dict | None:
@@ -50,7 +54,8 @@ def load(path: pathlib.Path | None) -> dict | None:
 
 
 def check(joint_report: dict | None, isolation_report: dict | None,
-          split_report: dict | None, record: dict, gates: dict) -> dict:
+          split_report: dict | None, record: dict, gates: dict,
+          sealed_far_report: dict | None = None) -> dict:
     errors: list[str] = []
     checks_run: list[str] = []
 
@@ -96,13 +101,20 @@ def check(joint_report: dict | None, isolation_report: dict | None,
             errors.append(
                 f"sealed exposure {sealed_hours!r}h < gates floor {floor!r}h")
 
+    # 4. Independent sealed FAR curve — delegate to the owning gate.
+    if sealed_far_report is None:
+        errors.append("sealed far report missing")
+    else:
+        checks_run.append("sealed_far")
+        errors.extend(sfg.check(sealed_far_report, gates)["errors"])
+
     return {
         "schema": "kws-retrain-acceptance-v1",
         "valid": not errors,
         "errors": errors,
         "checks_run": checks_run,
-        "checks_expected": ["joint", "isolation", "split"],
-        "all_checks_ran": checks_run == ["joint", "isolation", "split"],
+        "checks_expected": ["joint", "isolation", "split", "sealed_far"],
+        "all_checks_ran": checks_run == ["joint", "isolation", "split", "sealed_far"],
     }
 
 
@@ -111,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--joint-report", type=pathlib.Path)
     parser.add_argument("--isolation-report", type=pathlib.Path)
     parser.add_argument("--split-report", type=pathlib.Path)
+    parser.add_argument("--sealed-far-report", type=pathlib.Path)
     parser.add_argument("--record", type=pathlib.Path, required=True)
     parser.add_argument("--gates", type=pathlib.Path, default=ROOT / "plan" / "gates.json")
     parser.add_argument("--out", type=pathlib.Path)
@@ -123,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
         load(args.isolation_report),
         load(args.split_report),
         record, gates,
+        load(args.sealed_far_report),
     )
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     if args.out:
