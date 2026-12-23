@@ -34,6 +34,7 @@ import build_train_manifest as btm  # noqa: E402
 import build_synthetic_train_manifest as bstm  # noqa: E402
 import build_aishell_sealed_manifest as basm  # noqa: E402
 import enrich_manifest_hashes as emh  # noqa: E402
+import select_far_subset as sfs  # noqa: E402
 import score_events as se  # noqa: E402
 import sealed_gate as sg  # noqa: E402
 
@@ -1293,6 +1294,19 @@ class TestEnrichManifestHashes(unittest.TestCase):
 def hashlib_sha256(data: bytes) -> str:
     import hashlib
     return hashlib.sha256(data).hexdigest()
+
+
+class TestSelectFarSubset(unittest.TestCase):
+    def test_greedy_min_speakers_reaches_exposure(self):
+        hours = {"aishell-S1": 0.6, "aishell-S2": 0.5,
+                 "aishell-S3": 0.4, "aishell-S4": 0.3}
+        chosen, acc = sfs.select(hours, 1.1)
+        self.assertEqual(chosen, ["aishell-S1", "aishell-S2"])
+        self.assertAlmostEqual(acc, 1.1, places=4)
+
+    def test_insufficient_total_raises(self):
+        with self.assertRaises(ValueError):
+            sfs.select({"aishell-S1": 0.5}, 10.0)
 
 
 if __name__ == "__main__":
