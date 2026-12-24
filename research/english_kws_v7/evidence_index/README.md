@@ -320,3 +320,9 @@ V297 在49训练配对统计源均值和全局尺度，18固定新配对留出�
 `source_partition.py` 提供弱标签训练/留出分区的SHA、词汇、粗词族、标签和发布声线ID互斥检查；对两个来源按独立长度游标轮转，显式要求全部指定身份获得曝光，避免同一周期抽样漏训练。实际数据为 [OpenVoiceOS not-wake-words-soundalikes-en](https://huggingface.co/datasets/OpenVoiceOS/not-wake-words-soundalikes-en) CC BY 4.0、固定提交68678879d184a749d2d4c6d30dc76d13676e7910，Piper合成原件72条；[VTL](https://huggingface.co/datasets/mcamara/vtl-speech-landmarks)固定既有版本27条。发布方和来源不同，不等于独立真人或音素真值；Piper 6词训练/6词held，每词6个不同声线ID，VTL16/11词。参考 [Synth4Kws](https://arxiv.org/abs/2407.16840) 的多样性研究，本实验仅使用已经发布的合成原件。
 
 固定V304及相同音素长度额外预算，Piperheld错误111→97/216，完整0→3/36，但0/6词跨所有6声线完整；VTL held9→14/57。完整身份半额外预算混合恢复VTL9/57、Piper97/216，仍有普通词回归，无晋升。初次交替有周期抽样仅9/11 VTL、18/36 Piper身份，纠正后全部11+36，公共调度复算与2592额外槽逐项一致。五臂2160实际更新78720呈现、99新原件前向，详细失败/数据SHA见统一索引；原件、行级证据和权重私有。无目标训练或产品验收。
+
+### 真实完整音素监督契约与新短语反证（V311–V317）
+
+`posterior_residual.py` 按实际规范化logp校验形成后验特征，提供同片段循环位移和仅训练scaler。零初始化的75维native后验残差及同容量随机非线性/位移控制新增223项本地回归测试中的对应覆盖；三个训练臂确切同预算。参考 [phonetic posteriorgram templates](https://www.ll.mit.edu/r-d/publications/query-example-spoken-term-detection-using-phonetic-posteriorgram-templates)，本实验仅为冻结非因果编码器读出，不是端侧解码器。
+
+`pronunciation_contract.py` 修复先过滤不支持变体再判唯一性的潜在准入错误：完整字典去重音变体先聚合，再检查支持词表。757条原研究数据16条存在歧义（其中12只有一支持变体），8训练、8held；保留原主要指标并单独诊断。32训练槽严格隔离和等量假替换未带来可信声学收益。纠正合同后新取24原始纯合成完整短语/6尾词族/24此前未用声线ID，固定来源同前CC BY4.0。七冻结头168读出，V304 78/252，其余83–86/252，无任何短语四声线均完整；未进正式训练准入或产品验收。五实际训练臂2160更新78720呈现；24新教师前向及2旧控制。详细结果及原件身份归档，失败不删改。
