@@ -4,7 +4,7 @@
 
 ## 保留边界
 
-- [index.json](index.json) 按科学假设和结果把 V8–V142 合并为 45 条记录（135 个阶段编号），而不是创建 131 个目录。明确的版本覆盖不等于逐份原始实验重新验收。仅存档及尚未核对的组保留 `INVENTORY_ONLY` / `UNREVIEWED`，不能推知成功或失败。
+- [index.json](index.json) 按科学假设和结果把 V8–V146 合并为 49 条记录（139 个阶段编号），而不是创建 131 个目录。明确的版本覆盖不等于逐份原始实验重新验收。仅存档及尚未核对的组保留 `INVENTORY_ONLY` / `UNREVIEWED`，不能推知成功或失败。
 - `RESEARCH_BASELINE` 仅表示普通词研究比较基线；`RESEARCH_ONLY`、`DIAGNOSTIC` 不代表训练准入或模型晋升；`REJECTED` 保留明确负面结果，避免重复相同假设。所有历史声学样本均按已暴露开发证据处理。
 - 公共索引只放阶段、聚合观测数、结论、下一具体操作、公开源码入口及 SHA。原始声源、音频、逐条转写、目标/近音逐条数据、私有回执、缓存、权重、完整运行记录、私有资产定位和许可材料**不进入 Git**。权利待确定资产仍只保留既有私有证据。
 - 私有资产目录以不可变文件版本和 SHA-256 绑定，缺 SHA 时只能称已登记，不能声明字节已验证；文件名版本提示不是科学证据。原始 ZIP 无需复制到 Git；保留可复用脚本与试验、原始清单及恢复配方。历史归档不得删除或被新名称代替。
@@ -46,4 +46,23 @@ python3 -B research/english_kws_v7/evidence_index/qbye.py \
    
 仅允许已明确同源同内容的配对方向诊断，不是可运行的单条 KWS。所有例程接受特征，不读取原始音频或启动模型。对照层及音素目标标签必须来自显式私有 roster；源平衡不等于真实发音、独立数据或商业许可。
 
+### 配对关系知识蒸馏及其反证（V143–V146）
+
+`relational.py` 格式化跨渲染器、跨词汇的无自引用配对掩码、冻结序列长度的有向特征、显式停止梯度的 teacher Gram 损失。NumPy 为干净夹具 oracle；Torch 版实际用于普通 CTC 学生训练，显式执行 `python -B relational.py --self-test`（使用已安装的研究 Torch 环境）验证数值一致、padding 无梯度及教师 detach。主 CI 的现有 NumPy-only 环境运行同一模块 oracle 测试，不冒充完成 PyTorch 模型训练。
+
+从 V102+24 25181参数原权重出发，3 臂固定 680 TRAIN 和额外96现有普通配对、264步/臂、11648呈现/臂、1079808帧/臂。Teacher WavLM 前向88次、8次复用，相对预检48/48；同预算控制 vs 硬与教师 Gram，普通304条开发错误1217 vs 1221/1221，严格完整序列均0。无声学晋升。32历史目标近音仅用于冻结回读，非目标训练；教师关系迁移和梯度投影预先门槛均失败，及时停止。
+
+| checkpoint | SHA-256 (私有权重摘要，权重本体不公开) |
+|---|---|
+| Frozen V102+24 | `804c314959cbb4f772ecaf8bbf7df4b0af11893837c369a37c497b510776cd35` |
+| CTC control | `113791829c9631d3ea37599a633909372681800305e203ff835b6ac1e0fd4e22` |
+| Hard Gram | `937f27b616551b0bc5f8c86c00b0bce4456ab8378ae78401f8ea168a9bb8dc59` |
+| Teacher Gram | `9abc00186a8e549dabde5f4d17f5e610e31fd99cede8af556e547b25c3e5c706` |
+
+论文背景：[Relational Knowledge Distillation](https://openaccess.thecvf.com/content_CVPR_2019/html/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.html)、[CTC segment KD](https://www.isca-archive.org/interspeech_2019/ding19b_interspeech.html)。本研究独立适配有向音素对比，不等同论文模型或效果。 
+
+### 不允许悄然改写失败研究
+
+`history-pins.json` 固定早先已公开的 V8–V142 的45项记录/135阶段规范化 JSON 前缀哈希和完整 Git commit。默认 `verify.py index` 检查所有前缀。添加新阶段时，同时从确切上一公开 HEAD 取旧 index，使用 `verify.py append --previous <previous-index.json> --index index.json`。原前缀必须完全一致，开头不能移动、拒绝不可改成通过，历史公共链接不可删除；新证据纠正旧研究时追加新的、有来源绑定的 superseding 记录而非擦除历史。当前真实从37cc622ecea3eb2145d3adb4841bb461d6eb5dc2的45项到49项，只添加4项。 
+   
 今后新阶段在同一 `index.json` 追加或按原证据补全 metadata-only 项；公共树不创建每轮目录。私有清单补实际归档、版本、hash、运行收据，合格的代码复用或修复才随独立 PR 进入仓库。确保完整历史拒绝原因及原件不丢失；不凭索引的新名字重复已完成实验。
