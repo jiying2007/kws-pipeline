@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 93484,
-      "sha256": "cc7afb606b5ee95cd6fbcea01bb0da228194fbc9e61820581fdee03c093ac4be",
-      "git_blob_sha1": "465bcaf3194d41e7d6cde1a350eda28b45c23f63"
+      "bytes": 94129,
+      "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
+      "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55718,6 +55718,35 @@
         }
       ],
       "execution_authority": "Existing hosted test environment only. Tests with optional dependencies retain their skip guards. This change grants no device or publication authority."
+    },
+    {
+      "id": "english-kws-unified-evidence-index-20261224",
+      "date": "2026-12-24",
+      "base_commit": "244b41d9f4ff971d34217c76fa1f55089513e698",
+      "previous_manifest_sha256": "6578f80d7bf47c83cef81b6306260bcdfce29aaf17ab326bc302d54525a6bd71",
+      "workflow_source_changed": true,
+      "scope": "Add offline English KWS evidence-index guards and cached-feature QbyE contracts to existing CI environments.",
+      "rationale": "Register exact active CI source identity for PR #945 without modifying immutable historical workflow receipts or weakening checks.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93484,
+            "sha256": "cc7afb606b5ee95cd6fbcea01bb0da228194fbc9e61820581fdee03c093ac4be",
+            "git_blob_sha1": "465bcaf3194d41e7d6cde1a350eda28b45c23f63"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94129,
+            "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
+            "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
+          }
+        }
+      ],
+      "execution_authority": "Existing host test environment only. No device, training or product approval."
     }
   ],
   "current_added_active_workflows": [
