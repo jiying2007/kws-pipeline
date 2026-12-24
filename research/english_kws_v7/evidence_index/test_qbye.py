@@ -6,6 +6,7 @@ import unittest
 
 import numpy as np
 import qbye
+import contrast
 
 
 class QbyeTests(unittest.TestCase):
@@ -62,6 +63,70 @@ class QbyeTests(unittest.TestCase):
         self.m["features"][0]["sha256"] = hashlib.sha256(p.read_bytes()).hexdigest()
         with self.assertRaisesRegex(ValueError, "invalid feature array"):
             qbye.run(self.m, self.root)
+
+
+class ContrastTests(unittest.TestCase):
+    def test_pair_antisymmetry(self):
+        x = np.tile([1., 0.], (6, 1)); y = np.tile([0., 1.], (9, 1))
+        for method in ("mean", "aligned"):
+            a = contrast.paired_direction(x, y, "mid", method)
+            b = contrast.paired_direction(y, x, "mid", method)
+            np.testing.assert_allclose(a, -b, atol=1e-12)
+            np.testing.assert_allclose(np.linalg.norm(a), 1.)
+
+    def test_path_ends_and_monotonicity(self):
+        x = contrast.frameunit(np.tile([1., 0.], (3, 1)))
+        y = contrast.frameunit(np.tile([1., 0.], (5, 1)))
+        i, j = contrast.dtw_path(x, y)
+        self.assertEqual((i[0], j[0], i[-1], j[-1]), (0, 0, 2, 4))
+        self.assertTrue(np.all(np.diff(i) >= 0) and np.all(np.diff(j) >= 0))
+        self.assertTrue(np.all(np.diff(i)+np.diff(j) >= 1))
+
+    def test_equal_source_not_row_weight(self):
+        a = np.array([1., 0.]); b = np.array([0., 1.])
+        got = contrast.equal_source_direction([[a] * 10, [b]])
+        np.testing.assert_allclose(got, np.array([1., 1.]) / np.sqrt(2))
+
+    def test_midpoint_single_clip(self):
+        w, t = contrast.fit_midpoint([
+            [(np.array([2., 0.]), np.array([0., 0.]))],
+            [(np.array([3., 0.]), np.array([1., 0.]))]])
+        self.assertAlmostEqual(t, 1.5)
+        self.assertGreater(contrast.signed_margin(np.array([2., 5.]), w, t), 0)
+        self.assertLess(contrast.signed_margin(np.array([1., -4.]), w, t), 0)
+
+    def test_unidentifiable_abstain(self):
+        with self.assertRaisesRegex(ValueError, "unidentifiable"):
+            contrast.fit_midpoint([[(np.ones(2), np.ones(2))]])
+
+    def test_empty_and_nonfinite(self):
+        with self.assertRaises(ValueError):
+            contrast.frameunit(np.array([[np.nan, 1.]]))
+        with self.assertRaises(ValueError):
+            contrast.single_window(np.ones((1, 2)), "last", "plain")
+        with self.assertRaises(ValueError):
+            contrast.single_window(np.ones((4, 2)), "full", "local-minus-full")
+
+
+    def test_nuisance_projection(self):
+        w, rank = contrast.remove_nuisance([1., 2., 1.], [[0., 0., 1.], [0., 0., 2.]])
+        self.assertEqual(rank, 1)
+        np.testing.assert_allclose(w, np.array([1., 2., 0.])/np.sqrt(5), atol=1e-10)
+        with self.assertRaisesRegex(ValueError, "unidentifiable"):
+            contrast.remove_nuisance([0., 1.], [[0., 2.]])
+
+    def test_early_anchor(self):
+        x = np.array([[1., 0.], [1., 0.], [0., 1.], [0., 1.], [0., 1.], [0., 1.]])
+        np.testing.assert_allclose(contrast.early_anchor(x), np.array([-1., 1.])/np.sqrt(2), atol=1e-10)
+
+
+    def test_renderer_midpoint_equal_lexical_group(self):
+        w = np.array([1., 0.])
+        a = (np.array([3., 0.]), np.array([1., 0.]))
+        b = (np.array([7., 0.]), np.array([5., 0.]))
+        self.assertAlmostEqual(contrast.renderer_midpoint(w, [[a]*9, [b]]), 4.)
+        with self.assertRaises(ValueError):
+            contrast.renderer_midpoint(w, [])
 
 
 if __name__ == "__main__":
