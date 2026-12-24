@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    216
+    229
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -1679,6 +1679,175 @@
         "16 Pink男性训练行，对R/M与V/B各固定三种阈值（原始谱量、减整词活跃窗中位数、秩），仅训练类别均值中点，不调参。Pink44留出原始绝对41/44、减中位38/44；VTL10参考辅助时序原始7/10、减中位10/10双侧5/5，相比神经局部绝对3/10双侧0/5。VTL仅5对，且已知同词参考辅助定位，不能视为独立声学分类器或完整词真值。报告 d5fabe16a505ebd4b5332510e835ca90092f917df043f0257a27a84d099a50be。"
       ],
       "next_step": "保留物理归一化作为下一代辅助信号；首先补足初始V/B与词中R/M独立来源控制，再做冻结多音素序列实训。"
+    },
+    {
+      "id": "V217",
+      "versions": [
+        217
+      ],
+      "title": "初始V/B精确公开原始语料取得",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "官方固定分片页脚显示所需压缩列1572240184字节、全文件1572517059字节且无页索引，故不作局部字节冒充全文件验证。两份MIT原始父文件完整下载、SHA256核验725666759与846850300字节；提取32原始音频、8词汇家族及16声线对，所有发布IPA与期望完全匹配。页脚报告 4cbdba8812fea2864d353d6e4f3e754c55de8479afe5ee3c111ae7ea69517817，下载 a07dbe3e470ac318e5db8520c2dbe16d8d21c99c31f81507821862846a48c25e，提取 87ca5debfd4f39fce043740b02ca4f53a74dca1543b9844fa70e52c377fea6ba。"
+      ],
+      "next_step": "保持一个渲染器两配置、原始官方语音与弱事件标注边界。"
+    },
+    {
+      "id": "V218",
+      "versions": [
+        218
+      ],
+      "title": "初始辅音边缘覆盖和参考能量反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "32/32真实波形三25ms窗口完整，分标签/配置各8/8。固定全波形、活跃样本参考、仅分母减半，16对方向均13/16；分母减半相同局部样本分数约增3.0103dB，不是新声学能力。原非对称持有区间修剪导致V全部无有效窗口，整对0/16，不丢弃失败。报告 0fdeb3fd858e55cecc9075050bc395bfd55fea39ff266bb89d5c32632d2de23f。"
+      ],
+      "next_step": "分离覆盖及归一化，与闭塞/摩擦持有期和释放事件证据分别核验。"
+    },
+    {
+      "id": "V219",
+      "versions": [
+        219
+      ],
+      "title": "初始V/B固定持有区间与释放排除对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "依据发布方弱构音轨迹，固定对称5ms修剪v/frication与b(0)/closure持有区间，明确排除b(1)释放；10ms窗5ms步长活跃参考独立高频能量。32/32覆盖、16/16方向，中值差47.391dB；这是弱参考时序下合成物理分离，非真实独立标签或独立边界。报告 9449bdc8caa535197d2fdfd047177e48b1c7e116dad63e22335152b438d056de。"
+      ],
+      "next_step": "进一步做词汇家族留出、时长捷径和音频独立定位反证。"
+    },
+    {
+      "id": "V220",
+      "versions": [
+        220
+      ],
+      "title": "初始R/M精确公开原始语料取得",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "两个额外官方MIT父文件847179712和785088098字节完整SHA256核验，获32原始音频，8词汇家族16声线对，所有发布IPA全序列匹配。下载 de759ba915a67049c69cb1846788ac70afc1ef4de07245c991bc5f761e1d4c63、提取 5c1d4848143c2585158277c39da1a267540d6e10e078cd5a4e7157c120997d49。"
+      ],
+      "next_step": "初始两组共64条公开物理合成原始普通波形，保留真实源限制。"
+    },
+    {
+      "id": "V221",
+      "versions": [
+        221
+      ],
+      "title": "初始V/B独立词汇训练和留出编码",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "32次真实冻结WavLM前向1395帧；固定4男性家族8训练行，另外4家族男女配置16留出行，8共享训练家族女性单独。无新合成，无目标/近音/真人训练。报告 7978dda2752254da74dfc7cc3cc9b3165cab215b2ee55e30c519aebe397f3d55。"
+      ],
+      "next_step": "同渲染器留出，不称为独立渲染器。"
+    },
+    {
+      "id": "V222",
+      "versions": [
+        222
+      ],
+      "title": "初始R/M持有区间缺失及渲染器时长捷径",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "发布R无持有关键帧、M持有很短，固定修剪后0/16可用，保留失败。独立预设等宽20ms弱转换中点16/16方向；固定前元音位置仅4/16，且R名义手势到下一目标比M更短16/16。32实际冻结WavLM前向1117帧，固定四男性词汇家族8训练行和16独立家族留出。持有失败 fa31e7203c98742c382a02cb1fb6f1b6e55c9d7af8765051e20536a5f8419ccb，转换报告 19cf0abdf193609b2291595a2b4c768d7564e259265788e1b9e7a08156ef51f2，编码 a6cce326dd4d58e8b36922a8a1d73aba5e49ff51189b03f8bc19fe3ee61910d7。"
+      ],
+      "next_step": "物理方向可能包含时长与转换混杂，不可宣称独立识别。"
+    },
+    {
+      "id": "V223",
+      "versions": [
+        223
+      ],
+      "title": "音频独立的固定初始时间代理",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "不用标签定位的离线全波形相对能量阈值，初始活跃后40ms固定窗口在32留出行16对均支持，但R/M和V/B与弱参考中心差中值68.78/81.53ms。前中频上升代理R/M 0/8可用、V/B6/8可用且6支持。无因果端侧或独立边界证明。报告 9190a4bc4dfa774fd52d0d697006869fad8fd7ca3695bf0d4a7f4bc1f7c5705f。"
+      ],
+      "next_step": "用错开区间控制验证真正时间特异性，不以同源方向满分作为单次音素识别。"
+    },
+    {
+      "id": "V224",
+      "versions": [
+        224
+      ],
+      "title": "局部读出与渲染器时长竞争反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "两个真实岭回归拟合及六个固定训练阈值，WavLM局部在32留出绝对32/32、相对16/16；物理阈值R/M14/16、V/B16/16，然而仅发布手势时长阈值两组均16/16，整词长度竞争R/M15/16、V/B8/16。全局WavLM特征无法排除时长捷径。报告 782a77bcd21238866a206d52e2393296b578fa5820d643aa012f3d8f8d997eb7。"
+      ],
+      "next_step": "严格独立渲染器与时长受控局部证据优先，而非继续扩大同源配对。"
+    },
+    {
+      "id": "V225",
+      "versions": [
+        225
+      ],
+      "title": "初始物理软证据同预算完整CTC实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "同V165父、三臂各100真实更新，普通2400呈现111258帧、局部400呈现15300帧。控制普通CTC+孤立弱CTC，硬标签或物理训练对中点固定10dB sigmoid软标签（同损失权重）只用于16普通训练行。32初始留出相对全部16/16，严格全部0/32，错误111/110/116；旧128错误327/324/330，延伸256错误608/603/604、严格均22。旧Pink44相对5/6/3，VTL10相对均4/5完整均0。控制SHA256 ba4e63e569f97e6fef633724c438c0236492d623e59fccf82a5059ddc9d36c49；硬 61e6ea5be173856d0b3f5a00a8dc217ae4eb9b2ae47482ca3643d2001939655e；物理 776d8f8eb89f97042f3d5e062f7f5f7675def725b700c66ebe8d87b66cbf1e13，报告 570f1b851b20f75f2a7d3f8291d087b3b34162f45148f25be74ae4a70ecfab66。"
+      ],
+      "next_step": "物理软标签没有额外完整词收益，应停止同类局部损失增量。"
+    },
+    {
+      "id": "V226",
+      "versions": [
+        226
+      ],
+      "title": "独立定位代理的错位时间特异性反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "在固定初始活跃后40ms区间与相同长度偏移80/160ms比较：两个焦点组原16/16，+80ms仍16/16，+160ms13/16。R/M中值差12.96→20.91→1.32dB；V/B29.19→47.74→1.12dB。错位窗口不可声称真正负证据，显示跨时间位置源捷径。报告 d1b12556c2a7ac96f37e8dca7200f71629eeb19458ce91f5540111bc0b695e53。"
+      ],
+      "next_step": "不要把盲式窗口配对结果当已定位精确声学事件。"
+    },
+    {
+      "id": "V227",
+      "versions": [
+        227
+      ],
+      "title": "初始新普通词固定完整序列基线",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V165父及V213局部两冻结头在32初始留出真实64前向，完整皆0，编辑205→180，相对7/16→12/16（R/M1→4/8，V/B6→8/8）。报告 303c7478c47185c5f34e72fcfc3dc5dd5e3d4acbfe9c92cc7ddb41a5a2f200cb。"
+      ],
+      "next_step": "匹配训练局部相对改善不是严格完整词成功。"
+    },
+    {
+      "id": "V228",
+      "versions": [
+        228
+      ],
+      "title": "固定60ms原始片段的去整词时长对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "不生成新声音，原始波形弱事件中心固定切取60ms，48条同长度片段实际48次冻结前向144帧，两实际岭回归拟合。原全词局部两组32/32；固定片段绝对R/M16/16、V/B14/16，相对16/16仍。支持局部确有信息，但弱定位、同引擎局部时序及转接差异仍混杂。编码 c65e64fd6cf94120e2c571f9e0492afa00bd35e25de073d8122697d723b3726a，读出 36ff97d4b64c751c1c8f1e65295c1fe446427bdc58264052bd6167b0b655dcda。"
+      ],
+      "next_step": "不能据此确定跨引擎可靠或连续流检测；应解决整词其他音素。"
+    },
+    {
+      "id": "V229",
+      "versions": [
+        229
+      ],
+      "title": "完整开放序列及非焦点错误的固定读回",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "三实际V225头96真实前向，固定无目标词词典的open prefix beam32。32条完整序列greedy/beam严格均0；贪心111/110/116错误→beam124/121/132。三头各32/32参考精确质量低于最高竞争序列，参考仅2/32入beam；移除焦点符号反事实剩余84参考音素错误109/108/115，严格0/32。报告 46ecc49e0489f6f415d749ad3882dbd95ff7fc83332b68dc6bc93d67f0f0549a。"
+      ],
+      "next_step": "继续拓展完整多音素声学对齐证据，不能用焦点局部配对或闭集重排序宣称模型落地。"
     }
   ]
 }
