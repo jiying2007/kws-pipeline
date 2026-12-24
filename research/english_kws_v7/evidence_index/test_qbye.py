@@ -7,6 +7,7 @@ import unittest
 import numpy as np
 import qbye
 import contrast
+import relational
 
 
 class QbyeTests(unittest.TestCase):
@@ -127,6 +128,27 @@ class ContrastTests(unittest.TestCase):
         self.assertAlmostEqual(contrast.renderer_midpoint(w, [[a]*9, [b]]), 4.)
         with self.assertRaises(ValueError):
             contrast.renderer_midpoint(w, [])
+
+
+class RelationalTests(unittest.TestCase):
+    def test_cross_renderer_lexical_mask(self):
+        m=relational.gram_mask(["a","b","a","c"], ["x","y","z","x"])
+        self.assertTrue(m[0,1]);self.assertFalse(m[0,2]);self.assertFalse(m[0,3])
+        self.assertFalse(m[1,0]); self.assertTrue(m[2,3])
+        with self.assertRaises(ValueError):
+            relational.gram_mask(["a","a"],["x","y"])
+
+    def test_numpy_padding_invariant_and_pair_flip(self):
+        x=np.array([[[1.,0.],[0.,1.],[9.,9.]], [[0.,1.],[1.,1.],[8.,3.]]])
+        r=relational.numpy_directions(x,np.array([2,2]),np.array([[0,1]]))
+        x[:,2,:]=-123.
+        z=relational.numpy_directions(x,np.array([2,2]),np.array([[1,0]]))
+        np.testing.assert_allclose(r,-z,atol=1e-10)
+
+    def test_invalid_pair(self):
+        x=np.ones((2,2,3))
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            relational.numpy_directions(x,np.array([2,2]),np.array([[0,0]]))
 
 
 if __name__ == "__main__":

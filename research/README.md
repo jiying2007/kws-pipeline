@@ -13,7 +13,7 @@ policy controls the current technical-research workflow.
 
 ## Research navigation and retained checkpoints / 研究导航与历史检查点
 
-**2026-12-24 English dual-wake research retention / 英文双唤醒研究留存：** [consolidated evidence index and offline replay / 统一研究证据索引与离线复现](english_kws_v7/evidence_index/README.md) groups V8–V142, distinguishes existing archive metadata from reviewed outcomes, retains failed hypotheses and provides strict public index and private-byte/cached-feature verification. It does not alter admission, training, or device acceptance; no raw private artifact is published.
+**2026-12-24 English dual-wake research retention / 英文双唤醒研究留存：** [consolidated evidence index and offline replay / 统一研究证据索引与离线复现](english_kws_v7/evidence_index/README.md) groups V8–V146, distinguishes existing archive metadata from reviewed outcomes, retains failed hypotheses and provides strict public index and private-byte/cached-feature verification. It does not alter admission, training, or device acceptance; no raw private artifact is published.
 
 **2026-11-07 natural coverage / 自然语音覆盖：** [completed 64-new / 73-total observation report](../docs/KWS_NATURAL_COVERAGE_20261107.md) and [execution summary](natural-coverage-20261107/execution-summary.json) retain 192 new native results and a 2,022.897-second union of observed parent-PCM intervals. All 73 development windows remain uncertain under the frozen full-text rule; K1/K2 each have 73 masked unknowns, zero admitted weak targets and zero accepted natural negative seconds. The source verifier rejects missing partial-clone blobs without lazy fetching.
 
