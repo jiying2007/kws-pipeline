@@ -1,0 +1,14 @@
+{
+  "schema": "kws-public-research-history-v1",
+  "milestones": [
+    {
+      "source_commit": "37cc622ecea3eb2145d3adb4841bb461d6eb5dc2",
+      "record_count": 45,
+      "version_span": [
+        8,
+        142
+      ],
+      "prefix_sha256": "55114fc5819be14e7569fd1a62201c769595420a63f2d6ea40946f43748e88c9"
+    }
+  ]
+}
