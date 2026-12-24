@@ -69,6 +69,10 @@ jobs:
           python3 -I -S -B -OO tests/test_research_d1_evaluate.py
           python3 -B tools/research_runtime.py check-locks
           python3 -B tools/research_runtime.py training-lock --check training/requirements.lock
+          python3 -B research/english_kws_v7/evidence_index/verify.py index
+          python3 -B research/english_kws_v7/evidence_index/test_verify.py
+          python3 -B -O research/english_kws_v7/evidence_index/test_verify.py
+          python3 -B -OO research/english_kws_v7/evidence_index/test_verify.py
       - name: Install tracked-worktree integrity guard
         run: |
           set -euo pipefail
@@ -1144,6 +1148,9 @@ jobs:
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B tests/test_research_acoustic_augment.py
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -O tests/test_research_acoustic_augment.py
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -OO tests/test_research_acoustic_augment.py
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B research/english_kws_v7/evidence_index/test_qbye.py
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -O research/english_kws_v7/evidence_index/test_qbye.py
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -OO research/english_kws_v7/evidence_index/test_qbye.py
       - name: Verify tracked worktree after observed acoustic contracts
         run: '"$RUNNER_TEMP/check-tracked-worktree.sh" "Observed acoustic contracts"'
       - name: PCR02 and IFORD host tests
