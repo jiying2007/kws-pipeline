@@ -1,5 +1,7 @@
 from copy import deepcopy
 import hashlib
+import importlib.util
+import itertools
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,6 +12,9 @@ import contrast
 import relational
 import acoustic_units
 import lattice_ctc
+import lattice_diagnostics
+import batched_lattice
+import shared_units
 
 
 class QbyeTests(unittest.TestCase):
@@ -243,6 +248,89 @@ class SoftLatticeTests(unittest.TestCase):
         np.testing.assert_array_equal(hard,[1,2])
         np.testing.assert_allclose(w.sum(1),np.ones(2),atol=1e-6)
         self.assertEqual(ids.shape,(2,4))
+
+
+
+class LatticePosteriorTests(unittest.TestCase):
+    def test_rank_posterior_exact_enumeration(self):
+        p=np.array([[.2,.5,.3],[.3,.6,.1],[.4,.2,.4],[.2,.4,.4]])
+        ids=np.array([[1,2],[1,2]]);w=np.array([[.7,.3],[.4,.6]])
+        mass,z=lattice_diagnostics.rank_mass(np.log(p),ids,w)
+        want=np.zeros_like(w);tot=0.
+        for path in itertools.product(range(p.shape[1]),repeat=len(p)):
+            y=[v for i,v in enumerate(path) if v and (i==0 or v!=path[i-1])]
+            if len(y)!=len(ids):continue
+            support=[np.flatnonzero(ids[i]==v) for i,v in enumerate(y)]
+            if any(not len(x) for x in support):continue
+            slots=[int(x[0]) for x in support]
+            weight=np.prod([p[t,v] for t,v in enumerate(path)])*np.prod([w[j,k] for j,k in enumerate(slots)])
+            for j,k in enumerate(slots):want[j,k]+=weight
+            tot+=weight
+        np.testing.assert_allclose(mass,want/tot,atol=1e-12)
+        self.assertAlmostEqual(np.exp(-z),lattice_ctc.exhaustive_probability(p,ids,w))
+    def test_rank_prior_not_posterior(self):
+        p=np.array([[.02,.05,.90,.02,.01]])
+        mass,z=lattice_diagnostics.rank_mass(np.log(p),np.array([[1,2,3,4]]),np.array([[.4,.3,.2,.1]]))
+        self.assertAlmostEqual(mass[0,1],.27/.295)
+        self.assertGreater(mass[0,1],.9)
+    def test_rank_mass_impossible(self):
+        with self.assertRaisesRegex(ValueError,"no valid"):
+            lattice_diagnostics.rank_mass(np.log(np.array([[.5,.5],[.5,.5]])),np.array([[1],[1]]),np.ones((2,1)))
+
+
+@unittest.skipUnless(importlib.util.find_spec("torch"),"Torch optional; run in pinned local research environment")
+class BatchedLatticeTests(unittest.TestCase):
+    def test_mixed_lengths_scalar_hard_and_padding(self):
+        import torch
+        from torch.nn import functional as F
+        # Fixture uses exact integer lengths with poisoned ignored target padding.
+        B,T,C,J,S=4,9,5,4,2
+        logits=torch.randn(B,T,C,dtype=torch.float64,generator=torch.Generator().manual_seed(155001),requires_grad=True)
+        il=torch.tensor([3,9,6,7]);tl=torch.tensor([2,4,3,1])
+        a=torch.tensor([[[1,2],[1,2],[99,99],[99,99]],[[1,2],[2,3],[3,4],[1,4]],[[2,1],[2,1],[2,1],[99,99]],[[3,4],[99,99],[99,99],[99,99]]])
+        w=torch.rand(B,J,S,dtype=torch.float64,generator=torch.Generator().manual_seed(155002));w=w/w.sum(-1,keepdim=True)
+        w[torch.arange(J)[None,:]>=tl[:,None]]=float('nan');w.requires_grad_()
+        lp=logits.log_softmax(-1);v=batched_lattice.batch_lattice_nll(lp,a,w,il,tl)
+        single=torch.stack([lattice_ctc.torch_lattice_nll(lp[i,:il[i]],a[i,:tl[i]],w[i,:tl[i]]) for i in range(B)])
+        g=torch.autograd.grad(v.sum(),logits,retain_graph=True)[0];gs=torch.autograd.grad(single.sum(),logits,retain_graph=True)[0]
+        torch.testing.assert_close(v,single,atol=1e-10,rtol=0)
+        torch.testing.assert_close(g,gs,atol=1e-10,rtol=0)
+        self.assertTrue((g[torch.arange(T)[None,:]>=il[:,None]]==0).all())
+        self.assertIsNone(torch.autograd.grad(v.sum(),w,allow_unused=True)[0])
+        hard=a[:,:,:1].clone();hard[torch.arange(J)[None,:]>=tl[:,None]]=0
+        l=logits.detach().clone().requires_grad_();ll=l.log_softmax(-1)
+        h=batched_lattice.batch_lattice_nll(ll,hard,torch.ones_like(hard,dtype=ll.dtype),il,tl)
+        ref=F.ctc_loss(ll.transpose(0,1),torch.cat([hard[i,:tl[i],0] for i in range(B)]),il,tl,reduction='none')
+        hg=torch.autograd.grad(h.sum(),l,retain_graph=True)[0];rg=torch.autograd.grad(ref.sum(),l)[0]
+        torch.testing.assert_close(h,ref,atol=1e-10,rtol=0)
+        torch.testing.assert_close(hg,rg,atol=1e-10,rtol=0)
+    def test_infeasible_and_bad_lengths_fail_closed(self):
+        import torch
+        lp=torch.zeros(1,2,3).log_softmax(-1)
+        a=torch.tensor([[[1],[1]]]);w=torch.ones_like(a,dtype=lp.dtype)
+        with self.assertRaisesRegex(ValueError,"no valid"):
+            batched_lattice.batch_lattice_nll(lp,a,w,torch.tensor([2]),torch.tensor([2]))
+        with self.assertRaisesRegex(ValueError,"invalid lengths"):
+            batched_lattice.batch_lattice_nll(lp,a,w,torch.tensor([3]),torch.tensor([2]))
+
+
+
+class SharedUnitTests(unittest.TestCase):
+    def test_shared_sequence_source_exclusion(self):
+        a=np.array([[1.,0.],[1.,0.],[0.,1.]])
+        b=np.array([[0.,1.],[0.,1.],[1.,0.]])
+        features={k:{s:np.repeat(v,i+1,axis=0) for i,s in enumerate(('a','b','c'))} for k,v in [('x',a),('y',b)]}
+        lengths={k:{s:12 for s in features[k]} for k in features}
+        r=shared_units.shared_targets_and_retrieval(features,np.eye(2),lengths)
+        np.testing.assert_array_equal(r['targets']['x'],[1,2])
+        np.testing.assert_array_equal(r['targets']['y'],[2,1])
+        self.assertEqual(r['unique'],2)
+        self.assertEqual(r['feasible'],6)
+        self.assertTrue(all(v==dict(n=2,raw=2,canonical=2) for v in r['matches'].values()))
+    def test_incomplete_roster(self):
+        a=np.eye(2)
+        with self.assertRaisesRegex(ValueError,"incomplete"):
+            shared_units.shared_targets_and_retrieval({'x':{'a':a,'b':a,'c':a},'y':{'a':a,'b':a}},a,{'x':dict(a=3,b=3,c=3),'y':dict(a=3,b=3)})
 
 
 if __name__ == "__main__":

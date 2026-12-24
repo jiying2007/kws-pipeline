@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    154
+    159
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -18,7 +18,8 @@
     "https://github.com/jiying2007/kws-pipeline/pull/928",
     "https://github.com/jiying2007/kws-pipeline/pull/938",
     "https://github.com/jiying2007/kws-pipeline/pull/944",
-    "https://github.com/jiying2007/kws-data/pull/497"
+    "https://github.com/jiying2007/kws-data/pull/497",
+    "https://github.com/jiying2007/kws-pipeline/pull/948"
   ],
   "records": [
     {
@@ -858,6 +859,75 @@
         "实现每目标位置可选多个加权匿名单位的准确CTC路径递推；独立穷举、硬CTC重复标签和不可行路径、logit梯度对照通过。8个原TRAIN真实音频有限反向；硬值最大差3.052e-5，logit梯度最大差8.529e-5；0优化更新。"
       ],
       "next_step": "下一步以同预算软单位格训练做真实A/B；尚未证明声学收益。"
+    },
+    {
+      "id": "V155",
+      "versions": [
+        155
+      ],
+      "title": "稀疏加权备选标签格批处理及真实预训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "8条真实普通合成TRAIN批处理与标量值相同，logit梯度最大差1.192e-7，padding梯度为零；单次测量0.684秒对2.512秒，不作端侧性能结论。独立小规模穷举和硬CTC重复标签等价。",
+        "同V150冻结初始化、掩码、数据、恢复head及优化预算；60+232实际更新，12248呈现，1137388帧。普通开发错误1229/2088，配对119/152，完整0/304，对照1207、120、0，门槛未过。"
+      ],
+      "next_step": "关闭固定硬边界软rank损失分支，不重扫权重或温度。"
+    },
+    {
+      "id": "V156",
+      "versions": [
+        156
+      ],
+      "title": "路径后验排名与跨渲染器硬边界反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同一114普通TRAIN原始输入228次真实前向，1733位置。固定秩先验top1均值43.42%，初始/训练后条件路径rank1 42.05%/42.19%，训练后470位置rank2不低于rank1；离线同support均匀权重敏感性不是匹配训练对照。",
+        "38同文本三源硬run计数完全相同0/38，32/38差至少2，跨度中位3、最大8。保留跨源标签长度不一致作为独立失败机制候选。"
+      ],
+      "next_step": "仅比较全序列或同文本共享监督，不把备选路径边际似然解释成教师概率蒸馏。"
+    },
+    {
+      "id": "V157",
+      "versions": [
+        157
+      ],
+      "title": "V155冻结目标意图与原分类头读回",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "最终模型32历史目标近音意图诊断错误90/208，严格0/32，配对14/16。预训练恢复冻结phone head后普通2013/2088，严格0/304，配对17/152。"
+      ],
+      "next_step": "已暴露意图诊断不是唤醒事件、校准或目标准入。"
+    },
+    {
+      "id": "V158",
+      "versions": [
+        158
+      ],
+      "title": "同文本三源共享规范匿名序列预筛",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "114条原TRAIN、38文本，同一固定码本。每个query用其余两个渲染器构建每个文本的规范序列，同文本检索严格top1由78/114到86/114；各源20→20、28→35、30→31，无退步。114/114共享目标CTC可行，38/38独立序列；预登记通过。集中统一目标位置长度，不再调整rank。",
+        "可复用算法重放114目标和114检索结果完全一致。固定码本来自同一TRAIN，故这是传导型筛查而非独立验收。"
+      ],
+      "next_step": "仅准入一个相同预算共享硬单元候选，独立词汇DEV评价保持原门槛。"
+    },
+    {
+      "id": "V159",
+      "versions": [
+        159
+      ],
+      "title": "共享规范序列CTC预训练及冻结复验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "60+232实际更新，12248呈现、1137388帧；相同V150预算和phone head复位，25,181参数。普通开发错误1222/2088，配对114/152，完整0/304；预登记门槛未通过。",
+        "历史目标近音诊断错误87/208、严格1/32、配对12/16；预phase恢复phone head普通错误2028/2088，严格0/304。不作产品结论。"
+      ],
+      "next_step": "若门槛失败保留基线，研究下一条完整源独立声学监督路径；若通过也仅研究候选，不能晋升唤醒模型。"
     }
   ]
 }
