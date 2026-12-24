@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    258
+    263
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -2280,6 +2280,93 @@
         "ONNX Runtime1.23.2 CPU初始化实际NotImplemented ConvInteger(10)，0 smoke/0真实音频前向，非声学失败、不猜测填充结果。报告 5107d2623d9424591c1a29f425759766516f53e24491a2952635b7aa9c7a9ba8。"
       ],
       "next_step": "优先官方FP32权重/受支持算子路径，审查checkpoint加载、严格固定前端/原生token；只有真正验证普通词后才可作独立观察器，不采用未验证转换。"
+    },
+    {
+      "id": "V259",
+      "versions": [
+        259
+      ],
+      "title": "独立Whistle官方FP32权重严格载入与原生词典",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "官方Apache-2.0 Whistle-small revision83add32935aeefac3a5fed910283e975fe946116，360194567B官方FP32 checkpoint已实际下载并SHA核验cc9f3afad4d6ce75dfadcda2b14fd884d72485fbaa1b30c85daeb4fb476b757d。原安全weights_only拒绝历史typing.OrderedDict标识，仅映射到Python标准容器别名后继续weights_only，未执行pickle任意构造；从官方训练commit审查恢复Conformer类，488状态项严格载入，89997323参数，零特征shape[1,20,75]有限。报告 c23c953591dcc7cc37da84209ef69db589f7844e2ed279ae943cf46666f0080f。",
+        "静态解析固定官方词典（不执行序列化类）796768词条、75原生类，292选择词中258有候选字面键，严格en_标识单列；英语G2P原生字典存在音素缺失和约定差，不能作为独立声学真值。词典报告 f44d3652baa37834b6bff5e4ae83d7e90d9abe5f6bc3cf017256346122e963c2。"
+      ],
+      "next_step": "固定原始PCM16前端并执行普通音频，不能将安全严格加载视为声学识别。"
+    },
+    {
+      "id": "V260",
+      "versions": [
+        260
+      ],
+      "title": "原始PCM幅值与Kaldi式前端真实对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定8原普通文本×三渲染器同24 PCM原件，三预设前端共72真实FP32前向，主要PCM16/归一化负对照/PCM16固定dither1敏感性，无目标训练或留出选择。",
+        "pcm canonical错误67/186严格1/24，原生英语词典可匹配18、严格3，原生与canonical不一致12。",
+        "normalized canonical错误185/186严格0/24，原生英语词典可匹配18、严格0，原生与canonical不一致12。",
+        "pcm_dither1 canonical错误63/186严格2/24，原生英语词典可匹配18、严格3，原生与canonical不一致12。",
+        "固定主要PCM16 deterministic dither0，公开Kaldi式前端重构3条原音频特征逐元素相同；Kaldi官方随机dither并未声称逐数值复现。报告 55ec9c482daaca2a3bdef14d2a66598b615da90f3b145f7e617057907ac539e2。"
+      ],
+      "next_step": "用固定主前端处理完整旧开发跨源面板；不得在留出择前端。"
+    },
+    {
+      "id": "V261",
+      "versions": [
+        261
+      ],
+      "title": "官方独立Whistle开放音素真实前向与全分母回读",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "官方独立教师实际502原始普通/历史意图诊断音频前向，10453输出40ms级帧；固定PCM16原生75类，开放贪心和beam32，目标诊断不训练。",
+        "physical 346/400错误、严格0/86、beam错误345严格0；native eligible53严格0不一致16；配对NA/NA；参考低于beam输出86。",
+        "v139_ordinary 398/1024错误、严格14/128、beam错误389严格14；native eligible86严格12不一致50；配对59/64；参考低于beam输出114。",
+        "v139_target 107/272错误、严格3/32、beam错误106严格3；native eligible8严格1不一致3；配对15/16；参考低于beam输出29。",
+        "v171_ordinary 647/1992错误、严格26/256、beam错误632严格26；native eligible140严格41不一致96；配对123/128；参考低于beam输出230。",
+        "报告 b6f6418b0e9fc3098bf97f62856143c852786687f730040b65f57984ac1ca2e4。"
+      ],
+      "next_step": "严格原生约定和普通完整识别尚未准入；单独有限token约定反事实，不降低门禁。"
+    },
+    {
+      "id": "V262",
+      "versions": [
+        262
+      ],
+      "title": "原生token惯例显式有限格反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "仅既存502缓存，固定明确EY/AY/OW/AH/ER原生token惯例有限候选集；关键R/M/V/B/S/Z始终不变，全部不同序列均匀质量；未提供目标列表作开放解码，未拟合。canonical严格结果保留。",
+        "physical canonical/variant greedy严格0/0，beam严格0/0于86，variant greedy/beam错误333/331；配对NA/NA。",
+        "v139_ordinary canonical/variant greedy严格14/17，beam严格14/17于128，variant greedy/beam错误357/348；配对59/64。",
+        "v139_target canonical/variant greedy严格3/3，beam严格3/3于32，variant greedy/beam错误104/104；配对15/16。",
+        "v171_ordinary canonical/variant greedy严格26/42，beam严格26/44于256，variant greedy/beam错误538/520；配对123/128。",
+        "报告 04db921891fdfcdd710748b9c83039922d3bf53b35cb2ddbb1653ed4050d42a9。"
+      ],
+      "next_step": "不得将宽松惯例用于晋升，进一步分离焦点身份与完整词正确。"
+    },
+    {
+      "id": "V263",
+      "versions": [
+        263
+      ],
+      "title": "独立观察器物理对立与开放焦点身份界限",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "86原物理合成普通缓存，43相同源/声线的R/M、V/B最小对立；精确参考-替换序列质量与全部最优编辑对齐焦点强制/可能正确界限，无新前向、无参考边界。",
+        "pink 相对13/38对，绝对贪心焦点强制19/76、可能21；beam强制19、可能21。",
+        "vtl 相对3/5对，绝对贪心焦点强制6/10、可能6；beam强制6、可能6。",
+        "pink/rm 相对12/18，绝对beam焦点强制12/36。",
+        "pink/vb 相对1/20，绝对beam焦点强制7/40。",
+        "vtl/rm 相对0/1，绝对beam焦点强制0/2。",
+        "vtl/vb 相对3/4，绝对beam焦点强制6/8。",
+        "报告 f89350bb6ce8853fb62cbae7e9f9acc56d03958b3ac7a2d376714a9eac6e38ff。"
+      ],
+      "next_step": "相对区分、绝对焦点、完整词分别约束，未经独立音素准入禁止目标训练。"
     }
   ]
 }
