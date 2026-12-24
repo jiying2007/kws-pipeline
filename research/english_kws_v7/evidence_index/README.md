@@ -314,3 +314,9 @@ V297 在49训练配对统计源均值和全局尺度，18固定新配对留出�
 `context_budget.py` 提供不访问音频/留出集合的确定性标签选样：双/三音素边界上下文、训练计数的递减收益、精确长度预算、粗词族去重与失败关闭；另外提供固定双渲染器词级误差差异回读。参考 [optimal selection of limited vocabulary speech corpora](https://people.ece.uw.edu/bilmes/p/mypubs/lin2011-speech-corpus-creation.pdf) 和 [phonetic context corpus design](https://www.isca-archive.org/interspeech_2015/nose15_interspeech.html)。本研究使用合成原件而非论文真实音频。
 
 固定新12词双源留出、两个互斥普通11词训练池，哈希与递减上下文覆盖；633同名义female同长度配对位置，432更新/13152呈现/臂。新留出双源错误：冻结33、重复旧配对26、哈希29、覆盖29、合并27（132参考音素），双源均完整1/2/3/3/3于12；新词选择的全局覆盖较高并未增加新held上下文重叠。旧配对36条错误72/70/61/64/61于198。合并结果需严格标明新held已暴露。1728实际更新、52608呈现、68新官方Whistle前向。无真实产品/目标训练晋升。发音弱标签和同名义声线仍受限；不继续无依据增加贪心复杂度。
+
+### 独立发布方新声源与完整身份覆盖检查（V305–V310）
+
+`source_partition.py` 提供弱标签训练/留出分区的SHA、词汇、粗词族、标签和发布声线ID互斥检查；对两个来源按独立长度游标轮转，显式要求全部指定身份获得曝光，避免同一周期抽样漏训练。实际数据为 [OpenVoiceOS not-wake-words-soundalikes-en](https://huggingface.co/datasets/OpenVoiceOS/not-wake-words-soundalikes-en) CC BY 4.0、固定提交68678879d184a749d2d4c6d30dc76d13676e7910，Piper合成原件72条；[VTL](https://huggingface.co/datasets/mcamara/vtl-speech-landmarks)固定既有版本27条。发布方和来源不同，不等于独立真人或音素真值；Piper 6词训练/6词held，每词6个不同声线ID，VTL16/11词。参考 [Synth4Kws](https://arxiv.org/abs/2407.16840) 的多样性研究，本实验仅使用已经发布的合成原件。
+
+固定V304及相同音素长度额外预算，Piperheld错误111→97/216，完整0→3/36，但0/6词跨所有6声线完整；VTL held9→14/57。完整身份半额外预算混合恢复VTL9/57、Piper97/216，仍有普通词回归，无晋升。初次交替有周期抽样仅9/11 VTL、18/36 Piper身份，纠正后全部11+36，公共调度复算与2592额外槽逐项一致。五臂2160实际更新78720呈现、99新原件前向，详细失败/数据SHA见统一索引；原件、行级证据和权重私有。无目标训练或产品验收。
