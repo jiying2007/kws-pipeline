@@ -326,3 +326,9 @@ V297 在49训练配对统计源均值和全局尺度，18固定新配对留出�
 `posterior_residual.py` 按实际规范化logp校验形成后验特征，提供同片段循环位移和仅训练scaler。零初始化的75维native后验残差及同容量随机非线性/位移控制新增223项本地回归测试中的对应覆盖；三个训练臂确切同预算。参考 [phonetic posteriorgram templates](https://www.ll.mit.edu/r-d/publications/query-example-spoken-term-detection-using-phonetic-posteriorgram-templates)，本实验仅为冻结非因果编码器读出，不是端侧解码器。
 
 `pronunciation_contract.py` 修复先过滤不支持变体再判唯一性的潜在准入错误：完整字典去重音变体先聚合，再检查支持词表。757条原研究数据16条存在歧义（其中12只有一支持变体），8训练、8held；保留原主要指标并单独诊断。32训练槽严格隔离和等量假替换未带来可信声学收益。纠正合同后新取24原始纯合成完整短语/6尾词族/24此前未用声线ID，固定来源同前CC BY4.0。七冻结头168读出，V304 78/252，其余83–86/252，无任何短语四声线均完整；未进正式训练准入或产品验收。五实际训练臂2160更新78720呈现；24新教师前向及2旧控制。详细结果及原件身份归档，失败不删改。
+
+### 完整39音素研究代际及有限发音路径监督（V318–V321）
+
+原28音素词表不覆盖11个标准CMU音素。新研究分支扩展39音素/40输出（旧索引不变），`phrase_lattice.py` 完整变体先聚合、全路径支持检查、显式cap16及固定参考诊断；`full_phone_ctc.py` 零权重低bias新增输出、旧logit等价，有限可达发音CTC均匀先验边缘化与固定第一路径对照。仅研究读出，非端侧模型或39类已验收。参考 [Synth4Kws](https://arxiv.org/abs/2407.16840)；本实验使用已发布合成原件，不调用生成器。
+
+新增独立来源 [crawlshark/speech-to-command](https://huggingface.co/datasets/crawlshark/speech-to-command) CC BY-SA4.0 固定c0f48b6a69c8005628567f6c94cde6c38c0e9abd，两原始parquet完整哈希，900原始行中旧唯一+旧词表0，39音素唯一190、有限路径810。另有既有固定OVOS CC BY 4.0、VTL MIT新原件。Kokoro72、OVOS72、VTL11；96训练59held。155真实教师前向，6旧bit-exact控制，三臂1296更新47232呈现。新Kokoro min错误360→206/1008，OVOS56→26/141、完整0→2/18；新音素101次参考旧0→48匹配，2新音素未训练，整词/整句仍未达门槛。发音候选为事前完整字典有限集合，不保证真人真值；旧指标保留，未训练目标，未产品验收。

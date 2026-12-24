@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    317
+    321
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -3329,6 +3329,70 @@
         "V304 78/252，V310 85/252，native/random83/252，quarantine84/252，0/6 across四新声线完整。未达到泛化门槛，反证继续在旧小量域训练的晋升假设。V311–317总2160更新78720呈现、24新原件前向+2旧控制与168读出。报告 f2c66f35f6b5cd1841714b4711dc107a61168c998a2af420e16f8a3a8c3c2f57。"
       ],
       "next_step": "保留V304等基线，停止后验残差与重复小域续训，采用严格字典合同时先验证更宽广普通短语真实合成监督；目标训练/产品仍未准入。"
+    },
+    {
+      "id": "V318",
+      "versions": [
+        318
+      ],
+      "title": "从28音素瓶颈升级39音素完整短语准入及原件",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "原28音素词表缺11标准CMU音素，完整短语准入被结构性限制。扩展39音素（40含blank），保留原28索引。固定独立发布方 crawlshark/speech-to-command CC BY-SA4.0 版本 c0f48b6a69c8005628567f6c94cde6c38c0e9abd，实际两完整Parquet原件35139451与4949158字节SHA逐发布LFS核验，从原始音频列提取，不使用viewer转换。",
+        "900原行：旧严格唯一+旧支持词表0；完整39词表+完整去重音字典变体唯一190；预先限定16路径的完整短语候选810，90条超cap隔离；publisher train/test不同模板和发布voice配置。72 Kokoro原件，36训练/36held各9完整短语；包含多发音时不过滤不支持音素以制造唯一。",
+        "同发布OVOS Piper新增72原件，54训练18词族/18held6词族，96先前声线ID均排除、72新ID互不重；VTL新增11原件（6训练5held）；OY/ZH因所有合格候选均同族不得使用held同族训练，保留held诊断。155总原件，96train/59held。完整39中此次新监督实际新增9音素，OY/ZH不具备新增训练监督。Kokoro 20de4929fab2fcca1e4764e40566dd679a6fc773ae4028f68de70c5c0cefab78；Piper d8bb88ab024bbe3862e8fcd0e6c70eb265651625009976e0cbe2a65f57ab2f85；VTL bff42136706a0ae270ff4acff477588e442c919eb216d512ac646741932bb0f0。"
+      ],
+      "next_step": "固定全发音有限路径，不覆盖历史验收参考。"
+    },
+    {
+      "id": "V319",
+      "versions": [
+        319
+      ],
+      "title": "三类合成原件新全音素教师编码",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "155新单条实际Whistle官方前向、6429帧，6旧控制L8/L14/native逐元素一致max0；全部155缓存SHA核验。"
+      ],
+      "next_step": "延伸旧头固定旧索引及logit，比较完整词典路径CTC与同预算单路径。"
+    },
+    {
+      "id": "V320",
+      "versions": [
+        320
+      ],
+      "title": "完整39音素扩展与真实三臂发音边缘化实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V304基线扩展至41000参数，40输出旧29索引保持，新增权重0/bias-12，旧logit逐元素相同、所有旧held初始贪心0变化；研究teacher非因果。432步15744呈现/臂；旧源控制无新增音素标签，单路径/完整发音边缘化相同训练样本、406670帧、长度归一化和优化预算，旧对照帧368390。合法路径全部可达，96train零隔离。均匀先验CTC对完整不同目标序列取logsumexp，主要旧参考固定不改；新路径集合固定，min错误分母使用固定canonical音素数，不事后挑分母。",
+        "initial 更新0 呈现0 帧0 路径0；Kokoro canonical/min错误395/384于固定1008完整0/36；OVOS 66/63于141完整0/18；VTL 23/23于30完整0/5；旧普通202/824，扩展369/1568，旧物理104/352严格26/86，历史目标完整16/32。权重SHA initial。",
+        "old_control 更新432 呈现15744 帧368390 路径15744；Kokoro canonical/min错误376/360于固定1008完整0/36；OVOS 61/56于141完整0/18；VTL 22/22于30完整0/5；旧普通237/824，扩展396/1568，旧物理101/352严格29/86，历史目标完整18/32。权重SHA 0d8479de1a356e4cc3327e414a00e40dafa51f9644cc19e2617047e21e8afc97。",
+        "single 更新432 呈现15744 帧406670 路径15744；Kokoro canonical/min错误223/217于固定1008完整0/36；OVOS 32/30于141完整0/18；VTL 19/19于30完整0/5；旧普通190/824，扩展336/1568，旧物理109/352严格25/86，历史目标完整17/32。权重SHA cd60073eda62842fe2f4554eaaeb650ee04923ab2d36141d901be0208ae719fb。",
+        "lattice 更新432 呈现15744 帧406670 路径18696；Kokoro canonical/min错误229/206于固定1008完整0/36；OVOS 35/26于141完整2/18；VTL 20/20于30完整0/5；旧普通187/824，扩展337/1568，旧物理110/352严格23/86，历史目标完整17/32。权重SHA 33f0118d4afa069cb8fa908cfaacd89f23391884856dbe0fa04c44c06e4379c7。",
+        "完整发音边缘化相对旧源对照Kokoro min360→206/1008，OVOS56→26/141，完整0→2/18，旧普通/扩展改善；Kokoro完整仍0/36，旧物理和旧Piper存在退化，历史目标完整17/32。单路径Kokoro217、OVOS30，边缘化仅局部优于单路径，保留研发候选不晋升。三臂1296实际更新47232呈现。报告 4c7f654775f8cc2095b4a1d63cef01f36928e814a9905171323c68ee480f884a。"
+      ],
+      "next_step": "分解新增音素错误，不能把全输出词表等同已训练支持。"
+    },
+    {
+      "id": "V321",
+      "versions": [
+        321
+      ],
+      "title": "完整音素输出新增类别实际错误分解",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "59新held固定canonical参考，确定性最小编辑路径（相等时对角、删除、插入），分解旧/新增音素。该对齐为描述性，不等同可听音素真值。",
+        "initial {\"old\":{\"match\":814,\"del\":71,\"sub\":193},\"added\":{\"sub\":90,\"del\":11},\"inserted\":{\"ins\":119}}；added match {\"AA\":0,\"AW\":0,\"CH\":0,\"DH\":0,\"JH\":0,\"NG\":0,\"OY\":0,\"TH\":0,\"UH\":0,\"W\":0,\"ZH\":0}。",
+        "old_control {\"old\":{\"match\":845,\"del\":54,\"sub\":179},\"inserted\":{\"ins\":125},\"added\":{\"sub\":89,\"del\":12}}；added match {\"AA\":0,\"AW\":0,\"CH\":0,\"DH\":0,\"JH\":0,\"NG\":0,\"OY\":0,\"TH\":0,\"UH\":0,\"W\":0,\"ZH\":0}。",
+        "single {\"old\":{\"match\":945,\"del\":49,\"sub\":84},\"inserted\":{\"ins\":90},\"added\":{\"match\":50,\"sub\":44,\"del\":7}}；added match {\"AA\":6,\"AW\":5,\"CH\":0,\"DH\":9,\"JH\":0,\"NG\":0,\"OY\":0,\"TH\":7,\"UH\":0,\"W\":23,\"ZH\":0}。",
+        "lattice {\"old\":{\"match\":928,\"del\":49,\"sub\":101},\"inserted\":{\"ins\":81},\"added\":{\"match\":48,\"sub\":45,\"del\":8}}；added match {\"AA\":4,\"AW\":6,\"CH\":0,\"DH\":12,\"JH\":0,\"NG\":0,\"OY\":0,\"TH\":7,\"UH\":0,\"W\":19,\"ZH\":0}。",
+        "新音素101次参考出现，旧源0匹配，单路径50匹配、边缘化48匹配；此次实际新增训练9类中仅5类在固定新held匹配，OY/ZH未训练。完整39词表只是输出契约，非39类声学准入。报告 5a0839407c7c7ed8b4515101fca6dfe76414778e93949d56b8d15f3b6fdd6e4e。"
+      ],
+      "next_step": "保持另一条小模型主线；后续独立词/声线加宽新音素监督和训练容量，并严格全序列验证，不通过局部指标冒充模型落地。"
     }
   ]
 }
