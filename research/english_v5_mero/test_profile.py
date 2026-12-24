@@ -926,8 +926,9 @@ class SingleEnglishTarget(unittest.TestCase):
 
     def test_english_v5_workflow_is_exactly_registered(self):
         manifest=json.loads((ROOT/"research/consolidation/source-retention-2026-10-07.json").read_bytes())
-        workflow="research/consolidation/archive/workflows/20261217/english-v5-mero-contract.yml.txt"
-        identities=[row for row in manifest["workflow_consolidation"]["archived_workflows"]
+        workflow=".github/workflows/english-v5-mero-contract.yml"
+        self.assertEqual(manifest["allowed_new_active_workflows"].count(workflow),1)
+        identities=[row for row in manifest["current_added_active_workflows"]
                     if row["path"]==workflow]
         self.assertEqual(len(identities),1)
         record=identities[0]

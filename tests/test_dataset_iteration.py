@@ -1295,7 +1295,7 @@ def main() -> int:
     assert "configs/shipping.xiaowo.json" not in workflow
     assert "commercial/" not in workflow
     assert "shipping-approve" not in workflow
-    registry_workflow = (ROOT / "research/consolidation/archive/workflows/20261217/model-registry-contract.yml.txt").read_text(
+    registry_workflow = (ROOT / ".github/workflows/model-registry-contract.yml").read_text(
         encoding="utf-8"
     )
     active_registry = registry_workflow.split(

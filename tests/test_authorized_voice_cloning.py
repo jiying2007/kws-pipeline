@@ -89,13 +89,13 @@ class AuthorizedCloningTests(unittest.TestCase):
     def loaded(self) -> dict:
         return clone.load_campaign(self.plan)
 
-    def test_archived_workflow_is_exactly_retained(self) -> None:
+    def test_new_active_workflow_is_exactly_retained(self) -> None:
         manifest = json.loads((ROOT / "research/consolidation/source-retention-2026-10-07.json")
                               .read_text(encoding="utf-8"))
-        workflow = ROOT / "research/consolidation/archive/workflows/20261217/authorized-voice-clone-contracts.yml.txt"
-        path = workflow.relative_to(ROOT).as_posix()
-        records = [r for r in manifest["workflow_consolidation"]["archived_workflows"]
-                   if r["path"] == path]
+        workflow = ROOT / ".github/workflows/authorized-voice-clone-contracts.yml"
+        path = str(workflow.relative_to(ROOT))
+        self.assertIn(path, manifest["allowed_new_active_workflows"])
+        records = [r for r in manifest["current_added_active_workflows"] if r["path"] == path]
         self.assertEqual(len(records), 1)
         raw = workflow.read_bytes()
         row = records[0]

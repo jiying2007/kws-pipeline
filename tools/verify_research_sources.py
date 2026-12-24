@@ -419,50 +419,14 @@ def verify(root, manifest):
             raise ValueError('projection lacks original-path provenance')
         if original != ARM and (root / original).exists():
             raise ValueError('historical workflow is active: ' + original)
-    consolidation = manifest.get('workflow_consolidation')
-    if consolidation is not None:
-        if consolidation.get('schema') != 'workflow-consolidation-v1':
-            raise ValueError('unsupported workflow consolidation schema')
-        active_rows = consolidation.get('active_workflows')
-        archived_rows = consolidation.get('archived_workflows')
-        if not isinstance(active_rows, list) or not active_rows:
-            raise ValueError('consolidation requires active workflow rows')
-        if not isinstance(archived_rows, list) or not archived_rows:
-            raise ValueError('consolidation requires archived workflow rows')
-        active_paths = set()
-        for row in active_rows:
-            name = relative(row.get('path', ''))
-            if not name.startswith('.github/workflows/'):
-                raise ValueError('consolidated active workflow outside workflows directory')
-            if name in active_paths:
-                raise ValueError('duplicate consolidated active workflow')
-            check_file(root, row)
-            active_paths.add(name)
-        archived_paths = set()
-        for row in archived_rows:
-            name = relative(row.get('path', ''))
-            if not name.startswith('research/consolidation/archive/workflows/20261217/'):
-                raise ValueError('archived workflow outside consolidation archive')
-            if name in archived_paths:
-                raise ValueError('duplicate archived workflow')
-            check_file(root, row)
-            archived_paths.add(name)
-        actual = {p.relative_to(root).as_posix() for p in (root / '.github/workflows').glob('*') if p.is_file()}
-        if actual != active_paths:
-            raise ValueError('active workflow inventory changed')
-        if active_paths.intersection(archived_paths):
-            raise ValueError('workflow is both active and archived')
-
-    baseline = (consolidation['active_workflows'] if consolidation is not None
-                else manifest.get('baseline_active_workflows', []))
+    baseline = manifest.get('baseline_active_workflows', [])
     paths = set()
     for row in baseline:
         if not row['path'].startswith('.github/workflows/') or row['path'] in paths:
             raise ValueError('invalid baseline workflow inventory')
         check_file(root, row)
         paths.add(row['path'])
-    additions = ([] if consolidation is not None
-                 else manifest.get('allowed_new_active_workflows'))
+    additions = manifest.get('allowed_new_active_workflows')
     approved = ['.github/workflows/research-source-consolidation.yml',
                 '.github/workflows/qwen12-native-admission-v1.yml',
                 '.github/workflows/k1-punctuation6-asr18-v1.yml',
@@ -493,20 +457,17 @@ def verify(root, manifest):
     approved_with_v6_b28_delivery = approved_with_v6_delivery + [ENGLISH_V6_B28_DELIVERY_CONTRACT_WORKFLOW]
     approved_with_v7_admission = approved_with_v6_b28_delivery + [ENGLISH_V7_ADMISSION_WORKFLOW]
     approved_with_powsm_controls = approved_with_v7_admission + [POWSM_CONTROLS_PREPARATION_WORKFLOW]
-    if not (consolidation is not None and additions == []):
-        if additions not in (approved, approved_with_clone, approved_with_public_zh64,
-                             approved_with_embedding_assets, approved_with_backbone_parity,
-                             approved_with_mel_specialization, approved_with_stream_integration,
-                             approved_with_stream_performance, approved_with_calibrated_threshold,
-                             approved_with_v5_mono, approved_with_v6_delivery,
-                             approved_with_v6_b28_delivery, approved_with_v7_admission,
-                             approved_with_powsm_controls):
-            raise ValueError('unexpected active workflow addition')
+    if additions not in (approved, approved_with_clone, approved_with_public_zh64,
+                         approved_with_embedding_assets, approved_with_backbone_parity,
+                         approved_with_mel_specialization, approved_with_stream_integration,
+                         approved_with_stream_performance, approved_with_calibrated_threshold,
+                         approved_with_v5_mono, approved_with_v6_delivery, approved_with_v6_b28_delivery,
+                         approved_with_v7_admission, approved_with_powsm_controls):
+        raise ValueError('unexpected active workflow addition')
     # The original 54-workflow baseline and the separately allowed additions
     # both bind CURRENT bytes. Historical maintenance receipts are evidence,
     # not the source of the current identity and not an existence-only escape.
-    current_additions = ([] if consolidation is not None
-                         else manifest.get('current_added_active_workflows'))
+    current_additions = manifest.get('current_added_active_workflows')
     if not isinstance(current_additions, list) or len(current_additions) != len(additions):
         raise ValueError('missing or duplicate current added workflow identity')
     current_paths = []
@@ -517,9 +478,8 @@ def verify(root, manifest):
         current_paths.append(row['path'])
     if sorted(current_paths) != sorted(additions) or paths.intersection(current_paths):
         raise ValueError('current added workflow identities do not match allowance')
-    actual = {p.relative_to(root).as_posix() for p in (root / '.github/workflows').glob('*') if p.is_file()}
-    expected = active_paths if consolidation is not None else paths | set(additions)
-    if actual != expected:
+    actual = {str(p.relative_to(root)) for p in (root / '.github/workflows').glob('*') if p.is_file()}
+    if actual != paths | set(additions):
         raise ValueError('active workflow inventory changed')
     for row in manifest.get('pointer_only', []):
         if row.get('path') is not None or row.get('kind') != 'source-pointer-only':

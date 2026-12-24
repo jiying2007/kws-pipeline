@@ -11,7 +11,7 @@ on:
       - "training/setup_core_runtime.sh"
       - ".github/actions/setup-research-python/action.yml"
       - "tests/test_research_runtime.py"
-      - ".github/workflows/kw1-preset-supplement-20261014-v1.yml" # workflow-path-filter: allow-missing (retired in workflow consolidation)
+      - ".github/workflows/kw1-preset-supplement-20261014-v1.yml"
       - "research/alimeeting-continuous-intake-v1/float-c-parity-observation-v1/compare.py"
       - "research/alimeeting-continuous-intake-v1/float-c-parity-observation-v1/independent-float-parity-audit.json"
       - "research/alimeeting-continuous-intake-v1/float-c-parity-observation-v1/publication-manifest.json"
@@ -111,7 +111,7 @@ on:
       - "tests/test_product_development_experiment.py"
       - "training/compare_product_development_pair.py"
       - "training/compare_product_objective_pair.py"
-      - ".github/workflows/product-development-paired-experiment.yml" # workflow-path-filter: allow-missing (retired in workflow consolidation)
+      - ".github/workflows/product-development-paired-experiment.yml"
       - ".github/workflows/model-training-preflight.yml"
       - ".github/workflows/product-development-experiment.yml"
       - "training/synthetic_audio.py"
@@ -347,7 +347,7 @@ on:
       - "research/tts-pilot-screening-v1/activation-template/launcher.py"
       - "research/tts-pilot-screening-v1/activation-template/test_activation.py"
       - "research/tts-pilot-screening-v1/activation-template/workflow.yml"
-      - ".github/workflows/tts-pilot-asr-20261014-v1.yml" # workflow-path-filter: allow-missing (retired in workflow consolidation)
+      - ".github/workflows/tts-pilot-asr-20261014-v1.yml"
       - "research/tts-pilot-screening-v1/test_confirmation_policy.py"
       - "research/tts-pilot-screening-v1/blind_utils.py"
       - "research/tts-pilot-screening-v1/boundary.py"
@@ -456,7 +456,7 @@ on:
       - "training/setup_core_runtime.sh"
       - ".github/actions/setup-research-python/action.yml"
       - "tests/test_research_runtime.py"
-      - ".github/workflows/kw1-preset-supplement-20261014-v1.yml" # workflow-path-filter: allow-missing (retired in workflow consolidation)
+      - ".github/workflows/kw1-preset-supplement-20261014-v1.yml"
       - "research/alimeeting-continuous-intake-v1/float-c-parity-observation-v1/compare.py"
       - "research/alimeeting-continuous-intake-v1/float-c-parity-observation-v1/independent-float-parity-audit.json"
       - "research/alimeeting-continuous-intake-v1/float-c-parity-observation-v1/publication-manifest.json"
@@ -556,7 +556,7 @@ on:
       - "tests/test_product_development_experiment.py"
       - "training/compare_product_development_pair.py"
       - "training/compare_product_objective_pair.py"
-      - ".github/workflows/product-development-paired-experiment.yml" # workflow-path-filter: allow-missing (retired in workflow consolidation)
+      - ".github/workflows/product-development-paired-experiment.yml"
       - ".github/workflows/model-training-preflight.yml"
       - ".github/workflows/product-development-experiment.yml"
       - "training/synthetic_audio.py"
@@ -792,7 +792,7 @@ on:
       - "research/tts-pilot-screening-v1/activation-template/launcher.py"
       - "research/tts-pilot-screening-v1/activation-template/test_activation.py"
       - "research/tts-pilot-screening-v1/activation-template/workflow.yml"
-      - ".github/workflows/tts-pilot-asr-20261014-v1.yml" # workflow-path-filter: allow-missing (retired in workflow consolidation)
+      - ".github/workflows/tts-pilot-asr-20261014-v1.yml"
       - "research/tts-pilot-screening-v1/test_confirmation_policy.py"
       - "research/tts-pilot-screening-v1/blind_utils.py"
       - "research/tts-pilot-screening-v1/boundary.py"

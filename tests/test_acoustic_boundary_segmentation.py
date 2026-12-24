@@ -56,7 +56,7 @@ def main() -> int:
     assert evaluate_feature_set(rows, POSTERIOR_ONLY_FEATURES)["stable"] is True
 
     workflow = (
-        ROOT / "research" / "consolidation" / "archive" / "workflows" / "20261217" / "acoustic-boundary-segmentation.yml.txt"
+        ROOT / ".github" / "workflows" / "acoustic-boundary-segmentation.yml"
     ).read_text(encoding="utf-8")
     assert "bundle/train/dataset-index.jsonl" in workflow
     assert "bundle/calibration/dataset-index.jsonl" not in workflow

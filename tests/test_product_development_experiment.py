@@ -146,7 +146,7 @@ def main() -> int:
     )
 
     pair_workflow = (
-        ROOT / "research/consolidation/archive/workflows/20261217/product-development-pair-analysis.yml.txt"
+        ROOT / ".github/workflows/product-development-pair-analysis.yml"
     ).read_text(encoding="utf-8")
     assert "control_run_id:" in pair_workflow
     assert "treatment_run_id:" in pair_workflow
@@ -166,7 +166,7 @@ def main() -> int:
     )
 
     paired_workflow = (
-        ROOT / "research/consolidation/archive/workflows/20261217/product-development-paired-experiment.yml.txt"
+        ROOT / ".github/workflows/product-development-paired-experiment.yml"
     ).read_text(encoding="utf-8")
     assert "Run control base development" in paired_workflow
     assert "Run treatment base development" in paired_workflow
