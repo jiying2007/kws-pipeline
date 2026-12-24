@@ -83,3 +83,23 @@ V153相对开发证据显示保留 top4 不确定性可改善固定DTW。新增 
 参考：[HuBERT](https://arxiv.org/abs/2106.07447)、[CTCBERT](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/11/icassp23_ctcbert.pdf)、[官方 HuBERT 量化资源](https://github.com/facebookresearch/fairseq/tree/main/examples/hubert)。本轮独立数学实现、因果学生及弱标合成实验并非这些论文系统。
 
 今后新阶段在同一 `index.json` 追加或按原证据补全 metadata-only 项；公共树不创建每轮目录。私有清单补实际归档、版本、hash、运行收据，合格的代码复用或修复才随独立 PR 进入仓库。确保完整历史拒绝原因及原件不丢失；不凭索引的新名字重复已完成实验。
+
+### 加权备选格与共享规范序列的等预算反证（V155–V159）
+
+新增通用 `batched_lattice.py`：不同输入/目标长度的精确稀疏加权 CTC，填充不贡献梯度、重复目标需正确 blank 分隔、不可行路径拒绝。真实8条原TRAIN标量与批处理的前向差0、logit梯度最大差1.192e-7；单次测量0.684秒对2.512秒，只代表主机训练损失，不代表设备推理。 `lattice_diagnostics.py` 提供独立 NumPy 前后向路径后验质量，穷举校验；其固定rank权重是路径先验，不等于教师校准后验。 `shared_units.py` 提供固定码本的同文本共享序列、排除query源的检索筛查，拒绝不完整roster。真实114目标和114检索结果完全复现 V158。
+
+| 相同预算对照 | 普通开发错误（2088参考phone） | 双向配对（152） | 完整词（304） | 独立权重SHA-256摘要 |
+|---|---:|---:|---:|---|
+| V150 普通phone预训练 | 1207 | 120 | 0 | `1d1a84f6625390d38980658a6107595a9e18822c9f50c7f33903bc5131b4d182` |
+| V150 帧单位CE | 1194 | 121 | 0 | `c790a899dd78424fc76cb9d3af19dbc88e17368f79ea292607b32d36f6a851f8` |
+| V150 硬单位CTC | 1229 | 117 | 0 | `2d6e7340ff78fb9ae074849e03f477ac565c3476c4dc0df9943cd94b7fdaa21d` |
+| V155 软备选格 | 1229 | 119 | 0 | `734bde3fb5d9ba8d4e92ad3749306f298339a0c6c7c0a671aebc3d872e81cead` |
+| V159 共享规范序列 | 1222 | 114 | 0 | `ab8f1fe6f6bdca8eccc91808ceaabd1a49eb5f80a2611d04ce9766757c22ec36` |
+
+冻结开始权重 V102+24 SHA-256 `804c314959cbb4f772ecaf8bbf7df4b0af11893837c369a37c497b510776cd35`。本轮两臂实际584更新、24,496训练呈现、2,274,776帧；各114原始普通预训练+680普通微调，无新的原始音频、目标/近音TRAIN或教师前向。两臂对照严格同初始化、mask、presentation SHA `0f0674e1c595af55afd314ba2190acf31d85917419208b5548d4b21d6509268f`，保持25,181参数和原phone head复位。V155、V159候选皆未晋升；历史目标意图零散结果不足以取代完整词门槛。
+
+V156发现38组同文本三源硬run数全部不一致，32/38跨度≥2；训练后rank1条件路径质量仅42.19%，rank2不低于rank1的位置470/1733，说明优化格似然不保证复制教师秩。离线均匀重加权不是匹配训练对照。独立完整序列监督仍缺失。V158共享规范序列在固定码本的TRAIN传导型检索由78/114到86/114，114/114可行，38/38唯一；真实V159仍未达到普通DEV晋升门槛。这是不同假设的否证，不是再次扫描rank权重或仅改解码阈值。
+
+方法背景：[Graves 等 CTC](https://www.cs.toronto.edu/~graves/icml_2006.pdf)、[Moritz 等 Graph-based Temporal Classification](https://arxiv.org/abs/2010.15653)、[Graph-based sequence transduction](https://arxiv.org/abs/2111.01272)。GTC的整序列标签图与本轮每硬位置备选格/单共享硬序列并不等价。论文结果不替代本项目实验。
+
+复现：从所有者私有归档恢复精确V149 114条特征、候选/冻结权重、680 TRAIN及304 DEV清单与WAV；使用归档内计划、训练脚本、两臂原始日志、六组逐条结果及SHA-256清单。在公共统一目录运行 `python -B -m unittest discover -p 'test_*.py'`；Torch可用时包含批处理loss/梯度测试，否则只运行NumPy及其余工程测试并显式skip Torch。已在本地主机正常、-O、-OO各63测试通过。独立原始输入、具体行级诊断、私有归档定位符和候选权重不上公共GitHub。最新历史pin来自 #948 精确HEAD，57记录原前缀不得修改，追加5记录。实际产品验收保持DEFERRED，SSC305未运行；结束匿名单位微调分支，恢复到独立完整词声学标签可靠性主问题。
