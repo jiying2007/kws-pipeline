@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 import convert_negative57_events as conv57  # noqa: E402
 import export_negative_events as expneg  # noqa: E402
 import export_ctc_negative_events as ecne  # noqa: E402
+import export_ctc_c_events as ecce  # noqa: E402
 import joint_operating_point as jop  # noqa: E402
 import long_far_stream as lfs  # noqa: E402
 import iteration_report as ir  # noqa: E402
@@ -1601,6 +1602,33 @@ class CtecNegativeEventsTests(unittest.TestCase):
                 "keyword_operating_points": [
                     {"keyword_id": 1}, {"keyword_id": 2}]}
         self.assertEqual(ecne.keyword_sequences(ckpt), self.SEQS)
+
+
+class CtecRuntimeEventsTests(unittest.TestCase):
+    """C runtime (KWSP) detections -> kws-negative57-events-v1 events."""
+
+    def test_tsv_threshold_rewrite(self):
+        text = "# id\ttext\tthreshold\ttokens\n1\t你好小窝\t0.550000\tni3 hao3\n"
+        out = ecce.tsv_with_threshold(text, 0.001)
+        lines = out.splitlines()
+        self.assertEqual(lines[0], "# id\ttext\tthreshold\ttokens")
+        self.assertEqual(lines[1], "1\t你好小窝\t0.001000\tni3 hao3")
+
+    def test_tsv_threshold_range_checked(self):
+        with self.assertRaises(ValueError):
+            ecce.tsv_with_threshold("1\tx\t0.5\tni3\n", 0.0)
+
+    def test_time_to_frame_matches_python_bridge(self):
+        # C runtime 1.045s == Python bridge frame 51 (hop 320 @ 16k)
+        self.assertEqual(ecce.time_to_frame(1.045), 51)
+
+    def test_parse_detections_filters_stats(self):
+        stdout = (
+            '{"recording":"r","keyword_id":1,"time_s":1.045000,"confidence":0.768031}\n'
+            '{"type":"stats","recording":"r","processed_samples":21351}\n'
+        )
+        events = ecce.parse_detections(stdout)
+        self.assertEqual(events, [[51, 1, 0.768031]])
 
 
 if __name__ == "__main__":
