@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import convert_negative57_events as conv57  # noqa: E402
 import export_negative_events as expneg  # noqa: E402
+import export_ctc_negative_events as ecne  # noqa: E402
 import joint_operating_point as jop  # noqa: E402
 import long_far_stream as lfs  # noqa: E402
 import iteration_report as ir  # noqa: E402
@@ -1560,6 +1561,46 @@ class SealedFarChainTests(unittest.TestCase):
                                  runner=self._runner(events, curve))
             self.assertFalse(rep["valid"])
             self.assertTrue(any("sealed FAR model" in e for e in rep["errors"]))
+
+
+class CtecNegativeEventsTests(unittest.TestCase):
+    """CTC checkpoint -> raw negative candidates in the sealed FAR schema."""
+
+    SEQS = [[1, 2, 3, 4], [3, 4, 3, 4]]
+
+    def test_kw1_match_emits_min_confidence(self):
+        tokens = [0, 1, 1, 2, 3, 4, 0]
+        confs = [0.1, 0.9, 0.5, 0.8, 0.7, 0.6, 0.1]
+        events = ecne.collapse_events(tokens, confs, self.SEQS)
+        self.assertEqual(events, [[5, 1, 0.6]])
+
+    def test_kw2_match(self):
+        tokens = [3, 4, 3, 4]
+        confs = [0.9, 0.8, 0.7, 0.6]
+        events = ecne.collapse_events(tokens, confs, self.SEQS)
+        self.assertEqual(events, [[3, 2, 0.6]])
+
+    def test_repeated_token_collapses_once(self):
+        tokens = [3, 3, 3, 4, 4, 3, 3, 4]
+        confs = [0.9] * 8
+        events = ecne.collapse_events(tokens, confs, self.SEQS)
+        self.assertEqual([e[1] for e in events], [2])
+        self.assertEqual(events[0][0], 7)
+
+    def test_non_matching_and_blank_emit_nothing(self):
+        tokens = [0, 0, 1, 2, 0, 0]
+        confs = [0.9] * 6
+        self.assertEqual(ecne.collapse_events(tokens, confs, self.SEQS), [])
+
+    def test_length_mismatch_raises(self):
+        with self.assertRaises(ValueError):
+            ecne.collapse_events([1, 2], [0.5], self.SEQS)
+
+    def test_sequences_from_checkpoint(self):
+        ckpt = {"keyword_sequences": [[1, 2, 3, 4], [3, 4, 3, 4]],
+                "keyword_operating_points": [
+                    {"keyword_id": 1}, {"keyword_id": 2}]}
+        self.assertEqual(ecne.keyword_sequences(ckpt), self.SEQS)
 
 
 if __name__ == "__main__":
