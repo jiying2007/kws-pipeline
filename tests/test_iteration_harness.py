@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import math
@@ -31,6 +32,7 @@ import retrain_acceptance as rac  # noqa: E402
 import sealed_far_gate as sfg  # noqa: E402
 import sealed_source_admission as ssa  # noqa: E402
 import training_label_source_preflight as tlsp  # noqa: E402
+import run_sealed_far_chain as rsfc  # noqa: E402
 import asr_consensus_fixtures as acf  # noqa: E402
 import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
@@ -1459,6 +1461,105 @@ class TrainingLabelSourcePreflightTests(unittest.TestCase):
         rep = tlsp.evaluate([r1, r2], [], self._gates())
         self.assertFalse(rep["valid"])
         self.assertEqual(rep["paths"]["human_v2_review"]["invalid_records"], 1)
+
+
+class SealedFarChainTests(unittest.TestCase):
+    """One-command chain delegates verdicts and verifies artifact binding."""
+
+    def _events(self, *, hours=35.0, false_accepts=0):
+        samples = int(round(hours * 16000 * 3600))
+        events = [[i * 1000, (i % 2) + 1, 0.9] for i in range(false_accepts)]
+        return {
+            "schema": conv57.SOURCE_SCHEMA,
+            "models": {"m": "a" * 64},
+            "streams": [{"samples": samples, "clips": 100,
+                         "events": {"m": events}}],
+        }
+
+    def _bind(self, curve, events_data):
+        curve["source_events_sha256"] = hashlib.sha256(
+            json.dumps(events_data, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        return curve
+
+    def _curve(self, events_data, *, false_accepts=0):
+        if false_accepts:
+            curve = make_sealed_far_curve(false_accepts=false_accepts)
+        else:
+            curve = nfc.build_curve(events_data, target_far=0.10,
+                                    confidence=0.95,
+                                    thresholds=[(0.70, 0.70)])
+        return self._bind(curve, events_data)
+
+    def _runner(self, events_data, curve):
+        def run(argv):
+            out = pathlib.Path(argv[argv.index("--out") + 1])
+            script = pathlib.Path(argv[0]).name
+            if script == "export_negative_events.py":
+                out.write_text(json.dumps(events_data), encoding="utf-8")
+            elif script == "negative57_far_curve.py":
+                out.write_text(json.dumps(curve), encoding="utf-8")
+            else:
+                raise AssertionError(script)
+            return ""
+        return run
+
+    def test_binding_detects_swap(self):
+        events = self._events()
+        curve = self._curve(events)
+        self.assertTrue(rsfc.check_binding(curve, events))
+        curve["source_events_sha256"] = "0" * 64
+        self.assertFalse(rsfc.check_binding(curve, events))
+
+    def test_missing_inputs_honest_fail(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            rep = rsfc.run_chain(root / "no.jsonl", root / "no-wav",
+                                 root / "no-model", root / "out",
+                                 gates=ir.load_json(ir.DEFAULT_GATES))
+            self.assertFalse(rep["valid"])
+            self.assertEqual(len(rep["errors"]), 3)
+
+    def _inputs(self, root):
+        manifest = root / "m.jsonl"
+        manifest.write_text("", encoding="utf-8")
+        return manifest, root, root
+
+    def test_clean_chain_writes_all_artifacts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            events = self._events()
+            curve = self._curve(events)
+            rep = rsfc.run_chain(*self._inputs(root), root / "out",
+                                 gates=ir.load_json(ir.DEFAULT_GATES),
+                                 runner=self._runner(events, curve))
+            self.assertTrue(rep["valid"], rep["errors"])
+            for name in (rsfc.EVENTS_NAME, rsfc.CURVE_NAME,
+                         rsfc.GATE_NAME, rsfc.SUMMARY_NAME):
+                self.assertTrue((root / "out" / name).is_file(), name)
+
+    def test_swapped_curve_blocks_chain(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            events = self._events()
+            curve = self._curve(events)
+            curve["source_events_sha256"] = "0" * 64  # swapped artifact
+            rep = rsfc.run_chain(*self._inputs(root), root / "out",
+                                 gates=ir.load_json(ir.DEFAULT_GATES),
+                                 runner=self._runner(events, curve))
+            self.assertFalse(rep["valid"])
+            self.assertTrue(any("does not bind" in e for e in rep["errors"]))
+
+    def test_no_operating_point_blocks_chain(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            events = self._events(false_accepts=200)
+            curve = self._curve(events, false_accepts=200)
+            rep = rsfc.run_chain(*self._inputs(root), root / "out",
+                                 gates=ir.load_json(ir.DEFAULT_GATES),
+                                 runner=self._runner(events, curve))
+            self.assertFalse(rep["valid"])
+            self.assertTrue(any("sealed FAR model" in e for e in rep["errors"]))
 
 
 if __name__ == "__main__":
