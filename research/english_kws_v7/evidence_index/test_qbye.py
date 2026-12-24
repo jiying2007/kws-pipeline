@@ -8,6 +8,8 @@ import numpy as np
 import qbye
 import contrast
 import relational
+import acoustic_units
+import lattice_ctc
 
 
 class QbyeTests(unittest.TestCase):
@@ -149,6 +151,98 @@ class RelationalTests(unittest.TestCase):
         x=np.ones((2,2,3))
         with self.assertRaisesRegex(ValueError,"duplicate"):
             relational.numpy_directions(x,np.array([2,2]),np.array([[0,0]]))
+
+
+class AcousticUnitTests(unittest.TestCase):
+    def test_balanced_source_weights(self):
+        x=np.array([[1.,0.],[0.,1.]])
+        z,w=acoustic_units.balanced_frames([x,x,x[:1]],["one","one","two"])
+        self.assertEqual(z.shape,(5,2))
+        self.assertAlmostEqual(w[:4].sum(),0.5);self.assertAlmostEqual(w[4],0.5)
+
+    def test_deterministic_clusters(self):
+        x=np.array([[1.,0.],[.9,.1],[0.,1.],[.1,.9]])
+        a=acoustic_units.fit_spherical(x,np.ones(4),2,42,5)
+        b=acoustic_units.fit_spherical(x,np.ones(4),2,42,5)
+        np.testing.assert_array_equal(a,b)
+        y=acoustic_units.assign(x,a)
+        self.assertEqual(y[0],y[1]);self.assertEqual(y[2],y[3]);self.assertNotEqual(y[0],y[2])
+
+    def test_collapsed_units(self):
+        a=acoustic_units.collapse(np.array([0,0,1,1,0,3]))
+        np.testing.assert_array_equal(a,[1,2,1,4])
+        self.assertTrue(acoustic_units.ctc_feasible(a,4))
+        self.assertFalse(acoustic_units.ctc_feasible(np.array([1,1]),2))
+        self.assertEqual(acoustic_units.edit_ratio(a,a),0.)
+        self.assertAlmostEqual(acoustic_units.edit_ratio([1,2],[1,3]),.5)
+
+    def test_bad_units(self):
+        with self.assertRaises(ValueError):
+            acoustic_units.collapse(np.array([-1,0]))
+        with self.assertRaises(ValueError):
+            acoustic_units.histogram(np.array([8]),4)
+
+
+    def test_nearest_frame_boundary(self):
+        i,t=acoustic_units.nearest_teacher_frames(np.array([3,7,9]),8)
+        np.testing.assert_array_equal(i,[1,2,3,4,5,6])
+        np.testing.assert_array_equal(t,[3,3,7,7,9,9])
+        with self.assertRaises(ValueError):
+            acoustic_units.nearest_teacher_frames(np.array([0,1]),4)
+
+
+    def test_parallel_canonical(self):
+        a=np.array([[1.,0.],[0.,1.],[0.,1.]])
+        b=np.array([[1.,0.],[1.,0.],[0.,1.]])
+        c=np.array([[1.,0.],[0.,1.]])
+        mean,aligned,ref,lengths=acoustic_units.parallel_canonical([a,b,c])
+        self.assertEqual(ref,0);self.assertEqual(mean.shape,(3,2))
+        self.assertTrue(all(q.shape==mean.shape for q in aligned))
+        np.testing.assert_allclose(mean,np.mean(aligned,axis=0))
+
+    def test_nuisance_projection(self):
+        canonical=np.array([[1.,0.],[1.,0.]])
+        aligned=[canonical+np.array([0.,1.]),canonical-np.array([0.,1.])]
+        basis,vals=acoustic_units.nuisance_basis([(canonical,aligned)],1)
+        self.assertAlmostEqual(float(abs(basis[0,1])),1.)
+        out=acoustic_units.project_features(np.array([[1.,2.]]),basis)
+        np.testing.assert_allclose(out,[[1.,0.]],atol=1e-6)
+
+
+    def test_euclidean_not_cosine(self):
+        c=np.array([[2.,0.],[10.,0.]])
+        self.assertEqual(int(acoustic_units.euclidean_assign(np.array([[9.,0.]]),c)[0]),1)
+
+    def test_fixed_asset_reject_untrusted_bytes(self):
+        with self.assertRaisesRegex(ValueError,"unregistered"):
+            acoustic_units.fixed_hubert_l9_centers(b"bad")
+
+
+    def test_rank_posteriors_fixed_tie_order(self):
+        a=np.array([[3.,3.,2.,1.]])
+        q=acoustic_units.rank_posteriors(a,4)
+        np.testing.assert_allclose(q,[[.4,.3,.2,.1]],atol=1e-7)
+        np.testing.assert_allclose(acoustic_units.rank_posteriors(a,1),[[1.,0.,0.,0.]])
+
+
+class SoftLatticeTests(unittest.TestCase):
+    def test_exhaustive_one_label(self):
+        p=np.array([[.2,.5,.3],[.3,.6,.1]])
+        # weighted probability that CTC collapses to 1 or 2 (not both)
+        want=.7*(.5*.6+.5*.3+.2*.6)+.3*(.3*.1+.3*.3+.2*.1)
+        got=lattice_ctc.exhaustive_probability(p,np.array([[1,2]]),np.array([[.7,.3]]))
+        self.assertAlmostEqual(got,want)
+
+    def test_repeat_needs_blank(self):
+        p=np.array([[.2,.8],[.3,.7]])
+        self.assertEqual(lattice_ctc.exhaustive_probability(p,np.array([[1],[1]]),np.ones((2,1))),0.)
+
+    def test_run_distributions(self):
+        s=np.array([[3.,2.,1.,0.],[4.,2.,1.,0.],[1.,4.,3.,0.]])
+        ids,w,hard=lattice_ctc.run_distributions(s)
+        np.testing.assert_array_equal(hard,[1,2])
+        np.testing.assert_allclose(w.sum(1),np.ones(2),atol=1e-6)
+        self.assertEqual(ids.shape,(2,4))
 
 
 if __name__ == "__main__":

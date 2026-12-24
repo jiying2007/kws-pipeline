@@ -4,7 +4,7 @@
 
 ## 保留边界
 
-- [index.json](index.json) 按科学假设和结果把 V8–V146 合并为 49 条记录（139 个阶段编号），而不是创建 131 个目录。明确的版本覆盖不等于逐份原始实验重新验收。仅存档及尚未核对的组保留 `INVENTORY_ONLY` / `UNREVIEWED`，不能推知成功或失败。
+- [index.json](index.json) 按科学假设和结果把 V8–V154 合并为 57 条记录（147 个阶段编号），而不是创建 131 个目录。明确的版本覆盖不等于逐份原始实验重新验收。仅存档及尚未核对的组保留 `INVENTORY_ONLY` / `UNREVIEWED`，不能推知成功或失败。
 - `RESEARCH_BASELINE` 仅表示普通词研究比较基线；`RESEARCH_ONLY`、`DIAGNOSTIC` 不代表训练准入或模型晋升；`REJECTED` 保留明确负面结果，避免重复相同假设。所有历史声学样本均按已暴露开发证据处理。
 - 公共索引只放阶段、聚合观测数、结论、下一具体操作、公开源码入口及 SHA。原始声源、音频、逐条转写、目标/近音逐条数据、私有回执、缓存、权重、完整运行记录、私有资产定位和许可材料**不进入 Git**。权利待确定资产仍只保留既有私有证据。
 - 私有资产目录以不可变文件版本和 SHA-256 绑定，缺 SHA 时只能称已登记，不能声明字节已验证；文件名版本提示不是科学证据。原始 ZIP 无需复制到 Git；保留可复用脚本与试验、原始清单及恢复配方。历史归档不得删除或被新名称代替。
@@ -65,4 +65,21 @@ python3 -B research/english_kws_v7/evidence_index/qbye.py \
 
 `history-pins.json` 固定早先已公开的 V8–V142 的45项记录/135阶段规范化 JSON 前缀哈希和完整 Git commit。默认 `verify.py index` 检查所有前缀。添加新阶段时，同时从确切上一公开 HEAD 取旧 index，使用 `verify.py append --previous <previous-index.json> --index index.json`。原前缀必须完全一致，开头不能移动、拒绝不可改成通过，历史公共链接不可删除；新证据纠正旧研究时追加新的、有来源绑定的 superseding 记录而非擦除历史。当前真实从37cc622ecea3eb2145d3adb4841bb461d6eb5dc2的45项到49项，只添加4项。 
    
+### 匿名声学单位与不确定性保留（V147–V154）
+
+`acoustic_units.py` 提供源/utterance等权球面聚类、CTC去重复序列、同文本DTW中位时长参照、帧残差主子空间、固定排名后验，以及只接受确切官方量化器字节的无反序列化中心提取。V147直接聚类未达门槛，V148未运行；V149 38组×3渲染器规范表示通过普通开发筛查，原始同roster也有13/16，不能将扩展roster收益全归为对齐。V150完整三臂顺序预训练实际876更新，无候选晋升。
+
+| V150 checkpoint | 25181参数 SHA-256（仅私有权重摘要） |
+|---|---|
+| frozen V102+24 | `804c314959cbb4f772ecaf8bbf7df4b0af11893837c369a37c497b510776cd35` |
+| phone pre-CTC control | `1d1a84f6625390d38980658a6107595a9e18822c9f50c7f33903bc5131b4d182` |
+| unit pre-frame | `c790a899dd78424fc76cb9d3af19dbc88e17368f79ea292607b32d36f6a851f8` |
+| unit pre-CTC | `2d6e7340ff78fb9ae074849e03f477ac565c3476c4dc0df9943cd94b7fdaa21d` |
+
+V151 官方公开 HuBERT 转换模型 SHA-256 `062249fffb353eab67547a2fbc129f7c31a2f459faf641b19e8fb007cc5c48ad`、官方中心文件 SHA-256 `4450dcbc90aa7d0553306a4b0fafef35c9b3c840468f02969273dfbb9db89a23`，精确128次真实前向，仅7/16完整离散序列，无晋升。native fairseq 与转换特征未独立做位级回读。原始资产不发布至本仓库。
+
+V153相对开发证据显示保留 top4 不确定性可改善固定DTW。新增 `lattice_ctc.py` 实现确切加权 CTC 目标格，教师每个目标位置权重仅在新发射时计入一次，支持 blank 和重复标签，含独立小规模穷举 oracle、硬CTC数值与梯度核验。显式执行 `python -B lattice_ctc.py --self-test` 使用现有 Torch 环境。8个真实普通合成训练clip的有限梯度检查通过，0优化更新；仅数学工程预检，不代表软单位训练有效。候选代码 SHA-256 `7ae5d598f68d6903fc7a6ed412a4be7320925594125fceda961fe82b9d433a4c`。公开 CI 中 NumPy oracle 与 fixture tests，不冒充 Torch 实际微调。
+
+参考：[HuBERT](https://arxiv.org/abs/2106.07447)、[CTCBERT](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/11/icassp23_ctcbert.pdf)、[官方 HuBERT 量化资源](https://github.com/facebookresearch/fairseq/tree/main/examples/hubert)。本轮独立数学实现、因果学生及弱标合成实验并非这些论文系统。
+
 今后新阶段在同一 `index.json` 追加或按原证据补全 metadata-only 项；公共树不创建每轮目录。私有清单补实际归档、版本、hash、运行收据，合格的代码复用或修复才随独立 PR 进入仓库。确保完整历史拒绝原因及原件不丢失；不凭索引的新名字重复已完成实验。
