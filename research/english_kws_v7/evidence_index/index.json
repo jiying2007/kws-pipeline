@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    253
+    258
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -2191,6 +2191,95 @@
         "报告 c736537b0a51dcee15fd7bb2a794ac279270ca5e216bd2c7532c0aaa8530b080。"
       ],
       "next_step": "仅把有真实跨源绝对识别收益的候选作为后续研究基线，正式目标准入保持原门禁。"
+    },
+    {
+      "id": "V254",
+      "versions": [
+        254
+      ],
+      "title": "深层blank固定的非blank身份残差与对齐后验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "完整552普通 TRAIN参照CTC前后向精确标签占用，25587帧；与Torch CTC质量最大差7.591e-6，前后向空标签/相邻重复穷举核验。冻结V251-L24深层时序，4等参零初始化非blank残差头，各216实际更新4848呈现，同固定帧：深层残差CTC、早层残差CTC、早层参考后验条件CE、早层无条件CTC。前三臂逐帧blank logp最大差0，非blank身份变化仍会改变折叠输出数量。",
+        "冻结对照 普通310/824错，严格5/128；历史意图51/208错，严格8/32；物理Pink453/308错严格0/76，VTL33/44错严格0/10。",
+        "deep_fixed_ctc 普通347/824错，严格6/128；历史意图54/208错，严格7/32；物理Pink455/308错严格0/76，VTL33/44错严格0/10。 真实216更新/4848呈现，权重 5436cf0c17c13b3ec76d7fd8b3040c1b829b08f2038fd480911dbc07f053ea14。",
+        "early_fixed_ctc 普通361/824错，严格5/128；历史意图40/208错，严格9/32；物理Pink491/308错严格0/76，VTL34/44错严格0/10。 真实216更新/4848呈现，权重 4b0c74195e82f5625b5134c53779fb2b041b5f3ede5d60244ecbc1329ff2a8c8。",
+        "early_fixed_post 普通359/824错，严格5/128；历史意图42/208错，严格8/32；物理Pink468/308错严格0/76，VTL33/44错严格0/10。 真实216更新/4848呈现，权重 17a254ff0a4e5449c106fd31f4ed83468f6482290ef68f867d1d44748aeeec0d。",
+        "early_full_ctc 普通347/824错，严格6/128；历史意图39/208错，严格11/32；物理Pink526/308错严格0/76，VTL35/44错严格0/10。 真实216更新/4848呈现，权重 fba004df082e0a175e06eba05e1c96eb12aeb2ead7b96b23896a872390b1fab3。",
+        "全四臂无晋升，报告 c2aeb705bb1dafa2e7dea1c2b3943b8ebac998809a21b6204365417f1558d455。"
+      ],
+      "next_step": "拒绝直接Frame残差，检查分段身份和深层时序联合。"
+    },
+    {
+      "id": "V255",
+      "versions": [
+        255
+      ],
+      "title": "精确零一token深层时序与早层段身份交叉冻结",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定246原始缓存，每条1深层+2早层头真实读出共738；深层CTC段内0/1 token完整路径质量，明确与原CTC不同的分段模型；共同Pink训练时长，早层身份替换、固定等权条件融合和反向对照，9无拟合开放解码。",
+        "deep 普通420/824错 严格0/128；Pink278/308错 严格0/76；VTL33/44错 严格0/10，参考低于输出10/10。",
+        "pink_control_early 普通751/824错 严格0/128；Pink96/308错 严格14/76；VTL38/44错 严格0/10，参考低于输出10/10。",
+        "pink_control_deep_time_early_id 普通751/824错 严格0/128；Pink169/308错 严格0/76；VTL41/44错 严格0/10，参考低于输出10/10。",
+        "pink_control_deep_time_mix_id 普通426/824错 严格0/128；Pink255/308错 严格0/76；VTL33/44错 严格0/10，参考低于输出10/10。",
+        "pink_control_early_time_deep_id 普通414/824错 严格0/128；Pink247/308错 严格0/76；VTL29/44错 严格0/10，参考低于输出10/10。",
+        "mixed_early 普通715/824错 严格0/128；Pink91/308错 严格15/76；VTL21/44错 严格0/10，参考低于输出10/10。",
+        "mixed_deep_time_early_id 普通721/824错 严格0/128；Pink163/308错 严格2/76；VTL24/44错 严格0/10，参考低于输出10/10。",
+        "mixed_deep_time_mix_id 普通422/824错 严格0/128；Pink259/308错 严格0/76；VTL34/44错 严格0/10，参考低于输出10/10。",
+        "mixed_early_time_deep_id 普通435/824错 严格0/128；Pink249/308错 严格0/76；VTL29/44错 严格0/10，参考低于输出10/10。",
+        "报告 84777dc14e702f4365ff4a7de867bbaebf85e22f6ec7737206d98a4008e5bd27；旧算法版本原始SHA已私有保留；公开版本补单非blank情形。"
+      ],
+      "next_step": "冻结融合及反向对照不解决跨源完整序列；尝试有边界约束的真实联合训练。"
+    },
+    {
+      "id": "V256",
+      "versions": [
+        256
+      ],
+      "title": "精确全局分段边缘化的可训练身份残差",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定深层0/1 token段条件，保持每段blank质量，并用同训练期时长。两臂完整普通训练各108真实更新2424呈现，深层/早层同参数局部身份残差，精确所有分段和标签全局配分、精确参考边缘化NLL；无参考长度开放解码。基线 普通420/824错，严格0/128；历史意图95/208错，严格0/32；物理Pink278/308错严格0/76，VTL33/44错严格0/10。",
+        "deep_identity 普通433/824错，严格0/128；历史意图83/208错，严格0/32；物理Pink285/308错严格0/76，VTL35/44错严格0/10。 真实108更新/2424呈现，权重 0a5eda9adf7e1eee33df048816dc7cdeccd2a8bee7c7fa24708c5f44ece94dc9，blank logp差0.0。",
+        "early_identity 普通421/824错，严格0/128；历史意图95/208错，严格0/32；物理Pink283/308错严格0/76，VTL36/44错严格0/10。 真实108更新/2424呈现，权重 0420f1bc8d476fba3144f134c993d54db667d767bc44dc68c220584f8945eaa2，blank logp差0.0。",
+        "报告 b6dedca69d6d61f8062a961cdada8311e384c1df939c981dde978e7cda175ac3。"
+      ],
+      "next_step": "分段时序本身失真，不能仅冻结其质量后继续拟合身份。"
+    },
+    {
+      "id": "V257",
+      "versions": [
+        257
+      ],
+      "title": "三渲染器匹配参考位置身份一致性实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "76同文本完整标签、每组3渲染器，228训练原件，固定深层时序；三早层残差真实240更新5472呈现：CTC、+0.5参考位置池化CE、+0.5CE+0.5匹配跨源位置JS。精确CTC逐参考位置占用，重复标签位置保留，仅TRAIN。",
+        "ctc 普通384/824错，严格4/128；历史意图60/208错，严格7/32；物理Pink528/308错严格0/76，VTL32/44错严格0/10。 真实240更新/5472呈现，权重 af2fbaf666e9dc13418e92bb4279da0ba209ee3fae39a729b8f4b903a65ad2b3。",
+        "position_ce 普通376/824错，严格4/128；历史意图60/208错，严格6/32；物理Pink528/308错严格0/76，VTL32/44错严格0/10。 真实240更新/5472呈现，权重 304bec0edbada1eec7caed096b3114c886ec098c62543e656913975412b6cf63。",
+        "position_ce_js 普通378/824错，严格4/128；历史意图62/208错，严格5/32；物理Pink524/308错严格0/76，VTL32/44错严格0/10。 真实240更新/5472呈现，权重 9fe1460baa3958c4e0fd92bb7ebb15f37a444c0ca6dd0d677a2f5584c9ae5ee1。",
+        "报告 b290134688035b9f5a97b429a0d13bd3aedc674bc574c48da1a44ea57fa69439。"
+      ],
+      "next_step": "匹配位置一致性未超深层冻结基线，停止同冻结时序残差路线。"
+    },
+    {
+      "id": "V258",
+      "versions": [
+        258
+      ],
+      "title": "独立Whistle音素观察器资产与运行时准入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "官方THU-SPMI Whistle-small Apache-2.0，独立公开100234902字节INT8转换版本962072eb5c0f9d4d77fa61165a215d3ad3f1bf89实际下载并SHA-256核验04452b16c79698b48ae846d520b3ef6d54df26f022ac6c186599440908542d69；上游固定83add32935aeefac3a5fed910283e975fe946116，公开原始tokenizer SHA4be8c9593ae6afc772067554022481c53dc5ea2cd889d1036e992bb02c493130，只静态解析字面_units，不反序列化执行，75类映射完整；公开官方recipe Kaldi 16kHz/80mel，转换前端数值一致性尚无。",
+        "ONNX Runtime1.23.2 CPU初始化实际NotImplemented ConvInteger(10)，0 smoke/0真实音频前向，非声学失败、不猜测填充结果。报告 5107d2623d9424591c1a29f425759766516f53e24491a2952635b7aa9c7a9ba8。"
+      ],
+      "next_step": "优先官方FP32权重/受支持算子路径，审查checkpoint加载、严格固定前端/原生token；只有真正验证普通词后才可作独立观察器，不采用未验证转换。"
     }
   ]
 }
