@@ -1,0 +1,649 @@
+{
+  "schema": "english-kws-research-index-v1",
+  "snapshot_date": "2026-12-24",
+  "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
+  "version_span": [
+    8,
+    138
+  ],
+  "policy": {
+    "training": "SYNTHETIC_ONLY",
+    "target_admission": "NOT_ESTABLISHED",
+    "product_acceptance": "DEFERRED_NOT_RUN",
+    "device_acceptance": "NOT_RUN",
+    "historical_scope": "EXPOSED_DEVELOPMENT",
+    "public_projection": "AGGREGATE_ONLY"
+  },
+  "historical_links": [
+    "https://github.com/jiying2007/kws-pipeline/pull/928",
+    "https://github.com/jiying2007/kws-pipeline/pull/938",
+    "https://github.com/jiying2007/kws-pipeline/pull/944",
+    "https://github.com/jiying2007/kws-data/pull/497"
+  ],
+  "records": [
+    {
+      "id": "V008-V013",
+      "versions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "title": "早期声源、音素与流式候选",
+      "scope": "ARCHIVE_METADATA",
+      "decision": "INVENTORY_ONLY",
+      "observations": [
+        "已有源生成、声学提示、竞争训练和运行时归档；本索引不追认未回读的量化指标。"
+      ],
+      "next_step": "按私有目录找到原始报告再补录；不得重跑已登记实验。"
+    },
+    {
+      "id": "V014-V018",
+      "versions": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "title": "早期阶段待核对",
+      "scope": "ARCHIVE_METADATA",
+      "decision": "UNREVIEWED",
+      "observations": [
+        "尚未逐阶段核对完整原始回执。"
+      ],
+      "next_step": "仅恢复既有回执，不根据版本序号推断结果。"
+    },
+    {
+      "id": "V019-V024",
+      "versions": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "title": "流式 W11 反例与解码上限",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V19: 192 次 C11 forward，目标均 0/4；V20: 204 次 forward，两个拼写在 6 组 PCM 碰撞；V21: 18 个显式音素样本仅可审查；V22: 90 次 forward，目标均 0/4。",
+        "V23: 14 个历史事件时钟完全复现；V24: 2316 次冻结输出诊断，41/58 Vosen 近音错误残留。"
+      ],
+      "next_step": "不要用解码阈值取代发音区分和来源质量。"
+    },
+    {
+      "id": "V025-V026",
+      "versions": [
+        25,
+        26
+      ],
+      "title": "训练目标与左上下文裁切",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V25: 12 个 native replay 保持时钟；区分整段 CTC、已证明唤醒区间和未知语音。V26: 3 个录音裁切保持原始 hop 相位及 16 帧历史。"
+      ],
+      "next_step": "端到端连续流与标签证据仍需独立验证。"
+    },
+    {
+      "id": "V027-V029",
+      "versions": [
+        27,
+        28,
+        29
+      ],
+      "title": "物理合成与独立音素观察器",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V27: 36 PCM / 72 C11，/v/ 与 /b/ 局部物理差异不足以保证目标；V28: 70 个观察输出可审查，准入 0；V29: 43 次音素推理，本地 16/20、完整词 2/20。"
+      ],
+      "next_step": "完整词真值与跨声源才是进入拟合的前提。"
+    },
+    {
+      "id": "V030-V036",
+      "versions": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "title": "回放相位、跨生成器音素控制",
+      "scope": "ARCHIVE_METADATA",
+      "decision": "INVENTORY_ONLY",
+      "observations": [
+        "已有合成输入、Windows/host 回放、音素准入及辅音和元音对照归档；尚未逐份重核。"
+      ],
+      "next_step": "优先复用原始记录；同相位与不同渲染器保持分开。"
+    },
+    {
+      "id": "V037-V040",
+      "versions": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "title": "配对 C11 前端与回放",
+      "scope": "HOST_ENGINEERING",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V39: 双模型共享时钟、配对 callback；V40: 实时与快速回放各 1236 对，时钟一致；6 类异常不产生成功回执。"
+      ],
+      "next_step": "保持双模型独立身份与连续流时钟；不视为物理板端验证。"
+    },
+    {
+      "id": "V041-V043",
+      "versions": [
+        41,
+        42,
+        43
+      ],
+      "title": "跨引擎 ABX、音素探针和盲听",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V41: 432 对；/r/-/m/ 54/96、/v/-/b/ 17/96；V42: 98 forward，/v/-/b/ 0/16。V43: 38 项无答案盲听包，未回收独立判断。"
+      ],
+      "next_step": "原始独立判断缺失；不能把配对分数当完整发音标签。"
+    },
+    {
+      "id": "V044-V045",
+      "versions": [
+        44,
+        45
+      ],
+      "title": "内存峰值及资源门禁",
+      "scope": "HOST_ENGINEERING",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V44: 7 个单元和 5 个进程测试，测试高水位测量覆盖；V45: 主线峰值采样工具仅开发夹具，非 SSC305 预算。"
+      ],
+      "next_step": "板端测量保留 NOT_RUN。"
+    },
+    {
+      "id": "V046-V047",
+      "versions": [
+        46,
+        47
+      ],
+      "title": "整句 Flite 与跨声线对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V46: 208 clips、14 streams、39887 对；抑制部分误触的同时损失目标召回；eSpeak 目标 0/2。V47: 后续盲听包无独立回执。"
+      ],
+      "next_step": "避免仅优化单方面误触数字。"
+    },
+    {
+      "id": "V048-V049",
+      "versions": [
+        48,
+        49
+      ],
+      "title": "现场评分与 ART 回归",
+      "scope": "HOST_ENGINEERING",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V48: 17 测试、14 历史流；评分规则区分错误唤醒及延迟跨界。V49: ART 资源可作负例回归，固定双模型连续回放尚未完成。"
+      ],
+      "next_step": "不导入 ART 为训练或声音克隆；真实产品验收暂缓。"
+    },
+    {
+      "id": "V050-V052",
+      "versions": [
+        50,
+        51,
+        52
+      ],
+      "title": "显式音素与相位敏感性",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V50: 40 项显式/文本对照，6 流 14131 帧，两个目标均 0/3；V51: 亚 hop 起点变化事件 5→3；V52: 5 个 clips×160 偏移，795 个子 hop 特征变化。"
+      ],
+      "next_step": "固定起始相位、连续流；不能把裁切成功当真实效果。"
+    },
+    {
+      "id": "V053-V055",
+      "versions": [
+        53,
+        54,
+        55
+      ],
+      "title": "双流交接与评价锁定",
+      "scope": "HOST_ENGINEERING",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V53: 12 个上游测试；V54: 4 臂同 cohort 预检，拒绝混合 DEV 假胜；V55: 部分家族的误接受可被聚合数隐藏。"
+      ],
+      "next_step": "保持独立 CAL/LOCKED、分家族错误和缺失值；正式门禁不变。"
+    },
+    {
+      "id": "V056-V065",
+      "versions": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "title": "W11 多轮诊断与后续声源探索",
+      "scope": "ARCHIVE_METADATA",
+      "decision": "INVENTORY_ONLY",
+      "observations": [
+        "保留 W11 整句、辅音、滚动 CTC、相位回读及模型资源归档；本索引未将附件标题映射为未经核实的具体阶段结果。"
+      ],
+      "next_step": "按原报告回填版本绑定，不重编号。"
+    },
+    {
+      "id": "V066-V069",
+      "versions": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "title": "四观察器与声源/检查点",
+      "scope": "ARCHIVE_METADATA",
+      "decision": "INVENTORY_ONLY",
+      "observations": [
+        "已登记四观察器读回、零样本/参考复制与完整检查点一致性归档。"
+      ],
+      "next_step": "逐件证据仍需回核，不能由文件名推断准入。"
+    },
+    {
+      "id": "V070-V072",
+      "versions": [
+        70,
+        71,
+        72
+      ],
+      "title": "显式发音与前缀尾词交叉",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V70/V76 历史 nominal 样本后来实际被 V126–V138 教师读回；V71 前缀交叉保留既有归档；V72 目标夹具不等于训练。"
+      ],
+      "next_step": "发音变体、声线及前缀拆分，完整词仍需独立准入。"
+    },
+    {
+      "id": "V073",
+      "versions": [
+        73
+      ],
+      "title": "前缀×尾词控制预检",
+      "scope": "HOST_ENGINEERING",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "公开 PR #944 包含 14 个 metadata 与 13 个数值/梯度测试；草稿状态，非合格数据集或训练结果。"
+      ],
+      "next_step": "保持 PR 独立审查和 CI，未准入不得启动正式拟合。"
+    },
+    {
+      "id": "V074-V079",
+      "versions": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "title": "训练配对预算、声源与快照桥接",
+      "scope": "ARCHIVE_METADATA",
+      "decision": "INVENTORY_ONLY",
+      "observations": [
+        "V74 配对预算、V76 TinyVoca、V77 快照桥、V78 归一化 canary、V79 nuisance readback 有档案。"
+      ],
+      "next_step": "保留原始测试范围，按报告回填。"
+    },
+    {
+      "id": "V080-V081",
+      "versions": [
+        80,
+        81
+      ],
+      "title": "物理声道生成及词典同音审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V80: 24 音频、96 次观察、11688 帧；普通词 0/8、目标及近音四元组 0/4；V81: 135166 词典条目审计，发现精确同音风险。"
+      ],
+      "next_step": "同音词不能硬标为必然声学负例。"
+    },
+    {
+      "id": "V082-V083",
+      "versions": [
+        82,
+        83
+      ],
+      "title": "普通词 CTC 迁移与成熟度",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V82: 636 个普通词训练 WAV、648 更新；排序损失淘汰。V83: 训练配对 39/120→120/120，未见同引擎词 11/12；跨神经源 5/11，目标/近音 5/14。"
+      ],
+      "next_step": "弱标普通词基线不等于唤醒模型。"
+    },
+    {
+      "id": "V084",
+      "versions": [
+        84
+      ],
+      "title": "多渲染器普通音素迁移",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "552 训练槽、两臂各 368 更新；第三引擎普通词配对 14/36→21/36，词中 /r/-/m/ 1/18→5/18。"
+      ],
+      "next_step": "作为中间对照；完整目标准入仍为零。"
+    },
+    {
+      "id": "V085-V086",
+      "versions": [
+        85,
+        86
+      ],
+      "title": "领域对抗与局部 CTC 状态对齐",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V85: 领域探针仍 160/160，未见词配对 21/48→19/48；V86: 对齐辅助 14/32 对标准 CTC 15/32，两者均 696 更新。"
+      ],
+      "next_step": "不重复同一领域对抗/对齐损失。"
+    },
+    {
+      "id": "V087-V089",
+      "versions": [
+        87,
+        88,
+        89
+      ],
+      "title": "教师偏差、容量与整段表征",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V87: 416 次教师推理，100/104 匹配文本偏向同一生成源；V88: 1392 更新，扩大容量和软教师均 16/32；V89: 128 教师推理，整段 ABX 175/256，未通过。"
+      ],
+      "next_step": "不把教师源偏差当音素真值。"
+    },
+    {
+      "id": "V090-V091",
+      "versions": [
+        90,
+        91
+      ],
+      "title": "局部双路径表征与对比迁移",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V90: 局部 240/256 对整句 175/256；V91: 1044 更新，硬 CTC 20/32，局部对比 22/32，局部教师 20/32。"
+      ],
+      "next_step": "局部候选可用于科学对照，不能直接晋升。"
+    },
+    {
+      "id": "V092-V093",
+      "versions": [
+        92,
+        93
+      ],
+      "title": "普通音素扩展与开放解码反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V92 普通全音素弱监督未解决完整词。V93: 256/256 目标路径存在更高概率竞争序列。"
+      ],
+      "next_step": "主要瓶颈在声学监督和泛化，不是阈值。"
+    },
+    {
+      "id": "V094-V096",
+      "versions": [
+        94,
+        95,
+        96
+      ],
+      "title": "全音素、源样式增强与 Flite",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V95 类 FreqMixStyle 增强，新词配对 23/32→25/32、历史普通 109/223→121/223，未新增目标准入；V96 Flite 预检不足。"
+      ],
+      "next_step": "保留有限增强收益；不能以普通音素改善替代完整词。"
+    },
+    {
+      "id": "V097-V099",
+      "versions": [
+        97,
+        98,
+        99
+      ],
+      "title": "新 Magpie 来源与等预算替换",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V97: 64 普通词音频，39/64 严格完整、32/32 配对；V98: 96 槽替换，未见引擎错误 256/384→217/384、近音配对 14/32→23/32；开放完整词 0/128。"
+      ],
+      "next_step": "保留可复现替换，跨来源仍需独立完整序列证据。"
+    },
+    {
+      "id": "V100-V102",
+      "versions": [
+        100,
+        101,
+        102
+      ],
+      "title": "源比例、词中上下文与成熟度混杂",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V100: 首 96 来源预筛词中完整 0/8；V101: 32/32 相对但严格全序列 0；V102: 192 源替换使新词错误 70.83%→67.89%，配对 20/32→18/32，训练成熟度不同。"
+      ],
+      "next_step": "固定同文本同更新预算，并测成熟度。"
+    },
+    {
+      "id": "V103-V106",
+      "versions": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "title": "成熟度反事实与普通研究基线",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_BASELINE",
+      "observations": [
+        "V103: 776 原始 WAV×2 冻结权重 1552 forwards；V104/105: 1392 更新，128 新 VITS 样本，配对 37/64→51/64；研究保留 V102+24（25181 参数）。V106 Flite 预筛未通过。"
+      ],
+      "next_step": "以 V102+24 为普通词研究基线；不是两个产品唤醒模型。"
+    },
+    {
+      "id": "V107-V108",
+      "versions": [
+        107,
+        108
+      ],
+      "title": "平衡替换与模型容量",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V107: 48 matched-source 替换、1392 更新，未超过成熟基线；V108: 43821 参数扩大容量改善训练但未改善新词。"
+      ],
+      "next_step": "避免扩大规模或单一来源比例的重复实验。"
+    },
+    {
+      "id": "V109-V113",
+      "versions": [
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "title": "载体上下文与开放序列诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V109: 128 新 VITS；V110 可用载体预筛有限；V111: 32 槽替换无收益；V112 冻结回放无尾词提升；V113: 96/96 参考不在 Nbest。"
+      ],
+      "next_step": "遇到来源/标签问题，不靠更宽 beam 或单一阈值掩盖。"
+    },
+    {
+      "id": "V114-V115",
+      "versions": [
+        114,
+        115
+      ],
+      "title": "预计序列长度/计数辅助目标",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "三臂共 2088 更新；新 64 样本，四模型错误 239/237/239/236（424 参考音素），开放完整序列均 0。"
+      ],
+      "next_step": "淘汰无开放序列增益的长度/计数损失。"
+    },
+    {
+      "id": "V116-V118",
+      "versions": [
+        116,
+        117,
+        118
+      ],
+      "title": "双视图掩码增强与一致性",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "冻结开发合并错误 454/824→390/824（增强）或 385/824（一致性），配对 47→49；完整序列 0；V118 删除改善、替换增加。"
+      ],
+      "next_step": "保留候选但不晋升；检查不利词中配对。"
+    },
+    {
+      "id": "V119",
+      "versions": [
+        119
+      ],
+      "title": "词中 /r/-/m/ 跨渲染器",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "32 音频；Magpie 严格 6/16，VITS 0/16；配对均 8/8；普通候选错误下降但没有完整序列。"
+      ],
+      "next_step": "源生成意图非独立完整词标签。"
+    },
+    {
+      "id": "V120-V122",
+      "versions": [
+        120,
+        121,
+        122
+      ],
+      "title": "恢复原 680 TRAIN 与词中受控替换",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "恢复 680 原始训练 WAV；1904/1904 历史 greedy 一致；V121 两臂各 232 更新、16 槽替换；V122 同引擎留声线 16 条，普通错误 65→51/112 但严格 0/16，错误配对同样保留。"
+      ],
+      "next_step": "关键局部收益与非焦点改善分离，仍不足晋升。"
+    },
+    {
+      "id": "V123-V125",
+      "versions": [
+        123,
+        124,
+        125
+      ],
+      "title": "发音部位/方式与独立 frame-CE 教师",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V123/124: 三臂 696 更新，176 开发样本错误 640/631/640，严格均 0；V125 48 真实前向、2379 帧，严格皆 0。"
+      ],
+      "next_step": "不重复同一辅助损失；独立观察器也需完整词门禁。"
+    },
+    {
+      "id": "V126-V129",
+      "versions": [
+        126,
+        127,
+        128,
+        129
+      ],
+      "title": "大模型 SPAM、文本查询与显式音素反馈",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V126: 76 WavLM encodes，严格 0/76、配对 7/38；V127: 2056 检测 forwards，配对 31/38，Mero 5/5 0/71、Vosen 4/5 5/71。V128: 显式 S 反馈误接受 5→4/71，目标不变。V129: 66 原始记录、64 在契约内，显式音素仍有误接受。"
+      ],
+      "next_step": "保留教师绝对+相对证据，不作为真实标签。"
+    },
+    {
+      "id": "V130-V131",
+      "versions": [
+        130,
+        131
+      ],
+      "title": "Zipformer 显式查询与 POWSM 真实恢复",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V130: 142 行、1441 流、7805 次 decoder steps，eSpeak 目标 0，两个独立查询均不达标；V131: 425583426 参数 POWSM 可运行，原始 4/16 先行组严格 0/4，按预先规则停止。"
+      ],
+      "next_step": "技术运行恢复不等于原 W12 九控制证据；保留早停真实分母。"
+    },
+    {
+      "id": "V132-V133",
+      "versions": [
+        132,
+        133
+      ],
+      "title": "WavLM 跨渲染器查询示例",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V132: 52 行、1344 DTW，完整隐表示配对 26/26；V133: 42 显式音素行、40 独特 forward，相对配对 5/6，非绝对拒识。"
+      ],
+      "next_step": "相对区分可研究；绝对阈值需跨独立渲染器证据。"
+    },
+    {
+      "id": "V134-V135",
+      "versions": [
+        134,
+        135
+      ],
+      "title": "已知语言的 POWSM 与绝对相似度门禁",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V134: 32 forward、820 帧，已知英语相对 5/8→7/8，开放严格归一后 0→1/16；V135: Mero 0/3 eSpeak 命中，Vosen 标定不可分。"
+      ],
+      "next_step": "单独保留语言条件，不与原未知条件冒充同一模型证据。"
+    },
+    {
+      "id": "V136-V138",
+      "versions": [
+        136,
+        137,
+        138
+      ],
+      "title": "抗词归一化、异构教师及局部线索",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V136: 86 行、8864 DTW、四臂均未通过绝对拒识；V137: 84/86 契约内对照，nominal Vosen 4/5 且负例 4/23→0/23，eSpeak 仍 2/3 且 4/37。V138: 600 DTW，同引擎留一 variant 前缀配对 6/6，Mero/Memo 中段及 Vosen/Vozen 中段各 3/3。"
+      ],
+      "next_step": "新生成引擎、独立声线/词汇完整发音对照后再考虑蒸馏；所有数据均已暴露。"
+    }
+  ]
+}
