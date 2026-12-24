@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    159
+    169
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -19,7 +19,8 @@
     "https://github.com/jiying2007/kws-pipeline/pull/938",
     "https://github.com/jiying2007/kws-pipeline/pull/944",
     "https://github.com/jiying2007/kws-data/pull/497",
-    "https://github.com/jiying2007/kws-pipeline/pull/948"
+    "https://github.com/jiying2007/kws-pipeline/pull/948",
+    "https://github.com/jiying2007/kws-pipeline/pull/949"
   ],
   "records": [
     {
@@ -928,6 +929,141 @@
         "历史目标近音诊断错误87/208、严格1/32、配对12/16；预phase恢复phone head普通错误2028/2088，严格0/304。不作产品结论。"
       ],
       "next_step": "若门槛失败保留基线，研究下一条完整源独立声学监督路径；若通过也仅研究候选，不能晋升唤醒模型。"
+    },
+    {
+      "id": "V160",
+      "versions": [
+        160
+      ],
+      "title": "无长上下文稠密音素观察器真实前向",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "官方MBFA-Latin 14,870,965参数，AGPL-3.0研究用途，160次真实前向、25744个5ms帧，完整clip无文本开放segment DP。128普通完整0/128，相对配对22/64，32条历史目标近音配对3/16。初始词典把英语双元音绑定单个IPA token，后核对发现原生字典分开，因此仅作为初始契约诊断，不据此淘汰整个模型。"
+      ],
+      "next_step": "保留原始后验并按原作者英语token契约纠正，结果单独追加。"
+    },
+    {
+      "id": "V161",
+      "versions": [
+        161
+      ],
+      "title": "稠密音素原生双元音契约纠正",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "原作者Standard-G2P英语字典与segmenter证实未tie双元音分开；160精确缓存读回，新增teacher前向0，保留V160历史。普通开放错误1018/996，完整0/128，配对20/64；目标意图0/32、配对6/16。门槛未达。"
+      ],
+      "next_step": "稠密边界模型不等于真实音素识别教师，不在此路线上降低门槛。"
+    },
+    {
+      "id": "V162",
+      "versions": [
+        162
+      ],
+      "title": "冻结WavLM直接普通音素全序列读出",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V143与V149精确TRAIN并集202条、50普通尾词、三渲染器，8条去重，普通DEV尾词严格互斥，Flite/VITS渲染器互斥，Magpie不是源互斥。冻结大编码器仅拟合线性/MLP phone CTC头，2臂各432真实更新、9696呈现、438336帧。普通128行/824参考音素：线性358错误、完整10、配对64/64；MLP344错误、完整6、配对62/64，冻结小模型549错误、完整2、配对50。均未达到冻结绝对整词门槛。",
+        "两头分别29725/134941可训练参数；公共读出工具对两臂共320行原缓存预测与margin完全一致。目标近音诊断线性5/32、配对15/16；MLP2/32、配对10/16。"
+      ],
+      "next_step": "强相对区分不能替代开放完整词，通过固定开放beam验证是否为search问题。"
+    },
+    {
+      "id": "V163",
+      "versions": [
+        163
+      ],
+      "title": "冻结音素读出LM-free开放beam反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "两头各160缓存前向，共320，固定beam32、无词典无LM无目标候选限制。普通线性greedy→beam完整10→9/128，119/128参考完整路径确切概率低于beam最佳；MLP6→6/128，122/128参考低于最佳。"
+      ],
+      "next_step": "冻结V162原gate，证实开放完整词问题并非主要由greedy搜索造成；无需继续调beam或阈值。"
+    },
+    {
+      "id": "V164",
+      "versions": [
+        164
+      ],
+      "title": "普通词汇与源覆盖扩展的冻结表示实际前向",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "严格排除V139普通尾词和全部DEV原始哈希，精确旧TRAIN 552条、70尾词、三源200/200/152；复用202条，新增真实WavLM前向350条、16455新帧，合计25587帧。"
+      ],
+      "next_step": "仅训练普通线性读出，匹配V162更新和每源呈现次数，不把较多独立源样本等同于独立真值。"
+    },
+    {
+      "id": "V165",
+      "versions": [
+        165
+      ],
+      "title": "线性读出扩大词汇同预算因果试验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V162固定线性头初始化、归一化、每源70/70/62样本/epoch、432更新、9696呈现，循环覆盖552条原普通TRAIN；实际444972帧，帧数非强行配平。普通错误324/824、完整7/128、配对64/64；历史目标意图完整10/32、配对16/16。门槛未通过。"
+      ],
+      "next_step": "仅在普通完整词预筛通过时保留更广读出作研究候选；目标标签和真机验收仍未准入。"
+    },
+    {
+      "id": "V166",
+      "versions": [
+        166
+      ],
+      "title": "直接音素线性读出层深同roster对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "96普通同一原始TRAIN、三源各32，冻结WavLM层12/24独立归一化、同训练seed/计划。各192实际更新、4608呈现、202512帧，新增teacher前向0。普通开放错误752/935（824参考）、完整0/0 of128、配对57/51 of64；训练严格96/84 of96。"
+      ],
+      "next_step": "仅解释冻结表示和训练泛化差别，不重复匿名单位或拟合开发阈值，不据配对性能认定真实唤醒。"
+    },
+    {
+      "id": "V167",
+      "versions": [
+        167
+      ],
+      "title": "扩大普通词汇读出的固定开放路径核验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "仅用160精确缓存完成固定beam32读回，新增teacher前向0、优化0。普通greedy→beam完整7→7/128，参考完整序列低于开放最佳121/128；目标近音意图greedy→beam完整10→7/32，参考低于开放最佳25/32。目标正类greedy严格5/8（r-m）和2/8（v-b），近音完整2/8与1/8；目标意图相对配对16/16并不能证明完整词、拒识或唤醒事件。"
+      ],
+      "next_step": "保留V165原门槛失败；不把相对配对或开放beam诊断当作新产品验收。"
+    },
+    {
+      "id": "V168",
+      "versions": [
+        168
+      ],
+      "title": "完整词跨源退化逐条核验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同一128普通词按原始哈希及参考序列连接，旧到新完整→完整3、完整→错误7、错误→完整4、错误→错误114；编辑改善61、退化32、持平35，净减少34。Magpie净减少29、Flite净增加8、两个VITS组净减少8和5。7个完整退化全部来自两个VITS组。",
+        "对7个失去完整识别及候选编辑距离至少3的58条进行116次固定头前向、5010个精确CTC序列分数，无新增teacher前向或优化。7个退化参考都低于固定开放路径；5个重复单音素反事实高于参考，0个焦点替换高于参考。最优编辑路径范围确认插入6、前缀删除2、其余删除1。不能将已曝光诊断作为准入或阈值依据。",
+        "基线权重 f06e029ebb3c68a925a8302382a7fd5cfb51e2c3719f9faa609fc608d723ad47；候选权重 ad408991113bbba0b592d698ce22595ab0f26aab326d20ef5953ccfa43c10a37；固定诊断报告 SHA256 7ce86eec121ba58c0820ae4cda8b42a3f824008c62f72ea852286f2c3cc0ca3d。"
+      ],
+      "next_step": "用全新声源、词汇和声线预登记完整词/重复和末尾证据验证；区分训练成熟度与覆盖，不用曝光样本调解码。"
+    },
+    {
+      "id": "V169",
+      "versions": [
+        169
+      ],
+      "title": "重复音素精确首进入状态分布与尾部上下文反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "在全部16条普通词末尾单T历史开发样本上运行原始重编码、固定原始归一化补3200零样本、生产重归一化补零，48次实际WavLM前向，160次固定读出，新增优化0。原始缓存逐行特征最大偏差0。逐帧首进入质量和精确CTC总分一致；玩具穷举、重复和确定blank尾控制通过。原始重复优于完整参考V162 7/16、V165 9/16；固定归一化原帧5/16和9/16、完整补零4/16和8/16；生产原帧5/16和8/16、完整5/16和8/16。",
+        "四条已曝光末尾重复退化的候选，原始4/4重复优于参考；固定上下文原帧4/4，全帧3/4；生产原帧与全帧均3/4。原始第二T进入中位数位于结束前6至7帧（120至140ms），末5帧平均条件质量0.41%。仅一条固定补零反转参考优势，另三条在完整补零中仍重复占优；不是统一尾新增机会问题，补零不是有效普适修复。缺少实际真重复独立对照。",
+        "V162线性权重 f06e029ebb3c68a925a8302382a7fd5cfb51e2c3719f9faa609fc608d723ad47；V165线性权重 ad408991113bbba0b592d698ce22595ab0f26aab326d20ef5953ccfa43c10a37；报告SHA256 7a6aed833af07f97fc471781e5bacdccc9505145cdc49402eb2162d92bc1b279。"
+      ],
+      "next_step": "停止在已曝光样本上调补零或去重；预登记全新词汇、声线、渲染器的单音素与真重复对照，分离完整词监督、成熟度和边界机制后再训练。"
     }
   ]
 }

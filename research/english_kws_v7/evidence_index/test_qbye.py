@@ -15,6 +15,9 @@ import lattice_ctc
 import lattice_diagnostics
 import batched_lattice
 import shared_units
+import dense_phone
+import open_ctc
+import phone_probe
 
 
 class QbyeTests(unittest.TestCase):
@@ -331,6 +334,76 @@ class SharedUnitTests(unittest.TestCase):
         a=np.eye(2)
         with self.assertRaisesRegex(ValueError,"incomplete"):
             shared_units.shared_targets_and_retrieval({'x':{'a':a,'b':a,'c':a},'y':{'a':a,'b':a}},a,{'x':dict(a=3,b=3,c=3),'y':dict(a=3,b=3)})
+
+
+
+class DensePhoneTests(unittest.TestCase):
+    def test_open_score_against_exhaustive_paths(self):
+        rng=np.random.default_rng(160001)
+        for T in range(1,6):
+            lp=np.log(rng.dirichlet(np.ones(3),T));mins=np.array([1,2,3])
+            vals=[]
+            for path in itertools.product(range(3),repeat=T):
+                runs=[(c,len(list(g))) for c,g in itertools.groupby(path)]
+                if all(n>=mins[c] for c,n in runs):vals.append(sum(lp[t,c] for t,c in enumerate(path)))
+            seg,val=dense_phone.open_decode(lp,mins)
+            self.assertAlmostEqual(val,max(vals),places=11)
+            self.assertEqual(seg[0][1],0);self.assertEqual(seg[-1][2],T)
+            self.assertTrue(all(b-a>=mins[c] for c,a,b in seg))
+    def test_conditional_optional_silence_bruteforce(self):
+        p=np.array([[.2,.5,.3],[.3,.6,.1],[.4,.2,.4],[.2,.4,.4]])
+        lp=np.log(p);mins=np.array([1,2,1])
+        wanted={(1,2),(0,1,2),(1,2,0),(0,1,2,0)}
+        vals=[]
+        for path in itertools.product(range(3),repeat=len(p)):
+            runs=[(c,len(list(g))) for c,g in itertools.groupby(path)]
+            if tuple(c for c,_ in runs) in wanted and all(n>=mins[c] for c,n in runs):
+                vals.append(sum(lp[t,c] for t,c in enumerate(path)))
+        self.assertAlmostEqual(dense_phone.conditional_score(lp,mins,[[0],[1],[2],[0]],optional=(0,3)),max(vals),places=11)
+    def test_dense_no_blank_or_impossible(self):
+        lp=np.log(np.array([[.5,.5],[.5,.5]]));m=np.array([3,3])
+        self.assertEqual(dense_phone.conditional_score(lp,m,[[0],[1]]),-np.inf)
+        with self.assertRaisesRegex(ValueError,"no open path"):dense_phone.open_decode(lp,m)
+        with self.assertRaisesRegex(ValueError,"bad labels"):dense_phone.conditional_score(lp,np.ones(2,dtype=int),[[0,0]])
+
+
+
+class OpenCTCTests(unittest.TestCase):
+    def test_prefix_beam_all_paths(self):
+        p=np.array([[.3,.5,.2],[.4,.2,.4],[.1,.6,.3],[.5,.2,.3]])
+        want={}
+        for path in itertools.product(range(3),repeat=len(p)):
+            y=tuple(c for i,c in enumerate(path) if c and (i==0 or c!=path[i-1]))
+            want[y]=want.get(y,0.)+np.prod([p[i,c] for i,c in enumerate(path)])
+        got=dict(open_ctc.prefix_beam(np.log(p),beam=128))
+        self.assertEqual(set(got),set(want))
+        for key,score in got.items():self.assertAlmostEqual(np.exp(score),want[key],places=12)
+    def test_prefix_requires_blank_for_repeated(self):
+        p=np.array([[.01,.99],[.99,.01],[.01,.99]])
+        pred,z=open_ctc.prefix_beam(np.log(p),beam=8)[0]
+        self.assertEqual(pred,(1,1))
+        with self.assertRaises(ValueError):open_ctc.prefix_beam(np.log(p),beam=0)
+
+
+
+@unittest.skipUnless(importlib.util.find_spec("torch"),"Torch optional; local readout test")
+class PhoneProbeTests(unittest.TestCase):
+    def test_shape_ctc_and_no_pad_gradient(self):
+        import torch
+        a,l=phone_probe.pack_features([np.eye(3,dtype=np.float32),np.eye(3,dtype=np.float32)[:2]])
+        self.assertEqual(tuple(a.shape),(2,3,3))
+        h=phone_probe.build_head(3,4,hidden=5);z=h(a);z.retain_grad()
+        v=phone_probe.ctc_nll(z,l,[[1,2],[2]])
+        self.assertTrue(torch.isfinite(v).all());v.sum().backward()
+        self.assertTrue((z.grad[1,2]==0).all())
+        self.assertTrue(torch.isfinite(h[0].weight.grad).all())
+    def test_bad_target_fails_closed(self):
+        import torch
+        z=torch.zeros(1,2,3)
+        with self.assertRaisesRegex(ValueError,"infeasible"):
+            phone_probe.ctc_nll(z,torch.tensor([2]),[[1,1]])
+        with self.assertRaisesRegex(ValueError,"invalid target"):
+            phone_probe.ctc_nll(z,torch.tensor([2]),[[0]])
 
 
 if __name__ == "__main__":
