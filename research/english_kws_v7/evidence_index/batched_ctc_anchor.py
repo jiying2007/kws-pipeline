@@ -23,7 +23,17 @@ def batch_anchor_mass(lp,lengths,labels,label_lengths,positions,mask):
     # CTC/Torch log probs use fp32/fp64; sentinel safe in these dtypes.
     if lp.dtype not in (torch.float32,torch.float64):raise ValueError("fp32/fp64 required")
     steps=torch.arange(T,device=lp.device)[:,None]
-    if not (mask & (steps<lengths[None,:])).any(0).all():raise ValueError("empty valid anchor interval")
+    # Earliest/latest legal occurrence of a reference *state*, accounting
+    # for mandatory intervening blank frames between identical neighbors.
+    repeats=torch.zeros_like(labels)
+    repeats[:,1:]=(labels[:,1:]==labels[:,:-1]) & valid_l[:,1:]
+    cumulative=repeats.cumsum(1)
+    before=cumulative.gather(1,positions[:,None]).squeeze(1)
+    total=cumulative.gather(1,(label_lengths-1)[:,None]).squeeze(1)
+    earliest=positions+before
+    latest=lengths-1-(label_lengths-1-positions)-(total-before)
+    if not (lengths>=label_lengths+total).all():raise ValueError("unreachable reference sequence")
+    if not (mask & (steps>=earliest[None,:]) & (steps<=latest[None,:])).any(0).all():raise ValueError("unreachable anchor state")
     seq=torch.zeros(B,S,dtype=torch.long,device=lp.device);seq[:,1::2]=labels.clamp(0,C-1)
     sidx=torch.arange(S,device=lp.device)[None,:];valid=sidx<=2*label_lengths[:,None];anch=sidx==(2*positions[:,None]+1)
     skip=torch.zeros_like(valid);skip[:,2:]=(seq[:,2:]!=0)&seq[:,2:].ne(seq[:,:-2])

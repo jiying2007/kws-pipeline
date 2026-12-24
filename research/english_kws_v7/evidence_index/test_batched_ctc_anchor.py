@@ -27,3 +27,34 @@ class AnchorBatchTests(unittest.TestCase):
     def test_invalid(self):
         lp=torch.zeros(3,1,3);labs=torch.tensor([[1]])
         with self.assertRaises(ValueError):batch_anchor_mass(lp,torch.tensor([3]),labs,torch.tensor([1]),torch.tensor([0]),torch.zeros(3,1,dtype=torch.bool))
+
+    def test_repeated_reference_reachability(self):
+        labels=torch.tensor([[1,1]]);lens=torch.tensor([2]);position=torch.tensor([1])
+        with self.assertRaisesRegex(ValueError,'unreachable reference'):
+            batch_anchor_mass(torch.zeros(2,1,3),torch.tensor([2]),labels,lens,position,torch.ones(2,1,dtype=torch.bool))
+        lp=torch.zeros(3,1,3).log_softmax(-1)
+        with self.assertRaisesRegex(ValueError,'unreachable anchor'):
+            batch_anchor_mass(lp,torch.tensor([3]),labels,lens,position,torch.tensor([[True],[False],[False]]))
+        a,b=batch_anchor_mass(lp,torch.tensor([3]),labels,lens,position,torch.tensor([[False],[False],[True]]))
+        torch.testing.assert_close(a,b)
+
+    def test_exhaustive_single_frame_reachability(self):
+        import itertools
+        from ctc_anchor import anchor_mass
+        tested=0
+        for n in range(1,4):
+            for lab in itertools.product([1,2],repeat=n):
+                for t in range(1,7):
+                    lp=torch.full((t,1,3),-np.log(3),dtype=torch.double)
+                    for pos in range(n):
+                        for k in range(t):
+                            mask=torch.zeros(t,1,dtype=torch.bool);mask[k]=True
+                            a,b=anchor_mass(lp[:,0,:].numpy(),lab,pos,mask[:,0].numpy())
+                            args=(lp,torch.tensor([t]),torch.tensor([lab]),torch.tensor([n]),torch.tensor([pos]),mask)
+                            if not np.isfinite(b):
+                                with self.assertRaises(ValueError):batch_anchor_mass(*args)
+                            else:
+                                c,d=batch_anchor_mass(*args)
+                                self.assertAlmostEqual(float(c),a,places=10);self.assertAlmostEqual(float(d),b,places=10)
+                            tested+=1
+        self.assertEqual(tested,714)
