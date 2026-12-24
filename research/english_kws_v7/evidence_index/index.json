@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    138
+    142
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -644,6 +644,60 @@
         "V136: 86 行、8864 DTW、四臂均未通过绝对拒识；V137: 84/86 契约内对照，nominal Vosen 4/5 且负例 4/23→0/23，eSpeak 仍 2/3 且 4/37。V138: 600 DTW，同引擎留一 variant 前缀配对 6/6，Mero/Memo 中段及 Vosen/Vozen 中段各 3/3。"
       ],
       "next_step": "新生成引擎、独立声线/词汇完整发音对照后再考虑蒸馏；所有数据均已暴露。"
+    },
+    {
+      "id": "V139",
+      "versions": [
+        139
+      ],
+      "title": "跨渲染器有向音素对比与多层教师",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "160 次真实 WavLM forward，6698 帧，5 层；三渲染器/词汇隔离普通对照 48/48 双向，独立词汇同 VITS 渲染器确认 16/16，已暴露目标/近音配对方向 16/16。最终层完整句平均差基线本身满分；嵌套挑层未超过基线，未达到预先改善门槛。",
+        "相对有向差需同时获得配对音频，不能作为单条唤醒判决。"
+      ],
+      "next_step": "保留满分的相对配对教师，禁止把它当独立全词发音或实际唤醒准确率。"
+    },
+    {
+      "id": "V140",
+      "versions": [
+        140
+      ],
+      "title": "单条音频绝对焦点音素分类",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定最终层全句普通对照 41/48 完整配对、89/96 单条；嵌套选层 28/48、76/96。历史 eSpeak 目标及近音配对绝对正确 0/6，表明相对音素可分不等于绝对判断。"
+      ],
+      "next_step": "不再用同一批开发集选择单条阈值，也不推进目标拟合。"
+    },
+    {
+      "id": "V141",
+      "versions": [
+        141
+      ],
+      "title": "来源及声线偏差正交消除",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "原始、来源正交、来源+声线正交固定对照均 41/48；同条音频首段锚点 17/48。三种完整句方向均保留旧 eSpeak 绝对 0/6。"
+      ],
+      "next_step": "常量线性来源偏差去除不足；保留反证，不重复此方案。"
+    },
+    {
+      "id": "V142",
+      "versions": [
+        142
+      ],
+      "title": "目标盲态渲染器条件截距",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "28 次真实 WavLM forward、1510 帧；eSpeak 普通锚点留词汇组完整配对 2/14→10/14，已暴露 eSpeak 目标/近音绝对正确 0/6→1/6，未通过预设门槛。",
+        "R/M 仅 2 个词汇组、V/B 7 组；普通锚点与目标显式 variant 不同，不能作为独立发音真值。"
+      ],
+      "next_step": "不以渲染器专用截距解决全词独立真值；下一阶段聚焦新渲染器、供体独立和完整词证据。"
     }
   ]
 }
