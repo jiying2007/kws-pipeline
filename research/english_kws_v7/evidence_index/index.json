@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    248
+    253
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -2113,6 +2113,84 @@
         "参考辅助训练，混合为已见源未见词。无目标/近音训练，无真实产品验收。报告 a4afdf6ce575e014c1e3b3d90bd4213d8b8fc3976829f4d69bc3386b7d74e469。"
       ],
       "next_step": "根据开放结果与旧V230对照，仅保留可信收益；不得用oracle或同源改进替代双词准入。"
+    },
+    {
+      "id": "V249",
+      "versions": [
+        249
+      ],
+      "title": "开放分段层级与固定时长交叉归因",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "同V248弱训练段、分类权重与更新数，冻结L6两原头逐条复现，新增L24两头各150实际更新，均242 phone、伪blank112/110，300更新105900段呈现；四头各86缓存读出，三固定时长模式（均匀、臂内、共享Pink训练表）。臂内表最大绝对差0.11958，不能把不同表的结果全归因于源混合。",
+        "同源Pink臂固定经验时长L6/L24错误96/115，严格14/7于76；混合臂经验时长104/126、严格8/5；同共享Pink经验时长91/124、严格15/2。均匀时长各臂均0严格；说明早层身份与长度均有作用。混合共享Pink时长VTL21/20错于44，严格皆0/10；仍无跨源完整词晋升。",
+        "VTL逐条精确参考序列与当前最优路径所发序列的全分段概率，L6 mixed臂内8/10、共享10/10参考低于输出证据；L24对应9/10与9/10。最佳路径不等于最佳序列；两帧穷举反例和完整序列DP数值测试。报告 66fbcbf8c5ad267c77945c90b9ad4043f9dccafbee3e085d02541473e88f07f7，L24 Pink头 624179bb135d20aeee9c3982c7dba6496869a58f9a345625e37fba9f84232e85，mixed头 77126941c0cafb2e938d9f9f563462948e5f926bf1c7a0bde85a24042fe2bd6c。"
+      ],
+      "next_step": "扩大真实普通合成音素身份多渲染器覆盖，固定共享训练期时长以隔离representation收益，不以搜索加宽或单源整词替代跨源。"
+    },
+    {
+      "id": "V250",
+      "versions": [
+        250
+      ],
+      "title": "广词汇冻结早层编码与前向截断等价",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V165完整552原普通三渲染器训练roster，实际早层552次前向、25587帧；额外6次原完整教师对照，L6逐元素最大差0.0；同原L24缓存最大差0.00010186434。早层hook阻断后续计算，仅eager eval语义，不宣称端侧性能。报告 83982346a092d45bce2790618cedb78b8524058015a4d0365dc17a0b2e1eb51e。"
+      ],
+      "next_step": "完整相同样本呈现、同架构及初始化对照早层和最终层。"
+    },
+    {
+      "id": "V251",
+      "versions": [
+        251
+      ],
+      "title": "全552普通三渲染器早层vs末层CTC实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "完整相同552训练，独立同形线性CTC头从同随机种子开始，各432更新9696呈现、相同固定帧、各用全TRAIN层独立标准化；冻结旧160目标/普通开发及86物理词汇留出，不提供参考边界。",
+        "L24 普通 310/824错, 严格5/128, 配对64/64；历史目标诊断 51/208错, 严格8/32；Pink 453/308错, 严格0/76；VTL 33/44错, 严格0/10。 帧444972；权重 f89f41e2432735a810cf749706e92d01cf42cbecea819bad3f842f7815853849；标准化 310dfcd7ff3fce08a27dba92f9dcc774bf7ffae00e8112aaace002e044de1abb；gate False。",
+        "L6 普通 776/824错, 严格1/128, 配对52/64；历史目标诊断 108/208错, 严格5/32；Pink 542/308错, 严格0/76；VTL 93/44错, 严格0/10。 帧444972；权重 d929b39240dd6409032634495e8171e1c3bf24a3d02f1b08d7bd8a6901c11882；标准化 8b52df3379c8529647f8b8dd3036542850731a229b82570f185e680371df380d；gate False。",
+        "报告 c7751cfcf69d0640925920dd8e49868388c43a9edc1e9d4655c6ae5d603d1ce8。"
+      ],
+      "next_step": "以严格完整词及源外指标为准；另做同词汇渲染器置换，不降低门禁。"
+    },
+    {
+      "id": "V252",
+      "versions": [
+        252
+      ],
+      "title": "固定76同文本渲染器交换及早层交叉训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "相同76词及完整标签，固定共享76 TinyVoca，再等量替换76 eSpeak或Magpie；四臂各210实际更新4560呈现。Magpie在eSpeak臂未见训练渲染器，其他Flite/VITS/物理源均未见训练；所有评估为旧DEV。",
+        "unseen_magpie_L24 普通 385/824错, 严格1/128, 配对62/64；历史目标诊断 95/208错, 严格1/32；Pink 452/308错, 严格0/76；VTL 32/44错, 严格0/10。 Magpie单源79/204错，严格0/32；实际帧241830，权重 a170d97725313b8bdcf2bf126e819aacb87c0062ef1ac1277e9d5d66983b0f44，标准化 81465e13a3b880dc52d4f5568c7ca6d8bb407b509c5bb0dd243ef0e3bb43ad9b。",
+        "unseen_magpie_L6 普通 977/824错, 严格0/128, 配对59/64；历史目标诊断 153/208错, 严格3/32；Pink 825/308错, 严格0/76；VTL 121/44错, 严格0/10。 Magpie单源228/204错，严格0/32；实际帧241830，权重 271531832b0ec48633ee1bcbe4e7793415b3039bd3b9e7abff74ba1ae1dc73c8，标准化 a9a7a0a74b24fc3e564451a3373d16b7eb8496c1b716ce58c57fd9b96fa319bf。",
+        "seen_magpie_L24 普通 509/824错, 严格2/128, 配对63/64；历史目标诊断 82/208错, 严格4/32；Pink 606/308错, 严格0/76；VTL 68/44错, 严格0/10。 Magpie单源126/204错，严格2/32；实际帧195780，权重 343cfadf26c374fe3dd5a0fbeb3df2cf000fdb6f020645f73b069b58f451a455，标准化 3c5306b784293c5844923238cc248e59dd67bce6bee898831558b5cb3a75b34e。",
+        "seen_magpie_L6 普通 591/824错, 严格0/128, 配对63/64；历史目标诊断 142/208错, 严格3/32；Pink 698/308错, 严格0/76；VTL 88/44错, 严格0/10。 Magpie单源147/204错，严格0/32；实际帧195780，权重 cff0b51eaaad3667ffd06a78cfb07483a58afc21eb81e7096dfc73952758d904，标准化 c6ad354d1fb71dbc5f1a03fc7118d4d034e39423da8336ae82872d9a7e92632a。",
+        "报告 26b4a72d94cd1afbc678c695d99a179c2bd60aeeee9b5bb9910da9cde4cc6406。"
+      ],
+      "next_step": "保留真实源未见对照并根据完整词决定，不以配对或单源数字取代。"
+    },
+    {
+      "id": "V253",
+      "versions": [
+        253
+      ],
+      "title": "广词汇冻结早层与末层开放beam回读",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "冻结V251两头各246已暴露原缓存实际读出，固定开放LM-free CTC beam32、参考与最佳输出精确序列概率比较，无新优化或目标列表。",
+        "L6 全246行greedy/beam错误1519/1562，严格6/7，参考低于输出证据239。ordinary_confirmation/vits-fresh-lex-voice 218→218错、严格0→0于32；ordinary_selection/flite 107→111错、严格0→0于32；ordinary_selection/magpie 116→117错、严格1→1于32；ordinary_selection/vits 335→332错、严格0→0于32；physical/pink 542→551错、严格0→0于76；physical/vtl 93→112错、严格0→0于10；target_diagnostic/V70 53→54错、严格0→0于12；target_diagnostic/V76 3→3错、严格5→6于8；target_diagnostic/espeak 52→64错、严格0→0于12。",
+        "L24 全246行greedy/beam错误847/925，严格13/10，参考低于输出证据236。ordinary_confirmation/vits-fresh-lex-voice 97→100错、严格0→0于32；ordinary_selection/flite 78→74错、严格1→1于32；ordinary_selection/magpie 50→50错、严格4→4于32；ordinary_selection/vits 85→91错、严格0→0于32；physical/pink 453→502错、严格0→0于76；physical/vtl 33→35错、严格0→0于10；target_diagnostic/V70 20→19错、严格1→1于12；target_diagnostic/V76 4→4错、严格4→4于8；target_diagnostic/espeak 27→50错、严格3→0于12。",
+        "报告 c736537b0a51dcee15fd7bb2a794ac279270ca5e216bd2c7532c0aaa8530b080。"
+      ],
+      "next_step": "仅把有真实跨源绝对识别收益的候选作为后续研究基线，正式目标准入保持原门禁。"
     }
   ]
 }
