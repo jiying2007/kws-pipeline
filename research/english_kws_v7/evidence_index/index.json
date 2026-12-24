@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    289
+    297
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -2852,6 +2852,154 @@
         "真实时间优于均匀软位置部分指标，但长词/均衡泛化错误245/242仍差于无辅助226/215；物理完整28vs26且非全部指标同时改善，淘汰时间辅助晋升。训练 6f5a73b0e1eb2165bfdbd3c24946346b7965fe48191e10bbb9cf71075d00e3e3；物理 1b02499649a25ad8aeeed29e877288e6971b6fd93a38fbefd42b6bd1304caa12。累计2376实际更新53328呈现，602旧物理冻结读出、288先前头新均衡留出读出。"
       ],
       "next_step": "保留expanded_864为新长词/均衡研究候选，并保留旧候选；不重复弱时间池化或扩大旧物理采样剂量。"
+    },
+    {
+      "id": "V290",
+      "versions": [
+        290
+      ],
+      "title": "VTL公开固定版本实际文件清单完整实查",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定公开MIT VTL版本6d817cc306af2f511c443fa49282476f6c2a6e77，官方树目录逐页完整枚举，非宣传数据集规模；未按猜测文件路径重复请求之前404。",
+        "male/wav发布文件9997，10页完整，目录回执SHA 082a701431a6534d8221ecde21b223e588453fdb80aa4f7348b2e17a5fb9c895。",
+        "female/wav发布文件9998，10页完整，目录回执SHA d47eac922ecc165d865a16ef338bd23da8cd7954fec706c89f8543951fa3cbbf。",
+        "male/landmarks发布文件8338，9页完整，目录回执SHA 8a9f7935600ba1c00b87e51098a4641c23cdc7c0530948bc5e31050cd525c735。",
+        "female/landmarks发布文件10000，10页完整，目录回执SHA 5766b32a82b904fedfa38150af15bad514342ca5fe32410b3db4e3be5105488a。",
+        "四目录同词交集0；男声WAV与同声线landmarks有182原始词交集，女声1170；支持词典候选73/593。清单报告 81601eb428b932f3ca1532de5e012206b1983e1320a721b6c6f3c40fc51f7817。"
+      ],
+      "next_step": "只用实际发布音频和元数据配对，避免猜路径。"
+    },
+    {
+      "id": "V291",
+      "versions": [
+        291
+      ],
+      "title": "严格男配置训练女配置留出双渲染器真实原件",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "先尝试两配置全部四文件交集，0候选、未下载任何音频；改为单一对应名义配置的Pink/VTL同词同音素匹配，核对5个既存Pink完整父分片SHA与VTL发布文件SHA/git对象。",
+        "81实际候选元数据81/81标签一致；固定男配置13词TRAIN，女配置18独立词held，Pink各词来自不同预设父分片角色，词/音素/粗词族与旧目标近音排除。31/31对原音频文件实际验证，共62条。两源配对，训练/留出名义配置也不同；没有两声线同时匹配，不作为真人真值。",
+        "选择 b47a4967d89016ccc911a6d8fbcdb1f096c0ca829dc2b5accfa39ad35586abb1；提取 d1c46809535f462cb3330ffc782c6e2141558166430c67c465208ec87474e0f6。"
+      ],
+      "next_step": "另设同父分片女配置扩展，保留词/音素分离，单独解释。"
+    },
+    {
+      "id": "V292",
+      "versions": [
+        292
+      ],
+      "title": "同配置跨渲染器词汇覆盖补充",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "旧严格留出未动。追加36女配置普通训练词（每3–8音素6词），与严格训练/留出词、音素、粗词族及既有证据分离；与严格留出共享父分片/名义配置，不能声称配置独立。96/96有效元数据，36/36配对实际核验，共72原音频。",
+        "选择 b23530c1030393cb614be333807e3638467472dd64386a9cae88246a7cf348b5；提取 0ab20c00e96b1bf9b09a9bc1dd479e933eaa2a3dec4560572407c279f9f29c81。"
+      ],
+      "next_step": "同配对词槽控制下分别拟合单源/双源，不混合严格与扩展结论。"
+    },
+    {
+      "id": "V293",
+      "versions": [
+        293
+      ],
+      "title": "Pink与VTL真实匹配音频教师特征",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "67组原始配对共134真实官方Whistle singleton L8/L14前向、3205帧；四互斥worker各1旧控制，共4对照隐藏/原生概率逐元素一致；无新生成音频或目标标签。",
+        "pink/held 18条，462帧。",
+        "pink/train 13条，329帧。",
+        "pink/train_extra 36条，863帧。",
+        "vtl/held 18条，418帧。",
+        "vtl/train 13条，297帧。",
+        "vtl/train_extra 36条，836帧。",
+        "报告 e52cf21a188e377c296f7014258905fc982f2e0d960c8ba8ae4d4c65a6edc898。"
+      ],
+      "next_step": "固定相同词与同名义配置，等预算源交换。"
+    },
+    {
+      "id": "V294",
+      "versions": [
+        294
+      ],
+      "title": "双渲染器同词槽单源与混合等预算六臂",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "普通神经/规则552训练原件固定，1940/9696物理槽固定、配对词槽完全相同；严格13男词和扩展49词（追加36女词）；各Pink-only/VTL-only/交替混合，六臂432更新9696呈现。隔离只在冻结大编码器之后的读出训练层成立，非声源独立预训练。新留出18女词双源36条。",
+        "冻结v273/broad_concat新配对Pink/VTL错误118/116于各99，双侧完整0/18。",
+        "冻结v281/expanded_concat新配对Pink/VTL错误64/95于各99，双侧完整0/18。",
+        "冻结v286/expanded_864新配对Pink/VTL错误48/88于各99，双侧完整0/18。",
+        "strict_pink Pink/VTL配对留出错误98/113于各99、完整0/0于各18，双侧0/18；普通128错误203/824，扩展256357/1568；旧物理329/352完整0/86。SHA 5f3c891e298415af51ca442bce086f272c0f9acf628d58518a2e3be1b216e475。",
+        "strict_vtl Pink/VTL配对留出错误114/102于各99、完整0/0于各18，双侧0/18；普通128错误184/824，扩展256325/1568；旧物理400/352完整0/86。SHA 28285952dddd6b4b9ff4400d6f06eeabadccda2228ce54a70f512c0665df0de5。",
+        "strict_mixed Pink/VTL配对留出错误101/104于各99、完整0/0于各18，双侧0/18；普通128错误201/824，扩展256324/1568；旧物理331/352完整0/86。SHA ba3d32527b1eab0f3f2715c11c2acf4f8c25a95a0079af9146de9def33c3b95b。",
+        "expanded_pink Pink/VTL配对留出错误43/94于各99、完整1/0于各18，双侧0/18；普通128错误212/824，扩展256353/1568；旧物理229/352完整5/86。SHA 8940c3ce6c6294803571ec4e2db3abdfe62577d2f1e7caf35cc2b01471cca29c。",
+        "expanded_vtl Pink/VTL配对留出错误90/28于各99、完整0/4于各18，双侧0/18；普通128错误165/824，扩展256297/1568；旧物理332/352完整0/86。SHA 1ba5035999b7506f597863eed34a3599a22f8a8d2d6f963e330dcbd2740e790f。",
+        "expanded_mixed Pink/VTL配对留出错误44/39于各99、完整1/2于各18，双侧0/18；普通128错误179/824，扩展256320/1568；旧物理223/352完整1/86。SHA 7f686195e5d8210e4777891d613886b08b1ccdb40a54e2ff8221695cc6ce173f。",
+        "扩展同词混合44/39平衡优于Pink单源43/94和VTL单源90/28；两源整词均正确仍0/18。报告 941d6ec3a4b76b08387a5ae534f6b0855ce31df33d7370bf2d87348a194b51bb；公开 paired_renderer_metrics.py。"
+      ],
+      "next_step": "将VTL来源覆盖补入现有成熟混合训练，不改变其他来源槽。"
+    },
+    {
+      "id": "V295",
+      "versions": [
+        295
+      ],
+      "title": "固定成熟模型来源预算扩大VTL训练覆盖",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V286 expanded864普通/Pink全部槽身份，VTL唯一普通训练词源18→67，只改变原VTL槽身份；同初始seed、优化器及源配额，432/864两个检查点，独立新女配置配对留出保持。",
+        "vtl_expanded_432 432更新9696呈现；新配对Pink/VTL错误49/47于各99、完整1/1于各18；普通128错误186/824、扩展256335/1568、旧物理128/352完整17/86；历史意图完整20/32。SHA 82cc4106803d0c3b1717d97a1e9bd569f5a9107c4c3be9d5f1e47262041e5c5c。",
+        "vtl_expanded_864 864更新19392呈现；新配对Pink/VTL错误49/41于各99、完整0/1于各18；普通128错误193/824、扩展256365/1568、旧物理118/352完整22/86；历史意图完整19/32。SHA 22403aa07f80da3b6edf3a09a9a9e55adbea3f128352378701ade58b4add21a2。",
+        "同成熟度原冻结V286扩展864 Pink/VTL48/88；增加VTL后49/41，跨源差缩小但整体旧物理24→22，新配对双完整仍0；仅开发候选。报告 5a6329956a1272c26849e8fb3c30e4deb41c7d44e2b25f96a5955c2aa682f70e。"
+      ],
+      "next_step": "同时保留旧平衡候选和新VTL域候选，不能以局部收益宣称正式晋升。"
+    },
+    {
+      "id": "V296",
+      "versions": [
+        296
+      ],
+      "title": "跨源读出八检查点普通物理对立回读",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "八冻结模型检查点各86实际旧物理读出，688累计；精确双侧参考序列质量、排序/绝对焦点界限。",
+        "strict_pink：pink/rm 双侧13/18焦点2/36完整0/36；pink/vb 双侧2/20焦点7/40完整0/40；vtl/rm 双侧0/1焦点1/2完整0/2；vtl/vb 双侧3/4焦点6/8完整0/8。",
+        "strict_vtl：pink/rm 双侧13/18焦点15/36完整0/36；pink/vb 双侧4/20焦点13/40完整0/40；vtl/rm 双侧0/1焦点1/2完整0/2；vtl/vb 双侧4/4焦点7/8完整0/8。",
+        "strict_mixed：pink/rm 双侧13/18焦点2/36完整0/36；pink/vb 双侧2/20焦点10/40完整0/40；vtl/rm 双侧0/1焦点1/2完整0/2；vtl/vb 双侧3/4焦点6/8完整0/8。",
+        "expanded_pink：pink/rm 双侧15/18焦点18/36完整3/36；pink/vb 双侧4/20焦点9/40完整2/40；vtl/rm 双侧0/1焦点1/2完整0/2；vtl/vb 双侧4/4焦点6/8完整0/8。",
+        "expanded_vtl：pink/rm 双侧13/18焦点24/36完整0/36；pink/vb 双侧3/20焦点13/40完整0/40；vtl/rm 双侧0/1焦点1/2完整0/2；vtl/vb 双侧4/4焦点7/8完整0/8。",
+        "expanded_mixed：pink/rm 双侧14/18焦点18/36完整0/36；pink/vb 双侧3/20焦点12/40完整1/40；vtl/rm 双侧0/1焦点1/2完整0/2；vtl/vb 双侧4/4焦点6/8完整0/8。",
+        "vtl_expanded_432：pink/rm 双侧16/18焦点29/36完整5/36；pink/vb 双侧12/20焦点21/40完整7/40；vtl/rm 双侧1/1焦点1/2完整1/2；vtl/vb 双侧4/4焦点7/8完整4/8。",
+        "vtl_expanded_864：pink/rm 双侧16/18焦点26/36完整8/36；pink/vb 双侧14/20焦点27/40完整9/40；vtl/rm 双侧1/1焦点1/2完整1/2；vtl/vb 双侧4/4焦点6/8完整4/8。",
+        "旧物理报告 da8be8cf23e1c9dbac700d13c8dad95a062a5339920ad6493776e461cf05e288 与 5841ab20ff0d574981cb7f35ca9eb6ce11e3af97ada6fe76d9dd0d4ab087f160。六新432训练臂及一864训练臂，总3456实际更新77568呈现，禁止阈值松绑。"
+      ],
+      "next_step": "分开看相对配对、绝对焦点和完整序列。"
+    },
+    {
+      "id": "V297",
+      "versions": [
+        297
+      ],
+      "title": "两物理渲染器表示时序检索与来源偏置诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定49同词跨源TRAIN配对统计特征均值/尺度，18新配对留出；全球中心与使用已知来源中心两类诊断，均值cosine和累积最小距离路径的归一化DTW，未训练模型或拟合留出；来源中心不可假定端侧已知来源。",
+        "8/global 均值双向top1 4/2于各18；DTW双向top1 11/10、top3 16/14。",
+        "8/source_centered 均值双向top1 7/7于各18；DTW双向top1 13/12、top3 17/15。",
+        "14/global 均值双向top1 4/2于各18；DTW双向top1 5/4、top3 8/7。",
+        "14/source_centered 均值双向top1 3/4于各18；DTW双向top1 6/4、top3 9/9。",
+        "concat/global 均值双向top1 4/4于各18；DTW双向top1 9/6、top3 13/12。",
+        "concat/source_centered 均值双向top1 3/4于各18；DTW双向top1 10/10、top3 13/12。",
+        "L8时序表征胜过L14跨源检索，源中心化可辅助诊断；不证明开放音素整词正确或设备可部署。报告 a9caf01573cdfb5f51d8f109d880c6eedc3b23ed36d36890373e81c56745acc0，公开 paired_dtw_retrieval.py。"
+      ],
+      "next_step": "探索训练期配对时序不变性约束，固定新VTL覆盖对照，不使用已知来源ID作为部署前提。"
     }
   ]
 }
