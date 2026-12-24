@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    146
+    154
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -751,6 +751,113 @@
         "四模型16个训练配对batch，实际CTC与教师Gram双梯度。冻结初始3/4 backbone余弦为负，控制/硬/软各2/4为负；关系迁移门槛未通过，未启动投影梯度新训练。"
       ],
       "next_step": "保留停止依据；下轮新方向应改变标签监督来源/完整词预训练，不重复投影或辅助调参。"
+    },
+    {
+      "id": "V147",
+      "versions": [
+        147
+      ],
+      "title": "无文本球面声学单位预筛",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "128 次真实 WavLM 中间层前向，5880帧，原最终层128条逐值完全一致；96普通TRAIN拟合32匿名单位。中间层/最终层/Mel的跨引擎完整离散序列为2/16、8/16、3/16；相对词汇对照38/48、42/48、34/48，每个教师至少一个源覆盖低于24/32。"
+      ],
+      "next_step": "不调K值掩盖绝对序列问题，按预登记关闭学生阶段。"
+    },
+    {
+      "id": "V148",
+      "versions": [
+        148
+      ],
+      "title": "直接聚类学生预训练条件关口",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V147 两个候选均未达到预登记条件，V148学生优化 NOT_RUN。保留计划和具体停止理由；无权重或训练结果。"
+      ],
+      "next_step": "改变单位学习方法，再按既有门槛独立预筛。"
+    },
+    {
+      "id": "V149",
+      "versions": [
+        149
+      ],
+      "title": "同文本三渲染器时序规范化",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "38同文本×3渲染器，114旧普通clips，94新增教师前向、20复用，5198帧。相同新roster raw/canonical/projected完整离散序列13/13/14 of16，相对对照48/45/47 of48。规范表示与投影三源各32/32覆盖；原始对照28/25/30。Median帧长参考与局部残差8维占47.06%。",
+        "预登记优先规范表示通过，供受控预训练，不将更大的共享词汇roster收益全归为对齐。"
+      ],
+      "next_step": "完整词真值仍缺失；训练三臂必须独立比较而非选最高开发分。"
+    },
+    {
+      "id": "V150",
+      "versions": [
+        150
+      ],
+      "title": "匿名单位顺序预训练与普通CTC微调",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "3个25181参数学生，60预训练+232微调步骤/臂、12248呈现/臂、1137388帧/臂，总876更新；所有训练临时head丢弃，恢复相同冻结phone head后同预算微调。",
+        "304普通开发/2088参考音素，普通phone预训练control=1207错误、120/152配对；帧单位CE=1194错误、121/152；硬单位CTC=1229错误、117/152。全部完整0/304，未达到预先门槛。"
+      ],
+      "next_step": "两候选未晋升；分清单位监督、时间对齐与整词完成度，不继续搜同类权重。"
+    },
+    {
+      "id": "V151",
+      "versions": [
+        151
+      ],
+      "title": "Publisher HuBERT L9 km500 实际量化复验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "官方500×768中心文件精确字节绑定，直接提取数值矩阵不执行pickle；HF转换checkpoint固定公开SHA；94,371,712参数，128次真实前向、5527帧。完整离散序列7/16；普通相对方向47/48，未过门槛。",
+        "HF版本与原fairseq特征数值等价未独立确认，不把结果泛化为官方所有运行契约。"
+      ],
+      "next_step": "保留广语料预训练量化对照和资产身份；研究权利不自动代表产品许可。"
+    },
+    {
+      "id": "V152",
+      "versions": [
+        152
+      ],
+      "title": "全臂冻结预训练头恢复与目标意图读回",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "三预训练checkpoint恢复原phone head后，普通304行错误2029/1390/2030，完整均0，配对13/50/6 of152。实际最终微调后32历史目标近音：冻结基线/phone控制/帧CE/硬单位CTC错误94/92/92/84 of208，严格2/0/1/1，配对全13/16。"
+      ],
+      "next_step": "这些是已暴露人工合成意图诊断，不是新目标训练或唤醒验收；候选均未晋升。"
+    },
+    {
+      "id": "V153",
+      "versions": [
+        153
+      ],
+      "title": "固定软单位排名DTW与硬量化反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "同一32普通跨渲染器输入、768次实际DTW。WavLM连续/硬onehot/soft top4为16/14/16 of16；HuBERT连续/硬onehot/soft top4为16/9/14 of16。固定排名权重4:3:2:1，两软对照预筛通过。"
+      ],
+      "next_step": "保留量化不确定性，不能只用硬ID序列编辑距离；开发级相对区分不等于绝对发音。"
+    },
+    {
+      "id": "V154",
+      "versions": [
+        154
+      ],
+      "title": "稀疏软单位CTC格的数学工程预检",
+      "scope": "HOST_ENGINEERING",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "实现每目标位置可选多个加权匿名单位的准确CTC路径递推；独立穷举、硬CTC重复标签和不可行路径、logit梯度对照通过。8个原TRAIN真实音频有限反向；硬值最大差3.052e-5，logit梯度最大差8.529e-5；0优化更新。"
+      ],
+      "next_step": "下一步以同预算软单位格训练做真实A/B；尚未证明声学收益。"
     }
   ]
 }
