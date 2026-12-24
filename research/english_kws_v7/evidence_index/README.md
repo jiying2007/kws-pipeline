@@ -4,7 +4,7 @@
 
 ## 保留边界
 
-- [index.json](index.json) 按科学假设和结果把 V8–V258 合并为 161 条记录（251 个阶段编号），而不是创建 251 个目录。明确的版本覆盖不等于逐份原始实验重新验收。仅存档及尚未核对的组保留 `INVENTORY_ONLY` / `UNREVIEWED`，不能推知成功或失败。
+- [index.json](index.json) 按科学假设和结果把 V8–V263 合并为 166 条记录（256 个阶段编号），而不是创建 256 个目录。明确的版本覆盖不等于逐份原始实验重新验收。仅存档及尚未核对的组保留 `INVENTORY_ONLY` / `UNREVIEWED`，不能推知成功或失败。
 - `RESEARCH_BASELINE` 仅表示普通词研究比较基线；`RESEARCH_ONLY`、`DIAGNOSTIC` 不代表训练准入或模型晋升；`REJECTED` 保留明确负面结果，避免重复相同假设。所有历史声学样本均按已暴露开发证据处理。
 - 公共索引只放阶段、聚合观测数、结论、下一具体操作、公开源码入口及 SHA。原始声源、音频、逐条转写、目标/近音逐条数据、私有回执、缓存、权重、完整运行记录、私有资产定位和许可材料**不进入 Git**。权利待确定资产仍只保留既有私有证据。
 - 私有资产目录以不可变文件版本和 SHA-256 绑定，缺 SHA 时只能称已登记，不能声明字节已验证；文件名版本提示不是科学证据。原始 ZIP 无需复制到 Git；保留可复用脚本与试验、原始清单及恢复配方。历史归档不得删除或被新名称代替。
@@ -242,3 +242,11 @@ V251 两头同552 roster、相同9696呈现/444972帧/432更新，独立训练�
 V255 `ctc_segment_factor.py` 定义段内0/1次CTC发射精确路径质量、条件化与身份分解；9臂738真实冻结特征读出、2214开放解码。深层单独普通420/824错、Pink278/308、VTL33/44；早层mixed单独普通715/824、Pink91/308严格15/76、VTL21/44严格0；固定深层时序与早层身份替换普通721/824、Pink163/308严格2/76、VTL24/44严格0。等权或反向也不能兼顾跨源。公开版修复单非blank字母表，原版本SHA归档。V256 `segment_identity_objective.py` 完整全局配分与精确标签/分段边缘化，两臂各108实际更新：普通深/早433/421错于824，基线420；VTL35/36错于44，严格0。V257 `ctc_position_pool.py` 76同文本三渲染器训练，三臂各240实际更新，固定深层时序，CTC/位置CE/位置CE+JS普通错误384/376/378于824，VTL均32/44严格0。总1800更新、40656普通训练呈现。拒绝固定深层时序下重复身份残差/匹配一致性，不降低门禁。
 
 独立观察器方向： [Whistle 原始论文](https://arxiv.org/abs/2406.02166)、[官方Whistle-small模型](https://huggingface.co/THU-SPMI/whistle-small)、[非官方INT8转换](https://huggingface.co/khoben/whistle-small-int8)。V258固定转换 revision 962072eb5c0f9d4d77fa61165a215d3ad3f1bf89，100234902B 已字节核验；上游固定tokenizer静态字面解析75类（不执行pickle），官方recipe 16kHz/80mel，前端数值对齐仍待验证。ORT CPU1.23.2 初始化报告ConvInteger(10)未支持，0音频前向，不能宣称观察器声学通过。优先恢复官方FP32/受支持算子及真实普通声学对照，模型权重和许可材料不发布本仓库。
+
+### Whistle 官方 FP32 独立观察器真正接通（V259–V263）
+
+参考 [Whistle 官方论文](https://arxiv.org/abs/2406.02166)、[官方small模型](https://huggingface.co/THU-SPMI/whistle-small)、[PyTorch weights-only序列化](https://docs.pytorch.org/docs/stable/notes/serialization)、[Torchaudio Kaldi fbank](https://docs.pytorch.org/audio/stable/generated/torchaudio.compliance.kaldi.fbank.html)。V259官方固定360194567B FP32 checkpoint SHA cc9f3afad4d6ce75dfadcda2b14fd884d72485fbaa1b30c85daeb4fb476b757d；严格weights-only，历史typings容器别名仅替换为标准OrderedDict，不执行pickle任意类。官方训练commit 1b77bc21... 精确审查源码Conformer 89997323参数、488状态项目严格匹配。官方词典只静态解析字面容器/字符串/整数，不执行原始序列化对象，796768词条；原生英语en_词典含发音约定及错漏，不是声学标签。
+
+V260固定8文本×3渲染器24条普通原音频，主PCM16 dither0、归一化负对照和确定性dither1共72真实前向；canonical错误67/185/63于186原生参考，严格1/0/2。主前端按事先方案保留PCM16，公开 `kaldi_pcm_frontend.py` 与原实际3条特征逐元素相同。V261同前端502真实原音频前向、10453输出帧、554.63s离线CPU，并非端侧性能。原生canonical（明确IPA构成，不同于ARPABET参考单位）：128普通严格14、相对59/64；256扩展严格26、相对123/128；32历史目标/近音意图严格3、相对15/16；物理86完整0。固定beam32不改变前三组严格数。V262有限预先记录的IPA token约定变体，关键R/M/V/B/S/Z不折叠，普通128严格17、扩展256严格42（beam44），物理仍0，目标仍3；仅诊断而非放宽验收。
+
+V263 `focal_edit_bounds.py` 枚举所有最优编辑路径的焦点匹配边界；物理86缓存真实观察器概率回读，Pink相对13/38对，绝对焦点强制19/76（R/M12/36、V/B7/40），VTL 3/5对、绝对6/10，完整皆0。特别Pink V/B相对1/20对。官方FP32工程已接通，不能作为正式目标训练准入；继续识别真实独立声学差异，禁止复用目标意图替代发音证据。全部权重、音频和逐条私有处理记录不进入Git；公开算法、测试、聚合指标和哈希用于复现。
