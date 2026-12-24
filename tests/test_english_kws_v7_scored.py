@@ -328,6 +328,291 @@ class NativeScored(unittest.TestCase):
                 replay.inspect_frames(path, [point()], 672, 1)
 
     def test_new_assembly_recomputes_both_candidates_and_original_provenance(self):
+        self.check_assembly(scoped=False)
+
+    def test_scoped_native_replay_carries_runtime_identity_and_refuses_swap(self):
+        self.check_assembly(scoped=True)
+
+    def test_scoped_replay_executes_the_checked_snapshot_after_source_replacement(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack, audio, manifest, _, plan, request = self.replay_fixture(root)
+            plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                         **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                         model_manifest_sha256={"VOSEN": request["model_manifest_sha256"],
+                                                                "MERO": sha(b"unused fixture manifest")})
+            request.update(schema=replay.SCOPED_SCHEMA, design_sha256=metrics.digest(plan))
+            runner = root / "runner"
+            loaded = self.runner.read_bytes()
+            substitute = b"#!/bin/sh\nexit 70\n"
+
+            def install(contents):
+                replacement = root / "incoming"
+                replacement.write_bytes(contents)
+                replacement.chmod(0o700)
+                replacement.replace(runner)
+
+            def invoke(name):
+                return replay.run(request, metrics.digest(request), plan, "VOSEN", pack, manifest,
+                                  runner, audio, root / name)
+
+            install(substitute)
+            with self.assertRaisesRegex(ValueError, "executable snapshot differs"):
+                invoke("before")
+            self.assertFalse((root / "before/started.json").exists())
+            self.assertFalse((root / "before/native-logits.f32").exists())
+
+            install(loaded)
+            runner.chmod(0o600)
+            with self.assertRaisesRegex(ValueError, "regular executable"):
+                invoke("non-executable")
+            self.assertFalse((root / "non-executable/started.json").exists())
+
+            install(loaded)
+            transfer = replay.legacy.transfer_pcm
+            def change_source_after_snapshot(*args):
+                install(substitute)
+                return transfer(*args)
+
+            with patch.object(replay.legacy, "transfer_pcm", side_effect=change_source_after_snapshot):
+                result = invoke("after")
+            self.assertEqual(runner.read_bytes(), substitute)
+            self.assertNotEqual(sha(substitute), result["runner_sha256"])
+            self.assertEqual(sha(loaded), result["runner_sha256"])
+            self.assertEqual((result["native_forwards"], result["frames"]), (1, 49))
+            self.assertEqual(result, json.loads((root / "after/returned.json").read_bytes()))
+
+    def test_scoped_checkpoint_distinguishes_native_exit_from_final_validation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack, audio, manifest, _, plan, request = self.replay_fixture(root)
+            plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                         **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                         model_manifest_sha256={"VOSEN": request["model_manifest_sha256"],
+                                                                "MERO": sha(b"unused fixture manifest")})
+            request["schema"] = replay.SCOPED_SCHEMA
+
+            def invoke(name, runner):
+                request["runner_sha256"] = sha(runner.read_bytes())
+                plan["runtime_scope"]["runner_sha256"] = request["runner_sha256"]
+                request["design_sha256"] = metrics.digest(plan)
+                return replay.run(request, metrics.digest(request), plan, "VOSEN", pack, manifest,
+                                  runner, audio, root / name)
+
+            invalid = root / "failing-executable"
+            invalid.write_text('#!/bin/sh\nprintf x > "$8"\nexit 73\n')
+            invalid.chmod(0o700)
+            with self.assertRaises(subprocess.CalledProcessError) as cm:
+                invoke("failed-native", invalid)
+            self.assertEqual(cm.exception.returncode, 73)
+            self.assertTrue((root / "failed-native/started.json").is_file())
+            self.assertEqual((root / "failed-native/native-logits.f32").read_bytes(), b"x")
+            self.assertFalse((root / "failed-native/native-completed.json").exists())
+            self.assertFalse((root / "failed-native/returned.json").exists())
+
+            with patch.object(replay, "inspect_frames", side_effect=ValueError("injected verification failure")):
+                with self.assertRaisesRegex(ValueError, "injected verification failure"):
+                    invoke("failed-verification", self.runner)
+            run_dir = root / "failed-verification"
+            receipt = json.loads((run_dir / "native-completed.json").read_bytes())
+            self.assertEqual(receipt["schema"], replay.NATIVE_COMPLETED_SCHEMA)
+            self.assertEqual((receipt["state"], receipt["native_exit_status"]), ("pending_validation", 0))
+            self.assertEqual(receipt["original_start"], json.loads((run_dir / "started.json").read_bytes()))
+            for name in ("native-logits.f32", "native-scored-events.tsv"):
+                data = (run_dir / name).read_bytes()
+                self.assertEqual(receipt["outputs"][name], dict(bytes=len(data), sha256=sha(data)))
+            self.assertEqual(receipt["outputs"]["native-logits.f32"]["bytes"], 49 * 16)
+            self.assertFalse((run_dir / "returned.json").exists())
+
+            existing_callbacks_check = replay.check_callbacks
+            def alter_callbacks_after_check(path, expected):
+                existing_callbacks_check(path, expected)
+                with path.open("ab") as data:
+                    data.write(b"changed raw file")
+            with patch.object(replay, "check_callbacks", side_effect=alter_callbacks_after_check):
+                with self.assertRaisesRegex(ValueError, "native output changed after checkpoint"):
+                    invoke("changed-output", self.runner)
+            self.assertTrue((root / "changed-output/native-completed.json").is_file())
+            self.assertFalse((root / "changed-output/returned.json").exists())
+
+    def test_scoped_final_write_interruption_never_exposes_partial_returned(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack, audio, manifest, _, plan, request = self.replay_fixture(root)
+            plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                         **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                         model_manifest_sha256={"VOSEN": request["model_manifest_sha256"],
+                                                                "MERO": sha(b"unused fixture manifest")})
+            request.update(schema=replay.SCOPED_SCHEMA, design_sha256=metrics.digest(plan))
+            output = root / "interrupted-final"
+            final = output / "returned.json"
+            original_dump = replay.json.dump
+            public_during_dump = []
+
+            def interrupt(value, target, *args, **kwargs):
+                if "native_logits_sha256" in value:
+                    public_during_dump.append(final.exists())
+                    target.write('{"interrupted":')
+                    target.flush()
+                    raise OSError("injected final receipt store failure")
+                return original_dump(value, target, *args, **kwargs)
+
+            with patch.object(replay.json, "dump", side_effect=interrupt):
+                with self.assertRaisesRegex(OSError, "injected final receipt store failure"):
+                    replay.run(request, metrics.digest(request), plan, "VOSEN", pack, manifest,
+                               self.runner, audio, output)
+            self.assertFalse(final.exists(), f"partial authoritative receipt published: {final.read_bytes()!r}"
+                             if final.exists() else "")
+            self.assertEqual(public_during_dump, [False])
+            marker = json.loads((output / "native-completed.json").read_bytes())
+            self.assertEqual(marker["state"], "pending_validation")
+            self.assertEqual(marker["native_exit_status"], 0)
+            for filename, identity in marker["outputs"].items():
+                payload = (output / filename).read_bytes()
+                self.assertEqual(identity, dict(bytes=len(payload), sha256=sha(payload)))
+            # These diagnostic recomputations require no second C process and
+            # do not issue the missing authoritative receipt.
+            events = replay.inspect_frames(output / "native-logits.f32", request["parameters"],
+                                           request["samples"], 1)
+            replay.check_callbacks(output / "native-scored-events.tsv", events[0])
+            self.assertEqual(marker["outputs"]["native-logits.f32"]["bytes"], 49 * 16)
+            self.assertFalse(final.exists())
+
+    def test_pending_cli_rebinds_original_artifacts_without_native_or_final_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pack, audio, manifest, _, plan, request = self.replay_fixture(root)
+            runner = root / "one-time-runner"
+            runner.write_bytes(self.runner.read_bytes())
+            runner.chmod(0o700)
+            plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                         **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                         model_manifest_sha256={"VOSEN": request["model_manifest_sha256"],
+                                                                "MERO": sha(b"unused fixture manifest")})
+            request.update(schema=replay.SCOPED_SCHEMA, design_sha256=metrics.digest(plan))
+            output = root / "only-start-once"
+            with patch.object(replay, "inspect_frames", side_effect=ValueError("pause after native")):
+                with self.assertRaisesRegex(ValueError, "pause after native"):
+                    replay.run(request, metrics.digest(request), plan, "VOSEN", pack, manifest,
+                               runner, audio, output)
+            # The offline verifier cannot use these: the original native
+            # executable, pack, and PCM are no longer available.
+            for transient in (runner, pack, audio):
+                transient.unlink()
+            preserved = {p.name: p.read_bytes() for p in output.iterdir()}
+            design = root / "frozen-design.json"
+            design.write_text(json.dumps(plan, indent=2) + "\n")
+            design_bytes = design.read_bytes()
+            command = [sys.executable, "-I", "-S", "-B", str(Path(replay.__file__)),
+                       "verify-pending", "--bundle", str(output), "--design", str(design)]
+            pins = [sha(design.read_bytes()), sha(preserved["request.json"]),
+                    sha(preserved["native-completed.json"])]
+
+            def verify(p=tuple(pins)):
+                args = [a for label, digest in zip(("design", "request", "checkpoint"), p)
+                        for a in ("--" + label + "-sha256", digest)]
+                return subprocess.run(command + args, capture_output=True, text=True, timeout=30)
+
+            success = verify()
+            self.assertEqual(success.returncode, 0, success.stderr)
+            doc = json.loads(success.stdout)
+            self.assertEqual((doc["state"], doc["frames"], doc["new_native_forwards"]),
+                             ("verified_pending_only", 49, 0))
+            self.assertFalse(doc["authoritative_return_written"])
+            self.assertFalse(doc["promotion_allowed"])
+            self.assertEqual(len(doc["point_event_counts"]), len(request["parameters"]))
+            self.assertEqual(doc["design_file_sha256"], pins[0])
+            self.assertEqual(doc["design_sha256"], metrics.digest(plan))
+            self.assertNotEqual(doc["design_file_sha256"], doc["design_sha256"])
+            self.assertEqual({p.name: p.read_bytes() for p in output.iterdir()}, preserved)
+
+            def reject(p, message):
+                result = verify(p)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(message, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
+            request_path = output / "request.json"
+            marker_path = output / "native-completed.json"
+            manifest_path = output / "model-manifest.json"
+            design.write_bytes(b"[]")
+            reject([sha(b"[]"), *pins[1:]], "pending design must be a JSON object")
+            design.write_bytes(design_bytes)
+            request_path.write_bytes(b"[]")
+            reject([pins[0], sha(b"[]"), pins[2]], "pending request must be a JSON object")
+            request_path.write_bytes(preserved[request_path.name])
+            wrong_start = json.loads(preserved[marker_path.name])
+            wrong_start["original_start"] = []
+            marker_path.write_text(json.dumps(wrong_start))
+            reject(pins[:2] + [sha(marker_path.read_bytes())], "pending original start must be a JSON object")
+            marker_path.write_bytes(preserved[marker_path.name])
+
+            for field, values, message in (("timeout_seconds", (0, True, 86401, "15"), "bounded native replay timeout"),
+                                           ("format", ("mp3", ["wav"]), "mono 16 kHz signed int16 PCM")):
+                for value in values:
+                    invalid = dict(request, **{field: value})
+                    request_path.write_text(json.dumps(invalid))
+                    reject([pins[0], sha(request_path.read_bytes()), pins[2]], message)
+            request_path.write_bytes(preserved[request_path.name])
+
+            bad_plan = copy.deepcopy(plan)
+            bad_plan["runtime_scope"]["model_manifest_sha256"]["VOSEN"] = sha(b"[]")
+            bad_request = dict(request, design_sha256=metrics.digest(bad_plan), model_manifest_sha256=sha(b"[]"))
+            design.write_text(json.dumps(bad_plan))
+            request_path.write_text(json.dumps(bad_request))
+            manifest_path.write_bytes(b"[]")
+            reject([sha(design.read_bytes()), sha(request_path.read_bytes()), pins[2]],
+                   "pending model manifest must be a JSON object")
+            design.write_bytes(design_bytes)
+            request_path.write_bytes(preserved[request_path.name])
+            manifest_path.write_bytes(preserved[manifest_path.name])
+
+            for i in range(len(pins)):
+                bad = list(pins)
+                bad[i] = sha(b"wrong independent hash")
+                failure = verify(bad)
+                self.assertEqual(failure.returncode, 2)
+                self.assertEqual(failure.stdout, "")
+
+            for name in ("native-logits.f32", "started.json", "model-manifest.json",
+                         "scored-working-point.binding"):
+                path = output / name
+                original = preserved[name]
+                path.write_bytes(bytes((original[0] ^ 1,)) + original[1:])
+                failure = verify()
+                self.assertEqual(failure.returncode, 2, failure.stdout)
+                self.assertIn(name, failure.stderr)
+                path.write_bytes(original)
+
+            event_name = "native-scored-events.tsv"
+            events = output / event_name
+            outside = root / "not-bundled.tsv"
+            outside.write_bytes(preserved[event_name])
+            events.unlink()
+            events.symlink_to(outside)
+            self.assertEqual(verify().returncode, 2)
+            events.unlink()
+            # Even when the modified callback bytes have a matching supplied
+            # checkpoint hash, independent replay must reject their content.
+            events.write_bytes(b"")
+            marker_path = output / "native-completed.json"
+            marker = json.loads(preserved[marker_path.name])
+            marker["outputs"][event_name] = dict(bytes=0, sha256=sha(b""))
+            marker_path.write_text(json.dumps(marker))
+            mismatch = verify(pins[:2] + [sha(marker_path.read_bytes())])
+            self.assertEqual(mismatch.returncode, 2)
+            self.assertIn("callback count differs", mismatch.stderr)
+            events.write_bytes(preserved[event_name])
+            marker_path.write_bytes(preserved[marker_path.name])
+
+            (output / "returned.json").write_text("already present")
+            self.assertIn("not pending", verify().stderr)
+            self.assertEqual((output / "returned.json").read_text(), "already present")
+            (output / "returned.json").unlink()
+            self.assertEqual({p.name: p.read_bytes() for p in output.iterdir()}, preserved)
+
+    def check_assembly(self, scoped):
         # Only the transport factorial is reduced. The unchanged G5 statistical
         # tests exercise its full registered 192/1152 and 20/40h shapes.
         with tempfile.TemporaryDirectory() as temp:
@@ -343,6 +628,12 @@ class NativeScored(unittest.TestCase):
             models["MERO"] = second, other_manifest, other
             plan = dict(stage="calibration", grid=request["parameters"],
                         packs={key: value[2]["pack_sha256"] for key, value in models.items()})
+            if scoped:
+                plan["runtime_scope"] = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                                             **{k: request[k] for k in metrics.RUNTIME_SCOPE_SHARED},
+                                             model_manifest_sha256={
+                                                 k: sha(v[1].read_bytes()) for k, v in models.items()})
+                request["schema"] = replay.SCOPED_SCHEMA
             negative = root / "silence.pcm"
             negative.write_bytes(bytes(2048))
             sessions = {"silence": dict(mother_sha256=sha(negative.read_bytes()), samples=1024)}
@@ -350,7 +641,7 @@ class NativeScored(unittest.TestCase):
                                   word_end_sample=2400, acoustic_id="VOSEN", phoneme_receipt_sha256=sha(b"test evidence")),
                      "failed": dict(generation="failed")}
             rows = {key: {} for key in audio}
-            index = dict(schema=replay.SCHEMA, stage="calibration", design_sha256=metrics.digest(plan),
+            index = dict(schema=request["schema"], stage="calibration", design_sha256=metrics.digest(plan),
                          packs=plan["packs"], runner_sha256=sha(self.runner.read_bytes()), trials={})
             with patch.object(metrics, "cells", return_value=(rows, sessions)):
                 for candidate, (model_pack, model_file, model_doc) in models.items():
@@ -365,6 +656,41 @@ class NativeScored(unittest.TestCase):
                         index["trials"][candidate][ident] = dict(directory=folder.name,
                             request_sha256=metrics.digest(req), returned_sha256=sha((folder / "returned.json").read_bytes()))
                 result = replay.assemble(plan, audio, index, root)
+                self.assertEqual(result.get("runtime_scope"), plan.get("runtime_scope"))
+                if scoped:
+                    ready = root / "MEROtone/returned.json"
+                    pending = ready.with_suffix(".test-hidden")
+                    ready.rename(pending)
+                    self.assertTrue((ready.parent / "native-completed.json").exists())
+                    with self.assertRaises(FileNotFoundError):
+                        replay.assemble(plan, audio, index, root)
+                    pending.rename(ready)
+                    index["runner_sha256"] = sha(b"unfrozen runner")
+                    with self.assertRaisesRegex(ValueError, "runtime identity"):
+                        replay.assemble(plan, audio, index, root)
+                    index["runner_sha256"] = request["runner_sha256"]
+                    path = root / "MEROtone/request.json"
+                    original = path.read_bytes()
+                    mutation = json.loads(original)
+                    loc = index["trials"]["MERO"]["tone"]
+                    for key in (*metrics.RUNTIME_SCOPE_SHARED, "model_manifest_sha256", "schema"):
+                        with self.subTest(key=key):
+                            changed = dict(mutation, **{key: replay.SCHEMA if key == "schema" else sha(key.encode())})
+                            raw = json.dumps(changed).encode()
+                            path.write_bytes(raw)
+                            loc["request_sha256"] = sha(raw)
+                            with self.assertRaisesRegex(ValueError, "runtime (identity|schema)"):
+                                replay.assemble(plan, audio, index, root)
+                            with self.assertRaisesRegex(ValueError, "runtime (identity|schema)"):
+                                replay.run(changed, sha(raw), plan, "MERO", second, other_manifest,
+                                           self.runner, audio_file, root / "rejected", raw_request=raw)
+                            self.assertFalse((root / "rejected").exists())
+                    path.write_bytes(original)
+                    loc["request_sha256"] = sha(original)
+                else:
+                    self.assertEqual({p.name for p in (root / "MEROtone").iterdir()},
+                                     {"started.json", "returned.json", "model-manifest.json", "request.json",
+                                      "scored-working-point.binding", "native-logits.f32", "native-scored-events.tsv"})
                 for candidate in models:
                     self.assertTrue(result["replays"][candidate][0]["phrases"]["tone"])
                     self.assertEqual(result["replays"][candidate][1]["phrases"]["tone"], [])
@@ -439,6 +765,50 @@ class ScoredStatistics(unittest.TestCase):
         self.assertEqual(failed["verdict"], "failed")
         self.assertEqual(failed["raw_planned_target_trigger_rate"], 1.0)
         self.assertEqual(failed["effective_planned_target_trigger_rate"], 0.0)
+
+    def test_scoped_calibration_lock_rejects_evaluation_runtime_changes(self):
+        cal, receipt = fixture("calibration")
+        p = point()
+        cal["grid"] = [p]
+        for k in metrics.TARGETS:
+            receipt["replays"][k] = [dict(receipt["replays"][k][0], parameters=p)]
+        scope = dict(schema=metrics.RUNTIME_SCOPE_SCHEMA,
+                     **{k: sha(k.encode()) for k in metrics.RUNTIME_SCOPE_SHARED},
+                     model_manifest_sha256={k: sha(k.encode()) for k in metrics.TARGETS})
+        cal["runtime_scope"] = copy.deepcopy(scope)
+        receipt["design_sha256"] = metrics.digest(cal)
+        with self.assertRaisesRegex(ValueError, "runtime scope differs"):
+            metrics.calibrate(cal, receipt)
+        receipt["runtime_scope"] = copy.deepcopy(scope)
+        lock = metrics.calibrate(cal, receipt)
+        self.assertTrue(lock["ready"])
+        self.assertEqual(lock["runtime_scope"], scope)
+        plan, replayed = fixture("locked", lock)
+        for k in metrics.TARGETS:
+            replayed["replays"][k][0]["parameters"] = p
+        plan["runtime_scope"] = copy.deepcopy(scope)
+        replayed["runtime_scope"] = copy.deepcopy(scope)
+        replayed["design_sha256"] = metrics.digest(plan)
+        report = metrics.locked(plan, replayed, cal, receipt)
+        self.assertFalse(report["promotion_allowed"])
+        self.assertFalse(report["synthetic_research_qualified"])
+        self.assertEqual(report["qualification_status"], "insufficient")
+        for key in (*metrics.RUNTIME_SCOPE_SHARED, *metrics.TARGETS, None):
+            with self.subTest(key=key):
+                replan = copy.deepcopy(plan)
+                rec = copy.deepcopy(replayed)
+                if key is None:
+                    del replan["runtime_scope"]
+                    del rec["runtime_scope"]
+                elif key in metrics.RUNTIME_SCOPE_SHARED:
+                    replan["runtime_scope"][key] = sha(b"replacement")
+                else:
+                    replan["runtime_scope"]["model_manifest_sha256"][key] = sha(b"replacement")
+                if key is not None:
+                    rec["runtime_scope"] = copy.deepcopy(replan["runtime_scope"])
+                rec["design_sha256"] = metrics.digest(replan)
+                with self.assertRaisesRegex(ValueError, "runtime scope changed after calibration"):
+                    metrics.locked(replan, rec, cal, receipt)
 
     def test_numeric_pass_cannot_self_grant_the_new_source_qualification(self):
         cal, receipt = fixture("calibration")

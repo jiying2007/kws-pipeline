@@ -17,35 +17,24 @@ public:
     struct Stats {
         size_t accepted{}, full{}, invalid{}, flushed{}, peak{}, bytes_peak{}, finished{};
     };
+    struct Stamp {
+        uint64_t generation;
+        uint64_t producer_seq;   // Packet identity, not a sample offset.
+        bool overflow_before;    // At least one valid offer was rejected since the previous enqueue.
+    };
     ~CaptureDispatch() { close(); }
 
     template<class Sink>
     void open(Sink sink) {
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (worker_.joinable()) return;
-        closing_ = false;
-        stats_ = {};
-        worker_ = std::thread([this, sink = std::move(sink)] {
-            std::array<unsigned char, max_payload> copy;
-            for (;;) {
-                std::unique_lock<std::mutex> lock(mutex_);
-                ready_.wait(lock, [this] { return closing_ || count_; });
-                if (closing_) return;
-                const auto id = generation_;
-                const auto n = lengths_[first_];
-                const auto part = std::min(n, capacity - head_);
-                std::memcpy(copy.data(), bytes_.data() + head_, part);
-                std::memcpy(copy.data() + part, bytes_.data(), n - part);
-                first_ = (first_ + 1) % slots;
-                head_ = (head_ + n) % capacity;
-                used_ -= n;
-                --count_;
-                lock.unlock();
-                sink(id, copy.data(), n);
-                lock.lock();
-                ++stats_.finished;
-            }
-        });
+        open_worker<false>(std::move(sink));
+    }
+
+    // A continuity-sensitive consumer must check current(stamp.generation)
+    // at its existing delivery fence. Overflow indicates unknown-length loss;
+    // packet sequence and byte lengths do not establish a sample coordinate.
+    template<class Sink>
+    void open_stamped(Sink sink) {
+        open_worker<true>(std::move(sink));
     }
     void begin(uint64_t floor) {
         std::lock_guard<std::mutex> lock(mutex_);
@@ -79,6 +68,7 @@ public:
         }
         if (count_ == slots || n > capacity - used_) {
             ++stats_.full;
+            pending_overflow_ = true;
             return false;
         }
         auto src = static_cast<const unsigned char *>(pcm);
@@ -86,7 +76,11 @@ public:
         const auto part = std::min(n, capacity - start);
         std::memcpy(bytes_.data() + start, src, part);
         std::memcpy(bytes_.data(), src + part, n - part);
-        lengths_[(first_ + count_) % slots] = n;
+        const auto slot = (first_ + count_) % slots;
+        lengths_[slot] = n;
+        producer_seqs_[slot] = seq;
+        overflow_before_[slot] = pending_overflow_;
+        pending_overflow_ = false;
         used_ += n;
         ++count_;
         ++stats_.accepted;
@@ -111,18 +105,50 @@ public:
         return stats_;
     }
 private:
+    template<bool Stamped, class Sink>
+    void open_worker(Sink &&sink) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (worker_.joinable()) return;
+        closing_ = false;
+        stats_ = {};
+        worker_ = std::thread([this, sink = std::move(sink)]() mutable {
+            std::array<unsigned char, max_payload> copy;
+            for (;;) {
+                std::unique_lock<std::mutex> lock(mutex_);
+                ready_.wait(lock, [this] { return closing_ || count_; });
+                if (closing_) return;
+                const Stamp stamp{generation_, producer_seqs_[first_], overflow_before_[first_]};
+                const auto n = lengths_[first_];
+                const auto part = std::min(n, capacity - head_);
+                std::memcpy(copy.data(), bytes_.data() + head_, part);
+                std::memcpy(copy.data() + part, bytes_.data(), n - part);
+                first_ = (first_ + 1) % slots;
+                head_ = (head_ + n) % capacity;
+                used_ -= n;
+                --count_;
+                lock.unlock();
+                if constexpr (Stamped) sink(stamp, copy.data(), n);
+                else std::as_const(sink)(stamp.generation, copy.data(), n);
+                lock.lock();
+                ++stats_.finished;
+            }
+        });
+    }
     void discard() {
         stats_.flushed += count_;
         head_ = used_ = count_ = first_ = 0;
+        pending_overflow_ = false;
     }
     std::mutex mutex_;
     std::condition_variable ready_;
     std::thread worker_;
     std::array<unsigned char, capacity> bytes_;
     std::array<size_t, slots> lengths_;
+    std::array<uint64_t, slots> producer_seqs_;
+    std::array<bool, slots> overflow_before_;
     Stats stats_{};
     size_t head_{}, used_{}, count_{}, first_{};
     uint64_t generation_{}, floor_{};
-    bool active_{}, closing_{true};
+    bool active_{}, closing_{true}, pending_overflow_{};
 };
 } // namespace pcr02

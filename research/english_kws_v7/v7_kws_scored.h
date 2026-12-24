@@ -16,6 +16,7 @@ typedef void (*en_v7_kws_scored_callback)(
     uint64_t available_after_sample, const en_v7_ctc_scored_event *event);
 
 size_t en_v7_kws_scored_stream_bytes(void);
+/* A failed initialization invalidates any previous stream in this storage. */
 int en_v7_kws_scored_init(en_v7_kws_scored_stream *stream, const en_v7_kws_model *model,
                           const en_v7_ctc_scored_parameters *parameters);
 int en_v7_kws_scored_reset(en_v7_kws_scored_stream *stream);

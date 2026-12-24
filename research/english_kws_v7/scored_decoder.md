@@ -91,6 +91,47 @@ python3 research/english_kws_v7/g5_scored_native_replay.py assemble --help
 python3 research/english_kws_v7/v7_device_binding_scored.py --help
 ```
 
+### 后续实验的运行环境绑定
+
+新实验可在单独封存的 CAL 和 LOCKED 设计中冻结完全相同的
+`runtime_scope` 对象。其 `schema` 为
+`english-kws-v7-g5-runtime-scope-v1`，字段为 `runner_sha256`、
+`frontend_sha256`、`firmware_sha256` 和以 `MERO`、`VOSEN` 为键的
+`model_manifest_sha256`。原始请求及归档索引使用
+`english-kws-v7-native-g5-input-v3`。执行时校验 runner 与模型清单的原始
+文件。v3 在私有临时目录中复制并校验原生可执行文件，再运行该副本，避免
+在校验后从原路径加载其他内容。它不固定系统动态库，也不支持依赖
+`$ORIGIN` 相对位置的外部运行组件。回读时要求每个请求、归档和 CAL 锁与
+设计同一元组。已有 v2 归档仍可
+按原范围回读，不追溯变更旧结果。前端、固件值是冻结声明，不是对实际烧录
+状态的认证；源数据资格、晋升与 SSC305 实机验收条件不变。
+
+v3 的 C11 进程正常退出且两个原始输出都能同步、哈希后，POSIX 文件系统上
+会原子写入 `native-completed.json`，状态为 `pending_validation`。它记录原始
+启动收据和 logits/回调文件的字节数与 SHA-256，表示 C11 已返回，不表示后续
+独立评分已完成。如果随后验证失败或中断，保留该文件和原始输出，不覆盖、
+自动重跑或拼接残缺结果。不从此文件生成成绩：`returned.json` 仍须等独立
+解码、原生回调一致性和原始哈希复核通过后才原子发布；发布被中断时不会
+露出半写入的最终收据。归档读取仍要求完整的 `returned.json`，未提供自动
+恢复。v2 归档不增加文件。
+
+只有当三份文件 SHA-256 已由外部可信来源另行固定，才可用只读诊断核对待
+验证的 v3 证据目录：
+
+```sh
+python3 -I -S -B research/english_kws_v7/g5_scored_native_replay.py verify-pending \
+  --bundle PENDING_TRIAL --design ORIGINAL_DESIGN.json \
+  --design-sha256 DESIGN_FILE_SHA --request-sha256 ORIGINAL_REQUEST_FILE_SHA \
+  --checkpoint-sha256 NATIVE_COMPLETED_FILE_SHA
+```
+
+该命令在私有临时目录核验副本，复算 Python 解码和首个点的 C 回调一致性；
+不会改动证据目录、启动 C 或生成最终收据。它不能重新证明原始 PCM、执行器
+或板端身份，也不能用于归档通过、准入或晋升。诊断中的
+`design_file_sha256` 是原始设计文件字节的外部固定哈希，
+`design_sha256` 是回放中使用的规范化 JSON 哈希。计算耗时仍取决于
+原始帧数及已注册点数。
+
 CMake增加新的dump目标，并把新API安装到同一SDK。无CMake环境可用已有
 GCC工具链编译；测试通过标准库unittest自动构建C11共享库和runner：
 
