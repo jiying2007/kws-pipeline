@@ -436,4 +436,6 @@ from test_source_quota import SourceQuotaTests
 
 from test_causal_width import TestCausalWidth
 
+from test_cross_renderer_allocation import TestCrossRendererAllocation
+
 if __name__=='__main__':unittest.main()
