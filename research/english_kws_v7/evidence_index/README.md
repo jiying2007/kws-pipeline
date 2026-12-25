@@ -413,3 +413,15 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainabi
 新代码 `query_distance.py`（对称端点DTW、平局AUC）、`discriminative_ctc.py`（完整路径log质量、精确margin梯度、条件位置log兼容性）。构造枚举、重复/不可达路径、有限差分与优化Python模式测试；20项正常/-O/-OO通过。已有候选权重和未通过原因保留私有，公开只保留聚合和算法测试。参考 [CTC-aligned streaming text enrollment KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[LLM-Synth4KWS](https://www.isca-archive.org/interspeech_2025/zhu25b_interspeech.html)、[No Word Left Behind](https://arxiv.org/abs/2602.08930)、[openWakeWord](https://github.com/dscripka/openWakeWord)；不声称复现外部论文。外部训练数据规模、来源及评测策略与本科研不等价。
 
 **新主线**：A. 离线强预训练声学判别上限：普通词跨引擎、voice、词族分组，独立音素/完整意图证据持续严格；不为识别所有普通词牺牲目标检测。B. 直接流式 KWS：先普通词共享前缀和同音节硬负例的端点定位+文本音素路径判别+开集置信，匹配相同数据成本的轻量隐藏匹配、CTC与混合分数；从普通词完全不相交的渲染器和词族测试，不在历史目标/近音调参。C. 轻量独立双模型：只有准入后再分别训练权重、优化器、阈值，另一词作交叉负; 合格合成来源/原始完整发音证据是硬门槛；连续合成回放、负例类型分层、端侧资源独立测量。实际产品/真机验收仍明确 DEFERRED/NOT_RUN，ART仅负例/回归。所有消融应先有过阈值研究增益和独立证据，失败直接停止，不继续扩目录。
+
+### V387–V394：直接流式判别端点、空白间隔和真实原件无重置回放
+
+V387发现窗口归一化反例：追加8个blank-dominant数值行，AB原质量下降，但按全部tick归一化分数提高。冻结256普通历史原始后验，每例追加4/8/16构造blank行，teacher/student分别250/233例三种长度都发生raw下降而按tick分数提高；256/256每臂归一化上升。不是实际静音波形推理或误触发计数。
+
+`endpoint_contract.py` 实现64 tick（2.56s研究界限）恰好首/末非blank的因果span bank、同一候选时间段比较不同完整音素合同、精确多参考均匀质量；`GapEndpointBank` 显式限制连续内部blank的状态，保留重复音与因果边界；8 tick为研究对照而不是校准产品阈值。空白前驱密集索引优化成等价打包：48实际缓存1488 tick、64388有限分数对照最大误差1.42e-13，单线程算术9.92→3.53秒；状态163328B，两实现相同，移除25520B显式前驱索引（非真实RSS或设备性能）。普通256最小对teacher全段/端点123/123，学生93/95（均/128）；gap8总数不变。
+
+独立4个普通查询、48原件+256其他普通对照，每查询12正292负。冻结teacher原始端点分数均可分离小面板，小学生全部不分离；同span margin遇不等长候选不可达须fail-closed，不设无穷置信。48 forced-alignment proxy后验切片，纯前缀/后缀无一超过原完整分数；人为插入8/16/64空白行时学生原端点分数≥原始30/30/6，显式gap8约束降为9/5/3。并非音频实验，且开放拒绝仍失败。参考 [CTC开放词汇KWS](https://www.isca-archive.org/interspeech_2016/zhuang16_interspeech.html)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)、[关键词分数校准](https://www.isca-archive.org/interspeech_2016/lv16_interspeech.html)。
+
+`numpy_stream_frontend.py` 支持真实PCM16不规则分块、只在显式结束flush、因果Conv/GRU保持跨块状态。逐文件原始SHA、PCM SHA核验后，96原始合成普通音频和40历史双目标意图/普通控制共136条，17个连续原件拼接流，2162897 PCM样本、3378个40ms tick；同一连续流一次前向与分块前端最大差0，后验最大差3.38e-14。没有在片段间重置模型，实际推理，不是拼接后验。候选全前端支持在原片段之内时按片段评估，跨片段最高候选单独保留。普通四词12正84负均未分离；gap8未改善片段分数排序。历史目标意图各5正35负，Mero 5条近音超最弱正；Vosen 4近音+2普通，另一目标均0。max PCM输入块交付差1544样本（96.5ms），只表明块到达几何，不是推理或真机延迟。没有正式触发阈值、没有连续时间FAR、没有目标准入与模型晋升。25项明确自动测试普通/-O/-OO。
+
+下一阶段必须改善可控发音与直接拒绝表示，而不是重复修边界/增加blank规则；优先普通同前缀硬负例的独立多源训练/验证、训练侧拟合普通开放拒绝器、真正新的词族与渲染器连续流检验，再根据证据决定两个目标的独立训练。维持纯合成科研、产品及真机延期状态。
