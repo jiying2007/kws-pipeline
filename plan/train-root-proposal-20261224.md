@@ -73,7 +73,9 @@ _SourceRoot(
    校验 curve 的 `source_events_sha256` 与 `model_sha256` 双重绑定）
    —— 注意：`plan/run_sealed_far_chain.py` 仅适用于冻结的 gate57 ONNX 模型，
    重训的 5-token CTC 模型必须走 C runtime 链，两者置信度语义不同。
-6. `plan/retrain_acceptance.py` 四门全绿（joint / isolation / split / sealed_far）
+6. `plan/retrain_acceptance.py` 四门全绿（joint / isolation / split / sealed_far），
+   并必须传 `--expected-model ctc_c_runtime --expected-model-sha256 <sha256(model.kwm)>`
+   做候选模型身份绑定，防止误用冻结 gate57 的 joint / sealed FAR 报告串档。
 
 ## 6. 本轮非阻塞侧已完成
 

@@ -1107,6 +1107,39 @@ class RetrainAcceptanceTests(unittest.TestCase):
         self.assertFalse(report["valid"])
         self.assertTrue(any("sealed FAR model" in e for e in report["errors"]))
 
+    def _candidate_evidence(self, name="ctc_c_runtime"):
+        joint, iso, split, record, gates, _ = self._passing()
+        joint["models"] = {name: joint["models"]["old"]}
+        record = {"joint_operating_point": {
+            "report_sha256": ir.joint_report_digest(joint),
+            "viable_model_count": 1, "total_model_count": 1}}
+        curve = make_sealed_far_curve(model=name)
+        return joint, iso, split, record, gates, curve
+
+    def test_model_binding_accepts_matching_candidate(self):
+        joint, iso, split, record, gates, curve = self._candidate_evidence()
+        report = rac.check(joint, iso, split, record, gates, curve,
+                           expected_model="ctc_c_runtime",
+                           expected_model_sha256="a" * 64)
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertEqual(report["model_binding"]["expected_model"], "ctc_c_runtime")
+
+    def test_model_binding_rejects_stale_joint_report(self):
+        joint, iso, split, record, gates, curve = self._candidate_evidence()
+        report = rac.check(joint, iso, split, record, gates, curve,
+                           expected_model="word31-gate57")
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("joint report has no model" in e for e in report["errors"]))
+        self.assertTrue(any("sealed far report has no model" in e for e in report["errors"]))
+
+    def test_model_binding_rejects_wrong_model_sha(self):
+        joint, iso, split, record, gates, curve = self._candidate_evidence()
+        report = rac.check(joint, iso, split, record, gates, curve,
+                           expected_model="ctc_c_runtime",
+                           expected_model_sha256="b" * 64)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("does not bind candidate model" in e for e in report["errors"]))
+
 
 class SealedSourceAdmissionTests(unittest.TestCase):
     """External sealed source must be license-clean, long, independent."""
