@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    469
+    483
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -5912,6 +5912,153 @@
         "固定报告或复现材料SHA 174b4bb2293a9df86a288631875d28b881af0633e8f834e2ebe873ff4c610baf, d1576e089a96f7d639206ece580c95b39c8f8f4db43b0902c51e6bda620fb682"
       ],
       "next_step": "根据实际严格监督迁移效果重新审视生成源头：增加独立声源与可确认的完整序列，而非合成目标标签未经核验就训练。"
+    },
+    {
+      "id": "V470",
+      "versions": [
+        470
+      ],
+      "title": "补齐锁定CI数值测试缺失的四个公共依赖",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "51749622334 hosted-build GCC/Clang第84步 ModuleNotFoundError；缺失joint_phone_ctc、acoustic_cues、duration_latent、observer_agreement四复用文件。47639c7已补齐，28公共Python源码逐git blob完全一致。新51750547284 两hosted-build、asr-offline、coverage、sanitizers、ARMv7、fuzz七项已成功，Python contracts与下游尚未终态。CI工作流及retention锁定均未改变。",
+        "固定报告或复现材料SHA 469e98a8830e7368c2c10ff5cdad2d75fb7a15e398eefdd85364d1bb85e8d670"
+      ],
+      "next_step": "保留完整CI独立复核，当前研究在暂存分支不取消已有运行。"
+    },
+    {
+      "id": "V471-V473",
+      "versions": [
+        471,
+        472,
+        473
+      ],
+      "title": "新词族独立来源全序列一致性与等边际质量权重",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "128新普通原件共2760136原24k样本；八个R/M、V/B普通词族、两载体、两独立渲染器、每源两设计声线，先冻结16训练行（两来源、四词族、单声线、say），其余112独立因素留出。384实际冻结模型前向。原件输入IPA及native完整路径是弱发音假设。",
+        "flock|say|False|False 双观察器相对双向 2/4，严格完整greedy 0/4。",
+        "flock|say|False|True 双观察器相对双向 4/4，严格完整greedy 0/4。",
+        "flock|say|True|False 双观察器相对双向 3/4，严格完整greedy 0/4。",
+        "flock|say|True|True 双观察器相对双向 4/4，严格完整greedy 2/4。",
+        "flock|we|False|False 双观察器相对双向 0/4，严格完整greedy 0/4。",
+        "flock|we|False|True 双观察器相对双向 4/4，严格完整greedy 0/4。",
+        "flock|we|True|False 双观察器相对双向 1/4，严格完整greedy 0/4。",
+        "flock|we|True|True 双观察器相对双向 4/4，严格完整greedy 0/4。",
+        "kale|say|False|False 双观察器相对双向 4/4，严格完整greedy 1/4。",
+        "kale|say|False|True 双观察器相对双向 4/4，严格完整greedy 1/4。",
+        "kale|say|True|False 双观察器相对双向 4/4，严格完整greedy 2/4。",
+        "kale|say|True|True 双观察器相对双向 4/4，严格完整greedy 1/4。",
+        "kale|we|False|False 双观察器相对双向 4/4，严格完整greedy 1/4。",
+        "kale|we|False|True 双观察器相对双向 4/4，严格完整greedy 0/4。",
+        "kale|we|True|False 双观察器相对双向 4/4，严格完整greedy 1/4。",
+        "kale|we|True|True 双观察器相对双向 4/4，严格完整greedy 1/4。",
+        "四声线并两个渲染器一致支持相对排序6/16词族载体组合；严格完整0/16。",
+        "训练8格质量矩阵 [[4.9073824866078875, 2.5539326838378016, 2.2609991019641265, 4.762318868080391], [2.2823098156164843, 2.268480784940173, 2.169981123483425, 4.436269693160706]]；双边际平衡 [[1.2538427238217924, 0.9360888548460933, 0.8976434837444026, 0.9124249375847738], [0.7461572761782075, 1.063911145153907, 1.1023565162555975, 1.0875750624152263]]；倒数placebo [[0.7461572761765529, 1.0639111451521457, 1.1023565162538478, 1.0875750624134712], [1.253842723823447, 0.9360888548478546, 0.8976434837461523, 0.9124249375865287]]。两词共享同权，严格两全序列解析门径4、相对两方向2、其它1，再乘exp(截断±0.5最低方向margin)，训练格独立决定。",
+        "固定报告或复现材料SHA c522c4509fd7083581db1233d8ef6c787c3710c7b58346b63b9b7ba1f2d41275, c817f2ce5c51cdd5231e73f31b021fcd30e923a4bf7b85d762ed2bee12a51574, 93c2a954a9f2b1bf3e686f33d36ca27428546b9d2d87b7d5e421652708ff337e, 9b7fac05869366958a9b42f09374938d571d58e389b96250d95a6259dd9facc3, 73c5cffe51c012413fc6c9cef13b9a2a7740f0f7e995d3ff3f94d552ff034b67"
+      ],
+      "next_step": "同16普通新行与312旧行训练三匹配臂；以固定4倍新行质量验证足够剂量，不改变来源/词族边际。"
+    },
+    {
+      "id": "V474",
+      "versions": [
+        474
+      ],
+      "title": "源与词族质量等边际三臂实训及严格留出对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "三臂uniform/quality/inverse各104次真实更新、2624呈现、74760帧、3008等效总权重，固定新16行4x；所有源边际与词族边际相同，质量和逆质量只改变相关格。四冻结权重各192原件实际读回共768；普通112非训练及三重留出，64目标仅验证。",
+        "uniform SHA 4bdc49fe05c5a9572d9983b325090d63617e0d838c62c3bb7fb254d0dc7fc3a4；new_ordinary|flock|False|False|say 7/8 完整3/4 greedy0 首项4；new_ordinary|flock|False|False|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|False|True|say 8/8 完整4/4 greedy0 首项4；new_ordinary|flock|False|True|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|flock|True|False|we 5/8 完整1/4 greedy0 首项4；new_ordinary|flock|True|True|say 8/8 完整4/4 greedy5 首项4；new_ordinary|flock|True|True|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|False|say 7/8 完整3/4 greedy0 首项4；new_ordinary|kale|False|False|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|True|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|True|we 7/8 完整3/4 greedy0 首项3；new_ordinary|kale|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|True|False|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|True|True|say 8/8 完整4/4 greedy5 首项4；new_ordinary|kale|True|True|we 8/8 完整4/4 greedy0 首项4；target_validation|flock|Mero 6/16 完整0/4 greedy0 首项0；target_validation|flock|Vosen 4/16 完整0/4 greedy0 首项4；target_validation|kale|Mero 8/16 完整0/4 greedy0 首项0；target_validation|kale|Vosen 12/16 完整2/4 greedy0 首项4；triple_hold 14/16 完整6/8 greedy0 首项8；ordinary_nontrain 102/112 完整46/56 greedy0 首项55；all_target 30/64 完整2/16 greedy0 首项8。",
+        "uniform 旧普通回归：lex errors149 exact16/66；magpie errors164 exact0/52；ovos errors368 exact0/54；history errors1080 exact5/324。",
+        "quality SHA 4b4a80f4b59fa8c0d56bcf50b73fb617a52c4b87a6c938f21cd6df1a11335a8a；new_ordinary|flock|False|False|say 7/8 完整3/4 greedy0 首项4；new_ordinary|flock|False|False|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|False|True|say 8/8 完整4/4 greedy0 首项4；new_ordinary|flock|False|True|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|flock|True|False|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|True|True|say 8/8 完整4/4 greedy5 首项4；new_ordinary|flock|True|True|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|False|say 7/8 完整3/4 greedy0 首项4；new_ordinary|kale|False|False|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|True|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|True|we 7/8 完整3/4 greedy0 首项3；new_ordinary|kale|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|True|False|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|True|True|say 8/8 完整4/4 greedy5 首项4；new_ordinary|kale|True|True|we 8/8 完整4/4 greedy0 首项4；target_validation|flock|Mero 7/16 完整0/4 greedy0 首项0；target_validation|flock|Vosen 4/16 完整0/4 greedy0 首项4；target_validation|kale|Mero 8/16 完整0/4 greedy0 首项1；target_validation|kale|Vosen 12/16 完整2/4 greedy0 首项4；triple_hold 14/16 完整6/8 greedy0 首项8；ordinary_nontrain 103/112 完整47/56 greedy0 首项55；all_target 31/64 完整2/16 greedy0 首项9。",
+        "quality 旧普通回归：lex errors148 exact17/66；magpie errors165 exact0/52；ovos errors370 exact0/54；history errors1096 exact6/324。",
+        "inverse SHA fbf1ba9c9a388e2a67be87917992b78e934ae0452250aa691eda2daa95f3a421；new_ordinary|flock|False|False|say 7/8 完整3/4 greedy0 首项4；new_ordinary|flock|False|False|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|False|True|say 8/8 完整4/4 greedy0 首项4；new_ordinary|flock|False|True|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|flock|True|False|we 5/8 完整1/4 greedy0 首项4；new_ordinary|flock|True|True|say 8/8 完整4/4 greedy4 首项4；new_ordinary|flock|True|True|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|False|say 7/8 完整3/4 greedy0 首项4；new_ordinary|kale|False|False|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|True|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|True|we 7/8 完整3/4 greedy0 首项3；new_ordinary|kale|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|True|False|we 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|True|True|say 8/8 完整4/4 greedy5 首项4；new_ordinary|kale|True|True|we 8/8 完整4/4 greedy0 首项4；target_validation|flock|Mero 6/16 完整0/4 greedy0 首项0；target_validation|flock|Vosen 4/16 完整0/4 greedy0 首项4；target_validation|kale|Mero 8/16 完整0/4 greedy0 首项0；target_validation|kale|Vosen 12/16 完整2/4 greedy0 首项4；triple_hold 14/16 完整6/8 greedy0 首项8；ordinary_nontrain 102/112 完整46/56 greedy0 首项55；all_target 30/64 完整2/16 greedy0 首项8。",
+        "inverse 旧普通回归：lex errors150 exact17/66；magpie errors164 exact0/52；ovos errors371 exact0/54；history errors1077 exact5/324。",
+        "base SHA 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af；new_ordinary|flock|False|False|say 7/8 完整3/4 greedy0 首项4；new_ordinary|flock|False|False|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|False|True|say 7/8 完整3/4 greedy0 首项4；new_ordinary|flock|False|True|we 6/8 完整2/4 greedy0 首项4；new_ordinary|flock|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|flock|True|False|we 5/8 完整1/4 greedy0 首项4；new_ordinary|flock|True|True|say 7/8 完整3/4 greedy0 首项3；new_ordinary|flock|True|True|we 7/8 完整3/4 greedy0 首项4；new_ordinary|kale|False|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|False|False|we 6/8 完整2/4 greedy0 首项2；new_ordinary|kale|False|True|say 7/8 完整3/4 greedy0 首项3；new_ordinary|kale|False|True|we 7/8 完整3/4 greedy0 首项3；new_ordinary|kale|True|False|say 8/8 完整4/4 greedy0 首项4；new_ordinary|kale|True|False|we 7/8 完整3/4 greedy0 首项3；new_ordinary|kale|True|True|say 6/8 完整2/4 greedy0 首项2；new_ordinary|kale|True|True|we 6/8 完整2/4 greedy0 首项2；target_validation|flock|Mero 8/16 完整0/4 greedy0 首项0；target_validation|flock|Vosen 4/16 完整0/4 greedy0 首项4；target_validation|kale|Mero 11/16 完整0/4 greedy0 首项1；target_validation|kale|Vosen 12/16 完整2/4 greedy0 首项4；triple_hold 12/16 完整4/8 greedy0 首项6；ordinary_nontrain 95/112 完整39/56 greedy0 首项49；all_target 35/64 完整2/16 greedy0 首项9。",
+        "base 旧普通回归：lex errors138 exact17/66；magpie errors166 exact0/52；ovos errors370 exact0/54；history errors1083 exact6/324。",
+        "普通非训练95→102/103/102；三重留出12→14/16各臂相同，严格完整均0；quality历史错误1083→1096退化，三臂跨来源双目标Mero完整0/8，Vosen完整2/8不变；目标相对35→30/31/30/64。无法证明质量分层独立收益；普通相对改善不能用于晋升。",
+        "固定报告或复现材料SHA 6b3d27b77c00ee5d9c9e2ddf0d93e1186b67eefafd62434e751bd8b5b1c212cd, aa77d3c07f0ecbf57ee9446ff94ed1fb4cf6bc58e479499ecf3eaeade6d402b0, 815cfddb92b18613209501a7bdfcbd86f98c24c453c45d06586cfd6f3335a6b0"
+      ],
+      "next_step": "保留新普通覆盖和匹配权重方法，拒绝仅用质量权重和局部相对排名证明整词；后续专攻开放序列错误而非继续剂量搜索。"
+    },
+    {
+      "id": "V475-V478",
+      "versions": [
+        475,
+        476,
+        477,
+        478
+      ],
+      "title": "中心/四邻域/五列合并因果析因与分数相加反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "补齐V456–462中四邻列但中心保持不变的缺失互补干预，64新原件、192实际冻结模型前向。固定完整时表seed，同声源全clip完整路径相对分数。从中心+邻列独立效果计算相加反事实与非线性交互，两方向镜像，保留原双向可区分联合分母。",
+        "whistle ordinary qualifying 10/16 full双向7 additive双向5 交互必要3；正向交互绝对中位0.102997。",
+        "whistle target_intent qualifying 12/16 full双向8 additive双向11 交互必要0；正向交互绝对中位0.085852。",
+        "whistle Mero qualifying 5/8 full双向4 additive双向4 交互必要0；正向交互绝对中位0.110999。",
+        "whistle Vosen qualifying 7/8 full双向4 additive双向7 交互必要0；正向交互绝对中位0.079959。",
+        "hubert ordinary qualifying 9/16 full双向8 additive双向5 交互必要3；正向交互绝对中位0.033247。",
+        "hubert target_intent qualifying 9/16 full双向7 additive双向8 交互必要0；正向交互绝对中位0.041056。",
+        "hubert Mero qualifying 6/8 full双向4 additive双向5 交互必要0；正向交互绝对中位0.035392。",
+        "hubert Vosen qualifying 3/8 full双向3 additive双向3 交互必要0；正向交互绝对中位0.044204。",
+        "mean ordinary qualifying 4/16 full双向2 additive双向0 交互必要2；正向交互绝对中位0.020993。",
+        "mean target_intent qualifying 6/16 full双向6 additive双向3 交互必要3；正向交互绝对中位0.433660。",
+        "mean Mero qualifying 5/8 full双向5 additive双向2 交互必要3；正向交互绝对中位0.473071。",
+        "mean Vosen qualifying 1/8 full双向1 additive双向1 交互必要0；正向交互绝对中位0.051720。",
+        "双观察器 ordinary qualifying 7/16 full双向5 additive双向2 交互必要3。",
+        "双观察器 target_intent qualifying 6/16 full双向6 additive双向6 交互必要0。",
+        "双观察器 Mero qualifying 3/8 full双向3 additive双向3 交互必要0。",
+        "双观察器 Vosen qualifying 3/8 full双向3 additive双向3 交互必要0。",
+        "目标6/16原合格，五列双向6/6，全部由正负相加解释；不能宣称非线性交互。普通7/16合格，full5/7、additive2/7，3/7需要交互才能过排序边界。",
+        "固定报告或复现材料SHA 1de870ed78120cee1ba063deb8a25f7543c7d6afc3607a2200324335159302d8, 4b2ba722885e6da4bbe18c629a0dbd41abf9167e04287cffc751ec1dc4a1222e, dc5eb40a7be745301cbd4bae064b0d0da561823f8b1205f412372cbc798447a3, 0e843e6704f85e5f796c277568bfc2a44897c7a4593f6018011a9b981d7ccf69"
+      ],
+      "next_step": "按每对较小编码L2范数匹配中心和邻域扰动，区分身份贡献和单纯扰动剂量。"
+    },
+    {
+      "id": "V479-V483",
+      "versions": [
+        479,
+        480,
+        481,
+        482,
+        483
+      ],
+      "title": "中心与邻域等编码剂量反证及波形能量差",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "64新等编码L2互补干预、192实际前向；32对中30缩四邻列、2缩中心，scale 0.2784–0.8953，实际剂量相对误差最大9.45e-08，其它列逐样本不变。",
+        "whistle ordinary 合格10/16 中心双向1 邻列双向0 邻列效果更大5；中心/邻列分数效应中位0.0491/0.0606。",
+        "whistle target_intent 合格12/16 中心双向5 邻列双向0 邻列效果更大3；中心/邻列分数效应中位0.2199/0.0701。",
+        "whistle Mero 合格5/8 中心双向0 邻列双向0 邻列效果更大2；中心/邻列分数效应中位0.2441/0.0698。",
+        "whistle Vosen 合格7/8 中心双向5 邻列双向0 邻列效果更大1；中心/邻列分数效应中位0.1958/0.0785。",
+        "hubert ordinary 合格9/16 中心双向2 邻列双向0 邻列效果更大2；中心/邻列分数效应中位0.0296/0.0156。",
+        "hubert target_intent 合格9/16 中心双向4 邻列双向0 邻列效果更大0；中心/邻列分数效应中位0.1139/-0.0033。",
+        "hubert Mero 合格6/8 中心双向1 邻列双向0 邻列效果更大0；中心/邻列分数效应中位0.0997/-0.0159。",
+        "hubert Vosen 合格3/8 中心双向3 邻列双向0 邻列效果更大0；中心/邻列分数效应中位0.2041/0.1114。",
+        "mean ordinary 合格4/16 中心双向0 邻列双向0 邻列效果更大2；中心/邻列分数效应中位0.1129/0.0894。",
+        "mean target_intent 合格6/16 中心双向0 邻列双向0 邻列效果更大1；中心/邻列分数效应中位0.6724/0.0822。",
+        "mean Mero 合格5/8 中心双向0 邻列双向0 邻列效果更大1；中心/邻列分数效应中位0.7217/0.1031。",
+        "mean Vosen 合格1/8 中心双向0 邻列双向0 邻列效果更大0；中心/邻列分数效应中位0.0974/-0.0499。",
+        "双观察器 ordinary qualifying7/16 中心双向1 邻列双向0 邻列共同更大0。",
+        "双观察器 target_intent qualifying6/16 中心双向2 邻列双向0 邻列共同更大0。",
+        "双观察器 Mero qualifying3/8 中心双向0 邻列双向0 邻列共同更大0。",
+        "双观察器 Vosen qualifying3/8 中心双向2 邻列双向0 邻列共同更大0。",
+        "ordinary|focal 同幅编码L2但波形能量：邻列>中心0/16 中位比0.1254。",
+        "ordinary|outside 同幅编码L2但波形能量：邻列>中心11/16 中位比1.2326。",
+        "ordinary|whole 同幅编码L2但波形能量：邻列>中心0/16 中位比0.6118。",
+        "target_intent|focal 同幅编码L2但波形能量：邻列>中心0/16 中位比0.0446。",
+        "target_intent|outside 同幅编码L2但波形能量：邻列>中心10/16 中位比1.2572。",
+        "target_intent|whole 同幅编码L2但波形能量：邻列>中心0/16 中位比0.3893。",
+        "目标共同合格6对中等剂量邻列0/6双向，中心2/6；邻列共同优于中心0/6。波形名义焦点邻列/中心能量中位0.0446，外部1.2572。五列rank增益来自更多上下文可加证据/剂量，不能称邻列单独具备更强身份。局部声学证据不是独立完整音素真值。",
+        "新增可复用构造数学辅助与等边际权重测试；全统一数值入口63项normal/-O/-OO通过，原活动CI SHA不变。",
+        "固定报告或复现材料SHA 16ab32fcf62f4f8fbb68c038e9fe1379c1f17eb05ce73801bda0daf88145df20, 984d11e6f4a3b7fc9b9af744d06bd21f256284a90030444b86b6d8d878753808, 8bd48c372351b011b309e0c49cf259b669d3ef500a54bbf95630e2a95d88e672, 7c996ca8a51b41c51106c6909e4cf9734093d28f8787a03c5d547cc08412cc9b, 2693ba4c73fe10972fac15ff48b4a254baed1e31884e6ce2174d6cec1b3e5f4d, 654e574a43d88c5f16e45241d4104c252b0276a5ebaa54a95fb68623cc97ec12, f68a896a1357bc26e2b330f5daee986ea199aeeff7b43c06121782779f152707, 585a3a0d05bca25ba5d1d7a307baa8cad397c281a7d45ca270c71777107f4a01, 6f0e0e95a4b1546538c99c9693b740eee91a2d4b4e23ca78f1652dcbe43a6be9, 3afab397886a917f951eb0918c6529d6ff4d25012ba6bfd02253df4d6858c585"
+      ],
+      "next_step": "拒绝把宽上下文改善归因于独立语义交互；必须获取完整开放序列支持与真实跨源泛化。"
     }
   ]
 }

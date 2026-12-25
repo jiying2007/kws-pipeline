@@ -416,5 +416,6 @@ class TestDurationLatent(unittest.TestCase):
 from test_matched_acoustic_contrast import Test as TestMatchedAcousticContrast
 from test_ctc_transition import Tests as TestCtcTransitionContracts
 from test_context_intervention import Tests as TestContextInterventionContracts
+from test_source_pair_balance import Tests as TestSourcePairBalanceContracts
 
 if __name__=='__main__':unittest.main()

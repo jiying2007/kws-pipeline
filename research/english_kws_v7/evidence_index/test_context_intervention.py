@@ -23,4 +23,14 @@ class Tests(unittest.TestCase):
   for i in ([],[-1],[4],[0,0],[0,1,2,3]):
    with self.assertRaises(ValueError):swap_context(x,x,i)
   with self.assertRaises(ValueError):swap_context(x,x.astype('float32'),[1])
+ def test_dose(self):
+  x=np.zeros((1,2,4),dtype=np.float32);y=x+2
+  z,a,d=match_encoder_dose(x,y,[1,2],1.)
+  self.assertEqual(a,.25);self.assertAlmostEqual(d,1.);np.testing.assert_array_equal(z[:,:,[0,3]],x[:,:,[0,3]])
+  with self.assertRaises(ValueError):match_encoder_dose(x,y,[1],100.)
+ def test_factorial(self):
+  a,r=signed_factorial(-.8,-.3,-.3,.2)
+  self.assertAlmostEqual(a,.2);self.assertAlmostEqual(r,0.)
+  self.assertAlmostEqual(signed_factorial(-.8,-.3,-.3,.4)[1],.2)
+  with self.assertRaises(ValueError):signed_factorial(0,0,0,float('nan'))
 if __name__=='__main__':unittest.main()
