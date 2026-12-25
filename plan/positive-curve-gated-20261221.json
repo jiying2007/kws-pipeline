@@ -1,0 +1,71 @@
+{
+  "frame_seconds": 0.02,
+  "models": [
+    "joint1212",
+    "joint2346",
+    "margin1212",
+    "margin2346",
+    "old"
+  ],
+  "points": [
+    {
+      "threshold": 0.7,
+      "worst_keyword_frr": 0.6124401913875598
+    },
+    {
+      "threshold": 0.8,
+      "worst_keyword_frr": 0.7703349282296651
+    },
+    {
+      "threshold": 0.85,
+      "worst_keyword_frr": 0.8564593301435407
+    },
+    {
+      "threshold": 0.9,
+      "worst_keyword_frr": 0.9425837320574163
+    },
+    {
+      "threshold": 0.92,
+      "worst_keyword_frr": 0.9712918660287081
+    },
+    {
+      "threshold": 0.94,
+      "worst_keyword_frr": 0.9952153110047847
+    },
+    {
+      "threshold": 0.945,
+      "worst_keyword_frr": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "worst_keyword_frr": 1.0
+    },
+    {
+      "threshold": 0.955,
+      "worst_keyword_frr": 1.0
+    },
+    {
+      "threshold": 0.96,
+      "worst_keyword_frr": 1.0
+    },
+    {
+      "threshold": 0.965,
+      "worst_keyword_frr": 1.0
+    },
+    {
+      "threshold": 0.97,
+      "worst_keyword_frr": 1.0
+    },
+    {
+      "threshold": 0.98,
+      "worst_keyword_frr": 1.0
+    },
+    {
+      "threshold": 1.0,
+      "worst_keyword_frr": 1.0
+    }
+  ],
+  "positive_slots": 209,
+  "replay_cooldown_frames": 30,
+  "schema": "kws-positive-frr-curve-v1"
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "kws-baseline-freeze-v1",
+  "date": "2026-12-17",
+  "source_commit": "58d45a8aabdbecbbbd332f69826d1c960aa074e9",
+  "lines": {
+    "english_v7_r1_b": {
+      "status": "archived",
+      "tag": "archive/v7-r1-20261217",
+      "note": "English V7 / R1 / B series frozen; no further investment"
+    },
+    "iford_pcr02": {
+      "status": "active_mainline",
+      "goal": "Chinese two-word KWS on PCR02 (dual-core Cortex-A32 + IFORD NPU)"
+    }
+  },
+  "iford_baselines": {
+    "acoustic28": {
+      "role": "reference_baseline",
+      "program_sha256": "b7815d192bb2954eebbab9aae691bc3787c1bd49c44e27b8616c16d7cabc1b88",
+      "source": "integration/iford/BENCHMARK-31.md; integration/iford/FSMN-CASCADE.md"
+    },
+    "44b": {
+      "role": "deployed_research_machine_A_2026-12-16",
+      "program_sha256": "79488e90926b086e624268167be627695492a4606a4bab7e7ed0a06fee4144b6",
+      "build_id": "f70cb34b4a28101ee9230e374afe86611691b336",
+      "image_sha256": "03c5f1833348d027c823dd5543cdc641706d1f751c15ff9e54195c42cafadba0",
+      "source": "integration/iford/LIVE-44.md; integration/iford/BOARD-44B.md"
+    },
+    "56_old_cal": {
+      "role": "offline_reference_2026-12-16",
+      "program_sha256": "09d0a691a6ddd5d13626d4463f0da8116aff56633891bf27ab0e5fc75126de34",
+      "build_id": "db29e1680a0a01438b17df0e156f5cc603d33920",
+      "note": "program sha256 measured on 192.168.1.41 from build/iford-gate56/old-cal/prog_pcr02",
+      "source": "integration/iford/BOARD-56.md"
+    }
+  },
+  "eval_artifacts": {
+    "host": "192.168.1.41",
+    "root": "/vsdata/leiwenjun/work/audio_process/kws-pipeline",
+    "slot_tables": "build/iford-gate49/{suite}-0.npz -> info.spans",
+    "gate56_replay": "build/iford-gate56/chain-{suite}-calibrated.json [old_cal]",
+    "gate57_replay": "build/iford-gate57/full.json [{suite}][old56|candidate57]",
+    "gate44b": "build/iford-gate44b/prog_pcr02 (sha256 79488e90...); per-slot replay rebuilt on 2026-12-18 from build/iford-gate43 + build/iford-gate44/L5 with roomB/word31.qdq.onnx; aggregate table build/iford-gate44/triple.json matched 7/7 suites",
+    "gate44b_events": "build/iford-gate44b-events/pair-events.json (schema kws-iford-gate44b-events-v1)",
+    "reproductions": [
+      "build/baseline-56/baseline-reproduction.json",
+      "build/baseline-57-candidate/baseline-reproduction.json",
+      "build/baseline-57-old/baseline-reproduction.json",
+      "build/baseline-44b/summary.json",
+      "build/baseline-44b-cmp/compare-56-to-44b.json"
+    ]
+  },
+  "eval_sets": {
+    "dev_syn": null,
+    "dev_real": null,
+    "sealed": null
+  },
+  "gates": "plan/gates.json",
+  "harness": "eval/iteration_report.py",
+  "manifest_check": "eval/manifest_check.py",
+  "adapter": "eval/iford_report_adapter.py"
+}

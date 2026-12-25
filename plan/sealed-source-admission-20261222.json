@@ -1,0 +1,84 @@
+{
+  "aishell-1": {
+    "candidate": {
+      "hours": 178,
+      "license": "Apache-2.0",
+      "name": "aishell-1",
+      "sample_rate_hz": 16000,
+      "source_id": "SLR33",
+      "speakers": 400
+    },
+    "checks": {
+      "hours": true,
+      "independent": true,
+      "license": true,
+      "sample_rate": true,
+      "source_id": true,
+      "speakers": true
+    },
+    "errors": [],
+    "schema": "kws-sealed-source-admission-v1",
+    "thresholds": {
+      "min_hours": 30.0,
+      "min_speakers": 40,
+      "sample_rate_hz": 16000
+    },
+    "valid": true
+  },
+  "stcmds": {
+    "candidate": {
+      "hours": 102,
+      "license": "CC BY-NC-ND 4.0",
+      "name": "stcmds",
+      "sample_rate_hz": 16000,
+      "source_id": "SLR38",
+      "speakers": 855
+    },
+    "checks": {
+      "hours": true,
+      "independent": true,
+      "license": false,
+      "sample_rate": true,
+      "source_id": true,
+      "speakers": true
+    },
+    "errors": [
+      "license 'CC BY-NC-ND 4.0' disallows product use (tokens: ['NC', 'ND'])"
+    ],
+    "schema": "kws-sealed-source-admission-v1",
+    "thresholds": {
+      "min_hours": 30.0,
+      "min_speakers": 40,
+      "sample_rate_hz": 16000
+    },
+    "valid": false
+  },
+  "thchs30": {
+    "candidate": {
+      "hours": 34.159,
+      "license": "Apache-2.0",
+      "name": "thchs30",
+      "sample_rate_hz": 16000,
+      "source_id": "SLR18",
+      "speakers": 60
+    },
+    "checks": {
+      "hours": true,
+      "independent": false,
+      "license": true,
+      "sample_rate": true,
+      "source_id": true,
+      "speakers": true
+    },
+    "errors": [
+      "independent_of_training must be true (training source cannot certify its own sealed FAR)"
+    ],
+    "schema": "kws-sealed-source-admission-v1",
+    "thresholds": {
+      "min_hours": 30.0,
+      "min_speakers": 40,
+      "sample_rate_hz": 16000
+    },
+    "valid": false
+  }
+}

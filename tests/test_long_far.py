@@ -89,7 +89,7 @@ def run_eof_detection_capture(
 import json
 import sys
 
-sys.stdin.buffer.read()
+data = sys.stdin.buffer.read()
 print(
     json.dumps(
         {
@@ -97,6 +97,17 @@ print(
             "keyword_id": 2,
             "time_s": 1.5,
             "confidence": 0.875,
+        },
+        sort_keys=True,
+    ),
+    flush=True,
+)
+print(
+    json.dumps(
+        {
+            "type": "stats",
+            "recording": "eof-delayed-detection",
+            "processed_samples": len(data) // 2,
         },
         sort_keys=True,
     ),
@@ -214,6 +225,9 @@ kws_status_t kws_engine_set_keyword_pack(kws_engine_t *e,
                                         const kws_keyword_pack_t *p) {
   (void)e; (void)p; return KWS_OK;
 }
+uint64_t kws_engine_processed_samples(const kws_engine_t *e) {
+  (void)e; return accepted;
+}
 kws_status_t kws_engine_accept_pcm16(kws_engine_t *e, const int16_t *s, size_t n,
                                     kws_detection_t *d, int *hit) {
   const unsigned char *bytes = (const unsigned char *)(const void *)s;
@@ -299,7 +313,17 @@ static int input_error(FILE *stream) {
                 raise RuntimeError("incorrect success/failure exit status")
             pcm = [bytes.fromhex(line.split(" ", 1)[1]) for line in stderr.decode().splitlines()
                    if line.startswith("TEST_ONLY_PCM ")]
-            events = [json.loads(line) for line in stdout.splitlines()]
+            all_events = [json.loads(line) for line in stdout.splitlines()]
+            stats = [row for row in all_events if row.get("type") == "stats"]
+            events = [row for row in all_events if row.get("type") != "stats"]
+            if valid:
+                if len(stats) != 1:
+                    raise RuntimeError("successful runner must emit exactly one stats record")
+                accepted_samples = sum(len(block) // 2 for block in pcm)
+                if stats[0].get("processed_samples") != accepted_samples:
+                    raise RuntimeError("stats.processed_samples != accepted samples")
+            elif stats:
+                raise RuntimeError("failed runner must not emit stats")
             if variant == "early-error":
                 expected_chunks = []
             elif variant == "late-error":

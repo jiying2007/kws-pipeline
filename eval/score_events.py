@@ -21,6 +21,19 @@ AFE_TIMING_CONTRACT = "afe-output-sample-v1"
 AFE_SAMPLE_RATE_HZ = 16000
 
 
+def stream_hours(total_samples: int, sample_rate_hz: int = AFE_SAMPLE_RATE_HZ) -> float:
+    """Convert an int16 sample count to exposure hours.
+
+    Gate57 negative reports store `samples = len(pcm_bytes) // 2`, i.e. the
+    int16 sample count already. Do NOT divide by 2 again.
+    """
+    if isinstance(total_samples, bool) or total_samples < 0:
+        raise ValueError("sample count must be a non-negative integer")
+    if not isinstance(sample_rate_hz, int) or sample_rate_hz <= 0:
+        raise ValueError("sample rate must be a positive integer")
+    return total_samples / sample_rate_hz / 3600.0
+
+
 def sha256_file(path: pathlib.Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -91,21 +104,12 @@ def poisson_cdf(count: int, mean: float) -> float:
     return math.exp(-mean + log_sum)
 
 
-def poisson_rate_upper_bound_per_hour(
-    count: int,
-    exposure_hours: float,
-    *,
-    confidence: float = 0.95,
-) -> float | None:
+def poisson_upper_count(count: int, *, confidence: float = 0.95) -> float:
+    """Upper Poisson mean with a ``1 - confidence`` tail above ``count``."""
     if isinstance(count, bool) or count < 0:
         raise ValueError("Poisson count must be a non-negative integer")
-    if not math.isfinite(exposure_hours) or exposure_hours < 0.0:
-        raise ValueError("Poisson exposure must be finite and non-negative")
-    if exposure_hours == 0.0:
-        return None
     if not math.isfinite(confidence) or not 0.0 < confidence < 1.0:
         raise ValueError("Poisson confidence must be in (0,1)")
-
     alpha = 1.0 - confidence
     low = 0.0
     high = max(1.0, float(count + 1))
@@ -119,7 +123,32 @@ def poisson_rate_upper_bound_per_hour(
             low = middle
         else:
             high = middle
-    return high / exposure_hours
+    return high
+
+
+def required_negative_hours(
+    count: int,
+    far_per_hour: float,
+    *,
+    confidence: float = 0.95,
+) -> float:
+    """Negative exposure needed to bound FAR by ``far_per_hour``."""
+    if not math.isfinite(far_per_hour) or far_per_hour <= 0.0:
+        raise ValueError("FAR target must be finite and positive")
+    return poisson_upper_count(count, confidence=confidence) / far_per_hour
+
+
+def poisson_rate_upper_bound_per_hour(
+    count: int,
+    exposure_hours: float,
+    *,
+    confidence: float = 0.95,
+) -> float | None:
+    if not math.isfinite(exposure_hours) or exposure_hours < 0.0:
+        raise ValueError("Poisson exposure must be finite and non-negative")
+    if exposure_hours == 0.0:
+        return None
+    return poisson_upper_count(count, confidence=confidence) / exposure_hours
 
 
 def validate_recordings(rows: list[dict]) -> dict[str, dict]:

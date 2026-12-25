@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "audio_exists": 504,
+    "has_targets": 0,
+    "identity_present": 0,
+    "label_based": 504
+  },
+  "manifest": "/vsdata/leiwenjun/work/audio_process/kws-pipeline/build/pcr02-noon70.YN2mzTIV/depth151/manifest.jsonl",
+  "note": "label/kind/wav research manifest; no keyword token seq — cannot train CTC",
+  "rows": 504,
+  "schema": "kws-training-data-audit-v1",
+  "trainable": false,
+  "verdict": "NO_TARGETS"
+}
