@@ -344,3 +344,30 @@ V329 对178既有原始后验回读：71 held，官方原生词典52条完整可
 四个 [OpenVoiceOS](https://huggingface.co/OpenVoiceOS) 固定版本的同普通文本 Edge、Piper、无参考自动 OmniVoice 原件48条，四个文本×三源×4；每条publisher metadata/LFS原始SHA，排除声线转换/参考真人，源QC与声线仍不完全等价。UncovAI/MeloTTS 数据发布者[论文](https://arxiv.org/abs/2601.20510)说明随机抽样对话，公开音频文件没有逐行文本索引，不能按文件名配对。48新单条教师前向1488帧、2旧控制、五冻结39头240读出。原生75类官方词典开放beam完整35/48，对比39头最多6/48（两合同不同）。native_phone_paths.py 固定V262映射扩到39类，完整投影仅12/48包含官方参考，阈值及发音合同不能直接等同。
 
 native_lexicon_bridge.py 实际从两个书面发音词典的4000普通唯一重音词拟合固定左/右/双侧上下文及重音回退，以1000粗词族不重叠普通词（整个四短语相关词族、目标近音均排除）验证：固定单路径exact371，频次单音素613，有向上下文723，错误1109→467/5781；固定有限变体oracle552/1000。48原始开放后验：固定投影12、上下文单路径17、固定与两桥路径并集29、官方词典35，均/48；并集更宽松，不能冒充新音频识别准确率。文本桥及固定路径算法自动测试；词典对、逐条标注和私有权重不公开。无声学优化更新、正式目标训练/产品验收不变。
+
+
+### 临界辅音保护、真实native学生训练和流式反事实（V336–V341）
+
+参考 [joint-multigram pronunciation alignment](https://www.isca-archive.org/icslp_2002/bisani02_icslp.html)、[CTC-aligned streaming open-vocabulary KWS](https://arxiv.org/abs/2406.07923) 与 [causality mismatch in streaming KWS distillation](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.html)。这里只执行固定字典桥与已有纯合成原件的实际学生反事实，不声称复现论文结果。
+
+V336 固定桥接在384历史普通原生开放后验中，固定投影→并集完整61→84，双侧182/192不变；有向单路74、180/192，存在源退化。32历史目标/近音3→9自身完整，其中正意图2→4/16、近音自身1→5/16，不能转为唤醒触发。V337 独立词族29个书面严格单差对、官方native均不同；固定/保护/并集双侧官方匹配15/18/19于29，交叠0；发布者OVOS十个manifest严格118文本无可用目标相关普通最小对，未下载无用音频。
+
+V338 659普通纯合成训练、464冻结开发原件全部实际原始PCM FBank回放，27,164匹配教师时钟组（17,001TRAIN），初次V171相对路径错误保留，256项逐SHA修复，24分块可恢复。causal_native_student.py 四10ms帧合一40ms时钟，低参因果Conv/GRU，native75输出，partial EOS flush，与非因果教师感受野不同。训练路径38 native类别。
+
+V339 同24轮、同初始/slots，CTC/教师KL/联合三臂实际训练。ctc 40875参数、504步、15816呈现，普通双侧53/192、完整0/384，目标自身0/32（beam），新三源官方 reference beam 0/48、greedy错误404/468；kd 40875参数、504步、15816呈现，普通双侧58/192、完整0/384，目标自身0/32（beam），新三源官方 reference beam 0/48、greedy错误461/468；both 40875参数、504步、15816呈现，普通双侧55/192、完整0/384，目标自身0/32（beam），新三源官方 reference beam 0/48、greedy错误419/468；未执行目标训练和正式模型晋升。
+
+V340 同权重模型逐40ms tick运行48片段，host单线程PyTorch计时（仅模型，不含前端/解码，不是SSC305指标）：ctc maxdiff 3.8147e-06，argmax变化0，mean/p99 0.2340/2.3200ms；kd maxdiff 5.72205e-06，argmax变化0，mean/p99 0.1853/1.7381ms；both maxdiff 3.8147e-06，argmax变化0，mean/p99 0.1870/1.5445ms。V341 train-only选择teacher index lag的相同中央帧对照：ctc lag 1，held KL 1.8148→1.7244；kd lag 0，held KL 1.5315→1.5315；both lag 0，held KL 1.5489→1.5489。移位不是实际时延，不以局部收益改变门槛。权重及完整声学证据私有保留；公共算法与测试、聚合指标、失败结论、可复现索引完整保留。
+
+训练原件整词自身仅6/659、0/659、4/659（教师176/659）；KD和联合训练选lag0，故优先解决学生本身可训练性及时间分辨率，并设固定训练拟合门槛，不把简单全局lag或扩大相同剂量当成解决方案。
+
+### V342–V346：小学生训练收敛与跨源泛化分离
+
+`numpy_native_trainability.py` 是轻量 NumPy 因果 Conv/GRU + CTC 的研究实现；`test_numpy_native_trainability.py` 用路径枚举、重复音标签、数值梯度、GRU 所有参数有限差分及匹配时钟窗口验证。在无需 PyTorch 的环境恢复上一轮原生75类特征缓存和固定权重；旧464条逐条 greedy 回放完全一致（不声明位级等价）。保留两臂初始化、完整400更新曲线、冻结权重、全部已暴露验证及退役理由于私有原始研究档案。只用原始普通合成训练数据、不生成新音频、未训练正式双唤醒词，不把教师一致当作声学真值。
+
+本轮先验证1,123条缓存3,016条参考路径全部可达，原40ms最小训练余量3组。24条匹配比较硬CTC与100步教师硬路径CE后CTC，400步为4/24和12/24；等额续训后双方24/24。匹配截尾40与20ms的400步分别4/24与2/24，20ms双倍tick未改良；无法恢复80个原始频率bin，不宣称完成全分辨率实验。扩至84条高一致普通TRAIN，65/84及81/84，但已暴露held仅0/464和1/464、新三渲染器0/48；保留失败而非晋升。基线、各候选 SHA 与精确复现报告摘要见统一索引 V342–V346；私有档案具备运行入口、权重和完整回执。公共数值测试入口：
+
+```sh
+python3 -B research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
+python3 -B -O research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
+python3 -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
+```
