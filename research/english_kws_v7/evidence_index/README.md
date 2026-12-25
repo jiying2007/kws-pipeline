@@ -623,3 +623,17 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 下一代应把强教师真正完整句的声学相对证据与端点约束引入小encoder，先验证跨词族/源和强教师到学生的迁移，再联合查询拒绝与独立目标发音准入。保持真实整句、固定阈值及对照，绝不以调整阈值、相对排序或host数值一致冒充产品验收。
 
 技术参考：[Learning Audio-Text Agreement](https://arxiv.org/abs/2206.15400)、[Streaming Open-vocabulary KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Metric Learning for User-defined KWS](https://arxiv.org/abs/2211.00439)、[Training Keyword Spotters with Limited and Synthesized Speech Data](https://research.google/pubs/training-keyword-spotters-with-limited-and-synthesized-speech-data/)。独立科研而非文献复现。
+
+### V661–V679：强教师整句后验迁移、同帧循环状态诊断及负结果
+
+384条新原始合成（128同源同held声线各自身角色孤立参考、256新词族新载体整句），704既有训练整句＋64预登记新留出同PCM HuBERT真实推理，合计768。固定教师卷积400 sample/320 hop与学生四帧堆叠880/640物理overlap加权；352先前归一特征逐值一致。教师为非因果，完整声明路径条件占据属于弱文本合同，不是真实音素边界。训练组174/176完整教师relative，独立新64子集16/16组、48/48对照、严格完整子串正10/16负0/48。教师端点固定首/末phone的DP质量与梯度数值在实际窗口校验。teacher_clock_contract.py、ctc_endpoint_loss.py提供可复用精确时钟/端点目标，gru_history_counterfactual.py提供仅重置GRU而保留相同pre-GRU卷积激活的诊断。
+
+实际256曝光整句弱定位：完整54/64通过双视角孤立参考及教师弱区间相交（非独立边界），B局部候选13→C仅重置GRU19，但竞争尾负10→15，短尾0→2，Piper完整正4→4，Kale9→15。回到原部署连续state。W75扩至125共用窗逐值相同，正18/64、竞争负12/64不变；各自身实际同声线孤立参考完整正44/64，竞争负40/64，孤立也非拒绝解决。真实训练侧时间偏差：raw KL从0延迟2.291降至固定40ms的1.671，教师blank均值0.786与学生0.600；不表示识别改善。
+
+六个encoder臂各44更新/1408音频，全CTC对照、raw posterior、delayed、完整声明路径conditional occupancy、强教师相对端点span、span+delayed；另两个预登记等步CTC和span-delayed encoder固定的实际query头适配，各44更新/1408 query对。总352更新、8448 encoder音频呈现、2816 query呈现。只训练原704普通整句，未读留出或目标。冻结实际评估CTC窗口9,060,975与query窗口10,988,280。新独立64组原V658 encoder relative46/64，六新41、42、40、40、40、38/64；整句错误原4900/6800，六新4963、5164、5062、5160、4979、5056；所有严格完整句0/256。固定rise旧core正15/64负24/192，等步CTC+适配14/64负24/192，span+delay适配13/64负19/192。第三源相对9→12/16但绝对正10→8/16负11→12/48，不能晋升。新教师同16组原学生13/16、等步CTC14、raw/delay/conditional12、span和联合13，明显差于教师16/16。教师弱窗局部相对原14/16、CTC15/16、span15/16，原全局13/16、CTC14/16、span13/16；局部和全局误窗都需要优化。曝光四候选同窗reference-assisted margin单独评分，把16正、48负全判为margin>0；新组闭组较原raw下降，Flock联合相对提升不构成绝对拒绝。否决直接同窗margin触发。
+
+旧历史意图20明确短语、48普通原件实际原件重算，12缺失不重构。新共享query的两侧历史召回均未达标，不能当两个独立目标模型。强教师相对区分高，但当前posterior KD和教师峰值span辅助未稳健迁移；保留V658研究基线，停止同类增加训练步数。下一阶段改为学生实际最高误窗采矿，由强教师在同物理窗同时给出完整phone/context证据和相对监督，再针对跨音源/上下文表示迁移及绝对拒绝联合学习。目标准入仍未建立，真实产品与SSC305验收暂缓。
+
+真实预登记span-delayed＋适配头完整C11 PCM在64新整句原件131719次可达窗口，最大误差1.97e-6，零阈值判定与六事件规则变化；新encoder C11归一特征CTC后验最大误差1.74e-5，零argmax变化，主机纯C CPU1.10387s/199.143s音频，表+状态+分数最大24244 bytes不含权重/栈。6实际encoder和2适配query头全部私有float32LE导出。149累计数值/C11契约 normal/-O/-OO 通过，未冒称实际ARM。失败、原始后验、训练权重、复现命令均保留统一证据索引。
+
+技术参考：[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[Alignment Consistent CTC KD](https://www.microsoft.com/en-us/research/publication/improving-knowledge-distillation-of-ctc-trained-acoustic-models-with-alignment-consistent-ensemble-and-target-delay/)、[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[Discriminative Keyword Spotting](https://research.google/pubs/discriminative-keyword-spotting/)。自主固定时钟/真实窗实验，不声称复现文献。

@@ -460,4 +460,9 @@ from test_state_balanced_query import TestStateBalancedQuery
 
 from test_substring_edit import TestSubstringEdit
 
+from test_teacher_clock_contract import TestTeacherClockContract
+from test_ctc_endpoint_loss import TestCTCEndpointLoss
+
+from test_gru_history_counterfactual import TestGRUHistoryCounterfactual
+
 if __name__=='__main__':unittest.main()
