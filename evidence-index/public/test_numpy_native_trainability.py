@@ -359,3 +359,18 @@ class TestNative(unittest.TestCase):
                 old=v[idx];v[idx]=old+1e-5;a=loss();v[idx]=old-1e-5;b=loss();v[idx]=old
                 self.assertAlmostEqual(g[k][idx],(a-b)/2e-5,places=6)
 if __name__=='__main__':unittest.main()
+
+class TestObserverAgreement(unittest.TestCase):
+    def test_matched_quartets(self):
+        from observer_agreement import matched_quartets
+        a=[dict(id=i,group=['g'],index=i,scores=[int(k==i) for k in range(4)])for i in range(4)]
+        b=[dict(r) for r in a]
+        self.assertEqual(matched_quartets(a,b)['full4'],1)
+        b[1]['scores']=[1,1,0,0]
+        b[2]['scores']=[1,0,0,0]
+        b[3]['scores']=None
+        r=matched_quartets(a,b)
+        self.assertEqual((r['full4'],r['both_correct'],r['agree'],r['left_only'],r['comparable']),(0,1,1,3,3))
+        with self.assertRaises(ValueError):matched_quartets(a,b[:-1])
+        b[2]['group']=['other']
+        with self.assertRaises(ValueError):matched_quartets(a,b)

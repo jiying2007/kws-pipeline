@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    426
+    431
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -5199,6 +5199,94 @@
         "固定报告或复现材料SHA 7c51ea3b31b347185bba1add5c3b9e8421c4015be36ce9b840d16688d55af564, cab2f756061e5a61c678fb85f3af60935f3d6f0b6ee284dbdd30791f189378e0"
       ],
       "next_step": "按两观察器逐条一致和独立合成源复验；不可用观察器一致替代真值，不晋升。"
+    },
+    {
+      "id": "V427",
+      "versions": [
+        427
+      ],
+      "title": "新独立发布者双固定合成声学检查点与显式音素输入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Flock Speech Junco f67a58520a62c094bcfd8fce68486628be4e0223，Goldfinch 0bdfa7dc9e8d34da7e87058e4d7628faa6a35f77，Apache2，Vocos MIT。与Kale不同声学模型源，两者同一家族及共用vocoder，不能宣称两独立渲染器。官方代码固定70f803ee581942985b9264112acf9e89decab332，源码blob核验、人工检查并直接调用音素输入接口；无需付费服务。没有下载或训练原人声。",
+        "固定报告或复现材料SHA 20689b2d14c778d2441c2c38b10a2acb567dcef011cb0082266e6af2281d4bb8, e61abcc2d12d0a05ffce0ef5e99c6bdf416b8d6d4309fc2869a41cf8431f18ec"
+      ],
+      "next_step": "固定旧匹配普通词与双目标意图研究面板，真实原件生成。"
+    },
+    {
+      "id": "V428",
+      "versions": [
+        428
+      ],
+      "title": "Flock Speech真实128合成原件",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "96匹配普通词组及32目标意图/近音（两固定合成声线、两速率/seed条件）；2365184原始24k样本，实际25.66秒CPU生成，128不同SHA，0削波。普通Junco/Goldfinch时长中位0.949/0.587秒，不能将来源与语速完全解耦。意图面板不训练、非独立真值。",
+        "固定报告或复现材料SHA 9d62c94d0f8d69d33deb3ac34ef2d3de7b687ca2522bd8429bd6b1d118a6ad78"
+      ],
+      "next_step": "双观察器与两固定学生各128真实前向。"
+    },
+    {
+      "id": "V429",
+      "versions": [
+        429
+      ],
+      "title": "双观察器和学生真实独立来源回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "实际128原件同PCM SHA，两观察器不同架构分别Whistle与HuBERT，加两学生；共512真实模型前向；每架构保持自身固定完整路径/样本锚定，不比较绝对概率。",
+        "whistle：ordinary 四路径78/96 完整组14/24 greedy27/96 首路径21；target_intent 四路径27/32 完整组3/8 greedy9/32 首路径8；Mero 四路径13/16 完整组1/4 greedy2/16 首路径4；Vosen 四路径14/16 完整组2/4 greedy7/16 首路径4。",
+        "hubert：ordinary 四路径69/96 完整组9/24 greedy19/96 首路径20；target_intent 四路径20/32 完整组1/8 greedy1/32 首路径6；Mero 四路径9/16 完整组0/4 greedy0/16 首路径2；Vosen 四路径11/16 完整组1/4 greedy1/16 首路径4。",
+        "mean：ordinary 四路径70/96 完整组12/24 greedy2/96 首路径19；target_intent 四路径17/32 完整组1/8 greedy0/32 首路径5；Mero 四路径10/16 完整组1/4 greedy0/16 首路径1；Vosen 四路径7/16 完整组0/4 greedy0/16 首路径4。",
+        "coverage：ordinary 四路径72/96 完整组10/24 greedy1/96 首路径21；target_intent 四路径17/32 完整组0/8 greedy0/32 首路径5；Mero 四路径10/16 完整组0/4 greedy0/16 首路径1；Vosen 四路径7/16 完整组0/4 greedy0/16 首路径4。",
+        "固定报告或复现材料SHA ba79564026e2633decbee850f4f3a6359e02cd4317e2e42eb7c0ed636373014e"
+      ],
+      "next_step": "逐条交叉匹配并分离共同失误与观察器意见分歧。"
+    },
+    {
+      "id": "V430",
+      "versions": [
+        430
+      ],
+      "title": "完全同文本跨渲染器多源实训对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "仅普通弱合同312原训练+24共用Kale+24完全同词/前缀的另一Kale声线或Junco源；两臂8 epoch同schedule，各120更新、2880呈现、帧81776/81032，合计240、5760、162808；Goldfinch未训练、留2新词族且语料已曝光。无目标/近音训练。",
+        "kale；权重SHA 40a456231af37c32eaf3027ed1f5acaa327f8ac2f56e468243057508981c6eca；extra_train 48/48 完整12/12；kale_same_family_voice 40/48 完整6/12；kale_new_family_voice 11/32 完整0/8；flock_same_family_goldfinch 17/24 完整3/6；flock_new_family_goldfinch 12/16 完整1/4；flock_new_family_junco 8/16 完整0/4；old_control 48/48 完整12/12。",
+        "kale 历史普通回归：lex exact16/66 phoneme errors148；magpie exact1/52 phoneme errors152；ovos exact0/54 phoneme errors356；history exact3/324 phoneme errors1100。",
+        "mixed；权重SHA 0524cae71ca551104338b34e2d7623fbade9c7f6653cf8b859744bbd9e679992；extra_train 48/48 完整12/12；kale_same_family_voice 37/48 完整6/12；kale_new_family_voice 14/32 完整0/8；flock_same_family_goldfinch 17/24 完整2/6；flock_new_family_goldfinch 12/16 完整1/4；flock_new_family_junco 8/16 完整0/4；old_control 46/48 完整10/12。",
+        "mixed 历史普通回归：lex exact15/66 phoneme errors145；magpie exact1/52 phoneme errors159；ovos exact0/54 phoneme errors364；history exact4/324 phoneme errors1105。",
+        "未训练Goldfinch同词族17→17/24，双新词族12→12/16；Kale新族11→14/32、整组仍0/8，旧控制48→46/48，历史多个面板退化。无普适收益。",
+        "固定报告或复现材料SHA f4a6891a887b07190019918b2dc3ef3280243cf2d44676f8d6e2e3a0a56c57a1, af7e9794cbd152348bdb9ee3e0f3bcec0522f6a4673dd76abc3f000d322ff777"
+      ],
+      "next_step": "拒绝仅混入另一源的方案；优先可核查发音质量与词族广度。"
+    },
+    {
+      "id": "V431",
+      "versions": [
+        431
+      ],
+      "title": "两观察器逐条一致性及整词族守门审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "通用四元组rank严格匹配row ID、完整group及参考序号；并列不算通过；不以两模型置信均值摸索阈值。旧Kale双观察器同一PCM SHA对齐；Flock共享同次原件回执。",
+        "Kale Mero：共同正确12/16，同赢家16，同错4，仅左/右正确0/0，共同完整组0/4，首路径4。",
+        "Kale Vosen：共同正确13/16，同赢家13，同错0，仅左/右正确3/0，共同完整组2/4，首路径4。",
+        "Flock ordinary：共同正确65/96，同赢家77，同错12，仅左/右正确13/4，共同完整组7/24，首路径19。",
+        "Flock Mero：共同正确7/16，同赢家8，同错1，仅左/右正确6/2，共同完整组0/4，首路径2。",
+        "Flock Vosen：共同正确10/16，同赢家11，同错1，仅左/右正确4/1，共同完整组0/4，首路径4。",
+        "Flock junco：共同正确8/16，同赢家9，同错1，仅左/右正确6/1，共同完整组0/4，首路径2。",
+        "Flock goldfinch：共同正确9/16，同赢家10，同错1，仅左/右正确4/2，共同完整组0/4，首路径4。",
+        "Kale Mero四声线同一双替换控制4/4均被两观察器归为同一个元音变体，不能把一致性当真值；Flock Mero共同正确仅7/16、首路径2/4，Vosen共同10/16首路径4/4，两目标均0/4完整组，无目标训练准入。36项focus测试正常/-O/-OO。",
+        "前一Candidate CI 51738178209 armv7-cross安装阶段APT index wall_clock_timeout exit124，56.040秒，编译/模拟未执行；截至登记时其余6项成功，python-contracts仍运行。不放宽安装门禁。",
+        "固定报告或复现材料SHA 5c0301f716c9e66646eae4fd728b900d062341b3f6e4ac76cb775a93cff11c35, bc0024a23b8e3c2a465aebcf68d39bf15a555570d02c71a07d1a2b16801b12f5"
+      ],
+      "next_step": "重点查Mero弱元音控制的物理发音及共同误判、Vosen清浊；增加有独立可测声学特征的配对语料，严禁数据泄漏或按历史阈值晋升。"
     }
   ]
 }
