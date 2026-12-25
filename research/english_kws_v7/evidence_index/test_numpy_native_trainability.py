@@ -474,4 +474,6 @@ from test_local_relation_distill import TestLocalRelationDistill
 from test_phone_state_contrast import TestPhoneState
 from test_local_phone_probe import TestLocalPhoneProbe
 
+from test_conditional_state_locator import TestConditionalStateLocator
+
 if __name__=='__main__':unittest.main()

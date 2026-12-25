@@ -661,3 +661,15 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 新增六独立普通单差异词族96真实整句和96实际教师前向，44/48组、88/96行弱相对准入。实际144个小型ridge probes（原/新/合并、双源联合/单源训练、三表示和定位/均匀对照），固定L2、训练归一。 `local_phone_probe.py` 提供训练only标准化/固定线性读出。合并训练在有teacher状态定位的16 held组，GRU13/16、Mel12/16、pre-GRU11/16双正确，均匀窗分别0/16、2/16、2/16；直接CTC头6/16。单源迁移依然不稳。完全去教师定位、固定probe在学生CTC或query最高窗条件状态上读回全部128音频，CTC最高仅10/32双正确，query最高仅8/32；峰窗合取降低负例亦损失召回。证明局部信息存在，主要制约从单纯缺数据转向可泛化因果状态定位。该诊断非完整连续runtime复核，不晋升。224新原始合成、160新真实教师前向、88联合更新、2816音频呈现、144实际ridge拟合，失败和复现证据完整保存。目标训练未准入，真实产品/SSC305未运行。
 
 参考：[W-CTC forced alignment](https://www.isca-archive.org/interspeech_2025/kim25d_interspeech.html)、[KFC-KWS](https://arxiv.org/abs/2606.10365)、[When CTC Training Meets Acoustic Landmarks](https://arxiv.org/abs/1811.02063)。本研究是独立对照，不冒称复现论文。
+
+### V717–V734：因果条件状态定位与同窗竞争分类
+
+前序提交 `74171ae8577646c0eb4f10d69b326e696b0a52d1` CI 51863574903 15/15成功；main `e035b12f3e309bc0850dce1120fb90140aef19e8` 不变。原固定288普通真实teacher表示（200历史单差异角色、88定向角色），完整端点state含blank和repeat，物理时钟overlap投影到学生窗、再投影到合法单调路径。用可达目标期望能量与精确状态路径partition训练残差状态模型，encoder及原query头冻结。五模型（Mel/GRU/mix定位、mix错位2tick、mix均匀）各96次梯度更新、1152音频呈现，同预算480更新/5760呈现。 `conditional_state_locator.py` 提供精确可达状态后验及解析损失、同窗双竞争路径各时间归一后等权平均。条件能量不等于校准检测概率。
+
+两批各128全新普通合成整句，均4词族×4角色×双源×双held声音×两新载体；各64预声明教师同PCM真实推理，共256新原件、128新teacher推理。第一新16组32完整/近音角色：CTC学生自主候选窗的弱teacher状态中心平均偏差42.43→17.33ms、重叠0.283→0.620，错位对照84.23ms/0.109，均匀58.60ms/0.225；query窗87.38→46.77ms。第二新CTC峰候选窗弱teacher位置126.62→99.43ms，重叠0.214→0.490，错位153.92ms/0.047；同窗弱状态质量≥90%仅29/32。第二新query峰中心偏差118.39→121.54ms虽重叠0.135→0.425，仍表明定位有边界及路径候选问题。弱非因果teacher参考并非独立标注真值。
+
+实际每高tick最多两候选同窗query/CTC最高、原零阈值不变，冻结局部probe。第一新原正11/32负9/96，原CTC定位+Mel旧probe 11/32负3/96，mix-state+Mel旧probe 11/32负4/96；前次曝光原21/32负44/96、Mel-state 21/32负33/96。再用已准入52组104普通原件、208个真实教师无关峰窗训练81个ridge对立分类器；原/学到的定位、同窗双分支等权，query/CTC/双峰三构造和三表示全部保留。27新臂（三独立对立各一fit）加6冻探针在第二新及第一曝光整句真实逐tick评估。第二新原24/32负47/96，CTC-mix-Mel21/32负31/96；CTC-mix-conv23/32负40/96；CTC双分支Mel21/32负35/96。第一曝光CTC-mix-Mel9/32负5/96（原11/32负9/96）。没有同时保持正召回与绝对负拒绝；硬合取结构不会增加原漏唤机会。研究组件保留、新模型不晋升。
+
+`conditional_state_locator_c11.c/.h` 预投影+精确端点单state占据 caller-owned C11，实际第一新64固定因果特征172候选窗，第二新64固定特征410窗双分支，Py/C最大能量差约3.1e-11、占据约9.8e-12，探针符号零差异。纯局部函数host CPU分别0.04916s与0.67388s、最大工作区69584/118408字节（不含完整音频链与模型权重），不是SSC305实测。五定位器实际权重私有导出，167 CI入口契约normal/-O/-OO通过。所有真实原始记录、指标、淘汰理由、权重SHA和复现脚本存私有完整档案；公开只保留可复用代码、聚合指标和报告哈希。真实产品与SSC305继续暂缓，不改目标训练准入。
+
+参考：[CTC-aligned Audio-Text Embedding](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[CTC-synchronous Training](https://arxiv.org/abs/2005.04712)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)。独立研究对照，非论文复现。
