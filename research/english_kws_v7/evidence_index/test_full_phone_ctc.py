@@ -13,6 +13,12 @@ class T(unittest.TestCase):
   s=torch.stack([F.ctc_loss(lp,torch.tensor(path),l,torch.tensor([len(path)]),reduction='sum') for path in p[0]])
   self.assertTrue(torch.allclose(a,(-torch.logsumexp(-s,0)+torch.log(torch.tensor(2.,dtype=torch.float64)))/2))
   a.backward();self.assertTrue(torch.isfinite(x.grad).all())
+ def test_unsplittable_double_phone(self):
+  # Four equiprobable {blank,A} frames. Exactly five CTC paths collapse to AA.
+  # A naive sum over independent word split positions double-counts mass.
+  lp=torch.full((4,1,2),-torch.log(torch.tensor(2.,dtype=torch.float64)).item(),dtype=torch.float64)
+  loss=phrase_ctc(lp,torch.tensor([4]),[[(1,1)]])
+  self.assertAlmostEqual(float(torch.exp(-2*loss)),5/16,places=12)
  def test_reject(self):
   lp=torch.randn(2,1,4).log_softmax(-1)
   for p in [[[(1,1)]],[[(1,),(1,)]],[[(0,)]]]:
