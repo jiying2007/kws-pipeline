@@ -203,3 +203,50 @@ def sample_ctc_paths(p,count,rng):
     cdf=np.cumsum(np.exp(a),axis=1);cdf[:,-1]=1.
     u=rng.random((count,len(a)))
     return np.sum(u[:,:,None]>cdf[None,:,:],axis=2).astype(np.int64)
+
+def edit_distance_bits(pred, ref):
+    """Exact unit-cost Levenshtein distance with integer bit-vector DP.
+
+    Python integers support arbitrary pattern lengths. No alphabet restriction,
+    no edit-script claim. The original edit_distance remains the scalar oracle.
+    """
+    a,b=tuple(pred),tuple(ref)
+    if len(a)>len(b):a,b=b,a
+    if not a:return len(b)
+    peq={}
+    for i,k in enumerate(a):peq[k]=peq.get(k,0)|(1<<i)
+    pv=-1;mv=0;score=len(a);top=1<<(len(a)-1)
+    for k in b:
+        eq=peq.get(k,0);xv=eq|mv
+        xh=(((eq&pv)+pv)^pv)|eq
+        ph=mv|~(xh|pv);mh=pv&xh
+        if ph&top:score+=1
+        elif mh&top:score-=1
+        ph=(ph<<1)|1;mh<<=1
+        pv=mh|~(xv|ph);mv=ph&xv
+    return score
+
+def decode_open_batched(p, width=32):
+    """Same N-best, exact masses and finite edit risk as decode_open.
+
+    Rescore equal-length hypotheses together to reduce Python time. Preserve
+    original beam order, MAP/MBR ties, full class set, and unreachable handling.
+    Does not improve acoustic probability or expand search width.
+    """
+    from collections import defaultdict
+    p=_validate(p);hs=nbest(p,width);groups=defaultdict(list)
+    for i,y in enumerate(hs):groups[len(y)].append(i)
+    mass_by=np.full(len(hs),-np.inf)
+    for ids in groups.values():
+        vals=batched_log_mass(p,[hs[i]for i in ids])
+        mass_by[ids]=vals
+    ok=np.isfinite(mass_by)
+    if not ok.any():raise ValueError('no reachable hypothesis')
+    hs=[y for y,b in zip(hs,ok)if b];a=mass_by[ok];mass=float(np.logaddexp.reduce(a))
+    if mass>1e-8:raise ValueError('overlapping hypothesis mass')
+    w=np.exp(a-mass);mi=int(np.argmax(a))
+    dist=np.zeros((len(hs),len(hs)),dtype=float)
+    for i,y in enumerate(hs):
+        for j in range(i):dist[i,j]=dist[j,i]=edit_distance_bits(y,hs[j])
+    risks=dist@w;mb=min(range(len(hs)),key=lambda i:(risks[i],-a[i],hs[i]))
+    return dict(hypotheses=hs,masses=a,posterior=w,covered_log_mass=mass,map=hs[mi],mbr=hs[mb])

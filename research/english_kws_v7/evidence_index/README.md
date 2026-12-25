@@ -567,3 +567,13 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_source_pair_balance.p
 双冻结观察器全原件768真实raw forward，严格双一致新训练 Piper31/128、Kale47/128，留出Piper18/64、Kale31/64，完整四角色双严格0/32。另4480冻结学生前向、2048同训练词族未见网格读出。该诊断在嵌套臂未见的是另一渲染、交叉臂未见的是同渲染另一声线，不是独立词族泛化。新128双源留出弱合同MBR错误和完整（每个宽度平均两互补分配）：48宽嵌套627.5、交叉604.5，完整均1.5/128；96宽嵌套589、交叉605.5，完整2.5 vs2/128。各臂新完整1–3/128。独立8词族簇描述性配对重采样不支持普遍交叉收益，96宽反向，历史目标意图未稳定改善。原始训练参考与从实际vendor IPA产生的粗ARPA路径236/256相符，新留出128/128相符；回读HuBERT原后验、不新增推理、保留原闸门，路径union没有增加严格正确行。不能靠修改标签、加参数或单纯跨源交叉制造验收成功。
 
 参考 [Synthetic Data’s Transformative Role](https://www.isca-archive.org/syndata4genai_2024/park24b_syndata4genai.pdf) 和 [WAVe](https://www.sciencedirect.com/science/article/pii/S0020025526005220) 关于合成域差异及音频/文本核验。此为独立有界设计，非复现论文。下一步以具有完整发音证据的独立普通源、大容量声学表示上界与盲测学习曲线为主，足够泛化后再蒸馏端侧。无目标、真人训练、产品或实际SSC305验收。所有候选SHA、原件、失败记录和复现私存，公开聚合不新增版本目录。
+
+### V573–V583：预训练声学表示上界、监督低秩及因果学生迁移
+
+冻结V566 256普通训练原件，保留128旧留出回归，新增128条8新词族双源独立声线留出。两原厂模型冻结tap中/晚层1024次真实前向，另8原始模型比对；384旧原件×两模型逐条缓存后验等价，最大log posterior差 <1e-6、argmax零改变。新原件G2P允许路径与手工ARPA全部一致，仍是合成意图非独立真实发音。Whistle512维40ms/HuBERT768维20ms原生帧率。共用43类ARPA空间（原厂Whistle单列native IPA合同），训练只用已知普通训练侧完整候选路径，不用目标或留出选择。
+
+`frozen_projection.py` 提供等utterance质量训练侧归一及 PCA；`supervised_readout.py` 实现task-trained affine/linear bottleneck/nonlinear读出和精确logit梯度。16匹配读出臂2048实际更新65536呈现，18读出模型4608冻结后验评价；原厂与候选所有类别开放beam24、精确全序列重评分、有限MBR及同音频真四候选的闭集比较。新128原件：Mel线性841错误/0MBR完整/10闭整组，Whistle晚层完整197/30/32，PCA32 394/8/10，监督rank32 248/25/32，HuBERT晚层完整257/27/27，监督rank32 229/47/28，MLP96 149/43/32，2帧均值40ms全维181/43/29。PCA128本固定优化预算下失败，不推断所有PCA拟合都无效。原厂HuBERT106/68/31，同原件Whistle原厂native另空间141/57/32。双原厂各自严格greedy一致38/128、四角色双严格1/32，未校准闭集融合32/32，不能以闭集相对排名替代开放完整或自然误触发。监督rank32可代数折叠为单线性读出，真实128×2冻结特征最大差8.53e-14、argmax零改变；预训练计算仍非因果、非端侧就绪。
+
+六轻量因果学生768更新24576呈现、1536冻结学生前向；同普通语料、40ms计数匹配（非独立音素边界），旧native backbone、统一ARPA head零初始化或近似native-informed暖启，对照CTC、supervised Whistle posterior KD和supervised hidden96辅助。零输出头塌缩；暖启纯CTC561/0/15，posterior579/2/9，hidden560/1/14。没有稳健蒸馏收益，严禁晋升。下一代利用可靠的大模型闭集普通声学分布进行精确候选序列相对学习，而非继续堆逐帧KD或加参数。原有目标发音准入、真实产品/设备验收继续暂缓。
+
+公开精确解码优化保留原beam与MBR，等长hypothesis批量精确质量+整数bit-vector编辑距离；16实际cached raw后验原新MAP/MBR、beam及logmass完全一致，进程CPU诊断8.61→6.72秒，非SSC305实测。116累计数值测试 normal/-O/-OO通过。首次评测序列化失败保留日志，修复numpy标量后按四条件组原子证据续作，未重训。完整原件、冻结表示、实际候选权重和实验回执保留私有。科研参考：[HuBERT](https://arxiv.org/abs/2106.07447)、[PhonMatchNet](https://www.isca-archive.org/interspeech_2023/lee23d_interspeech.html)；独立科研、非复现论文结果。

@@ -438,4 +438,10 @@ from test_causal_width import TestCausalWidth
 
 from test_cross_renderer_allocation import TestCrossRendererAllocation
 
+from test_frozen_projection import TestFrozenProjection
+
+from test_supervised_readout import TestSupervisedReadout
+
+from test_batched_open import TestBatchedOpen
+
 if __name__=='__main__':unittest.main()
