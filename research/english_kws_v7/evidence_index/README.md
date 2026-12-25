@@ -397,3 +397,9 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainabi
 `publisher_phone_contract.py` 对原发表音标显式归一化常规字符、rhotic拆分，校验受保护临界音计数、可达性；不把字典或音标当声学真值。443条原发表音标均可映射，329属于原路径，114不属于；训练对照只改49条相同Pink的弱路径，评价仍使用原合同。尤其分开报告Mero及Vosen正/近音意图的exact phonetic reading：前轮4/20是1、2、1、0，当前publisher的3条全部为近音正确读出。**非检测、非拒绝率。**
 
 新候选原Maya-1语音元数据： [KaleComputer原始数据](https://huggingface.co/datasets/KaleComputer/kale-tts-1-data/viewer) 与 [发布者训练说明](https://huggingface.co/KaleComputer/kale-tts-1-tiny#training-data)。十配置各20行本地文本匹配0，默认时长过滤503；只是有界无音频预筛，不认定全量无重合。参考 [Synth4Kws](https://arxiv.org/abs/2407.16840) 和 [Articulatory Synthesis for Data Augmentation in Phoneme Recognition](https://www.isca-archive.org/interspeech_2022/krug22_interspeech.html)；总体来源/词组多样性和物理发音真实性均重要，不把其研究指标准确性移植到本项目。保留完整失败证据。
+
+### V372–V378：完整因子化发音图与自然神经合成覆盖
+
+`factorized_ctc.py` 将固定矩形音素映射、完整备选词典参考变成确定性前缀DFA；通过每节点唯一接受后缀数赋均匀全路径先验，避免组合展开、重叠重复计数及截断。稀疏CTC前后向和梯度、重复音/blank、不同长度前缀、非法相关选项、图membership与最小编辑距离均有构造测试。原412条真实后验对照原显式混合梯度，23条恢复长短语与独立完整枚举验证；最多3,072路径无需展开，实际算术收益不等同声学改良或设备性能。研究背景：[Graph Connectionist Temporal Classification for Phoneme Recognition](https://arxiv.org/abs/2509.05399)。
+
+实际36条新OVOS覆盖与5条严格排除旧held粗词族的Kokoro长短语，四臂各456更新。完整图最大23长词候选总7584，恢复7个旧上限排除的held；来源曝光降低OVOS同渲染器新文本/voice错误106→76，长短语完整图相较旧压缩beam错误252→251，但12条完整0。历史三渲染器beam0/48，目标正意图与近音读音分开报告不当作触发。未训练目标、未晋升、无真机验收。保存算法、全部实际权重和关键负面结果；公开索引聚合而非原始数据。

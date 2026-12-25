@@ -1,5 +1,6 @@
 import itertools, unittest
 import numpy as np
+from factorized_ctc import FactorCTC,factor_slots
 from publisher_phone_contract import publisher_path
 from position_contrast import position_weights,contrast,cross_text_map,paired_source_projection
 from temporal_relation import posterior_relation,marginal_ctc,conditional_ctc_posterior
@@ -134,6 +135,34 @@ class TestNative(unittest.TestCase):
         with self.assertRaises(ValueError):publisher_path(['ɚ','g','ʤ','ʧ','b'],u,[y],6)
         with self.assertRaises(ValueError):publisher_path(['?'],u,[y],6)
         with self.assertRaises(ValueError):publisher_path(['m','m'],u,[[u['m'],u['m']]],2)
+    def test_factorized_ctc_exact_union(self):
+        r=[[[1,2],[1,3]],[[2],[1,3]],[[2]],[[1,2],[1,2],[3]]]
+        g=FactorCTC(r,4);paths=sorted({p for a in r for p in itertools.product(*a)})
+        self.assertEqual(g.path_count,len(paths))
+        self.assertEqual(g.max_min_ticks,max(len(y)+sum(a==b for a,b in zip(y,y[1:])) for y in paths))
+        x=np.random.default_rng(2).normal(size=(6,4));p=logsoftmax(x)
+        a,da=g.loss_gradient(p,1);b,db=marginal_ctc(p,paths,1)
+        self.assertAlmostEqual(a,b,places=12);np.testing.assert_allclose(da,db,atol=1e-12)
+        for idx in np.ndindex(x.shape):
+            v=x.copy();w=x.copy();v[idx]+=1e-5;w[idx]-=1e-5
+            self.assertAlmostEqual(da[idx],(g.loss_gradient(logsoftmax(v),1)[0]-g.loss_gradient(logsoftmax(w),1)[0])/2e-5,places=7)
+        for y in paths:self.assertTrue(g.exact(y));self.assertEqual(g.min_edit(y),0)
+        with self.assertRaises(ValueError):g.loss_gradient(p[:2])
+        with self.assertRaises(ValueError):g.loss_gradient(p+1)
+        # Check min-edit lattice readout against explicit union for a nonmember.
+        def edit(a,b):
+            x=list(range(len(b)+1))
+            for k in a:
+                y=[x[0]+1]
+                for j,v in enumerate(b):y.append(min(x[j+1]+1,y[-1]+1,x[j]+(k!=v)))
+                x=y
+            return x[-1]
+        pred=[3,3,2,1]
+        self.assertEqual(g.min_edit(pred),min(edit(pred,y) for y in paths))
+    def test_factorized_rectangular_contract(self):
+        u={'a':1,'b':2,'c':3};m={'X':[['a','b'],['a','c']], 'Y':[['b']]}
+        r=factor_slots([['X','Y'],['Y']],m,u);self.assertEqual(FactorCTC(r,4).path_count,3)
+        with self.assertRaises(ValueError):factor_slots([['X']],{'X':[['a','a'],['b','b']]},u)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}

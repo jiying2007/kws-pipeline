@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    371
+    378
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -4207,6 +4207,117 @@
         "前轮Magpie pooled 4/20实际Mero正1近2、Vosen正1近0，只有1/10双完整。当前publisher pooled3全部近音，两个正意图0/5；不能以总体正确读音或相对判别伪装目标命中。全部三源0/48 beam；共2880真实更新、66384呈现、1709624帧。侧报告SHA 3bb32d36530dae86d641b6e7bfa65b7e829d60c60ad59a8b119e06fb72e7b51e。"
       ],
       "next_step": "保留物理混合相对/局部研究成果，未通过全词；回到自然神经合成多渲染器有完整发音证据的覆盖，避免物理TTS不自然及单教师标签固化。独立完成Maya短句元数据匹配后再考虑实际音频。"
+    },
+    {
+      "id": "V372",
+      "versions": [
+        372
+      ],
+      "title": "完整发音路径确定性因子化CTC图和梯度",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "将固定矩形音素映射的多候选原发音序列表示成token集合序列。确定性分层前缀节点按活跃参考合并，接受后缀路径计数赋均匀唯一全序列先验；CTC blank、重复、跨位置、可终止前缀显式建模。拒绝非矩形相关选项、重复映射及不可达最短时钟；不截断候选、不为重复词典路径重复计数。稀疏前后向及logit梯度、图路径membership和最小编辑距离。构造重叠候选/短路径前缀/重复标签的全枚举损失梯度对照及有限差分、非法相关映射检查。",
+        "参考2025 Graph Connectionist Temporal Classification for Phoneme Recognition；本实现仅限定固定矩形映射域，非任意GTC图或产品解码晋升。保留硬音素身份。通用代码因子图SHA 46a3b60fca61e0f68fa6f0e5438e807547d11dcd653617b472beccf980b8d97d。"
+      ],
+      "next_step": "实际原始长短语恢复，包括旧cap排除的7条held。"
+    },
+    {
+      "id": "V373",
+      "versions": [
+        373
+      ],
+      "title": "23原始自然合成长短语完整发音路径恢复",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "23 Kokoro原件历史档案、波形SHA与教师后验cache SHA逐项核验；11原V338训练行PCM旧SHA一致，12原held角色不变。实际5962 FBank帧和1500 native组，7584唯一完整映射路径，最多3072候选；最大图341状态、全部候选最小所需tick均可达。11训练中4条、12 held中7条超过旧128上限，全部恢复图表示，无截断。12小图真实后验全枚举损失/梯度等价验证。教师greedy完整0/23，弱合同非声学准入。报告SHA ae33fe03250aeaf36a443ecd7dad1b26800acd4f65532b5fa6eddc9a7b8c64bd。",
+        "新词族分区严格筛除旧held与12原held粗族重叠，11潜在训练仅5用于本轮，另外6保持未训练；12 held按相对旧基准训练粗族是否重叠分7新族与5重叠，不宣称完全新盲测。"
+      ],
+      "next_step": "在同一基线实际比较新增神经渲染器和完整图与旧压缩合同。"
+    },
+    {
+      "id": "V374",
+      "versions": [
+        374
+      ],
+      "title": "自然神经渲染器曝光与长短语因子路径实际四臂训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V363 Magpie曝光基线412 TRAIN；此前OVOS54完全未参与当前基线，按18粗末词族hash保留6族18条，新增12族36条，54语音ID均不同、train/held voice无重叠。现在18为同渲染器新词族及新voice，不错称双隔离。另5 Kokoro长短语槽与36 OVOS槽，四臂同文本槽顺序、同412+36+5=453、24轮456更新10872呈现、40875参数与既有TRAIN scaler。repeat近似音素覆盖重复旧样本，不是同文本匹配；OVOS+重复长词；OVOS+5旧压缩参考；OVOS+5完整因子图。已有参考均转单元素因子union数学等价，完整图只改长词合同。训练语料无目标近音。",
+        "repeat：base_train exact391/412 errors26；lex exact16/66 errors144；magpie_new_family exact3/52 errors153；ovos_held exact0/18 errors106；historical exact6/324 errors1089；ovos_exposure_diagnostic exact0/36 errors264；kokoro_exposure_diagnostic exact0/5 errors52；kokoro_held_all exact0/12 errors265；kokoro_held_new_family exact0/7 errors156；kokoro_held_overlap exact0/5 errors109；帧281952，权重SHA 4f1f2bc3d1a3fd446b61cf0a789607847d95fe24038fff477717291440751c96。 报告SHA 5c13515e144db49d5b24f1e4e0b9dd08fcd7a8b2397f67e6e5a4acb8f813494c",
+        "ovos：base_train exact372/412 errors99；lex exact15/66 errors153；magpie_new_family exact2/52 errors153；ovos_held exact0/18 errors76；historical exact6/324 errors1069；ovos_exposure_diagnostic exact4/36 errors80；kokoro_exposure_diagnostic exact0/5 errors55；kokoro_held_all exact0/12 errors261；kokoro_held_new_family exact0/7 errors155；kokoro_held_overlap exact0/5 errors106；帧281448，权重SHA a8327cff19d48a74b98a246b2eee7c82a23bc8e4665fb3c2d6ff988d0a260154。 报告SHA ddf0ed559c1ebc572ec956dada045abe39eb9fb0335d997665b1e7b3e1dc561a",
+        "compressed：base_train exact372/412 errors98；lex exact16/66 errors152；magpie_new_family exact2/52 errors153；ovos_held exact0/18 errors79；historical exact8/324 errors1060；ovos_exposure_diagnostic exact3/36 errors76；kokoro_exposure_diagnostic exact0/5 errors40；kokoro_held_all exact0/12 errors256；kokoro_held_new_family exact0/7 errors151；kokoro_held_overlap exact0/5 errors105；帧281448，权重SHA ff5a0cf7fae5cdbf0b027aa533363395c683cde60ffb635ca6277d3d963213f0。 报告SHA 39e650bc1a8447edebbf4f464569d1ea00c9cbab684e5c351d1aaeec177be7b5",
+        "factor：base_train exact372/412 errors104；lex exact16/66 errors152；magpie_new_family exact2/52 errors154；ovos_held exact0/18 errors77；historical exact7/324 errors1077；ovos_exposure_diagnostic exact3/36 errors78；kokoro_exposure_diagnostic exact0/5 errors38；kokoro_held_all exact0/12 errors255；kokoro_held_new_family exact0/7 errors153；kokoro_held_overlap exact0/5 errors102；帧281448，权重SHA bfce87031876590d5f639f963cb9baee45d510d5c25dd101b523d842f724512f。 报告SHA db59fd599ef5bee60569e9b4f3526b1ad6bd15a908a2a1fbabaa28944e30c4b7",
+        "OVOS新族错误106→76（OVOS臂）即来源曝光收益但完整0/18；旧压缩长词256→完整图255/12原held错误，均完整0/12；无相对可置信完整词晋升。"
+      ],
+      "next_step": "验证真实历史后验图与显式全枚举完全一致，保存速度收益边界。"
+    },
+    {
+      "id": "V375",
+      "versions": [
+        375
+      ],
+      "title": "真实412条显式参考与23长短语完整图独立算术等价",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "412条既有真实teacher后验：原显式均匀CTC混合损失和梯度对照最大差 1.7277846e-15。实际单线程计算 graph 0.71763s、显式 1.92221s。",
+        "23长短语独立完全枚举且批量向量化前向，共7584条路径；图和显式最大损失差 3.5527137e-14，graph 0.11234s、向量化枚举 2.32015s。仅训练/诊断算术时间，非设备延时或实际语音质量提升。报告SHA 65f11a68f9c64a56b4eace4702083625f91914bbcd6f52244b01c6968a1d778d。"
+      ],
+      "next_step": "保存数学实现后只依据真实源验证选择，不因计算改善而晋升。"
+    },
+    {
+      "id": "V376",
+      "versions": [
+        376
+      ],
+      "title": "独立Maya来源按声线过滤及固定版本Parquet范围预检",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "延续独立Maya-1 CC BY4.0原始source元数据筛选（revision 3db59cb6b31aca88d955bfbd91ba771249fd961b）。默认filter503；本次十声线分别做通用短句duration与单句过滤，10配置均读超时，无完整join结论，无私有文本外发或音频数据下载。公开source repo树有57 Parquet（包含train/test等），锁定revision和精确文件大小。选定训练分片Byte-range 206且footer length69281；不以公开元数据代替声学证据。",
+        "单分片metadata列范围读取受阻，记录具体错误和范围回执；非完整join。报告SHA aa03ca703547c661e7af394038ed92361c0e3ef580b663e62d8a6da021671627"
+      ],
+      "next_step": "后续仅在元数据短句实际匹配或合格独立普通文本筛查后申请原始语音获取，先验证许可与音素证据。"
+    },
+    {
+      "id": "V377",
+      "versions": [
+        377
+      ],
+      "title": "四臂固定全词beam与双目标侧真实音素分侧审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "四个固定权重历史324同一已暴露原件配对、完整路径、20目标近音和48三源全75类beam32。Mero/Vosen分别五个目标与五个近音真实phonetic reading；不是触发/拒绝。Piper与新增OVOS底层可能同渲染，Edge/Omni独立，分别保留指标。",
+        "repeat 普通exact3/256 errors732 pair92/128；Mero正/近beam 1/2各5，Vosen正/近beam 1/0各5；target relative8/10；v330_edge-tts beam0/16错误97; v330_omnivoice beam0/16错误106; v330_piper beam0/16错误115。报告SHA 650a2fb7f49d37bf97008ca50a13c4acf0265fbfeae3599a154b9367e9368b4a",
+        "ovos 普通exact3/256 errors722 pair95/128；Mero正/近beam 1/2各5，Vosen正/近beam 0/0各5；target relative9/10；v330_edge-tts beam0/16错误104; v330_omnivoice beam0/16错误100; v330_piper beam0/16错误107。报告SHA 5d4e37e1b1974fe282f449f99193b877161861ad1522af0023879943e7a60823",
+        "compressed 普通exact4/256 errors708 pair95/128；Mero正/近beam 1/3各5，Vosen正/近beam 1/0各5；target relative9/10；v330_edge-tts beam0/16错误102; v330_omnivoice beam0/16错误100; v330_piper beam0/16错误110。报告SHA 712f3eed678f0e14fa4bd0773cf61430bec7d726f3646c9f7feadf1bebca49e3",
+        "factor 普通exact4/256 errors721 pair95/128；Mero正/近beam 1/3各5，Vosen正/近beam 0/0各5；target relative9/10；v330_edge-tts beam0/16错误103; v330_omnivoice beam0/16错误101; v330_piper beam0/16错误111。报告SHA 7784345827bedc4ef88f5b6fa2233fc790d58d9e2b4d27dbc2563b1f85bc5d65",
+        "三源完整均0/48；factor目标Vosen正0/5，不以关系分数替代实际命中。共1824真实更新、43488样本呈现、1126296模型帧；没有正式唤醒模型晋升。侧报告SHA f65f2057dcb0e68d55e27f2077917f5c11152a32b0c4e57f78b825d1ed6db9da"
+      ],
+      "next_step": "恢复旧cap排除长词的完整图beam诊断，确认新图并不自动增加声学识别。"
+    },
+    {
+      "id": "V378",
+      "versions": [
+        378
+      ],
+      "title": "长短语完整图恢复后的真实全序列beam诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "12原Kokoro held以相同完整图的membership和最小编辑距离评价，全部75类beam32；7旧cap超限行首次可完整评价，按原基准+新TRAIN粗词族区分7新族/5重叠，非新盲测。",
+        "base: 12 held greedy/beam exact 0/0, errors 260/256; 旧cap7 held beam exact0/7 errors150; nll/token 3.9605631，SHA ffba5b248954de5d57393124400ba276876349c9a2598dd8b3aa1771587880c3。",
+        "repeat: 12 held greedy/beam exact 0/0, errors 265/263; 旧cap7 held beam exact0/7 errors156; nll/token 4.1692501，SHA 4f1f2bc3d1a3fd446b61cf0a789607847d95fe24038fff477717291440751c96。",
+        "ovos: 12 held greedy/beam exact 0/0, errors 261/259; 旧cap7 held beam exact0/7 errors152; nll/token 4.0554131，SHA a8327cff19d48a74b98a246b2eee7c82a23bc8e4665fb3c2d6ff988d0a260154。",
+        "compressed: 12 held greedy/beam exact 0/0, errors 256/252; 旧cap7 held beam exact0/7 errors150; nll/token 3.9511812，SHA ff5a0cf7fae5cdbf0b027aa533363395c683cde60ffb635ca6277d3d963213f0。",
+        "factor: 12 held greedy/beam exact 0/0, errors 255/251; 旧cap7 held beam exact0/7 errors147; nll/token 3.9376676，SHA bfce87031876590d5f639f963cb9baee45d510d5c25dd101b523d842f724512f。",
+        "完整图较压缩12 held beam252→251，旧cap7错误150→147，均0完整；图解决组合表示而非声学来源迁移。报告SHA 9955058955f891da518e5115a85263fed1d0fb70483b390b1b8da98ec034f39b"
+      ],
+      "next_step": "保留因子图作为通用可复现工程能力，OVOS新声源覆盖有局部收益；下一阶段需扩大可核查的自然神经合成数据及独立发音证据，而非沿相同少量长词重复拟合。维持产品与双唤醒晋升门槛。"
     }
   ]
 }
