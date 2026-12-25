@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    328
+    335
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -3502,6 +3502,108 @@
         "旧已暴露Kokoro min错误189→170/1008，新12个短语独立新文本73→74/341且完整0/12，非泛化晋升。V322–328累计2592真实优化更新101376呈现，135新教师前向+4旧控制。报告 88d2349336957295f353ded6962e3a8baa2222ffd9b5a0fed9bbea47396f19d0。"
       ],
       "next_step": "继续扩大真正不共享模板的普通神经合成短语或独立教师发音支持；不会把旧已暴露面板收益冒充完整新声线/产品通过。"
+    },
+    {
+      "id": "V329",
+      "versions": [
+        329
+      ],
+      "title": "原生完整短语词典合同与同片段指标反转",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "178条既有原始教师后验SHA回读，71 held；官方tokenizer静态数据解析，词典缺失不隐去分母，52/71有完整原生词典参考。固定open beam32 26/52完整：Kokoro19/32、第二Kokoro4/8、Piper3/12，VTL 0/5词典覆盖。官方词典不等于声学真值。",
+        "V320同片段单一路径→边缘化：Kokoro canonical223→229而变体最小217→206/1008；Piper32→35而30→26/141；36 Kokoro均neither、3条双指标方向相反；Piper2条仅alternate exact。V328新12全部neither。公开paired_pronunciation_metrics.py准确复算7组52文本组，固定身份和分母。报告 5e3778e79559031b409c6d38b1e21b1df3486be53dadfde31377e5e924efed86。"
+      ],
+      "next_step": "用新普通文本3渲染器原件交叉验证，不继续相同剂量。"
+    },
+    {
+      "id": "V330",
+      "versions": [
+        330
+      ],
+      "title": "同新普通文本跨Edge/Piper/OmniVoice原件三源交叉面板",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "核查OpenVoiceOS四个公开固定版本CC BY4.0原件与发布者卡；四个先验新普通短语×三渲染器×4名义clip，共48，Edge 4相同US声线、Piper 4相同此前未用名义speaker across文本，Omni 16无参考自动声线（不同seed），排除未知来源、真人参考、声线转换、目标/近音。同文本不等于跨渲染器同speaker或同QC，Omni经MMS筛选/裁剪；全部held，未拟合。UncovAI/MeloTTS发布12002文件无逐行文本映射，随机采样DailyDialog，拒绝从文件名推断标签。另两数据源无三渲染器，未用。",
+        "四源版本 e89416c927d56627ff9112928db88a8e86d11348, 834b30bbd02443f6e96c1f35e06931a42456ed39, 06d453fcb8e30f86b494f80ad53d64ebed3bf2e7, 3c3c6e1dc6e179deba27d6ca699089bf5f3c6508；349个新Piper共同名义ID池，排除168既用ID；实际48原始音频1748768字节，metadata与每条LFS SHA核验。选择 bc5a85a5c7e961f061be7cf1ee856edbf2eac5c3cb489e4e4ebebf3a6af0cd4b；原件清单 ed7ffa4ef464a411896705f0a53a8788dc0fef6afd99148c91c879ad67ace464。"
+      ],
+      "next_step": "运行冻结教师与5旧读出同片段交叉。"
+    },
+    {
+      "id": "V331",
+      "versions": [
+        331
+      ],
+      "title": "新三渲染器面板真实单条Whistle缓存",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "48新真实singleton，1488帧，2旧L8/L14/native控制逐元素一致；固定原教师89,997,323参数checkpoint cc9f3afad4d6ce75dfadcda2b14fd884d72485fbaa1b30c85daeb4fb476b757d，原音频/结果SHA绑定。报告 58095467f72e7d2b00f383cd9d5459eba3ca7490dbf04e3f0ed4ada95b86e46e/bff7ff3aa01fdda2ab5bbb30f17d914269c913cd2d6b37da07ab6633fbe51fb4。"
+      ],
+      "next_step": "只前向五个冻结39类头和原生75类开放解码。"
+    },
+    {
+      "id": "V332",
+      "versions": [
+        332
+      ],
+      "title": "三渲染器相同文本冻结头与原生词典对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "48新片×5冻结39输出头=240实际读出，source三组各148固定参考；原Whistle 75类原生词典156参考/源，合同不同不得直接等分比较。",
+        "v320_single cd60073eda62842fe2f4554eaaeb650ee04923ab2d36141d901be0208ae719fb；Edge/Omni/Piper 29/148, exact 0/16, 24/148, exact 2/16, 52/148, exact 0/16；至少每源1条完整的文本组 0/4。",
+        "v320_lattice 33f0118d4afa069cb8fa908cfaacd89f23391884856dbe0fa04c44c06e4379c7；Edge/Omni/Piper 32/148, exact 0/16, 21/148, exact 2/16, 53/148, exact 0/16；至少每源1条完整的文本组 0/4。",
+        "v328_old 41dd6c86987555161c4667f32a6451a7b067ca3ba1095b075f4ad974ec5fc727；Edge/Omni/Piper 33/148, exact 1/16, 22/148, exact 3/16, 54/148, exact 0/16；至少每源1条完整的文本组 0/4。",
+        "v328_breadth ebc87e77542ac6b30acd842023df9fddc150c3182236f2c1b7404defb88604ce；Edge/Omni/Piper 37/148, exact 3/16, 25/148, exact 2/16, 58/148, exact 1/16；至少每源1条完整的文本组 1/4。",
+        "v324_linear_old bff3214cb974a3a8508211dbddf1b8d16bfcc672a9caf986248c953003459ad7；Edge/Omni/Piper 37/148, exact 1/16, 26/148, exact 1/16, 53/148, exact 0/16；至少每源1条完整的文本组 0/4。",
+        "原生官方完整词典reference 48/48 eligible，开放beam Edge11/16、Omni15/16、Piper9/16，累计35/48、22/468原生错误；4/4文本至少每源1条完整，1/4所有12条均完整。39读出最好整句6/48且错误120/444，最小105/444仅2整句。不能直接替代或证明目标真值。报告 e681ac838e553a471191a04285829de32eaf34dc546729c7d9411116b660ffd2。"
+      ],
+      "next_step": "验证固定CMU→原生音素投影是否能解释原生完整优势。"
+    },
+    {
+      "id": "V333",
+      "versions": [
+        333
+      ],
+      "title": "完整39类固定IPA投影反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定V262旧映射未修改，新增11标准音素映射；公共native_phone_paths.py严格路径上限/完整去重；48实际原生缓存投影完全复算。官方reference落入固定投影12/48（仅1/4文本），其余36不在集合；原open beam投影12/48，各渲染器4/16；固定映射最小native错误64，36/48最优投影参考低于开放候选。原生词典35/48不是完整39类监督直接等价。",
+        "观察到原生词典可能含闪音、弱读/省略等，本实验没有以Held输出修改词典或音素规则。报告 7981822584433fe6e286e712a4bbfcfdf3c8c15485508b0666797b9a069fa323。"
+      ],
+      "next_step": "训练独立字典间文本桥接，仅普通字典配对，不接触四个面板词族及目标近音。"
+    },
+    {
+      "id": "V334",
+      "versions": [
+        334
+      ],
+      "title": "独立词族的有向音素上下文词典桥接真实拟合",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "全文本监督；固定CMU唯一重音路径与官方native词典对，31205候选，按四字母粗词族hash分离4000训练/1000held，面板7词家族和目标近音排除。使用固定prior单调最小编辑0..3个native token/phone、有向左/右/双侧和重音回退计数，最小上下文4事先固定。公共native_lexicon_bridge.py；无音频fit及端侧晋升。",
+        "1000独立字典词、5781 native参考：固定第一路径错误1109/exact371，固定多路径oracle成员552/min673，phone+stress模型619/exact613，有向上下文467/exact723。7个面板普通词仅独立文本映射测试，exact3→5；训练字典本身是参考非实际发音。训练SHA ade666416e43185323b62ee7a8dc33f53ceb80fb14d8074885e60f14ad400f30；held 9e80e60ce464bfdf87ca255f804ba774904c35799dfced26229a58c1fcd94f8b；桥权重 900432b992f48daab33d1dc0acf2aeb5d23fd87f7f40db9f08bfd0ee6712e899；报告 996a3ea2c2abaa764f9b951ce64f9f3f9d5a868a5a98ac6978564d8574f537b8。"
+      ],
+      "next_step": "冻结字典桥，不调参，回读四原始普通短语48原生开放输出。"
+    },
+    {
+      "id": "V335",
+      "versions": [
+        335
+      ],
+      "title": "冻结字典桥在三源同文本原生开放输出上的真实回读",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "48新原始片段经既有native beam冻结回读；字典桥训练排除全部面板词粗族，独立文本拟合而声学面板已暴露。固定投影exact12/48、phone重音单路径0/48、有向上下文单路径17/48、固定投影与两桥路径并集29/48、独立官方词典35/48；并集native错误64→33，官方参考覆盖12→36/48。Edge/Omni/Piper并集exact10/12/7于16。扩大参考集合更宽松，单路径收益有限，不证明声学改善、造词发音或近音拒绝。",
+        "新教师checkpoint、冻结候选和桥SHA保留；本轮48真实教师前向1488帧+2旧控制，240冻结读出，178旧缓存诊断，4000字典词实际拟合，0声学优化更新，0新目标训练。报告 3cca499d38b2a246f86f9397ea80c4717eb456113ffdacf50991893aff4e94f9。"
+      ],
+      "next_step": "下一阶段独立普通词源上预登记发音桥：保留明确多参考与不确定性，先证明词典桥对目标相关临界音素的跨源开放支持，再做等预算小端侧学生蒸馏。保持原始目标拒绝门槛及真实产品暂缓。"
     }
   ]
 }
