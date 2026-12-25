@@ -521,3 +521,11 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_source_pair_balance.p
 `aux_context.py` 提供仅用于训练的历史/未来均值读出及精确梯度、局部关系余弦目标。任何未来辅助读出必须在导出时彻底丢弃，因果学生自身不得读取未来；冻结结果需报告独立普通留出和已有目标验证，后者不作为训练或选择依据。新增测试覆盖字节级前缀契约、时钟与掩码、有限差分梯度及参数导出契约；原 CI 工作流保持不变。
 
 `prefix_refresh.py` 实现固定稀疏前缀刷新、严格过去值保持、有效帧中心化及离线过去索引中心化控制。离线过去索引控制的底层教师向量仍非因果，不可当成部署证据。实际逐前缀推理与原始PCM哈希绑定；训练侧分别拟合稀疏离线、因果保持、最多1 tick延迟及其他控制。训练前后缓存逐数组完全一致才复用已验证的探针；保持固定普通词划分，不允许目标验证选择模型。
+
+### V520–V528：任务级因果延迟、同文本跨源转移、同钟流式尾段压力
+
+`delayed_occupancy.py` 提供完整合同条件弱占据的共同内区间、有限延迟 KL、精确 logit 梯度、无填充回绕、等时长供体插值。 `test_delayed_occupancy.py` 由现有 NumPy 自动测试入口收集，验证有限差分、空支持拒绝、共同质量、供体归一及三帧首次进入/占据反例。完整 A 总质量 .918，最后一帧占据 .819，却只有 .009 质量在末帧首次进入，不能当作实时回调。
+
+固定 328 普通合成训练行、V398 初始权重，11 个匹配候选实际 1144 更新，32736 样本呈现，2816 次冻结评测；纯 CTC 重训导出字节及指标完全复现。教师完整仅 91/328，同文本同完整合同 94 组 eSpeak 3/138、TinyVoca 76/138。正负延迟、质量匹配和跨源弱占据移植均未解决完整序列与拒绝，所有候选否决。16 普通原 PCM 的四种等时长流式尾部干预，11 候选 704 实际增量前向及同量整块对照，固定同钟，所有共享前缀 logits 差 0；人工缺失或拼接并非真负例标签，相对分数不是误触发计数。96 项数值契约在正常、-O、-OO 通过；正式模型及真实产品验收暂缓。证据索引记录全部候选 SHA、关键分母、失败原因和私有复现报告哈希。
+
+科研参考：[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[Guiding Frame-Level CTC Alignments Using Self-knowledge Distillation](https://www.isca-archive.org/interspeech_2024/kim24d_interspeech.html)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)。本研究为独立有界对照，不声称复现论文结果。

@@ -428,4 +428,6 @@ from test_aux_context import TestAuxContext
 
 from test_prefix_refresh import TestPrefixRefresh
 
+from test_delayed_occupancy import DelayTests
+
 if __name__=='__main__':unittest.main()
