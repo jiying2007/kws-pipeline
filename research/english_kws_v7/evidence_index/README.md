@@ -607,3 +607,19 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 完整C11主机实现 pcm40_c11、causal_conv_gru、multistart_query、pcm_query_runtime：16k PCM到80mel、40ms 160维堆叠、归一、冻结causal Conv+GRU、query投影及全年龄窗口分数，无末端padding、无跨clip重置。真实pair-peak及新stream-margin头在160条连续PCM回放共31,129 ticks、1,546,337窗口分数，最大差2.15e-6、零阈值判定变化，两不同块划分逐值相同。GCC host纯C benchmark pair-peak 2.222488s/731.989875s音频，stream-margin 1.429615s/518.525875s；非SSC305 CPU或截止时间保证。pair-peak实际最大预分配23292字节（共享表、runtime、query embedding、全年龄ring和输出），权重182248字节（encoder/normalizer及单头），栈另计，GCC frame估算8912 byte。新三臂真实权重float32LE私有导出。新增 exact_window_search.py 独立穷举和事件策略内核，192实际缓存查询流全部逐值一致。132累计数值与C11编译契约 normal/-O/-OO 通过。失败和初始序列化错误均保留，真实产品与SSC305验收暂缓，纯合成非商业研究，无目标准入。
 
 技术参考：[CTC-aligned Audio-Text Embedding](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Cross-layer Discrimination Consistency](https://arxiv.org/abs/2412.12635)、[Streaming Small-Footprint KWS](https://openreview.net/pdf?id=B1xI_CgtvS)、[Memory Efficient Subsequence DTW](https://xavieranguera.com/papers/sdtw_icme2013.pdf)。自主不同归一目标和实验，不冒称文献复现。
+
+### V635–V660：整句上下文实训、双视角弱定位、真实大模型上界与声学编码器改变
+
+纯合成非商业普通科研，未将目标发音加入训练。1280条新原始单次整句合成：704训练（既有352普通词组×两原生载体）、256第一新词族双源独立载体、64 Flock第三源原生整句压力、128同新载体/声线已曝光普通词族控制、128第二新词族新载体。真实提交token、原始波形与模型回执私有留存。Kale分片最终报告引用错误，从原件SHA逐行回执恢复，没有重复生成。
+
+双视角弱定位 acoustic_anchor.py：同声线独立合成的孤立参考与完整句，以归一Mel/冻结hidden两个视角、固定长度区间时间伸缩余弦匹配。完整组111/176双视角一致，159/176正确模板得分优于竞争模板；并非独立音素边界真值，定位不一致回退无约束最大窗。state_balanced_query.py 的完整Viterbi状态核心softmin只作训练辅助，未将路径作为声学真值或改变部署分数。7个真实query头训练臂308更新、4928组呈现，首5臂等步孤立对照、整句最大窗、弱定位、核心状态辅助、绝对BCE，后2臂在首新面板曝光后固定整句/mixed BCE目标，只训练原训练数据，第二新词族载体冻结独立测试。
+
+第一新64正例/192负例固定rise：前序stream-margin 3/64、4/192；clip 0/64、1/192；whole-anchor 17/64、17/192；whole-core 17/64、14/192；whole-absolute 12/64、11/192。第二新32正例/96负例，两额外BCE臂都仅1/32、2/96，闭组22/32和21/32；不晋升。第三源whole-core 11/16、11/48，真实HuBERT严格完整子串正仅2/16（负0/48）；不作源准入。历史双目标仅20可用明确短语意图原件+48早期普通原件，12旧原件未找到不重构；共享query头历史诊断仍存在目标漏报、近音和其他query误触，不是双独立部署模型。
+
+实际592次原始整句大语音观察器推理：HuBERT256第一新, Whistle已固定非官方量化模型256（完整映射覆盖128，其余原结果保留不评分）、Flock HuBERT64、第二新Whistle覆盖子集16。substring_edit.py严格完整query相对子串最小编辑，HuBERT严格正26/64负0/192，Whistle严格正9/32负0/96；第二新子集严格正0/4但相对12/12。冻结HuBERT完整首末phone端点相对上界第一新60/64闭组、188/192两两，第三源12/16、43/48；相对能力不等于已验证完整发音，不能作为目标准入。轻量query头典型39/64闭组，明确声学encoder泛化为重点。
+
+追加真实普通整句39-phone声学encoder CTC与等步孤立对照，分别44更新/704呈现，完整载体意图路径预声明且全部可达、不声称独立音素真值。冻结初始第一新256句phone errors6077/7968，等步孤立5975、整句5850；完整句严格0/256三者。相对CTC闭组35/64→38/64，两两152/192→162/192；旧whole-core冻结query头在新encoder正18/64、负12/192（原17、14）。相对教师60/64还有很大差距，不晋升。整句encoder/CTC读出权重私有实际导出；ctc_readout_c11稳定log-softmax、适配后20173真实归一特征tick，C11与Python最大log posterior差2.47e-5、零argmax变化。此前whole-anchor全256真实PCM句完整C11链565277窗口、最大差2.60e-6、所有6事件规则判定一致、815.628s音频的主机纯C CPU7.209s；非SSC305。七个query头与新encoder实际权重私有保存。141累计数值及C11编译契约normal/-O/-OO通过。
+
+下一代应把强教师真正完整句的声学相对证据与端点约束引入小encoder，先验证跨词族/源和强教师到学生的迁移，再联合查询拒绝与独立目标发音准入。保持真实整句、固定阈值及对照，绝不以调整阈值、相对排序或host数值一致冒充产品验收。
+
+技术参考：[Learning Audio-Text Agreement](https://arxiv.org/abs/2206.15400)、[Streaming Open-vocabulary KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Metric Learning for User-defined KWS](https://arxiv.org/abs/2211.00439)、[Training Keyword Spotters with Limited and Synthesized Speech Data](https://research.google/pubs/training-keyword-spotters-with-limited-and-synthesized-speech-data/)。独立科研而非文献复现。

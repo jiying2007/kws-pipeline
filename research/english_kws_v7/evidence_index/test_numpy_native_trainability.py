@@ -454,4 +454,10 @@ from test_monotone_c11 import TestMonotoneC11
 
 from test_exact_window_search import TestExactWindowSearch
 
+from test_acoustic_anchor import TestAcousticAnchor
+
+from test_state_balanced_query import TestStateBalancedQuery
+
+from test_substring_edit import TestSubstringEdit
+
 if __name__=='__main__':unittest.main()
