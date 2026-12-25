@@ -577,3 +577,11 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_source_pair_balance.p
 六轻量因果学生768更新24576呈现、1536冻结学生前向；同普通语料、40ms计数匹配（非独立音素边界），旧native backbone、统一ARPA head零初始化或近似native-informed暖启，对照CTC、supervised Whistle posterior KD和supervised hidden96辅助。零输出头塌缩；暖启纯CTC561/0/15，posterior579/2/9，hidden560/1/14。没有稳健蒸馏收益，严禁晋升。下一代利用可靠的大模型闭集普通声学分布进行精确候选序列相对学习，而非继续堆逐帧KD或加参数。原有目标发音准入、真实产品/设备验收继续暂缓。
 
 公开精确解码优化保留原beam与MBR，等长hypothesis批量精确质量+整数bit-vector编辑距离；16实际cached raw后验原新MAP/MBR、beam及logmass完全一致，进程CPU诊断8.61→6.72秒，非SSC305实测。116累计数值测试 normal/-O/-OO通过。首次评测序列化失败保留日志，修复numpy标量后按四条件组原子证据续作，未重训。完整原件、冻结表示、实际候选权重和实验回执保留私有。科研参考：[HuBERT](https://arxiv.org/abs/2106.07447)、[PhonMatchNet](https://www.isca-archive.org/interspeech_2023/lee23d_interspeech.html)；独立科研、非复现论文结果。
+
+### V584–V595：精确候选序列蒸馏、绝对补集与端侧迁移反证
+
+128新普通原件（8新词族、四角色、Piper/Kale各两留出声线），两原厂原始实际推理256次。新source的双严格greedy仅26/128，完整四角色3/32；原厂四候选融合闭集28/32，时长/active nuisance远低于实际候选排名但不等于同统计。原新留出vendor ARPA粗合同120/128相符，8不一致；HuBERT缓存回读union未新增完整正确，不修改原手工闸门。
+
+`candidate_sequence_distill.py` 精确计算不相交完整CTC序列并集、不可达掩码、有限候选条件KL及完整并集之外的OTHER概率与logit梯度。条件归一只表示该四候选内概率，绝对补集不是自然误触发标签。穷举真实路径的数学测试、梯度有限差分、重复/不可达/重叠防御，119累计数值测试normal/-O/-OO实际通过。固定V581暖启CTC学生、同256普通训练原件，原厂Whistle和HuBERT缓存实际后验得到训练四候选top255/256；固定T4 teacher概率融合、真候选概率匹配而其余均匀、错候选反序软分布控制，硬T1/T4及纯CTC。另同ARPA已训练Whistle全维读出teacher精确四候选总质量平均0.8536、训练闭集256/256，条件 vs 包含OTHER绝对KD；匹配同观察时钟padding对照及函数保持宽96对照。共14实际臂1344更新43008呈现，5760次冻结学生评估、1920次绝对概率审计前向、4096次训练保存核验前向。初次8臂全部训练完成保存权重后numpy标量JSON导出失败，原日志保留，实际SHA及最后train统计回读恢复，不重训。
+
+128新普通原件（开放MBR错误/完整/四候选闭组/同钟双条件组）：repeat CTC562/1/3/19，硬T4 560/0/11/21，双原厂teacher559/0/5/21，匹配均匀574/0/3/18，反序570/0/3/21；同ARPA teacher绝对557/1/3/19，条件566/1/4/22；padded CTC564/1/4/19，padded dual560/1/5/20；宽CTC563/0/3/20、宽dual557/0/4/19。新全部候选严格开放至多1/128，拒绝晋升。硬T4 closed3→11但绝对四候选mean log mass−16.70→−18.72（约0.13倍），正确mean log mass−20.41→−20.63；相对排名改善不能冒充绝对声学能力。逐原件绝对正确、四候选并集、blank概率按源/角色/词族留私有，公开只聚合。所有源配对及实际帧量保留。基于本轮真实反证，不继续仅堆CTC候选辅助；优先普通短语音频-音素查询匹配和单调定位因果学生，保持独立完整发音、绝对质量及同钟拒绝闸门。参考 [PhonMatchNet](https://www.isca-archive.org/interspeech_2023/lee23d_interspeech.html)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)、[Oracle Teacher](https://arxiv.org/abs/2111.03664)，此为独立实验非文献复现。纯合成非商业科研，真实目标及真机验收仍暂缓。

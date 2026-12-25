@@ -444,4 +444,6 @@ from test_supervised_readout import TestSupervisedReadout
 
 from test_batched_open import TestBatchedOpen
 
+from test_candidate_sequence_distill import TestCandidateSequenceDistill
+
 if __name__=='__main__':unittest.main()
