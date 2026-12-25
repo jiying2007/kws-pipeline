@@ -371,3 +371,9 @@ python3 -B research/english_kws_v7/evidence_index/test_numpy_native_trainability
 python3 -B -O research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
 python3 -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
 ```
+
+### V347–V351：真正恢复80频带与等宽20ms交叉源训练
+
+`numpy_pcm_fbank.py` 提供固定16k PCM16的80个log-Mel频带、真实尾部帧组、相邻频带均值复制与past-only因果均值残差；验证仍使用 `test_numpy_native_trainability.py` 的现有自动调用（新增频带和PCM数值契约）。原908条合成音频文件由旧档案按SHA精确恢复，PCM回执908/908一致；86,219帧完整特征，降频缓存复算最大绝对差0.0096801，非原80bin位级等价。新的私有档案含完整特征、入选对照、四臂权重和复现脚本，不公开原始音频或逐条私有标签。
+
+同22双源文本对，14末词词族；按hash留4族，30条训练/14条held。4臂各800更新；40ms、20ms均值复制、20ms真实80bins、20ms真实80bins＋因果残差。训练完整30/30、27/30、30/30、30/30，词族held错误44、45、48、36且均0/14完整；原324条held及其中48独立渲染器均0完整。冻结相对分辨R/M与V/B仍不通过，保留淘汰证据。上一轮CI失败的workflow byte pin通过既有严格维护登记修复，没有修改verifier或放宽门禁。
