@@ -1,6 +1,7 @@
 import itertools, unittest
 from query_distance import dtw_distance,rank_auc
 from endpoint_contract import EndpointBank,GapEndpointBank
+from phone_neighborhood import anchored_masses,edit_neighbors,alternatives_from_confusion,shared_focal_margin
 from numpy_stream_frontend import PCM40Stream,NativeNumpyStream
 from ordinary_verifier import fit_ridge_phone,phone_compatibility,fit_balanced_logistic,logistic_score,query_vector,fit_direct_linear,direct_score,query_position_features,fixed_position_score,position_margin_loss
 from discriminative_ctc import contrastive_ctc,contract_log_mass_per_tick,position_log_compatibility
@@ -301,6 +302,28 @@ class TestNative(unittest.TestCase):
                 q=x.copy();r=x.copy();q[idx]+=1e-5;r[idx]-=1e-5
                 z=(position_margin_loss(logsoftmax(q),(a,w),(b,v),tau)[0]-position_margin_loss(logsoftmax(r),(a,w),(b,v),tau)[0])/2e-5
                 self.assertAlmostEqual(d[idx],z,places=7)
+    def test_neighborhood_anchored_exact(self):
+        p=logsoftmax(np.random.default_rng(405).normal(size=(6,4)))
+        y=[[1,1],[1,2],[2,3]]
+        bank=GapEndpointBank({str(i):[a] for i,a in enumerate(y)},4,6,2)
+        for row in p:q=bank.push(row)
+        z=anchored_masses(p,y,2)
+        np.testing.assert_allclose(z,[q[str(i)][5] for i in range(3)],atol=1e-12)
+        with self.assertRaises(ValueError):anchored_masses(p,[[1],[1]])
+    def test_neighborhood_edit_exclusion(self):
+        z=edit_neighbors([1,1],4,allowed=[[1,2],[1]])
+        self.assertNotIn((1,2),z['sub']);self.assertNotIn((1,),z['del'])
+        self.assertEqual(len(z['ins']),len(set(z['ins'])))
+        a=np.zeros((4,4));a[1,2]=.6;a[1,3]=.3
+        self.assertEqual(alternatives_from_confusion(a,1,1,[3]),[2,3])
+    def test_shared_focal_gradient(self):
+        x=np.random.default_rng(408).normal(size=(4,4));w=np.array([.1,.2,.3,.4])
+        v,d=shared_focal_margin(logsoftmax(x),w,1,2)
+        for idx in np.ndindex(x.shape):
+            a=x.copy();b=x.copy();a[idx]+=1e-5;b[idx]-=1e-5
+            q=(shared_focal_margin(logsoftmax(a),w,1,2)[0]-shared_focal_margin(logsoftmax(b),w,1,2)[0])/2e-5
+            self.assertAlmostEqual(q,d[idx],places=7)
+        np.testing.assert_allclose(d.sum(1),0,atol=1e-12)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}

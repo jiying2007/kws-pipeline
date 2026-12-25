@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    404
+    411
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -4817,6 +4817,145 @@
         "仅原片段完全支持的候选，非跨边界事件检出或连续时间FAR；历史oracle绝不写为正式阈值，未准入目标训练，未晋升。30项NumPy自动测试正常/-O/-OO。"
       ],
       "next_step": "若任何负例越界，不得晋升；即使历史无越界仍需新声源、完整发音独立准入与锁定CAL/LOCKED，训练和测试各自独立。下一步先泛化联合局部证据和开放拒绝，再独立训练两个目标。"
+    },
+    {
+      "id": "V405",
+      "versions": [
+        405
+      ],
+      "title": "训练侧音素混淆证据与精确多候选同span数学",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "冻结V398 ctc和mean声学候选，仅312普通TRAIN、固定V395同span及最可能参考路径。原模型真实原件后验条件占用位置，以每phone的概率分布累计train-confusion；非独立发音真值。训练侧top3/top5竞争加原指定临界foil，不依据held两个反例挑选。",
+        "ctc 2780弱位置，35类别；临界R/M/V/B样本数 150/116/81/52；权重SHA 454900367d5d55176f65636e24ed81aa22f1be81506bc6a06fb187e982bf9a25。",
+        "mean 2780弱位置，35类别；临界R/M/V/B样本数 150/116/81/52；权重SHA 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af。",
+        "通用精确批量等长锚定CTC及邻域生成算法：同首尾非blank，内部blank最多8tick，单一插入/删除/替换去重并排除全部合法候选，构造重复标签和gap枚举验证。报告SHA 2190e0156ed85073f22d1f4bc490ea5f1e603beb62fc33d8a3bd25ddf23e4413；代码SHA 34581f068775ca8310d3acad7f0680e68544b7aa0382dbf7197f76dcd60effd4"
+      ],
+      "next_step": "扩大普通原件连续流，不重用旧96例来拟合阈值。"
+    },
+    {
+      "id": "V406",
+      "versions": [
+        406
+      ],
+      "title": "308原始合成PCM、41连续流的扩大独立词族前向",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "历史40意图/普通+96普通与172新评估原件（66同源异粗词族、52 Magpie异词族、54 OVOS渲染器/词族双隔离）。与原312候选TRAIN粗族不重叠，但Magpie骨干V363此前已见100同文本，不能称渲染器完全独立。172原件在先前科研中已暴露，此处首次参与目标负例扩围，不是全新盲测。newheld各源 {'espeak': 30, 'kokoro_commands': 4, 'magpie': 52, 'ovos_full_phrase': 54, 'tinyvoca': 30, 'vtl_phone_expansion': 2}。",
+        "逐文件及PCM SHA精确核验，41连续原件流，308原始片段，4720145 PCM样本，7371 tick每臂，实际两臂连续因果前向无片段重置，缓存SHA 6ee2cbe0c28373a31cfcff34db5108a20813ac8dd2e9a7c16290a2c68141e9b8。报告SHA e768da8df39ac60b5b23d3ab01bbb3de2a1ab901894bb95190da266a9bd11384。"
+      ],
+      "next_step": "对同span全部一编辑竞争和局部多个训练侧foil同时执行，保留完整负例尾部。"
+    },
+    {
+      "id": "V407",
+      "versions": [
+        407
+      ],
+      "title": "精确全一编辑邻域与训练侧多foil的真实扩围反例",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同一目标家族选共同span，固定原目标合法路径与一位置替换/删除/插入近邻所有唯一候选，完全向量化同gap8首尾phone锚定质量并交叉核验合法合同与stream bank完全一致。训练混淆top3/top5+预先foil采用共享时间位置log odds，非正式阈值。",
+        "ctc Mero raw：historic35 AUC0.93143 超历史最弱正4/35；ordinary96 AUC0.99792 超历史最弱正1/96；newheld172 AUC0.98605 超历史最弱正9/172。",
+        "ctc Mero 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 0/0/8；gate_top3 保留正4/5，负超历史最弱正 None/None/None；gate_top5 保留正4/5，负超历史最弱正 None/None/None；gate_sub 保留正1/5，负超历史最弱正 None/None/None；gate_edit_all 保留正1/5，负超历史最弱正 None/None/None（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "ctc Vosen raw：historic35 AUC0.93714 超历史最弱正6/35；ordinary96 AUC0.98125 超历史最弱正8/96；newheld172 AUC0.98372 超历史最弱正8/172。",
+        "ctc Vosen 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 1/4/3；gate_top3 保留正5/5，负超历史最弱正 1/1/3；gate_top5 保留正4/5，负超历史最弱正 None/None/None；gate_sub 保留正2/5，负超历史最弱正 None/None/None；gate_edit_all 保留正1/5，负超历史最弱正 None/None/None（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "ctc 报告SHA 10ea7d7ee608b4e476eb3abbbfe37b1971db2f6fef96ea9d88c3aee431c4e33a",
+        "mean Mero raw：historic35 AUC0.93143 超历史最弱正4/35；ordinary96 AUC1.00000 超历史最弱正0/96；newheld172 AUC0.98256 超历史最弱正8/172。",
+        "mean Mero 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 0/0/7；gate_top3 保留正4/5，负超历史最弱正 None/None/None；gate_top5 保留正4/5，负超历史最弱正 None/None/None；gate_sub 保留正1/5，负超历史最弱正 None/None/None；gate_edit_all 保留正1/5，负超历史最弱正 None/None/None（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "mean Vosen raw：historic35 AUC0.95429 超历史最弱正4/35；ordinary96 AUC0.98750 超历史最弱正5/96；newheld172 AUC0.98605 超历史最弱正7/172。",
+        "mean Vosen 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 0/2/3；gate_top3 保留正5/5，负超历史最弱正 0/1/3；gate_top5 保留正4/5，负超历史最弱正 None/None/None；gate_sub 保留正2/5，负超历史最弱正 None/None/None；gate_edit_all 保留正1/5，负超历史最弱正 None/None/None（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "mean 报告SHA f6e522f00f04db92f5eeb559d420d8cc1ff70ab352c9ad6e9b3b5d6f6d63cc48",
+        "关键反证：mean历史/普通96 Mero 0/0，但扩围172有7；Vosen 0/2/3。top3 Vosen仍5正、旧96 1反例但新172仍3；Mero top3仅4正。全替换或编辑竞争符号严重漏正（Mero1/5、Vosen最多2/5），不可当更强产品阈值。"
+      ],
+      "next_step": "不通过缩小旧历史校准集合或调整阈值掩盖跨词族错误，推动局部同时间音素判别实训。"
+    },
+    {
+      "id": "V408",
+      "versions": [
+        408
+      ],
+      "title": "共享同时间临界辅音单foil和多foil匹配实际训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V398 mean权重和312普通TRAIN；184条同一长度仅一个替换的已冻结弱普通参考对，8无效、120非单替换，不作为局部监督。每个候选均匹配130更新/3120呈现/89350帧，无目标/近音/held训练。CTC对照 vs 同时间焦点known foil vs 训练侧top3加foil多竞争；699个训练侧比较槽，固定权重和margin .5，log odds梯度有限差分。",
+        "ctc：train exact301/312 errors13；lex exact18/66 errors133；magpie exact1/52 errors163；ovos exact0/54 errors363；history exact7/324 errors1099；权重SHA 5c2d4774c2aefc4111715fe0efe21c1764b5f1bfd86b2bfabd43bfb8a9d6a2d9，报告SHA 072afc9532209b6157ff7e319fec10ba411a9d1bf35c18c240345e257fc36e54。",
+        "focal：train exact300/312 errors13；lex exact17/66 errors135；magpie exact1/52 errors166；ovos exact0/54 errors362；history exact6/324 errors1095；权重SHA 71ca486f5369de7d989a3e954e4581cca8231df2e240c0c37d119b9cc5048794，报告SHA 141295b636f9587247cbaa13608793ba4f329acf728e10508aead51cd0232eb6。",
+        "multi：train exact300/312 errors15；lex exact18/66 errors134；magpie exact1/52 errors165；ovos exact0/54 errors362；history exact6/324 errors1095；权重SHA 334cc669dc9caa8c82a85a48b80e2a1e38a3a5445d91d83ccca8e9a786004073，报告SHA e7f03bbe9d9fae8f1b956f9a9f077c4fe32ac6c41ddda8c8561540ff9475210b。",
+        "总390优化更新9360样本268050帧；局部目标收敛不代表全序列或开放拒绝改善。"
+      ],
+      "next_step": "在原308连续PCM用3候选重新真实因果前向，固定同span及训练侧混淆，不改验证定义。"
+    },
+    {
+      "id": "V409",
+      "versions": [
+        409
+      ],
+      "title": "三普通训练声学候选的308连续原件真实回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "与V406逐原始PCM及拼接规则一致的308片段41流，3个V408候选连续前向，共22113模型tick。训练侧top3/top5分别由各checkpoint相同312普通TRAIN弱位置重算；非全一编辑重复实验。缓存SHA 2455116930e0806e53ce9b5a5a82e338c509751bc30e4ede7fbba3581713805a。",
+        "ctc Mero raw：historic35 AUC0.93143 超历史最弱正4/35；ordinary96 AUC1.00000 超历史最弱正0/96；newheld172 AUC0.98488 超历史最弱正9/172。",
+        "ctc Mero 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 0/0/7；gate_top3 保留正4/5，负超历史最弱正 None/None/None；gate_top5 保留正4/5，负超历史最弱正 None/None/None（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "ctc Vosen raw：historic35 AUC0.94857 超历史最弱正5/35；ordinary96 AUC0.98333 超历史最弱正7/96；newheld172 AUC0.98605 超历史最弱正7/172。",
+        "ctc Vosen 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 2/3/3；gate_top3 保留正5/5，负超历史最弱正 1/1/3；gate_top5 保留正5/5，负超历史最弱正 1/0/3（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "ctc 报告SHA a2c492690fea1f7aa281d2fb25a98eeb698e44011cd80e576a31f14f4c111357",
+        "focal Mero raw：historic35 AUC0.93143 超历史最弱正4/35；ordinary96 AUC1.00000 超历史最弱正0/96；newheld172 AUC0.98488 超历史最弱正9/172。",
+        "focal Mero 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 0/0/7；gate_top3 保留正4/5，负超历史最弱正 None/None/None；gate_top5 保留正4/5，负超历史最弱正 None/None/None（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "focal Vosen raw：historic35 AUC0.95429 超历史最弱正4/35；ordinary96 AUC0.98750 超历史最弱正5/96；newheld172 AUC0.98605 超历史最弱正7/172。",
+        "focal Vosen 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 1/2/3；gate_top3 保留正5/5，负超历史最弱正 0/1/3；gate_top5 保留正5/5，负超历史最弱正 0/0/3（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "focal 报告SHA ee0d57c5ad8227b70f80a137b95bb01282247ddf4ced4a5bbbbdd04e604acacf",
+        "multi Mero raw：historic35 AUC0.93143 超历史最弱正4/35；ordinary96 AUC1.00000 超历史最弱正0/96；newheld172 AUC0.98721 超历史最弱正7/172。",
+        "multi Mero 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 0/0/5；gate_top3 保留正4/5，负超历史最弱正 None/None/None；gate_top5 保留正4/5，负超历史最弱正 None/None/None（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "multi Vosen raw：historic35 AUC0.95429 超历史最弱正4/35；ordinary96 AUC0.98542 超历史最弱正6/96；newheld172 AUC0.98605 超历史最弱正7/172。",
+        "multi Vosen 固定符号及raw联合oracle：gate_focal 保留正5/5，负超历史最弱正 1/3/3；gate_top3 保留正5/5，负超历史最弱正 0/1/3；gate_top5 保留正5/5，负超历史最弱正 0/0/3（依次历史35/普通96/扩围172；None表示未保留5正，不能比较）。",
+        "multi 报告SHA db954f7af42d2a02315edb5bd8bafe7a13b0465bcd38edb054063256880a2cd2",
+        "局部指标可有收益而新源仍失败；只保留研究候选，不在历史最弱正选择阈值。"
+      ],
+      "next_step": "新增其他发布者实际合成原件，严查许可、源和文本；避免只在已反复暴露面板迭代。"
+    },
+    {
+      "id": "V410",
+      "versions": [
+        410
+      ],
+      "title": "新公共合成普通语料原件的独立发布者负面压力实验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "新发布者Infatoshi/phonon-synthetic-tts，固定revision 6be46a8affae311b09d052157596b2db7a4488ec；卡片CC BY4.0，明确generic synthetic、排除个人/owner clone/非合成，生成语音供synthetic training，作者与条款保留。NOTICE关于其他YouTube标签，未下载YouTube音频；仅source_kind synthetic、无source_url且明示spoken_text与公开音频SHA的holdout队列。每行renderer/voice未注明，不能声明独立renderer/voice分割。",
+        "三个发布源ID×普通与V开头/版本等两层确定性选择，36原样本，36公开SHA完全核验，2996784原始字节，6个连续片段拼接流共1497600 PCM样本、2339tick各臂，真实声学前向；均未训练。仅新母文本和发布者来源普通意图压力，不是独立音素真值或FAR。",
+        "mean Mero：focal 正存活5/5，36普通负合格36，符号通过29，超历史oracle3；top3 正存活4/5，36普通负合格36，符号通过25，超历史oracleNone。",
+        "mean Vosen：focal 正存活5/5，36普通负合格36，符号通过23，超历史oracle7；top3 正存活5/5，36普通负合格36，符号通过14，超历史oracle7。",
+        "ctc Mero：focal 正存活5/5，36普通负合格36，符号通过30，超历史oracle4；top3 正存活4/5，36普通负合格36，符号通过23，超历史oracleNone。",
+        "ctc Vosen：focal 正存活5/5，36普通负合格36，符号通过23，超历史oracle7；top3 正存活5/5，36普通负合格36，符号通过15，超历史oracle7。",
+        "focal Mero：focal 正存活5/5，36普通负合格36，符号通过30，超历史oracle4；top3 正存活4/5，36普通负合格36，符号通过23，超历史oracleNone。",
+        "focal Vosen：focal 正存活5/5，36普通负合格36，符号通过23，超历史oracle7；top3 正存活5/5，36普通负合格36，符号通过15，超历史oracle7。",
+        "multi Mero：focal 正存活5/5，36普通负合格36，符号通过30，超历史oracle3；top3 正存活4/5，36普通负合格36，符号通过23，超历史oracleNone。",
+        "multi Vosen：focal 正存活5/5，36普通负合格36，符号通过23，超历史oracle7；top3 正存活5/5，36普通负合格36，符号通过15，超历史oracle7。",
+        "附固定元数据、原下载SHA回执与私有研究证据；报告SHA 9f6afd06f8f6a2df80ca0b4936435382ea347a8f1c36f39b0a1573ed8692b588"
+      ],
+      "next_step": "检验不同音素自身可比性：仅普通训练侧估计音素置信分布，不以负例反推正式参数。"
+    },
+    {
+      "id": "V411",
+      "versions": [
+        411
+      ],
+      "title": "普通训练侧音素置信标准化的全覆盖定位诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "每phone真实普通TRAIN条件期望log posterior，mean/std（下限0.25）及经验分位数，目标受保护完整参考，最少10训练证据；同固定span+相同focal符号。所有分数先定义，不拟合阈值或目标语料。仅mean历史声学候选真实连续缓存，另三候选profile留存，未执行其校准回放。",
+        "Mero：raw 正保留5/5，负超历史oracle 0/0/7；zmean 正保留5/5，负超历史oracle 2/3/15；zmin 正保留5/5，负超历史oracle 2/5/14；zsuffix 正保留5/5，负超历史oracle 0/1/0；rankmean 正保留5/5，负超历史oracle 9/16/69；rankmin 正保留5/5，负超历史oracle 23/63/109；ranksuffix 正保留5/5，负超历史oracle 23/63/109（35/96/172）。",
+        "Vosen：raw 正保留5/5，负超历史oracle 0/2/3；zmean 正保留5/5，负超历史oracle 0/2/3；zmin 正保留5/5，负超历史oracle 2/24/30；zsuffix 正保留5/5，负超历史oracle 4/32/34；rankmean 正保留5/5，负超历史oracle 3/5/33；rankmin 正保留5/5，负超历史oracle 12/42/93；ranksuffix 正保留5/5，负超历史oracle 12/42/93（35/96/172）。",
+        "报告SHA 7c4b5eb92a9790dea02f38505804061493a253f02b1175283556c90f55616edf；profile SHA ac2b914480f70ba64c1f1a7e9091021d37580b6d9dcaa1a388c96aa16a7ed623。33项NumPy测试正常/-O/-OO，继续拒绝历史阈值调优；声学模型/正式双唤醒和设备均未晋升。"
+      ],
+      "next_step": "主要瓶颈变为完整后缀和多音素联合身份，以及未见自然合成源的开放拒绝；下一轮应增加独立可核查普通紧邻对与全位置身份训练，而不再扩大单焦点规则。"
     }
   ]
 }

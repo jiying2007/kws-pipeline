@@ -437,3 +437,17 @@ V387发现窗口归一化反例：追加8个blank-dominant数值行，AB原质�
 重要机制发现：同一历史连续PCM候选span，仅临界音素不同的受保护目标与近音合同，使用两者条件占用平均作为相同时间权重。冻结基准两词焦点双侧各4/5，普通续训三臂各5/5，纯CTC控制亦5/5；此前教师原始缓存各5/5。条件对齐不是独立音素真值，但至少表明当下局部信息存在、完整置信竞争不足。按家族固定焦点log odds>0再结合raw完整候选质量，历史40条的mean臂两词各5/5正存活、0/5近音且35负例均未超各自历史最弱正。**这只是oracle分离诊断，未拟合/登记正式阈值。** 再扩大真实96普通连续原始片段：CTC联合超历史oracle Mero/Vosen为0/4，mean为0/2。故仍否决Vosen晋升，不以旧数据选择产品阈值；Mero也需新的独立发音与锁定连续验证，不以少量历史实验认定达标。
 
 新增通用 `ordinary_verifier.py`：训练侧ridge与平衡logistic及线性phone-query head，独立乱序控制，固定候选span位置兼容，mean/soft-min的精确logit梯度，训练对照与不可达状态。30项自动数学测试正常/-O/-OO。科研参照 [MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)、[audio-text metric learning](https://www.isca-archive.org/interspeech_2025/jung25b_interspeech.html)、[GraphemeAug hard negatives](https://www.isca-archive.org/interspeech_2025/zhang25h_interspeech.html)。实际开发中的独立发音准入与真实产品验收均未通过/延期，所有失败精简入统一索引，权重与逐条记录留私有。下一阶段应固定局部身份和完整质量联合判别，增加独立多源相似词/共享前缀与普通负例研究，主要攻克Vosen开放误触；不继续无目的调阈值或单纯堆解码规则。
+
+### V405–V411：同窗多竞争、普通词局部实训及新公开原件负面验证
+
+训练侧312普通原件的2780弱位置，35 native音素有支持；只用其混淆分布选top3/top5竞争，加固定已知临界foil。新增 `phone_neighborhood.py` 对等长唯一参考批量精确锚定CTC（首尾非blank、内部gap8）、所有单替换/删除/插入邻域去重且排除合法路径、训练混淆竞争及共享时间logit梯度，构造枚举/有限差分。训练侧条件占用不是独立发音真值。
+
+原308条授权合成PCM连续41流：4720145样本、7371 tick每臂（历史40+普通96+此前未进入该候选训练的172普通词，含66词族held、52 Magpie异族、54 OVOS双隔离；Magpie骨干已曝光100普通同文本，不称完全新源，且所有172历史已在科研出现）。同span完整质量及所有一编辑邻域对照反证：mean原符号联合在历史35/普通96/扩围172，Mero 0/0/7、Vosen 0/2/3个负例≥各自历史最弱正；Vosen top3变0/1/3，Mero top3和top5仅4/5正存活。全一编辑最强竞争符号使Mero/Vosen多数正例被拒（单替换仅1/5与2/5，全部编辑两词各1/5）。不能把更严规则等同更好模型。
+
+固定V398 mean，原312普通TRAIN中184个同span弱参考单一替换配对，8无效120非单替换；匹配3臂CTC/known focal/top3+已知foil，多比较槽699；每臂130次实际优化、3120呈现、89350帧，总390步9360次268050帧。无目标训练、无降低门槛。三候选均实际重新前向全部308片段，局部收敛而新词族仍有错误；多foil臂Mero焦点+raw在新172由7降5，Vosen top5保持历史35和普通96无越界但新172仍3，不能晋升。
+
+从新发布者 [Phonon Synthetic TTS](https://huggingface.co/datasets/Infatoshi/phonon-synthetic-tts) 的固定公开版本6be46a8affae311b09d052157596b2db7a4488ec，严格选择普通synthetic记录、明确spoken_text和公开SHA，无source URL、排除目标/近音文本。发布者声明generic synthetic和排除owner clone/原人声；明确CC BY4.0元数据与生成音频作为研究训练语料，模型/voice逐行未注明，不称独立renderer/voice。三个source_id×两strata确定性选择36原件，全部公开SHA核验一致，新发布者/词族，本轮仅用于普通意图负面研究、不训练、不公开复制原音。真实6连续PCM流、四候选前向。旧mean焦点+raw Mero/Vosen仍3/7个负例超过历史最弱正，V408多foil仍3/7。即使成熟度/局部训练改善局部，也未解除陌生普通文本误收。
+
+普通TRAIN每音素期望log-p置信标准化（mean/std与经验分位），只对冻结mean原308真实连续缓存回读；Mero zsuffix在新172降至0但普通96出现1，Vosen zsuffix在35/96/172反而4/32/34。这些是诊断分数而非估计部署阈值，严禁事后挑选。33个NumPy自动测试正常/-O/-OO。
+
+科研参照 [phoneme-level contrastive learning](https://arxiv.org/abs/2412.20805)、[acoustic likelihood confidence](https://www.isca-archive.org/eurospeech_1995/rivlin95_eurospeech.html)、[Re-weighted interval loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)。本阶段结论：固定单一临界辅音身份不足以排除开放混淆语句。优先将新的普通同前缀/完整后缀难负例泛化和多位置联合身份监督落实为声学训练，再使用真正新独立来源完成固定验证；不得继续堆叠分数规则或把历史oracle当阈值。保持独立双目标准入、产品与SSC305延期，所有权重/失败证据与原始SHA私有保留。
