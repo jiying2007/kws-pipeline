@@ -422,4 +422,8 @@ from test_ctc_sequence_risk import Tests as TestCtcSequenceRiskContracts
 from test_representation_alignment import Tests as TestRepresentationAlignmentContracts
 from test_onnx_tap_utils import Tests as TestOnnxTapContracts
 
+from test_context_availability import TestContextAvailability
+
+from test_aux_context import TestAuxContext
+
 if __name__=='__main__':unittest.main()

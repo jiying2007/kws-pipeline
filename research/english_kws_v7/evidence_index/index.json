@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    507
+    513
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -6429,6 +6429,125 @@
         "固定报告或复现材料SHA fd42af80caf3badf574deefbc400ef7d2c67e42faf09976acccda1b0ac54b17a, 42e4f129d13cb898d82d121233b8912de42a87c36cde845e71e5cdf9763c33b4, e7818675d15c8dfaa35902322557d6fc2119526ed1f1a66b819b68e356bb90f3, 2e96de4ce37f4ab613bc0f9f77b85830cfa6be8007fca7c78ac941f62b65a0e8"
       ],
       "next_step": "保留标签敏感、源均衡离线表示作为诊断基线；优先验证可因果小网络是否能以普通源独立完整语料重建音素信息，不继续重复相关性或阈值搜索。"
+    },
+    {
+      "id": "V508",
+      "versions": [
+        508
+      ],
+      "title": "上一阶段CI门禁闭环及教师上下文混淆审查",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "main 实时核验 e911d14179d72409da7ed465ccc57b00504bd043（#974中文科研数据准入文档；与英文暂存分支不冲突，未改写main）；4a576143对应CI51757045565 15/15成功；按expected SHA快进PR #970至9bb3ee9c，CI51759330861已启动，未合并模型。V507 PLS完整19/64集中于Kale17/32、Flock2/32，dual-late为9/32及5/32；Flock某目标全0/16。双教师mid学生相比错位对照目标少15错误、三重留出少8，完整无改善。时间戳≠因果信息范围。",
+        "参考非流式到流式辅助分支蒸馏 DOI 10.21437/Interspeech.2023-1121；因果时序关系蒸馏 Zhang et al., Interspeech 2026, Mitigating Causality Mismatch with Causal Temporal Relation Distillation for Streaming Keyword Spotting。仅借鉴原理。",
+        "固定报告或复现材料SHA fd42af80caf3badf574deefbc400ef7d2c67e42faf09976acccda1b0ac54b17a"
+      ],
+      "next_step": "实际测试教师未来上下文敏感性，先排除容量/损失归因混淆。"
+    },
+    {
+      "id": "V509",
+      "versions": [
+        509
+      ],
+      "title": "相同前缀、等长后缀干预及局部支持审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "32固定普通源独立留出，每源8条；同长度修改后缀，不修改前缀字节；重复原音频控制最大差0。直接解析Whistle ONNX四卷积两池化空间支持 Mel[4t-6,4t+9]，最后局部真实输入边界 t中心+1400采样，保守排除切点跨1600采样（100ms）帧；HuBERT 400/320局部卷积及插值<=520采样。动态量化、全局归一及上下文均可能贡献，不归因单独注意力。384次真实教师前向，包含128基线/重复双教师及256切点对照。",
+        "native cut0.5 32条、241保守过去帧；Whistle中/末、HuBERT中/末逐原件平均RMSE 0.331386,0.518621,0.090008,0.223580；dual_mid固定/逐句重新中心化 logprob RMSE [0.398926, 0.517519]。",
+        "native cut0.75 32条、408保守过去帧；Whistle中/末、HuBERT中/末逐原件平均RMSE 0.172330,0.271073,0.051478,0.117400；dual_mid固定/逐句重新中心化 logprob RMSE [0.189686, 0.251169]。",
+        "fixed_input_norm cut0.5 32条、241保守过去帧；Whistle中/末、HuBERT中/末逐原件平均RMSE 0.331386,0.518621,0.089973,0.223745；dual_mid固定/逐句重新中心化 logprob RMSE [0.398547, 0.516827]。",
+        "fixed_input_norm cut0.75 32条、408保守过去帧；Whistle中/末、HuBERT中/末逐原件平均RMSE 0.172330,0.271073,0.051477,0.117290；dual_mid固定/逐句重新中心化 logprob RMSE [0.189689, 0.25117]。",
+        "原始前缀Mel窗口逐值相同；全局输入归一冻结后过去隐藏变化仍存在，排除仅是前端跨切点或输入归一。离线教师不是因果目标。",
+        "固定报告或复现材料SHA 33945c6e89f259122881bab6fa8e15b1d70d85faab36043b135c7a9576036028, 0abf60cba95c41302a21ad16b217dabb3593e05a36c2530de0a19f2bf04c72f6, 7fcad6b6c405300772c416620ce49388acacae05f30a4800e822b77e4d621345, 65588da881d6ce0df657fb67257a3c5b08ae3feb2e20a926ca6ddcfe7bdfeb36"
+      ],
+      "next_step": "用真实前缀截取而非伪造真值，固定离线探针测试信息可用性。"
+    },
+    {
+      "id": "V510",
+      "versions": [
+        510
+      ],
+      "title": "有界前缀拼接冻结离线探针完整序列验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "16固定普通留出（每源4），2 tick块实际可变长前缀，只读到块最后tick本地输入边界加0/2/4 tick，因此额外块内等待<=40ms；每次前缀独立归一中心化；真实双教师前向844次，未使用未来完整句归一。冻结原离线头，全普通词完整参考，同样开放beam24。截短域变动与边界效应计入诊断，不等同新训练的因果头。",
+        "flock offline： single_mid MBR 20 err/0 exact (4 rows)；dual_mid MBR 17 err/0 exact (4 rows)；dual_late MBR 16 err/0 exact (4 rows)；shifted_mid MBR 20 err/0 exact (4 rows)；phone_pls MBR 16 err/0 exact (4 rows)",
+        "flock 0： single_mid MBR 19 err/0 exact (4 rows)；dual_mid MBR 19 err/0 exact (4 rows)；dual_late MBR 17 err/0 exact (4 rows)；shifted_mid MBR 17 err/0 exact (4 rows)；phone_pls MBR 18 err/0 exact (4 rows)",
+        "flock 2： single_mid MBR 21 err/0 exact (4 rows)；dual_mid MBR 23 err/0 exact (4 rows)；dual_late MBR 16 err/0 exact (4 rows)；shifted_mid MBR 20 err/0 exact (4 rows)；phone_pls MBR 16 err/0 exact (4 rows)",
+        "flock 4： single_mid MBR 18 err/0 exact (4 rows)；dual_mid MBR 19 err/0 exact (4 rows)；dual_late MBR 16 err/0 exact (4 rows)；shifted_mid MBR 20 err/0 exact (4 rows)；phone_pls MBR 14 err/0 exact (4 rows)",
+        "kale offline： single_mid MBR 18 err/0 exact (4 rows)；dual_mid MBR 21 err/0 exact (4 rows)；dual_late MBR 8 err/0 exact (4 rows)；shifted_mid MBR 28 err/0 exact (4 rows)；phone_pls MBR 17 err/0 exact (4 rows)",
+        "kale 0： single_mid MBR 28 err/0 exact (4 rows)；dual_mid MBR 29 err/0 exact (4 rows)；dual_late MBR 26 err/0 exact (4 rows)；shifted_mid MBR 23 err/0 exact (4 rows)；phone_pls MBR 36 err/0 exact (4 rows)",
+        "kale 2： single_mid MBR 26 err/0 exact (4 rows)；dual_mid MBR 26 err/0 exact (4 rows)；dual_late MBR 20 err/0 exact (4 rows)；shifted_mid MBR 26 err/0 exact (4 rows)；phone_pls MBR 22 err/0 exact (4 rows)",
+        "kale 4： single_mid MBR 23 err/0 exact (4 rows)；dual_mid MBR 23 err/0 exact (4 rows)；dual_late MBR 10 err/0 exact (4 rows)；shifted_mid MBR 28 err/0 exact (4 rows)；phone_pls MBR 22 err/0 exact (4 rows)",
+        "magpie offline： single_mid MBR 8 err/0 exact (4 rows)；dual_mid MBR 14 err/0 exact (4 rows)；dual_late MBR 6 err/0 exact (4 rows)；shifted_mid MBR 20 err/0 exact (4 rows)；phone_pls MBR 4 err/1 exact (4 rows)",
+        "magpie 0： single_mid MBR 15 err/0 exact (4 rows)；dual_mid MBR 20 err/0 exact (4 rows)；dual_late MBR 15 err/0 exact (4 rows)；shifted_mid MBR 21 err/0 exact (4 rows)；phone_pls MBR 17 err/0 exact (4 rows)",
+        "magpie 2： single_mid MBR 12 err/0 exact (4 rows)；dual_mid MBR 18 err/0 exact (4 rows)；dual_late MBR 10 err/0 exact (4 rows)；shifted_mid MBR 19 err/0 exact (4 rows)；phone_pls MBR 11 err/0 exact (4 rows)",
+        "magpie 4： single_mid MBR 9 err/0 exact (4 rows)；dual_mid MBR 16 err/0 exact (4 rows)；dual_late MBR 9 err/0 exact (4 rows)；shifted_mid MBR 17 err/0 exact (4 rows)；phone_pls MBR 10 err/0 exact (4 rows)",
+        "ovos_full_phrase offline： single_mid MBR 22 err/0 exact (4 rows)；dual_mid MBR 23 err/0 exact (4 rows)；dual_late MBR 19 err/0 exact (4 rows)；shifted_mid MBR 26 err/0 exact (4 rows)；phone_pls MBR 17 err/0 exact (4 rows)",
+        "ovos_full_phrase 0： single_mid MBR 27 err/0 exact (4 rows)；dual_mid MBR 30 err/0 exact (4 rows)；dual_late MBR 20 err/0 exact (4 rows)；shifted_mid MBR 30 err/0 exact (4 rows)；phone_pls MBR 20 err/0 exact (4 rows)",
+        "ovos_full_phrase 2： single_mid MBR 24 err/0 exact (4 rows)；dual_mid MBR 31 err/0 exact (4 rows)；dual_late MBR 17 err/0 exact (4 rows)；shifted_mid MBR 25 err/0 exact (4 rows)；phone_pls MBR 12 err/0 exact (4 rows)",
+        "ovos_full_phrase 4： single_mid MBR 23 err/0 exact (4 rows)；dual_mid MBR 26 err/0 exact (4 rows)；dual_late MBR 16 err/0 exact (4 rows)；shifted_mid MBR 25 err/0 exact (4 rows)；phone_pls MBR 16 err/0 exact (4 rows)",
+        "all offline： single_mid MBR 68 err/0 exact (16 rows)；dual_mid MBR 75 err/0 exact (16 rows)；dual_late MBR 49 err/0 exact (16 rows)；shifted_mid MBR 94 err/0 exact (16 rows)；phone_pls MBR 54 err/1 exact (16 rows)",
+        "all 0： single_mid MBR 89 err/0 exact (16 rows)；dual_mid MBR 98 err/0 exact (16 rows)；dual_late MBR 78 err/0 exact (16 rows)；shifted_mid MBR 91 err/0 exact (16 rows)；phone_pls MBR 91 err/0 exact (16 rows)",
+        "all 2： single_mid MBR 83 err/0 exact (16 rows)；dual_mid MBR 98 err/0 exact (16 rows)；dual_late MBR 63 err/0 exact (16 rows)；shifted_mid MBR 90 err/0 exact (16 rows)；phone_pls MBR 61 err/0 exact (16 rows)",
+        "all 4： single_mid MBR 73 err/0 exact (16 rows)；dual_mid MBR 84 err/0 exact (16 rows)；dual_late MBR 51 err/0 exact (16 rows)；shifted_mid MBR 90 err/0 exact (16 rows)；phone_pls MBR 62 err/0 exact (16 rows)",
+        "固定报告或复现材料SHA d0e2331436899424dda4e53ee87a484a994851351a17184f205a0057e867e051"
+      ],
+      "next_step": "保持部署因果；检验学生冻结潜表示的新读出头，避免把教师未来信息当成容量不足。"
+    },
+    {
+      "id": "V511",
+      "versions": [
+        511
+      ],
+      "title": "冻结因果学生潜状态读出再训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "五个既有冻结因果学生，392原普通行每臂真实编码；3行后缀反号控制过去hidden完全一致，encoder不更新。统一49x75初始化/104次更新，训练328普通行、同批表固定4x普通新行；原头与fresh head同一留出评估。520次实训更新、13120呈现；三重普通MBR CTC66→54，dual_mid51→53，dual_late48→42，shifted59→48，PLS57→50；五臂原头和新头均0/16完整。不支持仅更换读出头就能解决完整词。",
+        "ctc SHA 08f60ef1d6b382a729eba185624bb4924cf1af10624fd8befe206e3011e97483 -> head 2bb750ed97526b4cd9627d4c19cf6d1d27ca659d46ec2568e61efcc301083a76 104 steps/2624 presentations causal prefix max0.0；train {'original': {'rows': 328, 'greedy': 138, 'greedy_exact': 277}, 'fresh': {'rows': 328, 'greedy': 249, 'greedy_exact': 265}}；held_source {'original': {'rows': 48, 'greedy': 237, 'greedy_exact': 1, 'map': 234, 'mbr': 235, 'exact': 1}, 'fresh': {'rows': 48, 'greedy': 236, 'greedy_exact': 0, 'map': 237, 'mbr': 238, 'exact': 0}}；held_triple {'original': {'rows': 16, 'greedy': 71, 'greedy_exact': 0, 'map': 69, 'mbr': 66, 'exact': 0}, 'fresh': {'rows': 16, 'greedy': 57, 'greedy_exact': 0, 'map': 55, 'mbr': 54, 'exact': 0}}",
+        "dual_mid SHA da7fb9b10aa793743cb2658f7d37d2aeec485afec2b1c48adc8c2e7f58e51558 -> head 61c0ea494fc61d2ef83dbb2a185a8ae030b1c740bef6d711eefa34374dc07013 104 steps/2624 presentations causal prefix max0.0；train {'original': {'rows': 328, 'greedy': 288, 'greedy_exact': 232}, 'fresh': {'rows': 328, 'greedy': 367, 'greedy_exact': 242}}；held_source {'original': {'rows': 48, 'greedy': 235, 'greedy_exact': 1, 'map': 230, 'mbr': 232, 'exact': 1}, 'fresh': {'rows': 48, 'greedy': 240, 'greedy_exact': 0, 'map': 235, 'mbr': 234, 'exact': 0}}；held_triple {'original': {'rows': 16, 'greedy': 53, 'greedy_exact': 0, 'map': 51, 'mbr': 51, 'exact': 0}, 'fresh': {'rows': 16, 'greedy': 51, 'greedy_exact': 0, 'map': 55, 'mbr': 53, 'exact': 0}}",
+        "dual_late SHA 29c6b1717ebbd3404b2356fda3b67fd9e20ce222865be54889f170a5028fd83c -> head b183455a444cc57eb12da5afaa1f41603bb2d29caaeb0ae4c4da1f81ea9eb61e 104 steps/2624 presentations causal prefix max0.0；train {'original': {'rows': 328, 'greedy': 298, 'greedy_exact': 235}, 'fresh': {'rows': 328, 'greedy': 364, 'greedy_exact': 229}}；held_source {'original': {'rows': 48, 'greedy': 235, 'greedy_exact': 1, 'map': 233, 'mbr': 233, 'exact': 1}, 'fresh': {'rows': 48, 'greedy': 242, 'greedy_exact': 1, 'map': 241, 'mbr': 237, 'exact': 1}}；held_triple {'original': {'rows': 16, 'greedy': 47, 'greedy_exact': 0, 'map': 48, 'mbr': 48, 'exact': 0}, 'fresh': {'rows': 16, 'greedy': 43, 'greedy_exact': 0, 'map': 43, 'mbr': 42, 'exact': 0}}",
+        "shifted_mid SHA 27ee5be0e679d5944e6c2a95f14b1aad485ecbe10d895fe2e3def881d98d70f0 -> head 06378cdbb12ea358955708b0307e0dc745b3b42d6a94f42ea9dcb403d76b0dd9 104 steps/2624 presentations causal prefix max0.0；train {'original': {'rows': 328, 'greedy': 266, 'greedy_exact': 241}, 'fresh': {'rows': 328, 'greedy': 350, 'greedy_exact': 238}}；held_source {'original': {'rows': 48, 'greedy': 238, 'greedy_exact': 1, 'map': 239, 'mbr': 239, 'exact': 1}, 'fresh': {'rows': 48, 'greedy': 234, 'greedy_exact': 1, 'map': 232, 'mbr': 233, 'exact': 1}}；held_triple {'original': {'rows': 16, 'greedy': 59, 'greedy_exact': 0, 'map': 60, 'mbr': 59, 'exact': 0}, 'fresh': {'rows': 16, 'greedy': 50, 'greedy_exact': 0, 'map': 47, 'mbr': 48, 'exact': 0}}",
+        "phone_pls SHA 9cfd05faa2bb91afd9219d4fceb6653d841e2a5bc6184474d57cbbeb1e943f8f -> head 3b187b7ae97d3ecfc74c6ac9ba8d63f86fae2867a06a83b5e3d4f1e341e7af91 104 steps/2624 presentations causal prefix max0.0；train {'original': {'rows': 328, 'greedy': 343, 'greedy_exact': 213}, 'fresh': {'rows': 328, 'greedy': 408, 'greedy_exact': 222}}；held_source {'original': {'rows': 48, 'greedy': 240, 'greedy_exact': 0, 'map': 238, 'mbr': 239, 'exact': 0}, 'fresh': {'rows': 48, 'greedy': 239, 'greedy_exact': 0, 'map': 232, 'mbr': 232, 'exact': 0}}；held_triple {'original': {'rows': 16, 'greedy': 61, 'greedy_exact': 0, 'map': 57, 'mbr': 57, 'exact': 0}, 'fresh': {'rows': 16, 'greedy': 52, 'greedy_exact': 0, 'map': 50, 'mbr': 50, 'exact': 0}}",
+        "固定报告或复现材料SHA 736b25ac01225b6034a66476cfebfede832c10d9fa9530a37ac1e10036ad5e5c"
+      ],
+      "next_step": "不以训练分数或单个源提升晋升；试验只在训练出现的上下文辅助头和局部关系蒸馏。"
+    },
+    {
+      "id": "V512-V513",
+      "versions": [
+        512,
+        513
+      ],
+      "title": "训练专用上下文辅助头及因果历史拓扑三臂实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定V502 base、328普通训练，三实验臂52+52更新，精确相同调度；past/future各同97x32临时头，4 tick局部均值，边界空历史/未来零，输出分类器冻结且辅助头丢弃；relation_aux用双教师mid 32维的局部余弦拓扑，精确梯度和有效mask。所有最终学生仅因果encoder参数。参考2023辅助非流式分支、2026因果关系蒸馏思想，未将文献结果视为本项目实测。",
+        "past_aux base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af candidate 73f44038a64af30170c070df04e3c5b110a628963a3aaff940b9ec76ccb6fe52 52+52 steps 1312+1312 presentations 37324+37324 frames；pretrain {'train': {'rows': 328, 'loss': 0.10363851181067897}, 'held_source': {'rows': 48, 'loss': 0.1421286841319774}, 'held_triple': {'rows': 16, 'loss': 0.13650744292874512}}；旧回归 {'lex': (11, 166), 'magpie': (1, 166), 'ovos': (0, 366), 'history': (4, 1102)}",
+        "past_aux ordinary_nontrain: {'rows': 112, 'relative': 102, 'greedy_exact': 0, 'greedy_errors': 368, 'full': 46, 'groups': 56, 'positive': 54}",
+        "past_aux ordinary_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 59, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 56, 'mbr_errors': 57, 'map_exact': 0, 'mbr_exact': 0}",
+        "past_aux see_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 48, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 49, 'mbr_errors': 49, 'map_exact': 0, 'mbr_exact': 0}",
+        "past_aux target_all: {'rows': 64, 'relative': 38, 'greedy_exact': 2, 'greedy_errors': 230, 'full': 3, 'groups': 16, 'positive': 11, 'map_errors': 227, 'mbr_errors': 227, 'map_exact': 2, 'mbr_exact': 2}",
+        "future_aux base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af candidate 5c141b628dc3f1bebeb28b4d6263b78ef2669ceeb8199488b57954987c788be7 52+52 steps 1312+1312 presentations 37324+37324 frames；pretrain {'train': {'rows': 328, 'loss': 0.09748982075223858}, 'held_source': {'rows': 48, 'loss': 0.1389534189646409}, 'held_triple': {'rows': 16, 'loss': 0.13646401419814594}}；旧回归 {'lex': (13, 160), 'magpie': (1, 162), 'ovos': (0, 373), 'history': (5, 1101)}",
+        "future_aux ordinary_nontrain: {'rows': 112, 'relative': 102, 'greedy_exact': 1, 'greedy_errors': 358, 'full': 46, 'groups': 56, 'positive': 55}",
+        "future_aux ordinary_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 63, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 59, 'mbr_errors': 62, 'map_exact': 0, 'mbr_exact': 0}",
+        "future_aux see_triple: {'rows': 16, 'relative': 15, 'greedy_exact': 0, 'greedy_errors': 49, 'full': 7, 'groups': 8, 'positive': 8, 'map_errors': 47, 'mbr_errors': 46, 'map_exact': 0, 'mbr_exact': 0}",
+        "future_aux target_all: {'rows': 64, 'relative': 32, 'greedy_exact': 1, 'greedy_errors': 236, 'full': 2, 'groups': 16, 'positive': 9, 'map_errors': 231, 'mbr_errors': 231, 'map_exact': 1, 'mbr_exact': 1}",
+        "relation_aux base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af candidate 4ae467bc53a17255e2f44da55eae71fad09f1bec2999d8deb85bce37bffef253 52+52 steps 1312+1312 presentations 37324+37324 frames；pretrain {'train': {'rows': 328, 'loss': 0.05264287301826839}, 'held_source': {'rows': 48, 'loss': 0.08335948023317928}, 'held_triple': {'rows': 16, 'loss': 0.10858019093891406}}；旧回归 {'lex': (12, 161), 'magpie': (1, 170), 'ovos': (0, 363), 'history': (5, 1090)}",
+        "relation_aux ordinary_nontrain: {'rows': 112, 'relative': 105, 'greedy_exact': 2, 'greedy_errors': 377, 'full': 49, 'groups': 56, 'positive': 55}",
+        "relation_aux ordinary_triple: {'rows': 16, 'relative': 15, 'greedy_exact': 0, 'greedy_errors': 69, 'full': 7, 'groups': 8, 'positive': 8, 'map_errors': 70, 'mbr_errors': 68, 'map_exact': 0, 'mbr_exact': 0}",
+        "relation_aux see_triple: {'rows': 16, 'relative': 13, 'greedy_exact': 0, 'greedy_errors': 57, 'full': 5, 'groups': 8, 'positive': 7, 'map_errors': 54, 'mbr_errors': 54, 'map_exact': 0, 'mbr_exact': 0}",
+        "relation_aux target_all: {'rows': 64, 'relative': 33, 'greedy_exact': 0, 'greedy_errors': 248, 'full': 2, 'groups': 16, 'positive': 8, 'map_errors': 249, 'mbr_errors': 245, 'map_exact': 0, 'mbr_exact': 0}",
+        "固定CTC对照三重普通66错误、目标238错误2? 对照完整1/64；dual_mid直接蒸馏51、213、目标完整2/64；时移对照59、228、完整1/64。以同一冻结普通分母和历史回归评价，不能以目标验证选择临时最佳臂。86项整合测试normal/-O/-OO全通过。",
+        "5个模型输出状态键完全一致、40875参数/163500 FP32 bytes；16三重留出每臂32次真前向，改写后半packed输入对前半logits max0；未添加推理辅助参数或前瞻，数值主机诊断不代表真机速度。",
+        "固定报告或复现材料SHA b76e4a937c19c3bd592ca004dfa9a425e07e7ec8901571a540ab753170623b04, 509dff786182a7c700989ae756e54090bf5ee145113aef23028a2515f8f1088f, 2424128c6483d19ce1d0fef3e3930cb54af72d5ecfc45de82ef50af3f9ce1aed, 863170860877dcf957465c0989c0ef31bc38b413134138093480c06354e7e762, f0fd3df96a7e5fd05c244bc8d3e026104a6ec29391cec58d2625d6e4b47f3025, 9db8f43992ca854f6fe258c51930ae4dcf122437bc1ddf70941f55471068ba6e, bfe7deb6b78956507fad1d62c61b42145d575e914f99901a3a5f0d043c5026e4, bbea49ada81e0f2c138d01c9c015590aa7b75396ab1fe90d45a479d55c06c2d1, c6239546a4450d53cd7aaddeace9f18ba45f009fe0972495b92294ffd32cc197, 5d25ec0273c6d6f0af4288278df294b1be3451b4c8274abf3a0d305b75d60d13, 60d0104337483247c023897c736cc86d0b6a077d6c468b1ea718c56f81d1f10c, a1faac8ceb25a3b1ac1944745257c6a63d5f6d9deff8386990ab143a4554bca8, e6377f7d78b96ec710112b1641cb95f2f303d53b2369c2d231aeb73ecec07112, 72c332c45735f2a17d3bd2b9903cca306d1c6f04a567f40f527b71dba6123be8"
+      ],
+      "next_step": "未来辅助头MS误差更低但真实三重普通62 vs 同规模过去辅助57，目标231 vs227，四路组2 vs3；关系臂普通留出相对105/112但三重68错误且完整0/16，目标245及0/64。三臂全部拒绝晋升；下一阶段用普通源独立真实有界前缀重新拟合老师/投影/探针，先证实其因果可读性再蒸馏，不能仅用冻结离线头在截断输入的退化证明缺少声学信息。不改变目标/真机准入。"
     }
   ]
 }
