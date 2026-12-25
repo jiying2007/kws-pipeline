@@ -426,4 +426,6 @@ from test_context_availability import TestContextAvailability
 
 from test_aux_context import TestAuxContext
 
+from test_prefix_refresh import TestPrefixRefresh
+
 if __name__=='__main__':unittest.main()

@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    513
+    519
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -6548,6 +6548,131 @@
         "固定报告或复现材料SHA b76e4a937c19c3bd592ca004dfa9a425e07e7ec8901571a540ab753170623b04, 509dff786182a7c700989ae756e54090bf5ee145113aef23028a2515f8f1088f, 2424128c6483d19ce1d0fef3e3930cb54af72d5ecfc45de82ef50af3f9ce1aed, 863170860877dcf957465c0989c0ef31bc38b413134138093480c06354e7e762, f0fd3df96a7e5fd05c244bc8d3e026104a6ec29391cec58d2625d6e4b47f3025, 9db8f43992ca854f6fe258c51930ae4dcf122437bc1ddf70941f55471068ba6e, bfe7deb6b78956507fad1d62c61b42145d575e914f99901a3a5f0d043c5026e4, bbea49ada81e0f2c138d01c9c015590aa7b75396ab1fe90d45a479d55c06c2d1, c6239546a4450d53cd7aaddeace9f18ba45f009fe0972495b92294ffd32cc197, 5d25ec0273c6d6f0af4288278df294b1be3451b4c8274abf3a0d305b75d60d13, 60d0104337483247c023897c736cc86d0b6a077d6c468b1ea718c56f81d1f10c, a1faac8ceb25a3b1ac1944745257c6a63d5f6d9deff8386990ab143a4554bca8, e6377f7d78b96ec710112b1641cb95f2f303d53b2369c2d231aeb73ecec07112, 72c332c45735f2a17d3bd2b9903cca306d1c6f04a567f40f527b71dba6123be8"
       ],
       "next_step": "未来辅助头MS误差更低但真实三重普通62 vs 同规模过去辅助57，目标231 vs227，四路组2 vs3；关系臂普通留出相对105/112但三重68错误且完整0/16，目标245及0/64。三臂全部拒绝晋升；下一阶段用普通源独立真实有界前缀重新拟合老师/投影/探针，先证实其因果可读性再蒸馏，不能仅用冻结离线头在截断输入的退化证明缺少声学信息。不改变目标/真机准入。"
+    },
+    {
+      "id": "V514",
+      "versions": [
+        514
+      ],
+      "title": "因果上下文审查和上轮CI实际闭环",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "前一候选9bb3ee9c对应CI51759330861真实15/15全成功，按expected SHA快进原PR #970到4fa8c625，新CI51762737686启动。main e911d14179d72409da7ed465ccc57b00504bd043为独立中文准入文档更新，当前未合并研究分支。",
+        "冻结离线探针截断后退化并不单独证明声学信息不存在；重新拟合实际有界前缀、同速率及中心化对照，避免上下文与读出失配混淆。参考 Dynamic Chunk Convolution 与自回归因果内容蒸馏研究，非直接复制论文结果。",
+        "固定报告或复现材料SHA d0e2331436899424dda4e53ee87a484a994851351a17184f205a0057e867e051, 2424128c6483d19ce1d0fef3e3930cb54af72d5ecfc45de82ef50af3f9ce1aed"
+      ],
+      "next_step": "冻结普通语料并按端侧物理时钟实际抽取前缀隐藏。"
+    },
+    {
+      "id": "V515",
+      "versions": [
+        515
+      ],
+      "title": "真实有界前缀隐表示及刷新时钟契约",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "128普通训练，48跨源词族留出、16跨声线词族及载体三重留出；新16普通行均保留，训练源caps {'espeak': 38, 'tinyvoca': 38, 'kokoro_commands': 32, 'vtl_phone_expansion': 4, 'flock': 8, 'kale': 8}。训练覆盖37音素，留出29全部已覆盖；两种留出词族与训练均无交集。所有PCM读取固定SHA。不以目标/近音训练或选择。",
+        "whistle instrumented checkpoint SHA 7114e9588c7e7662b4e8f783314bdbb1a197af8c38a9b6786c7668df3d883458，192原件，2828实际前缀前向，分组 {'train': 2181, 'held_source': 489, 'held_triple': 158}。",
+        "hubert instrumented checkpoint SHA 62e4a0b6996531d62f928ed05654cf56a90108e3c8b90d7cb172b0a65d6da905，192原件，2828实际前缀前向，分组 {'train': 2181, 'held_source': 489, 'held_triple': 158}。",
+        "每偶数40ms tick取真实已到PCM（首tick本地窗口880采样），每80ms刷新，奇数tick只保持过去最新值（最多40ms陈旧）；分离诊断臂用下一刷新读取前一tick（最多额外40ms）。尾部仅已知录音结束的实际长度；不假设流式终点。每次前缀独立全局输入归一/隐藏中心化，不借完整句均值。5656真实教师前向，新增原始音频0。",
+        "固定报告或复现材料SHA 417beced6f1585ff7a28306ca2e83a94c25874ee28251a207d7a9234a67017bc, 57cb92bc115959fb473f1f8c6eae8a37657ba69ab4547161f445bd10a61456b3, 9137053628f6988a1e2499a61a342991f1c2b82194b2cec65c5f719594ffc56a, af61c42b6b13e697b4471f63ce2efbd31556da53d680520b42112fe3004d96f2, f8f29dfc27813fcc2f18f677ab31666d3e71c6cec00db24b9e1d86824716a1d1"
+      ],
+      "next_step": "在完全匹配的参考、物理帧支持及训练分割上，重新拟合各表示。"
+    },
+    {
+      "id": "V516",
+      "versions": [
+        516
+      ],
+      "title": "有界表示重拟合、同刷新与中心化控制及复用契约",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "128训练每源总协方差权重均衡，每条同权；公共有效交集训练帧4214。普通全参考条件占据作为弱监督，仅用于训练PLS；非独立音素真值。采用16+16无监督PCA及64+64→32监督降秩，同宽32，11种固定对照并单独训练读出。",
+        "离线全句；离线稀疏保持；离线过去索引中心化+保持（离线原始向量仍非因果）；严格前缀保持；有界额外1 tick延迟保持；前缀保持mid对照。实际前缀不再被全句重新中心化。",
+        "offline_pca projection SHA 7ac21d5a12ddc97c4a6e7bdf9c8eca211039edab6f321a8feb025cd42cfc90d0 kind offline supervised False mean singular None",
+        "offline_rate_pca projection SHA 0cbb12dc1e427c79d69708aef395800ff9f35f4d0d9b81bc1f527bc69285517c kind offline_rate supervised False mean singular None",
+        "prefix_hold_pca projection SHA 54594404cbbf64fee2303590115d188a4993c98cc2f56770624589ffaed2316b kind hold supervised False mean singular None",
+        "prefix_delayed_pca projection SHA ab644521b67ef017458163863a1a335a82c28499ec8cdbbfd4587fc18cb27c02 kind delay supervised False mean singular None",
+        "offline_pls projection SHA 457f4bf74101dbcdc93fe042d91d8d28af387caafff016de4abb9035a70bb2fa kind offline supervised True mean singular 0.6410009333305542",
+        "offline_rate_pls projection SHA 19beaa3a6bc1d399c4adc8dcfa6871207500607fc8d473f16e32d6e82bed5eea kind offline_rate supervised True mean singular 0.5724246156472702",
+        "prefix_hold_pls projection SHA 2bb1dee50ca269285d3c9b95da1aba6fc2c19d74512e4c8d86fc47c7de56601a kind hold supervised True mean singular 0.4647232943204154",
+        "prefix_delayed_pls projection SHA 38bf7d618c86b473de7d5c5f0404bf782e6be5e0494076ae4869c4fae1de836e kind delay supervised True mean singular 0.5100897656742165",
+        "prefix_hold_mid_pca projection SHA 1d7fc65d9a13f54406dca86f585cf0528ffec855c3ab38e276020a8a65b226c0 kind holdmid supervised False mean singular None",
+        "offline_pastcenter_pca projection SHA 1b4aab5054b418736443d8ba56046ca6a3ba2eed0eb42573356f5e97d00e69a9 kind pastcenter supervised False mean singular None",
+        "offline_pastcenter_pls projection SHA c29daec775d95158d0a7342935d424e598f0be6a6847ac178a089bc9326935f1 kind pastcenter supervised True mean singular 0.5658381068849306",
+        "early cache e21dd24533e7ba62afc424d3ef72a6514a19eba9b13e897784c9d406a480fc9f，逐数组完全相同 1344/1344，mismatch0。",
+        "train-only cache abf012d5d39d4201da56a08bb7fdfd68034eb3fe055b90fc0b5417b319379f21，逐数组完全相同 1536/1536，mismatch0。",
+        "先行离线mask用卷积物理时钟解析预测，实际完整prefix结果字节级数组相等才能复用。第一次早期聚合循环变量遮蔽造成索引异常，仅修复聚合，无失效训练计入有效结果。训练侧完成后先拟合，最终全分母再核验完全一致，不重复已验证训练。",
+        "固定报告或复现材料SHA 7ddf9701d99e0871816cdb1a8f90e637c450688c49ffdbd2e6cf509d33b74a8e, 6375c9c9f545af08717ae37e65365fed73ae2723ecd699722b234091c0b9d82c, 55da030e5be0bebe3944d1abc3a86fb7b79eb206c129dd2d6a60b87ef608e039, 3c671c41593c472519a0820078e42af717025f36edbea2bc8b3c7d3fa79d86e2"
+      ],
+      "next_step": "比较严格因果可读性而不是从离线表示退化推断。"
+    },
+    {
+      "id": "V517",
+      "versions": [
+        517
+      ],
+      "title": "十一组等预算重拟合因果和离线完整序列探针",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "11个分别重拟合的普通音素线性探针，同33x75初始化，固定104次更新/1664呈现，16普通新行4倍；训练128，固定64留出开放beam24，不用目标验证选择。",
+        "offline_pastcenter_pca head 7e91163200fadf224c627cca89bd8b10cccdf429a5f9b2b00c6172e0b35c6958 steps104 presentations1664： train {'rows': 128, 'greedy': 524, 'greedy_exact': 19}；held_source {'rows': 48, 'greedy': 212, 'greedy_exact': 0, 'map': 215, 'mbr': 215, 'exact': 1}；held_triple {'rows': 16, 'greedy': 49, 'greedy_exact': 0, 'map': 69, 'mbr': 67, 'exact': 0}；held|flock {'rows': 8, 'greedy': 29, 'greedy_exact': 0, 'map': 34, 'mbr': 32, 'exact': 0}；held|kale {'rows': 8, 'greedy': 20, 'greedy_exact': 0, 'map': 35, 'mbr': 35, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 83, 'greedy_exact': 0, 'map': 77, 'mbr': 77, 'exact': 1}；held|ovos_full_phrase {'rows': 24, 'greedy': 129, 'greedy_exact': 0, 'map': 138, 'mbr': 138, 'exact': 0}",
+        "offline_pastcenter_pls head 70556035ae61e0496483fae802cf43cfdc948cf732dee017ce4b76f38483f836 steps104 presentations1664： train {'rows': 128, 'greedy': 379, 'greedy_exact': 28}；held_source {'rows': 48, 'greedy': 176, 'greedy_exact': 2, 'map': 171, 'mbr': 169, 'exact': 3}；held_triple {'rows': 16, 'greedy': 45, 'greedy_exact': 1, 'map': 47, 'mbr': 46, 'exact': 1}；held|flock {'rows': 8, 'greedy': 29, 'greedy_exact': 0, 'map': 28, 'mbr': 28, 'exact': 0}；held|kale {'rows': 8, 'greedy': 16, 'greedy_exact': 1, 'map': 19, 'mbr': 18, 'exact': 1}；held|magpie {'rows': 24, 'greedy': 53, 'greedy_exact': 2, 'map': 48, 'mbr': 50, 'exact': 3}；held|ovos_full_phrase {'rows': 24, 'greedy': 123, 'greedy_exact': 0, 'map': 123, 'mbr': 119, 'exact': 0}",
+        "offline_pca head fb199e33c81556982ace78672569843b9c0c572ac3a116b330f54e5291513dfe steps104 presentations1664： train {'rows': 128, 'greedy': 505, 'greedy_exact': 8}；held_source {'rows': 48, 'greedy': 203, 'greedy_exact': 1, 'map': 189, 'mbr': 192, 'exact': 2}；held_triple {'rows': 16, 'greedy': 59, 'greedy_exact': 0, 'map': 56, 'mbr': 56, 'exact': 0}；held|flock {'rows': 8, 'greedy': 29, 'greedy_exact': 0, 'map': 25, 'mbr': 28, 'exact': 0}；held|kale {'rows': 8, 'greedy': 30, 'greedy_exact': 0, 'map': 31, 'mbr': 28, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 70, 'greedy_exact': 1, 'map': 63, 'mbr': 63, 'exact': 2}；held|ovos_full_phrase {'rows': 24, 'greedy': 133, 'greedy_exact': 0, 'map': 126, 'mbr': 129, 'exact': 0}",
+        "offline_pls head 60a674cf5210ef567559bd6c4c70cbc32a153a1c85ca2b47cad839f90afa10bf steps104 presentations1664： train {'rows': 128, 'greedy': 399, 'greedy_exact': 12}；held_source {'rows': 48, 'greedy': 172, 'greedy_exact': 4, 'map': 156, 'mbr': 157, 'exact': 6}；held_triple {'rows': 16, 'greedy': 67, 'greedy_exact': 0, 'map': 67, 'mbr': 69, 'exact': 0}；held|flock {'rows': 8, 'greedy': 35, 'greedy_exact': 0, 'map': 29, 'mbr': 31, 'exact': 0}；held|kale {'rows': 8, 'greedy': 32, 'greedy_exact': 0, 'map': 38, 'mbr': 38, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 58, 'greedy_exact': 4, 'map': 46, 'mbr': 47, 'exact': 6}；held|ovos_full_phrase {'rows': 24, 'greedy': 114, 'greedy_exact': 0, 'map': 110, 'mbr': 110, 'exact': 0}",
+        "offline_rate_pca head e8589aa3595683120e6f36a657d190dcad493bdc2570ffd5ab23c89afbd6b2e4 steps104 presentations1664： train {'rows': 128, 'greedy': 477, 'greedy_exact': 9}；held_source {'rows': 48, 'greedy': 195, 'greedy_exact': 0, 'map': 186, 'mbr': 187, 'exact': 1}；held_triple {'rows': 16, 'greedy': 38, 'greedy_exact': 0, 'map': 50, 'mbr': 47, 'exact': 0}；held|flock {'rows': 8, 'greedy': 21, 'greedy_exact': 0, 'map': 24, 'mbr': 22, 'exact': 0}；held|kale {'rows': 8, 'greedy': 17, 'greedy_exact': 0, 'map': 26, 'mbr': 25, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 74, 'greedy_exact': 0, 'map': 72, 'mbr': 72, 'exact': 0}；held|ovos_full_phrase {'rows': 24, 'greedy': 121, 'greedy_exact': 0, 'map': 114, 'mbr': 115, 'exact': 1}",
+        "offline_rate_pls head 6edb989a2b14623e8f96dc9c5b915702129beaec6bc4d5d31f55982f81a71c05 steps104 presentations1664： train {'rows': 128, 'greedy': 415, 'greedy_exact': 18}；held_source {'rows': 48, 'greedy': 164, 'greedy_exact': 1, 'map': 166, 'mbr': 162, 'exact': 3}；held_triple {'rows': 16, 'greedy': 37, 'greedy_exact': 1, 'map': 48, 'mbr': 46, 'exact': 0}；held|flock {'rows': 8, 'greedy': 27, 'greedy_exact': 0, 'map': 31, 'mbr': 31, 'exact': 0}；held|kale {'rows': 8, 'greedy': 10, 'greedy_exact': 1, 'map': 17, 'mbr': 15, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 63, 'greedy_exact': 1, 'map': 58, 'mbr': 57, 'exact': 3}；held|ovos_full_phrase {'rows': 24, 'greedy': 101, 'greedy_exact': 0, 'map': 108, 'mbr': 105, 'exact': 0}",
+        "prefix_delayed_pca head 1d506e565d77b297bed4a06f88d8e89965b66b4d1897b2788bfefc98d28278e4 steps104 presentations1664： train {'rows': 128, 'greedy': 720, 'greedy_exact': 8}；held_source {'rows': 48, 'greedy': 284, 'greedy_exact': 0, 'map': 267, 'mbr': 272, 'exact': 0}；held_triple {'rows': 16, 'greedy': 72, 'greedy_exact': 0, 'map': 74, 'mbr': 73, 'exact': 0}；held|flock {'rows': 8, 'greedy': 31, 'greedy_exact': 0, 'map': 29, 'mbr': 30, 'exact': 0}；held|kale {'rows': 8, 'greedy': 41, 'greedy_exact': 0, 'map': 45, 'mbr': 43, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 126, 'greedy_exact': 0, 'map': 114, 'mbr': 116, 'exact': 0}；held|ovos_full_phrase {'rows': 24, 'greedy': 158, 'greedy_exact': 0, 'map': 153, 'mbr': 156, 'exact': 0}",
+        "prefix_delayed_pls head ca05dc30594f564439bd45fcad0e664dba245dada9c7de50a98b0b0a8fd02125 steps104 presentations1664： train {'rows': 128, 'greedy': 518, 'greedy_exact': 2}；held_source {'rows': 48, 'greedy': 234, 'greedy_exact': 0, 'map': 223, 'mbr': 225, 'exact': 1}；held_triple {'rows': 16, 'greedy': 54, 'greedy_exact': 0, 'map': 56, 'mbr': 54, 'exact': 0}；held|flock {'rows': 8, 'greedy': 28, 'greedy_exact': 0, 'map': 25, 'mbr': 26, 'exact': 0}；held|kale {'rows': 8, 'greedy': 26, 'greedy_exact': 0, 'map': 31, 'mbr': 28, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 90, 'greedy_exact': 0, 'map': 83, 'mbr': 84, 'exact': 1}；held|ovos_full_phrase {'rows': 24, 'greedy': 144, 'greedy_exact': 0, 'map': 140, 'mbr': 141, 'exact': 0}",
+        "prefix_hold_mid_pca head a8e0e8b2f106fb9cfe3a380c57fa802944475d095930e7f6dbc17e82afbd4acd steps104 presentations1664： train {'rows': 128, 'greedy': 725, 'greedy_exact': 8}；held_source {'rows': 48, 'greedy': 240, 'greedy_exact': 0, 'map': 250, 'mbr': 247, 'exact': 0}；held_triple {'rows': 16, 'greedy': 71, 'greedy_exact': 0, 'map': 76, 'mbr': 75, 'exact': 0}；held|flock {'rows': 8, 'greedy': 30, 'greedy_exact': 0, 'map': 29, 'mbr': 29, 'exact': 0}；held|kale {'rows': 8, 'greedy': 41, 'greedy_exact': 0, 'map': 47, 'mbr': 46, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 91, 'greedy_exact': 0, 'map': 91, 'mbr': 91, 'exact': 0}；held|ovos_full_phrase {'rows': 24, 'greedy': 149, 'greedy_exact': 0, 'map': 159, 'mbr': 156, 'exact': 0}",
+        "prefix_hold_pca head bb60bdfaace96151c3d835dfe64851cfe1f8a3bacce83ba1eeacff525c3e0b76 steps104 presentations1664： train {'rows': 128, 'greedy': 760, 'greedy_exact': 5}；held_source {'rows': 48, 'greedy': 274, 'greedy_exact': 0, 'map': 267, 'mbr': 262, 'exact': 0}；held_triple {'rows': 16, 'greedy': 50, 'greedy_exact': 0, 'map': 55, 'mbr': 52, 'exact': 0}；held|flock {'rows': 8, 'greedy': 29, 'greedy_exact': 0, 'map': 27, 'mbr': 26, 'exact': 0}；held|kale {'rows': 8, 'greedy': 21, 'greedy_exact': 0, 'map': 28, 'mbr': 26, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 112, 'greedy_exact': 0, 'map': 106, 'mbr': 102, 'exact': 0}；held|ovos_full_phrase {'rows': 24, 'greedy': 162, 'greedy_exact': 0, 'map': 161, 'mbr': 160, 'exact': 0}",
+        "prefix_hold_pls head 698c4a841cc8068c31c2cd9ccff9f13b14e09cc4575bbfd1be4257b130e8c8d4 steps104 presentations1664： train {'rows': 128, 'greedy': 530, 'greedy_exact': 3}；held_source {'rows': 48, 'greedy': 241, 'greedy_exact': 0, 'map': 238, 'mbr': 234, 'exact': 1}；held_triple {'rows': 16, 'greedy': 45, 'greedy_exact': 0, 'map': 48, 'mbr': 46, 'exact': 0}；held|flock {'rows': 8, 'greedy': 24, 'greedy_exact': 0, 'map': 20, 'mbr': 19, 'exact': 0}；held|kale {'rows': 8, 'greedy': 21, 'greedy_exact': 0, 'map': 28, 'mbr': 27, 'exact': 0}；held|magpie {'rows': 24, 'greedy': 100, 'greedy_exact': 0, 'map': 93, 'mbr': 92, 'exact': 1}；held|ovos_full_phrase {'rows': 24, 'greedy': 141, 'greedy_exact': 0, 'map': 145, 'mbr': 142, 'exact': 0}",
+        "稀疏离线PLS跨源162错误/3完整，严格因果PLS234错误/1完整，三重均46错误/0完整。额外1tick延迟跨源225/1、三重54/0；离线过去索引中心化PLS跨源169/3、三重46/1。重新训练读出仍未恢复跨源信息，前缀域损失不只由刷新率、离线全句中心化或冻结头造成。",
+        "固定报告或复现材料SHA 9b103173bb9bbd937ad96530a58bfb0d35db515baafd9d9aa056d97950b5c30a, eed9adcd9e02a12bd49d27782e557ec610615e8c20b13b990806b1436331a86d, c64ad82972e94d0eda14d6a219ae9a540e2446e572f059c89b0ddf4bc69eb9ce, b1e6355478f216e11eb663445863e0e6d5a970b6bf828b6502c4ef86a26767c1, e817f0fb4934921c9f7b7fb634aaabd5709f97688ee2ec815cbd6ad0f37e996b, 9f125b04ec08bdf122185318eb3e809b6ecffd25b595626d05a2409ffabbcd08, 56e930c8c446d1260415fa8fbcb090e91ec715df2bd182024d779a8d9c1640eb, 2884c32c18ee302755b472bbef878e523fd458cb31ccdcc3026fcaee77810eed, 01184c01b94eb5f02fe6821547f4c846d527e0431c21725a3cb982267699ad43, 09bbef669a6dbc7b69e5a86f1d55482bbbc5f08329e5361230d82d003406b995, 6330f13e40c2a93bfec7623f89a9b2c1464848e1f6c25765a987276e1c61422c"
+      ],
+      "next_step": "保留跨源和三重留出完整结果，必须用等预算实训检验可迁移性。"
+    },
+    {
+      "id": "V518-V519",
+      "versions": [
+        518,
+        519
+      ],
+      "title": "四臂匹配因果前缀表示蒸馏与开放序列评测",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定V398 causal学生初始权重，128相同普通训练预训练52次/1664呈现，后续完整328普通CTC52次/1312呈现，16新行4倍，统一phaseB和重置优化器。CTC-only，offline-rate PLS，真实因果prefix-hold PLS，有界40ms延迟PLS四臂。训练期暂时49x32投影头，导出不含辅助头；结构/训练标签边界不变。",
+        "ctc base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af candidate fea44976d263de37325ea1f571b04e6cfbd6978af58af0afff590952435ec2af，52+52 steps，1664+1312 presentations，55705+37324 frames，训练表 {}；旧回归 {'lex': (14, 152), 'magpie': (1, 159), 'ovos': (0, 369), 'history': (6, 1133)}",
+        "ctc ordinary_nontrain: {'rows': 112, 'relative': 101, 'greedy_exact': 1, 'greedy_errors': 351, 'full': 45, 'groups': 56, 'positive': 56}",
+        "ctc ordinary_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 64, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 64, 'mbr_errors': 64, 'map_exact': 0, 'mbr_exact': 0}",
+        "ctc see_triple: {'rows': 16, 'relative': 15, 'greedy_exact': 0, 'greedy_errors': 57, 'full': 7, 'groups': 8, 'positive': 8, 'map_errors': 57, 'mbr_errors': 56, 'map_exact': 0, 'mbr_exact': 0}",
+        "ctc target_all: {'rows': 64, 'relative': 34, 'greedy_exact': 1, 'greedy_errors': 258, 'full': 2, 'groups': 16, 'positive': 11, 'map_errors': 249, 'mbr_errors': 251, 'map_exact': 1, 'mbr_exact': 1}",
+        "offline_rate_pls base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af candidate 0b628b4b44f8aa722e17e7646a3c768c1eb3af3a67b4842fdda73d47accb3a3a，52+52 steps，1664+1312 presentations，55705+37324 frames，训练表 {'train': {'rows': 128, 'mse': 0.1343275896222687}}；旧回归 {'lex': (12, 159), 'magpie': (1, 164), 'ovos': (0, 387), 'history': (4, 1123)}",
+        "offline_rate_pls ordinary_nontrain: {'rows': 112, 'relative': 103, 'greedy_exact': 2, 'greedy_errors': 359, 'full': 47, 'groups': 56, 'positive': 56}",
+        "offline_rate_pls ordinary_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 52, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 53, 'mbr_errors': 52, 'map_exact': 0, 'mbr_exact': 0}",
+        "offline_rate_pls see_triple: {'rows': 16, 'relative': 15, 'greedy_exact': 0, 'greedy_errors': 49, 'full': 7, 'groups': 8, 'positive': 8, 'map_errors': 49, 'mbr_errors': 48, 'map_exact': 0, 'mbr_exact': 0}",
+        "offline_rate_pls target_all: {'rows': 64, 'relative': 36, 'greedy_exact': 0, 'greedy_errors': 267, 'full': 2, 'groups': 16, 'positive': 8, 'map_errors': 261, 'mbr_errors': 262, 'map_exact': 0, 'mbr_exact': 0}",
+        "prefix_hold_pls base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af candidate 56e133ab03cf69acbff1c8ab73b9848bb216d93f75b553b7853baabeabbdb04b，52+52 steps，1664+1312 presentations，55705+37324 frames，训练表 {'train': {'rows': 128, 'mse': 0.12851411297802556}}；旧回归 {'lex': (13, 157), 'magpie': (1, 169), 'ovos': (0, 376), 'history': (10, 1103)}",
+        "prefix_hold_pls ordinary_nontrain: {'rows': 112, 'relative': 102, 'greedy_exact': 2, 'greedy_errors': 349, 'full': 46, 'groups': 56, 'positive': 56}",
+        "prefix_hold_pls ordinary_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 60, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 61, 'mbr_errors': 61, 'map_exact': 0, 'mbr_exact': 0}",
+        "prefix_hold_pls see_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 55, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 54, 'mbr_errors': 54, 'map_exact': 0, 'mbr_exact': 0}",
+        "prefix_hold_pls target_all: {'rows': 64, 'relative': 30, 'greedy_exact': 0, 'greedy_errors': 232, 'full': 2, 'groups': 16, 'positive': 8, 'map_errors': 227, 'mbr_errors': 226, 'map_exact': 0, 'mbr_exact': 0}",
+        "prefix_delayed_pls base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af candidate 465d894d10868b85025a81b593f8eb9cd843001f4b0bed4e932f47b2d3bcf7ab，52+52 steps，1664+1312 presentations，55705+37324 frames，训练表 {'train': {'rows': 128, 'mse': 0.13098554579642546}}；旧回归 {'lex': (16, 161), 'magpie': (0, 169), 'ovos': (0, 379), 'history': (10, 1083)}",
+        "prefix_delayed_pls ordinary_nontrain: {'rows': 112, 'relative': 103, 'greedy_exact': 2, 'greedy_errors': 347, 'full': 47, 'groups': 56, 'positive': 56}",
+        "prefix_delayed_pls ordinary_triple: {'rows': 16, 'relative': 14, 'greedy_exact': 0, 'greedy_errors': 58, 'full': 6, 'groups': 8, 'positive': 8, 'map_errors': 57, 'mbr_errors': 57, 'map_exact': 0, 'mbr_exact': 0}",
+        "prefix_delayed_pls see_triple: {'rows': 16, 'relative': 15, 'greedy_exact': 0, 'greedy_errors': 62, 'full': 7, 'groups': 8, 'positive': 8, 'map_errors': 60, 'mbr_errors': 60, 'map_exact': 0, 'mbr_exact': 0}",
+        "prefix_delayed_pls target_all: {'rows': 64, 'relative': 31, 'greedy_exact': 1, 'greedy_errors': 245, 'full': 2, 'groups': 16, 'positive': 9, 'map_errors': 239, 'mbr_errors': 240, 'map_exact': 1, 'mbr_exact': 1}",
+        "冻结临时读出在实际完整同一投影上的留出MSE {'offline_rate_pls': {'train': {'rows': 128, 'mse': 0.13432758967352904}, 'held_source': {'rows': 48, 'mse': 0.15942402278952258}, 'held_triple': {'rows': 16, 'mse': 0.10749133775014322}}, 'prefix_hold_pls': {'train': {'rows': 128, 'mse': 0.12851411292950254}, 'held_source': {'rows': 48, 'mse': 0.13270676633505726}, 'held_triple': {'rows': 16, 'mse': 0.10019827859071251}}, 'prefix_delayed_pls': {'train': {'rows': 128, 'mse': 0.13098554583773067}, 'held_source': {'rows': 48, 'mse': 0.14016006260187566}, 'held_triple': {'rows': 16, 'mse': 0.10480330613433994}}}",
+        "累计11探针1144步/18304呈现，4学生416步/11904呈现及1024实际冻结候选前向；90项整合数值测试normal/-O/-OO实际通过。4个学生状态键/40875参数同一，16三重普通原件的后缀改变前缀输出最大差0，128实际前向；无新增部署前瞻。端侧真机/真实远场均未运行。",
+        "CTC基线三重普通64错误、完整0/16，目标251错误、完整1/64；严格因果蒸馏61/0、226/0，四路完整均2/16。额外延迟57/0、240/1；offline-rate 52/0、262/0。均未提高完整序列，观察到的局部收益不可绕过跨源和拒绝门禁。",
+        "固定报告或复现材料SHA e2bef9979736b22c52b60c73d98fcb5d318da92bf2ac56f11cb169e957906253, bf47266e25a3757f052440af6aa9b8f46a8c161c8983ace58aaa5460b6897fbb, ab46c26515dfd918dd3dc6f71679d5481681e9d3ca818b72f2576dc7d4477b7e, 4ea9c126e7e52531f84040dfe271c731618debc14acc75cc26b898ee1cbc244f, 93876503d94ea44be861c52f2288336374b34f766132dfb77e0c3605b9383520, 01f1b508a230b86fcbbcaccb968477d31183b040e1fe078bedba3ffd2ec35a3f, 388b0c309a4edc94aaa2519bfaf33ae1ff93a11ffaa20cdfbb5c33ac1344ab6d, 72c1e511faf5d7f4909fd5456a6b2723a4ea174828db60c33e59b81264d44c78, 1a98f1a1e4c98d8fa844634c6516b0b447dbeec864715e0384211f6abf9a42fd, f626a3f95f4b32d50b0121c836046ff3ee0b6d29446d288104471e53bfe3650a, 825d6bc4b4384b6940ddd1b64a0558cc03aa54f34e24aa7816c9c5960e56b725, 2cb6ee1cd37e350f04ac6d4a425e0e020bd428f03c3c937aeef816f0ef963ebd, 270929f5b44c3848dba33cc40a88d7ef19cd6ecbdd524618b67dcabc02b026bf, e712c8106d62dd262660249ca289cfa8d3498e245be0f3c9d153d933a15a7dcf, ec2138fd507b6797e691a6299bf091c05f8d077c176a0a860617526509c9bec3"
+      ],
+      "next_step": "淘汰本轮三蒸馏候选，避免继续增加绝对隐藏向量匹配；改用任务级因果延迟发射/结束词段监督和独立普通声源的完整发音契约，端侧在可证实延迟范围内积累已到语音；保持部署目标隔离、完整竞争组及真实验收门禁。"
     }
   ]
 }
