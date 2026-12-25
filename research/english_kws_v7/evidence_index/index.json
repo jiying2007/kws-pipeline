@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    394
+    404
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -4605,6 +4605,218 @@
         "连续实际PCM固定片段支持的两侧拒绝：Mero五条近音全部高于最弱正，另一词0、20普通0；Vosen四条近音高于最弱正，另一词0、20普通2。完整端点与gap8均相同，拒绝核心近音尚未突破；不采用历史阈值补救。"
       ],
       "next_step": "下一轮：新普通词同前缀/近音的独立多源语料合同，训练侧拟合开放拒绝与位置证据联合判别，先在未见来源与词族完整流上验证；若前端判别证据不足，优先改表示而非仅改解码。"
+    },
+    {
+      "id": "V395",
+      "versions": [
+        395
+      ],
+      "title": "普通词同span硬负例episode与位置表示真实抽取",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V363基线SHA ffba5b248954de5d57393124400ba276876349c9a2598dd8b3aa1771587880c3；仅原312普通训练与训练词典，原66同源异粗词族、52 Magpie异词族（已有声学骨干曝光100相同文本，不称全新源）、54 OVOS渲染器及粗词族双隔离、256历史普通最小对。每个普通片段构造真实同合同/近音弱合同/无关合同3个文本查询；选择三个候选最大端点原质量的同一span，候选集是研究episode而非生产检索。所有候选用同span，另选固定最可能完整路径条件对齐、位置hidden和声学兼容。不可达保留fail-closed。无需真正目标词训练或声学真值。",
+        "train: 312原件，own valid 312；hard valid 304；far valid 303。",
+        "lex: 66原件，own valid 66；hard valid 66；far valid 66。",
+        "magpie: 52原件，own valid 52；hard valid 52；far valid 52。",
+        "ovos: 54原件，own valid 53；hard valid 54；far valid 53。",
+        "historical: 256原件，own valid 256；hard valid 256；far valid 256。",
+        "共740原件和2220查询槽；私有特征报告SHA 81ac5514c83053610269da8501f5b81d8b9a19600c6cca0b6103a1112978fe86。"
+      ],
+      "next_step": "只在训练词族拟合通用音素/二分类查询评分器；使用乱序控制，避免词频或相同标签虚增。"
+    },
+    {
+      "id": "V396",
+      "versions": [
+        396
+      ],
+      "title": "三折普通词跨模态直接拒绝器真实训练与乱序反例",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "最终312 TRAIN槽、919有效查询和2780弱位置；三粗词族互斥OOF fold及全训练refit；每次直接线性二分类160固定Adam更新，同时匹配位置顺序随机控制，ridge和7种小logistic OOF校准。4×2×160=1280次直接优化更新；权重SHA 44ae249922476ec78880f8b330aca24e08c4025e02cbc007363fcd035547e091，报告SHA ae80b8ce4c96dcf5ab94aca29feb7205f98d6b223b657ad1854c4766a5536603。",
+        "historical base hard top221/256 全AUC0.80194 无效正0；ridge hard top219/256 全AUC0.51888 无效正0；shuffled hard top221/256 全AUC0.58562 无效正0；direct hard top222/256 全AUC0.80228 无效正0；direct_shuffled hard top218/256 全AUC0.80206 无效正0；fusion hard top219/256 全AUC0.51886 无效正0；direct_only hard top220/256 全AUC0.73751 无效正0；raw hard top221/256 全AUC0.81937 无效正0。",
+        "lex base hard top59/66 全AUC0.92608 无效正0；ridge hard top60/66 全AUC0.93526 无效正0；shuffled hard top59/66 全AUC0.93446 无效正0；direct hard top59/66 全AUC0.92677 无效正0；direct_shuffled hard top59/66 全AUC0.92470 无效正0；fusion hard top60/66 全AUC0.93492 无效正0；direct_only hard top47/66 全AUC0.80751 无效正0；raw hard top61/66 全AUC0.91162 无效正0。",
+        "magpie base hard top41/52 全AUC0.75092 无效正0；ridge hard top41/52 全AUC0.64774 无效正0；shuffled hard top41/52 全AUC0.59264 无效正0；direct hard top41/52 全AUC0.75000 无效正0；direct_shuffled hard top41/52 全AUC0.75000 无效正0；fusion hard top41/52 全AUC0.64793 无效正0；direct_only hard top35/52 全AUC0.64294 无效正0；raw hard top42/52 全AUC0.79845 无效正0。",
+        "ovos base hard top30/54 全AUC0.61788 无效正1；ridge hard top32/54 全AUC0.52615 无效正1；shuffled hard top33/54 全AUC0.56319 无效正1；direct hard top30/54 全AUC0.61857 无效正1；direct_shuffled hard top30/54 全AUC0.61686 无效正1；fusion hard top32/54 全AUC0.52598 无效正1；direct_only hard top34/54 全AUC0.58308 无效正1；raw hard top29/54 全AUC0.63452 无效正1。",
+        "真实直接线性与乱序feature控制接近；历史raw AUC0.8194、融合0.5189；OVOS raw0.6345、融合0.5260、direct0.6186。OVOS1无效正造成最弱正尾部不能解释为校准成功。保留训练损失与权重，不晋升。源码SHA 5f9e9f4c9c6c8e22f5696df04a79bcffd7b283aef33f5c3ca335d1eea9703114"
+      ],
+      "next_step": "实际连续流回放校验学到的评分是否能转移，检查不同长度查询共用一个全局anchor是否造成缺失。"
+    },
+    {
+      "id": "V397",
+      "versions": [
+        397
+      ],
+      "title": "冻结普通词拒绝器的真实连续流回归及全局anchor失败",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "两批此前已验证原始PCM流，普通96条12流、双目标意图40条5流，重新实际连续因果前向并回读此前PCM SHA；四查询共同选一原始最大span，各自完全相同候选区间。generic verifier只用冻结V363骨干，无目标训练。",
+        "ordinary Q1 base AUC0.79663 负超最弱正84 无效正3；ridge AUC0.80159 负超最弱正84 无效正3；shuffled AUC0.79960 负超最弱正84 无效正3；direct AUC0.79663 负超最弱正84 无效正3；fusion AUC0.80159 负超最弱正84 无效正3；direct_only AUC0.76389 负超最弱正84 无效正3；raw AUC0.78968 负超最弱正84 无效正3。",
+        "ordinary Q2 base AUC0.96726 负超最弱正22 无效正0；ridge AUC0.96429 负超最弱正26 无效正0；shuffled AUC0.97123 负超最弱正21 无效正0；direct AUC0.96726 负超最弱正22 无效正0；fusion AUC0.96429 负超最弱正26 无效正0；direct_only AUC0.90179 负超最弱正18 无效正0；raw AUC0.94444 负超最弱正12 无效正0。",
+        "ordinary Q3 base AUC0.36706 负超最弱正84 无效正8；ridge AUC0.37599 负超最弱正84 无效正8；shuffled AUC0.37302 负超最弱正84 无效正8；direct AUC0.36706 负超最弱正84 无效正8；fusion AUC0.37599 负超最弱正84 无效正8；direct_only AUC0.38790 负超最弱正84 无效正8；raw AUC0.40575 负超最弱正84 无效正8。",
+        "ordinary Q4 base AUC0.98810 负超最弱正3 无效正0；ridge AUC0.87401 负超最弱正41 无效正0；shuffled AUC0.87996 负超最弱正41 无效正0；direct AUC0.98810 负超最弱正3 无效正0；fusion AUC0.87401 负超最弱正41 无效正0；direct_only AUC0.95437 负超最弱正8 无效正0；raw AUC0.98611 负超最弱正6 无效正0。",
+        "报告SHA 73be6c7d2d7d0313dbda3cc8ccc47bff56213e1dd7999d98e6e07958680e1c4a",
+        "target Q1 base AUC0.98286 负超最弱正3 无效正0；ridge AUC0.60000 负超最弱正35 无效正0；shuffled AUC0.78286 负超最弱正35 无效正0；direct AUC0.98286 负超最弱正3 无效正0；fusion AUC0.60000 负超最弱正35 无效正0；direct_only AUC0.98286 负超最弱正2 无效正0；raw AUC0.98857 负超最弱正2 无效正0。",
+        "target Q2 base AUC0.92000 负超最弱正6 无效正0；ridge AUC0.93143 负超最弱正5 无效正0；shuffled AUC0.93143 负超最弱正5 无效正0；direct AUC0.92000 负超最弱正6 无效正0；fusion AUC0.93143 负超最弱正5 无效正0；direct_only AUC0.92000 负超最弱正4 无效正0；raw AUC0.93143 负超最弱正4 无效正0。",
+        "target Q3 base AUC0.97143 负超最弱正2 无效正0；ridge AUC0.97143 负超最弱正3 无效正0；shuffled AUC0.98286 负超最弱正1 无效正0；direct AUC0.97143 负超最弱正2 无效正0；fusion AUC0.97143 负超最弱正3 无效正0；direct_only AUC0.95429 负超最弱正5 无效正0；raw AUC0.92571 负超最弱正5 无效正0。",
+        "target Q4 base AUC0.93714 负超最弱正6 无效正0；ridge AUC0.93714 负超最弱正6 无效正0；shuffled AUC0.93143 负超最弱正7 无效正0；direct AUC0.93714 负超最弱正6 无效正0；fusion AUC0.93714 负超最弱正6 无效正0；direct_only AUC0.94857 负超最弱正5 无效正0；raw AUC0.92000 负超最弱正6 无效正0。",
+        "报告SHA 3df50093ef61b690cd7cb7b55332fc6bfd0e5eddbccee26480447231bf38b992",
+        "不同长度的普通查询共享同一个全局最大候选导致两个词3/12、8/12不可达，不能当作拒绝器声学失败或附近零误收；改为目标家族内部同span，不跨不同家族强制共享anchor。"
+      ],
+      "next_step": "平行训练因果普通声学模型直接位置判别，而不是仅对冻结分数做校准。"
+    },
+    {
+      "id": "V398",
+      "versions": [
+        398
+      ],
+      "title": "普通声学骨干直接位置判别三臂实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定原312普通TRAIN，V395同span弱对齐冻结；304可用hard与303可用far，位置置信均值或固定温度0.5 soft-min，匹配0.5权重及0.5 margin，链式精确logit梯度有限差分。全部三臂156 actual optimizer steps、3744呈现107220帧各臂，固定seed与基础CTC。",
+        "ctc：train exact 295/312 errors28；lex exact 17/66 errors140；magpie exact 0/52 errors165；ovos exact 0/54 errors366；history exact 7/324 errors1077；SHA 454900367d5d55176f65636e24ed81aa22f1be81506bc6a06fb187e982bf9a25，报告SHA 3ad414e42cdc87e56ac491e2f89c31a56fdd484133a9c0f7c5305f7602314551。",
+        "mean：train exact 293/312 errors38；lex exact 17/66 errors138；magpie exact 0/52 errors166；ovos exact 0/54 errors370；history exact 6/324 errors1083；SHA 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af，报告SHA 81a439e493a1dd68732dbc6a50e9249476eaa0b8eb04bc51137f4a006ac662ec。",
+        "softmin：train exact 291/312 errors43；lex exact 20/66 errors143；magpie exact 1/52 errors159；ovos exact 0/54 errors363；history exact 8/324 errors1096；SHA fc2c1e7348f17970a234bb2d17bddfa612a884989d6be1572acaadd910960bd6，报告SHA c5dc97c08baae46cc8323f9b0b6b7cd99400fa493baa1120ca576038fa6a5115。",
+        "共468步11232样本321660帧，完整序列性能没有一致收益，但继续验证同span直接位置及两词近音。"
+      ],
+      "next_step": "在全部冻结普通研究held重读，禁止只看训练损失。"
+    },
+    {
+      "id": "V399",
+      "versions": [
+        399
+      ],
+      "title": "三训练候选与冻结基准的普通同span全回读",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定V395已保存同一span和参考路径身份，四权重新真实前向，位置对齐只在固定span内重算；所有历史均开发集，未训练目标。",
+        "base historical：mass hard top220/256 AUC0.82408 两侧92/128；mean hard top218/256 AUC0.81486 两侧90/128；softmin hard top217/256 AUC0.77702 两侧91/128；suffixmin hard top179/256 AUC0.75629 两侧63/128。",
+        "base lex：mass hard top61/66 AUC0.91058；mean hard top58/66 AUC0.89807；softmin hard top57/66 AUC0.90220；suffixmin hard top51/66 AUC0.88774。",
+        "base magpie：mass hard top42/52 AUC0.79567；mean hard top41/52 AUC0.76683；softmin hard top39/52 AUC0.71228；suffixmin hard top36/52 AUC0.68214。",
+        "base ovos：mass hard top28/54 AUC0.61874；mean hard top25/54 AUC0.58376；softmin hard top24/54 AUC0.55427；suffixmin hard top29/54 AUC0.56353。",
+        "报告SHA 5b8f10811723aa4556de5724c9c9a8a3751860356b7d26d0aa9a6d65587ad3fc",
+        "ctc historical：mass hard top215/256 AUC0.81259 两侧87/128；mean hard top216/256 AUC0.80469 两侧88/128；softmin hard top205/256 AUC0.77027 两侧79/128；suffixmin hard top177/256 AUC0.75227 两侧56/128。",
+        "ctc lex：mass hard top60/66 AUC0.91208；mean hard top59/66 AUC0.89979；softmin hard top57/66 AUC0.90163；suffixmin hard top54/66 AUC0.88820。",
+        "ctc magpie：mass hard top40/52 AUC0.80251；mean hard top40/52 AUC0.77607；softmin hard top39/52 AUC0.72300；suffixmin hard top36/52 AUC0.69508。",
+        "ctc ovos：mass hard top31/54 AUC0.65629；mean hard top28/54 AUC0.61445；softmin hard top28/54 AUC0.60022；suffixmin hard top28/54 AUC0.59456。",
+        "报告SHA 8d6904d71f606f6e8427c46257a34be72647f82c4305e5508e9ea61d0b38520e",
+        "mean historical：mass hard top216/256 AUC0.82224 两侧88/128；mean hard top216/256 AUC0.81323 两侧88/128；softmin hard top206/256 AUC0.77954 两侧81/128；suffixmin hard top178/256 AUC0.75512 两侧55/128。",
+        "mean lex：mass hard top62/66 AUC0.92298；mean hard top59/66 AUC0.91024；softmin hard top58/66 AUC0.91265；suffixmin hard top57/66 AUC0.89405。",
+        "mean magpie：mass hard top41/52 AUC0.81786；mean hard top40/52 AUC0.78772；softmin hard top39/52 AUC0.73687；suffixmin hard top36/52 AUC0.70618。",
+        "mean ovos：mass hard top30/54 AUC0.66641；mean hard top29/54 AUC0.62474；softmin hard top26/54 AUC0.60365；suffixmin hard top28/54 AUC0.60382。",
+        "报告SHA 62a5e7c63190d7f0c2864b7606db9ebd675675497b66a16a52a1eca682a79d47",
+        "softmin historical：mass hard top213/256 AUC0.80900 两侧85/128；mean hard top214/256 AUC0.80108 两侧86/128；softmin hard top199/256 AUC0.76255 两侧74/128；suffixmin hard top175/256 AUC0.74579 两侧57/128。",
+        "softmin lex：mass hard top61/66 AUC0.91127；mean hard top59/66 AUC0.89681；softmin hard top57/66 AUC0.90106；suffixmin hard top55/66 AUC0.88774。",
+        "softmin magpie：mass hard top40/52 AUC0.80510；mean hard top39/52 AUC0.77755；softmin hard top38/52 AUC0.72263；suffixmin hard top36/52 AUC0.69157。",
+        "softmin ovos：mass hard top31/54 AUC0.66641；mean hard top28/54 AUC0.62457；softmin hard top28/54 AUC0.59782；suffixmin hard top27/54 AUC0.59782。",
+        "报告SHA bc47bf1a85807b33e70e211047b6fcc324cf90f9cceab9c151514c76f850aeb9",
+        "普通held直接判别仍无稳定双隔离增益，不因新的局部目标函数晋升。"
+      ],
+      "next_step": "真实历史双目标连续流按两个独立家族比较同span，不共用长度偏置的全局anchor。"
+    },
+    {
+      "id": "V400",
+      "versions": [
+        400
+      ],
+      "title": "独立双目标家族同span连续实际PCM反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "原40 PCM精确回放，五条8片段连续流。两个目标家族各自独立选最大同span（每个家族目标和近音共享）；另一目标交叉评估。固定gap8，不拟合阈值。",
+        "base Mero：raw AUC0.92571 近/普通/交叉超最弱正5/0/0；mean AUC0.92571 近/普通/交叉超最弱正5/0/0；softmin AUC0.97143 近/普通/交叉超最弱正2/0/0；suffixmin AUC1.00000 近/普通/交叉超最弱正0/0/0；base AUC0.97143 近/普通/交叉超最弱正2/0/0；ridge AUC0.97143 近/普通/交叉超最弱正3/0/0；direct AUC0.97143 近/普通/交叉超最弱正2/0/0；fusion AUC0.97143 近/普通/交叉超最弱正3/0/0；direct_only AUC0.95429 近/普通/交叉超最弱正4/1/0。",
+        "base Vosen：raw AUC0.92000 近/普通/交叉超最弱正4/2/0；mean AUC0.92000 近/普通/交叉超最弱正4/1/0；softmin AUC0.93143 近/普通/交叉超最弱正4/3/0；suffixmin AUC0.88000 近/普通/交叉超最弱正4/5/0；base AUC0.93143 近/普通/交叉超最弱正4/3/0；ridge AUC0.93714 近/普通/交叉超最弱正4/2/0；direct AUC0.93143 近/普通/交叉超最弱正4/3/0；fusion AUC0.93714 近/普通/交叉超最弱正4/2/0；direct_only AUC0.94857 近/普通/交叉超最弱正5/0/0。",
+        "ctc Mero：raw AUC0.93143 近/普通/交叉超最弱正4/0/0；mean AUC0.93143 近/普通/交叉超最弱正4/0/0；softmin AUC0.96571 近/普通/交叉超最弱正2/0/0；suffixmin AUC1.00000 近/普通/交叉超最弱正0/0/0。",
+        "ctc Vosen：raw AUC0.93714 近/普通/交叉超最弱正4/2/0；mean AUC0.92000 近/普通/交叉超最弱正5/2/0；softmin AUC0.86286 近/普通/交叉超最弱正5/9/1；suffixmin AUC0.81143 近/普通/交叉超最弱正5/11/1。",
+        "mean Mero：raw AUC0.93143 近/普通/交叉超最弱正4/0/0；mean AUC0.93143 近/普通/交叉超最弱正4/0/0；softmin AUC0.96571 近/普通/交叉超最弱正2/0/0；suffixmin AUC1.00000 近/普通/交叉超最弱正0/0/0。",
+        "mean Vosen：raw AUC0.95429 近/普通/交叉超最弱正3/1/0；mean AUC0.93714 近/普通/交叉超最弱正4/1/0；softmin AUC0.89714 近/普通/交叉超最弱正4/8/1；suffixmin AUC0.82857 近/普通/交叉超最弱正5/12/1。",
+        "softmin Mero：raw AUC0.92000 近/普通/交叉超最弱正5/0/0；mean AUC0.92571 近/普通/交叉超最弱正5/0/0；softmin AUC0.96571 近/普通/交叉超最弱正2/0/0；suffixmin AUC0.99429 近/普通/交叉超最弱正1/0/0。",
+        "softmin Vosen：raw AUC0.93143 近/普通/交叉超最弱正5/2/0；mean AUC0.91429 近/普通/交叉超最弱正5/3/0；softmin AUC0.87429 近/普通/交叉超最弱正5/9/2；suffixmin AUC0.81714 近/普通/交叉超最弱正5/11/2。",
+        "Mero多个候选suffix最弱位置在小历史面板分离，Vosen明显失败；不能后验为每目标挑阈值。强分离仅提示分开关键音素与整体合同。报告SHA bfc301bc0618e7e44c7b60dc85a69bae044a6021a31e4963cfa54b53f0b9c65d"
+      ],
+      "next_step": "拆解临界音素对比的时间位置与全词兼容，禁止将局部通过视为开放拒绝。"
+    },
+    {
+      "id": "V401",
+      "versions": [
+        401
+      ],
+      "title": "自然合成来源替换重复槽的通用拒绝器匹配实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "新增100原Magpie同文本训练槽和此前V374固定36 OVOS训练原件，原18 OVOS新词族/voice held保留；repeat采用完全匹配Magpie文本/路径的旧312重复槽，OVOS使用近似音素库存匹配。两臂各448 TRAIN槽，三折及全训练refit相同预算。Magpie/OVOS在coverage verifier已曝光，OVOS不称渲染器隔离。无目标训练。",
+        "repeat",
+        "最终448 TRAIN槽、1327有效查询和3711弱位置；三粗词族互斥OOF fold及全训练refit；每次直接线性二分类160固定Adam更新，同时匹配位置顺序随机控制，ridge和7种小logistic OOF校准。4×2×160=1280次直接优化更新；权重SHA 3b8056fb759175cb0faf06ad568a9efbe639cfa95fb920cca42b9a8220e73580，报告SHA 97d4e12122c85131289ccfefbbf1035a1b2d76a360c444dccf41af5e46ccfc50。",
+        "historical base hard top222/256 全AUC0.80281 无效正0；ridge hard top217/256 全AUC0.51644 无效正0；shuffled hard top221/256 全AUC0.53253 无效正0；direct hard top222/256 全AUC0.80323 无效正0；direct_shuffled hard top216/256 全AUC0.80292 无效正0；fusion hard top218/256 全AUC0.51642 无效正0；direct_only hard top224/256 全AUC0.75019 无效正0；raw hard top221/256 全AUC0.81937 无效正0。",
+        "lex base hard top59/66 全AUC0.92757 无效正0；ridge hard top60/66 全AUC0.93859 无效正0；shuffled hard top61/66 全AUC0.93365 无效正0；direct hard top59/66 全AUC0.92792 无效正0；direct_shuffled hard top59/66 全AUC0.92608 无效正0；fusion hard top60/66 全AUC0.93825 无效正0；direct_only hard top50/66 全AUC0.81198 无效正0；raw hard top61/66 全AUC0.91162 无效正0。",
+        "magpie base hard top41/52 全AUC0.75536 无效正0；ridge hard top41/52 全AUC0.65107 无效正0；shuffled hard top42/52 全AUC0.57618 无效正0；direct hard top41/52 全AUC0.75462 无效正0；direct_shuffled hard top41/52 全AUC0.75259 无效正0；fusion hard top41/52 全AUC0.65089 无效正0；direct_only hard top38/52 全AUC0.64497 无效正0；raw hard top42/52 全AUC0.79845 无效正0。",
+        "ovos base hard top10/18 全AUC0.61343 无效正1；ridge hard top12/18 全AUC0.52855 无效正1；shuffled hard top11/18 全AUC0.53472 无效正1；direct hard top10/18 全AUC0.61343 无效正1；direct_shuffled hard top10/18 全AUC0.61651 无效正1；fusion hard top12/18 全AUC0.52701 无效正1；direct_only hard top13/18 全AUC0.70910 无效正1；raw hard top10/18 全AUC0.66898 无效正1。",
+        "coverage",
+        "最终448 TRAIN槽、1327有效查询和3833弱位置；三粗词族互斥OOF fold及全训练refit；每次直接线性二分类160固定Adam更新，同时匹配位置顺序随机控制，ridge和7种小logistic OOF校准。4×2×160=1280次直接优化更新；权重SHA 12661cb73a2f62741cc4157c1a8ed1fddd8b40467c05fe757e4ecbc6d33f9df1，报告SHA 0f6d51f25c089387ea16b71b31094ebf64b88e5b5811e763350b3f1d9454b302。",
+        "historical base hard top221/256 全AUC0.78265 无效正0；ridge hard top217/256 全AUC0.77563 无效正0；shuffled hard top212/256 全AUC0.77563 无效正0；direct hard top218/256 全AUC0.78574 无效正0；direct_shuffled hard top217/256 全AUC0.78284 无效正0；fusion hard top214/256 全AUC0.77795 无效正0；direct_only hard top220/256 全AUC0.77094 无效正0；raw hard top221/256 全AUC0.81937 无效正0。",
+        "lex base hard top60/66 全AUC0.92964 无效正0；ridge hard top61/66 全AUC0.92918 无效正0；shuffled hard top60/66 全AUC0.93607 无效正0；direct hard top60/66 全AUC0.93124 无效正0；direct_shuffled hard top60/66 全AUC0.92929 无效正0；fusion hard top61/66 全AUC0.93182 无效正0；direct_only hard top54/66 全AUC0.83586 无效正0；raw hard top61/66 全AUC0.91162 无效正0。",
+        "magpie base hard top42/52 全AUC0.74834 无效正0；ridge hard top40/52 全AUC0.75980 无效正0；shuffled hard top44/52 全AUC0.75259 无效正0；direct hard top43/52 全AUC0.74871 无效正0；direct_shuffled hard top41/52 全AUC0.74612 无效正0；fusion hard top41/52 全AUC0.76368 无效正0；direct_only hard top42/52 全AUC0.74205 无效正0；raw hard top42/52 全AUC0.79845 无效正0。",
+        "ovos base hard top11/18 全AUC0.64275 无效正1；ridge hard top10/18 全AUC0.65046 无效正1；shuffled hard top11/18 全AUC0.64429 无效正1；direct hard top11/18 全AUC0.66127 无效正1；direct_shuffled hard top11/18 全AUC0.64275 无效正1；fusion hard top11/18 全AUC0.67670 无效正1；direct_only hard top14/18 全AUC0.82793 无效正1；raw hard top10/18 全AUC0.66898 无效正1。",
+        "OVOS18 direct-only AUC repeat 0.7091→coverage 0.8279；历史融合0.5164→0.7780仍低于raw0.8194；OVOS18均无完全分离。真实来源曝光有价值但新头仍未通过，保留所有权重及训练计划。"
+      ],
+      "next_step": "在真实连续流中先确定关键辅音是否实际可分，而不再追加普通无关识别目标。"
+    },
+    {
+      "id": "V402",
+      "versions": [
+        402
+      ],
+      "title": "真实连续流共享时间临界音素身份证据",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定两家族受保护相同长度完整序列，只在一个临界native phone不同。同一候选span，两个合同位置占用分布平均得同一时间权重，计算focal log odds。真实40拼接流20历史目标意图对应5组每词；教师缓存为原独立已缓存短句，不是新连续推理。",
+        "base：Mero 正/近4/5各5，两侧4/5，非焦点位置均差0.00724；Vosen 正/近5/4各5，两侧4/5，非焦点位置均差0.01684。",
+        "ctc：Mero 正/近5/5各5，两侧5/5，非焦点位置均差-0.00728；Vosen 正/近5/5各5，两侧5/5，非焦点位置均差0.01830。",
+        "mean：Mero 正/近5/5各5，两侧5/5，非焦点位置均差-0.00179；Vosen 正/近5/5各5，两侧5/5，非焦点位置均差0.03145。",
+        "softmin：Mero 正/近5/5各5，两侧5/5，非焦点位置均差-0.00080；Vosen 正/近5/5各5，两侧5/5，非焦点位置均差0.03920。",
+        "已有teacher同时间局部两词各5/5双侧；冻结基准实际连续两词各4/5，三次普通续训均5/5，纯CTC控制相同，不能归因于辅助目标。报告SHA 25bf7f1ad22d56d5e2599c755cc86e99f9a3c0a6e0be74540cb360f2f13c2ffc；teacher SHA 518919d9bde1416ee326121b29dbe0f5062c1693aa01271c76c1a9e713d403ef"
+      ],
+      "next_step": "将固定focal log-odds正号作为可证伪的近音相对证据，与独立全词原质量共同检查开放拒绝。"
+    },
+    {
+      "id": "V403",
+      "versions": [
+        403
+      ],
+      "title": "固定临界音素符号与完整质量联合拒绝历史定量反例",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "历史40原始PCM同一候选span，固定焦点log odds>0（相对支持，不调整阈值），完整原质量与该符号分别保留。最弱正原质量只作oracle分离诊断，不是正式阈值；若有正被符号拒绝则明确不可完成全保留。",
+        "base：Mero 正存活4/5，近音允许0/5，其余全部负符号允许22/35，联合oracle超最弱正None，其中普通None；Vosen 正存活5/5，近音允许1/5，其余全部负符号允许18/35，联合oracle超最弱正2，其中普通1。",
+        "ctc：Mero 正存活5/5，近音允许0/5，其余全部负符号允许25/35，联合oracle超最弱正0，其中普通0；Vosen 正存活5/5，近音允许0/5，其余全部负符号允许10/35，联合oracle超最弱正1，其中普通1。",
+        "mean：Mero 正存活5/5，近音允许0/5，其余全部负符号允许23/35，联合oracle超最弱正0，其中普通0；Vosen 正存活5/5，近音允许0/5，其余全部负符号允许12/35，联合oracle超最弱正0，其中普通0。",
+        "softmin：Mero 正存活5/5，近音允许0/5，其余全部负符号允许24/35，联合oracle超最弱正0，其中普通0；Vosen 正存活5/5，近音允许0/5，其余全部负符号允许14/35，联合oracle超最弱正1，其中普通1。",
+        "mean臂历史两词均5/5正存活且35负均未超最弱正；CTC Vosen仍1个普通反例、softmin同样1，基线Mero仅4/5。历史小面板不能认证模型，须扩大原件及连续自然声源。报告SHA 74c392bed1e0232921a2572081a05048f47a3ec9c5d7ab5f429cd813af979a9d"
+      ],
+      "next_step": "使用96普通原始连续流扩大负例，不改变历史候选分数/阈值，确认是否仍存在负例越过历史oracle。"
+    },
+    {
+      "id": "V404",
+      "versions": [
+        404
+      ],
+      "title": "96普通真实连续原件对联合拒绝oracle的扩围验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "96条其他真实普通原件12流，Causal骨干逐原PCM SHA复核连续回放；候选家族独立，固定gap8同span，focal符号与历史最弱原质量只用于反事实oracle，不拟合正式阈值。CTC成熟度控制在看到结果前预登记；mean为看到历史结果后的额外暴露诊断。",
+        "ctc Mero 96负，有效96，focal符号通过62，raw超历史oracle1，联合超历史oracle0；Vosen 96负，有效96，focal符号通过51，raw超历史oracle8，联合超历史oracle4。报告SHA af8bae5e381bfe0b84748e8b66462def15bb6e0f4539d5302e2c5820e50e8471",
+        "mean Mero 96负，有效96，focal符号通过63，raw超历史oracle0，联合超历史oracle0；Vosen 96负，有效96，focal符号通过42，raw超历史oracle5，联合超历史oracle2。报告SHA 661cec6709acd54f378bb7e685e9024f58fe00ae54e2347bba31f4dcfa95c4c7",
+        "仅原片段完全支持的候选，非跨边界事件检出或连续时间FAR；历史oracle绝不写为正式阈值，未准入目标训练，未晋升。30项NumPy自动测试正常/-O/-OO。"
+      ],
+      "next_step": "若任何负例越界，不得晋升；即使历史无越界仍需新声源、完整发音独立准入与锁定CAL/LOCKED，训练和测试各自独立。下一步先泛化联合局部证据和开放拒绝，再独立训练两个目标。"
     }
   ]
 }
