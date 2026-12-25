@@ -383,3 +383,23 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainabi
 `temporal_relation.py` 包含规范化后验对称自Gram损失及logit梯度、去重完整CTC候选均匀先验混合梯度、标签路径条件教师占用分布。非blank通道置换不改变关系几何：实际1,123条冻结后验反事实有1,100条greedy序列改变而最大关系损失约1.2e-31，不得作为独立身份监督；严格上/下三角等价。相对时序蒸馏启发参见 [Interspeech 2026 Zhang等](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.html)，本研究只检验后验几何离线正则，并未复现隐藏表示、因果教师或连续事件指标。新增数学梯度及条件占用枚举测试继续从原NumPy测试入口自动运行。
 
 312条多源普通训练、66同源异粗词族、100异源相同文本、106双隔离及324已有历史held。公平比较同一104步预热+四臂各780步，另外780步硬CTC成熟度控制；全部4004步、95654样本呈现。普通临界辅音双侧判别明显增加，仍然无法跨来源完整识别。单独保留各臂、梯度校准、弱标签覆盖、失败日志及完整beam结果（目标/近音和48三渲染器），不晋升或削弱验收。
+
+### V358–V364：位置对比、来源干预与真实渲染器曝光
+
+`position_contrast.py` 实现完整CTC路径条件位置占用（保留重复音素状态）、跨源隐藏位置对比及同音素跨文本控制、训练侧配对来源方向投影。NumPy因果Conv/GRU训练器支持明确的隐藏梯度；以前向、导数、重复位置枚举和投影等价数值测试复用既有CI入口。局部音素对齐启发来自 [MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)，此处不是论文的完整复现或独立发音真值。
+
+不同渲染器138对同文本完整共享路径，教师两侧路径一致3/138而冻结学生134/138（训练侧）；等额配对对比、自对齐和异文本同音素参照均未解除来源泛化失败。冻结隐藏均值的源线性probe 60/60；训练侧配对来源方向投影可降低到约随机水平，但双隔离错误不改善，保留20组投影权重和失败证据。另用真正100条新Magpie同文本曝光替换完全匹配旧源重复槽，52个新词族错误197→159、完整0→2，OVOS仍0/54；历史三渲染器全词beam仍0/48。合计3232真实更新，76288呈现。新源覆盖是有证据的研究基线，不是产品晋升。完整档案保存实际权重、源隔离方案、关键统计与复现命令；公共索引只保留聚合结果。
+
+### V365–V371：物理原件来源覆盖及弱发音合同复核
+
+恢复515条历史合成原件，56,398个真实10ms FBank帧；49对Pink/VTL新词组，原始标签与完整native映射弱合同不改，另260词汇广度槽，残余原held分离。原412训练基线下六臂各480步，实际2880优化更新、66384样本呈现。新物理源显著降低若干错误数（混合配对36行 held 178→114，广度Pink held 859→526）但没有完整物理词识别；三独立渲染器全词beam仍0/48，所有正式模型不晋升。VTL原基线已有4条，不称完全未知来源。
+
+`publisher_phone_contract.py` 对原发表音标显式归一化常规字符、rhotic拆分，校验受保护临界音计数、可达性；不把字典或音标当声学真值。443条原发表音标均可映射，329属于原路径，114不属于；训练对照只改49条相同Pink的弱路径，评价仍使用原合同。尤其分开报告Mero及Vosen正/近音意图的exact phonetic reading：前轮4/20是1、2、1、0，当前publisher的3条全部为近音正确读出。**非检测、非拒绝率。**
+
+新候选原Maya-1语音元数据： [KaleComputer原始数据](https://huggingface.co/datasets/KaleComputer/kale-tts-1-data/viewer) 与 [发布者训练说明](https://huggingface.co/KaleComputer/kale-tts-1-tiny#training-data)。十配置各20行本地文本匹配0，默认时长过滤503；只是有界无音频预筛，不认定全量无重合。参考 [Synth4Kws](https://arxiv.org/abs/2407.16840) 和 [Articulatory Synthesis for Data Augmentation in Phoneme Recognition](https://www.isca-archive.org/interspeech_2022/krug22_interspeech.html)；总体来源/词组多样性和物理发音真实性均重要，不把其研究指标准确性移植到本项目。保留完整失败证据。
+
+### V372–V378：完整因子化发音图与自然神经合成覆盖
+
+`factorized_ctc.py` 将固定矩形音素映射、完整备选词典参考变成确定性前缀DFA；通过每节点唯一接受后缀数赋均匀全路径先验，避免组合展开、重叠重复计数及截断。稀疏CTC前后向和梯度、重复音/blank、不同长度前缀、非法相关选项、图membership与最小编辑距离均有构造测试。原412条真实后验对照原显式混合梯度，23条恢复长短语与独立完整枚举验证；最多3,072路径无需展开，实际算术收益不等同声学改良或设备性能。研究背景：[Graph Connectionist Temporal Classification for Phoneme Recognition](https://arxiv.org/abs/2509.05399)。
+
+实际36条新OVOS覆盖与5条严格排除旧held粗词族的Kokoro长短语，四臂各456更新。完整图最大23长词候选总7584，恢复7个旧上限排除的held；来源曝光降低OVOS同渲染器新文本/voice错误106→76，长短语完整图相较旧压缩beam错误252→251，但12条完整0。历史三渲染器beam0/48，目标正意图与近音读音分开报告不当作触发。未训练目标、未晋升、无真机验收。保存算法、全部实际权重和关键负面结果；公开索引聚合而非原始数据。

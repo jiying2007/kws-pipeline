@@ -1,5 +1,8 @@
 import itertools, unittest
 import numpy as np
+from factorized_ctc import FactorCTC,factor_slots
+from publisher_phone_contract import publisher_path
+from position_contrast import position_weights,contrast,cross_text_map,paired_source_projection
 from temporal_relation import posterior_relation,marginal_ctc,conditional_ctc_posterior
 from numpy_pcm_fbank import mel80,stack_frames,duplicate_pair_means,causal_residual
 from numpy_native_trainability import ctc_loss_gradient,logsoftmax,greedy,NativeNumpy,pack_trimmed_clock
@@ -81,6 +84,85 @@ class TestNative(unittest.TestCase):
         np.testing.assert_allclose(q,truth/mass,atol=1e-12)
         np.testing.assert_allclose(q.sum(1),1,atol=1e-13)
         np.testing.assert_array_equal(q[:,3],0)
+    def test_position_occupancy(self):
+        p=logsoftmax(np.random.default_rng(2).normal(size=(5,3)));y=[1,1]
+        w=position_weights(p,y);m=np.zeros_like(w)
+        for seq in itertools.product(range(3),repeat=5):
+            run=[];pos=[]
+            for i,k in enumerate(seq):
+                if k and (i==0 or k!=seq[i-1]):run.append(k)
+                if k:pos.append((i,len(run)-1))
+            if run!=y:continue
+            z=np.exp(sum(p[i,k] for i,k in enumerate(seq)))
+            for i,j in pos:m[i,j]+=z
+        np.testing.assert_allclose(w,m/m.sum(0),atol=1e-12)
+    def test_cross_source_contrast_gradient(self):
+        r=np.random.default_rng(2);a=r.normal(size=(6,3));b=r.normal(size=(6,3));y=np.array([1,2,1,2,3,3]);t=np.array([0,0,1,1,2,3])
+        pos,ok=cross_text_map(y,t)
+        self.assertTrue(ok.all());self.assertTrue(np.all(t!=t[pos]))
+        loss,ga,gb=contrast(a,b,y,pos,ok)
+        for which,g in [(0,ga),(1,gb)]:
+            for idx in np.ndindex(a.shape):
+                x=a.copy();z=b.copy();q=x if which==0 else z
+                q[idx]+=1e-5;v=contrast(x,z,y,pos,ok)[0]
+                q[idx]-=2e-5;u=contrast(x,z,y,pos,ok)[0]
+                self.assertAlmostEqual(g[idx],(v-u)/2e-5,places=6)
+    def test_hidden_gradient(self):
+        rng=np.random.default_rng(11);H=2;D=2;C=3
+        shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
+        m=NativeNumpy({k:rng.normal(0,.2,s) for k,s in shapes.items()})
+        x=rng.normal(size=(2,4,D));lp,cache=m.forward(x);hgrad=rng.normal(size=(2,4,H))
+        g=m.backward(np.zeros_like(lp),cache,hgrad)
+        def loss():return (m.forward(x)[1][3][:,1:]*hgrad).sum()
+        for k,v in m.p.items():
+            for idx in np.ndindex(v.shape):
+                old=v[idx];v[idx]=old+1e-5;a=loss();v[idx]=old-1e-5;b=loss();v[idx]=old
+                self.assertAlmostEqual(g[k][idx],(a-b)/2e-5,places=6)
+    def test_source_projection(self):
+        d=np.array([[2.,1.,0.],[2.,-1.,0.],[2.,0.,0.]])
+        P=paired_source_projection(d,1)
+        np.testing.assert_allclose(P@P,P,atol=1e-12)
+        np.testing.assert_allclose(P@d.mean(0),0,atol=1e-12)
+        Q=paired_source_projection(d,2)
+        np.testing.assert_allclose(Q@d.T,0,atol=1e-12)
+        rng=np.random.default_rng(17);h=rng.normal(size=(5,3));w=rng.normal(size=(4,3))
+        np.testing.assert_allclose((h@P)@w.T,h@(w@P).T,atol=1e-12)
+        with self.assertRaises(ValueError):paired_source_projection(np.zeros((4,3)),1)
+    def test_publisher_contract(self):
+        u={k:i+1 for i,k in enumerate(('ɹ','m','v','b','s','z','ə','ɡ','d͡ʒ','t͡ʃ'))}
+        y=[u[k] for k in ('ə','ɹ','ɡ','d͡ʒ','t͡ʃ','v')]
+        self.assertEqual(publisher_path(['ɚ','g','ʤ','ʧ','v'],u,[y],6),y)
+        with self.assertRaises(ValueError):publisher_path(['ɚ','g','ʤ','ʧ','b'],u,[y],6)
+        with self.assertRaises(ValueError):publisher_path(['?'],u,[y],6)
+        with self.assertRaises(ValueError):publisher_path(['m','m'],u,[[u['m'],u['m']]],2)
+    def test_factorized_ctc_exact_union(self):
+        r=[[[1,2],[1,3]],[[2],[1,3]],[[2]],[[1,2],[1,2],[3]]]
+        g=FactorCTC(r,4);paths=sorted({p for a in r for p in itertools.product(*a)})
+        self.assertEqual(g.path_count,len(paths))
+        self.assertEqual(g.max_min_ticks,max(len(y)+sum(a==b for a,b in zip(y,y[1:])) for y in paths))
+        x=np.random.default_rng(2).normal(size=(6,4));p=logsoftmax(x)
+        a,da=g.loss_gradient(p,1);b,db=marginal_ctc(p,paths,1)
+        self.assertAlmostEqual(a,b,places=12);np.testing.assert_allclose(da,db,atol=1e-12)
+        for idx in np.ndindex(x.shape):
+            v=x.copy();w=x.copy();v[idx]+=1e-5;w[idx]-=1e-5
+            self.assertAlmostEqual(da[idx],(g.loss_gradient(logsoftmax(v),1)[0]-g.loss_gradient(logsoftmax(w),1)[0])/2e-5,places=7)
+        for y in paths:self.assertTrue(g.exact(y));self.assertEqual(g.min_edit(y),0)
+        with self.assertRaises(ValueError):g.loss_gradient(p[:2])
+        with self.assertRaises(ValueError):g.loss_gradient(p+1)
+        # Check min-edit lattice readout against explicit union for a nonmember.
+        def edit(a,b):
+            x=list(range(len(b)+1))
+            for k in a:
+                y=[x[0]+1]
+                for j,v in enumerate(b):y.append(min(x[j+1]+1,y[-1]+1,x[j]+(k!=v)))
+                x=y
+            return x[-1]
+        pred=[3,3,2,1]
+        self.assertEqual(g.min_edit(pred),min(edit(pred,y) for y in paths))
+    def test_factorized_rectangular_contract(self):
+        u={'a':1,'b':2,'c':3};m={'X':[['a','b'],['a','c']], 'Y':[['b']]}
+        r=factor_slots([['X','Y'],['Y']],m,u);self.assertEqual(FactorCTC(r,4).path_count,3)
+        with self.assertRaises(ValueError):factor_slots([['X']],{'X':[['a','a'],['b','b']]},u)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
