@@ -1,4 +1,6 @@
 import itertools, unittest
+from query_distance import dtw_distance,rank_auc
+from discriminative_ctc import contrastive_ctc,contract_log_mass_per_tick,position_log_compatibility
 import numpy as np
 from factorized_ctc import FactorCTC,factor_slots
 from publisher_phone_contract import publisher_path
@@ -163,6 +165,46 @@ class TestNative(unittest.TestCase):
         u={'a':1,'b':2,'c':3};m={'X':[['a','b'],['a','c']], 'Y':[['b']]}
         r=factor_slots([['X','Y'],['Y']],m,u);self.assertEqual(FactorCTC(r,4).path_count,3)
         with self.assertRaises(ValueError):factor_slots([['X']],{'X':[['a','a'],['b','b']]},u)
+    def test_query_dtw_exact(self):
+        rng=np.random.default_rng(22)
+        for n,m in ((2,3),(5,4),(1,1),(1,5)):
+            a=rng.normal(size=(n,3));b=rng.normal(size=(m,3))
+            c=np.clip(1-(a/np.linalg.norm(a,axis=1)[:,None])@(b/np.linalg.norm(b,axis=1)[:,None]).T,0,2)
+            d=np.full((n+1,m+1),np.inf);d[0,0]=0
+            for i in range(1,n+1):
+                for j in range(1,m+1):d[i,j]=c[i-1,j-1]+min(d[i-1,j],d[i,j-1],d[i-1,j-1])
+            self.assertAlmostEqual(dtw_distance(a,b),d[-1,-1]/(n+m),places=13)
+            self.assertAlmostEqual(dtw_distance(a,b),dtw_distance(b,a),places=13)
+        self.assertAlmostEqual(dtw_distance(np.eye(3),np.eye(3)),0.)
+        with self.assertRaises(ValueError):dtw_distance(np.ones((2,2)),np.ones((2,3)))
+    def test_query_auc_ties(self):
+        self.assertEqual(rank_auc([1,2],[1,3]),.375)
+        with self.assertRaises(ValueError):rank_auc([], [1])
+    def test_discriminative_ctc_gradient(self):
+        x=np.random.default_rng(64).normal(size=(6,4))
+        a,b=[[1,1],[2,1]],[[1,2],[3,1]]
+        p=logsoftmax(x);loss,d=contrastive_ctc(p,a,b)
+        for idx in np.ndindex(x.shape):
+            u=x.copy();v=x.copy();u[idx]+=1e-5;v[idx]-=1e-5
+            self.assertAlmostEqual(d[idx],(contrastive_ctc(logsoftmax(u),a,b)[0]-contrastive_ctc(logsoftmax(v),a,b)[0])/2e-5,places=7)
+        self.assertAlmostEqual(contrastive_ctc(p,a,b,weight=0)[0],marginal_ctc(p,a)[0])
+        with self.assertRaises(ValueError):contrastive_ctc(p,a,a)
+    def test_contract_log_mass_exact(self):
+        p=logsoftmax(np.random.default_rng(56).normal(size=(6,4)))
+        y=[[1,1],[2,3],[1,2,3]]
+        self.assertAlmostEqual(contract_log_mass_per_tick(p,y),-marginal_ctc(p,y,reference_length=1)[0]/len(p),places=12)
+        q=p[:2];a=contract_log_mass_per_tick(q,[[1],[1,1]])
+        self.assertAlmostEqual(a,contract_log_mass_per_tick(q,[[1]])-np.log(2)/2,places=12)
+        self.assertEqual(contract_log_mass_per_tick(q,[[1,1]]),-np.inf)
+        with self.assertRaises(ValueError):contract_log_mass_per_tick(p+1,y)
+    def test_position_log_compatibility(self):
+        p=logsoftmax(np.random.default_rng(6).normal(size=(6,4)))
+        y=[1,1,2]
+        v=position_log_compatibility(p,y)
+        self.assertEqual(v.shape,(3,))
+        np.testing.assert_allclose(v,(position_weights(p,y)*p[:,y]).sum(0))
+        self.assertTrue(np.all(v<=0))
+        with self.assertRaises(ValueError):position_log_compatibility(p+1,y)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}

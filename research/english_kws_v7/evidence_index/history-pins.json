@@ -351,6 +351,15 @@
         371
       ],
       "prefix_sha256": "c5b603e0db8e869e85112a7c28b19a8f1584e4577651d66d7295b2a67fd1cb82"
+    },
+    {
+      "source_commit": "7e809e83ddc2830f4b21827ba6f5bb5b79630c3c",
+      "record_count": 281,
+      "version_span": [
+        8,
+        378
+      ],
+      "prefix_sha256": "7bb6580fdf62ac9c0e574cf88793d503ceeee40ce9ee87bb656b7003c64389cf"
     }
   ]
 }
