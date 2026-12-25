@@ -374,3 +374,40 @@ class TestObserverAgreement(unittest.TestCase):
         with self.assertRaises(ValueError):matched_quartets(a,b[:-1])
         b[2]['group']=['other']
         with self.assertRaises(ValueError):matched_quartets(a,b)
+
+class TestAcousticCues(unittest.TestCase):
+    def test_physical_controls(self):
+        from acoustic_cues import lpc_formants,voice_cues,center_frames
+        rng=np.random.default_rng(19);sr=12000;n=24000
+        # Known synthetic resonators driven by noise, no human source.
+        z=[]
+        for f,b in [(480,70),(1850,100),(2900,150)]:
+            p=np.exp(-np.pi*b/sr+2j*np.pi*f/sr);z.extend([p,p.conjugate()])
+        c=np.poly(z).real;x=rng.normal(size=n);y=np.zeros(n)
+        for i in range(len(c),n):y[i]=x[i]-c[1:]@y[i-len(c)+1:i][::-1]
+        roots=lpc_formants(y[12000:],sr,12)
+        for f in (480,1850,2900):self.assertTrue(any(abs(v-f)<130 for v,b in roots))
+        t=np.arange(600)/sr;p=np.sin(2*np.pi*180*t);q=rng.normal(size=len(t))
+        self.assertGreater(voice_cues(p,sr)['periodicity'],voice_cues(q,sr)['periodicity'])
+        self.assertGreater(voice_cues(p,sr)['low'],voice_cues(q,sr)['low'])
+        self.assertEqual(len(center_frames(y,sr,100,120)),0)
+        self.assertEqual(len(center_frames(y,sr,100,700)),3)
+
+    def test_sibilant_landmark(self):
+        from acoustic_cues import sibilant_region
+        sr=24000;t=np.arange(sr)/sr
+        a=.1*np.sin(2*np.pi*190*t)
+        rng=np.random.default_rng(90);a[9000:11400]+=rng.normal(0,.25,2400)
+        start,end=sibilant_region(a,sr,6000,15000)
+        self.assertTrue(8500<start<9800 and 10500<end<12000)
+        self.assertIsNone(sibilant_region(np.zeros(sr),sr,6000,15000))
+
+class TestDurationLatent(unittest.TestCase):
+    def test_extension_preserves_outer_tokens(self):
+        from duration_latent import extend_token_noise
+        x=np.arange(24,dtype=np.float32).reshape(1,2,12)
+        y=extend_token_noise(x,[3,2,5],1,6,np.full((1,2,4),-1,np.float32))
+        np.testing.assert_array_equal(y[...,:3],x[...,:3])
+        np.testing.assert_array_equal(y[...,9:14],x[...,5:10])
+        np.testing.assert_array_equal(y[...,4:8],-1)
+        with self.assertRaises(ValueError):extend_token_noise(x,[3,2,5],1,1,np.empty((1,2,0)))
