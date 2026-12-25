@@ -2,6 +2,7 @@ import itertools, unittest
 from query_distance import dtw_distance,rank_auc
 from endpoint_contract import EndpointBank,GapEndpointBank
 from numpy_stream_frontend import PCM40Stream,NativeNumpyStream
+from ordinary_verifier import fit_ridge_phone,phone_compatibility,fit_balanced_logistic,logistic_score,query_vector,fit_direct_linear,direct_score,query_position_features,fixed_position_score,position_margin_loss
 from discriminative_ctc import contrastive_ctc,contract_log_mass_per_tick,position_log_compatibility
 import numpy as np
 from factorized_ctc import FactorCTC,factor_slots
@@ -265,6 +266,41 @@ class TestNative(unittest.TestCase):
         m=NativeNumpy({k:rng.normal(0,.2,s) for k,s in shapes.items()});x=rng.normal(size=(25,D))
         st=NativeNumpyStream(m);parts=[st.push(x[:1]),st.push(x[1:4]),st.push(x[4:4]),st.push(x[4:])]
         np.testing.assert_allclose(np.concatenate(parts),m.forward(x[None])[0][0],atol=1e-12,rtol=0)
+    def test_phone_verifier_ridge(self):
+        x=np.array([[1.,0],[.9,.1],[-1.,0],[-.9,-.1]]);y=np.array([1,1,2,2])
+        r=fit_ridge_phone(x,y,4)
+        a,seen=phone_compatibility(x,y,r);self.assertTrue(np.all(a>0));self.assertTrue(seen.all())
+        a,seen=phone_compatibility(x,np.array([2,2,1,3]),r)
+        self.assertTrue(np.all(a[:3]<0));self.assertFalse(seen[-1]);self.assertEqual(a[-1],0)
+    def test_balanced_verifier_fit(self):
+        x=np.array([[-3.,0],[-2.,1],[-1.,2],[1.,3],[2.,4],[3.,5]])
+        y=np.array([0,0,0,1,1,1]);m=fit_balanced_logistic(x,y)
+        self.assertTrue(np.all(np.diff(m[-1])<=1e-12))
+        z=logistic_score(x,m);self.assertGreater(z[3:].min(),z[:3].max())
+        with self.assertRaises(ValueError):fit_balanced_logistic(x,np.zeros(6))
+    def test_direct_phone_query_fit(self):
+        x=np.array([[1.,0],[-1.,0]])
+        a=query_vector(x,[1,2],np.zeros(2),np.ones(2),3)
+        b=query_vector(x,[2,1],np.zeros(2),np.ones(2),3)
+        np.testing.assert_allclose(b,query_vector(x,[1,2],np.zeros(2),np.ones(2),3,shuffle=[1,0]))
+        z=np.array([a,b,a,b]);w,c=fit_direct_linear(z,[1,0,1,0],steps=80)
+        s=direct_score(z,w);self.assertGreater(s[0],s[1]);self.assertLess(c[-1],c[0])
+    def test_fixed_span_verifier_features(self):
+        p=logsoftmax(np.random.default_rng(25).normal(size=(5,4)))
+        h=np.arange(15,dtype=float).reshape(5,3)
+        a=query_position_features(p,h,[[1,1],[2,3]],-5.)
+        self.assertEqual(a['vec'].shape,(2,3));self.assertEqual(len(a['stat']),8)
+        self.assertAlmostEqual(a['stat'][0],-2.5)
+        self.assertIsNone(query_position_features(p[:1],h[:1],[[1,1]],-np.inf))
+    def test_position_margin_gradient(self):
+        x=np.random.default_rng(81).normal(size=(5,4));p=logsoftmax(x)
+        a=[1,1];b=[2,3];w=position_weights(p,a);v=position_weights(p,b)
+        for tau in (None,.5):
+            loss,d=position_margin_loss(p,(a,w),(b,v),tau)
+            for idx in np.ndindex(x.shape):
+                q=x.copy();r=x.copy();q[idx]+=1e-5;r[idx]-=1e-5
+                z=(position_margin_loss(logsoftmax(q),(a,w),(b,v),tau)[0]-position_margin_loss(logsoftmax(r),(a,w),(b,v),tau)[0])/2e-5
+                self.assertAlmostEqual(d[idx],z,places=7)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
