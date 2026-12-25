@@ -452,4 +452,6 @@ from test_query_match_head import TestQueryMatchHead
 
 from test_monotone_c11 import TestMonotoneC11
 
+from test_exact_window_search import TestExactWindowSearch
+
 if __name__=='__main__':unittest.main()

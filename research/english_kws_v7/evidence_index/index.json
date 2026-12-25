@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    617
+    634
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -8104,6 +8104,191 @@
         "固定报告或复现材料SHA 1e6257312a10801fe80ee52cc52fb8002b31490ba4aeb2baa700005539ba4ad9, a6ce8bde80c0d9464af99dd3679e5fbf2b88885cad35c4c862b45100d976f2ad, a46a4fbd9f6189b10e73b7d02ad809bef66c76c694bc0dd63361ee6188653277, e2e0f71a1dff48ada9c70c5dc51d16f168f443ca24c105edc649bffc42773131, f41e33640275a79f7b1ce5ff465cc6145e7022d77dc354e296ec1eb47d86557f, 2ebcb18d52770ea10be877c23f0d23eb7268ee43da653720b908ef60a8944b8f, 57cdbdc1f816f531dbb4d5d583d09952a11206e62637811be2697b23636991d9"
       ],
       "next_step": "推进新代际的多窗真实流式边界与绝对拒绝学习：让真正完整的短语在已知声学终点后触发，以真前缀/短尾/竞争尾词以及同源普通连续串接实测同物理时钟的拒绝，并以因果区间多候选搜索和明确的边界/持续确认对照避免提前触发；以第三批结果为研究候选，固定阈值在新独立词族/声线验证召回与拒绝（额外显式训练侧校准与负例不可泄漏）。同时将新C11头与实际已验证因果backbone集成，量化host/ARM资源；任何目标训练或正式双模型晋升仍需独立发音准入，不以普通小样本或合成假阳性冒充自然FAR。"
+    },
+    {
+      "id": "V618-V619",
+      "versions": [
+        618,
+        619
+      ],
+      "title": "独立普通词族与真正多起点检测预登记",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "前序PR #970 的793bc35e68527e4033e670d8ae53b118ddef5c69 CI 51790705244 15/15成功，正常快进3178c41ad83732463925be58b94e120b32aaf2bb。main e035b12f3e309bc0850dce1120fb90140aef19e8未动。",
+        "8个新普通词族×四实际角色×两源×两声线=128原件，保留实际合成token、原件SHA及不同Piper held声线，固定Kale held声线。不进入训练。",
+        "两状态局部1,2,2：旧起点raw logmass5.693147大于新4，但按路径数及年龄归一后1.666667低于2。合并raw质量后再归一不等价。固定全部合法窗口W75、原零logit阈值和真实PCM观察clock。",
+        "固定报告或复现材料SHA 609cb2782ec2b5ba64f6bde311a9d64e226cc866bca5df077347b4a5d7069258, 6e64bb177a0b8b23d01661e37583367d3548b8b315a3ea07db4c238690d6fee5, 9816fb9e78f64fc616486b49f3735abe585ec9685509019339abb70e9320715d, 2cfff661657c317edecf1bed0fabf943be79abb6b20d98b26891e22326fa2677, 42d12c586815b079dcfc71a80f8abc073f6d5f96b21f811193692c18d6344d6e, 8fbcacc610e25b3ba793e58207d359d692132c7045721c66df887c0904fb88cf"
+      ],
+      "next_step": "显式年龄环精确对应独立窗口，不能把扫描约简冒充等价。"
+    },
+    {
+      "id": "V620",
+      "versions": [
+        620
+      ],
+      "title": "C11多起点年龄环、因果编码器与PCM前端组件",
+      "scope": "HOST_ENGINEERING",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "全部年龄lane保留各自logcount与窗口长度，local一次计算；caller-owned state、不合并raw质量；固定切片独立参考、反例、1状态、max-age和非法输入测试。",
+        "从真PCM16 25ms/10ms帧、512 FFT、80mel/两bin均值、40ms stack、无flush，固定160维归一，真实48隐层causal Conv1d(kernel3)+PyTorch GRU reset/update/new；完整C11适配器从PCM流接入query头与年龄环，回调输出每年龄分数，事件层外置。GCC -O2编译通过；编译器栈使用估计frame8912 byte、push96 byte、tick1072 byte、encoder1664 byte，非实机高水位。",
+        "固定报告或复现材料SHA 8121d63774078e48996990af0a8892a5eee5a6bff345265adb2f105a3c965ff2, 1cb5e9f9cf6d6b07d67168122e3484bfec994a2fc59529c70d95be2600a5f4e9, e14cd9c54b31d2d8a46092abe7da83ba3a1c23fc0c14096d8f9b422329722476, f0b666b208139655bd2464884fa5e297554b9807a2c5914b1933de68ff163e57, df73514834d7134ae372cc09dcbe2c6e3f0e8f6ccaf28951246151fab78c3bdf, 06ff24960e4dd30a9102738bc794ea6987fb03a830bc1a1be493bcef7240cec6, a5472cb4499f6b65af171b63b4316da4138dbf6848ff1dde089b6f6e657763e7, 3ad689987535a1080a20fcde496fe46be5200b2455fa1b63a1839e79735fe0f6, 22ba6c7006c720b9fd901c8eba64b59a1815f0bd6dce16b110613bf65a40bfbf, bcee8723fc2fd2ae43f1f85512826c848c336d52b685df9c9be0ca42930d766b, e654f5dc5905ae615848a936f0c2b023ad99562088e7951b72f8c0b0f6d3c84e, 0087211d0729b4f4eeb210ef54bfd5c75082981b5fdf13a31e6fd41fd4a62896"
+      ],
+      "next_step": "全链必须与同一实际原件的独立Python和C窗口比较，不止玩具输入。"
+    },
+    {
+      "id": "V621",
+      "versions": [
+        621
+      ],
+      "title": "两冻结头实际PCM连续流搜索与边界反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "第一批新128+原暴露64；每词族/声音分别两条人工拼接流，混合流两个真完整片段、短/前缀/竞争近词，纯负流六真负例，0/80/240ms不同拼接间隔，连续encoder无重置或末端flush。能量端点仅切片代理，真触发计实际回调交付时间，统计早/晚/重复/其他误/纯负流事件；不是自然FAR。第一运行报告序列化int64报错，后只修tick转int并重跑，未调评价/门限。",
+        "原暴露第三 {'streams': 32, 'seconds': 252.736125, 'ticks': 6292, 'queries': 64, 'checks': 625294, 'max_window_error': 1.6191733829273858e-06, 'decision_changes': 0, 'opportunities': 625294, 'max_hidden_diff': 1.297880489775638e-05, 'max_callback_wait': 1375}",
+        "pair-final rise: 合成混合流命中/应命中 25/32, 早晚23, 重复1, 混合其他误51, 纯负流误事件76；分源{'piper': [16, 16, 34], 'kale': [9, 16, 42]} | end: 合成混合流命中/应命中 6/32, 早晚0, 重复0, 混合其他误4, 纯负流误事件4；分源{'piper': [6, 16, 4], 'kale': [0, 16, 0]} | two: 合成混合流命中/应命中 28/32, 早晚15, 重复0, 混合其他误48, 纯负流误事件74；分源{'piper': [16, 16, 34], 'kale': [12, 16, 40]} | end-two: 合成混合流命中/应命中 0/32, 早晚0, 重复0, 混合其他误0, 纯负流误事件0；分源{'piper': [0, 16, 0], 'kale': [0, 16, 0]} | peak-delay: 合成混合流命中/应命中 31/32, 早晚17, 重复2, 混合其他误50, 纯负流误事件76；分源{'piper': [16, 16, 34], 'kale': [15, 16, 42]} | stride2: 合成混合流命中/应命中 27/32, 早晚23, 重复4, 混合其他误50, 纯负流误事件79；分源{'piper': [16, 16, 35], 'kale': [11, 16, 44]}",
+        "pair-peak rise: 合成混合流命中/应命中 30/32, 早晚6, 重复0, 混合其他误34, 纯负流误事件52；分源{'piper': [16, 16, 19], 'kale': [14, 16, 33]} | end: 合成混合流命中/应命中 30/32, 早晚3, 重复1, 混合其他误31, 纯负流误事件53；分源{'piper': [14, 16, 16], 'kale': [16, 16, 37]} | two: 合成混合流命中/应命中 31/32, 早晚4, 重复1, 混合其他误33, 纯负流误事件51；分源{'piper': [16, 16, 19], 'kale': [15, 16, 32]} | end-two: 合成混合流命中/应命中 28/32, 早晚2, 重复0, 混合其他误24, 纯负流误事件44；分源{'piper': [12, 16, 11], 'kale': [16, 16, 33]} | peak-delay: 合成混合流命中/应命中 31/32, 早晚6, 重复1, 混合其他误32, 纯负流误事件52；分源{'piper': [16, 16, 19], 'kale': [15, 16, 33]} | stride2: 合成混合流命中/应命中 31/32, 早晚3, 重复0, 混合其他误33, 纯负流误事件50；分源{'piper': [16, 16, 17], 'kale': [15, 16, 33]}",
+        "第一新 {'streams': 64, 'seconds': 479.25375, 'ticks': 11928, 'queries': 128, 'checks': 1182850, 'max_window_error': 1.6150841744000388e-06, 'decision_changes': 0, 'opportunities': 1182850, 'max_hidden_diff': 1.6038318193051238e-05, 'max_callback_wait': 1380}",
+        "pair-final rise: 合成混合流命中/应命中 54/64, 早晚9, 重复2, 混合其他误65, 纯负流误事件90；分源{'piper': [26, 32, 31], 'kale': [28, 32, 59]} | end: 合成混合流命中/应命中 21/64, 早晚2, 重复6, 混合其他误21, 纯负流误事件27；分源{'piper': [9, 32, 3], 'kale': [12, 32, 24]} | two: 合成混合流命中/应命中 53/64, 早晚5, 重复2, 混合其他误53, 纯负流误事件82；分源{'piper': [24, 32, 27], 'kale': [29, 32, 55]} | end-two: 合成混合流命中/应命中 14/64, 早晚1, 重复3, 混合其他误15, 纯负流误事件22；分源{'piper': [2, 32, 2], 'kale': [12, 32, 20]} | peak-delay: 合成混合流命中/应命中 58/64, 早晚5, 重复3, 混合其他误64, 纯负流误事件90；分源{'piper': [26, 32, 31], 'kale': [32, 32, 59]} | stride2: 合成混合流命中/应命中 55/64, 早晚7, 重复1, 混合其他误60, 纯负流误事件86；分源{'piper': [25, 32, 27], 'kale': [30, 32, 59]}",
+        "pair-peak rise: 合成混合流命中/应命中 47/64, 早晚2, 重复1, 混合其他误40, 纯负流误事件44；分源{'piper': [17, 32, 10], 'kale': [30, 32, 34]} | end: 合成混合流命中/应命中 45/64, 早晚7, 重复5, 混合其他误52, 纯负流误事件51；分源{'piper': [15, 32, 5], 'kale': [30, 32, 46]} | two: 合成混合流命中/应命中 47/64, 早晚1, 重复0, 混合其他误38, 纯负流误事件41；分源{'piper': [17, 32, 7], 'kale': [30, 32, 34]} | end-two: 合成混合流命中/应命中 45/64, 早晚3, 重复2, 混合其他误47, 纯负流误事件46；分源{'piper': [15, 32, 3], 'kale': [30, 32, 43]} | peak-delay: 合成混合流命中/应命中 45/64, 早晚2, 重复1, 混合其他误41, 纯负流误事件44；分源{'piper': [17, 32, 10], 'kale': [28, 32, 34]} | stride2: 合成混合流命中/应命中 45/64, 早晚1, 重复0, 混合其他误37, 纯负流误事件42；分源{'piper': [16, 32, 9], 'kale': [29, 32, 33]}",
+        "固定报告或复现材料SHA 271c9e48973d4c40356286cdce4fe4a2b0f10754cd3154f9744c98b87a7e175c, 9fcf61e3ce9aec87d266964ea6cdf9190b18e88e7ae505d756abd0d369249b29, e9a84e0a9495945f88f4217ed8f6c85c3c7618cb78f7f0085c855072239c3bdf, 9fd94d124a61d8df40b400e208d7300e673aa733a3747d22923339f7f91a9353, 7da61e944ab8d807664c04504cc363ee705d30325b292c78a79086e1c17587da"
+      ],
+      "next_step": "单纯边界token最强/稳定、峰值延迟、步长2均不能保证跨组改善；直接训练连续困难窗。"
+    },
+    {
+      "id": "V622",
+      "versions": [
+        622
+      ],
+      "title": "完整C11 PCM到精确查询分数实际回放",
+      "scope": "HOST_ENGINEERING",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "{'streams': 96, 'ticks': 18220, 'checks': 904072, 'max_score_diff': 2.1457672119140625e-06, 'max_local_diff': 1.2874603271484375e-05, 'decision_changes': 0, 'audio_seconds': 731.989875, 'cpu_seconds': 2.222488, 'max_stream_allocated_bytes': 23292, 'max_query_ring_bytes': 4800, 'max_per_stream_cpu_ms_per_audio_s': 23.615429379000748, 'encoder_norm_bytes': 150080, 'head_bytes': 32168}",
+        "96真正连续PCM拼接、18220真实ticks、904072可达窗口分数，最大差2.15e-6、零阈值判定变化；两个不同块切分C11输出逐值相同。host clock()纯C循环2.222488s/731.989875s音频，非ARM；最差单流CPU比23.62ms/s，平均约3.04ms/s，非单tick worst-case；状态/表及query输出最大23292字节，ring外部4800字节，额外静态模型序列化权重182248字节。栈单独估计，不将权重/表/栈混为设备RAM。",
+        "固定报告或复现材料SHA 6009335d5071603f8d731278ff73a06f6f232ebd6ddf122f18146cb8cc05b9d9, 5581853809c00e665ad93a4d93ec5302ff21e45f0a1feb9cdc03f59d77ee5d36, e9ae5bfcedb48693a276f72243980a3d4750c92930c17692c8953cac0777ad88, f61dc3101d8b1ca95259cc36e1d67efe9e34904da61f7e5c92653f1692a02209, 1252b78f5293703bf092cdf30376a025552367484abc348d4e3c58ac3a995db2"
+      ],
+      "next_step": "保留完整可编译C11组件和真实权重私有布局，实际事件决策层与SSC305待后续。"
+    },
+    {
+      "id": "V623-V624",
+      "versions": [
+        623,
+        624
+      ],
+      "title": "三臂真实连续困难窗口训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "仅既有352普通训练原件、88同声线词族组，176连续实际拼接流，分别计算因果特征；同warm pair-peak head，3×48=144更新，2112组训练呈现、8448基线clip query呈现、2112成对额外困难窗；原clip对照 vs 连续最大合法负窗及完整正片段端点附近max窗margin vs 附加absolute BCE。未读留出进行训练。固定阈值0、同学习率和schedule。",
+        "clip {'mode': 'clip', 'initial_sha': '3a75b7279ee51ae516906bc929504ccedee532e09ee6ac3a96baaf7dc38cd2f5', 'head_sha': 'c11bcdd87d3886efe09986dd995ab4c72144847cd027e79d6020ab4da8cb78b6', 'base_sha': '7eeae137717ec3e63419680ec2806d692bd18367eb6640ac178b82fe3fca7fa1', 'steps': 48, 'group_presentations': 704, 'clip_query_presentations': 2816, 'extra_pairs': 704, 'curve': [{'step': 12, 'loss': 0.30685147032703586, 'pair': 0.7013698931084928, 'absolute': 0.0}, {'step': 24, 'loss': 0.2832136739799432, 'pair': 0.5846820477380762, 'absolute': 0.0}, {'step': 36, 'loss': 0.3427241927092216, 'pair': 0.6886515389635026, 'absolute': 0.0}, {'step': 48, 'loss': 0.22940422273421757, 'pair': 0.29855412423377237, 'absolute': 0.0}], 'seconds': 39.9628579909986}",
+        "stream-margin {'mode': 'stream-margin', 'initial_sha': '3a75b7279ee51ae516906bc929504ccedee532e09ee6ac3a96baaf7dc38cd2f5', 'head_sha': 'eef701fc025cf10dad82a1a80f1d33daad750991db07584d6924528ee39a0727', 'base_sha': '7eeae137717ec3e63419680ec2806d692bd18367eb6640ac178b82fe3fca7fa1', 'steps': 48, 'group_presentations': 704, 'clip_query_presentations': 2816, 'extra_pairs': 704, 'curve': [{'step': 12, 'loss': 0.2851857957577581, 'pair': 0.36603015245817405, 'absolute': 0.0}, {'step': 24, 'loss': 0.2561400904178091, 'pair': 0.48146255863510745, 'absolute': 0.0}, {'step': 36, 'loss': 0.3281881853105751, 'pair': 0.3817628420394538, 'absolute': 0.0}, {'step': 48, 'loss': 0.23804783395003626, 'pair': 0.13366699437546606, 'absolute': 0.0}], 'seconds': 52.98054595600115}",
+        "stream-absolute {'mode': 'stream-absolute', 'initial_sha': '3a75b7279ee51ae516906bc929504ccedee532e09ee6ac3a96baaf7dc38cd2f5', 'head_sha': 'c31efef59edb60ac99a9399e28998bed6fff09776d088be508cd610d88be79c9', 'base_sha': '7eeae137717ec3e63419680ec2806d692bd18367eb6640ac178b82fe3fca7fa1', 'steps': 48, 'group_presentations': 704, 'clip_query_presentations': 2816, 'extra_pairs': 704, 'curve': [{'step': 12, 'loss': 0.29113465987848, 'pair': 0.4321515767223201, 'absolute': 0.6129715244229664}, {'step': 24, 'loss': 0.27535870335971, 'pair': 0.5542280181310972, 'absolute': 0.6079904302768945}, {'step': 36, 'loss': 0.39987308531043936, 'pair': 0.44015174512676114, 'absolute': 0.42361885597979276}, {'step': 48, 'loss': 0.28006660476087164, 'pair': 0.18140974114732178, 'absolute': 0.28555180770230554}], 'seconds': 53.4261702119984}",
+        "固定报告或复现材料SHA 028ea47a528d98ca5bf5d26968b6f75a721a0a73a3620da5d150be3276c8aea5, 8f193248c98737c80bfae0e98fc5942e0249a0ca41ef77d69bd3eadc17adf0cd, 54115395cd9dbecd1475ddbe876e4a63a1b7772212c4b7d72c327453e4f5670f, d0b6d6ccce37050b86dfee17aa8a3420cba8de66e1b371e09626a031927025b7, cdff4043bfb67cfb84f9ac29a53a14f2be0fcb2a9d7c88bcd49f6fbf7f0922f9, fb8bfc68665ae3b10bc20d142b968f3787fb6d27ada7d0b5498300bb1eb47310"
+      ],
+      "next_step": "用此前暴露第一批及新的完全独立词族双源对照；不允许压低负例同时隐瞒召回回归。"
+    },
+    {
+      "id": "V625-V627",
+      "versions": [
+        625,
+        626,
+        627
+      ],
+      "title": "真实新独立词族与连续窗训练对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "第二批新8词族128真实合成原件，历史词汇去重及新Piper留出声线，原Kale留出；不进训练。第一批已暴露只测3新候选，第二批五冻结头。",
+        "{'streams': 64, 'seconds': 479.25375, 'ticks': 11928, 'queries': 192, 'checks': 1774275, 'max_window_error': 2.093082311471761e-06, 'decision_changes': 0, 'opportunities': 1774275, 'max_hidden_diff': 1.6038318193051238e-05, 'max_callback_wait': 1380}",
+        "clip rise: 合成混合流命中/应命中 36/64, 早晚1, 重复0, 混合其他误37, 纯负流误事件49；分源{'piper': [7, 32, 5], 'kale': [29, 32, 44]} | end: 合成混合流命中/应命中 0/64, 早晚0, 重复0, 混合其他误0, 纯负流误事件0；分源{'piper': [0, 32, 0], 'kale': [0, 32, 0]} | two: 合成混合流命中/应命中 35/64, 早晚1, 重复0, 混合其他误34, 纯负流误事件44；分源{'piper': [6, 32, 5], 'kale': [29, 32, 39]} | end-two: 合成混合流命中/应命中 0/64, 早晚0, 重复0, 混合其他误0, 纯负流误事件0；分源{'piper': [0, 32, 0], 'kale': [0, 32, 0]} | peak-delay: 合成混合流命中/应命中 34/64, 早晚2, 重复0, 混合其他误37, 纯负流误事件49；分源{'piper': [7, 32, 5], 'kale': [27, 32, 44]} | stride2: 合成混合流命中/应命中 36/64, 早晚1, 重复0, 混合其他误37, 纯负流误事件47；分源{'piper': [7, 32, 5], 'kale': [29, 32, 42]}",
+        "stream-margin rise: 合成混合流命中/应命中 51/64, 早晚1, 重复1, 混合其他误42, 纯负流误事件49；分源{'piper': [20, 32, 11], 'kale': [31, 32, 38]} | end: 合成混合流命中/应命中 46/64, 早晚7, 重复11, 混合其他误62, 纯负流误事件58；分源{'piper': [16, 32, 4], 'kale': [30, 32, 54]} | two: 合成混合流命中/应命中 49/64, 早晚0, 重复1, 混合其他误37, 纯负流误事件44；分源{'piper': [19, 32, 8], 'kale': [30, 32, 36]} | end-two: 合成混合流命中/应命中 42/64, 早晚4, 重复4, 混合其他误43, 纯负流误事件44；分源{'piper': [12, 32, 3], 'kale': [30, 32, 41]} | peak-delay: 合成混合流命中/应命中 51/64, 早晚0, 重复2, 混合其他误42, 纯负流误事件49；分源{'piper': [20, 32, 11], 'kale': [31, 32, 38]} | stride2: 合成混合流命中/应命中 46/64, 早晚0, 重复0, 混合其他误42, 纯负流误事件44；分源{'piper': [18, 32, 12], 'kale': [28, 32, 32]}",
+        "stream-absolute rise: 合成混合流命中/应命中 30/64, 早晚0, 重复0, 混合其他误14, 纯负流误事件20；分源{'piper': [9, 32, 5], 'kale': [21, 32, 15]} | end: 合成混合流命中/应命中 27/64, 早晚4, 重复2, 混合其他误29, 纯负流误事件22；分源{'piper': [7, 32, 2], 'kale': [20, 32, 20]} | two: 合成混合流命中/应命中 29/64, 早晚0, 重复0, 混合其他误12, 纯负流误事件17；分源{'piper': [9, 32, 4], 'kale': [20, 32, 13]} | end-two: 合成混合流命中/应命中 26/64, 早晚3, 重复1, 混合其他误23, 纯负流误事件20；分源{'piper': [7, 32, 2], 'kale': [19, 32, 18]} | peak-delay: 合成混合流命中/应命中 30/64, 早晚0, 重复0, 混合其他误14, 纯负流误事件20；分源{'piper': [9, 32, 5], 'kale': [21, 32, 15]} | stride2: 合成混合流命中/应命中 29/64, 早晚0, 重复0, 混合其他误13, 纯负流误事件18；分源{'piper': [8, 32, 5], 'kale': [21, 32, 13]}",
+        "{'streams': 64, 'seconds': 518.525875, 'ticks': 12909, 'queries': 320, 'checks': 3211325, 'max_window_error': 2.1026155656578283e-06, 'decision_changes': 0, 'opportunities': 3211325, 'max_hidden_diff': 1.3941457375710176e-05, 'max_callback_wait': 1380}",
+        "pair-final rise: 合成混合流命中/应命中 57/64, 早晚11, 重复1, 混合其他误65, 纯负流误事件103；分源{'piper': [29, 32, 48], 'kale': [28, 32, 55]} | end: 合成混合流命中/应命中 13/64, 早晚3, 重复2, 混合其他误21, 纯负流误事件28；分源{'piper': [5, 32, 8], 'kale': [8, 32, 20]} | two: 合成混合流命中/应命中 55/64, 早晚11, 重复0, 混合其他误61, 纯负流误事件96；分源{'piper': [27, 32, 45], 'kale': [28, 32, 51]} | end-two: 合成混合流命中/应命中 11/64, 早晚0, 重复0, 混合其他误20, 纯负流误事件20；分源{'piper': [3, 32, 5], 'kale': [8, 32, 15]} | peak-delay: 合成混合流命中/应命中 61/64, 早晚9, 重复1, 混合其他误63, 纯负流误事件103；分源{'piper': [29, 32, 48], 'kale': [32, 32, 55]} | stride2: 合成混合流命中/应命中 57/64, 早晚9, 重复2, 混合其他误65, 纯负流误事件98；分源{'piper': [28, 32, 47], 'kale': [29, 32, 51]}",
+        "pair-peak rise: 合成混合流命中/应命中 44/64, 早晚6, 重复2, 混合其他误40, 纯负流误事件54；分源{'piper': [15, 32, 21], 'kale': [29, 32, 33]} | end: 合成混合流命中/应命中 43/64, 早晚4, 重复2, 混合其他误51, 纯负流误事件53；分源{'piper': [12, 32, 14], 'kale': [31, 32, 39]} | two: 合成混合流命中/应命中 46/64, 早晚1, 重复0, 混合其他误40, 纯负流误事件49；分源{'piper': [15, 32, 18], 'kale': [31, 32, 31]} | end-two: 合成混合流命中/应命中 42/64, 早晚1, 重复0, 混合其他误43, 纯负流误事件46；分源{'piper': [11, 32, 12], 'kale': [31, 32, 34]} | peak-delay: 合成混合流命中/应命中 46/64, 早晚4, 重复1, 混合其他误40, 纯负流误事件54；分源{'piper': [15, 32, 21], 'kale': [31, 32, 33]} | stride2: 合成混合流命中/应命中 45/64, 早晚4, 重复2, 混合其他误37, 纯负流误事件52；分源{'piper': [15, 32, 20], 'kale': [30, 32, 32]}",
+        "clip rise: 合成混合流命中/应命中 39/64, 早晚1, 重复1, 混合其他误39, 纯负流误事件51；分源{'piper': [9, 32, 12], 'kale': [30, 32, 39]} | end: 合成混合流命中/应命中 1/64, 早晚0, 重复0, 混合其他误2, 纯负流误事件1；分源{'piper': [1, 32, 1], 'kale': [0, 32, 0]} | two: 合成混合流命中/应命中 38/64, 早晚1, 重复1, 混合其他误35, 纯负流误事件46；分源{'piper': [8, 32, 10], 'kale': [30, 32, 36]} | end-two: 合成混合流命中/应命中 0/64, 早晚0, 重复0, 混合其他误0, 纯负流误事件0；分源{'piper': [0, 32, 0], 'kale': [0, 32, 0]} | peak-delay: 合成混合流命中/应命中 39/64, 早晚0, 重复0, 混合其他误39, 纯负流误事件50；分源{'piper': [9, 32, 11], 'kale': [30, 32, 39]} | stride2: 合成混合流命中/应命中 39/64, 早晚1, 重复2, 混合其他误38, 纯负流误事件47；分源{'piper': [9, 32, 9], 'kale': [30, 32, 38]}",
+        "stream-margin rise: 合成混合流命中/应命中 52/64, 早晚4, 重复2, 混合其他误39, 纯负流误事件57；分源{'piper': [23, 32, 23], 'kale': [29, 32, 34]} | end: 合成混合流命中/应命中 48/64, 早晚6, 重复14, 混合其他误62, 纯负流误事件69；分源{'piper': [19, 32, 17], 'kale': [29, 32, 52]} | two: 合成混合流命中/应命中 54/64, 早晚1, 重复1, 混合其他误38, 纯负流误事件54；分源{'piper': [23, 32, 20], 'kale': [31, 32, 34]} | end-two: 合成混合流命中/应命中 42/64, 早晚2, 重复3, 混合其他误37, 纯负流误事件40；分源{'piper': [14, 32, 8], 'kale': [28, 32, 32]} | peak-delay: 合成混合流命中/应命中 54/64, 早晚2, 重复0, 混合其他误41, 纯负流误事件57；分源{'piper': [23, 32, 23], 'kale': [31, 32, 34]} | stride2: 合成混合流命中/应命中 53/64, 早晚3, 重复3, 混合其他误35, 纯负流误事件53；分源{'piper': [23, 32, 20], 'kale': [30, 32, 33]}",
+        "stream-absolute rise: 合成混合流命中/应命中 33/64, 早晚0, 重复0, 混合其他误19, 纯负流误事件25；分源{'piper': [9, 32, 7], 'kale': [24, 32, 18]} | end: 合成混合流命中/应命中 29/64, 早晚5, 重复3, 混合其他误22, 纯负流误事件24；分源{'piper': [6, 32, 4], 'kale': [23, 32, 20]} | two: 合成混合流命中/应命中 31/64, 早晚0, 重复0, 混合其他误17, 纯负流误事件24；分源{'piper': [8, 32, 6], 'kale': [23, 32, 18]} | end-two: 合成混合流命中/应命中 27/64, 早晚0, 重复1, 混合其他误17, 纯负流误事件20；分源{'piper': [4, 32, 2], 'kale': [23, 32, 18]} | peak-delay: 合成混合流命中/应命中 33/64, 早晚0, 重复0, 混合其他误19, 纯负流误事件25；分源{'piper': [9, 32, 7], 'kale': [24, 32, 18]} | stride2: 合成混合流命中/应命中 32/64, 早晚0, 重复1, 混合其他误20, 纯负流误事件24；分源{'piper': [8, 32, 7], 'kale': [24, 32, 17]}",
+        "新第二批rise：pair-peak真44/64纯负误54；clip真39/64误51；stream-margin真52/64误57；stream-absolute真33/64误25。相对clip margin改善13/64召回但多6纯负误；absolute负例数减少但召回明显不足。所有仅合成诊断，不晋升。",
+        "固定报告或复现材料SHA dd0f4d9bc08403d1a7f0854b54ebf118188ea08f25aeca186374bf4546c67487, 9501de61820f34079d53abc9cf9a74cb9007d2f94b354b00a5f85a833b4f43c0, cf55f083f5970c2582e6118b653d4e05bbcf58804ccfd48f8ce807109f67645a, ef86f280d3b1b45bbc4dca5c93d92f3fb9e54731da19d72c827239cd216fa1e9, 31c0fdce406891a1382ad7116749a185346e62c79beadcd94b8af37f038cd3b0, d9778c1aa78abafd06ac95340a983068f883e012fbf8743a251d10dc2a0f4c89, 1db906239cc39eded0d5710887f6a386be2a8a97954c6491c480cbe8d087b028, adf5246a339a0391a8189307f3623a3fe270a63062d886916d44be531f478dae"
+      ],
+      "next_step": "真正整句上下文验证拼接泛化，不能用调边界门禁掩盖召回。"
+    },
+    {
+      "id": "V628-V630",
+      "versions": [
+        628,
+        629,
+        630
+      ],
+      "title": "整句内嵌普通查询跨声线实际发音上下文压力",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "64实际单次合成完整句子，固定普通词族4组，新的Piper held声线，Kale固定留出；无语音拼接，仅前后静音；正负取内容意图，不能判语音内部真实端点。总320新原件=128+128+64。真实整句clip-level any hit，非FAR。",
+        "pair-final fixed/rise: 正例any 12/16, 负例any 18/48, 负事件30 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 10/16, 负例any 17/48, 负事件24 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 12/16, 负例any 18/48, 负事件30 | fixed/stride2: 正例any 11/16, 负例any 18/48, 负事件27",
+        "pair-peak fixed/rise: 正例any 4/16, 负例any 6/48, 负事件7 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 4/16, 负例any 4/48, 负事件5 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 4/16, 负例any 6/48, 负事件7 | fixed/stride2: 正例any 4/16, 负例any 6/48, 负事件7",
+        "clip fixed/rise: 正例any 1/16, 负例any 3/48, 负事件5 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 0/16, 负例any 1/48, 负事件2 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 1/16, 负例any 3/48, 负事件5 | fixed/stride2: 正例any 1/16, 负例any 3/48, 负事件5",
+        "stream-margin fixed/rise: 正例any 7/16, 负例any 12/48, 负事件15 | fixed/end: 正例any 1/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 6/16, 负例any 7/48, 负事件9 | fixed/end-two: 正例any 1/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 7/16, 负例any 12/48, 负事件15 | fixed/stride2: 正例any 6/16, 负例any 11/48, 负事件14",
+        "stream-absolute fixed/rise: 正例any 3/16, 负例any 1/48, 负事件1 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 1/16, 负例any 0/48, 负事件0 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 3/16, 负例any 1/48, 负事件1 | fixed/stride2: 正例any 2/16, 负例any 1/48, 负事件1",
+        "rise pair-final真12/16负18/48；pair-peak真4/16负6/48；clip真1/16负3/48；stream-margin真7/16负12/48；stream-absolute真3/16负1/48。连续拼接改善不能替代实际整句协同发音。",
+        "固定报告或复现材料SHA 937950cd874d9a52a630da0fbafcfb5dbe1fd89922e827e39eae9d8ec52235e3, d7e0ab13809f512057ccf7755c088fa8eec3881af624b9396024791b910ae1ad, ad1ee0dd210e645ff285acb1f2578122be28c61297bf10d1a6764d561ee0fe04, dd462958fbf13d5bcee7e03143f37b8acbb47226df0faf3f959dd0b51ed6350c, 3f20cd80a0afbdeab910fe3a5d708c3274d2dda94631a6188d51d66b1c23dab4, 5b3abbc2fe063ba35b6c6152e5bc0028f7f6fd3922f23dcf4219148de709b2b5"
+      ],
+      "next_step": "优先实训整句上下文，训练和验证依词族/声线/源分离；独立发音证据尚缺。"
+    },
+    {
+      "id": "V631",
+      "versions": [
+        631
+      ],
+      "title": "可复用独立窗口与事件算法回读、自动契约",
+      "scope": "HOST_ENGINEERING",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "{'streams': 192, 'score_checks': 1808144, 'oracle_and_event_exact': True}",
+        "独立年龄矩阵oracle与事件逻辑公开复用，实际192缓存查询流1808144可达窗口分数逐值相同；精确固定切片/年龄反例与实际发出时钟测试。132累计数值及C11契约normal/-O/-OO通过。",
+        "固定报告或复现材料SHA 36a5efcf17b5845ad031ba2084e25b67f4cecea90eb4950f903cbdf1ba6e3ef8, f677f5be8f9a3ee41eff8c9b1aa0929f3fe350c4aca976868f60dfeaf85a9843, 08be305696e4a9e5e933c2adbf534ddfa64840e5bf29eec40ae5662bfd15ff28, 88dfd42641029f0cd9b9723f5803d6bdac97ff878a5c4a562c44905e82e97f14, 6e581bef24780768ba3d239e577afa451329757cc894b9968097c494ef660b50, fa4ab2996a887086a73273882920c03eedfef467925f60105d3e79c4f2c02d40, 16d49a2b29154128787e792f0b81fb592b921a88dfad633b770b1791a0b41daa"
+      ],
+      "next_step": "保留测试，继续区分搜索、校准及事件逻辑。"
+    },
+    {
+      "id": "V632-V633",
+      "versions": [
+        632,
+        633
+      ],
+      "title": "边界token反证与直接流式路线综合裁决",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同64已暴露整句原件对start/end分别删除以及两端同时删除，改写score统计，不是等价优化；冻结阈值不调，不把曝光样本用作晋升。",
+        "pair-final fixed/rise: 正例any 12/16, 负例any 18/48, 负事件30 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 10/16, 负例any 17/48, 负事件24 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 12/16, 负例any 18/48, 负事件30 | fixed/stride2: 正例any 11/16, 负例any 18/48, 负事件27 | drop-start/rise: 正例any 14/16, 负例any 27/48, 负事件38 | drop-start/end: 正例any 0/16, 负例any 0/48, 负事件0 | drop-start/two: 正例any 12/16, 负例any 22/48, 负事件33 | drop-start/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | drop-start/peak-delay: 正例any 14/16, 负例any 27/48, 负事件38 | drop-start/stride2: 正例any 14/16, 负例any 24/48, 负事件34 | drop-end/rise: 正例any 14/16, 负例any 29/48, 负事件44 | drop-end/end: 正例any 14/16, 负例any 28/48, 负事件49 | drop-end/two: 正例any 12/16, 负例any 27/48, 负事件40 | drop-end/end-two: 正例any 11/16, 负例any 22/48, 负事件30 | drop-end/peak-delay: 正例any 14/16, 负例any 29/48, 负事件44 | drop-end/stride2: 正例any 13/16, 负例any 29/48, 负事件43 | drop-both/rise: 正例any 14/16, 负例any 34/48, 负事件54 | drop-both/end: 正例any 14/16, 负例any 34/48, 负事件70 | drop-both/two: 正例any 14/16, 负例any 30/48, 负事件47 | drop-both/end-two: 正例any 13/16, 负例any 27/48, 负事件47 | drop-both/peak-delay: 正例any 14/16, 负例any 34/48, 负事件54 | drop-both/stride2: 正例any 14/16, 负例any 32/48, 负事件48",
+        "pair-peak fixed/rise: 正例any 4/16, 负例any 6/48, 负事件7 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 4/16, 负例any 4/48, 负事件5 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 4/16, 负例any 6/48, 负事件7 | fixed/stride2: 正例any 4/16, 负例any 6/48, 负事件7 | drop-start/rise: 正例any 8/16, 负例any 13/48, 负事件16 | drop-start/end: 正例any 2/16, 负例any 2/48, 负事件2 | drop-start/two: 正例any 7/16, 负例any 9/48, 负事件11 | drop-start/end-two: 正例any 1/16, 负例any 0/48, 负事件0 | drop-start/peak-delay: 正例any 8/16, 负例any 13/48, 负事件16 | drop-start/stride2: 正例any 8/16, 负例any 11/48, 负事件13 | drop-end/rise: 正例any 8/16, 负例any 11/48, 负事件14 | drop-end/end: 正例any 8/16, 负例any 11/48, 负事件14 | drop-end/two: 正例any 6/16, 负例any 9/48, 负事件12 | drop-end/end-two: 正例any 6/16, 负例any 8/48, 负事件10 | drop-end/peak-delay: 正例any 8/16, 负例any 11/48, 负事件14 | drop-end/stride2: 正例any 8/16, 负例any 11/48, 负事件14 | drop-both/rise: 正例any 12/16, 负例any 20/48, 负事件29 | drop-both/end: 正例any 12/16, 负例any 19/48, 负事件30 | drop-both/two: 正例any 11/16, 负例any 17/48, 负事件25 | drop-both/end-two: 正例any 7/16, 负例any 15/48, 负事件19 | drop-both/peak-delay: 正例any 12/16, 负例any 20/48, 负事件29 | drop-both/stride2: 正例any 9/16, 负例any 16/48, 负事件23",
+        "clip fixed/rise: 正例any 1/16, 负例any 3/48, 负事件5 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 0/16, 负例any 1/48, 负事件2 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 1/16, 负例any 3/48, 负事件5 | fixed/stride2: 正例any 1/16, 负例any 3/48, 负事件5 | drop-start/rise: 正例any 3/16, 负例any 0/48, 负事件0 | drop-start/end: 正例any 0/16, 负例any 0/48, 负事件0 | drop-start/two: 正例any 1/16, 负例any 0/48, 负事件0 | drop-start/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | drop-start/peak-delay: 正例any 3/16, 负例any 0/48, 负事件0 | drop-start/stride2: 正例any 3/16, 负例any 0/48, 负事件0 | drop-end/rise: 正例any 3/16, 负例any 6/48, 负事件8 | drop-end/end: 正例any 3/16, 负例any 6/48, 负事件8 | drop-end/two: 正例any 2/16, 负例any 5/48, 负事件7 | drop-end/end-two: 正例any 1/16, 负例any 3/48, 负事件3 | drop-end/peak-delay: 正例any 3/16, 负例any 6/48, 负事件8 | drop-end/stride2: 正例any 3/16, 负例any 6/48, 负事件8 | drop-both/rise: 正例any 4/16, 负例any 5/48, 负事件6 | drop-both/end: 正例any 4/16, 负例any 5/48, 负事件6 | drop-both/two: 正例any 3/16, 负例any 4/48, 负事件5 | drop-both/end-two: 正例any 2/16, 负例any 3/48, 负事件3 | drop-both/peak-delay: 正例any 4/16, 负例any 5/48, 负事件6 | drop-both/stride2: 正例any 4/16, 负例any 4/48, 负事件5",
+        "stream-margin fixed/rise: 正例any 7/16, 负例any 12/48, 负事件15 | fixed/end: 正例any 1/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 6/16, 负例any 7/48, 负事件9 | fixed/end-two: 正例any 1/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 7/16, 负例any 12/48, 负事件15 | fixed/stride2: 正例any 6/16, 负例any 11/48, 负事件14 | drop-start/rise: 正例any 9/16, 负例any 15/48, 负事件23 | drop-start/end: 正例any 2/16, 负例any 0/48, 负事件0 | drop-start/two: 正例any 8/16, 负例any 12/48, 负事件17 | drop-start/end-two: 正例any 1/16, 负例any 0/48, 负事件0 | drop-start/peak-delay: 正例any 9/16, 负例any 15/48, 负事件23 | drop-start/stride2: 正例any 8/16, 负例any 14/48, 负事件19 | drop-end/rise: 正例any 9/16, 负例any 14/48, 负事件22 | drop-end/end: 正例any 9/16, 负例any 14/48, 负事件22 | drop-end/two: 正例any 8/16, 负例any 12/48, 负事件18 | drop-end/end-two: 正例any 8/16, 负例any 11/48, 负事件15 | drop-end/peak-delay: 正例any 9/16, 负例any 14/48, 负事件22 | drop-end/stride2: 正例any 9/16, 负例any 14/48, 负事件22 | drop-both/rise: 正例any 13/16, 负例any 24/48, 负事件36 | drop-both/end: 正例any 13/16, 负例any 24/48, 负事件42 | drop-both/two: 正例any 11/16, 负例any 19/48, 负事件27 | drop-both/end-two: 正例any 10/16, 负例any 15/48, 负事件23 | drop-both/peak-delay: 正例any 13/16, 负例any 24/48, 负事件36 | drop-both/stride2: 正例any 11/16, 负例any 19/48, 负事件28",
+        "stream-absolute fixed/rise: 正例any 3/16, 负例any 1/48, 负事件1 | fixed/end: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/two: 正例any 1/16, 负例any 0/48, 负事件0 | fixed/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | fixed/peak-delay: 正例any 3/16, 负例any 1/48, 负事件1 | fixed/stride2: 正例any 2/16, 负例any 1/48, 负事件1 | drop-start/rise: 正例any 5/16, 负例any 4/48, 负事件5 | drop-start/end: 正例any 0/16, 负例any 0/48, 负事件0 | drop-start/two: 正例any 4/16, 负例any 3/48, 负事件4 | drop-start/end-two: 正例any 0/16, 负例any 0/48, 负事件0 | drop-start/peak-delay: 正例any 5/16, 负例any 4/48, 负事件5 | drop-start/stride2: 正例any 5/16, 负例any 3/48, 负事件4 | drop-end/rise: 正例any 4/16, 负例any 3/48, 负事件4 | drop-end/end: 正例any 4/16, 负例any 3/48, 负事件4 | drop-end/two: 正例any 4/16, 负例any 2/48, 负事件3 | drop-end/end-two: 正例any 4/16, 负例any 2/48, 负事件2 | drop-end/peak-delay: 正例any 4/16, 负例any 3/48, 负事件4 | drop-end/stride2: 正例any 4/16, 负例any 3/48, 负事件4 | drop-both/rise: 正例any 8/16, 负例any 11/48, 负事件13 | drop-both/end: 正例any 8/16, 负例any 11/48, 负事件13 | drop-both/two: 正例any 6/16, 负例any 6/48, 负事件8 | drop-both/end-two: 正例any 6/16, 负例any 6/48, 负事件8 | drop-both/peak-delay: 正例any 8/16, 负例any 11/48, 负事件13 | drop-both/stride2: 正例any 8/16, 负例any 10/48, 负事件12",
+        "stream-margin两端都删真7→13/16且负12→24/48；pair-peak真4→12/16、负6→20/48。边界token确有影响，但单纯删边界加重错误拒绝；需要整句上下文训练和显式完整语音段证据。共704次冻结模型-流读出、6793744年龄窗口实际校验，另64整句5臂和暴露边界消融。",
+        "固定报告或复现材料SHA f282e37322198908da59adf9b51b5aeab2acecec0707c5350e5349be70ff6d7a, d11cedb070c0f9e76ba391ad37b9288e9c9d0d4595f43cc9e7089bed2ae4580f, d930314a40ccc5fc602598325481ed81623a8d2dcd496c46e949bf7fb694f6c1, e3448fb132a823f1b00da61ffefc15761a78e387e56ab4d9f47f2c481a7df5c6, 2f2deffb9e3220899b817f17588a42beb05cea58c3ecacf38b62072d1754f80f"
+      ],
+      "next_step": "升级为整句上下文实训与独立声学边界验证，保留端侧已完整C11候选；不调门槛、不晋升双唤醒。"
+    },
+    {
+      "id": "V634",
+      "versions": [
+        634
+      ],
+      "title": "新连续margin训练头完整C11真实流回放",
+      "scope": "HOST_ENGINEERING",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "{'scope': 'Actual C11 PCM frontend+frozen ConvGRU+query head+exact all-ages scanner, stream-margin newly trained research query only; no SSC305. Host clock() excludes Python callback for benchmark. No event calibration.', 'streams': 64, 'ticks': 12909, 'checks': 642265, 'max_score_diff': 2.1457672119140625e-06, 'max_local_diff': 1.2189149856567383e-05, 'decision_changes': 0, 'audio_seconds': 518.525875, 'cpu_seconds': 1.429615}",
+        "三臂真实新权重分别导出float32LE，原encoder/normalizer接口不变；stream-margin新权重在第二批独立PCM完整C11查询分数与冻结参考回读、两切分实际一致；host而非SSC305。",
+        "固定报告或复现材料SHA f73c631769b3cbd76c65d3bb9abb71c12918fdfb2ac91a6c2415fd433094abc6, 0af2873f37638764394969b6226b0f14c76856689bdfd006cefab617e5564c86, cf54d355f291e0a9394c4a6101ce3f9d2bdfdad01d442cfff7aaeccb9818f926, 09c6958ccd725813a46deb2cfb8a46ab5c39449c05dc958c7e84f852dcd9c326, 29c255c1640142cf2616e086b6ea8178efa997c4d64bd6477526813f96840e3e"
+      ],
+      "next_step": "声学验证尚未通过；后续在整句上下文实训后重做独立拒绝/召回验证。"
     }
   ]
 }
