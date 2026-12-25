@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    364
+    371
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -4085,6 +4085,128 @@
         "本轮实际3232步、76288呈现、2141184组。Magpie新源臂R/M50/64、V/B43/64、目标近音beam4/20，但三源beam0/48，不能当双唤醒落地。既有强语料的覆盖提升优于隐表示无差别移除，保留条件限制、不降低门槛。"
       ],
       "next_step": "采用多源实际样本覆盖匹配而非盲调域损失，逐渲染器支持和词族隔离扩大普通训练；使用未训练渲染器与未见词族的组合及正式独立声学证据，继续保持双唤醒模型独立及产品验收暂缓。"
+    },
+    {
+      "id": "V365",
+      "versions": [
+        365
+      ],
+      "title": "物理合成多渲染器原件和冻结native证据恢复",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "恢复既有V284、V291/292、V322及V326原始合成语料及已保存Whistle原生后验。533项源清单，515合格字节回读，11项与V338重复排除、7项完整路径数量超固定128上限拒绝，不截断或猜测。原档案SHA/CRC、各音频SHA、原缓存接收记录SHA及形状全部逐项验证。Pink331、Pink新音素112、VTL67、Kokoro额外held5。未生成新音频，未重做教师推理。",
+        "字典原V333完整固定映射，受保护R/M/V/B/S/Z原子音保持；明确是薄弱标签合同、非声学准入。报告SHA a1784e1e4c36149f2055ee658d60e7ffdf4e069b8bbf3d22f144eb0aa34e189d，native缓存SHA 8e1e2876fbb52a66b24ff192b244612592b4e58d09a02cba0076fbd95462b6f5。"
+      ],
+      "next_step": "恢复准确80bin及实际PCM/有效帧时钟，不猜测原始尾部。"
+    },
+    {
+      "id": "V366",
+      "versions": [
+        366
+      ],
+      "title": "515原件实际完整频带和新旧缓存时钟复核",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "515真实原件独立FFmpeg PCM16解码，9192284样本、56398 80bin原10ms帧、14298个40ms组，全部组长与原Whistle真实缓存相等。新PCM哈希逐条保存，历史无PCM哈希/原80bin参照，故不能宣称旧PCM字节或全频带数值等价。报告SHA 4eb4f9dc5bc87a4fef8fb34b16aa464bc299a6683d8782a9a654c430fadc977b。",
+        "49同文本同弱native路径Pink/VTL训练配对，另外18双源原held配对；49新粗词族与原412训练、原66/106留出以及新增物理留出均无前4字符末词族重合。260额外Pink普通训练与原116 Pink held分离；5额外Kokoro未训练。保留历史已暴露属性，不称完全新独立盲测。"
+      ],
+      "next_step": "比较配对同文本物理渲染器与来源/词汇扩展。"
+    },
+    {
+      "id": "V367",
+      "versions": [
+        367
+      ],
+      "title": "同文本物理双源、广词汇及旧数据等额扩充实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "同一V363 Magpie研究初始（原412普通TRAIN），每轮49附加槽，24轮各480步11064呈现。Pink及VTL为同49文本完整路径，mixed同文本两源均衡轮换，repeat为旧语料近似音素计数匹配而非同文本，breadth轮换260不同Pink训练原件，来源/词族覆盖同时改变；同原训练侧scaler/40ms/40875参数，时长不同实际帧量不同。Pink新源，VTL原基线已4条故非完全新源。原始held均不训练。",
+        "repeat：base_train exact388/412 errors37；lex exact17/66 errors143；magpie_new_family exact2/52 errors158；ovos_double exact0/54 errors369；historical exact6/324 errors1076；pink_held exact0/116 errors859；matched_held exact0/36 errors178；kokoro_extra_held exact0/5 errors104；extra_train exact45/45 errors0；帧282744，SHA d7c0f0d68d790ef8e4a7b7ad466af2217ad9d6ebb907591abd0bf1ab652ded4c。 报告SHA 05af1c4d0d7306f713fa1d0311dc67cd1eae30e7ec7eeeca14e50bd8f32c4af9",
+        "pink：base_train exact368/412 errors109；lex exact15/66 errors153；magpie_new_family exact2/52 errors148；ovos_double exact0/54 errors356；historical exact9/324 errors1057；pink_held exact0/116 errors604；matched_held exact0/36 errors131；kokoro_extra_held exact0/5 errors101；extra_train exact18/49 errors65；帧284760，SHA cceec6c1118a700c9d9cab3c6e237d5462f4a2a372cfd065a07b0e18a6d00c90。 报告SHA 6e16106a50fca8f307304ac8e671af588d01d7ecdf8444c51ad51bff0e078b0f",
+        "vtl：base_train exact368/412 errors99；lex exact15/66 errors148；magpie_new_family exact3/52 errors160；ovos_double exact0/54 errors347；historical exact5/324 errors1088；pink_held exact0/116 errors793；matched_held exact0/36 errors156；kokoro_extra_held exact0/5 errors102；extra_train exact17/49 errors72；帧283344，SHA a7727f22d6d928f6cd9003a7fac27779da630a728f32a8ec743662d911cf06df。 报告SHA df36ae2544db0b944362daf32d2515d3b72eff87deee8c0219f6f2e2f69b977b",
+        "mixed：base_train exact356/412 errors136；lex exact16/66 errors148；magpie_new_family exact2/52 errors151；ovos_double exact0/54 errors360；historical exact9/324 errors1070；pink_held exact0/116 errors638；matched_held exact0/36 errors114；kokoro_extra_held exact0/5 errors108；extra_train exact13/98 errors234；帧284052，SHA 31ef62d3631d89c972a639c19ea6321738634ee950c8a4c2c78c396b68708c0f。 报告SHA 1c0fec61e3732acef7f00aab78f4a30b2d85fbd59da45b041363505924d35dfa",
+        "breadth：base_train exact349/412 errors182；lex exact12/66 errors160；magpie_new_family exact2/52 errors159；ovos_double exact0/54 errors383；historical exact6/324 errors1105；pink_held exact0/116 errors526；matched_held exact0/36 errors154；kokoro_extra_held exact0/5 errors97；extra_train exact3/260 errors1016；帧289964，SHA 5d91295852248a710fd6f7d9552795b4570650702a16ec9b740f3faa51e7f569。 报告SHA 0cf69c96f87bd704bd7c431c38703724f8ba7b5e9bf29cda110d0a31117fc670",
+        "49配对真实曝光：mixed匹配held错误178→114；breadth Pink held错误859→526，变化明显却全0/116；五臂物理matched完整0/36，OVOS0/54。增加覆盖有局部收益，未解决全词。"
+      ],
+      "next_step": "冻结原基线及原教师身份支持诊断，不将物理标签默认视为可靠真实发音。"
+    },
+    {
+      "id": "V368",
+      "versions": [
+        368
+      ],
+      "title": "恢复物理语料的教师和冻结学生基准审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "无fit原冻结V363基线及新恢复原件的既有native教师按固定映射的greedy最小路径比较；原515各组分开，无阈值。",
+        "v284:pink:held teacher exact0/72 errors347/452。",
+        "v284:pink:train teacher exact0/192 errors1002/1198。",
+        "v291:pink:held teacher exact0/18 errors89/105。",
+        "v291:pink:train teacher exact0/13 errors62/68。",
+        "v291:vtl:held teacher exact1/18 errors55/105。",
+        "v291:vtl:train teacher exact0/13 errors43/68。",
+        "v292:pink:train_extra teacher exact0/36 errors189/223。",
+        "v292:vtl:train_extra teacher exact0/36 errors132/223。",
+        "v322:pink_new_phone:held teacher exact0/44 errors227/272。",
+        "v322:pink_new_phone:train teacher exact0/68 errors361/418。",
+        "v326:kokoro_commands:held teacher exact0/5 errors17/156。",
+        "所有物理原件已有teacher全词准确仅VTL held1/18，其他物理各组0；旧基线Pink held0/116错误848，匹配held0/36错误170。说明独立观察器仍不足以提供物理源完整音素真值；实验按弱原合同研究。报告SHA 78352b207b6679c982228672031cf5b9b13295685eb2262f6f7e35d1009e1275"
+      ],
+      "next_step": "独立对照原始发表音标与通用字典投影的弱标签差异。"
+    },
+    {
+      "id": "V369",
+      "versions": [
+        369
+      ],
+      "title": "原始物理发表音标与映射路径合同受控训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "原443 Pink发表音标按常规符号g/ʤ/ʧ归一化及rhotic ɚ→ə+ɹ明确分解；443/443均可达且临界身份计数吻合，329/443直接路径属于原完整映射，114不属于；49 matched训练中36/49属于原路径。两类均弱合同，不是听辨真值。相同49 Pink原件/文本及同一480更新/11064呈现、基线、时钟，直接路径只用于TRAIN，所有held保留旧固定合同。",
+        "publisher：base_train exact362/412 errors127；lex exact12/66 errors157；magpie_new_family exact2/52 errors144；ovos_double exact0/54 errors362；historical exact8/324 errors1043；pink_held exact0/116 errors600；matched_held exact0/36 errors130；kokoro_extra_held exact0/5 errors99；extra_train exact15/49 errors78；帧284760，SHA ffcaa4bc70b9bbe578dfe4303a51ee0d264265b59a5bbd280647dd59ad795520。 报告SHA 968bf06c24855857e2d6bbd28b6251f473de991272a067330c2bc66a7671a18f，路径审计SHA 202ce0eca202b76c7d3dc89f73df9988a2c812724d8f7236ccf9af4906efb30a。",
+        "相较Pink映射臂，物理held错误604→600，历史1057→1043，完整均不足；目标两正意图beam均0/5复制失败，拒绝以额外直接路径当音素准确证据。"
+      ],
+      "next_step": "继续分离词与来源证据，筛查独立自然合成渲染器元数据。"
+    },
+    {
+      "id": "V370",
+      "versions": [
+        370
+      ],
+      "title": "独立Maya-1原始合成源的有界元数据筛查",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "现有档案文件名、统一索引、V338来源无Maya或Kale-TTS别名命中。Publisher称原Maya-1描述设计10声线，CC BY 4.0，公版书文本，非Kokoro微调Kale输出；API元数据revision 3db59cb6b31aca88d955bfbd91ba771249fd961b，license cc-by-4.0。12配置为10独立声线配置+default/preview；公开viewer所见2值不代表全量。",
+        "公开duration过滤train/test均503；10声线配置各取最前20行元数据，本地普通文本归一化join，共200行、0精确命中；前后repo revision一致，未发送私有文本到外部、未获取音频或codec内容作为资产。十配置训练计数99166（不重复default统计）；仅代表有界样本，不能声称全库零重合。元数据回执SHA 533fc4e9d23a44ab1143d64e81a693f70d9f964a9bb203107c8d4685987e8514。",
+        "独立来源有潜力但当前未通过文本匹配准入，等待可用完整元数据筛选，暂不下载原始重型音频。注意Whisper QC不等于原生音素真值。"
+      ],
+      "next_step": "保持目前合格语料，继续严格按目标侧与近音侧分开审查。"
+    },
+    {
+      "id": "V371",
+      "versions": [
+        371
+      ],
+      "title": "物理扩充冻结临界音素及双目标与近音分侧审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "六个冻结权重，历史324同一暴露原件；普通256、目标近音20、三渲染器48，完整native路径质量，目标近音和三源全75类beam32。20目标附近各家族正意图5、近音5，分别报告正确完整phonetic reading，不是KWS唤醒或拒绝。",
+        "repeat: 普通exact4/256错误719 pair96/128, R/M50/64 V/B46/64；Mero正/近beam 1/1 各5，Vosen正/近beam 0/0 各5，both exact 1/10, relative 9/10；三源beam 0/48，错误317；SHA d7c0f0d68d790ef8e4a7b7ad466af2217ad9d6ebb907591abd0bf1ab652ded4c，报告SHA bfcbdeb922ea14e20850476498caf1d7c6b2cc2275b030047dedd0a2f1320205。",
+        "pink: 普通exact6/256错误712 pair93/128, R/M51/64 V/B42/64；Mero正/近beam 1/1 各5，Vosen正/近beam 0/1 各5，both exact 1/10, relative 10/10；三源beam 0/48，错误307；SHA cceec6c1118a700c9d9cab3c6e237d5462f4a2a372cfd065a07b0e18a6d00c90，报告SHA c21a0ce108eb90ae25ab437e90207f7441cccb36eaaacf71d5214fdd850649da。",
+        "vtl: 普通exact1/256错误724 pair91/128, R/M50/64 V/B41/64；Mero正/近beam 1/2 各5，Vosen正/近beam 1/0 各5，both exact 1/10, relative 10/10；三源beam 0/48，错误330；SHA a7727f22d6d928f6cd9003a7fac27779da630a728f32a8ec743662d911cf06df，报告SHA 3218ab6fd87888da5900bae709d7aa11da9bcf80a2e5ed662c7b6273327f525e。",
+        "mixed: 普通exact6/256错误719 pair94/128, R/M53/64 V/B41/64；Mero正/近beam 1/1 各5，Vosen正/近beam 0/1 各5，both exact 1/10, relative 9/10；三源beam 0/48，错误307；SHA 31ef62d3631d89c972a639c19ea6321738634ee950c8a4c2c78c396b68708c0f，报告SHA 2f634fea8b982e9fa93ab8223ccfcc190de09317d6d17b4e99b9ac2396122261。",
+        "breadth: 普通exact4/256错误747 pair95/128, R/M52/64 V/B43/64；Mero正/近beam 1/1 各5，Vosen正/近beam 0/0 各5，both exact 1/10, relative 10/10；三源beam 0/48，错误317；SHA 5d91295852248a710fd6f7d9552795b4570650702a16ec9b740f3faa51e7f569，报告SHA 1d47cf7de92d04cfbd16f52513a11edd38d53723bd706758e94a95576c29f80b。",
+        "publisher: 普通exact6/256错误698 pair91/128, R/M48/64 V/B43/64；Mero正/近beam 0/2 各5，Vosen正/近beam 0/1 各5，both exact 0/10, relative 10/10；三源beam 0/48，错误306；SHA ffcaa4bc70b9bbe578dfe4303a51ee0d264265b59a5bbd280647dd59ad795520，报告SHA 398a93c55bb5e20294d0b7bb3648575d4b3bda0c0b044fd5b676970edc630dcf。",
+        "前轮Magpie pooled 4/20实际Mero正1近2、Vosen正1近0，只有1/10双完整。当前publisher pooled3全部近音，两个正意图0/5；不能以总体正确读音或相对判别伪装目标命中。全部三源0/48 beam；共2880真实更新、66384呈现、1709624帧。侧报告SHA 3bb32d36530dae86d641b6e7bfa65b7e829d60c60ad59a8b119e06fb72e7b51e。"
+      ],
+      "next_step": "保留物理混合相对/局部研究成果，未通过全词；回到自然神经合成多渲染器有完整发音证据的覆盖，避免物理TTS不自然及单教师标签固化。独立完成Maya短句元数据匹配后再考虑实际音频。"
     }
   ]
 }

@@ -389,3 +389,11 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainabi
 `position_contrast.py` 实现完整CTC路径条件位置占用（保留重复音素状态）、跨源隐藏位置对比及同音素跨文本控制、训练侧配对来源方向投影。NumPy因果Conv/GRU训练器支持明确的隐藏梯度；以前向、导数、重复位置枚举和投影等价数值测试复用既有CI入口。局部音素对齐启发来自 [MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)，此处不是论文的完整复现或独立发音真值。
 
 不同渲染器138对同文本完整共享路径，教师两侧路径一致3/138而冻结学生134/138（训练侧）；等额配对对比、自对齐和异文本同音素参照均未解除来源泛化失败。冻结隐藏均值的源线性probe 60/60；训练侧配对来源方向投影可降低到约随机水平，但双隔离错误不改善，保留20组投影权重和失败证据。另用真正100条新Magpie同文本曝光替换完全匹配旧源重复槽，52个新词族错误197→159、完整0→2，OVOS仍0/54；历史三渲染器全词beam仍0/48。合计3232真实更新，76288呈现。新源覆盖是有证据的研究基线，不是产品晋升。完整档案保存实际权重、源隔离方案、关键统计与复现命令；公共索引只保留聚合结果。
+
+### V365–V371：物理原件来源覆盖及弱发音合同复核
+
+恢复515条历史合成原件，56,398个真实10ms FBank帧；49对Pink/VTL新词组，原始标签与完整native映射弱合同不改，另260词汇广度槽，残余原held分离。原412训练基线下六臂各480步，实际2880优化更新、66384样本呈现。新物理源显著降低若干错误数（混合配对36行 held 178→114，广度Pink held 859→526）但没有完整物理词识别；三独立渲染器全词beam仍0/48，所有正式模型不晋升。VTL原基线已有4条，不称完全未知来源。
+
+`publisher_phone_contract.py` 对原发表音标显式归一化常规字符、rhotic拆分，校验受保护临界音计数、可达性；不把字典或音标当声学真值。443条原发表音标均可映射，329属于原路径，114不属于；训练对照只改49条相同Pink的弱路径，评价仍使用原合同。尤其分开报告Mero及Vosen正/近音意图的exact phonetic reading：前轮4/20是1、2、1、0，当前publisher的3条全部为近音正确读出。**非检测、非拒绝率。**
+
+新候选原Maya-1语音元数据： [KaleComputer原始数据](https://huggingface.co/datasets/KaleComputer/kale-tts-1-data/viewer) 与 [发布者训练说明](https://huggingface.co/KaleComputer/kale-tts-1-tiny#training-data)。十配置各20行本地文本匹配0，默认时长过滤503；只是有界无音频预筛，不认定全量无重合。参考 [Synth4Kws](https://arxiv.org/abs/2407.16840) 和 [Articulatory Synthesis for Data Augmentation in Phoneme Recognition](https://www.isca-archive.org/interspeech_2022/krug22_interspeech.html)；总体来源/词组多样性和物理发音真实性均重要，不把其研究指标准确性移植到本项目。保留完整失败证据。

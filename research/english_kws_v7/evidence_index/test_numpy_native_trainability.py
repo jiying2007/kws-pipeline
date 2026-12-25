@@ -1,5 +1,6 @@
 import itertools, unittest
 import numpy as np
+from publisher_phone_contract import publisher_path
 from position_contrast import position_weights,contrast,cross_text_map,paired_source_projection
 from temporal_relation import posterior_relation,marginal_ctc,conditional_ctc_posterior
 from numpy_pcm_fbank import mel80,stack_frames,duplicate_pair_means,causal_residual
@@ -126,6 +127,13 @@ class TestNative(unittest.TestCase):
         rng=np.random.default_rng(17);h=rng.normal(size=(5,3));w=rng.normal(size=(4,3))
         np.testing.assert_allclose((h@P)@w.T,h@(w@P).T,atol=1e-12)
         with self.assertRaises(ValueError):paired_source_projection(np.zeros((4,3)),1)
+    def test_publisher_contract(self):
+        u={k:i+1 for i,k in enumerate(('ɹ','m','v','b','s','z','ə','ɡ','d͡ʒ','t͡ʃ'))}
+        y=[u[k] for k in ('ə','ɹ','ɡ','d͡ʒ','t͡ʃ','v')]
+        self.assertEqual(publisher_path(['ɚ','g','ʤ','ʧ','v'],u,[y],6),y)
+        with self.assertRaises(ValueError):publisher_path(['ɚ','g','ʤ','ʧ','b'],u,[y],6)
+        with self.assertRaises(ValueError):publisher_path(['?'],u,[y],6)
+        with self.assertRaises(ValueError):publisher_path(['m','m'],u,[[u['m'],u['m']]],2)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
