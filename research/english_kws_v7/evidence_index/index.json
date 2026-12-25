@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    346
+    351
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -3790,6 +3790,84 @@
         "实际8段各400步，共3200优化器步、74400呈现、1656800模型帧；局部课程改善已暴露普通错误，但新三源仍0/48完全，目标近音仍0/32；保留失败、不放宽目标。报告 SHA b87009cf410b5ff713caccbac86ba3955afec3f1423ea685fc9daf2e4310d1a2。"
       ],
       "next_step": "后续保留40ms结构作研究基线，恢复完整80bin FBank及原始独立普通词证据，训练前隔离词族/渲染器，避免基于teacher一致的窄集合过拟合；探索相对时序蒸馏及不依赖绝对教师对齐的全词监督，未达到双唤醒训练准入。"
+    },
+    {
+      "id": "V347",
+      "versions": [
+        347
+      ],
+      "title": "原始合成语料恢复与正式CI保留契约纠错",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "云盘此前重置；七个包含原始音频的历史存档原始版本 SHA/CRC 全验（另恢复一个仅缓存存档，无原始音频），按已有 V338 原始音频哈希精确恢复908/1123条，584训练和324既有held，未生成或重建缺失音频。训练来源：{'espeak': 168, 'tinyvoca': 168, 'magpie': 152, 'kokoro_commands': 36, 'ovos_full_phrase': 54, 'vtl_phone_expansion': 6}；215条未恢复，不猜测来源或替换字节。恢复报告SHA 7b791cd821ed42ec1152b9c9631bbbc07df2b6d6d19604112b93036074e52a91。",
+        "上一轮 CI 51708068025 的 python-contracts 失败是新增三个测试命令后 active workflow byte pin 未登记，不是声学测试失败；hosted两个下游依赖失败。保留故障和已验证原字节。修复 commit 2b9e6078a17886a5d5d9114c9d20e419a1bba4d7 只修改 active workflow 现行 pin 及追加单一维护回执，历史文件、verifier、门禁和所有测试未放松，现行 workflow SHA e70c3846390bbb0e0b4ff0fd3e490a8ef393504fa13de00a00ef28f6f9764c95，manifest SHA 2bd057c0cdfbce40c9c0dd2b649984a0e38e6515533bcdddcc5ada72f74277b9；新 CI 51712328815。"
+      ],
+      "next_step": "从合格原件重算80频带，检查与原固定降频缓存的数值一致性。"
+    },
+    {
+      "id": "V348",
+      "versions": [
+        348
+      ],
+      "title": "精确PCM字节回读与完整80频带特征恢复",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_BASELINE",
+      "observations": [
+        "908/908 原始16k PCM SHA 与既有回执完全一致，14086448 样本、86219 原始10ms帧；NumPy 25ms/10ms、DC、Povey、预加重、512 FFT、80 Mel，固定最大误差≤0.02、逐条平均≤0.0001的预登记降频复算门槛，全908通过。真实最大差 0.0096800327、逐条平均差的平均 3.5716126e-06。原80bin 未保留，不能宣称与原80bin位级一致；确立实际可用完整信息和真实尾部长度，不猜测padding。",
+        "584训练57775帧、324已有held28444帧；无新增语音或目标训练。公共NumPy FBank和端内零补、频率对照、无未来帧残差归一化及尺度/截帧测试；报告SHA 788aacdd82d76de61751cd2e6d3736b57a1dc4341233d9ea0dba3accc1bfbdf1。"
+      ],
+      "next_step": "当前真正的2x80对照与同源配对词族留出。"
+    },
+    {
+      "id": "V349",
+      "versions": [
+        349
+      ],
+      "title": "全频带20ms等宽对照及相对因果残差的实际训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "恢复数据中22条同文本TinyVoca/Magpie配对、同教师greedy native路径与各自原参考一致；14末词词族，预登记hash留出4词族（7文本14条），30条双源训练（15文本10词族），零现轮目标训练。既有324 held中48三渲染器，当前训练不含这些渲染器。已暴露历史，非新盲测。共享训练侧相邻频率pair均值方差，相同随机初始40875参数，4臂各800次CTC更新、24000呈现；40ms 4x40与20ms 2x80 raw/duplicate/causal残差，full/duplicate时钟、宽度、尺度、步数一致，隔离相邻频率信息。",
+        "40: TRAIN exact 30/30；词族held exact 0/14错误44；历史held exact0/324错误1591；新三源exact0/48错误382；目标近音exact0/20错误71；518400帧呈现，权重SHA 00aa83b1626ec624773099458e02c2838883d893599e7d7c44f52d8039b7eb8c，报告SHA 0cfc4e452362e04b24c3537ba98a45592598c88f58127c0e049c73d554dcbb91。",
+        "20dup: TRAIN exact 27/30；词族held exact 0/14错误45；历史held exact0/324错误1692；新三源exact0/48错误405；目标近音exact0/20错误93；1028800帧呈现，权重SHA 01691b75d2595f530b59eba213fca0319a7fd2ddb11385487fca34c1dc3a2596，报告SHA d0c62190a62c042bb3ba961d57be222a660017caec4ed24c4ec5cfacceea693e。",
+        "20full: TRAIN exact 30/30；词族held exact 0/14错误48；历史held exact0/324错误1661；新三源exact0/48错误426；目标近音exact0/20错误102；1028800帧呈现，权重SHA 4ed191eb8b377fb8a9f5f721468eadd43b20108a605794a131a8c4bb1a49a668，报告SHA d099db78432835e25554af8e02a0011bf0173e2483ad1a435ade6dfc3bc22539。",
+        "20cmn: TRAIN exact 30/30；词族held exact 0/14错误36；历史held exact0/324错误1567；新三源exact0/48错误376；目标近音exact0/20错误89；1028800帧呈现，权重SHA d2937f3d70b0411699ee47bf52f5850fc078254b9d102a7c6ee08250e7ea04e1，报告SHA 7209a156d01b60492ff1997bae55a582d1512b1f6b347f0eef5f694f0e496935。",
+        "真实训练 3200步、96000样本呈现、3604800模型帧。20ms全频带恢复训练30/30但lexical held错误比duplicate45→48恶化；因果均值残差降至36仍0/14，且所有324完整0，不能以训练拟合或频率恢复晋升。"
+      ],
+      "next_step": "固定同批原始特征做无拟合跨源匹配和四臂严格双侧判别。"
+    },
+    {
+      "id": "V350",
+      "versions": [
+        350
+      ],
+      "title": "跨词族双方向冻结全频带DTW匹配",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "14 held查询，对侧22个参考、相同文本匹配及其竞争者，训练侧固定均值方差，无权重拟合或自引用；每对采用相同帧RMS代价与最小累计路径归一化。Raw、duplicate、causal同字词和相同频率宽度。duplicate top1 7/14, rank_sum 34; full top1 8/14, rank_sum 33; causal top1 7/14, rank_sum 28。",
+        "全频带仅7→8/14；残差rank改善但top1=7，非全词生成或独立标签证据。报告SHA b61362cd65a81ba96e607837ec563f2da5e4dccccc95034f341628747119420a"
+      ],
+      "next_step": "在相同恢复历史原件上固定四模型相对分辨率，评价临界辅音的不利样本。"
+    },
+    {
+      "id": "V351",
+      "versions": [
+        351
+      ],
+      "title": "冻结四臂R/M与V/B相对声学拒绝对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "四个固定权重在恢复324历史held中可作路径对比的276行：256普通、20目标/近音（138完整配对）。其余48官方native参考无配对。原有同一冻结完整native路径合同的均匀路径质量比较，非阈值或产品唤醒认定。初次审计入口同名模块导入错误保留日志，更名恢复后全部执行。",
+        "40 普通双侧 4/128，R/M初 2/32、R/M中 2/32、V/B初 0/32、V/B中 0/32；目标近音双侧 0/10；报告SHA c1dee4a9f615b762bedcfd35fa529758b07d847eb09f8489170975b8f894080a。",
+        "20dup 普通双侧 24/128，R/M初 8/32、R/M中 16/32、V/B初 0/32、V/B中 0/32；目标近音双侧 1/10；报告SHA b96be65dd600fdde2ea0656953d916e77be0bd2495c5a9bb5d86cde81744bc93。",
+        "20full 普通双侧 23/128，R/M初 16/32、R/M中 6/32、V/B初 1/32、V/B中 0/32；目标近音双侧 0/10；报告SHA 60961e9183c09b0200a3c2361716b16351b3fd94963af6e2b6343765ecf77e84。",
+        "20cmn 普通双侧 12/128，R/M初 11/32、R/M中 1/32、V/B初 0/32、V/B中 0/32；目标近音双侧 0/10；报告SHA 6400b6a16615797804780e394e8c87b357329acc2503b662c2baba2749f53f81。",
+        "全频率与粗频率在训练拟合有差异，但独立词族和三源完整均0；V/B最多1/64、目标近音最多1/10，40ms在目标错误较少，不能以残差的某项指标替代临界声学效果。拒绝全部模型。"
+      ],
+      "next_step": "保留80bin真实前端和低算力40ms研究基线；下阶段用584恢复普通训练语料扩大跨音素覆盖，按渲染器与词族设立匹配对照；优先独立声学路径监督和相对时序蒸馏，禁止再用小样本记忆结果晋升或放宽门槛。"
     }
   ]
 }

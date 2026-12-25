@@ -1,5 +1,6 @@
 import itertools, unittest
 import numpy as np
+from numpy_pcm_fbank import mel80,stack_frames,duplicate_pair_means,causal_residual
 from numpy_native_trainability import ctc_loss_gradient,logsoftmax,greedy,NativeNumpy,pack_trimmed_clock
 class TestNative(unittest.TestCase):
     def test_ctc_enumeration_and_gradient(self):
@@ -25,6 +26,32 @@ class TestNative(unittest.TestCase):
         z=x.copy();z[-1]=1e6
         np.testing.assert_array_equal(pack_trimmed_clock(z,2),b)
         with self.assertRaises(ValueError):pack_trimmed_clock(x[:1],2)
+    def test_full_frequency_frontend(self):
+        x=np.zeros(880,dtype=np.int16)
+        a=mel80(x)
+        self.assertEqual(a.shape,(4,80))
+        np.testing.assert_allclose(a,np.log(np.finfo(np.float32).eps),atol=1e-6)
+        np.testing.assert_array_equal(mel80(x+123),a)
+        with self.assertRaises(ValueError):mel80(x.astype(float))
+        f=np.arange(5*80,dtype=float).reshape(5,80)
+        raw=stack_frames(f,2,True)
+        dup=stack_frames(duplicate_pair_means(f),2,True)
+        self.assertEqual(raw.shape,dup.shape)
+        np.testing.assert_array_equal(raw[-1,80:],0)
+        np.testing.assert_array_equal(dup.reshape(-1,80)[0::1][:5].reshape(-1,40,2).mean(2),f.reshape(-1,40,2).mean(2))
+        self.assertFalse(np.array_equal(raw,dup))
+        np.testing.assert_array_equal(stack_frames(f,4,False)[-1,40:],0)
+        g=f.copy();g[3:]*=-10
+        np.testing.assert_array_equal(causal_residual(f)[:3],causal_residual(g)[:3])
+    def test_pcm_scaling_and_snip_edges(self):
+        # Construct integer numerical fixture only, not a delivered audio asset.
+        x=np.random.default_rng(42).integers(-1000,1001,size=1040,dtype=np.int16)
+        a=mel80(x)
+        self.assertEqual(a.shape,(5,80))
+        np.testing.assert_array_equal(mel80(-x),a)
+        np.testing.assert_allclose(mel80(x+100),a,atol=2e-5)
+        np.testing.assert_allclose(mel80(2*x)-a,np.log(4),atol=3e-5)
+        np.testing.assert_array_equal(mel80(np.r_[x,np.int16(1)]),a)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
