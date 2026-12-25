@@ -537,3 +537,15 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_source_pair_balance.p
 12 臂实际 1092 更新、36768 次普通样本呈现；固定历史原件 3072 次学生评测。不完整负例初始梯度极小；同查询、同输入物理时钟配对排序虽获得非饱和梯度，却未高于同预算 CTC。所有新候选否决。96 条新独立合成普通原件（8 词汇链、3 未进入当前训练声线、2 已知渲染器家族）每组 4 条：完整查询、真实短前缀、较短词尾、完整竞争尾词；不使用剪接冒充原件或将合成意图当独立真值。12 臂同钟实际增量 1152 前向（同量批次对照）、共同前缀再 1152 前向。真实新原件开放完整序列全部 0/96。两冻结独立观察器对原件及同钟各实际 forward，384 次；Kale 16/16 相对整组双支持且 29/64 严格双一致，Flock 2/8 相对整组、0/32 严格双一致。严格证据仍不足，但明确声源质量问题。下一阶段在新普通语料中优先利用可靠可控发音来源，同时保持跨源、跨词族、跨声线的真实对照。
 
 有限状态的 96 新普通输入两种自动机，192 次学生前向及 960 数值配对检查，最大差 <5e-16；NumPy float64 状态最大 1776 / 3544 字节、转移表 23088 / 46072 字节，并非 SSC305 内存或功耗测试。101 项数值测试正常/-O/-OO 完成。公开只保留聚合记录和可复用算法，完整原始音频、权重及逐条诊断私有留存。科研依据：[No Word Left Behind](https://arxiv.org/abs/2602.08930)、[CTC-aligned KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Re-Weighted Interval Loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)。本研究独立设计，未声称复现论文。
+
+### V544–V554：实际第二渲染器、词族/声线分割与来源质量配额消融
+
+研究使用 [Piper LibriTTS-R medium](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/libritts_r/medium/MODEL_CARD) 的固定版本、78,580,914 字节 ONNX、904 预置声线和发布者 eSpeak 前端；模型卡说明 [LibriTTS-R CC BY 4.0](https://www.openslr.org/141/) 及 Lessac 微调来源。纯合成非商业研究，未下载真人训练音频、不分发模型权重，不能声称与观察器训练谱系完全隔离。另固定 espeakng-loader 0.2.4 恢复 Flock 原厂 G2P。生成与输入合同使用实际提交 token，原件及留出标签私有。
+
+272 真新合成原件（144普通训练意图、80新真实留出、48前端诊断）+36 单声线新原件，合计 308。1088 原始/同钟两观察器真实推理+72 单声线raw推理。数值路径修复：验收近似归一的float32缓存后，先float64精确重新归一，再作长期概率守恒；增加220帧缓存回归，避免将舍入误差误认为真实概率错误。已完成教师后验缓存直接回读重算，未重跑前向。
+
+`source_quota.py` 提供确定性精确组级quota优化，穷举证明在固定文本组和4/4/4源数量下的质量/逆向选择，不读留出。质量152、逆向127、哈希135（训练侧弱证据）。同源音频相对分数高于时长基线不等于真实发音标签；真实留出双观察器严格全四组：Kale 1/8、Piper 0/8、Flock vendor 0/4。同声线Flock eSpeak前端对原32诊断及16新原件均未恢复严格完整；不能将不同声音的相对效果误归因于前端修复。
+
+八臂同预算800更新/25344普通呈现，2048冻结历史评估及2304额外真实普通 forward。新80原件匹配重复旧549错误，Kale519、Flock526、四声线Piper394、均衡432、质量434、逆向438、单声线Piper442；全部0/80开放严格完整。四声线教师双严格11/48低于单声线16/48，但真实留出错误394低于442，支持固定文本下声线多样性价值（随机波形不保证逐样本确定性）。质量优先分数不足以替代学生跨源验证。历史目标意图区分局部改善，不作为训练目标准入。105数值测试在normal/-O/-OO执行通过。正式双模型与真实设备验收未完成，后续优先扩大真实可控普通词族与跨声线来源，再比较容量上限；失败实验永久保留。
+
+参考 [Synth4KWS](https://www.isca-archive.org/syndata4genai_2024/zhu24_syndata4genai.html)、[TTS 域差异研究](https://www.isca-archive.org/syndata4genai_2024/park24b_syndata4genai.pdf) 与 [LLM-Synth4KWS](https://www.isca-archive.org/interspeech_2025/zhu25b_interspeech.html)。独立实验，不冒称复现文献结果。

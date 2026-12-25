@@ -57,6 +57,17 @@ class PresenceTests(unittest.TestCase):
                         self.assertAlmostEqual(v['conditional'],np.exp(-model.conditional_gradient(p[:i],True)[0]),places=12)
             with self.assertRaises(ValueError):st.push(p[0])
             st.reset();self.assertEqual(st.ticks,0);self.assertEqual(st.probabilities()['hit'],0)
+    def test_cached_float32_normalization(self):
+        from ctc_presence import PresenceStream
+        p=logsoftmax(np.random.default_rng(19).normal(size=(220,7))).astype(np.float32)
+        m=CTCPresence([[1,2,1,3]],7);s=PresenceStream(m,len(p))
+        for row in p:v=s.push(row)
+        l,g=m.score_gradient(p,True)
+        self.assertAlmostEqual(v['hit'],np.exp(-l),places=12)
+        self.assertAlmostEqual(v['hit']+v['nohit'],1,places=12)
+        np.testing.assert_allclose(g.sum(1),0,atol=1e-10)
+        # Grossly unnormalized inputs still fail closed.
+        with self.assertRaises(ValueError):m.score_gradient(p+.01,True)
     def test_validation_and_all_symbols(self):
         for p in ([],[[0]],[[4]],[[1],[1]]):
             with self.assertRaises(ValueError):CTCPresence(p,4)

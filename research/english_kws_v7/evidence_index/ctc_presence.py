@@ -43,7 +43,10 @@ class CTCPresence:
     def _masked_loss(self,logp,mask):
         p=np.asarray(logp,dtype=np.float64)
         if p.ndim!=2 or p.shape[1]!=self.classes or len(p)<1 or not np.isfinite(p).all() or not np.allclose(np.logaddexp.reduce(p,axis=1),0,atol=1e-6,rtol=0):raise ValueError('invalid posterior')
-        a=np.exp(p);q=np.zeros((len(p),self.C))
+        # Float32 cached log-posteriors can differ from exact normalization
+        # by a few ulps per tick. Validate first, then renormalize in float64
+        # so the long-horizon probability conservation check remains strict.
+        a=np.exp(p-np.logaddexp.reduce(p,axis=1,keepdims=True));q=np.zeros((len(p),self.C))
         for k,c in enumerate(self.mapping):q[:,c]+=a[:,k]
         f=np.zeros((len(p)+1,self.S));f[0,0]=1.
         flat=self.dest.ravel()
@@ -117,7 +120,7 @@ class PresenceStream:
         a=self.automaton;p=np.asarray(logp,dtype=np.float64)
         if self.ticks>=self.max_ticks:raise ValueError('window exhausted; explicit reset required')
         if p.shape!=(a.classes,) or not np.isfinite(p).all() or not np.isclose(np.logaddexp.reduce(p),0,atol=1e-6,rtol=0):raise ValueError('invalid tick')
-        q=np.bincount(a.mapping,weights=np.exp(p),minlength=a.C)
+        q=np.bincount(a.mapping,weights=np.exp(p-np.logaddexp.reduce(p)),minlength=a.C)
         self.state=np.bincount(a.dest.ravel(),weights=(self.state[:,None]*q).ravel(),minlength=a.S)
         if not np.isclose(self.state.sum(),1,atol=1e-8,rtol=0):raise ValueError('mass not conserved')
         self.ticks+=1

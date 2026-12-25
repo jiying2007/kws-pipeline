@@ -432,4 +432,6 @@ from test_delayed_occupancy import DelayTests
 
 from test_ctc_presence import PresenceTests
 
+from test_source_quota import SourceQuotaTests
+
 if __name__=='__main__':unittest.main()
