@@ -55,13 +55,16 @@ def train_bridge(examples,prior):
             for k in set(context_keys(src,i)):counts[k][a]+=1
     return dict(counts)
 
-def bridge_decode(seq,prior,counts,*,minimum_context=4,contextual=True):
-    """Fixed back-off; use most frequent segment only (no forced target match)."""
+def bridge_segments(seq,prior,counts,*,minimum_context=4,contextual=True,protected=()):
+    """Fixed back-off with optional invariant native segments at critical phones."""
     if not seq or type(minimum_context) is not int or minimum_context<1:raise ValueError('bad decode contract')
     out=[]
     for i,p in enumerate(seq):
         opts=prior.get(base_phone(p))
         if not opts:raise ValueError('unsupported phone')
+        if base_phone(p) in protected:
+            if len(opts)!=1:raise ValueError("protected phone must have one exact native mapping")
+            out.append(tuple(opts[0]));continue
         keys=context_keys(seq,i)
         keys=keys if contextual else keys[-2:]
         chosen=None
@@ -70,5 +73,9 @@ def bridge_decode(seq,prior,counts,*,minimum_context=4,contextual=True):
             if sum(c.values())>=minimum_context:
                 chosen=min(c,key=lambda a:(-c[a],min(_edit(a,b) for b in opts),a));break
         if chosen is None:chosen=tuple(opts[0])
-        out.extend(chosen)
+        out.append(tuple(chosen))
     return tuple(out)
+
+def bridge_decode(seq,prior,counts,*,minimum_context=4,contextual=True,protected=()):
+    """Fixed back-off; use most frequent segment only (no forced target match)."""
+    return tuple(i for a in bridge_segments(seq,prior,counts,minimum_context=minimum_context,contextual=contextual,protected=protected) for i in a)

@@ -344,3 +344,18 @@ V329 对178既有原始后验回读：71 held，官方原生词典52条完整可
 四个 [OpenVoiceOS](https://huggingface.co/OpenVoiceOS) 固定版本的同普通文本 Edge、Piper、无参考自动 OmniVoice 原件48条，四个文本×三源×4；每条publisher metadata/LFS原始SHA，排除声线转换/参考真人，源QC与声线仍不完全等价。UncovAI/MeloTTS 数据发布者[论文](https://arxiv.org/abs/2601.20510)说明随机抽样对话，公开音频文件没有逐行文本索引，不能按文件名配对。48新单条教师前向1488帧、2旧控制、五冻结39头240读出。原生75类官方词典开放beam完整35/48，对比39头最多6/48（两合同不同）。native_phone_paths.py 固定V262映射扩到39类，完整投影仅12/48包含官方参考，阈值及发音合同不能直接等同。
 
 native_lexicon_bridge.py 实际从两个书面发音词典的4000普通唯一重音词拟合固定左/右/双侧上下文及重音回退，以1000粗词族不重叠普通词（整个四短语相关词族、目标近音均排除）验证：固定单路径exact371，频次单音素613，有向上下文723，错误1109→467/5781；固定有限变体oracle552/1000。48原始开放后验：固定投影12、上下文单路径17、固定与两桥路径并集29、官方词典35，均/48；并集更宽松，不能冒充新音频识别准确率。文本桥及固定路径算法自动测试；词典对、逐条标注和私有权重不公开。无声学优化更新、正式目标训练/产品验收不变。
+
+
+### 临界辅音保护、真实native学生训练和流式反事实（V336–V341）
+
+参考 [joint-multigram pronunciation alignment](https://www.isca-archive.org/icslp_2002/bisani02_icslp.html)、[CTC-aligned streaming open-vocabulary KWS](https://arxiv.org/abs/2406.07923) 与 [causality mismatch in streaming KWS distillation](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.html)。这里只执行固定字典桥与已有纯合成原件的实际学生反事实，不声称复现论文结果。
+
+V336 固定桥接在384历史普通原生开放后验中，固定投影→并集完整61→84，双侧182/192不变；有向单路74、180/192，存在源退化。32历史目标/近音3→9自身完整，其中正意图2→4/16、近音自身1→5/16，不能转为唤醒触发。V337 独立词族29个书面严格单差对、官方native均不同；固定/保护/并集双侧官方匹配15/18/19于29，交叠0；发布者OVOS十个manifest严格118文本无可用目标相关普通最小对，未下载无用音频。
+
+V338 659普通纯合成训练、464冻结开发原件全部实际原始PCM FBank回放，27,164匹配教师时钟组（17,001TRAIN），初次V171相对路径错误保留，256项逐SHA修复，24分块可恢复。causal_native_student.py 四10ms帧合一40ms时钟，低参因果Conv/GRU，native75输出，partial EOS flush，与非因果教师感受野不同。训练路径38 native类别。
+
+V339 同24轮、同初始/slots，CTC/教师KL/联合三臂实际训练。ctc 40875参数、504步、15816呈现，普通双侧53/192、完整0/384，目标自身0/32（beam），新三源官方 reference beam 0/48、greedy错误404/468；kd 40875参数、504步、15816呈现，普通双侧58/192、完整0/384，目标自身0/32（beam），新三源官方 reference beam 0/48、greedy错误461/468；both 40875参数、504步、15816呈现，普通双侧55/192、完整0/384，目标自身0/32（beam），新三源官方 reference beam 0/48、greedy错误419/468；未执行目标训练和正式模型晋升。
+
+V340 同权重模型逐40ms tick运行48片段，host单线程PyTorch计时（仅模型，不含前端/解码，不是SSC305指标）：ctc maxdiff 3.8147e-06，argmax变化0，mean/p99 0.2340/2.3200ms；kd maxdiff 5.72205e-06，argmax变化0，mean/p99 0.1853/1.7381ms；both maxdiff 3.8147e-06，argmax变化0，mean/p99 0.1870/1.5445ms。V341 train-only选择teacher index lag的相同中央帧对照：ctc lag 1，held KL 1.8148→1.7244；kd lag 0，held KL 1.5315→1.5315；both lag 0，held KL 1.5489→1.5489。移位不是实际时延，不以局部收益改变门槛。权重及完整声学证据私有保留；公共算法与测试、聚合指标、失败结论、可复现索引完整保留。
+
+训练原件整词自身仅6/659、0/659、4/659（教师176/659）；KD和联合训练选lag0，故优先解决学生本身可训练性及时间分辨率，并设固定训练拟合门槛，不把简单全局lag或扩大相同剂量当成解决方案。

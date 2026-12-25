@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    335
+    341
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -3604,6 +3604,110 @@
         "新教师checkpoint、冻结候选和桥SHA保留；本轮48真实教师前向1488帧+2旧控制，240冻结读出，178旧缓存诊断，4000字典词实际拟合，0声学优化更新，0新目标训练。报告 3cca499d38b2a246f86f9397ea80c4717eb456113ffdacf50991893aff4e94f9。"
       ],
       "next_step": "下一阶段独立普通词源上预登记发音桥：保留明确多参考与不确定性，先证明词典桥对目标相关临界音素的跨源开放支持，再做等预算小端侧学生蒸馏。保持原始目标拒绝门槛及真实产品暂缓。"
+    },
+    {
+      "id": "V336",
+      "versions": [
+        336
+      ],
+      "title": "保护临界辅音的冻结原生发音桥真实反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V334文本桥权重900432b992f48daab33d1dc0acf2aeb5d23fd87f7f40db9f08bfd0ee6712e899；416历史真实原生后验SHA回读，384普通+32目标近音诊断。保留原意图标签，普通文本重音路径须与原标签相符，目标仅指定意图，不训练。保护R/M/V/B/S/Z单native segment，交集失败关闭；open beam与均匀完整path CTC比较，扩大参考并集不是主指标。",
+        "ordinary：fixed pair=182/192 exact=61/384 wrong=2 overlap=0, context pair=180/192 exact=74/384 wrong=2 overlap=0, protected pair=180/192 exact=74/384 wrong=2 overlap=0, union pair=182/192 exact=84/384 wrong=2 overlap=0。",
+        "target：fixed pair=15/16 exact=3/32 wrong=0 overlap=0, context pair=15/16 exact=9/32 wrong=0 overlap=0, protected pair=15/16 exact=9/32 wrong=0 overlap=0, union pair=15/16 exact=9/32 wrong=0 overlap=0。",
+        "ordinary_tail_disjoint：fixed pair=93/94 exact=33/188 wrong=0 overlap=0, context pair=93/94 exact=41/188 wrong=0 overlap=0, protected pair=93/94 exact=41/188 wrong=0 overlap=0, union pair=93/94 exact=41/188 wrong=0 overlap=0。",
+        "ordinary_stress_supported：fixed pair=182/192 exact=61/384 wrong=2 overlap=0, context pair=180/192 exact=74/384 wrong=2 overlap=0, protected pair=180/192 exact=74/384 wrong=2 overlap=0, union pair=182/192 exact=84/384 wrong=2 overlap=0。",
+        "ordinary/r-m/initial：fixed pair=46/48 exact=21/96 wrong=0 overlap=0, context pair=46/48 exact=28/96 wrong=0 overlap=0, protected pair=46/48 exact=28/96 wrong=0 overlap=0, union pair=46/48 exact=28/96 wrong=0 overlap=0。",
+        "ordinary/r-m/medial：fixed pair=46/48 exact=7/96 wrong=0 overlap=0, context pair=46/48 exact=7/96 wrong=0 overlap=0, protected pair=46/48 exact=7/96 wrong=0 overlap=0, union pair=46/48 exact=7/96 wrong=0 overlap=0。",
+        "ordinary/v-b/initial：fixed pair=45/48 exact=16/96 wrong=2 overlap=0, context pair=43/48 exact=19/96 wrong=2 overlap=0, protected pair=43/48 exact=19/96 wrong=2 overlap=0, union pair=45/48 exact=19/96 wrong=2 overlap=0。",
+        "ordinary/v-b/medial：fixed pair=45/48 exact=17/96 wrong=0 overlap=0, context pair=45/48 exact=20/96 wrong=0 overlap=0, protected pair=45/48 exact=20/96 wrong=0 overlap=0, union pair=45/48 exact=30/96 wrong=0 overlap=0。",
+        "有向桥单路的V99旧VITS exact18→10、Magpie双侧16→15，不能用聚合收益隐藏负面；并集counterfactual恢复。目标正意图2→4/16、近音自身1→5/16，非唤醒触发判定；原声学门槛保持。报告 adceab47ed4dfbaa499f460dc942f6be88a6f2feebf9947282e9ea66793745dc，按源及方向 2d87b57a6ebdd86d287a90d0cce92fea1b3be8a1e4a0d91884a362b1c44e8f7a。"
+      ],
+      "next_step": "独立词族的严格成对字典对照以及原件源筛查。"
+    },
+    {
+      "id": "V337",
+      "versions": [
+        337
+      ],
+      "title": "独立词族临界音素双侧字典对照与公开源拒绝",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V334完整held-family pool，排除所有训练粗词族、面板和目标近音族。exact单重音ARPA R/M或V/B差异，29对均官方native不同，25对官方也单差；只是书面词典非实际发音。",
+        "R/M 13对：fixed 双侧官方匹配8 交叠0 交叉覆盖0, context 双侧官方匹配10 交叠0 交叉覆盖0, protected 双侧官方匹配10 交叠0 交叉覆盖0, union 双侧官方匹配11 交叠0 交叉覆盖0。",
+        "V/B 16对：fixed 双侧官方匹配7 交叠0 交叉覆盖0, context 双侧官方匹配8 交叠0 交叉覆盖0, protected 双侧官方匹配8 交叠0 交叉覆盖0, union 双侧官方匹配8 交叠0 交叉覆盖0。",
+        "OVOS十个已发布manifest（7旧+3新固定版本，3新Git blob/LFS SHA校验），118严格普通词/词组，0个exact临界单差对，未下载无用音频；VTL匹配音频+landmarks无成对合格。Rime PhonBench已发布音频为真人；WordSpoof gated且混合真人/克隆且9.53GB，未取。保留负面筛查。字典 6702b3c654d882ef62c9f28ab47472bdb79e921e32880bfbe51862108fbd580f，metadata a767f9d257715728e76a719d56d620a6abab15161f3a1469757b1700e34e3638。"
+      ],
+      "next_step": "不用不匹配来源，转入已有原始合成普通音频的因果native学生真实训练。"
+    },
+    {
+      "id": "V338",
+      "versions": [
+        338
+      ],
+      "title": "真实原件及教师后验对齐的四帧因果学生输入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "659 原始普通合成训练（552旧、96 V318、11 V326），无目标近音；464已暴露held（384普通+32目标/近音+48三渲染器）。每条音频和native缓存哈希全验，初次V171相对路径错误，256项只改前缀逐项SHA恢复，保留失败日志，4工作者24分块断点。已完成1123音频原件真实重放Kaldi80 FBank，27164个匹配教师native时钟组，训练17001；四10ms帧组为40ms，频率相邻平均、最后不足组EOS零补；非因果teacher并非等感受野。",
+        "所有659原始参考可达（1路径330，2路径305，3路径24），硬路径覆盖38 native类别，训练与held明确区隔，训练scaler独立。plan SHA 7c4d78e3016690e5a10b0eb212b95918b3311da28e925aba76a7f2639dc6dc97，不导入人声或新增目标训练。"
+      ],
+      "next_step": "严格同初始化同预算对比文字CTC、native posterior KL、联合损失。"
+    },
+    {
+      "id": "V339",
+      "versions": [
+        339
+      ],
+      "title": "真实因果native小学生三臂训练与冻结声学对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "真实三臂独立初始化逐元素相同，因果Conv/GRU 75native输出、同参数规模、同659条24轮，固定CTC有限路径及mask teacher KL，联合0.5/0.5，不更改样本标签或门槛。",
+        "ctc 参数40875 更新504 样本呈现15816 帧408024 SHA a19ac184dd94b9d40d5546617ff6730329e3319f86437fa88e4e239f1631e931；旧普通/扩展 union pair 13/64 40/128、exact 0/128 0/256；目标union pair6/16、greedy/beam exact 0/0于32；新三声源官方native完整 greedy/beam 0/0于48, 错误404/468。",
+        "kd 参数40875 更新504 样本呈现15816 帧408024 SHA e69746af3678f0ccded793d7f0feac8cb272bec03df664779697213cb2cf039f；旧普通/扩展 union pair 20/64 38/128、exact 0/128 0/256；目标union pair6/16、greedy/beam exact 0/0于32；新三声源官方native完整 greedy/beam 0/0于48, 错误461/468。",
+        "both 参数40875 更新504 样本呈现15816 帧408024 SHA 42294f35febdbe35d2710de261f69e737d2b9e7bd50d76e6c54cc653bf64965b；旧普通/扩展 union pair 15/64 40/128、exact 0/128 0/256；目标union pair1/16、greedy/beam exact 0/0于32；新三声源官方native完整 greedy/beam 0/0于48, 错误419/468。",
+        "无目标优化，原始teacher official greedy36/48、beam35/48，故不能以小学生泛化代替教师；报告 524e32870240c231d930ab101a9365efc9e0a9b3010417f6217e0c6c3636eccf。"
+      ],
+      "next_step": "保留所有模型和淘汰原因，固定权重验证逐tick流式及原生时钟差异。"
+    },
+    {
+      "id": "V340",
+      "versions": [
+        340
+      ],
+      "title": "冻结native因果学生真实逐tick流式运行",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "实际冻结模型48源新短语1488组，单线程PyTorch host逐tick；每clip reset，offline对照。同训练模型权重；无FBank/PCM/CTC/端侧真实时延，native学生状态独立于W11。",
+        "ctc frames 1488, maxdiff 3.8147e-06, id changes 0, parity True, mean 0.23405 ms/p99 2.32001 ms 每40ms tick, state 1472B (模型状态不含框架/缓存), host process HWM 398596 KiB。",
+        "kd frames 1488, maxdiff 5.72205e-06, id changes 0, parity True, mean 0.18528 ms/p99 1.73811 ms 每40ms tick, state 1472B (模型状态不含框架/缓存), host process HWM 398852 KiB。",
+        "both frames 1488, maxdiff 3.8147e-06, id changes 0, parity True, mean 0.18700 ms/p99 1.54449 ms 每40ms tick, state 1472B (模型状态不含框架/缓存), host process HWM 398852 KiB。",
+        "公共causal_native_student.py等权重流式接口和状态契约、mask padding 梯度/partial frame/causality测试；实际报告 43eb3fa3586f2641172ce1f85f280193f7300e0afe4fb6974f0caccd60138cd4。"
+      ],
+      "next_step": "固定权重划定训练拟合与教师时钟差异。"
+    },
+    {
+      "id": "V341",
+      "versions": [
+        341
+      ],
+      "title": "真实小学生训练拟合与非因果教师时钟错位诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "所有现有原始学生前向使用同冻结特征，训练与held分开，固定裁掉两端4组，-4..+4 teacher index shift相同中心帧数；只在训练聚合选择lag，held回读，不将shift当作设备时延。",
+        "ctc 训练字典path exact 6/659，教师exact 176/659，与教师greedy相同 2/659；训练选lag 1组，held frame KL 零lag 1.81480→选lag 1.72439。",
+        "kd 训练字典path exact 0/659，教师exact 176/659，与教师greedy相同 18/659；训练选lag 0组，held frame KL 零lag 1.53148→选lag 1.53148。",
+        "both 训练字典path exact 4/659，教师exact 176/659，与教师greedy相同 3/659；训练选lag 0组，held frame KL 零lag 1.54888→选lag 1.54888。",
+        "不能把非因果teacher逐帧KL视为可实现；参考因果temporal relation distillation，需同预算对照及全词声学结果。报告 17ce0835a61a3c8e1c3332deecc6029e309f39d02fbc666570aa00b93316f55a。",
+        "训练本身仅6/659、0/659、4/659完整，教师176/659；KD与联合训练选择lag0，简单全局移位不足以解释失败。必须先解决小学生可训练性和过粗时间分辨率，而非继续扩大剂量或声称时延已定位。"
+      ],
+      "next_step": "预登记小普通词训练可拟合性门槛；固定数据与参数预算比较40ms与20ms/10ms因果读出，加入非因果教师的相对时间关系或序列蒸馏对照，先证明训练收敛和全词泛化，再执行独立双唤醒模型训练；不放宽目标或真实验收门槛。"
     }
   ]
 }
