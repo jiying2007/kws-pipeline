@@ -529,3 +529,11 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_source_pair_balance.p
 固定 328 普通合成训练行、V398 初始权重，11 个匹配候选实际 1144 更新，32736 样本呈现，2816 次冻结评测；纯 CTC 重训导出字节及指标完全复现。教师完整仅 91/328，同文本同完整合同 94 组 eSpeak 3/138、TinyVoca 76/138。正负延迟、质量匹配和跨源弱占据移植均未解决完整序列与拒绝，所有候选否决。16 普通原 PCM 的四种等时长流式尾部干预，11 候选 704 实际增量前向及同量整块对照，固定同钟，所有共享前缀 logits 差 0；人工缺失或拼接并非真负例标签，相对分数不是误触发计数。96 项数值契约在正常、-O、-OO 通过；正式模型及真实产品验收暂缓。证据索引记录全部候选 SHA、关键分母、失败原因和私有复现报告哈希。
 
 科研参考：[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[Guiding Frame-Level CTC Alignments Using Self-knowledge Distillation](https://www.isca-archive.org/interspeech_2024/kim24d_interspeech.html)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)。本研究为独立有界对照，不声称复现论文结果。
+
+### V529–V543：精确 CTC 子串事件、共同前缀完成、真实部分重叠挑战
+
+`ctc_presence.py` 提供通用 CTC 折叠子串自动机（任意一种完整合同出现即事件）、共同前缀条件完成（直接保留 prefix-only 质量，避免概率相消）和显式有限窗口 forward-only 状态。非查询类可精确合并，重复音须跨 blank；穷举、稀有路径、有限差分、完整/重复/重叠、stream prefix parity 和显式窗口耗尽测试由现有入口统一执行。接口未设置阈值，不是生产实时触发器；吸收式事件不自动滚动、不得将子串当词边界。
+
+12 臂实际 1092 更新、36768 次普通样本呈现；固定历史原件 3072 次学生评测。不完整负例初始梯度极小；同查询、同输入物理时钟配对排序虽获得非饱和梯度，却未高于同预算 CTC。所有新候选否决。96 条新独立合成普通原件（8 词汇链、3 未进入当前训练声线、2 已知渲染器家族）每组 4 条：完整查询、真实短前缀、较短词尾、完整竞争尾词；不使用剪接冒充原件或将合成意图当独立真值。12 臂同钟实际增量 1152 前向（同量批次对照）、共同前缀再 1152 前向。真实新原件开放完整序列全部 0/96。两冻结独立观察器对原件及同钟各实际 forward，384 次；Kale 16/16 相对整组双支持且 29/64 严格双一致，Flock 2/8 相对整组、0/32 严格双一致。严格证据仍不足，但明确声源质量问题。下一阶段在新普通语料中优先利用可靠可控发音来源，同时保持跨源、跨词族、跨声线的真实对照。
+
+有限状态的 96 新普通输入两种自动机，192 次学生前向及 960 数值配对检查，最大差 <5e-16；NumPy float64 状态最大 1776 / 3544 字节、转移表 23088 / 46072 字节，并非 SSC305 内存或功耗测试。101 项数值测试正常/-O/-OO 完成。公开只保留聚合记录和可复用算法，完整原始音频、权重及逐条诊断私有留存。科研依据：[No Word Left Behind](https://arxiv.org/abs/2602.08930)、[CTC-aligned KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Re-Weighted Interval Loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)。本研究独立设计，未声称复现论文。

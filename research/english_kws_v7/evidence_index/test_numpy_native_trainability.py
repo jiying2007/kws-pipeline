@@ -430,4 +430,6 @@ from test_prefix_refresh import TestPrefixRefresh
 
 from test_delayed_occupancy import DelayTests
 
+from test_ctc_presence import PresenceTests
+
 if __name__=='__main__':unittest.main()
