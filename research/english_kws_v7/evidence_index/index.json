@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    341
+    346
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -3708,6 +3708,88 @@
         "训练本身仅6/659、0/659、4/659完整，教师176/659；KD与联合训练选择lag0，简单全局移位不足以解释失败。必须先解决小学生可训练性和过粗时间分辨率，而非继续扩大剂量或声称时延已定位。"
       ],
       "next_step": "预登记小普通词训练可拟合性门槛；固定数据与参数预算比较40ms与20ms/10ms因果读出，加入非因果教师的相对时间关系或序列蒸馏对照，先证明训练收敛和全词泛化，再执行独立双唤醒模型训练；不放宽目标或真实验收门槛。"
+    },
+    {
+      "id": "V342",
+      "versions": [
+        342
+      ],
+      "title": "恢复冻结证据及40ms小样本真实训练可拟合性",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "恢复旧冻结证据，24 分块逐 SHA 校验，1,123 条缓存、3,016 条参考路径全部可达；训练 659 条/1,012 条路径，最小余量3 tick、最大45，11条含重复标签，教师greedy完整176/659，blank 11186/17001。独立审计 SHA c222b965f736479b5475f3d57f6a7f8e8a51a83091e973ef0576809f1241d036。",
+        "云环境重置无PyTorch；新增NumPy等权重因果Conv/GRU和解析CTC梯度，自有旧权重采用严格白名单数据读取。旧冻结CTC的464/464逐条greedy完全一致，非位级数值等价；CTC有限路径枚举及梯度、全参数GRU有限差分验证。24条仅TRAIN且教师greedy唯一字典路径一致的普通语料，多来源，无目标近音训练。固定40ms 40875参数，400更新各9600呈现，189600帧。硬CTC vs前100更新教师硬路径CE再300 CTC；均保留原始40ms缓存、相同初始化和旧训练scaler。",
+        "ctc 训练exact 4/24，CTC损失 0.70889、blank 289/474，held 0/464。权重 SHA c2a3601d79be8feb50a0b7f4180a4f6641cd8ce9c9f25c4b2a18aa7ac4bef436。",
+        "warmup 训练exact 12/24，CTC损失 0.29417、blank 224/474，held 0/464。权重 SHA fe13f12a19d9254c1c301c935428cf9481f794e1f6dbdf008d43f9fe9dad247c。",
+        "门槛22/24仅诊断，均未达标；原模型同子集1/24。报告SHA a2579494fdaccfca5f7e68a2276f126da84ae87a12d5d6efd7984c16073779b3"
+      ],
+      "next_step": "对相同24条使用匹配的截尾40ms与20ms时钟；另对两条学习历史等额续训。"
+    },
+    {
+      "id": "V343",
+      "versions": [
+        343
+      ],
+      "title": "等宽同样本匹配40ms与20ms因果时钟",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "40ms原缓存4个10ms x40频率均值帧；原80频率信息已丢失、最终组准确有效长度未知。两臂均移除最终40ms组；40ms不重叠与20ms末端40ms窗口重叠，前半窗零填；帧身份反事实及因果窗口测试通过。仅检验时钟+循环更新+感受野联动，不称纯时延或80bin恢复。相同参数40875、400更新及9600样本呈现。",
+        "40ms 实际帧呈现 180000，exact 4/24，CTC损失 0.68279，blank 259/450，held 0/464；权重 SHA df9e0e7fc51f453abd8f7fbbefef4f7868ca13d68d3e87492a6b9b9a213bd931，报告 SHA 1fb8cff510366c95ccab43ae00a74c3ed7b4ecf23a834abd844f918ea531a494。",
+        "20ms 实际帧呈现 360000，exact 2/24，CTC损失 0.96877，blank 765/900，held 0/464；权重 SHA 64e4d01b9327feb912cddeeb9e233bc5b226e7463832d7bfb66a739262fe4dfe，报告 SHA e38e65924d176ad2819f3adeabd0dfe21e17fedb678a728e54c24b53bd9aa085。",
+        "20ms多一倍模型步数、训练更差，拒绝以细时钟本身作为优化；10ms或80bin未执行，无原始FBank。"
+      ],
+      "next_step": "保留40ms，优先查明优化预算和路径 warmup。"
+    },
+    {
+      "id": "V344",
+      "versions": [
+        344
+      ],
+      "title": "40ms学生小样本训练门槛真实通过",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V342两条固定学习历史各400追加CTC更新，均从全新零AdamW moments开始，相同TRAIN批、步数、参数。",
+        "ctc: 起始 4/24→24/24，首次记录通过22/24为追加第200步，结束CTC损失0.01304，held 0/464；权重 SHA 06fa3444b871ab8252ee738cbd08af4382957c6aea2be93ee12b41098262e1f3，报告 SHA 77e2c51564e8fde55329a0ebe77b40fe227f6021af0a8193beaeb41bd98bdab1。",
+        "warmup: 起始 12/24→24/24，首次记录通过22/24为追加第100步，结束CTC损失0.01319，held 0/464；权重 SHA 29115d3ebc65c4fa19b4152ab59fba736154b62e0e2988264851d1b8c5d1fca0，报告 SHA a6f99d98dc758e70033ee65d4d1ef33dc38c134893707ce9d6f004f65e822624。",
+        "双方都达24/24训练可拟合，证明40ms小模型并非结构性不能拟合；对齐warmup加快收敛，独立声源泛化仍失败。"
+      ],
+      "next_step": "扩大高一致TRAIN集合检验拟合与泛化分离。"
+    },
+    {
+      "id": "V345",
+      "versions": [
+        345
+      ],
+      "title": "唯一教师路径普通样本课程扩大到84条",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "84条原TRAIN唯一路径教师greedy一致普通样本；含原24＋新纳入60，固定同一100遍、各400更新8400呈现179200帧。两臂继承同预算学习历史，重置AdamW，同随机21条批序；训练门槛76/84，60条不是新独立held。",
+        "ctc: TRAIN 27→65/84，原24 24/24，新纳入 41/60，held 0/464；权重 SHA 1aeed52597282586ed12bfecab22789274123ed99a9d111e6121b41cb3136c83，报告 SHA 1e154539176e28649c62412c35e3a38dd112b51e8d115bf2bba4cd5ed9490bff。",
+        "warmup: TRAIN 33→81/84，原24 24/24，新纳入 57/60，held 1/464；权重 SHA 5aea3be6423e8e2c8e15372af549b858e5901e70f4446628456a63f8452d43e7，报告 SHA e5c7e38d5d0fbd4ffc83b7837040250a1b0bc5a013e9c3e52695e34844de1236。",
+        "warmup历史通过训练门槛，纯CTC历史未达；训练与held明显分离，不晋升。"
+      ],
+      "next_step": "固定三模型执行464条完整词与双侧相对诊断，不用训练结果替代泛化。"
+    },
+    {
+      "id": "V346",
+      "versions": [
+        346
+      ],
+      "title": "冻结84样本课程研究权重泛化及近音退役",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "原V339硬CTC与V345两条冻结权重，464条同一已暴露held原件特征，原75类路径合同不变，联合参考均匀CTC路径质量和greedy最小编辑距离；forward-only与已测梯度实现质量一致验证。",
+        "base 普通384错误1743、exact0/384、双侧相对53/192；目标近音32错误161、exact0/32、双侧相对6/16；三渲染器48错误404/468、exact0/48；SHA a19ac184dd94b9d40d5546617ff6730329e3319f86437fa88e4e239f1631e931。",
+        "ctc 普通384错误1694、exact0/384、双侧相对84/192；目标近音32错误115、exact0/32、双侧相对6/16；三渲染器48错误354/468、exact0/48；SHA 1aeed52597282586ed12bfecab22789274123ed99a9d111e6121b41cb3136c83。",
+        "warmup 普通384错误1557、exact1/384、双侧相对83/192；目标近音32错误113、exact0/32、双侧相对7/16；三渲染器48错误393/468、exact0/48；SHA 5aea3be6423e8e2c8e15372af549b858e5901e70f4446628456a63f8452d43e7。",
+        "实际8段各400步，共3200优化器步、74400呈现、1656800模型帧；局部课程改善已暴露普通错误，但新三源仍0/48完全，目标近音仍0/32；保留失败、不放宽目标。报告 SHA b87009cf410b5ff713caccbac86ba3955afec3f1423ea685fc9daf2e4310d1a2。"
+      ],
+      "next_step": "后续保留40ms结构作研究基线，恢复完整80bin FBank及原始独立普通词证据，训练前隔离词族/渲染器，避免基于teacher一致的窄集合过拟合；探索相对时序蒸馏及不依赖绝对教师对齐的全词监督，未达到双唤醒训练准入。"
     }
   ]
 }

@@ -359,3 +359,15 @@ V339 同24轮、同初始/slots，CTC/教师KL/联合三臂实际训练。ctc 40
 V340 同权重模型逐40ms tick运行48片段，host单线程PyTorch计时（仅模型，不含前端/解码，不是SSC305指标）：ctc maxdiff 3.8147e-06，argmax变化0，mean/p99 0.2340/2.3200ms；kd maxdiff 5.72205e-06，argmax变化0，mean/p99 0.1853/1.7381ms；both maxdiff 3.8147e-06，argmax变化0，mean/p99 0.1870/1.5445ms。V341 train-only选择teacher index lag的相同中央帧对照：ctc lag 1，held KL 1.8148→1.7244；kd lag 0，held KL 1.5315→1.5315；both lag 0，held KL 1.5489→1.5489。移位不是实际时延，不以局部收益改变门槛。权重及完整声学证据私有保留；公共算法与测试、聚合指标、失败结论、可复现索引完整保留。
 
 训练原件整词自身仅6/659、0/659、4/659（教师176/659）；KD和联合训练选lag0，故优先解决学生本身可训练性及时间分辨率，并设固定训练拟合门槛，不把简单全局lag或扩大相同剂量当成解决方案。
+
+### V342–V346：小学生训练收敛与跨源泛化分离
+
+`numpy_native_trainability.py` 是轻量 NumPy 因果 Conv/GRU + CTC 的研究实现；`test_numpy_native_trainability.py` 用路径枚举、重复音标签、数值梯度、GRU 所有参数有限差分及匹配时钟窗口验证。在无需 PyTorch 的环境恢复上一轮原生75类特征缓存和固定权重；旧464条逐条 greedy 回放完全一致（不声明位级等价）。保留两臂初始化、完整400更新曲线、冻结权重、全部已暴露验证及退役理由于私有原始研究档案。只用原始普通合成训练数据、不生成新音频、未训练正式双唤醒词，不把教师一致当作声学真值。
+
+本轮先验证1,123条缓存3,016条参考路径全部可达，原40ms最小训练余量3组。24条匹配比较硬CTC与100步教师硬路径CE后CTC，400步为4/24和12/24；等额续训后双方24/24。匹配截尾40与20ms的400步分别4/24与2/24，20ms双倍tick未改良；无法恢复80个原始频率bin，不宣称完成全分辨率实验。扩至84条高一致普通TRAIN，65/84及81/84，但已暴露held仅0/464和1/464、新三渲染器0/48；保留失败而非晋升。基线、各候选 SHA 与精确复现报告摘要见统一索引 V342–V346；私有档案具备运行入口、权重和完整回执。公共数值测试入口：
+
+```sh
+python3 -B research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
+python3 -B -O research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
+python3 -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
+```
