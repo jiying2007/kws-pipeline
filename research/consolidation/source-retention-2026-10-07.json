@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 94129,
-      "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
-      "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
+      "bytes": 94529,
+      "sha256": "e70c3846390bbb0e0b4ff0fd3e490a8ef393504fa13de00a00ef28f6f9764c95",
+      "git_blob_sha1": "27e39e022ee58b6f86b735a399bf6b79eea79bde"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55747,6 +55747,36 @@
         }
       ],
       "execution_authority": "Existing host test environment only. No device, training or product approval."
+    },
+    {
+      "id": "english-kws-numpy-student-ci-retention-20261225",
+      "date": "2026-12-25",
+      "base_commit": "071c69e928e957d21beea50873b1d3c489614e5c",
+      "source_commit": "4fc45870b147fac8a2867c505a7757739be1d565",
+      "previous_manifest_sha256": "86ee62099cd4514602cc9327c86839efcc54dc3a23d072045e5d24748bdcafd2",
+      "workflow_source_changed": true,
+      "scope": "Register exactly the three added NumPy student numerical contract test invocations in the existing acoustic environment.",
+      "rationale": "Repair current active workflow byte pin after the V342–V346 test integration. Preserve original retained workflow, historical maintenance entries, all required checks and qualification gates.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94129,
+            "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
+            "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94529,
+            "sha256": "e70c3846390bbb0e0b4ff0fd3e490a8ef393504fa13de00a00ef28f6f9764c95",
+            "git_blob_sha1": "27e39e022ee58b6f86b735a399bf6b79eea79bde"
+          }
+        }
+      ],
+      "execution_authority": "Constructed mathematical fixtures only; no audio generation, private data, fit or device qualification."
     }
   ],
   "current_added_active_workflows": [
