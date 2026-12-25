@@ -493,3 +493,9 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_matched_acoustic_cont
 python3 -B research/english_kws_v7/evidence_index/test_ctc_transition.py
 python3 -B -OO research/english_kws_v7/evidence_index/test_ctc_transition.py
 ```
+
+### 合成源上下文的互补编码干预
+
+`context_intervention.py` 仅在同形状、同 dtype、匹配文本 token 布局的上下文编码上交换选定列，并同时生成互补干预；固定 token 时长与随机潜变量应由调用者验证。正向焦点替换与反向互补替换是同张量，不得重复计数。编码改变量、波形谱差和独立观察器区分均不等于完整发音真值。应报告原始双向可区分的联合分母与两种交换的共同方向；不得将混合目标语料自动作为训练标签。
+
+数值测试由现有 `test_numpy_native_trainability.py` 统一入口收集，并保留 `test_context_intervention.py` 单独运行方式。现有活动 CI 的保留 SHA 不变。

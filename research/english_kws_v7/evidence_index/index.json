@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    455
+    469
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -5757,6 +5757,161 @@
         "固定报告或复现材料SHA 75fe4f23a9bf5c040314282c0ba589f434ef1097ec9f0fcd62425dff80c21ead, 9e1319230b9ea9802714659f33850545f07592769fdd1993daaabac996613e2f, e094761ae9495ebc54ca69f171236db3f01c774ccbb703f9769e44e05a2dd20f, 2ffab3007b53fb59bee7830a7e59fa997ac4f438bc4f85a89885177ffcfa39ec"
       ],
       "next_step": "后续仅以跨独立渲染器真实完整序列一致性为必要条件，优先探索改进生成音素身份与去源依赖的序列监督，而非继续重排已饱和候选。"
+    },
+    {
+      "id": "V456-V459",
+      "versions": [
+        456,
+        457,
+        458,
+        459
+      ],
+      "title": "单列源编码音素身份干预、波形因果与双观察器全词反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定同源完整token时表和seed0、48原始WAV字节精确重现，32单token变化配对；互补反向交换实际同张量不重复计数。64新原件、1388544原24k样本，64不同原件，0与原件相同。",
+        "ordinary编码改变量指定单列比例中位数0.0958，五列邻域比例0.5092。",
+        "target_intent编码改变量指定单列比例中位数0.0907，五列邻域比例0.4583。",
+        "固定名义焦点/外部/全段及±80ms区域的波形谱差相对原件投影，不作为音素标签。",
+        "ordinary|focal焦点交换更接近另一原件 14/16，互补交换1/16，投影中位数0.773/0.342，非加性交互0.466。",
+        "ordinary|outside焦点交换更接近另一原件 0/16，互补交换16/16，投影中位数0.072/0.925，非加性交互0.392。",
+        "ordinary|whole焦点交换更接近另一原件 1/16，互补交换16/16，投影中位数0.204/0.759，非加性交互0.417。",
+        "ordinary|minus80焦点交换更接近另一原件 1/16，互补交换15/16，投影中位数0.297/0.733，非加性交互0.368。",
+        "ordinary|plus80焦点交换更接近另一原件 3/16，互补交换14/16，投影中位数0.385/0.703，非加性交互0.481。",
+        "target_intent|focal焦点交换更接近另一原件 16/16，互补交换2/16，投影中位数0.881/0.131，非加性交互0.343。",
+        "target_intent|outside焦点交换更接近另一原件 0/16，互补交换16/16，投影中位数0.105/0.885，非加性交互0.426。",
+        "target_intent|whole焦点交换更接近另一原件 5/16，互补交换10/16，投影中位数0.376/0.571，非加性交互0.406。",
+        "target_intent|minus80焦点交换更接近另一原件 6/16，互补交换10/16，投影中位数0.393/0.553，非加性交互0.417。",
+        "target_intent|plus80焦点交换更接近另一原件 8/16，互补交换10/16，投影中位数0.490/0.526，非加性交互0.406。",
+        "64干预原件×三个冻结检查点=192实际前向，全clip同长度无端点搜索，完整路径相对概率；只在原完整两个方向都明确者上计作用。",
+        "whistle ordinary 原双向10/16；合格分母内焦点偏向另一原件2，互补偏向另一原件6。",
+        "whistle target_intent 原双向12/16；合格分母内焦点偏向另一原件6，互补偏向另一原件3。",
+        "whistle Mero 原双向5/8；合格分母内焦点偏向另一原件1，互补偏向另一原件3。",
+        "whistle Vosen 原双向7/8；合格分母内焦点偏向另一原件5，互补偏向另一原件0。",
+        "hubert ordinary 原双向9/16；合格分母内焦点偏向另一原件2，互补偏向另一原件3。",
+        "hubert target_intent 原双向9/16；合格分母内焦点偏向另一原件6，互补偏向另一原件2。",
+        "hubert Mero 原双向6/8；合格分母内焦点偏向另一原件3，互补偏向另一原件2。",
+        "hubert Vosen 原双向3/8；合格分母内焦点偏向另一原件3，互补偏向另一原件0。",
+        "mean ordinary 原双向4/16；合格分母内焦点偏向另一原件2，互补偏向另一原件4。",
+        "mean target_intent 原双向6/16；合格分母内焦点偏向另一原件1，互补偏向另一原件2。",
+        "mean Mero 原双向5/8；合格分母内焦点偏向另一原件0，互补偏向另一原件2。",
+        "mean Vosen 原双向1/8；合格分母内焦点偏向另一原件1，互补偏向另一原件0。",
+        "双观察器 ordinary 原双向7/16，焦点共同向另一原件1，互补共同向另一原件1，两种交换共同按身份方向1，严格两个greedy完整0。",
+        "双观察器 target_intent 原双向6/16，焦点共同向另一原件3，互补共同向另一原件1，两种交换共同按身份方向2，严格两个greedy完整0。",
+        "双观察器 Mero 原双向3/8，焦点共同向另一原件1，互补共同向另一原件1，两种交换共同按身份方向0，严格两个greedy完整0。",
+        "双观察器 Vosen 原双向3/8，焦点共同向另一原件2，互补共同向另一原件0，两种交换共同按身份方向2，严格两个greedy完整0。",
+        "目标名义局部谱差16/16更近另一原件而原双向合格仅6/16，焦点共同3/6、互补1/6；全词正确并未由物理局部直接得到。四种构造测试通过。",
+        "固定报告或复现材料SHA ee260a8057646892097c97334100dc7aec1e86a7ea403c74326a2974aaa5916d, ae5b0355739916dcb946777e1c3a626d083402d8893f176f783f3a0628f7e8a3, 901ce708712f3e20e147b6d3db9fbb76fc185530b972f5ac28d3ee0695810148, df78cadaf794adfae41a0e4a4b55b2556560fc91f4eacf23c9a1df65e8e113df, 23df10f7b2e5fe1a4255cb0fd14f7964663b2c6c6df7db45b6642092d8d3b79b, c41e2a7848cc7760c86641ebf924c1bbd0fa7720215028a0c28afac933ee5727"
+      ],
+      "next_step": "互补交换扩展固定五列邻域，检验音素表示是否分布在相邻上下文。"
+    },
+    {
+      "id": "V460-V462",
+      "versions": [
+        460,
+        461,
+        462
+      ],
+      "title": "固定五列源编码邻域互补干预与整词身份迁移",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定同源完整token时表和seed0、48原始WAV字节精确重现，32单token变化配对；互补反向交换实际同张量不重复计数。64新原件、1388544原24k样本，64不同原件，0与原件相同。",
+        "ordinary编码改变量指定单列比例中位数0.0958，五列邻域比例0.5092。",
+        "target_intent编码改变量指定单列比例中位数0.0907，五列邻域比例0.4583。",
+        "固定名义焦点/外部/全段及±80ms区域的波形谱差相对原件投影，不作为音素标签。",
+        "ordinary|focal焦点交换更接近另一原件 16/16，互补交换0/16，投影中位数0.938/0.043，非加性交互0.341。",
+        "ordinary|outside焦点交换更接近另一原件 7/16，互补交换10/16，投影中位数0.449/0.557，非加性交互0.457。",
+        "ordinary|whole焦点交换更接近另一原件 12/16，互补交换5/16，投影中位数0.598/0.398，非加性交互0.423。",
+        "ordinary|minus80焦点交换更接近另一原件 16/16，互补交换0/16，投影中位数0.888/0.127，非加性交互0.382。",
+        "ordinary|plus80焦点交换更接近另一原件 14/16，互补交换1/16，投影中位数0.839/0.211，非加性交互0.465。",
+        "target_intent|focal焦点交换更接近另一原件 16/16，互补交换0/16，投影中位数0.968/0.003，非加性交互0.243。",
+        "target_intent|outside焦点交换更接近另一原件 9/16，互补交换7/16，投影中位数0.554/0.419，非加性交互0.487。",
+        "target_intent|whole焦点交换更接近另一原件 11/16，互补交换4/16，投影中位数0.688/0.267，非加性交互0.416。",
+        "target_intent|minus80焦点交换更接近另一原件 16/16，互补交换1/16，投影中位数0.934/0.072，非加性交互0.331。",
+        "target_intent|plus80焦点交换更接近另一原件 15/16，互补交换0/16，投影中位数0.934/0.071，非加性交互0.302。",
+        "64干预原件×三个冻结检查点=192实际前向，全clip同长度无端点搜索，完整路径相对概率；只在原完整两个方向都明确者上计作用。",
+        "whistle ordinary 原双向10/16；合格分母内焦点偏向另一原件8，互补偏向另一原件2。",
+        "whistle target_intent 原双向12/16；合格分母内焦点偏向另一原件8，互补偏向另一原件0。",
+        "whistle Mero 原双向5/8；合格分母内焦点偏向另一原件4，互补偏向另一原件0。",
+        "whistle Vosen 原双向7/8；合格分母内焦点偏向另一原件4，互补偏向另一原件0。",
+        "hubert ordinary 原双向9/16；合格分母内焦点偏向另一原件8，互补偏向另一原件0。",
+        "hubert target_intent 原双向9/16；合格分母内焦点偏向另一原件8，互补偏向另一原件1。",
+        "hubert Mero 原双向6/8；合格分母内焦点偏向另一原件5，互补偏向另一原件1。",
+        "hubert Vosen 原双向3/8；合格分母内焦点偏向另一原件3，互补偏向另一原件0。",
+        "mean ordinary 原双向4/16；合格分母内焦点偏向另一原件4，互补偏向另一原件2。",
+        "mean target_intent 原双向6/16；合格分母内焦点偏向另一原件6，互补偏向另一原件0。",
+        "mean Mero 原双向5/8；合格分母内焦点偏向另一原件5，互补偏向另一原件0。",
+        "mean Vosen 原双向1/8；合格分母内焦点偏向另一原件1，互补偏向另一原件0。",
+        "双观察器 ordinary 原双向7/16，焦点共同向另一原件5，互补共同向另一原件0，两种交换共同按身份方向5，严格两个greedy完整0。",
+        "双观察器 target_intent 原双向6/16，焦点共同向另一原件6，互补共同向另一原件0，两种交换共同按身份方向6，严格两个greedy完整0。",
+        "双观察器 Mero 原双向3/8，焦点共同向另一原件3，互补共同向另一原件0，两种交换共同按身份方向3，严格两个greedy完整0。",
+        "双观察器 Vosen 原双向3/8，焦点共同向另一原件3，互补共同向另一原件0，两种交换共同按身份方向3，严格两个greedy完整0。",
+        "相同原件合格分母，普通双观察器按身份双向1/7→5/7，目标2/6→6/6；但所有干预严格双greedy全词仍0。物理焦点更近另一原件16/16，名义外部变化显著增加，不能把宽邻域视为孤立音素。",
+        "固定报告或复现材料SHA b9090b5963351d049830d27107a4e51044733f955103fcef9e6fcb387b42db0d, 3bb10db4f85a216b5484c3668699efa908da054768107c966b12ab94f389981b, c6e885bf3ac721cbf5664ef1b865905c3dd06ae164ada497897f8efbfb737875, 37e8f0b31e7414d03a1740fe655fa143fbd263a7214154fbe4815321af6e7e60"
+      ],
+      "next_step": "只在普通词上使用预声明相对标签弱监督，训练与独立渲染器比较。"
+    },
+    {
+      "id": "V463-V467",
+      "versions": [
+        463,
+        464,
+        465,
+        466,
+        467
+      ],
+      "title": "独立Kale同文本原始语料与Flock反事实普通训练比较",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "独立Kale同普通文本路径两设计声线，32原件中24新原、8按SHA复用；三冻结模型×32=96次前向；与Flock seed0两声线同文本比对。",
+        "flock 双观察器双向7/16，严格双greedy0/16；whistle双向10/16 严格2/16；hubert双向9/16 严格0/16；mean双向4/16 严格0/16。",
+        "kale 双观察器双向8/16，严格双greedy5/16；whistle双向12/16 严格7/16；hubert双向9/16 严格6/16；mean双向6/16 严格0/16。",
+        "四声线两个渲染器全部相对支持0/8，严格0/8。未取得跨渲染器完整真值。",
+        "普通312旧＋六个Junco相同文本弱标签样本，原始vs五列混合，三词族由两独立观察器相对双向门槛确定；不是严格完整标签。两臂各96更新2544呈现72760帧。保持Goldfinch与Kale全来源留出及目标仅验证。",
+        "固定报告或复现材料SHA c6554f7e46dd453f42ab91d09fb7864b0f2f2901cfd299b575decacf6feb7d12, 174b4bb2293a9df86a288631875d28b881af0633e8f834e2ebe873ff4c610baf, 0ca536f0b272abb5d8d1329e050ebb78e96e46f600b330052d9a9d152fa7ca47, 37e8f0b31e7414d03a1740fe655fa143fbd263a7214154fbe4815321af6e7e60, bee0e0e4f549ae4ba6e760f0bb7ae947442b621bb9581f25340f766473efdb90"
+      ],
+      "next_step": "严格greedy一致的Kale f06恰为同三词族，按完全相同训练配置比较其监督收益。"
+    },
+    {
+      "id": "V468",
+      "versions": [
+        468
+      ],
+      "title": "纠正活动CI字节锁定并恢复全部数值测试执行",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "上轮51746788653 python-contracts第77步失败：active CI byte count changed，两个hosted依赖失败，不是声学模块错误。已恢复与source-retention manifest完全相同的94529字节、SHA e70c3846390bbb0e0b4ff0fd3e490a8ef393504fa13de00a00ef28f6f9764c95、git blob 27e39e022ee58b6f86b735a399bf6b79eea79bde。历史23870字节原始CI与源保留manifest均未改。",
+        "现有CI入口在所有类声明后执行，显式收集三个新独立数值套件；normal/-O/-OO各57测试本地通过，未降低门禁。修复commit 91d0d3371be98eb10b07b221ac04a031d8a2847d 已更新原PR #970，新CI 51749622334 运行中。",
+        "固定报告或复现材料SHA 200d51203df121c8b6fe33ea3de573772d71028522ebca8eddde5086fd566e63, 08f20fb25c1ecf2f95f0a6493512acf022890c64ea5980cef7790a8110e32a71, bdb7d8367f976b0f084ea45aaf297c791871952fa37b04601455a1c39bc63fb7, 16388aab8797e7063de667b9e0904139904cbf92b3d5398b2b1ad391403df482"
+      ],
+      "next_step": "保留现有锁定工作流与自动测试入口，等待真实托管CI结果，不取消执行。"
+    },
+    {
+      "id": "V469",
+      "versions": [
+        469
+      ],
+      "title": "严格整词一致Kale监督与Flock原始/反事实同词同训练比较",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "4权重同128原件读回：基准、Junco原始、Junco五列干预、Kale f06严格双greedy普通六条。三个新实际训练臂完全相同312旧+6同文本，严格臂同样仅已暴露普通词。无目标近音训练；Kale f06对严格臂为训练声音，s057b和Flock两声线保留。",
+        "original SHA 3fc63b13e7da305828b68ed48f2eec16b3e083ddfd23c6e5d1bd2e46c9b8fa28 steps 96 presentations 2544 frames 72760；flock|ordinary|False|goldfinch 18/20 完整8/10 greedy0 首项10；flock|ordinary|False|junco 14/20 完整4/10 greedy0 首项9；flock|ordinary|True|goldfinch 7/12 完整1/6 greedy0 首项6；flock|ordinary|True|junco 9/12 完整3/6 greedy7 首项6；flock|target_intent|False|Mero 7/16 完整0/4 greedy0 首项0；flock|target_intent|False|Vosen 4/16 完整0/4 greedy0 首项4；kale|ordinary|False|f06 7/10 完整2/5 greedy0 首项4；kale|ordinary|False|s057b 7/10 完整2/5 greedy0 首项5；kale|ordinary|True|f06 4/6 完整1/3 greedy0 首项3；kale|ordinary|True|s057b 5/6 完整2/3 greedy0 首项3。",
+        "original 旧普通回归：lex errors136 exact16/66；magpie errors168 exact0/52；ovos errors355 exact0/54；history errors1083 exact11/324。",
+        "hybrid SHA 22430766ab6a4a11b05be32a641844fa4e5c2c1e6561f47ab187c744b0c9a3d8 steps 96 presentations 2544 frames 72760；flock|ordinary|False|goldfinch 19/20 完整9/10 greedy0 首项9；flock|ordinary|False|junco 15/20 完整5/10 greedy0 首项9；flock|ordinary|True|goldfinch 7/12 完整1/6 greedy0 首项6；flock|ordinary|True|junco 9/12 完整3/6 greedy6 首项6；flock|target_intent|False|Mero 7/16 完整0/4 greedy0 首项0；flock|target_intent|False|Vosen 4/16 完整0/4 greedy0 首项4；kale|ordinary|False|f06 8/10 完整3/5 greedy0 首项4；kale|ordinary|False|s057b 7/10 完整2/5 greedy0 首项5；kale|ordinary|True|f06 4/6 完整1/3 greedy0 首项3；kale|ordinary|True|s057b 5/6 完整2/3 greedy0 首项3。",
+        "hybrid 旧普通回归：lex errors136 exact16/66；magpie errors171 exact0/52；ovos errors355 exact0/54；history errors1093 exact7/324。",
+        "base SHA 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af steps 0 presentations 0 frames 0；flock|ordinary|False|goldfinch 16/20 完整7/10 greedy0 首项8；flock|ordinary|False|junco 13/20 完整3/10 greedy1 首项9；flock|ordinary|True|goldfinch 8/12 完整2/6 greedy0 首项6；flock|ordinary|True|junco 6/12 完整0/6 greedy0 首项6；flock|target_intent|False|Mero 8/16 完整0/4 greedy0 首项0；flock|target_intent|False|Vosen 4/16 完整0/4 greedy0 首项4；kale|ordinary|False|f06 7/10 完整2/5 greedy0 首项4；kale|ordinary|False|s057b 7/10 完整2/5 greedy0 首项5；kale|ordinary|True|f06 3/6 完整0/3 greedy0 首项3；kale|ordinary|True|s057b 5/6 完整2/3 greedy0 首项3。",
+        "base 旧普通回归：lex errors138 exact17/66；magpie errors166 exact0/52；ovos errors370 exact0/54；history errors1083 exact6/324。",
+        "kale_strict SHA 97f01883f5a93822aa7e1eb8895badf7e5943c81554e7110975d93b8a2c3a6cd steps 96 presentations 2544 frames 72944；flock|ordinary|False|goldfinch 19/20 完整9/10 greedy0 首项10；flock|ordinary|False|junco 14/20 完整4/10 greedy0 首项10；flock|ordinary|True|goldfinch 8/12 完整2/6 greedy0 首项6；flock|ordinary|True|junco 6/12 完整0/6 greedy0 首项6；flock|target_intent|False|Mero 8/16 完整0/4 greedy0 首项0；flock|target_intent|False|Vosen 4/16 完整0/4 greedy0 首项4；kale|ordinary|False|f06 7/10 完整2/5 greedy0 首项5；kale|ordinary|False|s057b 7/10 完整2/5 greedy0 首项5；kale|ordinary|True|f06 5/6 完整2/3 greedy3 首项3；kale|ordinary|True|s057b 6/6 完整3/3 greedy0 首项3。",
+        "kale_strict 旧普通回归：lex errors135 exact16/66；magpie errors170 exact0/52；ovos errors368 exact0/54；history errors1104 exact6/324。",
+        "严格臂同渲染器留声线已知词族5→6/6完整2→3/3，Flock同族Goldfinch8/12、Junco6/12维持base；不同族Goldfinch16→19/20但原始/混合18/19相近。三臂Mero目标0/4，Vosen4/4但完整均0/4，严格整词一致标签不能保证跨源迁移。拒绝晋升。",
+        "固定报告或复现材料SHA 174b4bb2293a9df86a288631875d28b881af0633e8f834e2ebe873ff4c610baf, d1576e089a96f7d639206ece580c95b39c8f8f4db43b0902c51e6bda620fb682"
+      ],
+      "next_step": "根据实际严格监督迁移效果重新审视生成源头：增加独立声源与可确认的完整序列，而非合成目标标签未经核验就训练。"
     }
   ]
 }
