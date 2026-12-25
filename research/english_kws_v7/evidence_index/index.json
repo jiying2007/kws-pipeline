@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    496
+    507
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -6340,6 +6340,95 @@
         "固定报告或复现材料SHA 197d231fd5ac2fb616cec79b3fc3196da892829b89cf2681b90352fb2c2b8851, 132b978ed6a0252c116d71b00e5fa57d61d744c64e51f9f93b1bdb4292538383, 87a872dd6b8c265a11ad996d1ecb524ab46fa1db7609055a471be298c5887592, d8b512cc5818399e824bbc0b15dc1c4491e59771369f2cfa50ded4ff880629fd, cbe1cb16e6989414f42e239804492e2042ae85588b3b07fd893ae06ed5ce6347, ce998148191b1375774e82733cf936570d48b5ecc9037fd6fff8284457a4021b, 91bc772b713e5c8dc3afb41ed66e6b4591eb3e542e78106dc95ab322ce32c0e8"
       ],
       "next_step": "更优方向是普通完整序列的声学预训练及跨声源完整发音契约，不再仅以风险目标、搜索或载体替换作为解决方案。保持严格独立声源/词族及最终目标隔离。"
+    },
+    {
+      "id": "V497-V499",
+      "versions": [
+        497,
+        498,
+        499
+      ],
+      "title": "独立教师中/末层真实输出提取与原始波形契约",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "两既有INT8 ONNX添加中/末层输出，原始模型不修改，8条/教师原logits完全相等（max0，argmax0变化）。392普通原始PCM逐条SHA与既有FBank一致；328训练、48声源词族留出、16三重留出。784次真实教师前向，固定物理帧时钟，隐藏向量有限；无目标训练。",
+        "固定报告或复现材料SHA d9427c14ac4914abc9bb505e9ab0f9a3af73d17eb9fda067cb3ba8c528baccae, 336801f1943a920fcab63298bb5d00db7c62fec36349f948d392dd767f3427fd, 2c89871a86aec1297cf300cc38f8119b7a97c0fcea3c28acc7e6e2923334d499, b2de66993c08d09b986a085fbafa06186eff513d8720acf1933c7caecde4a618, b8081eac3db0f564645e0998a45cdef979ff0ddc1668b212720a4bfa62891a86, b883bbd01a659a2b3a63f769e501c9733db472283717386e751aef21aa1a2f15"
+      ],
+      "next_step": "用训练侧拟合对齐子空间，并对独立普通声源评测。"
+    },
+    {
+      "id": "V500-V501",
+      "versions": [
+        500,
+        501
+      ],
+      "title": "训练侧双教师CCA与四组等维完整序列探针",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "按真实采样中心对齐，不外推；每句中心化、源均衡加权PCA/CCA。训练9170有效帧、48留出946、三重留出307；32维统一。mid关联训练/声源/三重0.8548/0.8278/0.8234；late 0.6002/0.4472/0.4692；同句循环错位 -0.2474/-0.2000/-0.2123。高关联不等于音素真值。四线性CTC头各104次真实更新；48声源留出MBR错误/exact：single_mid168/0，dual_mid206/0，dual_late167/5，shifted307/0；16三重留出60/1，71/0，48/1，92/0。",
+        "固定报告或复现材料SHA 01f30684667607bf7ea2b53528fe3548a39ebb274509f64b765a4b988b5e0036, 272fe68477d47eba1b4acb04c1f3ee3763253df27ae6539aea6c3c837e72f39f, 5039b8799f9e6e70d745dbbfea0c0f42aea5261fcc1675e1d7e236f0aa5d173d, d96d713f409a806fa990705cb1e2255ff6e6a3731ce976bf09a15b2570badc88"
+      ],
+      "next_step": "冻结蒸馏目标，匹配学生更新计划对照，不以教师相关性作晋升依据。"
+    },
+    {
+      "id": "V502-V503",
+      "versions": [
+        502,
+        503
+      ],
+      "title": "固定普通语料、等更新学生隐表示预训练对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "ctc: base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af weight 08f60ef1d6b382a729eba185624bb4924cf1af10624fd8befe206e3011e97483；52+52 updates，1312+1312 presentations，37324+37324 frames；旧回归 {'lex': (12, 153), 'magpie': (1, 162), 'ovos': (0, 371), 'history': (7, 1100)}",
+        "single_mid: base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af weight c81ca8e656f09f178681ac2b9f675d73bcdca7d5cb3b05bafd4e53339cf7573f；52+52 updates，1312+1312 presentations，37324+37324 frames；旧回归 {'lex': (15, 163), 'magpie': (1, 177), 'ovos': (0, 381), 'history': (8, 1075)}",
+        "dual_mid: base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af weight da7fb9b10aa793743cb2658f7d37d2aeec485afec2b1c48adc8c2e7f58e51558；52+52 updates，1312+1312 presentations，37324+37324 frames；旧回归 {'lex': (14, 152), 'magpie': (1, 164), 'ovos': (0, 372), 'history': (4, 1130)}",
+        "dual_late: base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af weight 29c6b1717ebbd3404b2356fda3b67fd9e20ce222865be54889f170a5028fd83c；52+52 updates，1312+1312 presentations，37324+37324 frames；旧回归 {'lex': (11, 183), 'magpie': (1, 165), 'ovos': (0, 376), 'history': (2, 1069)}",
+        "shifted_mid: base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af weight 27ee5be0e679d5944e6c2a95f14b1aad485ecbe10d895fe2e3def881d98d70f0；52+52 updates，1312+1312 presentations，37324+37324 frames；旧回归 {'lex': (12, 158), 'magpie': (1, 167), 'ovos': (0, 378), 'history': (4, 1073)}",
+        "同一初始化、328普通训练、52+52更新，16新普通行固定4倍。等预算CTC对照及四表示预训练臂，冻结输出分类器并用暂时投影头，后续相同CTC与重置优化器。每臂256实际冻结前向，96固定开放解码。三重普通MBR错误CTC66、single55、dual_mid51、dual_late48、shifted59；完整均0/16。目标64 MBR错误238/237/213/262/228，exact1/0/2/1/1；四路完整组3/2/2/3/2 (16组)。无全面收益。single臂已保存的权重因最终汇总变量遮蔽报错，恢复既有权重读回，未重跑训练。",
+        "固定报告或复现材料SHA 4d0d80f97d26787b552afcaeda530ddbcab7a1a55360b7fe2a684f6d127e2365, 4b60abe367a834afde311bec47607cfd1175c78557545c959f7aade1d6b960fc, 4a645a4f3bb0d6849b18bf8365a8221571171b687acd6402fa9872d58f1f55a7, a910cf04097b2abec3b0165271f9823e6c27e09e519e40c4dba610533d64d8de, 400475dd24e772e10c38bdf218188a72f1f8c24f1424b5a1ebd1e0b8cf901f91, d99649790caed6aca8dcf9fd3c19f5eef48d2ab17ca0dbefa967f911d7864f57, 948776e158a1e48961d569c5a7c9b4d6ea2bd4c598f8c0ab607792270fbcfb99, fb3cdd17d44dd60d3c2d3c6f9489cad9f13e967cc0f6885fecebc5a7a65b2c63, 1337f93b322ba505b2d95b6a0a28b2dac642ce198ec6e2dd292ca0edbf48e717, 672d3156b5848251283962915f8bbb258e7f53e7ac34e7c7f20ba42897ba8dc6"
+      ],
+      "next_step": "检查更具标签判别性的普通弱监督投影。"
+    },
+    {
+      "id": "V504-V506",
+      "versions": [
+        504,
+        505,
+        506
+      ],
+      "title": "标签感知双教师降秩PLS与真实蒸馏检验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "普通完整弱参考条件占据概率，训练侧双末层64+64维PCA的监督降秩投影32维，源均衡相同有效帧。不使用留出或目标标签；线性CTC探针104更新，48源留出错误130、完整7/48；16三重错误59、完整0/16。",
+        "学生base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af weight 9cfd05faa2bb91afd9219d4fceb6653d841e2a5bc6184474d57cbbeb1e943f8f，52+52更新，1312+1312呈现，37324+37324帧。旧回归 {'lex': (12, 167), 'magpie': (0, 174), 'ovos': (0, 379), 'history': (6, 1076)}",
+        "学生256真实前向，目标64开放MBR256错误、完整0/64；三重普通57、完整0/16，四路完整3/16。探针收益不能迁移为小学生完整词收益。",
+        "固定报告或复现材料SHA f2fcc58d1a2ca566776fbdeb237ba6c4d7d4c8c8e63bc8a1f55c0affa4fe0140, ebbb3103c89694ed659a30bbad8e1b804c5f7af3157e1d9d5a64d0e52d2e104f, 5b00fdfeabf68bf0b1d10b2a933a2eff8e4ec18e51f33ef0c5e582de120e7512, afd009dd5c93f26bf656a2dfea8bd2896e37698be8a8f4882c1469ffa504233a"
+      ],
+      "next_step": "冻结探针检查目标验证，区分教师证据与学生容量/训练损失。"
+    },
+    {
+      "id": "V507",
+      "versions": [
+        507
+      ],
+      "title": "离线教师表示上限与双目标完整词瓶颈",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "64既有目标意图验证原件，128教师真实前向，5个仅普通训练的冻结线性探针320读回。未使用目标标签训练或选择投影。",
+        "single_mid：relative 54/64，四路完整9/16，开放MBR错误126 exact0/64；逐源完整 {'flock|Mero': (0, 16), 'flock|Vosen': (0, 16), 'kale|Mero': (0, 16), 'kale|Vosen': (0, 16)}",
+        "dual_mid：relative 50/64，四路完整8/16，开放MBR错误169 exact0/64；逐源完整 {'flock|Mero': (0, 16), 'flock|Vosen': (0, 16), 'kale|Mero': (0, 16), 'kale|Vosen': (0, 16)}",
+        "dual_late：relative 52/64，四路完整8/16，开放MBR错误101 exact14/64；逐源完整 {'flock|Mero': (0, 16), 'flock|Vosen': (5, 16), 'kale|Mero': (2, 16), 'kale|Vosen': (7, 16)}",
+        "shifted_mid：relative 30/64，四路完整3/16，开放MBR错误369 exact0/64；逐源完整 {'flock|Mero': (0, 16), 'flock|Vosen': (0, 16), 'kale|Mero': (0, 16), 'kale|Vosen': (0, 16)}",
+        "phone_pls：relative 52/64，四路完整8/16，开放MBR错误109 exact19/64；逐源完整 {'flock|Mero': (0, 16), 'flock|Vosen': (2, 16), 'kale|Mero': (9, 16), 'kale|Vosen': (8, 16)}",
+        "phone_pls开放完整19/64，dual_late14/64，而可部署小学生0–2/64；离线可用声学信息尚未有效迁移，且独立源仍不可靠。累计912教师前向、6学生624次更新/15744呈现、1536学生冻结前向及320目标探针读回。不晋升，不改变真实验收边界。79项现有整合测试normal/-O/-OO通过。",
+        "固定报告或复现材料SHA fd42af80caf3badf574deefbc400ef7d2c67e42faf09976acccda1b0ac54b17a, 42e4f129d13cb898d82d121233b8912de42a87c36cde845e71e5cdf9763c33b4, e7818675d15c8dfaa35902322557d6fc2119526ed1f1a66b819b68e356bb90f3, 2e96de4ce37f4ab613bc0f9f77b85830cfa6be8007fca7c78ac941f62b65a0e8"
+      ],
+      "next_step": "保留标签敏感、源均衡离线表示作为诊断基线；优先验证可因果小网络是否能以普通源独立完整语料重建音素信息，不继续重复相关性或阈值搜索。"
     }
   ]
 }
