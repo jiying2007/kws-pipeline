@@ -1,6 +1,7 @@
 import itertools, unittest
 from query_distance import dtw_distance,rank_auc
 from endpoint_contract import EndpointBank,GapEndpointBank
+from joint_phone_ctc import anchored_loss_gradient,joint_foil_margin
 from phone_neighborhood import anchored_masses,edit_neighbors,alternatives_from_confusion,shared_focal_margin
 from numpy_stream_frontend import PCM40Stream,NativeNumpyStream
 from ordinary_verifier import fit_ridge_phone,phone_compatibility,fit_balanced_logistic,logistic_score,query_vector,fit_direct_linear,direct_score,query_position_features,fixed_position_score,position_margin_loss
@@ -324,6 +325,26 @@ class TestNative(unittest.TestCase):
             q=(shared_focal_margin(logsoftmax(a),w,1,2)[0]-shared_focal_margin(logsoftmax(b),w,1,2)[0])/2e-5
             self.assertAlmostEqual(q,d[idx],places=7)
         np.testing.assert_allclose(d.sum(1),0,atol=1e-12)
+    def test_joint_two_substitution_counterexample(self):
+        m=np.zeros((7,7));m[0,1]=m[-1,6]=1.
+        for i,z in enumerate([[9,1,15,8,10],[9,4,6,9,15],[5,15,5,1,11],[2,14,1,6,14],[10,10,2,13,2]],1):
+            m[i,[0,2,3,4,5]]=np.array(z)/sum(z)
+        p=np.log(np.maximum(m,1e-30));p-=np.logaddexp.reduce(p,axis=1,keepdims=True)
+        y=[[1,2,4,6],[1,3,4,6],[1,2,5,6],[1,3,5,6]]
+        a=np.exp(anchored_masses(p,y,8))
+        np.testing.assert_allclose(a,np.array([751944,512082,550332,1501272])/93657397,atol=1e-14)
+        self.assertGreater(a[0],a[1]);self.assertGreater(a[0],a[2]);self.assertGreater(a[3],a[0])
+    def test_anchored_joint_gradient(self):
+        x=np.random.default_rng(414).normal(size=(6,4));p=logsoftmax(x)
+        y=[1,1,2];n=[[1,3,2],[2,3,2]]
+        a,g=anchored_loss_gradient(p,y,2)
+        self.assertAlmostEqual(a,-anchored_masses(p,[y],2)[0],places=12)
+        v,d=joint_foil_margin(p,y,n,2)
+        for idx in np.ndindex(x.shape):
+            b=x.copy();c=x.copy();b[idx]+=1e-5;c[idx]-=1e-5
+            q=(joint_foil_margin(logsoftmax(b),y,n,2)[0]-joint_foil_margin(logsoftmax(c),y,n,2)[0])/2e-5
+            self.assertAlmostEqual(d[idx],q,places=7)
+        np.testing.assert_allclose(d.sum(1),0,atol=1e-12)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
@@ -337,4 +358,63 @@ class TestNative(unittest.TestCase):
             for idx in np.ndindex(v.shape):
                 old=v[idx];v[idx]=old+1e-5;a=loss();v[idx]=old-1e-5;b=loss();v[idx]=old
                 self.assertAlmostEqual(g[k][idx],(a-b)/2e-5,places=6)
+
+
+class TestObserverAgreement(unittest.TestCase):
+    def test_matched_quartets(self):
+        from observer_agreement import matched_quartets
+        a=[dict(id=i,group=['g'],index=i,scores=[int(k==i) for k in range(4)])for i in range(4)]
+        b=[dict(r) for r in a]
+        self.assertEqual(matched_quartets(a,b)['full4'],1)
+        b[1]['scores']=[1,1,0,0]
+        b[2]['scores']=[1,0,0,0]
+        b[3]['scores']=None
+        r=matched_quartets(a,b)
+        self.assertEqual((r['full4'],r['both_correct'],r['agree'],r['left_only'],r['comparable']),(0,1,1,3,3))
+        with self.assertRaises(ValueError):matched_quartets(a,b[:-1])
+        b[2]['group']=['other']
+        with self.assertRaises(ValueError):matched_quartets(a,b)
+
+class TestAcousticCues(unittest.TestCase):
+    def test_physical_controls(self):
+        from acoustic_cues import lpc_formants,voice_cues,center_frames
+        rng=np.random.default_rng(19);sr=12000;n=24000
+        # Known synthetic resonators driven by noise, no human source.
+        z=[]
+        for f,b in [(480,70),(1850,100),(2900,150)]:
+            p=np.exp(-np.pi*b/sr+2j*np.pi*f/sr);z.extend([p,p.conjugate()])
+        c=np.poly(z).real;x=rng.normal(size=n);y=np.zeros(n)
+        for i in range(len(c),n):y[i]=x[i]-c[1:]@y[i-len(c)+1:i][::-1]
+        roots=lpc_formants(y[12000:],sr,12)
+        for f in (480,1850,2900):self.assertTrue(any(abs(v-f)<130 for v,b in roots))
+        t=np.arange(600)/sr;p=np.sin(2*np.pi*180*t);q=rng.normal(size=len(t))
+        self.assertGreater(voice_cues(p,sr)['periodicity'],voice_cues(q,sr)['periodicity'])
+        self.assertGreater(voice_cues(p,sr)['low'],voice_cues(q,sr)['low'])
+        self.assertEqual(len(center_frames(y,sr,100,120)),0)
+        self.assertEqual(len(center_frames(y,sr,100,700)),3)
+
+    def test_sibilant_landmark(self):
+        from acoustic_cues import sibilant_region
+        sr=24000;t=np.arange(sr)/sr
+        a=.1*np.sin(2*np.pi*190*t)
+        rng=np.random.default_rng(90);a[9000:11400]+=rng.normal(0,.25,2400)
+        start,end=sibilant_region(a,sr,6000,15000)
+        self.assertTrue(8500<start<9800 and 10500<end<12000)
+        self.assertIsNone(sibilant_region(np.zeros(sr),sr,6000,15000))
+
+class TestDurationLatent(unittest.TestCase):
+    def test_extension_preserves_outer_tokens(self):
+        from duration_latent import extend_token_noise
+        x=np.arange(24,dtype=np.float32).reshape(1,2,12)
+        y=extend_token_noise(x,[3,2,5],1,6,np.full((1,2,4),-1,np.float32))
+        np.testing.assert_array_equal(y[...,:3],x[...,:3])
+        np.testing.assert_array_equal(y[...,9:14],x[...,5:10])
+        np.testing.assert_array_equal(y[...,4:8],-1)
+        with self.assertRaises(ValueError):extend_token_noise(x,[3,2,5],1,1,np.empty((1,2,0)))
+
+# Keep the active CI entry point unchanged; collect all appended offline suites.
+from test_matched_acoustic_contrast import Test as TestMatchedAcousticContrast
+from test_ctc_transition import Tests as TestCtcTransitionContracts
+from test_context_intervention import Tests as TestContextInterventionContracts
+
 if __name__=='__main__':unittest.main()
