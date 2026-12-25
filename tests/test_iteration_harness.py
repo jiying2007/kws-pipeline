@@ -35,6 +35,7 @@ import sealed_far_gate as sfg  # noqa: E402
 import sealed_source_admission as ssa  # noqa: E402
 import training_label_source_preflight as tlsp  # noqa: E402
 import run_sealed_far_chain as rsfc  # noqa: E402
+import run_ctc_c_far_chain as rccfc  # noqa: E402
 import asr_consensus_fixtures as acf  # noqa: E402
 import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
@@ -1629,6 +1630,106 @@ class CtecRuntimeEventsTests(unittest.TestCase):
         )
         events = ecce.parse_detections(stdout)
         self.assertEqual(events, [[51, 1, 0.768031]])
+
+
+class CtecCFarChainTests(unittest.TestCase):
+    """C-runtime sealed FAR chain — event/model binding + honest verdicts."""
+
+    def _inputs(self, root):
+        paths = {name: root / name for name in
+                 ("manifest", "wav", "model.kwm", "tokens", "keywords.tsv", "runtime")}
+        for p in paths.values():
+            p.write_bytes(b"x")
+        return paths
+
+    def _events(self, *, hours=35.0):
+        samples = int(round(hours * 16000 * 3600))
+        return {
+            "schema": conv57.SOURCE_SCHEMA,
+            "models": {ecce.MODEL_NAME: "a" * 64},
+            "streams": [{"samples": samples, "clips": 100,
+                         "events": {ecce.MODEL_NAME: []}}],
+        }
+
+    def _curve(self, events, model_sha256="a" * 64):
+        curve = nfc.build_curve(events, target_far=0.10, confidence=0.95,
+                                thresholds=[(0.70, 0.70)])
+        curve["source_events_sha256"] = hashlib.sha256(
+            json.dumps(events, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        curve["models"][ecce.MODEL_NAME]["model_sha256"] = model_sha256
+        return curve
+
+    def _runner(self, events, curve):
+        def run(argv):
+            out = pathlib.Path(argv[argv.index("--out") + 1])
+            script = pathlib.Path(argv[0]).name
+            if script == "export_ctc_c_events.py":
+                out.write_text(json.dumps(events), encoding="utf-8")
+            elif script == "negative57_far_curve.py":
+                out.write_text(json.dumps(curve), encoding="utf-8")
+            else:
+                raise AssertionError(script)
+            return ""
+        return run
+
+    def test_missing_inputs_honest_fail(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            rep = rccfc.run_chain(
+                root / "no.jsonl", root / "no-wav", root / "no.kwm",
+                root / "tokens", root / "kw.tsv", root / "runtime", root / "out",
+                gates=ir.load_json(ir.DEFAULT_GATES))
+            self.assertFalse(rep["valid"])
+            self.assertEqual(len(rep["errors"]), 6)
+
+    def test_clean_chain_writes_all_artifacts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            events = self._events()
+            model_sha = hashlib.sha256(p["model.kwm"].read_bytes()).hexdigest()
+            curve = self._curve(events, model_sha)
+            rep = rccfc.run_chain(
+                p["manifest"], p["wav"], p["model.kwm"], p["tokens"],
+                p["keywords.tsv"], p["runtime"], root / "out",
+                gates=ir.load_json(ir.DEFAULT_GATES),
+                runner=self._runner(events, curve))
+            self.assertTrue(rep["valid"], rep["errors"])
+            self.assertEqual(rep["model_sha256"], model_sha)
+            for name in (rccfc.EVENTS_NAME, rccfc.CURVE_NAME,
+                         rccfc.GATE_NAME, rccfc.SUMMARY_NAME):
+                self.assertTrue((root / "out" / name).is_file(), name)
+
+    def test_swapped_events_blocks_chain(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            events = self._events()
+            curve = self._curve(events,
+                                hashlib.sha256(p["model.kwm"].read_bytes()).hexdigest())
+            curve["source_events_sha256"] = "0" * 64
+            rep = rccfc.run_chain(
+                p["manifest"], p["wav"], p["model.kwm"], p["tokens"],
+                p["keywords.tsv"], p["runtime"], root / "out",
+                gates=ir.load_json(ir.DEFAULT_GATES),
+                runner=self._runner(events, curve))
+            self.assertFalse(rep["valid"])
+            self.assertTrue(any("does not bind exported events" in e for e in rep["errors"]))
+
+    def test_swapped_model_blocks_chain(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            events = self._events()
+            curve = self._curve(events, "0" * 64)
+            rep = rccfc.run_chain(
+                p["manifest"], p["wav"], p["model.kwm"], p["tokens"],
+                p["keywords.tsv"], p["runtime"], root / "out",
+                gates=ir.load_json(ir.DEFAULT_GATES),
+                runner=self._runner(events, curve))
+            self.assertFalse(rep["valid"])
+            self.assertTrue(any("does not bind the KWSP model" in e for e in rep["errors"]))
 
 
 if __name__ == "__main__":

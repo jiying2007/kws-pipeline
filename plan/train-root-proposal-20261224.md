@@ -65,10 +65,15 @@ _SourceRoot(
 ## 5. 解锁后自动链路（全部已验证可用）
 
 1. `plan/training_label_source_preflight.py` → READY（每关键词 ≥600 正例）
-2. `training/training_data_audit.py` → READY
+2. `plan/build_train_manifest.py` → `plan/training_data_audit.py` → READY
 3. `training/train_ctc.py`（CPU torch 2.4.1，venv `_scratch/venv-kws-diag`）
-4. `plan/run_sealed_far_chain.py`（AISHELL 179.38h sealed 全量）
-5. `plan/retrain_acceptance.py` 四门全绿
+4. `training/export_model.py` → `model.kwm`（KWSP 产品包）
+5. `plan/run_ctc_c_far_chain.py`（C runtime 一键链：AISHELL 179.38h sealed 全量，
+   导出 `export_ctc_c_events.py` → `negative57_far_curve.py` → `sealed_far_gate.py`；
+   校验 curve 的 `source_events_sha256` 与 `model_sha256` 双重绑定）
+   —— 注意：`plan/run_sealed_far_chain.py` 仅适用于冻结的 gate57 ONNX 模型，
+   重训的 5-token CTC 模型必须走 C runtime 链，两者置信度语义不同。
+6. `plan/retrain_acceptance.py` 四门全绿（joint / isolation / split / sealed_far）
 
 ## 6. 本轮非阻塞侧已完成
 
