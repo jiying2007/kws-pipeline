@@ -465,4 +465,10 @@ from test_ctc_endpoint_loss import TestCTCEndpointLoss
 
 from test_gru_history_counterfactual import TestGRUHistoryCounterfactual
 
+from test_hard_window_mining import TestHardWindowMining
+
+from test_window_verifier import TestWindowVerifier
+
+from test_local_relation_distill import TestLocalRelationDistill
+
 if __name__=='__main__':unittest.main()

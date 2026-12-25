@@ -637,3 +637,17 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 真实预登记span-delayed＋适配头完整C11 PCM在64新整句原件131719次可达窗口，最大误差1.97e-6，零阈值判定与六事件规则变化；新encoder C11归一特征CTC后验最大误差1.74e-5，零argmax变化，主机纯C CPU1.10387s/199.143s音频，表+状态+分数最大24244 bytes不含权重/栈。6实际encoder和2适配query头全部私有float32LE导出。149累计数值/C11契约 normal/-O/-OO 通过，未冒称实际ARM。失败、原始后验、训练权重、复现命令均保留统一证据索引。
 
 技术参考：[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[Alignment Consistent CTC KD](https://www.microsoft.com/en-us/research/publication/improving-knowledge-distillation-of-ctc-trained-acoustic-models-with-alignment-consistent-ensemble-and-target-delay/)、[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[Discriminative Keyword Spotting](https://research.google/pubs/discriminative-keyword-spotting/)。自主固定时钟/真实窗实验，不声称复现文献。
+
+### V680–V700：学生实际最高误窗采矿、二阶段复核及教师局部表示迁移
+
+纯合成非商业普通科研。复用704已核对训练侧真实教师后验，实体化全部合法强教师CTC endpoint分数窗。同物理声学区间仅允许教师span在学生支持内，不能跳到另一处教师最佳窗。hard_window_mining.py 提供确定性高分非重叠选择、同物理窗教师分数和固定非零负例权重。初始176组1056负候选、87学生真实超零阈值负窗，教师同窗正相对负更强87/87，11/87与旧教师峰值窗重叠不足一半。相对证据并非独立音素真值。
+
+六个同起点/数据/44步臂：teacher峰窗对照、student hard1、hard2、hard2-teacher、joint-hard2、joint-teacher。后两联合实际encoder梯度与完整声明CTC及同学生窗局部端点margin。每臂352组/1408音频呈现，未读留出。第一新128单次整句原件全32正/96负固定rise：原11/32、7/96；teacher峰窗17/32、25/96；hard1 13/32、8/96；hard2与教师weight均15/32、12/96；joint-teacher16/32、11/96。联合CTC相对原21/32→25/32（joint-hard2）或24/32（联合teacher），严格完整句0。第二独立新128：原7/32、5/96；hard1 9/32、4/96；hard2 10/32、4/96；hard2-teacher 11/32、4/96；joint-teacher9/32、4/96。教师weight有小幅额外收益但首新负例增加及召回仍低；保留普通研究候选，不晋升。两个独立新各64实际HuBERT原始同PCM，均16/16相对闭组及48/48配对；严格正4/16与10/16，负0/48，不能当目标真值。
+
+二阶段复核器：训练侧2451实际去重窗口，每tick至多两个相同合法年龄候选（query与CTC各最高）。window_verifier.py 与 C11 复核特征含完整Viterbi核心状态均值/min/末项/边界、两种score与时长。5真实臂duration-only、双score、全特征linear、16隐层MLP、teacher-MLP各100全批梯度更新。第一新teacher-MLP正13/32负14/96（原11/32、7/96）；第二新16/32负15/96（原7/32、5/96）；第三Flock正9/16、负7/48（原10/16、11/48）。不能代替绝对拒绝，duration-only全部正负触发。C11 standalone特征与五个模型在7786真实候选窗38930分数读回，最大特征差9.54e-7、零logit判定变化；最大workspace1183字节，MLP权重/归一/列布局740字节。候选扫描仍Python，不冒称完整C11二阶段部署。
+
+实际中6/末12层HuBERT 256真实训练整句推理（64预声明source/context组），同PCM原posterior数值最大差9.54e-7、argmax零变化，隐藏按真实物理support池化。local_relation_distill.py：实际student选窗均值减自身整句均值、归一四角色向量Gram，严格同帧梯度。两新联合臂rel-mid和rel-late各44更新/1408音频，匹配joint-hard2等步控制已实际完成故不重复。第二新独立32/96控制9正6负，两个表示蒸馏同9正6负，CTC闭组均27/32；实际encoder比控制仅相对L2变化约0.17%与0.16%，不改跨词族性能。两个旧曝光/第三源读出无稳健改善，否决仅窗均值几何。实际新合成256、真实新teacher 384推理（两新子集128＋tapped256），8头/encoder臂352更新11264音频呈现，5复核器500全批更新；所有失败和原始缓存、代码、训练SHA完整保留。
+
+实际joint-teacher与rel-mid两批各64原始整句全C11 PCM，对比128746+116533=245279窗口；六事件规则/零阈值判定、CTC argmax均无变化，原始query最大差约1.8e-6；纯C host实际1.102946s/191.407625s及1.148639s/186.115625s音频，非SSC305。158累计数值与C11自动契约 normal/-O/-OO 通过。历史20明确目标意图+48普通原件实际重算，12缺失不重构，新模型尚不能满足双独立目标。保留原V658基线和hard2-teacher普通候选证据。下一代避免窗均值/阈值和全后验反复试验，重点逐phone局部强教师正负对照及同上下文最难辅音、末尾状态证据，并拓宽经验证的声源/普通词族覆盖。未建立目标准入，真实产品及SSC305继续暂缓。
+
+技术参考：[Regional Hard-Example Mining](https://ieeexplore.ieee.org/document/9053009/)、[Re-weighted Interval Loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)、[Heterogeneous Knowledge Distillation](https://www.isca-archive.org/interspeech_2022/lee22_interspeech.html)、[Dual Data Scaling for Two-stage KWS](https://arxiv.org/abs/2510.10740)。自主对照不冒称论文复现。

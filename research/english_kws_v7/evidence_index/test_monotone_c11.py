@@ -27,6 +27,7 @@ class TestMonotoneC11(unittest.TestCase):
                 ('causal_conv_gru.c','test_causal_conv_gru.c'),
                 ('pcm40_c11.c','test_pcm40_c11.c'),
                 ('ctc_readout_c11.c','test_ctc_readout_c11.c'),
+                ('window_verifier_c11.c','test_window_verifier_c11.c'),
                 ('pcm_query_runtime.c','pcm40_c11.c','multistart_query.c','causal_conv_gru.c','query_match_head_c11.c','test_pcm_query_runtime.c')]
         with tempfile.TemporaryDirectory() as tmp:
             for files in suites:
