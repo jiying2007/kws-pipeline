@@ -55,7 +55,9 @@ def load(path: pathlib.Path | None) -> dict | None:
 
 def check(joint_report: dict | None, isolation_report: dict | None,
           split_report: dict | None, record: dict, gates: dict,
-          sealed_far_report: dict | None = None) -> dict:
+          sealed_far_report: dict | None = None, *,
+          expected_model: str | None = None,
+          expected_model_sha256: str | None = None) -> dict:
     errors: list[str] = []
     checks_run: list[str] = []
 
@@ -108,6 +110,29 @@ def check(joint_report: dict | None, isolation_report: dict | None,
         checks_run.append("sealed_far")
         errors.extend(sfg.check(sealed_far_report, gates)["errors"])
 
+    # 5. Optional candidate-model identity binding. A post-retrain acceptance
+    # must be able to reject a stale joint/sealed-FAR report from a different
+    # model (e.g. frozen gate57 ONNX) even when every gate's own verdict is OK.
+    binding: dict = {}
+    if expected_model:
+        binding["expected_model"] = expected_model
+        for label, report in (("joint", joint_report),
+                              ("sealed far", sealed_far_report)):
+            models = (report or {}).get("models")
+            if not isinstance(models, dict) or expected_model not in models:
+                errors.append(f"{label} report has no model {expected_model!r}")
+                continue
+            verdict = models[expected_model]
+            if not isinstance(verdict, dict) or verdict.get("status") != "OK":
+                errors.append(f"{label} report model {expected_model!r} status is not OK")
+        if expected_model_sha256:
+            binding["expected_model_sha256"] = expected_model_sha256
+            sf_models = (sealed_far_report or {}).get("models")
+            sf_verdict = sf_models.get(expected_model) if isinstance(sf_models, dict) else None
+            actual_sha = sf_verdict.get("model_sha256") if isinstance(sf_verdict, dict) else None
+            if actual_sha != expected_model_sha256:
+                errors.append("sealed far report model_sha256 does not bind candidate model")
+
     return {
         "schema": "kws-retrain-acceptance-v1",
         "valid": not errors,
@@ -115,6 +140,7 @@ def check(joint_report: dict | None, isolation_report: dict | None,
         "checks_run": checks_run,
         "checks_expected": ["joint", "isolation", "split", "sealed_far"],
         "all_checks_ran": checks_run == ["joint", "isolation", "split", "sealed_far"],
+        "model_binding": binding,
     }
 
 
@@ -126,6 +152,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sealed-far-report", type=pathlib.Path)
     parser.add_argument("--record", type=pathlib.Path, required=True)
     parser.add_argument("--gates", type=pathlib.Path, default=ROOT / "plan" / "gates.json")
+    parser.add_argument("--expected-model", default=None,
+                        help="candidate model key required in both joint and sealed FAR reports")
+    parser.add_argument("--expected-model-sha256", default=None,
+                        help="sha256 of the candidate KWSP package bound in sealed FAR report")
     parser.add_argument("--out", type=pathlib.Path)
     args = parser.parse_args(argv)
 
@@ -137,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
         load(args.split_report),
         record, gates,
         load(args.sealed_far_report),
+        expected_model=args.expected_model,
+        expected_model_sha256=args.expected_model_sha256,
     )
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     if args.out:
