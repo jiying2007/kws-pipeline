@@ -11,6 +11,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "eval"))
@@ -1464,7 +1465,7 @@ class TrainingLabelSourcePreflightTests(unittest.TestCase):
         self.assertTrue(rep["paths"]["human_v2_review"]["ready"])
         self.assertFalse(rep["paths"]["three_asr_consensus"]["ready"])
 
-    def test_consensus_labels_meet_floor(self):
+    def _consensus_rows(self):
         rows = []
         for kw in (1, 2):
             for i in range(2):
@@ -1481,9 +1482,47 @@ class TrainingLabelSourcePreflightTests(unittest.TestCase):
                         obs["actual_text"] = "小窝，小窝。" if oi == 0 else "小窝小窝"
                 acf.rebind_fixture(rec)
                 rows.append(rec)
+        return rows
+
+    def test_consensus_labels_require_live_train_root(self):
+        rows = self._consensus_rows()
         rep = tlsp.evaluate([], rows, self._gates())
+        self.assertFalse(rep["valid"])
+        self.assertFalse(rep["paths"]["three_asr_consensus"]["ready"])
+        self.assertEqual(rep["paths"]["three_asr_consensus"]["invalid_records"], 4)
+        self.assertTrue(any("PENDING_EXTERNAL_VERIFICATION" in b for b in rep["blockers"]))
+        self.assertFalse(rep["source_verification"]["evidence_dir_provided"])
+
+    def test_consensus_labels_meet_floor_with_verified_train_root(self):
+        rows = self._consensus_rows()
+        calls = []
+
+        def resolve(row, *, evidence_dir=None, session=None):
+            calls.append(("resolve", evidence_dir))
+            return object()
+
+        def verify(context, row):
+            calls.append(("verify", None))
+            return {"proof_sha256": "a" * 64}
+
+        with mock.patch.object(tlsp.asr, "resolve_source_context", resolve), \
+             mock.patch.object(tlsp.asr, "verify_source_context", verify):
+            rep = tlsp.evaluate([], rows, self._gates(), evidence_dir="/evidence")
         self.assertTrue(rep["valid"], rep["blockers"])
         self.assertTrue(rep["paths"]["three_asr_consensus"]["ready"])
+        self.assertTrue(rep["source_verification"]["evidence_dir_provided"])
+        self.assertEqual(len(calls), 8)
+        self.assertEqual({c[1] for c in calls if c[0] == "resolve"}, {"/evidence"})
+
+    def test_consensus_rejected_when_resolver_has_no_train_root(self):
+        rows = self._consensus_rows()
+        with mock.patch.object(tlsp.asr, "resolve_source_context",
+                               side_effect=ValueError("no production train root")):
+            rep = tlsp.evaluate([], rows, self._gates(), evidence_dir="/evidence")
+        self.assertFalse(rep["valid"])
+        self.assertEqual(rep["paths"]["three_asr_consensus"]["invalid_records"], 4)
+        self.assertTrue(any("no production train root" in e
+                            for e in rep["paths"]["three_asr_consensus"]["first_errors"]))
 
     def test_v1_review_rejected(self):
         v1 = {"schema_version": 1, "evidence_class": "speech-like-audio-review-v1",
@@ -1850,6 +1889,28 @@ class RetrainChainTests(unittest.TestCase):
             acc = json.loads((root / "out" / rrc.ACCEPTANCE_NAME).read_text(encoding="utf-8"))
             self.assertEqual(acc["expected_sha"], "a" * 64)
             self.assertTrue((root / "out" / rrc.SUMMARY_NAME).is_file())
+
+    def test_evidence_dir_forwarded_to_preflight(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            (root / "consensus.jsonl").write_bytes(b"x")
+            seen_argv = []
+
+            def runner(argv):
+                seen_argv.append(argv)
+                return self._runner()(argv)
+
+            rep = rrc.run_chain(
+                p["labeled"], p["train-audio"], p["tokens"], p["keywords.tsv"],
+                p["sealed.jsonl"], p["sealed-wav"], p["runtime"], root / "out",
+                consensus=root / "consensus.jsonl", evidence_dir=root / "evidence",
+                gates=p["gates.json"], runner=runner)
+            self.assertTrue(rep["valid"], rep["errors"])
+            preflight_argv = seen_argv[0]
+            self.assertEqual(
+                preflight_argv[preflight_argv.index("--evidence-dir") + 1],
+                str(root / "evidence"))
 
     def test_preflight_block_stops_chain(self):
         with tempfile.TemporaryDirectory() as d:

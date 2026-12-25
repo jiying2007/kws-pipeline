@@ -61,10 +61,12 @@
 
 ## 5. 已完成且不受阻塞的部分
 
-- main `19f3035`：迭代基础、C runtime 一键 sealed FAR 链、四门候选模型绑定、
+- main `e911d14`：迭代基础、C runtime 一键 sealed FAR 链、四门候选模型绑定、
   解锁后一键重训编排；129 tests OK；main CI 12/12；aiot22 8 项契约全绿。
 - 一键链 `plan/run_retrain_chain.py` 已就绪，自动把 sealed FAR 链的
-  `model_sha256` 转发为四门验收的 `--expected-model-sha256`。
+  `model_sha256` 转发为四门验收的 `--expected-model-sha256`；新增
+  `--evidence-dir`，并闭环 preflight 路径 B 的 live train-root 门禁
+  （结构合法但无 train root 的共识不再误报 READY）。132 tests OK。
 
 ## 6. 补充盘点：41 本地未跟踪 pilot 资产（12-25 追加）
 
