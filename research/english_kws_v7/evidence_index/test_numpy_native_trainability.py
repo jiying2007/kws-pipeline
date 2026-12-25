@@ -1,4 +1,8 @@
 import itertools, unittest
+from query_distance import dtw_distance,rank_auc
+from endpoint_contract import EndpointBank,GapEndpointBank
+from numpy_stream_frontend import PCM40Stream,NativeNumpyStream
+from discriminative_ctc import contrastive_ctc,contract_log_mass_per_tick,position_log_compatibility
 import numpy as np
 from factorized_ctc import FactorCTC,factor_slots
 from publisher_phone_contract import publisher_path
@@ -163,6 +167,104 @@ class TestNative(unittest.TestCase):
         u={'a':1,'b':2,'c':3};m={'X':[['a','b'],['a','c']], 'Y':[['b']]}
         r=factor_slots([['X','Y'],['Y']],m,u);self.assertEqual(FactorCTC(r,4).path_count,3)
         with self.assertRaises(ValueError):factor_slots([['X']],{'X':[['a','a'],['b','b']]},u)
+    def test_query_dtw_exact(self):
+        rng=np.random.default_rng(22)
+        for n,m in ((2,3),(5,4),(1,1),(1,5)):
+            a=rng.normal(size=(n,3));b=rng.normal(size=(m,3))
+            c=np.clip(1-(a/np.linalg.norm(a,axis=1)[:,None])@(b/np.linalg.norm(b,axis=1)[:,None]).T,0,2)
+            d=np.full((n+1,m+1),np.inf);d[0,0]=0
+            for i in range(1,n+1):
+                for j in range(1,m+1):d[i,j]=c[i-1,j-1]+min(d[i-1,j],d[i,j-1],d[i-1,j-1])
+            self.assertAlmostEqual(dtw_distance(a,b),d[-1,-1]/(n+m),places=13)
+            self.assertAlmostEqual(dtw_distance(a,b),dtw_distance(b,a),places=13)
+        self.assertAlmostEqual(dtw_distance(np.eye(3),np.eye(3)),0.)
+        with self.assertRaises(ValueError):dtw_distance(np.ones((2,2)),np.ones((2,3)))
+    def test_query_auc_ties(self):
+        self.assertEqual(rank_auc([1,2],[1,3]),.375)
+        with self.assertRaises(ValueError):rank_auc([], [1])
+    def test_discriminative_ctc_gradient(self):
+        x=np.random.default_rng(64).normal(size=(6,4))
+        a,b=[[1,1],[2,1]],[[1,2],[3,1]]
+        p=logsoftmax(x);loss,d=contrastive_ctc(p,a,b)
+        for idx in np.ndindex(x.shape):
+            u=x.copy();v=x.copy();u[idx]+=1e-5;v[idx]-=1e-5
+            self.assertAlmostEqual(d[idx],(contrastive_ctc(logsoftmax(u),a,b)[0]-contrastive_ctc(logsoftmax(v),a,b)[0])/2e-5,places=7)
+        self.assertAlmostEqual(contrastive_ctc(p,a,b,weight=0)[0],marginal_ctc(p,a)[0])
+        with self.assertRaises(ValueError):contrastive_ctc(p,a,a)
+    def test_contract_log_mass_exact(self):
+        p=logsoftmax(np.random.default_rng(56).normal(size=(6,4)))
+        y=[[1,1],[2,3],[1,2,3]]
+        self.assertAlmostEqual(contract_log_mass_per_tick(p,y),-marginal_ctc(p,y,reference_length=1)[0]/len(p),places=12)
+        q=p[:2];a=contract_log_mass_per_tick(q,[[1],[1,1]])
+        self.assertAlmostEqual(a,contract_log_mass_per_tick(q,[[1]])-np.log(2)/2,places=12)
+        self.assertEqual(contract_log_mass_per_tick(q,[[1,1]]),-np.inf)
+        with self.assertRaises(ValueError):contract_log_mass_per_tick(p+1,y)
+    def test_position_log_compatibility(self):
+        p=logsoftmax(np.random.default_rng(6).normal(size=(6,4)))
+        y=[1,1,2]
+        v=position_log_compatibility(p,y)
+        self.assertEqual(v.shape,(3,))
+        np.testing.assert_allclose(v,(position_weights(p,y)*p[:,y]).sum(0))
+        self.assertTrue(np.all(v<=0))
+        with self.assertRaises(ValueError):position_log_compatibility(p+1,y)
+    def test_endpoint_span_enumeration(self):
+        p=logsoftmax(np.random.default_rng(92).normal(size=(6,4)))
+        bank=EndpointBank({'a':[[1,1],[1,2]],'b':[[2]]},4,4)
+        for t,v in enumerate(p):
+            z=bank.push(v)
+            for key,paths in {'a':[[1,1],[1,2]],'b':[[2]]}.items():
+                for age in range(1,len(z[key])+1):
+                    q=p[t-age+1:t+1];mass=0.
+                    for path in paths:
+                        for seq in itertools.product(range(4),repeat=age):
+                            if not seq[0] or not seq[-1] or greedy(np.eye(4)[list(seq)])!=path:continue
+                            mass+=np.exp(sum(q[i,k] for i,k in enumerate(seq)))/len(paths)
+                    self.assertAlmostEqual(np.exp(z[key][age-1]),mass,places=12)
+        bank.reset();a=bank.push(p[0]);self.assertEqual(len(a['a']),1)
+        self.assertEqual(a['a'][0],-np.inf)
+        with self.assertRaises(ValueError):EndpointBank({'a':[[1,1]]},4,2)
+    def test_padding_counterexample(self):
+        p=np.log([[.2,.6,.2],[.2,.2,.6]])
+        tail=np.log(np.tile([.999,.0005,.0005],(8,1)))
+        a=contract_log_mass_per_tick(p,[[1,2]])
+        b=contract_log_mass_per_tick(np.r_[p,tail],[[1,2]])
+        self.assertLess(b*10,a*2)
+        self.assertGreater(b,a)
+        bank=EndpointBank({'a':[[1,2]],'b':[[2,1]]},3,10)
+        bank.push(p[0]);z=bank.push(p[1])
+        self.assertAlmostEqual(np.exp(z['a'][1]),.36)
+        prior=z['a'].copy()
+        for v in tail:bank.push(v)
+        np.testing.assert_array_equal(z['a'],prior)
+    def test_gap_endpoint_enumeration(self):
+        p=logsoftmax(np.random.default_rng(93).normal(size=(6,4)))
+        bank=GapEndpointBank({'a':[[1,1],[1,2]],'b':[[2]]},4,4,1)
+        for t,v in enumerate(p):
+            z=bank.push(v)
+            for key,paths in {'a':[[1,1],[1,2]],'b':[[2]]}.items():
+                for age in range(1,len(z[key])+1):
+                    q=p[t-age+1:t+1];mass=0.
+                    for path in paths:
+                        for seq in itertools.product(range(4),repeat=age):
+                            if not seq[0] or not seq[-1] or any(a==b==0 for a,b in zip(seq,seq[1:])) or greedy(np.eye(4)[list(seq)])!=path:continue
+                            mass+=np.exp(sum(q[i,k] for i,k in enumerate(seq)))/len(paths)
+                    self.assertAlmostEqual(np.exp(z[key][age-1]),mass,places=12)
+        with self.assertRaises(ValueError):GapEndpointBank({'a':[[1,1]]},4,4,0)
+        bank.reset();self.assertEqual(bank.tick,0)
+    def test_pcm40_stream_parity(self):
+        x=np.random.default_rng(33).integers(-32768,32767,size=4741,dtype=np.int16)
+        s=PCM40Stream();parts=[];i=0
+        for n in (1,399,222,777,1,1234,456,10000):
+            parts.append(s.push(x[i:i+n]));i+=n
+        parts.append(s.flush())
+        np.testing.assert_allclose(np.concatenate(parts),stack_frames(mel80(x)),atol=1e-5,rtol=0)
+        with self.assertRaises(ValueError):s.push(np.zeros(400,dtype=np.int16))
+    def test_native_stream_chunk_parity(self):
+        rng=np.random.default_rng(29);H=5;D=4;C=7
+        shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
+        m=NativeNumpy({k:rng.normal(0,.2,s) for k,s in shapes.items()});x=rng.normal(size=(25,D))
+        st=NativeNumpyStream(m);parts=[st.push(x[:1]),st.push(x[1:4]),st.push(x[4:4]),st.push(x[4:])]
+        np.testing.assert_allclose(np.concatenate(parts),m.forward(x[None])[0][0],atol=1e-12,rtol=0)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}

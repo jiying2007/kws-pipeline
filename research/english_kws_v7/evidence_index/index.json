@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    378
+    394
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -4318,6 +4318,293 @@
         "完整图较压缩12 held beam252→251，旧cap7错误150→147，均0完整；图解决组合表示而非声学来源迁移。报告SHA 9955058955f891da518e5115a85263fed1d0fb70483b390b1b8da98ec034f39b"
       ],
       "next_step": "保留因子图作为通用可复现工程能力，OVOS新声源覆盖有局部收益；下一阶段需扩大可核查的自然神经合成数据及独立发音证据，而非沿相同少量长词重复拟合。维持产品与双唤醒晋升门槛。"
+    },
+    {
+      "id": "V379",
+      "versions": [
+        379
+      ],
+      "title": "重新审视技术路线：冻结直接跨源语音查询实验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "改代路线诊断：不把通用完整音素识别作为唯一KWS研究方向。固定V363 40875参数权重SHA ffba5b248954de5d57393124400ba276876349c9a2598dd8b3aa1771587880c3，不新增训练。三渲染器48条四普通短语，每源四voice每文本；异渲染器模板/查询分离；另一60条20普通文本的espeak/TinyVoca粗词族held，两源各30条，模板均来自另一源。所有分类用每类模板距离固定平均，无阈值，非目标准入或开放拒绝。256普通历史最小对不具异源相同文本支持，零可评估，不能假称跨源最小对已完成。",
+        "fbank；three_renderer top132/48 AUC0.62413，不同源实际距离768；lexical_hold top111/60 AUC0.68982，不同源实际距离900；ordinary_minimal top10/0 AUC0.00000，不同源实际距离0。",
+        "teacher_full；three_renderer top148/48 AUC0.98351，不同源实际距离768；lexical_hold top137/60 AUC0.95785，不同源实际距离900；ordinary_minimal top10/0 AUC0.00000，不同源实际距离0。",
+        "teacher_nonblank；three_renderer top148/48 AUC0.99132，不同源实际距离768；lexical_hold top137/60 AUC0.96018，不同源实际距离900；ordinary_minimal top10/0 AUC0.00000，不同源实际距离0。",
+        "student_posterior；three_renderer top143/48 AUC0.90828，不同源实际距离768；lexical_hold top142/60 AUC0.90934，不同源实际距离900；ordinary_minimal top10/0 AUC0.00000，不同源实际距离0。",
+        "student_hidden；three_renderer top143/48 AUC0.92303，不同源实际距离768；lexical_hold top142/60 AUC0.93015，不同源实际距离900；ordinary_minimal top10/0 AUC0.00000，不同源实际距离0。",
+        "真实闭集三源teacher 48/48、学生43/48（此前全开放beam0/48），说明完整转写不可解不等于判别信息缺失。仍非开集检测，源/词族泛化单独验证；通用DTW与tie-aware AUC代码SHA b1193115c3b1af7d8c3d43b0415064b3280eba7115d7430b9aba09cc6417e6e7，报告SHA 821d523591925b65b295437277730d9b27a24b5dfa8648a12812358d0eb5b227"
+      ],
+      "next_step": "扩大到陌生词拒绝、同前缀及外源短语，不把闭集top1当FAR。"
+    },
+    {
+      "id": "V380",
+      "versions": [
+        380
+      ],
+      "title": "四类声学合同的直接开集拒绝诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同324恢复原件，20双目标与近音历史意图，304普通负例；双方每词5正/5近、另一词5作为交叉负；四类均匀完整候选参考概率，既有Whistle真实缓存及V363、V374 OVOS固定学生。pair近音差、closed四词最大竞争差、abs完整合同log mass/tick预先定义；无阈值训练或检测回放。各词neg=314。",
+        "teacher Mero：pair AUC0.93567 普通/近/交叉高于最弱正38/0/0，完全分离False；closed AUC0.97006 普通/近/交叉高于最弱正12/0/0，完全分离False；abs AUC1.00000 普通/近/交叉高于最弱正0/0/0，完全分离True。",
+        "teacher Vosen：pair AUC0.95096 普通/近/交叉高于最弱正49/0/0，完全分离False；closed AUC0.96561 普通/近/交叉高于最弱正34/0/0，完全分离False；abs AUC1.00000 普通/近/交叉高于最弱正0/0/0，完全分离True。",
+        "student Mero：pair AUC0.82739 普通/近/交叉高于最弱正147/0/2，完全分离False；closed AUC0.91274 普通/近/交叉高于最弱正73/0/0，完全分离False；abs AUC0.98408 普通/近/交叉高于最弱正18/4/0，完全分离False。",
+        "student Vosen：pair AUC0.96306 普通/近/交叉高于最弱正25/0/0，完全分离False；closed AUC0.97771 普通/近/交叉高于最弱正17/0/0，完全分离False；abs AUC0.98662 普通/近/交叉高于最弱正13/2/0，完全分离False。",
+        "ovos Mero：pair AUC0.85860 普通/近/交叉高于最弱正107/0/1，完全分离False；closed AUC0.91720 普通/近/交叉高于最弱正63/0/0，完全分离False；abs AUC0.99363 普通/近/交叉高于最弱正4/4/0，完全分离False。",
+        "ovos Vosen：pair AUC0.97580 普通/近/交叉高于最弱正10/0/0，完全分离False；closed AUC0.98917 普通/近/交叉高于最弱正5/0/0，完全分离False；abs AUC0.98471 普通/近/交叉高于最弱正18/4/0，完全分离False。",
+        "冻结大模型完整合同绝对分数对该小面板分离，但学生未分离。需全历史、更多声源和连续流复验。报告SHA 7c8acecb43d5ead1ab3c7433f0365c01efb4132110ff09d7e7c86ea31467deb1"
+      ],
+      "next_step": "扩大原缓存负样本和失配渲染器，排除小面板侥幸。"
+    },
+    {
+      "id": "V381",
+      "versions": [
+        381
+      ],
+      "title": "真实物理Pink/VTL跨来源直接查询反例",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定18匹配普通词、36原始物理合成样本，两源严格隔离查询/模板。18候选且相同词仅一模板。fbank top1 14/36 AUC0.81282 Pink/VTL 7/7；teacher_full top1 11/36 AUC0.75163 Pink/VTL 5/6；teacher_nonblank top1 9/36 AUC0.71115 Pink/VTL 4/5；student_posterior top1 6/36 AUC0.65523 Pink/VTL 3/3；student_hidden top1 23/36 AUC0.88744 Pink/VTL 12/11。",
+        "大teacher闭集48/48不具普适性，物理源仅11/36，学生隐藏23/36但后验6/36；不把物理命中等同自然语音。报告SHA 09622232b3f0c22b43ee02909821cfb349c1fed7c6a2eb84c7bc6dff9e666c25"
+      ],
+      "next_step": "预训练及轻量隐藏表示直接判别均保留，必须根据源独立真实证据筛选。"
+    },
+    {
+      "id": "V382",
+      "versions": [
+        382
+      ],
+      "title": "直接判别目标函数的普通词匹配CTC候选实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V363同一冻结基线412已有普通样本、18批每epoch共12 epoch，216步4944呈现128076帧各臂，固定训练scaler、顺序与优化器。普通TRAIN标签候选为同carrier、互斥且所有路径可达，最短编辑≤3：376条可配，1/2/3距离272/72/32，无held/目标近音训练。CTC正损失相同；新臂加固定0.2每tick相对margin的softplus，精确梯度，有限差分验证；不调阈值。",
+        "ctc：train exact378/412 errors62；lex exact19/66 errors144；magpie exact2/52 errors161；ovos exact0/54 errors370；history exact5/324 errors1080；权重SHA 4d78b539062247f3dec956b5112ae54cd360dd02f9eed51a4aac157585d9614d，报告SHA 735969ade6c657d86cdbd1c8517c178f254140162d65f4c7be5a61edfef132c3。",
+        "contrast：train exact370/412 errors88；lex exact17/66 errors149；magpie exact2/52 errors162；ovos exact0/54 errors374；history exact6/324 errors1095；权重SHA 034d1778eec8eb130672e242feeb01e653a9091631390a5bc89c77875841f1c7，报告SHA 85695f28686c9ae69c33b6ff455a3f809b9ad1be270801c7c5c6a688764dba27。",
+        "总432实际更新9888呈现256152帧；相对目标无自动收益，全词证据略退化。保留失败，不能因改变目标函数即晋升。通用目标及精确logmass源码SHA 11cdce69c011315675247862f6b848c078204c608e6c27ed61e32821e84937d4"
+      ],
+      "next_step": "用同一固定开放负例面板比较，拒绝仅训练损失或全词提升的结论。"
+    },
+    {
+      "id": "V383",
+      "versions": [
+        383
+      ],
+      "title": "真实教师全缓存开放负例扩围推翻小面板分离",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "全部1123冻结teacher原始真实后验缓存，32历史双目标意图（8/词及匹配近音）、432普通held、659 ordinary train；外扩157旧原始物理及额外Kokoro held。共1280真实缓存记录及两词2560完整合同快速前向，实际随机索引7条同旧梯度版数值等价。非重新运行教师、非连续FAR。",
+        "('hey mero', 'held'): 8正 456负，AUC0.991776，高于最弱正26，完全分离False。",
+        "('hey mero', 'train'): 8正 659负，AUC0.959977，高于最弱正184，完全分离False。",
+        "('hey mero', 'physical_held'): 8正 157负，AUC0.934713，高于最弱正78，完全分离False。",
+        "('hey mero', 'all'): 8正 1272负，AUC0.968259，高于最弱正288，完全分离False。",
+        "('hey mero', 'V70'): 正/近各3/3，AUC1.00000，完全分离True。",
+        "('hey mero', 'V76'): 正/近各2/2，AUC1.00000，完全分离True。",
+        "('hey mero', 'espeak'): 正/近各3/3，AUC0.66667，完全分离False。",
+        "('hey vosen', 'held'): 8正 456负，AUC0.995340，高于最弱正6，完全分离False。",
+        "('hey vosen', 'train'): 8正 659负，AUC0.998862，高于最弱正5，完全分离False。",
+        "('hey vosen', 'physical_held'): 8正 157负，AUC1.000000，高于最弱正0，完全分离True。",
+        "('hey vosen', 'all'): 8正 1272负，AUC0.997740，高于最弱正11，完全分离False。",
+        "('hey vosen', 'V70'): 正/近各3/3，AUC1.00000，完全分离True。",
+        "('hey vosen', 'V76'): 正/近各2/2，AUC1.00000，完全分离True。",
+        "('hey vosen', 'espeak'): 正/近各3/3，AUC0.66667，完全分离False。",
+        "小面板完整分离不再成立：更宽held两词26/6负例高于最弱正，eSpeak近音AUC均2/3，所有1280范围288/11。权重不晋升、禁止用历史最弱正拟合正式阈值。报告SHA ef68c9d79f4a2be191a88898c91be3bc507bd9b7fb7807aad381ee33276e1f83"
+      ],
+      "next_step": "保留大模型作为离线可用上限但不作为真值或万能教师。"
+    },
+    {
+      "id": "V384",
+      "versions": [
+        384
+      ],
+      "title": "普通词判别训练对目标意图及开放负例实际回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V382两候选真实权重同V380固定324原件score回读，不改数据、不训练阈值。",
+        "ctc Mero：pair AUC0.76943 普通/近/交叉高于最弱正183/0/3；closed AUC0.87834 普通/近/交叉高于最弱正100/0/0；abs AUC0.98153 普通/近/交叉高于最弱正23/4/0。",
+        "ctc Vosen：pair AUC0.95605 普通/近/交叉高于最弱正36/0/0；closed AUC0.97580 普通/近/交叉高于最弱正22/0/0；abs AUC0.98280 普通/近/交叉高于最弱正19/3/0。",
+        "contrast Mero：pair AUC0.78917 普通/近/交叉高于最弱正175/0/2；closed AUC0.89618 普通/近/交叉高于最弱正84/0/0；abs AUC0.98025 普通/近/交叉高于最弱正25/4/0。",
+        "contrast Vosen：pair AUC0.96051 普通/近/交叉高于最弱正26/0/0；closed AUC0.97834 普通/近/交叉高于最弱正18/0/0；abs AUC0.98790 普通/近/交叉高于最弱正11/2/0。",
+        "两词相对分数改善有限，绝对拒绝Mero恶化Vosen局部改善，仍无法同时分离。报告SHA a9b412c95a0086e8f422ac74633f220a00d3a301827e5b25c1822bb6f7289a9d"
+      ],
+      "next_step": "不晋升训练候选；下一步拆分共享前缀与关键位置身份。"
+    },
+    {
+      "id": "V385",
+      "versions": [
+        385
+      ],
+      "title": "固定完整参考的前缀偏置与最弱音素证据对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "借鉴前缀偏置研究。冻结完整464历史held的真实teacher缓存，8正/词、456其他，固定受保护单一参考、共享前三native token，CTC完整质量、按位置均权/最弱位置、仅后缀均值/最弱位置，条件占用不是独立音素真值。无需阈值训练，所有方案固定同参考。",
+        "Mero：ctc AUC0.99232 近音AUC0.81250 总/近高于最弱正24/8；equal_pos AUC0.98684 近音AUC0.79688 总/近高于最弱正31/7；min_pos AUC0.99315 近音AUC0.98438 总/近高于最弱正16/1；suffix_pos AUC0.99589 近音AUC0.90625 总/近高于最弱正15/6；suffix_min AUC0.99753 近音AUC1.00000 总/近高于最弱正7/0。",
+        "Vosen：ctc AUC0.99534 近音AUC0.73438 总/近高于最弱正6/6；equal_pos AUC0.99561 近音AUC0.75000 总/近高于最弱正6/6；min_pos AUC1.00000 近音AUC1.00000 总/近高于最弱正0/0；suffix_pos AUC0.99726 近音AUC0.85938 总/近高于最弱正7/6；suffix_min AUC1.00000 近音AUC1.00000 总/近高于最弱正0/0。",
+        "最弱后缀位置两词分别24→7和6→0，近音超最弱正8→0和6→0；Mero仍7个其他负例；仅历史诊断，不能晋升。报告SHA c5fd22cff310514a6576446296402ea034c7af160723e2462e35e93c4801b71c"
+      ],
+      "next_step": "在轻量学生上复核前缀与后缀，避免强教师收益误称部署。"
+    },
+    {
+      "id": "V386",
+      "versions": [
+        386
+      ],
+      "title": "轻量模型的双词最弱位置验证与不对称失败",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V363基准和V382两实际候选，固定324原始恢复行及相同受保护路径，五种分数如V385，不增加训练，也不事后选择按词阈值。",
+        "base Mero：ctc AUC0.98433 总/近高于最弱正22/4；equal_pos AUC0.99373 总/近高于最弱正6/4；min_pos AUC0.97053 总/近高于最弱正45/4；suffix_pos AUC0.99561 总/近高于最弱正5/4；suffix_min AUC0.99749 总/近高于最弱正2/1。",
+        "base Vosen：ctc AUC0.98683 总/近高于最弱正15/2；equal_pos AUC0.99122 总/近高于最弱正8/2；min_pos AUC0.93354 总/近高于最弱正95/5；suffix_pos AUC0.97994 总/近高于最弱正21/2；suffix_min AUC0.89781 总/近高于最弱正142/5。",
+        "base 权重SHA ffba5b248954de5d57393124400ba276876349c9a2598dd8b3aa1771587880c3 报告SHA 30a127887dd8ecafe2773ab4ecc7667e67da2a82c013b9eaf8ec8c179fb99f25",
+        "ctc Mero：ctc AUC0.98119 总/近高于最弱正27/4；equal_pos AUC0.99436 总/近高于最弱正6/4；min_pos AUC0.97429 总/近高于最弱正39/4；suffix_pos AUC0.99561 总/近高于最弱正4/3；suffix_min AUC0.99687 总/近高于最弱正2/1。",
+        "ctc Vosen：ctc AUC0.98433 总/近高于最弱正20/3；equal_pos AUC0.98621 总/近高于最弱正15/2；min_pos AUC0.90345 总/近高于最弱正131/5；suffix_pos AUC0.97367 总/近高于最弱正31/2；suffix_min AUC0.86646 总/近高于最弱正170/5。",
+        "ctc 权重SHA 4d78b539062247f3dec956b5112ae54cd360dd02f9eed51a4aac157585d9614d 报告SHA a1f398079afee7673be8e8875b1bb7a6445ae24f3fdf36433548afd8814bff99",
+        "contrast Mero：ctc AUC0.98056 总/近高于最弱正29/4；equal_pos AUC0.99310 总/近高于最弱正8/4；min_pos AUC0.94796 总/近高于最弱正83/4；suffix_pos AUC0.99749 总/近高于最弱正2/1；suffix_min AUC0.99812 总/近高于最弱正1/0。",
+        "contrast Vosen：ctc AUC0.99122 总/近高于最弱正10/2；equal_pos AUC0.99185 总/近高于最弱正8/2；min_pos AUC0.94232 总/近高于最弱正80/3；suffix_pos AUC0.98182 总/近高于最弱正18/2；suffix_min AUC0.90658 总/近高于最弱正125/3。",
+        "contrast 权重SHA 034d1778eec8eb130672e242feeb01e653a9091631390a5bc89c77875841f1c7 报告SHA e925aed72a2ad8a4ed8fbcf80b2c4ec4f784062e0a9557866520a974569da6ee",
+        "Mero contrast最弱后缀仅1个其他负例、0近音，但Vosen最弱后缀125/3，直接复用单一策略失败；不以个别历史分数宣称通用检测。公开可复用数学模块及20项NumPy测试，正常/-O/-OO。"
+      ],
+      "next_step": "代际转换：直接序列/语音查询作主线，完整 phonetic contract 保持独立声学证据门槛。先冻结普通词高混淆、源/声线/词族独立新评估及流式起止边界，再做多任务学习和各自独立候选；未准入不得训练目标或以历史面板调阈值。"
+    },
+    {
+      "id": "V387",
+      "versions": [
+        387
+      ],
+      "title": "全窗口tick分母的静音倾向：冻结实际后验数值反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "AB两帧原质量0.36，构造8个blank-dominant帧后质量下跌而每tick log质量提高；这是数学反例，不是真实连续音频触发。实际256历史普通teacher及相同学生后验，追加4/8/16个0.999 blank构造行，非波形、非声学静音。",
+        "teacher：4 ticks: raw下降250/256, per-tick提高256/256, 方向冲突250/256；8 ticks: raw下降250/256, per-tick提高256/256, 方向冲突250/256；16 ticks: raw下降250/256, per-tick提高256/256, 方向冲突250/256",
+        "student：4 ticks: raw下降233/256, per-tick提高256/256, 方向冲突233/256；8 ticks: raw下降233/256, per-tick提高256/256, 方向冲突233/256；16 ticks: raw下降233/256, per-tick提高256/256, 方向冲突233/256",
+        "每臂768实际后验反事实；全部1536次，强教师/学生相应250/233条在三种追加长度均方向冲突。故未分段窗口归一化不适作固定触发证据。报告SHA a333fba78c2622e63b95c4747ae1bb81e97e9a95298f24b005e7726f461af0d9"
+      ],
+      "next_step": "实现固定最大候选长度、首尾phone端点、同一候选区间的多个合同原始质量；不更新过去区间分母。"
+    },
+    {
+      "id": "V388",
+      "versions": [
+        388
+      ],
+      "title": "同一区间受限端点直接CTC的普通最小对复验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "构造精确有限长度因果bank，每tick更新各起点年龄，固定64 tick（2.56s研究上限），起终必须非blank，重复音素必须经blank，末端无需未来。每合同唯一参考均匀先验，候选同区间，不对测试拟合阈值。",
+        "teacher：256历史普通128组最小对，全段双侧123/128，同端点双侧123/128，单行251→251/256；r-m/initial 32→32/32；r-m/medial 32→32/32；v-b/initial 30→30/32；v-b/medial 29→29/32；平均候选ticks 13.8086。报告SHA f847a3ac45f0bc744adfe277c62b6b02a7541ce8674686368108cd9913ecaad6",
+        "student：256历史普通128组最小对，全段双侧93/128，同端点双侧95/128，单行221→223/256；r-m/initial 26→26/32；r-m/medial 24→24/32；v-b/initial 26→26/32；v-b/medial 17→19/32；平均候选ticks 15.3789。报告SHA 09d079c89f81b2b21b1aef9d69e714026ef1b0e93451893edde69c4900f81b78",
+        "不宣称跨源相同文本模板；256行仍是历史已暴露最小对，文本合同比较，不是实时事件。"
+      ],
+      "next_step": "扩大到开放普通短语和共享前缀负例，记录窗口分母、候选边界与回调时刻独立。"
+    },
+    {
+      "id": "V389",
+      "versions": [
+        389
+      ],
+      "title": "开放普通短语受限候选端点及前缀/后缀连续性反例",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "48普通短语三渲染器、256其他普通控制，四个固定原字典参考候选的独立peak原质量，竞争用同一span；长度不同造成竞争不可达，明确fail-closed margin而非+inf。后验切片/插入blank8/16/64为数值构造，不是真实语音拼接或音素真值。",
+        "teacher 4普通短语raw（每词12正292负） Q1 AUC1.00000 高于最弱正0，same span margin AUC1.00000 无效正/负0/0；Q2 AUC1.00000 高于最弱正0，same span margin AUC1.00000 无效正/负0/0；Q3 AUC1.00000 高于最弱正0，same span margin AUC0.81807 无效正/负3/159；Q4 AUC1.00000 高于最弱正0，same span margin AUC1.00000 无效正/负0/0",
+        "teacher 48行forced alignment proxy切分反事实 prefix >=原完整0/48，不可达13，有限分数差均值-103.36715954636628；suffix >=原完整0/48，不可达3，有限分数差均值-104.01836179885183；gap8 >=原完整0/48，不可达0，有限分数差均值-0.03488762560371974；gap16 >=原完整0/48，不可达0，有限分数差均值-0.04289071676319869；gap64 >=原完整0/48，不可达0，有限分数差均值-36.6965491042074。报告SHA 7a923cb44ae2ae5008541366636f397bddc7fddb3a6318fae9edd0a66fd95d2e",
+        "student 4普通短语raw（每词12正292负） Q1 AUC0.98773 高于最弱正10，same span margin AUC0.97432 无效正/负0/0；Q2 AUC0.99401 高于最弱正7，same span margin AUC0.98687 无效正/负0/0；Q3 AUC0.99058 高于最弱正9，same span margin AUC0.58176 无效正/负5/111；Q4 AUC0.93094 高于最弱正119，same span margin AUC0.84218 无效正/负0/0",
+        "student 48行forced alignment proxy切分反事实 prefix >=原完整0/48，不可达15，有限分数差均值-60.83129386796623；suffix >=原完整0/48，不可达2，有限分数差均值-37.94679961485004；gap8 >=原完整30/48，不可达0，有限分数差均值0.5177097055029777；gap16 >=原完整30/48，不可达0，有限分数差均值0.8159397222134336；gap64 >=原完整6/48，不可达0，有限分数差均值-12.262655465180297。报告SHA 85a3c787ed21d997a79effa00374838d099b661f6d7cf9b452d0e1f88f424d8a",
+        "教师小面板4词各12/292可分离；学生4词均不可分离；原始学生gap8、16均30/48 >=原始，gap64仍6/48，说明固定最大窗口不充分。"
+      ],
+      "next_step": "显式最大内部blank连续状态，检查是否减少拆分伪证据而不损伤普通判别。"
+    },
+    {
+      "id": "V390",
+      "versions": [
+        390
+      ],
+      "title": "显式内部连续blank约束的匹配开放反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "和V389完全一致的固定原始缓存与窗口，仅限制最长内部连续blank 8 tick（320ms研究对照，非产品最优阈值）。每个gap独立展开连续blank状态，重复音素间blank可达；无未来、无额外拟合。",
+        "teacher 4普通短语raw（每词12正292负） Q1 AUC1.00000 高于最弱正0，same span margin AUC1.00000 无效正/负0/0；Q2 AUC1.00000 高于最弱正0，same span margin AUC1.00000 无效正/负0/0；Q3 AUC1.00000 高于最弱正0，same span margin AUC0.81849 无效正/负3/160；Q4 AUC1.00000 高于最弱正0，same span margin AUC1.00000 无效正/负0/0",
+        "teacher 48行forced alignment proxy切分反事实 prefix >=原完整0/48，不可达13，有限分数差均值-103.36715953418513；suffix >=原完整0/48，不可达3，有限分数差均值-104.09925851878754；gap8 >=原完整0/48，不可达0，有限分数差均值-5.807856898154301；gap16 >=原完整0/48，不可达0，有限分数差均值-25.53852147955301；gap64 >=原完整0/48，不可达0，有限分数差均值-40.356578767490575。报告SHA ac83903e5a70505aa72f7691bc03045573d946427906801f7f51dea1a95a4761",
+        "student 4普通短语raw（每词12正292负） Q1 AUC0.98773 高于最弱正10，same span margin AUC0.97374 无效正/负0/0；Q2 AUC0.99401 高于最弱正7，same span margin AUC0.98887 无效正/负0/0；Q3 AUC0.99058 高于最弱正9，same span margin AUC0.58148 无效正/负5/113；Q4 AUC0.93065 高于最弱正119，same span margin AUC0.82734 无效正/负0/0",
+        "student 48行forced alignment proxy切分反事实 prefix >=原完整0/48，不可达15，有限分数差均值-60.60903699905911；suffix >=原完整0/48，不可达2，有限分数差均值-37.787354466876636；gap8 >=原完整9/48，不可达0，有限分数差均值-1.351320517603429；gap16 >=原完整5/48，不可达0，有限分数差均值-6.273635231828192；gap64 >=原完整3/48，不可达0，有限分数差均值-15.772097772121464。报告SHA 23828bbb2ff6937e943a65a3fe99561762684097ed36f02bdcd36d2083995d45",
+        "学生gap8/16/64 >=原完整分别30/30/6→9/5/3；各词raw拒绝仍不合格，teacher小面板仍可分离，不能晋升。"
+      ],
+      "next_step": "优化状态数组并复核实际完全等价，再验证256普通最小对。"
+    },
+    {
+      "id": "V391",
+      "versions": [
+        391
+      ],
+      "title": "内部blank状态稀疏打包等价与实际后验CPU算术",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "独立保留旧稠密前驱索引实现与新紧凑状态，真实48教师缓存、1488 tick、64388有限端点质量，最大差1.4210855e-13，所有不可达掩码一致。参考9.923925s、packed 3.532425s；旧状态163328B加前驱索引25520B，新状态163328B；数值数组而非RSS、物理设备或实时延迟。报告SHA 644d3744f5989606ceed28359e04d572f243058e364968088e5cf3900db84209。",
+        "精确端点bank和gap构造枚举、重复、尾部追加不改变已冻结span；通用代码SHA cc863a8cae76002a65fc057370c00c0d721d7f659b23718fcb538aa83c4ffd18"
+      ],
+      "next_step": "将优化后状态应用相同256普通历史最小对再验证。"
+    },
+    {
+      "id": "V392",
+      "versions": [
+        392
+      ],
+      "title": "紧凑最大空白间隔规则的普通双侧回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "优化后内部blank8状态同V388真实256历史原件后验。",
+        "teacher 128组双侧全段123，同端点123，单行251→251/256，平均span13.8086；报告SHA 96b53a5e2656c479e704f830f9ee856a8da4d149e86cfd61eca1f997204137c9。",
+        "student 128组双侧全段93，同端点95，单行221→223/256，平均span15.3789；报告SHA cf0400d120c2757bafa4bbd462d89cf1054475d211ac41ede43a2fda1d524a35。",
+        "与无gap限制教师123/128、学生95/128完全相同的总数；局部反事实改善不构成新盲测或部署晋升。"
+      ],
+      "next_step": "执行实际原始PCM无重置拼接流，确认前端、因果学生和端点bank真正接通。"
+    },
+    {
+      "id": "V393",
+      "versions": [
+        393
+      ],
+      "title": "96条真实合成原件连续PCM端点判别回放",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "实际96条原始合成音频逐SHA复核后流式拼接，共12条连续流、1588463原样本、2481个40ms模型tick；不生成新语音，中间不重置。随机PCM分块，最终显式flush；与同一整段一次性前端及因果模型逐tick最大差0/3.375078e-14。合成拼接区间不等于真实语音起止；仅允许候选全部前端支持在一个原片段内的分数作为片段级评估。",
+        "base Q1 AUC0.97123 高于最弱正11，无效正/负0/0；Q2 AUC0.97520 高于最弱正10，无效正/负0/0；Q3 AUC0.94444 高于最弱正12，无效正/负0/0；Q4 AUC0.94643 高于最弱正44，无效正/负0/0；整流各query最高质量候选跨原片段界11/48。",
+        "gap8 Q1 AUC0.97123 高于最弱正11，无效正/负0/0；Q2 AUC0.97520 高于最弱正10，无效正/负0/0；Q3 AUC0.94444 高于最弱正12，无效正/负0/0；Q4 AUC0.94643 高于最弱正44，无效正/负0/0；整流各query最高质量候选跨原片段界9/48。",
+        "输入块到达样本与候选推理tick的完整前端末样本分开，最大输入分块交付差1544样本，不是实际CPU、算法时延或硬件时延。报告SHA 972ce09f934f67ac75ccc3f1f374a8023b1748bd6f29470709a3a117123c87a1。",
+        "48三源普通短语与48其他普通负例交错。各普通查询12正84负，非连续时间FAR；禁止把片段边界或闭集指标当独立声学真值。新增PCM流分块及因果GRU前向参考代码SHA bfb120e7dcc404c441fed6545a7cb1abcd582a25d1c65bb0bb05d2e9b416e980"
+      ],
+      "next_step": "保留前端与端点参考；对历史双目标意图组实际拼接流作专门诊断，不训练或改阈值。"
+    },
+    {
+      "id": "V394",
+      "versions": [
+        394
+      ],
+      "title": "40条真实合成原件双目标意图与近音流式反例",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "实际40条原始合成音频逐SHA复核后流式拼接，共5条连续流、574434原样本、897个40ms模型tick；不生成新语音，中间不重置。随机PCM分块，最终显式flush；与同一整段一次性前端及因果模型逐tick最大差0/2.4869e-14。合成拼接区间不等于真实语音起止；仅允许候选全部前端支持在一个原片段内的分数作为片段级评估。",
+        "base Q1 AUC0.92571 高于最弱正5，无效正/负0/0；Q2 AUC0.98857 高于最弱正2，无效正/负0/0；Q3 AUC0.92000 高于最弱正6，无效正/负0/0；Q4 AUC0.92000 高于最弱正6，无效正/负0/0；整流各query最高质量候选跨原片段界1/20。",
+        "gap8 Q1 AUC0.92571 高于最弱正5，无效正/负0/0；Q2 AUC0.98857 高于最弱正2，无效正/负0/0；Q3 AUC0.92000 高于最弱正6，无效正/负0/0；Q4 AUC0.92000 高于最弱正6，无效正/负0/0；整流各query最高质量候选跨原片段界1/20。",
+        "输入块到达样本与候选推理tick的完整前端末样本分开，最大输入分块交付差1544样本，不是实际CPU、算法时延或硬件时延。报告SHA b305a9b2f095d469088c837d7b2dc70d12f45f6ade867988618234ed8918cc35。",
+        "20个历史目标/近音意图+20普通控制，各词5正35负；另词或近音均作负控制。未取得独立发音准入，历史已暴露，未训练目标、未拟合阈值、未做自然FAR或SSC305真机。25项NumPy测试正常/-O/-OO。",
+        "连续实际PCM固定片段支持的两侧拒绝：Mero五条近音全部高于最弱正，另一词0、20普通0；Vosen四条近音高于最弱正，另一词0、20普通2。完整端点与gap8均相同，拒绝核心近音尚未突破；不采用历史阈值补救。"
+      ],
+      "next_step": "下一轮：新普通词同前缀/近音的独立多源语料合同，训练侧拟合开放拒绝与位置证据联合判别，先在未见来源与词族完整流上验证；若前端判别证据不足，优先改表示而非仅改解码。"
     }
   ]
 }
