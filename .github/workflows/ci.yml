@@ -1154,6 +1154,9 @@ jobs:
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -O research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
           "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -OO research/english_kws_v7/evidence_index/test_numpy_native_trainability.py
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -O research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
+          "$RUNNER_TEMP/acoustic-contracts/bin/python" -B -OO research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
       - name: Verify tracked worktree after observed acoustic contracts
         run: '"$RUNNER_TEMP/check-tracked-worktree.sh" "Observed acoustic contracts"'
       - name: PCR02 and IFORD host tests

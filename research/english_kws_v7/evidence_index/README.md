@@ -451,3 +451,36 @@ V387发现窗口归一化反例：追加8个blank-dominant数值行，AB原质�
 普通TRAIN每音素期望log-p置信标准化（mean/std与经验分位），只对冻结mean原308真实连续缓存回读；Mero zsuffix在新172降至0但普通96出现1，Vosen zsuffix在35/96/172反而4/32/34。这些是诊断分数而非估计部署阈值，严禁事后挑选。33个NumPy自动测试正常/-O/-OO。
 
 科研参照 [phoneme-level contrastive learning](https://arxiv.org/abs/2412.20805)、[acoustic likelihood confidence](https://www.isca-archive.org/eurospeech_1995/rivlin95_eurospeech.html)、[Re-weighted interval loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)。本阶段结论：固定单一临界辅音身份不足以排除开放混淆语句。优先将新的普通同前缀/完整后缀难负例泛化和多位置联合身份监督落实为声学训练，再使用真正新独立来源完成固定验证；不得继续堆叠分数规则或把历史oracle当阈值。保持独立双目标准入、产品与SSC305延期，所有权重/失败证据与原始SHA私有保留。
+
+### V412–V426：双位置联合反证、新合成源、两架构观察器与真实覆盖训练
+
+数学上7 tick存在两个单替换均胜而双替换反超的精确反例，但427个已冻结普通弱参考仅1个稳定假设反例；真实词组原覆盖极少，新增192条普通控制亦未见此现象。故不继续用这个反例驱动复杂模型。新增通用 `joint_phone_ctc.py` 精确首尾非blank、内部gap约束联合CTC质量、logit梯度与有限差分。固定V398 mean及312普通TRAIN的三臂实际390更新、9360呈现、268050帧；308原始PCM/41连续流及36外部普通回放，联合臂在扩围172仍8/6例超过历史最弱正（Mero/Vosen），合同不晋升。35项自动测试正常/-O/-OO。
+
+新公开 [Prosodic ABX](https://huggingface.co/datasets/HaitongSUN/prosodic-abx) 两明确合成子集Google Standard/Kokoro各120原件，24流，四模型真实前向，固定历史oracle下原mean各Mero 2/0、Vosen 0/0；非自然FAR。新 [Kale nano](https://huggingface.co/KaleComputer/kale-tts-1-nano) Apache2固定官方INT8模型及四设计声线实际CPU生成192普通原件（160新词族、32旧族），另32目标/近音组合仅用于验证，未训练。Kale有Kokoro timing teacher血缘，不能称完全独立模型训练来源。
+
+新版ORT 1.32恢复先前ConvInteger阻塞的Whistle非官方INT8图：132原PCM对官方FP32旧缓存，3281 tick中3231 argmax一致、83/84相对对一致；不是新的独立观察器。新普通160四路径排序151/160、33/40完整四元、greedy75/160。32新目标意图：Whistle Mero12/16且目标4/4、完整0/4，Vosen16/16、目标4/4、完整4/4、greedy15/16。另一架构 [HuBERT ARPAbet ONNX](https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx) 原始41类字典与43输出以来源固定added tokens确证，实际96原件前向。普通64四路径63/64、整组15/16；Mero12/16、目标4/4、整组0/4、greedy0/16；Vosen13/16、目标4/4、整组2/4、greedy8/16。两架构均支持两目标的相对判别，但近音拒绝及完整开放解码尚不一致；不可用观察器一致当独立发音真值。原冻结学生目标和来源迁移未达到研究晋升。
+
+普通覆盖训练匹配两臂各120更新/2880呈现；额外48新源 vs 重复旧槽。同词族异声线37→43/48，双新词族与声线13→13/32，完整0/8。迁移仍受词族限制；保留未晋升候选、原始回执与复现命令。下一阶段将以双观察器逐条交叉及明确音素可控的更多独立渲染器、预冻结词族/声线隔离、完整四元组而非单个焦点或历史oracle为核心，先补Mero元音/近音及Vosen清浊完整序列。维持纯合成非商业研究，目标训练准入未建立，SSC305/真实产品验收延期。
+
+### V427–V431：真正新声学合成来源、逐条双观察器审计与同文本来源对照
+
+[Flock Speech Junco](https://huggingface.co/flockspeech/junco) 与 [Goldfinch](https://huggingface.co/flockspeech/goldfinch) 固定Apache2模型（Vocos MIT）和官方源码，直接显式IPA输入，128条实际原件：96匹配普通、32目标准入研究意图/近音（两个固定声线、两个速率/seed条件），2365184原始24k样本；同模型家族共用vocoder，不宣称两个独立渲染器。普通Junco/Goldfinch中位时长0.949/0.587秒，来源差异包含语速。两观察器与V398 mean/V425 coverage两固定学生各128实际前向。Whistle普通78/96、HuBERT69/96；两者分别Mero13/16与9/16、Vosen14/16与11/16。开放greedy各目标族仍低。
+
+新增通用 `observer_agreement.py`：严格同原件ID、完整四元组与预冻结参考序号，比较各观察器自身四路赢家，并列或不可比较不计通过，单独保留共同错误。旧Kale Mero两观察器16/16同赢家，共同正确12/16，4个相同双替换控制均被归为同一元音变体，完整0/4；Vosen共同13/16、完整2/4。新Flock普通共同正确65/96，完整7/24，同错12；Mero共同7/16、意图2/4、完整0/4；Vosen共同10/16、意图4/4、完整0/4。相对单观察器提高不等同可信发音证据。目标并未进入训练，观测一致亦非真值。
+
+同文本同前缀两臂实际训练，固定312旧普通+24共用Kale+24第二Kale声线 vs Junco；每臂120步/2880呈现，共240步/5760呈现/162808帧。Goldfinch未训练，同词族17→17/24、双新词族12→12/16、整组1/4不变；Kale双新词族11→14/32（完整0/8），旧控制48→46/48，多个历史集音素错误退化。拒绝把简单混源当代际突破。下一步以可独立物理验证的Mero元音和Vosen清浊控制及实际发音质量分层为核心，而不是增加判别规则或重复同文本训练。参照 [Synth4Kws](https://arxiv.org/abs/2407.16840) 与 [LLM-Synth4KWS](https://arxiv.org/abs/2505.22995) 的词组多样性和难负例研究，在本项目坚持源隔离和完整序列证据。36项自动数学/合同测试正常/-O/-OO。前一CI 51738178209 ARM依赖index超时（exit124），未进行ARM编译或模拟，门禁不放宽。维持纯合成非商业科研，目标训练准入未建立，真实产品和SSC305验收延期。
+
+### V432–V441：物理声学量化、局部时长因果干预与潜变量混淆反证
+
+依据 [Hillenbrand等英语元音声学研究](https://pubmed.ncbi.nlm.nih.gov/7759650/) 与 [Jongman等英语摩擦音声学研究](https://pubmed.ncbi.nlm.nih.gov/11008825/)，增加通用 `acoustic_cues.py` 物理特征与高频landmark：固定局部LPC频率/带宽、周期相关、低频及高频能量比，合成已知谐振器/周期与噪声fixture验证，不当作发音评分真值。128原Flock真实source encoder分配、两条原件默认mel及音频SHA精确复现；Mero部分自然焦点只有2–4 tick（21–43ms）。随后实际生成64普通+16目标意图原件，其他token预测时长不变，焦点匹配至至少10 tick。实际80条原件、三模型各80次前向。128原件物理回读中，普通元音F1方向4/4可测→8/8，目标2/2→3/4；Kale条件定位元音8/8方向，但±80ms偏移仍8/8与7/8，不具精确时序定位能力。后70%独立高频半峰摩擦音landmark使自然Flock目标方向4/4但延长3/4，普通4/8→3/8，不具普适性。
+
+严格同文本同声线自然/延长两臂实际192优化更新、5184呈现、147264帧；312旧普通+12 Junco普通，六词族训练，两留词族及Goldfinch留出；不使用名义时间位置作标签。双新Goldfinch4/4不变、Junco留族2/4不变，整体无普适收益，不晋升。新目标意图仅核验：Flock Mero双观察器共同四路3→5/8、整组0→1/2，但共同目标1/2不变，学生目标0/2；Vosen共同5→4/8、整组0/2。时长变更引起随机张量形状改变，故加入 `duration_latent.py` 精确保留非焦点latent逐样本，只在焦点中部插入新样本，原其他token时长和潜变量不变，真实16原件、48次前向。结果Mero共同5→4/8、整组1→0/2、目标1→2/2；Vosen共同4/8不变；物理方向Mero3/4、Vosen4/4，却仍完整0/2。声学信息存在但开放完整词判别不稳定；不是仅增加时长就可修复。总96新原件、288真实前向、192普通优化步，39项自动测试正常/-O/-OO。前一CI ARMv7-cross已成功、七项成功，Python合同仍执行；不绕过门禁。继续纯合成非商业研究，目标未准入训练，SSC305/产品验收延期。
+
+### 全时长匹配的跨随机种子声学对照
+
+`matched_acoustic_contrast.py` 提供固定 20ms / 5ms 网格的 16 个对数频带、两个随机种子的同文本/异文本配对谱差及固定区间统计。只有同源同全局时长表、同采样率、同形状和严格配对输入才具备因果对照意义；跨种子谱差不是独立声源、独立音素边界或发音真值。报告必须同时保留相同文本的随机种子噪声及固定 ±80ms 等宽移位对照，不能只报告有利的方向或删去无效区间。运行：
+
+```sh
+python3 -B research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
+python3 -B -OO research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
+```

@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    411
+    448
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -4956,6 +4956,654 @@
         "报告SHA 7c4b5eb92a9790dea02f38505804061493a253f02b1175283556c90f55616edf；profile SHA ac2b914480f70ba64c1f1a7e9091021d37580b6d9dcaa1a388c96aa16a7ed623。33项NumPy测试正常/-O/-OO，继续拒绝历史阈值调优；声学模型/正式双唤醒和设备均未晋升。"
       ],
       "next_step": "主要瓶颈变为完整后缀和多音素联合身份，以及未见自然合成源的开放拒绝；下一轮应增加独立可核查普通紧邻对与全位置身份训练，而不再扩大单焦点规则。"
+    },
+    {
+      "id": "V412",
+      "versions": [
+        412
+      ],
+      "title": "双替换非传递性精确反例与外部误触交集",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "7 tick锚定CTC精确质量分子751944/512082/550332/1501272，共分母93657397，两个单替换均胜但双替换反超；证明非传递，不代表自然出现频率。外部36原件逐行核回Vosen四模型误触交集7、并集7；Mero交集3、并集4。",
+        "固定报告或复现材料SHA 1ce16b0c587954699f78a3cb11b28be9a64575b11d8f09da962147193c03be4c"
+      ],
+      "next_step": "检验真实四元组而非仅数学反例。"
+    },
+    {
+      "id": "V413",
+      "versions": [
+        413
+      ],
+      "title": "真实普通词双位置四元组审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "训练27组，其中仅2内部双位置；训练扩围后内部32条，held 5组及历史32组均仅含前缀差别。实际冻结质量不存在两个单替换均胜却双替换输的真实四元组案例；当前跨源内部覆盖不足。",
+        "固定报告或复现材料SHA 0d08e06b3074effddbd028a0fb0ca55e0501a72b4860cbeea57ab77bda3ccb69"
+      ],
+      "next_step": "实际生成新词族四元组，不能把假设当观察。"
+    },
+    {
+      "id": "V414",
+      "versions": [
+        414
+      ],
+      "title": "双位置联合锚定CTC实际匹配训练及精确梯度",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V398 mean固定312普通TRAIN，303可用双位置弱参考、9短后缀排除，训练侧混淆生成假设foil（不一定是真实词）；精确gap锚定CTC质量及梯度。三臂各130更新3120呈现89350帧，合计390/9360/268050。无目标训练。",
+        "ctc 权重SHA a10b4dc3059a85819416d25eb07d0044160ae99117860e0b8f2c691b87a4135a；train exact 301/312 errors 12；lex exact 18/66 errors 134；magpie exact 0/52 errors 165；ovos exact 0/54 errors 363；history exact 5/324 errors 1112。",
+        "single 权重SHA 11b821f2f8bc7828b02fa4f2b196d4ae42d872d2f7c4fd7fa2769a68c3c3aafc；train exact 296/312 errors 20；lex exact 16/66 errors 142；magpie exact 0/52 errors 173；ovos exact 0/54 errors 369；history exact 4/324 errors 1116。",
+        "joint 权重SHA 7866a581addc5a51a6b0e21b938907a37fb39a5e0a754c3d1607b17e2846a4ac；train exact 297/312 errors 19；lex exact 16/66 errors 138；magpie exact 0/52 errors 173；ovos exact 0/54 errors 375；history exact 5/324 errors 1120。",
+        "35项NumPy数学测试正常/-O/-OO。",
+        "固定报告或复现材料SHA 1123dcd33135032cf974234b2321cfb7dd691752e854957a516840b6786ef219, e9455075af103d6437d238f3a706126fd553046189801c8df80c38bfad63dbc8, 84325829b7c392d1f21f8861415117c9488e39445403aaa5d3f9a537acb5f53a, 82c5b7c4f698f314c0488f36e192acf3074a7a52b6ea27924e3d994564318802"
+      ],
+      "next_step": "重读已冻结held及真实连续原件。"
+    },
+    {
+      "id": "V415",
+      "versions": [
+        415
+      ],
+      "title": "427普通样本的假设双替换反事实审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "计划仅来自冻结参考与训练混淆。历史256、词族66、Magpie52、OVOS53；仅1条稳定Magpie反例，四臂均未消失。联合训练未改善全域。",
+        "固定报告或复现材料SHA 1508d9d4da65247da065025aeedda2a75854e433130ccd59f706558903f46a6d"
+      ],
+      "next_step": "真实词族四元组优先于虚构音素组合。"
+    },
+    {
+      "id": "V416",
+      "versions": [
+        416
+      ],
+      "title": "308原始PCM连续流三候选回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "41真实连续流，原PCM与V406固定一致，不重置；三模型真实重跑。联合臂无可信普适开放拒绝收益。",
+        "ctc Mero 保留5/5；超历史oracle 0/0/7（35/96/172）。",
+        "ctc Vosen 保留5/5；超历史oracle 1/2/3（35/96/172）。",
+        "single Mero 保留5/5；超历史oracle 1/2/7（35/96/172）。",
+        "single Vosen 保留5/5；超历史oracle 2/5/8（35/96/172）。",
+        "joint Mero 保留5/5；超历史oracle 1/2/8（35/96/172）。",
+        "joint Vosen 保留5/5；超历史oracle 2/5/6（35/96/172）。",
+        "固定报告或复现材料SHA 109193d2649230c83d2334c5971c056768c37f675cb6cf0a6230b4f446ce764a, a6820ead1e3a60592ffe61e1a8b47753977a95e483a59b918ecc4c3764cb68d6, 618e8936737aabd298343555fb8538e66bfd3808aead3cc62952afa7e41c50c7"
+      ],
+      "next_step": "保留失败权重和原件证据，不晋升。"
+    },
+    {
+      "id": "V417",
+      "versions": [
+        417
+      ],
+      "title": "原独立发布者36合成普通负例重放",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "原文件SHA核验、6连续流、三候选实际重读，均非真实FAR。",
+        "ctc 2/7（Mero/Vosen，36原件）。",
+        "single 4/7（Mero/Vosen，36原件）。",
+        "joint 5/8（Mero/Vosen，36原件）。",
+        "固定报告或复现材料SHA 43dbfac48fa7ae4a9b2a19f3c4218167ca282104fb8ee13011305ae00bbed41f"
+      ],
+      "next_step": "联合训练没有消除稳定的开放混淆。"
+    },
+    {
+      "id": "V418",
+      "versions": [
+        418
+      ],
+      "title": "双引擎240新原始合成重音控制连续流",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Prosodic ABX CC BY4，版本d607806619aba678030dac10ea086fb19347205a；仅明确Google Standard与Kokoro合成子集各120，未取人声。15词×2重音×4声线各引擎，24真实连续流，四候选实际前向；仅普通负例研究而非FAR。",
+        "mean Mero focal: 2/0（Google/Kokoro）。",
+        "mean Vosen focal: 0/0（Google/Kokoro）。",
+        "ctc Mero focal: 2/0（Google/Kokoro）。",
+        "ctc Vosen focal: 1/0（Google/Kokoro）。",
+        "single Mero focal: 2/0（Google/Kokoro）。",
+        "single Vosen focal: 0/0（Google/Kokoro）。",
+        "joint Mero focal: 2/0（Google/Kokoro）。",
+        "joint Vosen focal: 0/0（Google/Kokoro）。",
+        "固定报告或复现材料SHA e2d004c8bbde9ea3c20c793fdffef5c82f99e35461baf348026b6a11acf68bca"
+      ],
+      "next_step": "扩充直接音素输入的普通词四元组。"
+    },
+    {
+      "id": "V419",
+      "versions": [
+        419
+      ],
+      "title": "直接音素输入的小型神经合成引擎引入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "KaleComputer/kale-tts-1-nano Apache2，版本5421c973389b50a0100f91070157a3879e7a3889，官方INT8 14767138字节 SHA 4d5269974de4fba7a66f947608a9a5381b4e39c1a8a6073df6001ab7e7f76288。四公开设计声线，作者披露Maya蒸馏及Kokoro时长teacher，不宣称完全独立训练血缘。ORT1.32实际CPU推理。",
+        "固定报告或复现材料SHA 24a396e3213b308f6237bef78c8bc9794640fe75aab5521df13b5134d0762fc8"
+      ],
+      "next_step": "以明确音素序列生成普通控制，不把输入合同当真值。"
+    },
+    {
+      "id": "V420",
+      "versions": [
+        420
+      ],
+      "title": "192条真实新合成普通四元组",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "6真实词族×2前缀×4声线×4词，32旧族控制、160未进入原训练及历史的新词族；全部原件SHA唯一，5230200原始24k样本，合成约17.09s。无目标或近音。",
+        "固定报告或复现材料SHA 02d2534e8dc29c5f0c0b9e61cf2960524bfe10a3027ba2d7950cd8743a7e7a3b"
+      ],
+      "next_step": "独立声学观察和冻结候选对照。"
+    },
+    {
+      "id": "V421",
+      "versions": [
+        421
+      ],
+      "title": "Whistle量化CPU恢复和真实FP32交叉核验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "旧非官方INT8转换固定SHA 04452b16c79698b48ae846d520b3ef6d54df26f022ac6c186599440908542d69；新ORT1.32恢复ConvInteger。132旧原件3281 tick中3231 argmax相同，83/84相对对一致，KL0.03017；非精确等价也非独立第二观察器。192新普通原件实际转发，新160全四路径排序151/160，33/40整组，greedy75/160；旧族32/32。",
+        "固定报告或复现材料SHA a1431fa130ea1a537e222841c029fb3b4da326459b2382c03d2e2709b5b62a26, 9ba188ff88323af04e8bce8aac7bb5916394203a1ea30b63f4722e2480467076"
+      ],
+      "next_step": "仅研究观察器，核对完整序列。"
+    },
+    {
+      "id": "V422",
+      "versions": [
+        422
+      ],
+      "title": "新来源四候选真实普通四元组验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "新160：base/CTC/single/joint四路径排序103/102/105/103，完整四元组11/10/12/12（共40）。无真实双替换反例，联合复杂度无普适收益。",
+        "固定报告或复现材料SHA 6de290b29340c0b82d1113b72d3d7d74bf45b58e6c7dd77d633305411bcb5b32"
+      ],
+      "next_step": "优先补充来源和词族覆盖。"
+    },
+    {
+      "id": "V423",
+      "versions": [
+        423
+      ],
+      "title": "新合成双目标意图与双位置近音研究面板",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "32原始片段，两目标家族各4声线×4组合，Mero焦点辅音及元音、Vosen初辅音及清浊擦音。891600原始24k样本，全部合成输入合同；只验证，未纳入训练，不能当独立发音真值。",
+        "固定报告或复现材料SHA b3e6de3ab528e851df26a63e017bca38910978b19d35a8ad206dcaaa2d9ca07f"
+      ],
+      "next_step": "冻结多观察器直接读回。"
+    },
+    {
+      "id": "V424",
+      "versions": [
+        424
+      ],
+      "title": "新目标意图原件实际观察器与学生对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同源四设计声线，四候选和恢复的Whistle均实际前向；Whistle Vosen16/16四路径、15/16 greedy；Mero目标4/4但整组0/4。不能把同一来源四声线当独立渲染器。",
+        "mean Mero 四路径11/16，目标1/4，整组0/4，greedy0/16；Vosen 四路径12/16，目标4/4，整组2/4，greedy0/16。",
+        "ctc Mero 四路径11/16，目标1/4，整组0/4，greedy0/16；Vosen 四路径12/16，目标4/4，整组2/4，greedy0/16。",
+        "single Mero 四路径11/16，目标2/4，整组0/4，greedy0/16；Vosen 四路径11/16，目标4/4，整组1/4，greedy0/16。",
+        "joint Mero 四路径12/16，目标2/4，整组0/4，greedy0/16；Vosen 四路径11/16，目标4/4，整组1/4，greedy0/16。",
+        "onnx Mero 四路径12/16，目标4/4，整组0/4，greedy5/16；Vosen 四路径16/16，目标4/4，整组4/4，greedy15/16。",
+        "固定报告或复现材料SHA fead559054e1d17e33901eeb4d59b0bc66c17799149e04e5bb4159920dceef6c"
+      ],
+      "next_step": "独立架构观察器及来源分割仍必需，不准入目标训练。"
+    },
+    {
+      "id": "V425",
+      "versions": [
+        425
+      ],
+      "title": "真实新合成源覆盖训练与等预算重复对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V398 mean、312普通训练加48额外槽；重复旧源 vs 3新族2声线，另2新声线及2新族保留。各120更新2880呈现，帧80280/81776；不含目标。先前面板已曝光，非盲测。",
+        "repeat 权重SHA c1be25af365b6d76d11bfbb235ff565a90d6f6cd4cc71b46bf9b3f6182bb3de0；new_train 35/48 整组6/12；same_family_voice 37/48 整组5/12；new_family_seen_voice 15/32 整组0/8；new_family_new_voice 13/32 整组0/8；old_control 32/32 整组8/8。",
+        "coverage 权重SHA 8ce3d8e849c5233f9fcb1d5c72949036e88349b39669652a51619408a1c1b88b；new_train 47/48 整组11/12；same_family_voice 43/48 整组7/12；new_family_seen_voice 16/32 整组0/8；new_family_new_voice 13/32 整组0/8；old_control 31/32 整组7/8。",
+        "新声线同词族37→43/48；双新词族/声线13→13/32，0/8整组。局部适应不等于跨词族。",
+        "固定报告或复现材料SHA 3157278cbdb753ff4272d79e8189deba7707e3232c5fe04f578e54e8000aef36, 67cbed7a3ec343758e3729ecba5c3e0c11c2bc5919498334dbf13ab95664d3fd"
+      ],
+      "next_step": "保留证据，扩大词族及独立生成控制，不晋升。"
+    },
+    {
+      "id": "V426",
+      "versions": [
+        426
+      ],
+      "title": "第二架构音素观察器真实前向验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "独立HuBERT架构INT8 ARPAbet观察器固定版本f3bb2cd6e990ec859a9a2f7bb5e29d083893dd41、SHA 87d0debefeef6ebbc2b5e5bcdafeeebf171714c424abe517c66cedac198eba06。原41字典与43输出差异由源版本added tokens明确补全，实际CPU前向，非训练监督。",
+        "target_intent Mero: all 12/16，greedy 0/16，整组 0/4，首路径 4。",
+        "target_intent Vosen: all 13/16，greedy 8/16，整组 2/4，首路径 4。",
+        "ordinary_two_quartets bail_bane_veil_vein: all 32/32，greedy 13/32，整组 8/8，首路径 8。",
+        "ordinary_two_quartets race_raise_mace_maze: all 31/32，greedy 25/32，整组 7/8，首路径 8。",
+        "固定报告或复现材料SHA 7c51ea3b31b347185bba1add5c3b9e8421c4015be36ce9b840d16688d55af564, cab2f756061e5a61c678fb85f3af60935f3d6f0b6ee284dbdd30791f189378e0"
+      ],
+      "next_step": "按两观察器逐条一致和独立合成源复验；不可用观察器一致替代真值，不晋升。"
+    },
+    {
+      "id": "V427",
+      "versions": [
+        427
+      ],
+      "title": "新独立发布者双固定合成声学检查点与显式音素输入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Flock Speech Junco f67a58520a62c094bcfd8fce68486628be4e0223，Goldfinch 0bdfa7dc9e8d34da7e87058e4d7628faa6a35f77，Apache2，Vocos MIT。与Kale不同声学模型源，两者同一家族及共用vocoder，不能宣称两独立渲染器。官方代码固定70f803ee581942985b9264112acf9e89decab332，源码blob核验、人工检查并直接调用音素输入接口；无需付费服务。没有下载或训练原人声。",
+        "固定报告或复现材料SHA 20689b2d14c778d2441c2c38b10a2acb567dcef011cb0082266e6af2281d4bb8, e61abcc2d12d0a05ffce0ef5e99c6bdf416b8d6d4309fc2869a41cf8431f18ec"
+      ],
+      "next_step": "固定旧匹配普通词与双目标意图研究面板，真实原件生成。"
+    },
+    {
+      "id": "V428",
+      "versions": [
+        428
+      ],
+      "title": "Flock Speech真实128合成原件",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "96匹配普通词组及32目标意图/近音（两固定合成声线、两速率/seed条件）；2365184原始24k样本，实际25.66秒CPU生成，128不同SHA，0削波。普通Junco/Goldfinch时长中位0.949/0.587秒，不能将来源与语速完全解耦。意图面板不训练、非独立真值。",
+        "固定报告或复现材料SHA 9d62c94d0f8d69d33deb3ac34ef2d3de7b687ca2522bd8429bd6b1d118a6ad78"
+      ],
+      "next_step": "双观察器与两固定学生各128真实前向。"
+    },
+    {
+      "id": "V429",
+      "versions": [
+        429
+      ],
+      "title": "双观察器和学生真实独立来源回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "实际128原件同PCM SHA，两观察器不同架构分别Whistle与HuBERT，加两学生；共512真实模型前向；每架构保持自身固定完整路径/样本锚定，不比较绝对概率。",
+        "whistle：ordinary 四路径78/96 完整组14/24 greedy27/96 首路径21；target_intent 四路径27/32 完整组3/8 greedy9/32 首路径8；Mero 四路径13/16 完整组1/4 greedy2/16 首路径4；Vosen 四路径14/16 完整组2/4 greedy7/16 首路径4。",
+        "hubert：ordinary 四路径69/96 完整组9/24 greedy19/96 首路径20；target_intent 四路径20/32 完整组1/8 greedy1/32 首路径6；Mero 四路径9/16 完整组0/4 greedy0/16 首路径2；Vosen 四路径11/16 完整组1/4 greedy1/16 首路径4。",
+        "mean：ordinary 四路径70/96 完整组12/24 greedy2/96 首路径19；target_intent 四路径17/32 完整组1/8 greedy0/32 首路径5；Mero 四路径10/16 完整组1/4 greedy0/16 首路径1；Vosen 四路径7/16 完整组0/4 greedy0/16 首路径4。",
+        "coverage：ordinary 四路径72/96 完整组10/24 greedy1/96 首路径21；target_intent 四路径17/32 完整组0/8 greedy0/32 首路径5；Mero 四路径10/16 完整组0/4 greedy0/16 首路径1；Vosen 四路径7/16 完整组0/4 greedy0/16 首路径4。",
+        "固定报告或复现材料SHA ba79564026e2633decbee850f4f3a6359e02cd4317e2e42eb7c0ed636373014e"
+      ],
+      "next_step": "逐条交叉匹配并分离共同失误与观察器意见分歧。"
+    },
+    {
+      "id": "V430",
+      "versions": [
+        430
+      ],
+      "title": "完全同文本跨渲染器多源实训对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "仅普通弱合同312原训练+24共用Kale+24完全同词/前缀的另一Kale声线或Junco源；两臂8 epoch同schedule，各120更新、2880呈现、帧81776/81032，合计240、5760、162808；Goldfinch未训练、留2新词族且语料已曝光。无目标/近音训练。",
+        "kale；权重SHA 40a456231af37c32eaf3027ed1f5acaa327f8ac2f56e468243057508981c6eca；extra_train 48/48 完整12/12；kale_same_family_voice 40/48 完整6/12；kale_new_family_voice 11/32 完整0/8；flock_same_family_goldfinch 17/24 完整3/6；flock_new_family_goldfinch 12/16 完整1/4；flock_new_family_junco 8/16 完整0/4；old_control 48/48 完整12/12。",
+        "kale 历史普通回归：lex exact16/66 phoneme errors148；magpie exact1/52 phoneme errors152；ovos exact0/54 phoneme errors356；history exact3/324 phoneme errors1100。",
+        "mixed；权重SHA 0524cae71ca551104338b34e2d7623fbade9c7f6653cf8b859744bbd9e679992；extra_train 48/48 完整12/12；kale_same_family_voice 37/48 完整6/12；kale_new_family_voice 14/32 完整0/8；flock_same_family_goldfinch 17/24 完整2/6；flock_new_family_goldfinch 12/16 完整1/4；flock_new_family_junco 8/16 完整0/4；old_control 46/48 完整10/12。",
+        "mixed 历史普通回归：lex exact15/66 phoneme errors145；magpie exact1/52 phoneme errors159；ovos exact0/54 phoneme errors364；history exact4/324 phoneme errors1105。",
+        "未训练Goldfinch同词族17→17/24，双新词族12→12/16；Kale新族11→14/32、整组仍0/8，旧控制48→46/48，历史多个面板退化。无普适收益。",
+        "固定报告或复现材料SHA f4a6891a887b07190019918b2dc3ef3280243cf2d44676f8d6e2e3a0a56c57a1, af7e9794cbd152348bdb9ee3e0f3bcec0522f6a4673dd76abc3f000d322ff777"
+      ],
+      "next_step": "拒绝仅混入另一源的方案；优先可核查发音质量与词族广度。"
+    },
+    {
+      "id": "V431",
+      "versions": [
+        431
+      ],
+      "title": "两观察器逐条一致性及整词族守门审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "通用四元组rank严格匹配row ID、完整group及参考序号；并列不算通过；不以两模型置信均值摸索阈值。旧Kale双观察器同一PCM SHA对齐；Flock共享同次原件回执。",
+        "Kale Mero：共同正确12/16，同赢家16，同错4，仅左/右正确0/0，共同完整组0/4，首路径4。",
+        "Kale Vosen：共同正确13/16，同赢家13，同错0，仅左/右正确3/0，共同完整组2/4，首路径4。",
+        "Flock ordinary：共同正确65/96，同赢家77，同错12，仅左/右正确13/4，共同完整组7/24，首路径19。",
+        "Flock Mero：共同正确7/16，同赢家8，同错1，仅左/右正确6/2，共同完整组0/4，首路径2。",
+        "Flock Vosen：共同正确10/16，同赢家11，同错1，仅左/右正确4/1，共同完整组0/4，首路径4。",
+        "Flock junco：共同正确8/16，同赢家9，同错1，仅左/右正确6/1，共同完整组0/4，首路径2。",
+        "Flock goldfinch：共同正确9/16，同赢家10，同错1，仅左/右正确4/2，共同完整组0/4，首路径4。",
+        "Kale Mero四声线同一双替换控制4/4均被两观察器归为同一个元音变体，不能把一致性当真值；Flock Mero共同正确仅7/16、首路径2/4，Vosen共同10/16首路径4/4，两目标均0/4完整组，无目标训练准入。36项focus测试正常/-O/-OO。",
+        "前一Candidate CI 51738178209 armv7-cross安装阶段APT index wall_clock_timeout exit124，56.040秒，编译/模拟未执行；截至登记时其余6项成功，python-contracts仍运行。不放宽安装门禁。",
+        "固定报告或复现材料SHA 5c0301f716c9e66646eae4fd728b900d062341b3f6e4ac76cb775a93cff11c35, bc0024a23b8e3c2a465aebcf68d39bf15a555570d02c71a07d1a2b16801b12f5"
+      ],
+      "next_step": "重点查Mero弱元音控制的物理发音及共同误判、Vosen清浊；增加有独立可测声学特征的配对语料，严禁数据泄漏或按历史阈值晋升。"
+    },
+    {
+      "id": "V432",
+      "versions": [
+        432
+      ],
+      "title": "物理声学特征实测工具与人工谐振器单元验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "通用局部LPC频率/带宽、归一周期相关、低频/高频能量占比，固定30ms三个中心窗，短窗/静音拒绝。已知合成谐振器和噪声/周期声学fixture验证；物理指标非自动发音真值。后续新增高频landmark及latent延长测试，总39项正常/-O/-OO。",
+        "固定报告或复现材料SHA 431dbb3bd93f8cde255c737a6b0b3eb97e776a55cefd66e902b4545608f6735b, 7b553ad26de59ddef099c51597cbfd2258c89bbbb1f1c9fc6b6065f2298058a3, 633fe2b4e5b830e10a4d5ee7164444bedc3a59182dd47fe182788e16faadb9a6, 0541e241422cabb221c308ca679760323efc0fd22660404a5fd7c9c22ef96912"
+      ],
+      "next_step": "以声源分配位置和移位负控检验局部物理特征。"
+    },
+    {
+      "id": "V433",
+      "versions": [
+        433
+      ],
+      "title": "128原件源编码器时长与精确合成复现",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "真实Flock encoder 128原对应输入、实际源mel时钟及原波形长度一致（至多256样本差）；Junco/Goldfinch各1条原目标意图默认decoder重实现mel最大差0，原音频SHA完全一致。Mero两模型自然焦点元音2–4 tick（21.3–42.7ms）；Vosen 3–7 tick。Nominal duration不是声学边界。",
+        "固定报告或复现材料SHA 158726a5c056f3c3e2b807171651d09f91d8f20eb00754dc7aba1b831718c2ed"
+      ],
+      "next_step": "单音素时长控制及实际和移位的物理支撑。"
+    },
+    {
+      "id": "V434",
+      "versions": [
+        434
+      ],
+      "title": "80新原始合成时长干预与普通对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "8普通相对最小对×2源声线×2自然/匹配延长条件×2词=64，另16目标意图仅验证。单焦点变更时长至每组max(8,该组最大自然ticks)+2，其他预测token时长相同，固定seed；随机张量shape变化仍可能导致外部latent重排。1473792原24k样本，23.27秒CPU合成，80不同原件。",
+        "固定报告或复现材料SHA e37e0db46f9ff3f49f1b887ee1b26f3af803457951010f824d32e41d9a219ae0"
+      ],
+      "next_step": "结合物理线索和模型实际前向验证。"
+    },
+    {
+      "id": "V435",
+      "versions": [
+        435
+      ],
+      "title": "源时长条件物理测量与移位反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "128原件物理读回（Flock既有16目标+80新；Kale既有32），源名义分配窗口/Kale独立HuBERT双替代条件时间，固定F1方向、周期性与低频联合方向，±80ms偏移负控。不宣称独立真实边界。",
+        "Flock|ordinary|fricative|matched_long：0 5/8 (总8)；-1920 8/8 (总8)；1920 3/6 (总8)。",
+        "Flock|ordinary|fricative|natural：0 7/8 (总8)；-1920 8/8 (总8)；1920 4/6 (总8)。",
+        "Flock|ordinary|vowel|matched_long：0 8/8 (总8)；-1920 8/8 (总8)；1920 7/7 (总8)。",
+        "Flock|ordinary|vowel|natural：0 4/4 (总8)；-1920 4/4 (总8)；1920 4/4 (总8)。",
+        "Flock|target_intent|fricative|matched_long：0 2/4 (总4)；-1920 4/4 (总4)；1920 3/4 (总4)。",
+        "Flock|target_intent|fricative|natural：0 2/4 (总4)；-1920 3/4 (总4)；1920 2/4 (总4)。",
+        "Flock|target_intent|vowel|matched_long：0 3/4 (总4)；-1920 3/4 (总4)；1920 3/4 (总4)。",
+        "Flock|target_intent|vowel|natural：0 2/2 (总4)；-1920 1/2 (总4)；1920 2/2 (总4)。",
+        "Kale|target_intent|fricative|natural：0 8/8 (总8)；-1920 5/8 (总8)；1920 7/8 (总8)。",
+        "Kale|target_intent|vowel|natural：0 8/8 (总8)；-1920 8/8 (总8)；1920 7/8 (总8)。",
+        "延长普通元音4/4可测→8/8方向，目标2/2→3/4；Kale元音8/8方向但移位8/8与7/8，不能当作精确时间定位。Flock目标清浊方向2/4→2/4。",
+        "固定报告或复现材料SHA c57b3ac4790f2631ff2c93bcbc6109bb273941a90592d3ca02e44548cc035a5a"
+      ],
+      "next_step": "用独立高频能量landmark和多模型真实推理。"
+    },
+    {
+      "id": "V436",
+      "versions": [
+        436
+      ],
+      "title": "80源时长干预新原件三冻结模型真实前向",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "80新原件同PCM SHA，Whistle、HuBERT、V398 mean各80实际前向，普通二路/目标四路固定锚定合同。",
+        "whistle：ordinary|fricative|matched_long 13/16 完整5/8 greedy5/16；ordinary|fricative|natural 13/16 完整5/8 greedy4/16；ordinary|vowel|matched_long 14/16 完整6/8 greedy2/16；ordinary|vowel|natural 14/16 完整6/8 greedy4/16；target_intent|fricative|matched_long 7/8 完整1/2 greedy2/8；target_intent|vowel|matched_long 7/8 完整1/2 greedy0/8。",
+        "hubert：ordinary|fricative|matched_long 11/16 完整3/8 greedy0/16；ordinary|fricative|natural 12/16 完整4/8 greedy0/16；ordinary|vowel|matched_long 14/16 完整6/8 greedy1/16；ordinary|vowel|natural 12/16 完整4/8 greedy1/16；target_intent|fricative|matched_long 4/8 完整0/2 greedy0/8；target_intent|vowel|matched_long 6/8 完整1/2 greedy0/8。",
+        "mean：ordinary|fricative|matched_long 9/16 完整1/8 greedy0/16；ordinary|fricative|natural 10/16 完整2/8 greedy0/16；ordinary|vowel|matched_long 12/16 完整4/8 greedy0/16；ordinary|vowel|natural 13/16 完整5/8 greedy0/16；target_intent|fricative|matched_long 4/8 完整0/2 greedy0/8；target_intent|vowel|matched_long 3/8 完整0/2 greedy0/8。",
+        "固定报告或复现材料SHA 9356920a32fc721242a59084c19495b0963a5d4527329ce47329810fc8924240"
+      ],
+      "next_step": "与真实自然源基准逐一配对，不从单个观察器结果推断改善。"
+    },
+    {
+      "id": "V437",
+      "versions": [
+        437
+      ],
+      "title": "同文本普通时长干预匹配真实训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定V398 mean、312旧普通+12同文本Junco弱合同，6词族训练、2留出词族及Goldfinch全部留出，匹配自然vs延长音频，8epoch每臂96更新2592呈现，73576/73688帧，总192/5184/147264。没有时间位置监督、没有目标近音训练。",
+        "natural 权重SHA 9b93a733fb87b2f88e11088afa3716086a0406b7e686ff260cce35be322c24fb；False|goldfinch|matched_long 4/4 完整2/2；False|goldfinch|natural 4/4 完整2/2；False|junco|matched_long 2/4 完整0/2；False|junco|natural 2/4 完整0/2；True|goldfinch|matched_long 9/12 完整3/6；True|goldfinch|natural 9/12 完整3/6；True|junco|matched_long 9/12 完整3/6；True|junco|natural 11/12 完整5/6。",
+        "natural 原普通回归：lex exact17/66 errors146；magpie exact1/52 errors176；ovos exact0/54 errors356；history exact6/324 errors1089。",
+        "matched_long 权重SHA 4e610401df27ee90fd055f875d4917e96c0392b09e45f122d99f26515b3a7827；False|goldfinch|matched_long 4/4 完整2/2；False|goldfinch|natural 4/4 完整2/2；False|junco|matched_long 2/4 完整0/2；False|junco|natural 2/4 完整0/2；True|goldfinch|matched_long 10/12 完整4/6；True|goldfinch|natural 10/12 完整4/6；True|junco|matched_long 9/12 完整4/6；True|junco|natural 10/12 完整5/6。",
+        "matched_long 原普通回归：lex exact16/66 errors143；magpie exact0/52 errors182；ovos exact0/54 errors355；history exact10/324 errors1085。",
+        "双隔离Goldfinch留族4/4不变、Junco留族2/4不变；同族Goldfinch每模式9→10/12小改进；Magpie phoneme errors176→182，历史小幅改善，不能晋升。",
+        "固定报告或复现材料SHA 06c5eafaff6f43e32895e7ef347253e8645bd77ca7961f00d5c56465fccd7fee, d3b7cea10a237538d2e6129c05177f7561d44eb9ce5631f45f107ed860cbbec4"
+      ],
+      "next_step": "拒绝把音素延时当独立提高跨词族完整序列。"
+    },
+    {
+      "id": "V438",
+      "versions": [
+        438
+      ],
+      "title": "不依赖识别器的摩擦音高频landmark实测",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "通用波形高频3–8kHz半峰landmark，后70%预声明范围，不用清浊指标选时间窗；周期性及低频比例固定方向。",
+        "Flock|ordinary|matched_long 方向 3/8，总8。",
+        "Flock|ordinary|natural 方向 4/8，总8。",
+        "Flock|target_intent|matched_long 方向 3/4，总4。",
+        "Flock|target_intent|natural 方向 4/4，总4。",
+        "Kale|target_intent|natural 方向 7/8，总8。",
+        "Kale目标7/8、Flock自然目标4/4而延长3/4，普通控制4/8→3/8。精确方向和定位仍不可泛化。",
+        "固定报告或复现材料SHA f828ea46047d2cc0f841052ed2c498dd54915f58d357f281eea048e67dd3f17a"
+      ],
+      "next_step": "仅保留为定量旁证，需与完整序列真值分开。"
+    },
+    {
+      "id": "V439",
+      "versions": [
+        439
+      ],
+      "title": "自然到时长干预逐条真实目标意图配对",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "16原自然目标意图与16实际时间干预逐条匹配原文本/音素/声线/seed，其他token duration不变。",
+        "whistle Mero 6→7/8，意图2→1/2。",
+        "whistle Vosen 7→7/8，意图2→2/2。",
+        "hubert Mero 4→6/8，意图1→2/2。",
+        "hubert Vosen 6→4/8，意图2→2/2。",
+        "mean Mero 4→3/8，意图0→0/2。",
+        "mean Vosen 4→4/8，意图2→2/2。",
+        "双观察器 before Mero共同3/8，完整0/2，目标1/2。",
+        "双观察器 before Vosen共同5/8，完整0/2，目标2/2。",
+        "双观察器 after Mero共同5/8，完整1/2，目标1/2。",
+        "双观察器 after Vosen共同4/8，完整0/2，目标2/2。",
+        "Mero共同3→5/8、首次完整1/2，但目标仍1/2且学生0/2。Vosen共同5→4/8，完整0/2。随机张量变化导致潜变量非局部重排，不能归因时长单变量。",
+        "固定报告或复现材料SHA 46b71a1e0ea76818e0b2fc86da962dcc0ad73007675c15b8cc4e29cde0307e39"
+      ],
+      "next_step": "修复潜变量形状变化混淆因素，验证外部latent完全保存的时长干预。"
+    },
+    {
+      "id": "V440",
+      "versions": [
+        440
+      ],
+      "title": "单音素延长时外部latent逐样本保持的生成实现",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "通用duration_latent.py，在既有原始随机潜变量中仅焦点中段插入确定性新噪声，其他有效token逐样本完全一致，原始焦点长度及外部保持0误差，decoder上下文仍可改变整个波形。实际16新目标意图验证原件、316416原24k样本，9.70秒CPU生成，与前一时长干预完全相同音素时长。",
+        "固定报告或复现材料SHA 097ac568a286c378c85fc9d8343f4227972d299b35ce0c574a1079d0203af888, 32ae8ce3144813863faabf1533f74c0b091991bc859c1644f780d65d48350b6e"
+      ],
+      "next_step": "三观察器真实前向与物理指标再次对照。"
+    },
+    {
+      "id": "V441",
+      "versions": [
+        441
+      ],
+      "title": "保留外部潜变量的更严格时长因果反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "16验证原件3模型各实际前向，共48；和V436固定相同时长的旧seed remap逐条比较。",
+        "whistle|Mero 7→5/8，意图1→2/2。",
+        "whistle|Vosen 7→6/8，意图2→2/2。",
+        "hubert|Mero 6→5/8，意图2→2/2。",
+        "hubert|Vosen 4→4/8，意图2→2/2。",
+        "mean|Mero 3→3/8，意图0→0/2。",
+        "mean|Vosen 4→4/8，意图2→2/2。",
+        "seed_remap Mero共同5/8、完整1/2、目标1/2。",
+        "seed_remap Vosen共同4/8、完整0/2、目标2/2。",
+        "outer_preserved Mero共同4/8、完整0/2、目标2/2。",
+        "outer_preserved Vosen共同4/8、完整0/2、目标2/2。",
+        "固定外部latent后Mero完整1/2→0/2，目标共同1→2/2，Vosen共同4/8不变。Mero物理3/4，Vosen物理4/4，但完整都0/2；学生Mero目标0/2。共96新真实语料、288新真实前向、192训练步，目标未训练，模型未晋升。前一CI 51739496653 ARMv7-cross和其他共7项已成功，python-contracts仍在运行，最终CI结论未定。",
+        "固定报告或复现材料SHA ce4c0762ec48682f90010461b32b7c8485fd0e08d1e62b3c55734e7cc1aef450, 3a0bfec0eb07c19396313a04d5108de8c49d023a1f13ee85cebf6820b2d45a4f"
+      ],
+      "next_step": "不继续堆延长或仅混源；优先按真实可测的局部音素质量分层、跨声学渲染器的全序列一致性，明确生成与识别不确定项。"
+    },
+    {
+      "id": "V442",
+      "versions": [
+        442
+      ],
+      "title": "局部物理窗口重叠及联合入选分母复核",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "既存原件缓存复核，30ms窗720样本三个中心完全相同；768样本三窗672样本交集。普通元音自然到延长在共同可测4/4上4→4，新增4组皆方向正确；目标共同可测2/2→2/2，新增2组仅1正确。普通摩擦7/8→5/8，目标2/4不变。普通延长元音-80ms同为8/8；摩擦-80ms8/8优于中心5/8。不能用窗口重叠或新增可测性充当独立质量提升。",
+        "上轮候选3d3b592 CI 51741947033 已终态15/15通过（包括两scratch、ARMv7和Python contracts），仅工程检查不代表声学合格。",
+        "固定报告或复现材料SHA 004839ff0c0eb412573956f1fc96112b659c98d4cfb384c1baaa25fbd843e95a"
+      ],
+      "next_step": "控制完整token时表、同形状潜变量、双随机seed，以同文本噪声和固定移位反证。"
+    },
+    {
+      "id": "V443",
+      "versions": [
+        443
+      ],
+      "title": "全token时表与两独立噪声抽样控制的96原始合成",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Junco/Goldfinch同Flock家族，各8普通二路词族与两目标四路词族，两seed。全token时长取组内逐token最大值，所有变化token至少10ticks；相同seed相同shape，逐配对固定布局，32条目标意图仅验证。96不同WAV、2021376原24k样本。TTS编码上下文仍可能改变所有区间；seed不是独立声源。",
+        "固定报告或复现材料SHA 7d407c8f713f108a11e0065cb23126237876c7c64bfdbca16c7e45a832752384, 6ad3684399e4dcfa1aae56236327c5c1e9969cbe8172e4c170ca5012032a9a0d"
+      ],
+      "next_step": "检验双观察器实际完整序列及无识别器的配对谱差。"
+    },
+    {
+      "id": "V444",
+      "versions": [
+        444
+      ],
+      "title": "全时表控制三冻结检查点重复真实推理",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "96波形3冻结模型各96次真实前向共288；固定两路/四路竞争合同，无语料训练准入。",
+        "whistle：ordinary|fricative|fixed_all_seed0 12/16 完整4/8 greedy3/16；ordinary|fricative|fixed_all_seed1 13/16 完整5/8 greedy3/16；ordinary|vowel|fixed_all_seed0 14/16 完整6/8 greedy4/16；ordinary|vowel|fixed_all_seed1 13/16 完整5/8 greedy2/16；target_intent|fricative|fixed_all_seed0 7/8 完整1/2 greedy0/8；target_intent|fricative|fixed_all_seed1 5/8 完整0/2 greedy0/8；target_intent|vowel|fixed_all_seed0 6/8 完整0/2 greedy2/8；target_intent|vowel|fixed_all_seed1 7/8 完整1/2 greedy1/8。",
+        "hubert：ordinary|fricative|fixed_all_seed0 11/16 完整3/8 greedy0/16；ordinary|fricative|fixed_all_seed1 11/16 完整3/8 greedy0/16；ordinary|vowel|fixed_all_seed0 13/16 完整5/8 greedy2/16；ordinary|vowel|fixed_all_seed1 15/16 完整7/8 greedy2/16；target_intent|fricative|fixed_all_seed0 3/8 完整0/2 greedy0/8；target_intent|fricative|fixed_all_seed1 4/8 完整0/2 greedy0/8；target_intent|vowel|fixed_all_seed0 5/8 完整0/2 greedy0/8；target_intent|vowel|fixed_all_seed1 5/8 完整1/2 greedy1/8。",
+        "mean：ordinary|fricative|fixed_all_seed0 9/16 完整1/8 greedy0/16；ordinary|fricative|fixed_all_seed1 8/16 完整1/8 greedy0/16；ordinary|vowel|fixed_all_seed0 12/16 完整4/8 greedy0/16；ordinary|vowel|fixed_all_seed1 14/16 完整6/8 greedy1/16；target_intent|fricative|fixed_all_seed0 2/8 完整0/2 greedy0/8；target_intent|fricative|fixed_all_seed1 2/8 完整0/2 greedy0/8；target_intent|vowel|fixed_all_seed0 5/8 完整0/2 greedy0/8；target_intent|vowel|fixed_all_seed1 3/8 完整0/2 greedy0/8。",
+        "固定报告或复现材料SHA ee2c2dfeb4ea02f401317b8147295e723e255a5ae53e2719ffa65a83806dd130"
+      ],
+      "next_step": "两seed重复约束及同PCM双观察器逐行核验。"
+    },
+    {
+      "id": "V445",
+      "versions": [
+        445
+      ],
+      "title": "全时表配对波形差的双seed定位和等宽placebo",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定20ms/5ms谱网格16频带，依照同形状双seed配对谱差的交叉乘积和同文本seed扰动对照；固定±80ms等宽，活动帧交集，32单token变化配对比较。",
+        "ordinary|vowel 同时胜两移位及seed噪声 4/8。",
+        "ordinary|fricative 同时胜两移位及seed噪声 1/6。",
+        "target_intent|vowel 同时胜两移位及seed噪声 0/4。",
+        "target_intent|rhotic_nasal 同时胜两移位及seed噪声 2/4。",
+        "target_intent|fricative 同时胜两移位及seed噪声 3/4。",
+        "target_intent|labial 同时胜两移位及seed噪声 4/4。",
+        "普通摩擦1/6、目标元音0/4，局部谱差不支持通用硬边界。Labial 4/4、rhotic nasal 2/4仅局部可重复效应而非发音真值。5单元测试normal/-O/-OO通过；自动测试纳入CI。",
+        "固定报告或复现材料SHA 46b847ccd25b3cbbfa274d87cc4dd51cf50cba7dfdd4d726ef4fde8c16ff1c19, 4d4ffb283a7d93cd3db65450d8f555b188eca5679b13b02d41e6b1c1eb4ac9f4, 8478efbc056ad4a6c2b0ac4d625bd9bac155405f8f91f2e027568cb076d0fafe"
+      ],
+      "next_step": "保留源条件及转移区间不确定性，不把纯谱差标记当绝对音素标签。"
+    },
+    {
+      "id": "V446",
+      "versions": [
+        446
+      ],
+      "title": "全时表普通训练与固定旧对照同面板回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V398 mean 312旧普通+12 Junco seed0同词族，8epoch、96更新、2592呈现、73816帧；三旧检查点只读对照（不重复训练）；4检查点×64普通读回，双留出族/Goldfinch/第二seed保留。",
+        "base 权重SHA 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af；False|goldfinch|fixed_all_seed0 4/4 完整2/2；False|goldfinch|fixed_all_seed1 4/4 完整2/2；False|junco|fixed_all_seed0 2/4 完整0/2；False|junco|fixed_all_seed1 3/4 完整1/2；True|goldfinch|fixed_all_seed0 8/12 完整2/6；True|goldfinch|fixed_all_seed1 8/12 完整3/6；True|junco|fixed_all_seed0 7/12 完整1/6；True|junco|fixed_all_seed1 7/12 完整1/6。",
+        "base 原普通回归：lex exact17/66 errors138；magpie exact0/52 errors166；ovos exact0/54 errors370；history exact6/324 errors1083。",
+        "natural 权重SHA 9b93a733fb87b2f88e11088afa3716086a0406b7e686ff260cce35be322c24fb；False|goldfinch|fixed_all_seed0 4/4 完整2/2；False|goldfinch|fixed_all_seed1 3/4 完整1/2；False|junco|fixed_all_seed0 2/4 完整0/2；False|junco|fixed_all_seed1 3/4 完整1/2；True|goldfinch|fixed_all_seed0 11/12 完整5/6；True|goldfinch|fixed_all_seed1 10/12 完整4/6；True|junco|fixed_all_seed0 9/12 完整3/6；True|junco|fixed_all_seed1 8/12 完整2/6。",
+        "natural 原普通回归：lex exact17/66 errors146；magpie exact1/52 errors176；ovos exact0/54 errors356；history exact6/324 errors1089。",
+        "matched_long 权重SHA 4e610401df27ee90fd055f875d4917e96c0392b09e45f122d99f26515b3a7827；False|goldfinch|fixed_all_seed0 4/4 完整2/2；False|goldfinch|fixed_all_seed1 4/4 完整2/2；False|junco|fixed_all_seed0 2/4 完整0/2；False|junco|fixed_all_seed1 3/4 完整1/2；True|goldfinch|fixed_all_seed0 11/12 完整5/6；True|goldfinch|fixed_all_seed1 10/12 完整4/6；True|junco|fixed_all_seed0 9/12 完整4/6；True|junco|fixed_all_seed1 7/12 完整2/6。",
+        "matched_long 原普通回归：lex exact16/66 errors143；magpie exact0/52 errors182；ovos exact0/54 errors355；history exact10/324 errors1085。",
+        "fixed_all_seed0 权重SHA f0ebada607d46a7d52f52f7bd987dfc51a88619a518c7b61125b2c7110932e8c；False|goldfinch|fixed_all_seed0 4/4 完整2/2；False|goldfinch|fixed_all_seed1 4/4 完整2/2；False|junco|fixed_all_seed0 2/4 完整0/2；False|junco|fixed_all_seed1 3/4 完整1/2；True|goldfinch|fixed_all_seed0 11/12 完整5/6；True|goldfinch|fixed_all_seed1 10/12 完整4/6；True|junco|fixed_all_seed0 11/12 完整5/6；True|junco|fixed_all_seed1 9/12 完整3/6。",
+        "fixed_all_seed0 原普通回归：lex exact16/66 errors143；magpie exact0/52 errors174；ovos exact0/54 errors353；history exact7/324 errors1076。",
+        "全时表普通训练相比旧natural/long有所改善但双留出Goldfinch 8/8与base及long相同，旧Magpie/lex相比base退化，不晋升。",
+        "固定报告或复现材料SHA 9650873bc0be5b4d3cca876c702f62432b90f47782717978d8ac6a2b421cc0f9, 9fb8cd595e479251341b1c6c9911429f8a6bdbc67324f737177a2fafaef4ffa7, 7e85308d35693c7ca564f41992d3ca0e151fdca7da0be0484046bbe1e00fa6e4, f0028ea5ce4b73100341848b515ed0fd31cbbed3f5a6eeb698a4db1f4b7c3222"
+      ],
+      "next_step": "同一批两目标验证原件实际读回新候选与三冻结旧权重。"
+    },
+    {
+      "id": "V447",
+      "versions": [
+        447
+      ],
+      "title": "全时表四路结果跨seed重复性交叉核对",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "两独立观察器同PCM，32目标意图按声线、四路及两seed严格匹配。",
+        "Mero seed0双共同3/8 完整0/2 目标1/2。",
+        "Mero seed1双共同4/8 完整0/2 目标2/2。",
+        "Mero同时跨两个seed共同3/8,完整0/2,目标1/2。",
+        "Vosen seed0双共同3/8 完整0/2 目标2/2。",
+        "Vosen seed1双共同4/8 完整0/2 目标2/2。",
+        "Vosen同时跨两个seed共同3/8,完整0/2,目标2/2。",
+        "两个目标均无完整跨seed四路声线；不能从局部物理区分、两观察器一致或目标单项数字推知标签正确。",
+        "固定报告或复现材料SHA 9326d9c49e4586912507ad87a6f5e82dfecc74c1fc7aba639bbf5a85cd69c9a3"
+      ],
+      "next_step": "保留不确定性；停止将时长及随机潜变量控制作为充分准入依据。"
+    },
+    {
+      "id": "V448",
+      "versions": [
+        448
+      ],
+      "title": "全时表训练候选目标意图三冻结对照回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "4普通训练/基准权重各32目标意图验证真实读回共128，无目标近音训练。",
+        "base 14b111aa68aa10b1542bf92e73bbcee15dcd939f75fdc5823f769615cfaa44af；Mero 8/16 完整0/4 目标0/4；Vosen 4/16 完整0/4 目标4/4。",
+        "natural 9b93a733fb87b2f88e11088afa3716086a0406b7e686ff260cce35be322c24fb；Mero 8/16 完整0/4 目标0/4；Vosen 4/16 完整0/4 目标4/4。",
+        "matched_long 4e610401df27ee90fd055f875d4917e96c0392b09e45f122d99f26515b3a7827；Mero 7/16 完整0/4 目标0/4；Vosen 4/16 完整0/4 目标4/4。",
+        "fixed_all f0ebada607d46a7d52f52f7bd987dfc51a88619a518c7b61125b2c7110932e8c；Mero 8/16 完整0/4 目标0/4；Vosen 4/16 完整0/4 目标4/4。",
+        "新候选与base完全相同目标汇总；Mero目标0/4，Vosen目标4/4但完整0/4。全时表控制改善特定普通词，不解决完整双目标。拒绝晋升；不降低门槛。",
+        "固定报告或复现材料SHA 5d18d4d90f3290cb5e5e281231822b9cbb5f817a01f3102fffa3138371367f89"
+      ],
+      "next_step": "改按上下文过渡与不确定区间的整段音素证据、跨独立渲染器多候选验证（不是单点边界）；不再单独堆同源时长或seed。"
     }
   ]
 }
