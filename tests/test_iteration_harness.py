@@ -36,6 +36,7 @@ import sealed_source_admission as ssa  # noqa: E402
 import training_label_source_preflight as tlsp  # noqa: E402
 import run_sealed_far_chain as rsfc  # noqa: E402
 import run_ctc_c_far_chain as rccfc  # noqa: E402
+import run_retrain_chain as rrc  # noqa: E402
 import asr_consensus_fixtures as acf  # noqa: E402
 import training_env_check as tec  # noqa: E402
 import training_data_audit as tda  # noqa: E402
@@ -1763,6 +1764,122 @@ class CtecCFarChainTests(unittest.TestCase):
                 runner=self._runner(events, curve))
             self.assertFalse(rep["valid"])
             self.assertTrue(any("does not bind the KWSP model" in e for e in rep["errors"]))
+
+
+class RetrainChainTests(unittest.TestCase):
+    """One-shot post-unlock orchestration — step order, binding, honest stop."""
+
+    def _inputs(self, root):
+        names = ("labeled", "train-audio", "tokens", "keywords.tsv",
+                 "sealed.jsonl", "sealed-wav", "runtime", "gates.json")
+        paths = {n: root / n for n in names}
+        for p in paths.values():
+            p.write_bytes(b"x")
+        paths["gates.json"].write_text(json.dumps(ir.load_json(ir.DEFAULT_GATES)),
+                                       encoding="utf-8")
+        return paths
+
+    def _runner(self, *, audit_verdict="READY", far_valid=True,
+                preflight_valid=True, seen=None, sha="a" * 64):
+        def run(argv):
+            script = pathlib.Path(argv[0]).name
+            flag = ("--out" if "--out" in argv else
+                    "--out-dir" if "--out-dir" in argv else "--output")
+            out = pathlib.Path(argv[argv.index(flag) + 1]) if flag in argv else None
+            is_dir = flag == "--out-dir"
+            if seen is not None:
+                seen.append(script)
+            if script == "training_label_source_preflight.py":
+                out.write_text(json.dumps({"valid": preflight_valid,
+                                           "blockers": ["no labels"]}), encoding="utf-8")
+            elif script == "build_train_manifest.py":
+                out.write_text("", encoding="utf-8")
+            elif script == "training_data_audit.py":
+                out.write_text(json.dumps({"verdict": audit_verdict,
+                                           "trainable": audit_verdict == "READY"}),
+                               encoding="utf-8")
+            elif script in ("train_ctc.py", "export_model.py"):
+                out.write_bytes(b"x")
+            elif script == "run_ctc_c_far_chain.py":
+                out.mkdir(parents=True, exist_ok=True)
+                (out / "chain-summary.json").write_text(
+                    json.dumps({"valid": far_valid, "model_sha256": sha,
+                                "errors": ["no operating point"]}), encoding="utf-8")
+                (out / "far-curve.json").write_text("{}", encoding="utf-8")
+            elif script == "retrain_acceptance.py":
+                out.write_text(json.dumps({"valid": True, "errors": [],
+                                           "expected_sha": argv[argv.index("--expected-model-sha256") + 1]}),
+                               encoding="utf-8")
+            else:
+                raise AssertionError(script)
+            return ""
+        return run
+
+    def _call(self, root, p, runner, *, with_preflight=False):
+        kwargs = {"gates": p["gates.json"], "runner": runner}
+        if with_preflight:
+            kwargs["reviews"] = root / "reviews.jsonl"
+            (root / "reviews.jsonl").write_bytes(b"x")
+        return rrc.run_chain(
+            p["labeled"], p["train-audio"], p["tokens"], p["keywords.tsv"],
+            p["sealed.jsonl"], p["sealed-wav"], p["runtime"], root / "out", **kwargs)
+
+    def test_missing_inputs_honest_fail(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            rep = rrc.run_chain(
+                root / "no.jsonl", root / "no-audio", root / "tokens",
+                root / "kw.tsv", root / "sealed.jsonl", root / "wav",
+                root / "runtime", root / "out", gates=root / "no-gates.json")
+            self.assertFalse(rep["valid"])
+            self.assertEqual(len(rep["errors"]), 8)
+            self.assertEqual(rep["steps"], [])
+
+    def test_clean_chain_forwards_model_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            seen = []
+            rep = self._call(root, p, self._runner(seen=seen), with_preflight=True)
+            self.assertTrue(rep["valid"], rep["errors"])
+            self.assertEqual(rep["model_sha256"], "a" * 64)
+            self.assertEqual(seen, [
+                "training_label_source_preflight.py", "build_train_manifest.py",
+                "training_data_audit.py", "train_ctc.py", "export_model.py",
+                "run_ctc_c_far_chain.py", "retrain_acceptance.py"])
+            acc = json.loads((root / "out" / rrc.ACCEPTANCE_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(acc["expected_sha"], "a" * 64)
+            self.assertTrue((root / "out" / rrc.SUMMARY_NAME).is_file())
+
+    def test_preflight_block_stops_chain(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            seen = []
+            rep = self._call(root, p, self._runner(preflight_valid=False, seen=seen),
+                             with_preflight=True)
+            self.assertFalse(rep["valid"])
+            self.assertTrue(any("preflight did not pass" in e for e in rep["errors"]))
+            self.assertEqual(seen, ["training_label_source_preflight.py"])
+
+    def test_not_ready_audit_stops_chain(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            seen = []
+            rep = self._call(root, p, self._runner(audit_verdict="NO_TARGETS", seen=seen))
+            self.assertFalse(rep["valid"])
+            self.assertTrue(any("not READY" in e for e in rep["errors"]))
+            self.assertEqual(seen, ["build_train_manifest.py", "training_data_audit.py"])
+
+    def test_far_chain_fail_stops_before_acceptance(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            p = self._inputs(root)
+            seen = []
+            rep = self._call(root, p, self._runner(far_valid=False, seen=seen))
+            self.assertFalse(rep["valid"])
+            self.assertNotIn("retrain_acceptance.py", seen)
 
 
 if __name__ == "__main__":

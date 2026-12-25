@@ -62,10 +62,27 @@ _SourceRoot(
   `recorded-speech`，`source_role="train"`，`license_id` + `rights_evidence_sha256`；
 - `human_review_history` / `human_observation_history` 与保留字节一致。
 
-## 5. 解锁后自动链路（全部已验证可用）
+## 5. 解锁后自动链路（一键编排，全部已验证可用）
+
+`plan/run_retrain_chain.py` 串联下面 7 步，任一步失败即诚实停止并落 `chain-summary.json`；
+自动把第 6 步的 `model_sha256` 转发给第 7 步的 `--expected-model-sha256`，
+杜绝误用冻结 gate57 旧报告串档。该脚本**不创建标签、不绕过 train root、不 promote**。
+
+```bash
+python3 plan/run_retrain_chain.py \
+  --labeled <labeled.jsonl> --train-audio-base <train-wavs> \
+  --tokens keywords/tokens.example.txt --keywords keywords.tsv \
+  --sealed-manifest <sealed-manifest.jsonl> --sealed-wav-root <wav-flat> \
+  --runtime <build>/kws_raw_stream --out-dir <run-out> \
+  [--reviews <v2.jsonl> | --consensus <consensus.jsonl>] \
+  --joint-report <joint.json> --isolation-report <isolation.json> \
+  --split-report <split.json> --record <record.json>
+```
+
+分步等价链路（各步判定均由归属模块负责）：
 
 1. `plan/training_label_source_preflight.py` → READY（每关键词 ≥600 正例）
-2. `plan/build_train_manifest.py` → `plan/training_data_audit.py` → READY
+2. `plan/build_train_manifest.py` → `plan/training_data_audit.py` → `verdict=READY`
 3. `training/train_ctc.py`（CPU torch 2.4.1，venv `_scratch/venv-kws-diag`）
 4. `training/export_model.py` → `model.kwm`（KWSP 产品包）
 5. `plan/run_ctc_c_far_chain.py`（C runtime 一键链：AISHELL 179.38h sealed 全量，
@@ -75,7 +92,7 @@ _SourceRoot(
    重训的 5-token CTC 模型必须走 C runtime 链，两者置信度语义不同。
 6. `plan/retrain_acceptance.py` 四门全绿（joint / isolation / split / sealed_far），
    并必须传 `--expected-model ctc_c_runtime --expected-model-sha256 <sha256(model.kwm)>`
-   做候选模型身份绑定，防止误用冻结 gate57 的 joint / sealed FAR 报告串档。
+   做候选模型身份绑定。
 
 ## 6. 本轮非阻塞侧已完成
 
