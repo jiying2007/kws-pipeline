@@ -651,3 +651,13 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 实际joint-teacher与rel-mid两批各64原始整句全C11 PCM，对比128746+116533=245279窗口；六事件规则/零阈值判定、CTC argmax均无变化，原始query最大差约1.8e-6；纯C host实际1.102946s/191.407625s及1.148639s/186.115625s音频，非SSC305。158累计数值与C11自动契约 normal/-O/-OO 通过。历史20明确目标意图+48普通原件实际重算，12缺失不重构，新模型尚不能满足双独立目标。保留原V658基线和hard2-teacher普通候选证据。下一代避免窗均值/阈值和全后验反复试验，重点逐phone局部强教师正负对照及同上下文最难辅音、末尾状态证据，并拓宽经验证的声源/普通词族覆盖。未建立目标准入，真实产品及SSC305继续暂缓。
 
 技术参考：[Regional Hard-Example Mining](https://ieeexplore.ieee.org/document/9053009/)、[Re-weighted Interval Loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)、[Heterogeneous Knowledge Distillation](https://www.isca-archive.org/interspeech_2022/lee22_interspeech.html)、[Dual Data Scaling for Two-stage KWS](https://arxiv.org/abs/2510.10740)。自主对照不冒称论文复现。
+
+### V701–V716：局部音素状态对立、定向补语料与定位解耦
+
+前序 V680–V700 研究提交 `63b1ddf0bb83dfcd1c7c1b0ede0433cabd0cadc9` CI 51861389431 15/15 成功；main `e035b12f3e309bc0850dce1120fb90140aef19e8` 不变。纯合成普通语料、非商业科研。对原704真实教师后验执行声明路径完整变体单差异约束，176组中100/100合格单音素对立双角色教师同窗全序列和局部log odds均正确，76组不适用。三类关键对立仅4、4、0训练组。 `phone_state_contrast.py` 提供精确端点CTC逐位置后验（重复音素不合并）、单差异路径约束和固定权重双音素logistic精确梯度。新增两个联合模型各44实际更新/1408音频呈现，与既有同预算无辅助对照比较；逐状态与均匀同窗权重归一相同。
+
+128全新整句（4词族、两个源、两held声音、两新载体），64独立预登记同PCM教师前向，教师双角色同窗正确14/16，学生实际局部双正确6/16且新增辅助未增益。全新固定零阈值正/负原21/32、44/96，等步无辅助24/32、47/96，state和uniform同23/32、48/96。CTC闭组原14/32、无辅助17/32、state20/32、uniform18/32；严格整句0。旧曝光及第三独立源不支持晋升。两模型真实权重私有导出，state预登记64真实新PCM C11 host共127562窗，最大分差1.685e-6，六事件及零阈值判定、CTC argmax均零变化；纯C host 1.476202s/192.662375s音频，最大运行分配22816字节（不含模型权重/栈）；163契约normal/-O/-OO全通过。全发现285可执行测试均过，另torch模块本地不可运行，未冒称全测试覆盖。68历史原件真实诊断未建立双目标声学真值。
+
+新增六独立普通单差异词族96真实整句和96实际教师前向，44/48组、88/96行弱相对准入。实际144个小型ridge probes（原/新/合并、双源联合/单源训练、三表示和定位/均匀对照），固定L2、训练归一。 `local_phone_probe.py` 提供训练only标准化/固定线性读出。合并训练在有teacher状态定位的16 held组，GRU13/16、Mel12/16、pre-GRU11/16双正确，均匀窗分别0/16、2/16、2/16；直接CTC头6/16。单源迁移依然不稳。完全去教师定位、固定probe在学生CTC或query最高窗条件状态上读回全部128音频，CTC最高仅10/32双正确，query最高仅8/32；峰窗合取降低负例亦损失召回。证明局部信息存在，主要制约从单纯缺数据转向可泛化因果状态定位。该诊断非完整连续runtime复核，不晋升。224新原始合成、160新真实教师前向、88联合更新、2816音频呈现、144实际ridge拟合，失败和复现证据完整保存。目标训练未准入，真实产品/SSC305未运行。
+
+参考：[W-CTC forced alignment](https://www.isca-archive.org/interspeech_2025/kim25d_interspeech.html)、[KFC-KWS](https://arxiv.org/abs/2606.10365)、[When CTC Training Meets Acoustic Landmarks](https://arxiv.org/abs/1811.02063)。本研究是独立对照，不冒称复现论文。

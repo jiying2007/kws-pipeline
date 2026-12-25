@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    700
+    716
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -9052,6 +9052,188 @@
         "固定报告或复现材料SHA 88cc6c099aed87f6a6097cac1cc0ea67acc657d1ea7f815ebf0eac7799518bae, 83e5501eb12f46119c0d5bf4b69e65cd1302fd6556d36e30d467ce83c4dea2a3, fb2813c72271f49ac533a2c6b406b41681e6f40d8e52402211502f35f3d294c2, 33686be66cdf6b40ba2a502ca9562e3383b868fb03823ae91468a1e118d59ef8"
       ],
       "next_step": "保留精简可复现对照，绝不提前模型晋升。"
+    },
+    {
+      "id": "V701",
+      "versions": [
+        701
+      ],
+      "title": "真实端点CTC逐位置状态后验与最小对立准入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定main e035b12f3e309bc0850dce1120fb90140aef19e8，前序研究提交63b1ddf0bb83dfcd1c7c1b0ede0433cabd0cadc9 CI51861389431 15/15成功。",
+        "已有704实际教师后验，176组完整普通句，严格每个声明路径有同背景单音素替换匹配，100组符合，76排除；100/100双角色同自身正确查询峰物理窗同时满足完整路径margin和局部状态加权log odds正，双源各50。仅弱教师条件状态并非独立真值。",
+        "{'not_single_variant': 76, 'qualified_single_pair': 100, 'both_supported': 100, 'kale_supported': 50, 'piper_supported': 50}",
+        "关键三对的训练覆盖仅4、4、0组。独立重复phone状态不合并，端点后验枚举及logit有限差分测试。",
+        "固定报告或复现材料SHA ded174ee6e5c62bf438a9a7962ed62509625d0a21e433da3b55317a0e24f45d3, 1aea771d14f69ed40ab61f9dd00cd7d05f809fb2bd2181781054fe7bc39cb2da, 21fd33dde251db663facfa8786158cbe0a09efd0fdb6da0e6bcd28b0d505483f, cda02a19059f7e3b6b326fb1efa34e3ecac5dc925b71cb47ca25f257bc45b7a5"
+      ],
+      "next_step": "同样本和预算训练状态定位及等质量均匀覆盖对照。"
+    },
+    {
+      "id": "V702",
+      "versions": [
+        702
+      ],
+      "title": "逐音素状态加权对照的两个真实联合模型",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "同V658/whole encoder和V638/whole-core query头初始、同704固定普通合成音频，每臂44更新352组1408音频，100组双角色各两轮400局部phone样本；保持全CTC及实际困难窗损失，0.25局部two-phone logistic附加损失，state定位与均匀同物理窗控制归一相同总重。已存在joint-hard2无辅助匹配控制不重跑。",
+        "state {'mode': 'state', 'initial_encoder_sha': '8e89c8c3bc76eb83ce403b0dae780dc03b49eacb2d4503182384c3fcdbbfe37b', 'initial_head_sha': 'dfc8dccc394399592a8f6e614fc30ed4c5f5d6de21aef8776124dbb04df0461f', 'head_sha': '53e365a89964e99d59fba49b64061ccbdb4621982b24d67a71f2e0b8614acf7f', 'encoder_sha': 'bda01786896d8bcbc6ec19ef19913d2adfb8f688887e422552b63b8d00175157', 'steps': 44, 'group_presentations': 352, 'audio_presentations': 1408, 'counts': {'anchored': 348, 'negative_windows': 2112, 'teacher_scored': 2112, 'teacher_weaker': 2106, 'false_positive_windows': 260, 'local_phone_rows': 400}, 'curve': [{'step': 11, 'bce': 0.32185292126588066, 'pair': 0.24899911808578604, 'ctc': 2.2129027711628604, 'local_ctc': 1.0174625926633136, 'local_phone': 0.6678624905036815}, {'step': 22, 'bce': 0.36243798836048513, 'pair': 0.17060634841112582, 'ctc': 2.2562302774084078, 'local_ctc': 1.232211621868102, 'local_phone': 0.1957348206010926}, {'step': 33, 'bce': 0.1909252158810187, 'pair': 0.07944177930589302, 'ctc': 2.3033211835685496, 'local_ctc': 0.8295287958329063, 'local_phone': 0.2848740617947042}, {'step': 44, 'bce': 0.19966271895295384, 'pair': 0.11107604043950926, 'ctc': 1.909071202622987, 'local_ctc': 0.9545111234089012, 'local_phone': 0.7001778998266146}], 'seconds': 39.856725159988855}",
+        "uniform {'mode': 'uniform', 'initial_encoder_sha': '8e89c8c3bc76eb83ce403b0dae780dc03b49eacb2d4503182384c3fcdbbfe37b', 'initial_head_sha': 'dfc8dccc394399592a8f6e614fc30ed4c5f5d6de21aef8776124dbb04df0461f', 'head_sha': '17b4ecc14b584da0eb5b4cb1de85d63cc00c516e359fdc76aa76759efa77854a', 'encoder_sha': 'c1501e12d556e22f4321e24f49dec464dd4736117dc0bb401128c82d7ff01fec', 'steps': 44, 'group_presentations': 352, 'audio_presentations': 1408, 'counts': {'anchored': 348, 'negative_windows': 2112, 'teacher_scored': 2112, 'teacher_weaker': 2106, 'false_positive_windows': 263, 'local_phone_rows': 400}, 'curve': [{'step': 11, 'bce': 0.32546536789040553, 'pair': 0.24953852015246425, 'ctc': 2.2009473874429086, 'local_ctc': 0.9590786861957031, 'local_phone': 0.9270445855458251}, {'step': 22, 'bce': 0.34737534948978416, 'pair': 0.15954332304852134, 'ctc': 2.245531699837266, 'local_ctc': 1.2848478222367334, 'local_phone': 0.30523243555248103}, {'step': 33, 'bce': 0.18240010299485723, 'pair': 0.08080037299954734, 'ctc': 2.283086757444611, 'local_ctc': 0.778681797137146, 'local_phone': 0.8544282293970324}, {'step': 44, 'bce': 0.18208786759961493, 'pair': 0.10075922125479846, 'ctc': 1.9059393878353232, 'local_ctc': 0.9209061912939799, 'local_phone': 0.9642755556365035}], 'seconds': 65.21174102400255}",
+        "固定报告或复现材料SHA 2de8b379808c96a3fa012d958c70fa5480feadd9857d9b9f68829483ab463c07, 451118b1dc18db19e867749f106a92d60ca906f17cb98cd5255808266894e1b7, c0d6095cbc09f837af74fcedc8839a59b65073c0347d21807b8e9becd6f37f2d, 01f0283cf3e9e8613b31e1f09df5954a39193fb34a2489cae3cf146f380dbe5e"
+      ],
+      "next_step": "全新普通词族冻结评估，不改变阈值。"
+    },
+    {
+      "id": "V703-V706",
+      "versions": [
+        703,
+        704,
+        705,
+        706
+      ],
+      "title": "128新整句及64真实独立子集教师状态读回",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "四新普通词族×四角色×双源×双held声音×双新载体128实际原始独立词族；Piper全新未用声音、Kale固定held。教师同PCM前置声明每源一声线64个实际前向。",
+        "{'all': {'groups': 16, 'teacher_both': 14, 'models': {'base': {'both': 6, 'rows': 22}, 'joint-hard2': {'both': 6, 'rows': 21}, 'state': {'both': 6, 'rows': 22}, 'uniform': {'both': 6, 'rows': 22}}}, 'piper': {'groups': 8, 'teacher_both': 6, 'models': {'base': {'both': 4, 'rows': 12}, 'joint-hard2': {'both': 4, 'rows': 12}, 'state': {'both': 4, 'rows': 12}, 'uniform': {'both': 4, 'rows': 12}}}, 'kale': {'groups': 8, 'teacher_both': 8, 'models': {'base': {'both': 2, 'rows': 10}, 'joint-hard2': {'both': 2, 'rows': 9}, 'state': {'both': 2, 'rows': 10}, 'uniform': {'both': 2, 'rows': 10}}}}",
+        "新16组，教师双角色完整+局部相对14/16；原/无辅助/state/uniform学生双正确皆6/16（22/21/22/22单行），不能当真值或独立产品。",
+        "固定报告或复现材料SHA e003d3135f9ea22894e1c31180e8aec8ccc798d218e6e945a668254eee0cc179, 333bcfcac55714587cec3b05498309aed87408283ddfd912902ad212889438af, 1bb4dedc4f7afab05bbcd784f922caf93f9bc19ecff8c052b1846a938f4b2f3b, e3c8d80e619a50c6df1c67f57c026595050c2d80f2216ce5421a520d32c932a3, c8e6dfd9d25cf5cc489ab9eda95e82568542247f1ff2ed633a2631f929222b60, 7addcd502659908c707ffeffedb537b4025357b99db2ba3dc3bcc737ecb9780f, 70e5e5de12324e291b59070157f27f84d7433896f554649ecefa757711c83b42, a8a3eebc52e12edee87989f90eb8a4c9413cb52078ff2f55b17b0a8481292f31, 8af1baebb9e574c25ad8cb4468d2c17bf394c368dcc571feb52234d538d3716d, 80becfb3cc7e764fe535edcd7211261b0ce1ac2535a9efb9934b0bb1097b8e9b"
+      ],
+      "next_step": "冻结整句及相对负例测量；保持已曝光面板仅回归。"
+    },
+    {
+      "id": "V707",
+      "versions": [
+        707
+      ],
+      "title": "同预算完整音频拒绝及相对目标音素读回",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "全新128原基线正21/32、负44/96；无辅助24/32、47/96；state与uniform同23/32、48/96。CTC闭组原14/32、无辅助17/32、state20/32、uniform18/32。严格完整句全部0。相对改善并未变成绝对拒绝。",
+        "new all {'heads': {'baseline': {'pos': 21, 'n': 32, 'neg': 44, 'neg_n': 96, 'neg_events': 66}, 'hard2-teacher': {'pos': 23, 'n': 32, 'neg': 48, 'neg_n': 96, 'neg_events': 77}, 'joint-hard2': {'pos': 24, 'n': 32, 'neg': 47, 'neg_n': 96, 'neg_events': 76}, 'state': {'pos': 23, 'n': 32, 'neg': 48, 'neg_n': 96, 'neg_events': 81}, 'uniform': {'pos': 23, 'n': 32, 'neg': 48, 'neg_n': 96, 'neg_events': 77}}, 'encoders': {'base': {'groups': 32, 'phone_errors': 2254, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 14, 'ctc_pairs': 73, 'substring_pos': 0}, 'joint-hard2': {'groups': 32, 'phone_errors': 2202, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 17, 'ctc_pairs': 76, 'substring_pos': 0}, 'state': {'groups': 32, 'phone_errors': 2222, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 20, 'ctc_pairs': 78, 'substring_pos': 0}, 'uniform': {'groups': 32, 'phone_errors': 2209, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 18, 'ctc_pairs': 76, 'substring_pos': 0}}}",
+        "new kale {'heads': {'baseline': {'pos': 13, 'n': 16, 'neg': 28, 'neg_n': 48, 'neg_events': 45}, 'hard2-teacher': {'pos': 12, 'n': 16, 'neg': 26, 'neg_n': 48, 'neg_events': 48}, 'joint-hard2': {'pos': 13, 'n': 16, 'neg': 28, 'neg_n': 48, 'neg_events': 47}, 'state': {'pos': 12, 'n': 16, 'neg': 28, 'neg_n': 48, 'neg_events': 53}, 'uniform': {'pos': 12, 'n': 16, 'neg': 29, 'neg_n': 48, 'neg_events': 49}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1098, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 7, 'ctc_pairs': 38, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1076, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 10, 'ctc_pairs': 41, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1094, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 12, 'ctc_pairs': 43, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1076, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 11, 'ctc_pairs': 42, 'substring_pos': 0}}}",
+        "new piper {'heads': {'baseline': {'pos': 8, 'n': 16, 'neg': 16, 'neg_n': 48, 'neg_events': 21}, 'hard2-teacher': {'pos': 11, 'n': 16, 'neg': 22, 'neg_n': 48, 'neg_events': 29}, 'joint-hard2': {'pos': 11, 'n': 16, 'neg': 19, 'neg_n': 48, 'neg_events': 29}, 'state': {'pos': 11, 'n': 16, 'neg': 20, 'neg_n': 48, 'neg_events': 28}, 'uniform': {'pos': 11, 'n': 16, 'neg': 19, 'neg_n': 48, 'neg_events': 28}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1156, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 7, 'ctc_pairs': 35, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1126, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 7, 'ctc_pairs': 35, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1128, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 8, 'ctc_pairs': 35, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1133, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 7, 'ctc_pairs': 34, 'substring_pos': 0}}}",
+        "exposed all {'heads': {'baseline': {'pos': 11, 'n': 32, 'neg': 7, 'neg_n': 96, 'neg_events': 9}, 'hard2-teacher': {'pos': 15, 'n': 32, 'neg': 12, 'neg_n': 96, 'neg_events': 18}, 'joint-hard2': {'pos': 15, 'n': 32, 'neg': 12, 'neg_n': 96, 'neg_events': 17}, 'state': {'pos': 15, 'n': 32, 'neg': 12, 'neg_n': 96, 'neg_events': 17}, 'uniform': {'pos': 15, 'n': 32, 'neg': 13, 'neg_n': 96, 'neg_events': 17}}, 'encoders': {'base': {'groups': 32, 'phone_errors': 2152, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 21, 'ctc_pairs': 83, 'substring_pos': 0}, 'joint-hard2': {'groups': 32, 'phone_errors': 2150, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 25, 'ctc_pairs': 86, 'substring_pos': 0}, 'state': {'groups': 32, 'phone_errors': 2152, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 22, 'ctc_pairs': 83, 'substring_pos': 0}, 'uniform': {'groups': 32, 'phone_errors': 2162, 'ref_total': 3080, 'full_exact': 0, 'ctc_closed': 24, 'ctc_pairs': 85, 'substring_pos': 0}}}",
+        "exposed kale {'heads': {'baseline': {'pos': 7, 'n': 16, 'neg': 4, 'neg_n': 48, 'neg_events': 5}, 'hard2-teacher': {'pos': 10, 'n': 16, 'neg': 9, 'neg_n': 48, 'neg_events': 14}, 'joint-hard2': {'pos': 10, 'n': 16, 'neg': 9, 'neg_n': 48, 'neg_events': 14}, 'state': {'pos': 10, 'n': 16, 'neg': 9, 'neg_n': 48, 'neg_events': 14}, 'uniform': {'pos': 10, 'n': 16, 'neg': 9, 'neg_n': 48, 'neg_events': 13}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1076, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 12, 'ctc_pairs': 44, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1078, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 14, 'ctc_pairs': 45, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1080, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 13, 'ctc_pairs': 44, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1095, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 14, 'ctc_pairs': 45, 'substring_pos': 0}}}",
+        "exposed piper {'heads': {'baseline': {'pos': 4, 'n': 16, 'neg': 3, 'neg_n': 48, 'neg_events': 4}, 'hard2-teacher': {'pos': 5, 'n': 16, 'neg': 3, 'neg_n': 48, 'neg_events': 4}, 'joint-hard2': {'pos': 5, 'n': 16, 'neg': 3, 'neg_n': 48, 'neg_events': 3}, 'state': {'pos': 5, 'n': 16, 'neg': 3, 'neg_n': 48, 'neg_events': 3}, 'uniform': {'pos': 5, 'n': 16, 'neg': 4, 'neg_n': 48, 'neg_events': 4}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1076, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 39, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1072, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 11, 'ctc_pairs': 41, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1072, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 39, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1067, 'ref_total': 1540, 'full_exact': 0, 'ctc_closed': 10, 'ctc_pairs': 40, 'substring_pos': 0}}}",
+        "second all {'heads': {'baseline': {'pos': 7, 'n': 32, 'neg': 5, 'neg_n': 96, 'neg_events': 6}, 'hard2-teacher': {'pos': 11, 'n': 32, 'neg': 4, 'neg_n': 96, 'neg_events': 4}, 'joint-hard2': {'pos': 9, 'n': 32, 'neg': 6, 'neg_n': 96, 'neg_events': 6}, 'state': {'pos': 9, 'n': 32, 'neg': 4, 'neg_n': 96, 'neg_events': 4}, 'uniform': {'pos': 9, 'n': 32, 'neg': 5, 'neg_n': 96, 'neg_events': 5}}, 'encoders': {'base': {'groups': 32, 'phone_errors': 2254, 'ref_total': 3120, 'full_exact': 0, 'ctc_closed': 26, 'ctc_pairs': 88, 'substring_pos': 0}, 'joint-hard2': {'groups': 32, 'phone_errors': 2282, 'ref_total': 3120, 'full_exact': 0, 'ctc_closed': 27, 'ctc_pairs': 90, 'substring_pos': 0}, 'state': {'groups': 32, 'phone_errors': 2298, 'ref_total': 3120, 'full_exact': 0, 'ctc_closed': 27, 'ctc_pairs': 90, 'substring_pos': 0}, 'uniform': {'groups': 32, 'phone_errors': 2316, 'ref_total': 3120, 'full_exact': 0, 'ctc_closed': 28, 'ctc_pairs': 91, 'substring_pos': 0}}}",
+        "second kale {'heads': {'baseline': {'pos': 6, 'n': 16, 'neg': 5, 'neg_n': 48, 'neg_events': 6}, 'hard2-teacher': {'pos': 7, 'n': 16, 'neg': 3, 'neg_n': 48, 'neg_events': 3}, 'joint-hard2': {'pos': 7, 'n': 16, 'neg': 5, 'neg_n': 48, 'neg_events': 5}, 'state': {'pos': 7, 'n': 16, 'neg': 3, 'neg_n': 48, 'neg_events': 3}, 'uniform': {'pos': 7, 'n': 16, 'neg': 4, 'neg_n': 48, 'neg_events': 4}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1133, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 14, 'ctc_pairs': 45, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1157, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 14, 'ctc_pairs': 46, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1175, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 14, 'ctc_pairs': 46, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1179, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 15, 'ctc_pairs': 47, 'substring_pos': 0}}}",
+        "second piper {'heads': {'baseline': {'pos': 1, 'n': 16, 'neg': 0, 'neg_n': 48, 'neg_events': 0}, 'hard2-teacher': {'pos': 4, 'n': 16, 'neg': 1, 'neg_n': 48, 'neg_events': 1}, 'joint-hard2': {'pos': 2, 'n': 16, 'neg': 1, 'neg_n': 48, 'neg_events': 1}, 'state': {'pos': 2, 'n': 16, 'neg': 1, 'neg_n': 48, 'neg_events': 1}, 'uniform': {'pos': 2, 'n': 16, 'neg': 1, 'neg_n': 48, 'neg_events': 1}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1121, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 12, 'ctc_pairs': 43, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1125, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 13, 'ctc_pairs': 44, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1123, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 13, 'ctc_pairs': 44, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1137, 'ref_total': 1560, 'full_exact': 0, 'ctc_closed': 13, 'ctc_pairs': 44, 'substring_pos': 0}}}",
+        "flock all {'heads': {'baseline': {'pos': 10, 'n': 16, 'neg': 11, 'neg_n': 48, 'neg_events': 12}, 'hard2-teacher': {'pos': 12, 'n': 16, 'neg': 11, 'neg_n': 48, 'neg_events': 11}, 'joint-hard2': {'pos': 13, 'n': 16, 'neg': 13, 'neg_n': 48, 'neg_events': 13}, 'state': {'pos': 13, 'n': 16, 'neg': 13, 'neg_n': 48, 'neg_events': 13}, 'uniform': {'pos': 13, 'n': 16, 'neg': 13, 'neg_n': 48, 'neg_events': 13}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1479, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 39, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1439, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 40, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1449, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 39, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1449, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 40, 'substring_pos': 0}}}",
+        "flock flock {'heads': {'baseline': {'pos': 10, 'n': 16, 'neg': 11, 'neg_n': 48, 'neg_events': 12}, 'hard2-teacher': {'pos': 12, 'n': 16, 'neg': 11, 'neg_n': 48, 'neg_events': 11}, 'joint-hard2': {'pos': 13, 'n': 16, 'neg': 13, 'neg_n': 48, 'neg_events': 13}, 'state': {'pos': 13, 'n': 16, 'neg': 13, 'neg_n': 48, 'neg_events': 13}, 'uniform': {'pos': 13, 'n': 16, 'neg': 13, 'neg_n': 48, 'neg_events': 13}}, 'encoders': {'base': {'groups': 16, 'phone_errors': 1479, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 39, 'substring_pos': 0}, 'joint-hard2': {'groups': 16, 'phone_errors': 1439, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 40, 'substring_pos': 0}, 'state': {'groups': 16, 'phone_errors': 1449, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 39, 'substring_pos': 0}, 'uniform': {'groups': 16, 'phone_errors': 1449, 'ref_total': 2048, 'full_exact': 0, 'ctc_closed': 9, 'ctc_pairs': 40, 'substring_pos': 0}}}",
+        "固定报告或复现材料SHA f5c3667fd3afb5b2b3cd98f2e42ba94b8dd80ce51082bf18a5d979e596da9ea9, 4ca7fa18ddad704ce05ca316429052293067fc2825210c77e1f2ae6066cde492, d90c35a560c7f63c03bec7466abd033f6f1875a67ee5b696d01c1b0f916b3deb, 6db9585f76b1993552935d7b4854f91f939227db67b3376c41493882a1903a75, b97cdc100a4814f54db32b048e2186555d7b71f490b68f04e98b0c752c91d395, 00f2f51249ce5b2d184a4e6be56f753a108f8dcea2c1e5a71856ce4de38388b0"
+      ],
+      "next_step": "否决当前局部损失直接晋升，保留已验证控制。"
+    },
+    {
+      "id": "V708-V709",
+      "versions": [
+        708,
+        709
+      ],
+      "title": "实际新encoder和query头C11 host完整PCM及自动契约",
+      "scope": "HOST_ENGINEERING",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "{'scope': 'Preselected state-contrast student encoder and adapted query head complete C11 PCM on balanced 64 new held sentence originals. Two actual query heads and their encoder states privately exported. Host only, no SSC305.', 'streams': 64, 'ticks': 4764, 'checks': 127562, 'max_score_diff': 1.6849816146802254e-06, 'max_local_diff': 1.7832572320131135e-05, 'decision_changes': 0, 'event_changes': {'rise': 0, 'end': 0, 'two': 0, 'end-two': 0, 'peak-delay': 0, 'stride2': 0}, 'ctc_max_abs': 2.2857220660199573e-05, 'ctc_argmax_changes': 0, 'audio_seconds': 192.662375, 'cpu_seconds': 1.476202, 'max_stream_bytes': 22816}",
+        "两实际训练臂导出float32LE encoder/head及逐字段SHA。64新原始PCM任意块与320块一致，纯C host同参考127562可达窗零判定/六规则与CTC argmax差异。163 CI入口自动测试normal/-O/-OO全通过。另全发现285可用测试通过，torch未安装导致全发现一个模块未运行；不冒称全环境通过。",
+        "固定报告或复现材料SHA bf99c47830384963bd9307fae4fdc3d975ed196f322dac8dd225f33f5c320d4b, 97efbc7e041b17ef04000185ac36ed5131684b785d5fb1c9aeaca1b7383a9f00, dba768aa93facc2aff5d1b29cd1126b00c877b3567ce946fbd28bb194511fe8e, 26e55d7fa3ae0bf3c7bb2ca844a9939a4169aee7a7481bcfdcede6481461c26d, 2698ca439354efeaca3f193e0f25de165d4f3f26721a6a77db1364fbf70028b0, 7c703afed3f7306b131c1daa7cba8565067f0198b2e26131faca3208ed3a8889, e621feac95fa99869791546f56a017f28a9fd1ae6c48fe736f323c6cf5712ddd, af1d91dd19b947be8444c2a4ed5a7dfdf7762ca5a2734bfb9db7701c5a3d669f, 56f3e9c18cacce60a7a1403dbd330fa02f430fe009c16ec0a3dee9a022ddefa8"
+      ],
+      "next_step": "保持端侧工程及资源结果；真实SSC305未运行。"
+    },
+    {
+      "id": "V710",
+      "versions": [
+        710
+      ],
+      "title": "历史双音素目标意图只读回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "68个原件（20旧明确目标/近音意图与48普通），12缺失未重构；共享研究头不等正式独立双模型。",
+        "{('baseline', 'model-A', 'target', 'n'): 5, ('baseline', 'model-A', 'target', 'hit'): 2, ('baseline', 'model-B', 'other', 'n'): 58, ('baseline', 'model-B', 'other', 'hit'): 11, ('state', 'model-A', 'target', 'n'): 5, ('state', 'model-A', 'target', 'hit'): 1, ('state', 'model-B', 'other', 'n'): 58, ('state', 'model-B', 'other', 'hit'): 7, ('uniform', 'model-A', 'target', 'n'): 5, ('uniform', 'model-A', 'target', 'hit'): 1, ('uniform', 'model-B', 'other', 'n'): 58, ('uniform', 'model-B', 'other', 'hit'): 7, ('baseline', 'model-A', 'near', 'n'): 5, ('baseline', 'model-A', 'near', 'hit'): 0, ('state', 'model-A', 'near', 'n'): 5, ('state', 'model-A', 'near', 'hit'): 0, ('uniform', 'model-A', 'near', 'n'): 5, ('uniform', 'model-A', 'near', 'hit'): 0, ('baseline', 'model-A', 'other', 'n'): 58, ('baseline', 'model-A', 'other', 'hit'): 0, ('baseline', 'model-B', 'target', 'n'): 5, ('baseline', 'model-B', 'target', 'hit'): 5, ('state', 'model-A', 'other', 'n'): 58, ('state', 'model-A', 'other', 'hit'): 0, ('state', 'model-B', 'target', 'n'): 5, ('state', 'model-B', 'target', 'hit'): 5, ('uniform', 'model-A', 'other', 'n'): 58, ('uniform', 'model-A', 'other', 'hit'): 0, ('uniform', 'model-B', 'target', 'n'): 5, ('uniform', 'model-B', 'target', 'hit'): 4, ('baseline', 'model-B', 'near', 'n'): 5, ('baseline', 'model-B', 'near', 'hit'): 3, ('state', 'model-B', 'near', 'n'): 5, ('state', 'model-B', 'near', 'hit'): 3, ('uniform', 'model-B', 'near', 'n'): 5, ('uniform', 'model-B', 'near', 'hit'): 3}",
+        "两个新臂A召回下降。B state保持5/5但近音3/5未改善且其他7/58误触，非产品验收。",
+        "固定报告或复现材料SHA 0493aa5cc144259f31c623fc48758db0e746f6135b598d17ba2aaf7d82967eb7, b3c3cab6a85a3b0efc3fab2a83eba4ade23d358b9bc7732c0438a674876bf1a4"
+      ],
+      "next_step": "不加入目标训练或重新定义门禁。"
+    },
+    {
+      "id": "V711-V713",
+      "versions": [
+        711,
+        712,
+        713
+      ],
+      "title": "补齐三类关键同上下文单音素对立真实合成",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "六普通新词族×两角色×两声源×两训练专用声线×两载体96新原始语句；100%实测HuBERT同PCM后验。教师完整+局部双角色严格弱相对门限实际44/48组（88/96音频），固定拒绝4组尤其第三类第二词族；不能作为独立目标真值。训练与新held字族、Piper声音互斥。",
+        "{('kale', True): 23, ('kale', False): 1, ('piper', True): 21, ('piper', False): 3}",
+        "固定报告或复现材料SHA 049f8fa50eb0979ebaae6e7cb14ad83b1830f537f2e12c4cd709402bd82184f4, 0c13da574c1d741b26a688160af6d21fed0ae17a1ef27bfc62405bfab21a3bca, e0b77790241841a131f1c9099820f0310e436474059430fc668e81369a6d845d, 016efce50a229f00bb8d4b7cb7d4535d8496a21b6d5cc3b0de01d3a79b582027, 5e03f70a1fe4ce133ba34e45baa765274768ad60494f01cd4e0b90025b03e272, e5142621058375c7ebf58f857bb29712e5f53038acb6142cd84f8693d364c78e, 913acacb901bdec3ae73537d68789f364ea54b3aa64c4fa8972fcee872d6abbd, 94e7d65ba819ac4e1ac684eb50b5fa44d88a18e76e97da0118a0520685b08c29, 132a5a332f5fe72fc8802d4d8fa4127d6426ca94e7a34bd4929e18ea6911d990"
+      ],
+      "next_step": "固定decoder与声学表示，验证定位前的可线性读出信息。"
+    },
+    {
+      "id": "V714",
+      "versions": [
+        714
+      ],
+      "title": "实际144个局部音素ridge诊断反证及跨声源",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "原合格关键类16训练行（第三对未覆盖不计分），新88行，合并104行。固定ridge L2=1、训练归一、Mel/pre-GRU/GRU及相同总质量的均匀窗控制，prior/new/combined三组及双源联合/Piper-only/Kale-only；实际144个可用小分类器。新16 held组全部纳入，不能用teacher定位时成绩替代实际因果。",
+        "prior all {'state_conv': {'fits': 2, 'groups': 12, 'both': 8, 'other_source_groups': 0, 'other_source_both': 0}, 'state_gru': {'fits': 2, 'groups': 12, 'both': 2, 'other_source_groups': 0, 'other_source_both': 0}, 'state_mel': {'fits': 2, 'groups': 12, 'both': 12, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_conv': {'fits': 2, 'groups': 12, 'both': 1, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_gru': {'fits': 2, 'groups': 12, 'both': 0, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_mel': {'fits': 2, 'groups': 12, 'both': 2, 'other_source_groups': 0, 'other_source_both': 0}}",
+        "prior piper {'state_conv': {'fits': 2, 'groups': 12, 'both': 4, 'other_source_groups': 6, 'other_source_both': 2}, 'state_gru': {'fits': 2, 'groups': 12, 'both': 2, 'other_source_groups': 6, 'other_source_both': 2}, 'state_mel': {'fits': 2, 'groups': 12, 'both': 4, 'other_source_groups': 6, 'other_source_both': 2}, 'uniform_conv': {'fits': 2, 'groups': 12, 'both': 2, 'other_source_groups': 6, 'other_source_both': 0}, 'uniform_gru': {'fits': 2, 'groups': 12, 'both': 0, 'other_source_groups': 6, 'other_source_both': 0}, 'uniform_mel': {'fits': 2, 'groups': 12, 'both': 1, 'other_source_groups': 6, 'other_source_both': 0}}",
+        "prior kale {'state_conv': {'fits': 2, 'groups': 12, 'both': 4, 'other_source_groups': 6, 'other_source_both': 2}, 'state_gru': {'fits': 2, 'groups': 12, 'both': 0, 'other_source_groups': 6, 'other_source_both': 0}, 'state_mel': {'fits': 2, 'groups': 12, 'both': 10, 'other_source_groups': 6, 'other_source_both': 6}, 'uniform_conv': {'fits': 2, 'groups': 12, 'both': 2, 'other_source_groups': 6, 'other_source_both': 0}, 'uniform_gru': {'fits': 2, 'groups': 12, 'both': 0, 'other_source_groups': 6, 'other_source_both': 0}, 'uniform_mel': {'fits': 2, 'groups': 12, 'both': 0, 'other_source_groups': 6, 'other_source_both': 0}}",
+        "new all {'state_conv': {'fits': 3, 'groups': 16, 'both': 7, 'other_source_groups': 0, 'other_source_both': 0}, 'state_gru': {'fits': 3, 'groups': 16, 'both': 11, 'other_source_groups': 0, 'other_source_both': 0}, 'state_mel': {'fits': 3, 'groups': 16, 'both': 7, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_conv': {'fits': 3, 'groups': 16, 'both': 2, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_gru': {'fits': 3, 'groups': 16, 'both': 2, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_mel': {'fits': 3, 'groups': 16, 'both': 1, 'other_source_groups': 0, 'other_source_both': 0}}",
+        "new piper {'state_conv': {'fits': 3, 'groups': 16, 'both': 2, 'other_source_groups': 8, 'other_source_both': 0}, 'state_gru': {'fits': 3, 'groups': 16, 'both': 6, 'other_source_groups': 8, 'other_source_both': 4}, 'state_mel': {'fits': 3, 'groups': 16, 'both': 6, 'other_source_groups': 8, 'other_source_both': 4}, 'uniform_conv': {'fits': 3, 'groups': 16, 'both': 5, 'other_source_groups': 8, 'other_source_both': 2}, 'uniform_gru': {'fits': 3, 'groups': 16, 'both': 1, 'other_source_groups': 8, 'other_source_both': 0}, 'uniform_mel': {'fits': 3, 'groups': 16, 'both': 0, 'other_source_groups': 8, 'other_source_both': 0}}",
+        "new kale {'state_conv': {'fits': 3, 'groups': 16, 'both': 8, 'other_source_groups': 8, 'other_source_both': 6}, 'state_gru': {'fits': 3, 'groups': 16, 'both': 7, 'other_source_groups': 8, 'other_source_both': 1}, 'state_mel': {'fits': 3, 'groups': 16, 'both': 7, 'other_source_groups': 8, 'other_source_both': 3}, 'uniform_conv': {'fits': 3, 'groups': 16, 'both': 1, 'other_source_groups': 8, 'other_source_both': 1}, 'uniform_gru': {'fits': 3, 'groups': 16, 'both': 5, 'other_source_groups': 8, 'other_source_both': 1}, 'uniform_mel': {'fits': 3, 'groups': 16, 'both': 2, 'other_source_groups': 8, 'other_source_both': 0}}",
+        "combined all {'state_conv': {'fits': 3, 'groups': 16, 'both': 11, 'other_source_groups': 0, 'other_source_both': 0}, 'state_gru': {'fits': 3, 'groups': 16, 'both': 13, 'other_source_groups': 0, 'other_source_both': 0}, 'state_mel': {'fits': 3, 'groups': 16, 'both': 12, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_conv': {'fits': 3, 'groups': 16, 'both': 2, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_gru': {'fits': 3, 'groups': 16, 'both': 0, 'other_source_groups': 0, 'other_source_both': 0}, 'uniform_mel': {'fits': 3, 'groups': 16, 'both': 2, 'other_source_groups': 0, 'other_source_both': 0}}",
+        "combined piper {'state_conv': {'fits': 3, 'groups': 16, 'both': 3, 'other_source_groups': 8, 'other_source_both': 0}, 'state_gru': {'fits': 3, 'groups': 16, 'both': 8, 'other_source_groups': 8, 'other_source_both': 5}, 'state_mel': {'fits': 3, 'groups': 16, 'both': 6, 'other_source_groups': 8, 'other_source_both': 4}, 'uniform_conv': {'fits': 3, 'groups': 16, 'both': 3, 'other_source_groups': 8, 'other_source_both': 2}, 'uniform_gru': {'fits': 3, 'groups': 16, 'both': 4, 'other_source_groups': 8, 'other_source_both': 2}, 'uniform_mel': {'fits': 3, 'groups': 16, 'both': 1, 'other_source_groups': 8, 'other_source_both': 0}}",
+        "combined kale {'state_conv': {'fits': 3, 'groups': 16, 'both': 12, 'other_source_groups': 8, 'other_source_both': 6}, 'state_gru': {'fits': 3, 'groups': 16, 'both': 6, 'other_source_groups': 8, 'other_source_both': 3}, 'state_mel': {'fits': 3, 'groups': 16, 'both': 9, 'other_source_groups': 8, 'other_source_both': 5}, 'uniform_conv': {'fits': 3, 'groups': 16, 'both': 0, 'other_source_groups': 8, 'other_source_both': 0}, 'uniform_gru': {'fits': 3, 'groups': 16, 'both': 3, 'other_source_groups': 8, 'other_source_both': 1}, 'uniform_mel': {'fits': 3, 'groups': 16, 'both': 0, 'other_source_groups': 8, 'other_source_both': 0}}",
+        "合并有teacher状态定位GRU13/16、pre-GRU11/16、Mel12/16；均匀窗0/16、2/16、2/16；原直接CTC头6/16。明确局部信息存在但依赖位置，跨单源不稳。",
+        "固定报告或复现材料SHA 244c15a63168a2290ca001c58696dd743fc0b1c36bd9b7d189d932026603844f, 3e72bf4e49486e3cc9cdcecc4c62bc62ea9276e5ace6d52064cd1b1df1b92c99, feafc14c01cd0cdfde809ae58e4e097aaa1f329ff68e4732cf5f11a20425e554, 4c9709d433d044135e0d073eb3ad1d7b682955322a49be01be224933ed45272d, 399ff08edda7fd7070b10af90a5717046b51c4c0d1a8ad56539825a2575303ec"
+      ],
+      "next_step": "固定同一权重，完全移除teacher定位，直接用学生候选窗。"
+    },
+    {
+      "id": "V715",
+      "versions": [
+        715
+      ],
+      "title": "去教师定位的真实整句固定探针反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定三局部probe、整句128全部读回。同一普通查询不看真实标签，选各自CTC或query全句最大窗，用学生自身端点条件位置，无teacher或真实边界。峰值合取仅clip反事实非完整连续事件门禁。",
+        "{'ctc': {'mel': {'n': 32, 'both': 10, 'pos': 26, 'rival_pos': 18, 'unreachable': 0, 'peak_conjunction_pos': 17, 'peak_conjunction_neg': 25}, 'conv': {'n': 32, 'both': 6, 'pos': 21, 'rival_pos': 16, 'unreachable': 0, 'peak_conjunction_pos': 12, 'peak_conjunction_neg': 15}, 'gru': {'n': 32, 'both': 7, 'pos': 11, 'rival_pos': 5, 'unreachable': 0, 'peak_conjunction_pos': 9, 'peak_conjunction_neg': 11}}, 'query': {'mel': {'n': 32, 'both': 8, 'pos': 27, 'rival_pos': 21, 'unreachable': 0, 'peak_conjunction_pos': 17, 'peak_conjunction_neg': 30}, 'conv': {'n': 32, 'both': 7, 'pos': 20, 'rival_pos': 14, 'unreachable': 0, 'peak_conjunction_pos': 12, 'peak_conjunction_neg': 13}, 'gru': {'n': 32, 'both': 7, 'pos': 12, 'rival_pos': 6, 'unreachable': 0, 'peak_conjunction_pos': 9, 'peak_conjunction_neg': 13}}}",
+        "{'ctc': {'mel': {'n': 16, 'both': 6, 'pos': 14, 'rival_pos': 10, 'unreachable': 0, 'peak_conjunction_pos': 8, 'peak_conjunction_neg': 11}, 'conv': {'n': 16, 'both': 4, 'pos': 12, 'rival_pos': 8, 'unreachable': 0, 'peak_conjunction_pos': 6, 'peak_conjunction_neg': 5}, 'gru': {'n': 16, 'both': 4, 'pos': 6, 'rival_pos': 3, 'unreachable': 0, 'peak_conjunction_pos': 4, 'peak_conjunction_neg': 6}}, 'query': {'mel': {'n': 16, 'both': 6, 'pos': 15, 'rival_pos': 10, 'unreachable': 0, 'peak_conjunction_pos': 8, 'peak_conjunction_neg': 12}, 'conv': {'n': 16, 'both': 4, 'pos': 12, 'rival_pos': 8, 'unreachable': 0, 'peak_conjunction_pos': 6, 'peak_conjunction_neg': 5}, 'gru': {'n': 16, 'both': 4, 'pos': 6, 'rival_pos': 3, 'unreachable': 0, 'peak_conjunction_pos': 4, 'peak_conjunction_neg': 6}}}",
+        "{'ctc': {'mel': {'n': 16, 'both': 4, 'pos': 12, 'rival_pos': 8, 'unreachable': 0, 'peak_conjunction_pos': 9, 'peak_conjunction_neg': 14}, 'conv': {'n': 16, 'both': 2, 'pos': 9, 'rival_pos': 8, 'unreachable': 0, 'peak_conjunction_pos': 6, 'peak_conjunction_neg': 10}, 'gru': {'n': 16, 'both': 3, 'pos': 5, 'rival_pos': 2, 'unreachable': 0, 'peak_conjunction_pos': 5, 'peak_conjunction_neg': 5}}, 'query': {'mel': {'n': 16, 'both': 2, 'pos': 12, 'rival_pos': 11, 'unreachable': 0, 'peak_conjunction_pos': 9, 'peak_conjunction_neg': 18}, 'conv': {'n': 16, 'both': 3, 'pos': 8, 'rival_pos': 6, 'unreachable': 0, 'peak_conjunction_pos': 6, 'peak_conjunction_neg': 8}, 'gru': {'n': 16, 'both': 3, 'pos': 6, 'rival_pos': 3, 'unreachable': 0, 'peak_conjunction_pos': 5, 'peak_conjunction_neg': 7}}}",
+        "学生CTC峰定位双正确最高10/32，query峰最高8/32；GRU由teacher定位13/16降到student峰7/32（分母为全面板不同声线）；最高窗合取均牺牲正召回，不能晋升。",
+        "固定报告或复现材料SHA 4a1f7ed2e7c9df559076f6a2f2c5f05c1c6417321c5901ba3cce30381d8759cc, c3cc02293df740c3e2d3c7af830a904cf98f8dbbb638bfbd7b7739a8dbec4248, 905dcfcc86937478b13d3bf5ee971661bf17824b7ddfd61ded891fccf971cbac"
+      ],
+      "next_step": "继续研究独立可泛化的因果phone state定位，不能继续只堆同类全窗或模型容量。"
+    },
+    {
+      "id": "V716",
+      "versions": [
+        716
+      ],
+      "title": "局部可辨信息与连续定位解耦阶段裁决",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "共224新真实合成，160新教师前向、88实际联合更新、2816音频呈现与144实际ridge fits。主要结论是训练覆盖和自主定位均制约；相对局部可辨信息存在但仍不能转换成稳定端侧拒绝。保留V658/whole研究基线和V681 hard2-teacher普通候选；不晋升新模型。纯合成非商业，无真实训练/产品验收。",
+        "固定报告或复现材料SHA 69415d5b960124b9e7be0d15a00f85c0ed4a2ad668beaf9cc073ae49e6bf442d, 71518e0db619341d43aaef09d5e5eb946a6d97725c437c4a41a3755d2f9de982"
+      ],
+      "next_step": "下一代锁定因果局部state定位与跨声源定位校准，使用独立音素序列完整路径监督、严格错位对照，不重跑已证失败全窗均值/阈值或同样局部目标。"
     }
   ]
 }

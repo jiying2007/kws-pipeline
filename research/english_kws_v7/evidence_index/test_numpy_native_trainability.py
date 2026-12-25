@@ -471,4 +471,7 @@ from test_window_verifier import TestWindowVerifier
 
 from test_local_relation_distill import TestLocalRelationDistill
 
+from test_phone_state_contrast import TestPhoneState
+from test_local_phone_probe import TestLocalPhoneProbe
+
 if __name__=='__main__':unittest.main()
