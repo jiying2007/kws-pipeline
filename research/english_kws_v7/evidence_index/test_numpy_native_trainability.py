@@ -1,5 +1,6 @@
 import itertools, unittest
 import numpy as np
+from temporal_relation import posterior_relation,marginal_ctc,conditional_ctc_posterior
 from numpy_pcm_fbank import mel80,stack_frames,duplicate_pair_means,causal_residual
 from numpy_native_trainability import ctc_loss_gradient,logsoftmax,greedy,NativeNumpy,pack_trimmed_clock
 class TestNative(unittest.TestCase):
@@ -52,6 +53,34 @@ class TestNative(unittest.TestCase):
         np.testing.assert_allclose(mel80(x+100),a,atol=2e-5)
         np.testing.assert_allclose(mel80(2*x)-a,np.log(4),atol=3e-5)
         np.testing.assert_array_equal(mel80(np.r_[x,np.int16(1)]),a)
+    def test_relation_permutation_gradient(self):
+        rng=np.random.default_rng(5);x=rng.normal(size=(8,4));p=logsoftmax(x)
+        q=logsoftmax(rng.normal(size=(8,6)))
+        self.assertLess(posterior_relation(p[:,[0,2,3,1]],p)[0],1e-28)
+        loss,g=posterior_relation(p,q)
+        for idx in np.ndindex(x.shape):
+            a=x.copy();b=x.copy();a[idx]+=1e-5;b[idx]-=1e-5
+            self.assertAlmostEqual(g[idx],(posterior_relation(logsoftmax(a),q)[0]-posterior_relation(logsoftmax(b),q)[0])/2e-5,places=7)
+    def test_marginal_ctc_gradient(self):
+        x=np.random.default_rng(1).normal(size=(5,4));p=logsoftmax(x);paths=[[1,1],[2,1],[1,3,2]]
+        loss,g=marginal_ctc(p,paths,2)
+        z=[ctc_loss_gradient(p,y)[0] for y in paths]
+        self.assertAlmostEqual(np.exp(-loss*2),np.mean(np.exp(-np.array(z))),places=12)
+        for idx in np.ndindex(x.shape):
+            a=x.copy();b=x.copy();a[idx]+=1e-5;b[idx]-=1e-5
+            self.assertAlmostEqual(g[idx],(marginal_ctc(logsoftmax(a),paths,2)[0]-marginal_ctc(logsoftmax(b),paths,2)[0])/2e-5,places=7)
+        with self.assertRaises(ValueError):marginal_ctc(p,[[1],[1]])
+    def test_conditional_teacher_occupancy(self):
+        p=logsoftmax(np.random.default_rng(8).normal(size=(4,4)));paths=[[1,1],[1,2]]
+        q=conditional_ctc_posterior(p,paths)
+        truth=np.zeros_like(q);mass=0.
+        for seq in itertools.product(range(4),repeat=4):
+            if greedy(np.eye(4)[list(seq)]) not in paths:continue
+            w=np.exp(sum(p[t,k] for t,k in enumerate(seq)));mass+=w
+            for t,k in enumerate(seq):truth[t,k]+=w
+        np.testing.assert_allclose(q,truth/mass,atol=1e-12)
+        np.testing.assert_allclose(q.sum(1),1,atol=1e-13)
+        np.testing.assert_array_equal(q[:,3],0)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}

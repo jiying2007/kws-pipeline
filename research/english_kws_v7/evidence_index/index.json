@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    351
+    357
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -3868,6 +3868,104 @@
         "全频率与粗频率在训练拟合有差异，但独立词族和三源完整均0；V/B最多1/64、目标近音最多1/10，40ms在目标错误较少，不能以残差的某项指标替代临界声学效果。拒绝全部模型。"
       ],
       "next_step": "保留80bin真实前端和低算力40ms研究基线；下阶段用584恢复普通训练语料扩大跨音素覆盖，按渲染器与词族设立匹配对照；优先独立声学路径监督和相对时序蒸馏，禁止再用小样本记忆结果晋升或放宽门槛。"
+    },
+    {
+      "id": "V352",
+      "versions": [
+        352
+      ],
+      "title": "教师关系蒸馏数学反例及固定来源词族训练准入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "24冻结缓存块逐SHA，1123原生后验、27164组，旋转74个非blank通道，1100条greedy改变、blank掩码1123全保持；归一化自Gram最大损失1.20385e-31、最大梯度2.49219e-17。严格上/下三角对称，同非零单位向量L=24全均值与含对角三角均值比例25/24。有限差分与置换测试通过，不能将关系损失当音素身份或因果教师依据，报告SHA ec4afc0c9bedede486b21ede0e8df470c38f01feca95b0885b667efc581cccef。",
+        "从584已恢复原始TRAIN普通条目，按末词前4字符hash，划定312训练（eSpeak138/TinyVoca138/Kokoro32/VTL4）、66同源异粗词族；另100仅来源不同且文本同，106来源与粗词族均不同；历史324冻结原件。Magpie与OVOS不进入训练，48独立渲染器只验证。原始标签完整参考路径，未训练目标或近音。全部已暴露历史数据，非新盲测。固定40ms可复现FBank、训练侧scaler。",
+        "共有79/312教师greedy与任一原路径一致，其中TinyVoca76/eSpeak3。共享104硬教师路径CE预热、2054呈现、47736组，训练完整0/312、错误2780；预热权重SHA 6135ad8c9e76215cf4adf80d0de1fc9d8aa63d21b3c949acafac0f91088189a7。初始梯度范数以共享checkpoint首3个TRAIN批计算，关系与KL辅助分别调整为CTC参数梯度的0.25倍（1.52561和0.862939），不以hold选择权重；计划SHA 4e357ebc9e4d5fab698a90f306dac2640f397beb3cbc84622be944d70b380dc1 报告SHA 2580ae2bacc8b09a7bd1de09f1964cdbde89fbcb43025bd1d7a1ccc2e6f20637。"
+      ],
+      "next_step": "对同完整路径身份CTC、关系和点KL做严格匹配训练。"
+    },
+    {
+      "id": "V353",
+      "versions": [
+        353
+      ],
+      "title": "312普通训练同预算CTC、关系与帧KL对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "同共享初始及训练集合，完整去重辞典路径均匀先验、固定最小参考长度归一化；不使用帧对齐作为独立身份。40,875参数，三臂各780更新/18720呈现/536100帧。关系是后验对称几何的离线正则，不是论文隐藏表示或方向性因果教师复现。",
+        "ctc：train exact 156/312 errors 630；lex exact 15/66 errors 194；source_same exact 1/100 errors 274；source_double exact 0/106 errors 573；historical exact 3/324 errors 1292；权重 SHA 247a8c222e75f10a96a56cbc4383f9f50cc2203bfc6f464eb0ad708da5cf2eaf。 报告SHA 44d7195a0f645c10ece7aaf0b117d644b8e17d3fb7a290b7385377843c31caad",
+        "relation：train exact 147/312 errors 635；lex exact 18/66 errors 182；source_same exact 0/100 errors 296；source_double exact 0/106 errors 575；historical exact 1/324 errors 1279；权重 SHA 5824d7b67373095f19818462e6d8dedfd039365b77a38cb1476ed887c9829d3b。 报告SHA b3446ca02f6bfd06fdffb9eebbb1fde299454e825567e7ad47fcee515975af0c",
+        "kl：train exact 61/312 errors 863；lex exact 10/66 errors 207；source_same exact 0/100 errors 436；source_double exact 0/106 errors 705；historical exact 0/324 errors 1716；权重 SHA 0b413788f384bedd63df0abf4b97e6ca1126bd5f0d59d046e7038c1318b24dda。 报告SHA aa7655a48fa41f0cd92fa9b633ef335a55295daac53d70c100965dd756e94bb9",
+        "关系同源异族错误194→182、完整15→18/66，但来源不同同文本错误274→296、完整1→0/100，双隔离573→575且完整0/106；点KL明显恶化。无跨源净增益，不晋升。"
+      ],
+      "next_step": "检查训练/留出真实临界辅音覆盖与教师一致偏差。"
+    },
+    {
+      "id": "V354",
+      "versions": [
+        354
+      ],
+      "title": "关键辅音监督覆盖与来源词族隔离审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "原训练标签中的R/M/V/B/S/Z出现计数，不是独立发音真值。按训练、异词族、同文本异源、双隔离及各来源统计，脚本原报告精确复算。",
+        "train rows 312 teacher exact 79，与训练exact文本重合 312，phone rows {'R': 114, 'M': 96, 'V': 69, 'B': 44, 'S': 194, 'Z': 41}，其中teacher完整 {'R': 12, 'M': 19, 'V': 7, 'B': 12, 'S': 44, 'Z': 9}。",
+        "lex rows 66 teacher exact 17，与训练exact文本重合 0，phone rows {'R': 22, 'M': 16, 'V': 16, 'B': 12, 'S': 42, 'Z': 5}，其中teacher完整 {'R': 6, 'M': 2, 'V': 4, 'B': 2, 'S': 12, 'Z': 0}。",
+        "source_same rows 100 teacher exact 43，与训练exact文本重合 100，phone rows {'R': 32, 'M': 36, 'V': 20, 'B': 16, 'S': 54, 'Z': 0}，其中teacher完整 {'R': 10, 'M': 23, 'V': 4, 'B': 6, 'S': 31, 'Z': 0}。",
+        "source_double rows 106 teacher exact 24，与训练exact文本重合 0，phone rows {'R': 27, 'M': 48, 'V': 23, 'B': 38, 'S': 29, 'Z': 3}，其中teacher完整 {'R': 11, 'M': 13, 'V': 7, 'B': 4, 'S': 10, 'Z': 1}。",
+        "训练中V有69条但教师全词一致仅7、B44条仅12；身份覆盖与教师可信度不同。来源仅隔离100条全部文本相同但未使用其训练；双隔离106条无训练相同文本，与训练粗词族也不重叠。报告SHA 4d38684351fb7a06b13f56c5f7cf42c2f3ecb69c81a1f600f420adb902f38e1e"
+      ],
+      "next_step": "构建文本路径条件教师占用分布，区分弱对齐与直接教师后验。"
+    },
+    {
+      "id": "V355",
+      "versions": [
+        355
+      ],
+      "title": "完整路径条件教师后验对齐受控实验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "对同312教师原生后验，以完整原参考路径的CTC前向后向条件化，每帧后验占用分布对所有允许路径做质量归一化；禁止无参考类质量，重复标签枚举和有限差分独立验证。只是弱标签条件对齐，不等同真实音素确认。条件化后验与原教师KL按源 {'espeak': 0.4640789154544502, 'tinyvoca': 0.10752218102938234, 'kokoro_commands': 0.37243720359285654, 'vtl_phone_expansion': 0.498095363203553}；冻结float32占用缓存 SHA b99ce6f05095dde82932602cf3cfc2f59288acabfc2e50cbd99acb0a4b02b00b。",
+        "同共享checkpoint、780更新18720呈现536100帧，固定相同批；于同首3个TRAIN校准梯度范数，权重 0.9317306568864471。conditional：train exact 61/312 errors 853；lex exact 10/66 errors 215；source_same exact 0/100 errors 455；source_double exact 0/106 errors 697；historical exact 0/324 errors 1605；权重 SHA 1fcef88e97f2718157da118245e0f83753da5e5e599eaaeed8467f4951ef91c2。 报告 SHA b437dc85005755faa8b67e0692a1887f3c9cc71ee1a9f311e1a56676ec8c4a28",
+        "相较硬CTC全部关键来源隔离指标更差，拒绝此绝对时间条件教师路径辅助。"
+      ],
+      "next_step": "基线仍欠拟合，验证进一步成熟是否解决来源迁移。"
+    },
+    {
+      "id": "V356",
+      "versions": [
+        356
+      ],
+      "title": "硬CTC基线继续训练的成熟度反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定原硬CTC 780步的训练权重，相同312数据与780步追加，重置AdamW moments；无新增数据。不是与四等额臂同预算的排名比较。extended：train exact 276/312 errors 139；lex exact 20/66 errors 147；source_same exact 2/100 errors 299；source_double exact 0/106 errors 586；historical exact 3/324 errors 1255；权重 SHA 110494427d26673f36d85d6b162567d470741b3c540653107600695d26fa0edc。 报告SHA b0694e50f3ce132fa277a7f3c688a85ce00e504999d49bc02cb375c4690dc187",
+        "训练156→276/312，同源异族15→20/66，异源同文本1→2/100但错误274→299，双隔离0→0/106且错误573→586，历史完整3/324不变。更多训练能记忆词集并改善同源，未解决来源迁移；拒绝继续无差别堆训练。"
+      ],
+      "next_step": "逐模型冻结比较完整native beam及临界音素双侧判别。"
+    },
+    {
+      "id": "V357",
+      "versions": [
+        357
+      ],
+      "title": "广覆盖训练后的固定临界音素和全序列beam诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "五个冻结权重在相同324已恢复历史原件上，精确均匀完整路径CTC质量与greedy，20目标近音及48三渲染器使用全75类前缀beam32（重复标签枚举检查通过）。初次审计缺导入失败日志保留，纠正后一并完成；无阈值优化。",
+        "ctc: 普通256 exact1 错误896 pair70/128，R/M 35/64 V/B 35/64；目标近音20 greedy/beam 2/2、双侧8/10；三渲染器48 greedy/beam 0/0、错误342/333；SHA 247a8c222e75f10a96a56cbc4383f9f50cc2203bfc6f464eb0ad708da5cf2eaf，报告SHA 49a1eeb4bda6c03a205d1db6b5197087bc95838c55dbf59d88f72310a474e14d。",
+        "relation: 普通256 exact1 错误881 pair82/128，R/M 47/64 V/B 35/64；目标近音20 greedy/beam 0/0、双侧9/10；三渲染器48 greedy/beam 0/0、错误343/338；SHA 5824d7b67373095f19818462e6d8dedfd039365b77a38cb1476ed887c9829d3b，报告SHA b1a3675fcfce9fca50b1c8ba3f5a028ceb28495dc1294d1b04d79233befcdb1d。",
+        "kl: 普通256 exact0 错误1288 pair75/128，R/M 36/64 V/B 39/64；目标近音20 greedy/beam 0/0、双侧10/10；三渲染器48 greedy/beam 0/0、错误358/331；SHA 0b413788f384bedd63df0abf4b97e6ca1126bd5f0d59d046e7038c1318b24dda，报告SHA 76be874b7dd87e78470e647670b82913714739ec200b0eec0623275192a5cec0。",
+        "forced: 普通256 exact0 错误1196 pair63/128，R/M 31/64 V/B 32/64；目标近音20 greedy/beam 0/0、双侧7/10；三渲染器48 greedy/beam 0/0、错误341/320；SHA 1fcef88e97f2718157da118245e0f83753da5e5e599eaaeed8467f4951ef91c2，报告SHA 3d7d28bbc4d6c4cfc2d712139dfb8a2382b6e5ff4b8db2d046bf2230c6cb521a。",
+        "extended: 普通256 exact1 错误882 pair77/128，R/M 42/64 V/B 35/64；目标近音20 greedy/beam 2/3、双侧9/10；三渲染器48 greedy/beam 0/0、错误323/319；SHA 110494427d26673f36d85d6b162567d470741b3c540653107600695d26fa0edc，报告SHA 0c26125870e738b50d14e752269381647cd35b8be72e629817a823f026239dab。",
+        "相对声学显著提高（此前同256普通V/B至多1/64，本轮最高39/64），但KL目标相对10/10仍完整0/20，不允许相对分数替代全词；所有双隔离完整0/106、新三源beam完整0/48。共实际4004步、95654样本呈现、2728236模型帧（共享预热只计一次）；没有正式双唤醒晋升。"
+      ],
+      "next_step": "保留阈值及40ms硬CTC研究基线，下一阶段优先使用同文本多源配对的局部音素身份监督及源不变性（考虑相同词不同渲染器训练/独立渲染器检验），不再无差别加训练或用单一teacher绝对时序作为真值。"
     }
   ]
 }
