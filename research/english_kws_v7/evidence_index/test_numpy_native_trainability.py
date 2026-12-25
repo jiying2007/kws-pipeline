@@ -1,5 +1,6 @@
 import itertools, unittest
 import numpy as np
+from position_contrast import position_weights,contrast,cross_text_map,paired_source_projection
 from temporal_relation import posterior_relation,marginal_ctc,conditional_ctc_posterior
 from numpy_pcm_fbank import mel80,stack_frames,duplicate_pair_means,causal_residual
 from numpy_native_trainability import ctc_loss_gradient,logsoftmax,greedy,NativeNumpy,pack_trimmed_clock
@@ -81,6 +82,50 @@ class TestNative(unittest.TestCase):
         np.testing.assert_allclose(q,truth/mass,atol=1e-12)
         np.testing.assert_allclose(q.sum(1),1,atol=1e-13)
         np.testing.assert_array_equal(q[:,3],0)
+    def test_position_occupancy(self):
+        p=logsoftmax(np.random.default_rng(2).normal(size=(5,3)));y=[1,1]
+        w=position_weights(p,y);m=np.zeros_like(w)
+        for seq in itertools.product(range(3),repeat=5):
+            run=[];pos=[]
+            for i,k in enumerate(seq):
+                if k and (i==0 or k!=seq[i-1]):run.append(k)
+                if k:pos.append((i,len(run)-1))
+            if run!=y:continue
+            z=np.exp(sum(p[i,k] for i,k in enumerate(seq)))
+            for i,j in pos:m[i,j]+=z
+        np.testing.assert_allclose(w,m/m.sum(0),atol=1e-12)
+    def test_cross_source_contrast_gradient(self):
+        r=np.random.default_rng(2);a=r.normal(size=(6,3));b=r.normal(size=(6,3));y=np.array([1,2,1,2,3,3]);t=np.array([0,0,1,1,2,3])
+        pos,ok=cross_text_map(y,t)
+        self.assertTrue(ok.all());self.assertTrue(np.all(t!=t[pos]))
+        loss,ga,gb=contrast(a,b,y,pos,ok)
+        for which,g in [(0,ga),(1,gb)]:
+            for idx in np.ndindex(a.shape):
+                x=a.copy();z=b.copy();q=x if which==0 else z
+                q[idx]+=1e-5;v=contrast(x,z,y,pos,ok)[0]
+                q[idx]-=2e-5;u=contrast(x,z,y,pos,ok)[0]
+                self.assertAlmostEqual(g[idx],(v-u)/2e-5,places=6)
+    def test_hidden_gradient(self):
+        rng=np.random.default_rng(11);H=2;D=2;C=3
+        shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
+        m=NativeNumpy({k:rng.normal(0,.2,s) for k,s in shapes.items()})
+        x=rng.normal(size=(2,4,D));lp,cache=m.forward(x);hgrad=rng.normal(size=(2,4,H))
+        g=m.backward(np.zeros_like(lp),cache,hgrad)
+        def loss():return (m.forward(x)[1][3][:,1:]*hgrad).sum()
+        for k,v in m.p.items():
+            for idx in np.ndindex(v.shape):
+                old=v[idx];v[idx]=old+1e-5;a=loss();v[idx]=old-1e-5;b=loss();v[idx]=old
+                self.assertAlmostEqual(g[k][idx],(a-b)/2e-5,places=6)
+    def test_source_projection(self):
+        d=np.array([[2.,1.,0.],[2.,-1.,0.],[2.,0.,0.]])
+        P=paired_source_projection(d,1)
+        np.testing.assert_allclose(P@P,P,atol=1e-12)
+        np.testing.assert_allclose(P@d.mean(0),0,atol=1e-12)
+        Q=paired_source_projection(d,2)
+        np.testing.assert_allclose(Q@d.T,0,atol=1e-12)
+        rng=np.random.default_rng(17);h=rng.normal(size=(5,3));w=rng.normal(size=(4,3))
+        np.testing.assert_allclose((h@P)@w.T,h@(w@P).T,atol=1e-12)
+        with self.assertRaises(ValueError):paired_source_projection(np.zeros((4,3)),1)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}

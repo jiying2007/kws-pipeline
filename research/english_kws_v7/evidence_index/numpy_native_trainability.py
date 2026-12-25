@@ -60,11 +60,15 @@ class NativeNumpy:
             h[:,t+1]=(1-z[:,t])*n[:,t]+z[:,t]*h[:,t]
         lp=logsoftmax(h[:,1:]@p['out.weight'].T+p['out.bias'])
         return lp,(win,conv,a,h,r,z,n,hn)
-    def backward(self,d,cache):
+    def backward(self,d,cache,hidden_gradient=None):
         win,conv,a,h,r,z,n,hn=cache;p=self.p;B,T,H=a.shape
         g={k:np.zeros_like(v) for k,v in p.items()}
         g['out.weight']=d.reshape(-1,d.shape[-1]).T@h[:,1:].reshape(-1,H)
         g['out.bias']=d.sum((0,1));dh=d@p['out.weight']
+        if hidden_gradient is not None:
+            q=np.asarray(hidden_gradient,dtype=np.float64)
+            if q.shape!=dh.shape or not np.isfinite(q).all():raise ValueError('bad hidden gradient')
+            dh=dh+q
         carry=np.zeros((B,H));di=np.zeros((B,T,3*H));dr=di.copy()
         for t in range(T-1,-1,-1):
             v=dh[:,t]+carry

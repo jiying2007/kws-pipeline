@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    357
+    364
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -3966,6 +3966,125 @@
         "相对声学显著提高（此前同256普通V/B至多1/64，本轮最高39/64），但KL目标相对10/10仍完整0/20，不允许相对分数替代全词；所有双隔离完整0/106、新三源beam完整0/48。共实际4004步、95654样本呈现、2728236模型帧（共享预热只计一次）；没有正式双唤醒晋升。"
       ],
       "next_step": "保留阈值及40ms硬CTC研究基线，下一阶段优先使用同文本多源配对的局部音素身份监督及源不变性（考虑相同词不同渲染器训练/独立渲染器检验），不再无差别加训练或用单一teacher绝对时序作为真值。"
+    },
+    {
+      "id": "V358",
+      "versions": [
+        358
+      ],
+      "title": "同文本双渲染器CTC位置锚点与等预算配对合同",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "继续V356硬CTC冻结研究初始权重，原312 TRAIN不变，66异粗词族、100异源同文本、106双隔离、324历史held。eSpeak/TinyVoca 94文本、138配对276条，952个音素位置；每对共享至少一完整native路径，按各自冻结teacher条件CTC质量合选弱共享路径，教师两侧greedy均一致仅3/138，明确非声学真值。其余36普通训练保留。位置状态占用独立枚举检查重复音素，隐藏梯度有限差分及对比梯度检查。",
+        "40轮，每轮完整312条，520步。匹配对比和异文本同音素对照使用同一批位置，只把不同音素作负例，同音素未选键排除，并统一只保留双方有异文本同音素候选的位置；源不变目标不伪造音素标签。固定首次3个TRAIN批0.25 CTC参数梯度校准，权重 {'paired': 0.051714950472026754, 'cross_text': 0.0486536252786921}。计划SHA 31c76723faa02d4e9e3633f82478646ddab6378d1baee1ff8f6efb4c2539e4d4，位置缓存SHA 5f2e5b719f9fddc2de4aa85693a7ee40519ed29c020a22ab9ec9a8742b6e5e48。"
+      ],
+      "next_step": "用相同输入和初始化实际训练硬CTC、配对对比、跨文本同音素对照。"
+    },
+    {
+      "id": "V359",
+      "versions": [
+        359
+      ],
+      "title": "同位置配对对比与跨文本同音素公平训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "三臂均40875参数，520更新/12480呈现/357400模型帧；同一允许路径、初始化、批序、scaler与优化器重置。正例配对与异文本同音素对照各35323合格位置锚点/38080总位置，等分母，没有把文本差异作错误音素负例。",
+        "ctc：train exact291/312 errors31；lex exact20/66 errors139；source_same exact2/100 errors295；source_double exact0/106 errors586；historical exact3/324 errors1256；SHA dfd5f1bfb000b5d8e200ea1ba9659612eb2117c24840d4e3ee8f373095ca152c。 报告SHA f6f82665586c4c89b3fa6c42c38a860c44da9aeac9f84bfd7ae734cb057f0e42",
+        "paired：train exact292/312 errors32；lex exact22/66 errors144；source_same exact2/100 errors295；source_double exact0/106 errors568；historical exact6/324 errors1226；SHA 36031e61a9a0022f91c083143ec68452b10d0d13985486de00f10ab2de0e6402。 报告SHA 94507c8477e9e922bb6e1b08287cfe37b67b11eabee7fbf3c0615e87eae10daa",
+        "cross_text：train exact287/312 errors48；lex exact17/66 errors148；source_same exact2/100 errors318；source_double exact0/106 errors595；historical exact4/324 errors1277；SHA d1e3279b7c53c50d8ea6d8e1c87de7616b871ebb0d3c13712627aa4fe2c5fa80。 报告SHA be2e0e3deb2127ace7f6ecb378d35d4badc49f3d87f78d5775c97598a2257003",
+        "配对相对hard CTC双隔离错误586→568，但完整0/106，异源同文本仅2/100不变；同源完整20→22/66但错误139→144。跨文本对照更差。已记忆TRAIN但未解决来源；不能晋升。"
+      ],
+      "next_step": "比较冻结因果学生自身的条件对齐与非因果教师对齐，避免教师错误时序。"
+    },
+    {
+      "id": "V360",
+      "versions": [
+        360
+      ],
+      "title": "共用路径的冻结因果学生自对齐位置对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "保持同一共享字典路径和配对批，只换软位置占用由冻结V356学生native posterior条件计算：教师两侧greedy匹配3/138，学生134/138。eSpeak教师3/138、学生138/138，TinyVoca教师76/138、学生134/138；平均中心差2.128及1.144个40ms tick，位置质量重叠0.133/0.302。既有学生训练拟合，不是独立时间真值。条件路径相同、无目标新增，权重校准0.084325032。",
+        "selfalign：train exact292/312 errors34；lex exact23/66 errors136；source_same exact2/100 errors306；source_double exact0/106 errors577；historical exact4/324 errors1224；SHA 270c500efc0118b9327da31cdc16b6cf98b0d9c2ab1f41459fbd0df8b499cfaa。 同520步/12480呈现/357400帧；报告SHA bfa48a73484c5053aef31b55db9de629fb72e2c0decf19d487330788974928bc，对齐明细SHA 853c6d90dac148f35c7e37efd13e2ea84f6eead126fdf7275a1a172a2c3adb4f。",
+        "同源异族23/66有改善，双隔离错误577仍0/106且不优于教师同文本配对568，异源同文本2/100不变。"
+      ],
+      "next_step": "在冻结未参加训练的匹配词族上检查来源信息是否真正消失。"
+    },
+    {
+      "id": "V361",
+      "versions": [
+        361
+      ],
+      "title": "实际冻结隐藏表示的来源可分性及同文本检索",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "冻结隐藏时均embedding，TRAIN276（同文本两源平衡）训练固定岭回归source线性探针；60同源异词族（30+30，文本与train零重叠）观察probe与对侧同文本检索。无参考路径/边界输入，无调参，不是声学产品性能。",
+        "base: source probe 60/60，cross source text top1 29/60，rank sum 113，SHA 110494427d26673f36d85d6b162567d470741b3c540653107600695d26fa0edc。",
+        "ctc: source probe 60/60，cross source text top1 32/60，rank sum 105，SHA dfd5f1bfb000b5d8e200ea1ba9659612eb2117c24840d4e3ee8f373095ca152c。",
+        "paired: source probe 60/60，cross source text top1 35/60，rank sum 109，SHA 36031e61a9a0022f91c083143ec68452b10d0d13985486de00f10ab2de0e6402。",
+        "cross_text: source probe 60/60，cross source text top1 32/60，rank sum 115，SHA d1e3279b7c53c50d8ea6d8e1c87de7616b871ebb0d3c13712627aa4fe2c5fa80。",
+        "selfalign: source probe 60/60，cross source text top1 37/60，rank sum 106，SHA 270c500efc0118b9327da31cdc16b6cf98b0d9c2ab1f41459fbd0df8b499cfaa。",
+        "来源线性可分信号完全保留；自对齐可提升跨源文本检索29→37/60，却不等同来源不变或真实击中。报告SHA d68915c56139747a2e7e16f761facb625797d2c70f335eae85ab314cb270043b"
+      ],
+      "next_step": "直接干预来源子空间，检验其是否是全词失败的因果瓶颈。"
+    },
+    {
+      "id": "V362",
+      "versions": [
+        362
+      ],
+      "title": "来源方向因果投影及随机等秩反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "4个固定基线，训练同文本配对的隐藏均值差分先取均值方向，再取残差SVD方向。固定rank1与rank4、同rank随机投影对照、identity原样，共20权重读取。仅对输出矩阵折叠W乘正交投影，保持40875参数和原运行形状，无训练；probe作用于投影后表示而非原隐藏。公共投影复算8个source权重，float32差0。",
+        "base：identity probe60/60 train 276/312 lex 20/66 sourceSame 2/100 double 0/106 doubleErr 586；source1 probe30/60 train 264/312 lex 20/66 sourceSame 4/100 double 0/106 doubleErr 592；random1 probe60/60 train 273/312 lex 21/66 sourceSame 2/100 double 0/106 doubleErr 593；source4 probe30/60 train 141/312 lex 6/66 sourceSame 2/100 double 0/106 doubleErr 643；random4 probe60/60 train 263/312 lex 18/66 sourceSame 2/100 double 0/106 doubleErr 577。",
+        "ctc：identity probe60/60 train 291/312 lex 20/66 sourceSame 2/100 double 0/106 doubleErr 586；source1 probe30/60 train 280/312 lex 22/66 sourceSame 2/100 double 0/106 doubleErr 594；random1 probe60/60 train 293/312 lex 22/66 sourceSame 2/100 double 0/106 doubleErr 586；source4 probe29/60 train 91/312 lex 2/66 sourceSame 0/100 double 0/106 doubleErr 691；random4 probe60/60 train 282/312 lex 19/66 sourceSame 1/100 double 0/106 doubleErr 578。",
+        "paired：identity probe60/60 train 292/312 lex 22/66 sourceSame 2/100 double 0/106 doubleErr 568；source1 probe34/60 train 275/312 lex 18/66 sourceSame 1/100 double 0/106 doubleErr 590；random1 probe60/60 train 293/312 lex 23/66 sourceSame 2/100 double 0/106 doubleErr 582；source4 probe24/60 train 155/312 lex 6/66 sourceSame 1/100 double 0/106 doubleErr 612；random4 probe60/60 train 278/312 lex 16/66 sourceSame 2/100 double 0/106 doubleErr 574。",
+        "selfalign：identity probe60/60 train 292/312 lex 23/66 sourceSame 2/100 double 0/106 doubleErr 577；source1 probe31/60 train 286/312 lex 19/66 sourceSame 2/100 double 0/106 doubleErr 579；random1 probe60/60 train 287/312 lex 20/66 sourceSame 1/100 double 0/106 doubleErr 584；source4 probe26/60 train 102/312 lex 3/66 sourceSame 1/100 double 0/106 doubleErr 607；random4 probe60/60 train 276/312 lex 19/66 sourceSame 2/100 double 1/106 doubleErr 588。",
+        "来源rank1使探针60/60变约30/60，但双隔离均0，错误普遍增加。rank4训练完整显著恶化，固定随机对照不等效；降低可见来源方向不能证明消除实质声学差异。随机selfalign rank4出现1/106但错误恶化，不做hold选择。保留全部投影权重和负面结果，报告SHA b62d14bd7a16ebc59f9661fa047ac953182390caea786251f44f09c12c28ddb9"
+      ],
+      "next_step": "用真正新渲染器曝光替换重复同文本旧样本，检验覆盖而非隐表示抑制。"
+    },
+    {
+      "id": "V363",
+      "versions": [
+        363
+      ],
+      "title": "完整同文本新渲染器曝光与旧数据重复反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_BASELINE",
+      "observations": [
+        "从同一V356冻结初始，以原312 TRAIN加100匹配槽，repeat槽来自既有eSpeak/TinyVoca同文本，magpie槽来自100过去来源留出原件。逐槽完整native字典路径集合和文本相同。无新语音，两个32轮576步13184呈现；因为不同渲染器时长不同实际帧数不同，不称等算力。Magpie100在新源臂变训练，不能再称held；52新粗词族Magpie未参与两臂训练（新源臂为同渲染器异词族），54 OVOS仍两臂双隔离，另66原同源异族和历史324。",
+        "repeat：original_train exact264/312 errors93；same_text_diagnostic exact4/100 errors283；lex exact13/66 errors147；magpie_new_family exact0/52 errors197；ovos_double exact0/54 errors394；historical exact4/324 errors1239；SHA 47ae8fa82eb34c2ed70a6d830549b00ff2bcc24df19022c5acdcf5d78ccfc409。 实际帧370048，报告SHA 5457c8c49af20ea6b6a9965591165bb4982dcbf994d136eee02cae587126cf65。",
+        "magpie：original_train exact280/312 errors97；same_text_diagnostic exact74/100 errors33；lex exact14/66 errors156；magpie_new_family exact2/52 errors159；ovos_double exact0/54 errors367；historical exact7/324 errors1074；SHA ffba5b248954de5d57393124400ba276876349c9a2598dd8b3aa1771587880c3。 实际帧341536，报告SHA 2051c62c515c05fafce5db943fecf45a1ed0f3e59c2ec649917ea5a7839a1a9e。",
+        "只重复旧数据，52个新Magpie词族0/52、错误197；新源曝光使2/52、159（减38），OVOS仍0/54但错误394→367，历史4→7/324。100同文本4→74/100为训练效果，非泛化证据。确立跨渲染器覆盖优先的研究基线，不晋升。"
+      ],
+      "next_step": "用冻结原历史面板严格评估六真实训练权重的临界辅音及beam完整序列。"
+    },
+    {
+      "id": "V364",
+      "versions": [
+        364
+      ],
+      "title": "暴露声源覆盖改善相对音素证据但完整序列仍未通过",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "六个等各自预算冻结权重，同324原始已暴露历史面板，普通256两侧128对，目标近音20共10对，独立三渲染器48，完整允许路径均匀CTC质量、greedy及目标近音/三源全75类beam32。无阈值优化，无目标训练。",
+        "ctc: 普通完整1/256错误881 pair78/128，R/M43/64 V/B35/64；目标近音greedy/beam 2/2/20、错误50/49、pair9/10；三源greedy/beam 0/0/48、错误325/323；SHA dfd5f1bfb000b5d8e200ea1ba9659612eb2117c24840d4e3ee8f373095ca152c，报告SHA 5a3afa1c6e8b57259ba270cf922a12b661ad782d2ff53d41a8015819d050a463。",
+        "paired: 普通完整3/256错误835 pair74/128，R/M38/64 V/B36/64；目标近音greedy/beam 3/3/20、错误60/58、pair10/10；三源greedy/beam 0/0/48、错误331/326；SHA 36031e61a9a0022f91c083143ec68452b10d0d13985486de00f10ab2de0e6402，报告SHA 20e0dfbcb9430bf645b5bf4128e9eef36d48eaf6d7bdf0b75b4eaafd7aa3705c。",
+        "cross_text: 普通完整2/256错误883 pair73/128，R/M40/64 V/B33/64；目标近音greedy/beam 2/2/20、错误61/57、pair10/10；三源greedy/beam 0/0/48、错误333/333；SHA d1e3279b7c53c50d8ea6d8e1c87de7616b871ebb0d3c13712627aa4fe2c5fa80，报告SHA 17c468bc821aa525fd4b1da74edb1c7c33c11b1276182ee23468d8a8f0e6196a。",
+        "selfalign: 普通完整1/256错误836 pair75/128，R/M42/64 V/B33/64；目标近音greedy/beam 3/3/20、错误51/51、pair9/10；三源greedy/beam 0/0/48、错误337/335；SHA 270c500efc0118b9327da31cdc16b6cf98b0d9c2ab1f41459fbd0df8b499cfaa，报告SHA 8c2e905a091fcfe0937924ca0da70e8f6fa81e0a3bba9b9380121725e4d02182。",
+        "repeat: 普通完整1/256错误868 pair76/128，R/M40/64 V/B36/64；目标近音greedy/beam 3/3/20、错误50/47、pair7/10；三源greedy/beam 0/0/48、错误321/320；SHA 47ae8fa82eb34c2ed70a6d830549b00ff2bcc24df19022c5acdcf5d78ccfc409，报告SHA bb636e3b77bc58c83f66bf2b670ca387a56d28aa6172308461470344b34bdc72。",
+        "magpie: 普通完整4/256错误717 pair93/128，R/M50/64 V/B43/64；目标近音greedy/beam 3/4/20、错误37/36、pair9/10；三源greedy/beam 0/0/48、错误320/316；SHA ffba5b248954de5d57393124400ba276876349c9a2598dd8b3aa1771587880c3，报告SHA df32cbd16270f81872fc02db4ff80ce00bf395556cd257b4d356ad580f7922c7。",
+        "本轮实际3232步、76288呈现、2141184组。Magpie新源臂R/M50/64、V/B43/64、目标近音beam4/20，但三源beam0/48，不能当双唤醒落地。既有强语料的覆盖提升优于隐表示无差别移除，保留条件限制、不降低门槛。"
+      ],
+      "next_step": "采用多源实际样本覆盖匹配而非盲调域损失，逐渲染器支持和词族隔离扩大普通训练；使用未训练渲染器与未见词族的组合及正式独立声学证据，继续保持双唤醒模型独立及产品验收暂缓。"
     }
   ]
 }
