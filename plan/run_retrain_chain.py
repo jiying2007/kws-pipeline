@@ -25,6 +25,7 @@ Usage:
         --tokens keywords/tokens.example.txt --keywords keywords.tsv \
         --sealed-manifest <sealed-manifest.jsonl> --sealed-wav-root <wav-flat> \
         --runtime <build>/kws_raw_stream --out-dir <run-out> \
+        [--evidence-dir <KWS_ASR_EVIDENCE_DIR>] \
         --joint-report <joint.json> --isolation-report <isolation.json> \
         --split-report <split.json> --record <record.json>
 """
@@ -32,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -52,8 +54,8 @@ ACCEPTANCE_NAME = "acceptance.json"
 SUMMARY_NAME = "chain-summary.json"
 
 
-def _subprocess_runner(argv: list[str]) -> str:
-    proc = subprocess.run([sys.executable, *argv], capture_output=True, text=True)
+def _subprocess_runner(argv: list[str], *, env: dict | None = None) -> str:
+    proc = subprocess.run([sys.executable, *argv], capture_output=True, text=True, env=env)
     if proc.returncode != 0:
         tail = (proc.stderr or proc.stdout or "").strip()[-600:]
         raise RuntimeError(f"step failed (rc={proc.returncode}): {tail}")
@@ -75,6 +77,7 @@ def run_chain(labeled: pathlib.Path, train_audio_base: pathlib.Path,
               split_report: pathlib.Path | None = None,
               record: pathlib.Path | None = None,
               gates: pathlib.Path | None = None,
+              evidence_dir: pathlib.Path | str | None = None,
               epochs: int = 30, threshold: float = 0.001,
               target_far: float = 0.10, checkpoints_only: bool = False,
               runner=_subprocess_runner) -> dict:
@@ -110,6 +113,12 @@ def run_chain(labeled: pathlib.Path, train_audio_base: pathlib.Path,
     steps: list[str] = []
     summary = {"schema": SCHEMA, "valid": False, "errors": errors,
                "steps": steps, "artifacts": artifacts}
+    child_env = os.environ.copy()
+    if evidence_dir is not None:
+        child_env["KWS_ASR_EVIDENCE_DIR"] = str(evidence_dir)
+    if runner is _subprocess_runner:
+        def runner(argv):  # noqa: F811 - bind the live resolver store to every step
+            return _subprocess_runner(argv, env=child_env)
 
     def fail(msg: str) -> dict:
         errors.append(msg)
@@ -129,6 +138,8 @@ def run_chain(labeled: pathlib.Path, train_audio_base: pathlib.Path,
                 argv += ["--reviews", str(reviews)]
             if consensus is not None:
                 argv += ["--consensus", str(consensus)]
+            if evidence_dir is not None:
+                argv += ["--evidence-dir", str(evidence_dir)]
             runner(argv)
             steps.append("training_label_source_preflight")
             artifacts["preflight"] = str(out_dir / PREFLIGHT_NAME)
@@ -231,6 +242,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out-dir", type=pathlib.Path, required=True)
     parser.add_argument("--reviews", type=pathlib.Path, default=None)
     parser.add_argument("--consensus", type=pathlib.Path, default=None)
+    parser.add_argument("--evidence-dir", type=pathlib.Path, default=None,
+                        help="KWS_ASR_EVIDENCE_DIR holding pinned train-root archives")
     parser.add_argument("--joint-report", type=pathlib.Path, default=None)
     parser.add_argument("--isolation-report", type=pathlib.Path, default=None)
     parser.add_argument("--split-report", type=pathlib.Path, default=None)
@@ -246,6 +259,7 @@ def main(argv: list[str] | None = None) -> int:
         args.labeled, args.train_audio_base, args.tokens, args.keywords,
         args.sealed_manifest, args.sealed_wav_root, args.runtime, args.out_dir,
         reviews=args.reviews, consensus=args.consensus,
+        evidence_dir=args.evidence_dir,
         joint_report=args.joint_report, isolation_report=args.isolation_report,
         split_report=args.split_report, record=args.record,
         gates=args.gates, epochs=args.epochs, threshold=args.threshold,

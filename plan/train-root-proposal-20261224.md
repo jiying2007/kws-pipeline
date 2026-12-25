@@ -75,13 +75,16 @@ python3 plan/run_retrain_chain.py \
   --sealed-manifest <sealed-manifest.jsonl> --sealed-wav-root <wav-flat> \
   --runtime <build>/kws_raw_stream --out-dir <run-out> \
   [--reviews <v2.jsonl> | --consensus <consensus.jsonl>] \
+  [--evidence-dir <KWS_ASR_EVIDENCE_DIR>] \
   --joint-report <joint.json> --isolation-report <isolation.json> \
   --split-report <split.json> --record <record.json>
 ```
 
 分步等价链路（各步判定均由归属模块负责）：
 
-1. `plan/training_label_source_preflight.py` → READY（每关键词 ≥600 正例）
+1. `plan/training_label_source_preflight.py` → READY（每关键词 ≥600 正例；
+   路径 B 还须 `--evidence-dir` / `KWS_ASR_EVIDENCE_DIR` 且 live resolver
+   解析到已评审 train root，否则诚实 `PENDING_EXTERNAL_VERIFICATION`）
 2. `plan/build_train_manifest.py` → `plan/training_data_audit.py` → `verdict=READY`
 3. `training/train_ctc.py`（CPU torch 2.4.1，venv `_scratch/venv-kws-diag`）
 4. `training/export_model.py` → `model.kwm`（KWSP 产品包）
