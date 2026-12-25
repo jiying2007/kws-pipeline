@@ -434,4 +434,6 @@ from test_ctc_presence import PresenceTests
 
 from test_source_quota import SourceQuotaTests
 
+from test_causal_width import TestCausalWidth
+
 if __name__=='__main__':unittest.main()
