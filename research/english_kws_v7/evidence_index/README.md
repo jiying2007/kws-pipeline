@@ -508,3 +508,9 @@ python3 -B -OO research/english_kws_v7/evidence_index/test_ctc_transition.py
 python3 -B research/english_kws_v7/evidence_index/test_source_pair_balance.py
 python3 -B -OO research/english_kws_v7/evidence_index/test_source_pair_balance.py
 ```
+
+### 开放序列 CTC 概率与风险
+
+`ctc_sequence_risk.py` 支持全标签 prefix beam、候选精确质量重计算、无参考文本的有限候选最小期望编辑距离解码、固定 tie-break 编辑分解。其有限 N-best 风险使用互斥完整输出序列的实际质量，必须同时报告覆盖质量，不等于全路径风险。完整参考集合不可漏选，空序列按连续 blank 精确处理。
+精确一编辑质量划分对所有完整参考候选及所有一编辑输出去重；跨候选有不同编辑类型时只记入 ambiguous，剩余质量是真实大于一编辑的概率，不使用 beam 搜索。全路径蒙特卡洛风险使用独立逐帧类别抽样、CTC 折叠与 leave-one-out score-function 梯度；估计有方差，不代表真值或模型晋升。目标/近音仅可用于既有验证边界。
+新数值测试由原有锁定 CI 测试入口收集，活动工作流字节不变。
