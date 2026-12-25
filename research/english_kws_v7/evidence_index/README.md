@@ -484,3 +484,12 @@ V387发现窗口归一化反例：追加8个blank-dominant数值行，AB原质�
 python3 -B research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
 python3 -B -OO research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
 ```
+
+### 不确定音素过渡的精确 CTC 路径边缘
+
+`ctc_transition.py` 计算每个有序非空白状态的首次进入时间概率，支持普通 CTC 和固定起止、限制连续空白长度的 CTC。重复音素保留独立位置并强制经过空白。完整发音候选合同以相等先验求和，不可达路径保留零质量；未知训练标签不可静默删除。还提供双向上下文过渡特征、配对充分统计量和训练集内 ridge 排序。它们是文本条件的弱声学证据，**不是声学边界真值**。左右帧窗口含一帧前看，当前仅为离线研究，不宣称端侧因果性能或部署资源。使用透传的固定共同端点，报告相同参数量中心控制、固定时间移位控制和所有分母。
+
+```sh
+python3 -B research/english_kws_v7/evidence_index/test_ctc_transition.py
+python3 -B -OO research/english_kws_v7/evidence_index/test_ctc_transition.py
+```

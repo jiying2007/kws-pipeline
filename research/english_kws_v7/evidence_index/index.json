@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    448
+    455
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -5604,6 +5604,159 @@
         "固定报告或复现材料SHA 5d18d4d90f3290cb5e5e281231822b9cbb5f817a01f3102fffa3138371367f89"
       ],
       "next_step": "改按上下文过渡与不确定区间的整段音素证据、跨独立渲染器多候选验证（不是单点边界）；不再单独堆同源时长或seed。"
+    },
+    {
+      "id": "V449",
+      "versions": [
+        449
+      ],
+      "title": "完整路径CTC过渡首次进入分布与有界空白精确复现",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "新增通用完整路径首次进入边缘：重复音素必须分隔空白，普通CTC及固定起止/最大连续gap CTC；完整多路径先验等权，不可达仍占零质量先验。逐条小枚举与GapEndpointBank相同span质量一致12位；配对充分统计量及dual ridge。9项数值单元测试 normal/-O/-OO通过。过渡事件非真实声学边界；含前看一tick，仅离线研究。",
+        "固定报告或复现材料SHA 63853940115ff15b6447cb69790c3056859e6b2965660e10cab472d067a3adf2, 9eac8d6c870efa7ba36ae23979fd07337f8762402eb838463a34d0670c1b1366, 30f0f5c742855921d6ce0e2a9128a9c37ede6ea1952e3582b6aaaa50772d836a, 59c3c0e5d76144f905e76488c7b3ee0717ed74db77d72801311ea78d06fa9532, d7d64e8eed7b770711864cea32c25a941fdb1675ba2fb2b39ead320336fbec91"
+      ],
+      "next_step": "在冻结普通文本合同和已确认弱原始缓存上拟合中心/上下文同参数头。"
+    },
+    {
+      "id": "V450",
+      "versions": [
+        450
+      ],
+      "title": "普通词弱过渡条件标签中心与双侧上下文两头实际拟合",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定312普通行，全可用，8935帧；期望过渡总质量2468.099，左/右可支持36/36标签；弱Whistle全路径条件分布。两头等维321x150=48150参数，训练同一加权事件，closed-form ridge。",
+        "center SHA b1a7e25e326651456f4c0b9751389a4ade80d6a18b5f31731da2c94e2868afea ridge 123.404957598。",
+        "context SHA 0c5a5eb7d7e1bc89f9858863c9a204f268a89ffcbed626874f38c762070a428f ridge 123.404957598。",
+        "固定报告或复现材料SHA 2fb88c3ff78760cbd28718118a32647ed1b7aa0322b0d302f6f07355112f9213"
+      ],
+      "next_step": "冻结权重，比较整词竞争同区间CTC+0.2过渡log支持及±2tick时间placebo。"
+    },
+    {
+      "id": "V451",
+      "versions": [
+        451
+      ],
+      "title": "过渡标签头真实冻结整词排序跨渲染器回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "冻结V398 mean 312训练、66词族留出、52 Magpie/54 OVOS双留出及256历史三路共740原缓存真实前向；另192 Kale普通、128 Flock自然、32 Kale目标验证、96 Flock全时表，共448原件真实前向。固定共同span，精确gap质量验证；未知类合同整体弃权。",
+        "cache historical eligible 256/256 完整组0；baseline 180 完整0；center 181 完整0；context 180 完整0；shift_minus 179 完整0；shift_plus 178 完整0；context_only 134 完整0。",
+        "cache lex eligible 64/66 完整组0；baseline 59 完整0；center 59 完整0；context 59 完整0；shift_minus 59 完整0；shift_plus 60 完整0；context_only 47 完整0。",
+        "cache magpie eligible 52/52 完整组0；baseline 35 完整0；center 35 完整0；context 35 完整0；shift_minus 35 完整0；shift_plus 35 完整0；context_only 18 完整0。",
+        "cache ovos eligible 53/54 完整组0；baseline 26 完整0；center 26 完整0；context 26 完整0；shift_minus 26 完整0；shift_plus 26 完整0；context_only 19 完整0。",
+        "cache train eligible 289/312 完整组0；baseline 285 完整0；center 285 完整0；context 285 完整0；shift_minus 285 完整0；shift_plus 285 完整0；context_only 236 完整0。",
+        "v420 ordinary eligible 192/192 完整组48；baseline 134 完整18；center 134 完整17；context 135 完整18；shift_minus 132 完整16；shift_plus 134 完整17；context_only 92 完整4。",
+        "v428 ordinary eligible 96/96 完整组24；baseline 70 完整12；center 70 完整12；context 70 完整12；shift_minus 70 完整12；shift_plus 69 完整11；context_only 41 完整1。",
+        "v428 target_intent eligible 32/32 完整组8；baseline 17 完整1；center 17 完整1；context 17 完整1；shift_minus 16 完整0；shift_plus 17 完整1；context_only 15 完整0。",
+        "v428 Mero eligible 16/16 完整组4；baseline 10 完整1；center 10 完整1；context 10 完整1；shift_minus 9 完整0；shift_plus 10 完整1；context_only 9 完整0。",
+        "v428 Vosen eligible 16/16 完整组4；baseline 7 完整0；center 7 完整0；context 7 完整0；shift_minus 7 完整0；shift_plus 7 完整0；context_only 6 完整0。",
+        "v423 target_intent eligible 32/32 完整组8；baseline 23 完整2；center 24 完整2；context 24 完整2；shift_minus 24 完整2；shift_plus 24 完整2；context_only 13 完整0。",
+        "v423 Mero eligible 16/16 完整组4；baseline 11 完整0；center 12 完整0；context 12 完整0；shift_minus 12 完整0；shift_plus 12 完整0；context_only 8 完整0。",
+        "v423 Vosen eligible 16/16 完整组4；baseline 12 完整2；center 12 完整2；context 12 完整2；shift_minus 12 完整2；shift_plus 12 完整2；context_only 5 完整0。",
+        "v443 ordinary eligible 64/64 完整组32；baseline 43 完整12；center 43 完整12；context 44 完整12；shift_minus 43 完整12；shift_plus 44 完整12；context_only 42 完整10。",
+        "v443 target_intent eligible 32/32 完整组8；baseline 12 完整0；center 12 完整0；context 12 完整0；shift_minus 12 完整0；shift_plus 11 完整0；context_only 13 完整0。",
+        "v443 Mero eligible 16/16 完整组4；baseline 8 完整0；center 8 完整0；context 8 完整0；shift_minus 8 完整0；shift_plus 7 完整0；context_only 6 完整0。",
+        "v443 Vosen eligible 16/16 完整组4；baseline 4 完整0；center 4 完整0；context 4 完整0；shift_minus 4 完整0；shift_plus 4 完整0；context_only 7 完整0。",
+        "直接概率读回无稳定净收益，Kale ordinary 134→135/192，Flock普通70/96不变，目标共完整无晋升。",
+        "固定报告或复现材料SHA acf4d5e7f2f8a1cb5c4f372fd15f436742f0b06f2fdaae2d4cfd3019a5882676, d45961bc392ec61e41fbe8f3f35f8a10e2d9a2eaf8611510fd7109dfe0e957c5, f4d7484aeb9b785714908ddfff8bedf79e888b2bfb7a2ef2b6592f523936e9a3, 219dcb374b299dde4cb452470061065a569ce23ae71007770c60e0b916c0f7cd, d6f5bf14f4bd74ac9ca179c8e8d4a515d7e0bc023100ee252065166e4af4a740"
+      ],
+      "next_step": "区分过渡局部标签识别和整段排序目标。"
+    },
+    {
+      "id": "V452",
+      "versions": [
+        452
+      ],
+      "title": "过渡局部次序条件证据与整词效果解耦",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "冻结弱条件CTC事件，仅普通训练/词族留出/源留出/双留出；两头相同事件质量，比较左右标签与次序相反；非独立音素时间真值。",
+        "train 元素312、不支持期望边0.000：center 双标签18.11%，顺序87.85%；context 双标签26.40%，顺序90.35%；shift_minus 双标签7.99%，顺序46.12%；shift_plus 双标签9.39%，顺序47.39%。",
+        "lex 元素66、不支持期望边3.000：center 双标签18.69%，顺序80.03%；context 双标签28.47%，顺序84.66%；shift_minus 双标签6.74%，顺序46.44%；shift_plus 双标签9.82%，顺序51.99%。",
+        "source_same 元素100、不支持期望边0.000：center 双标签13.70%，顺序72.15%；context 双标签20.59%，顺序82.82%；shift_minus 双标签20.11%，顺序64.39%；shift_plus 双标签4.61%，顺序44.35%。",
+        "magpie 元素52、不支持期望边0.000：center 双标签13.44%，顺序71.43%；context 双标签17.62%，顺序77.88%；shift_minus 双标签16.36%，顺序53.19%；shift_plus 双标签2.85%，顺序45.83%。",
+        "ovos 元素54、不支持期望边0.000：center 双标签9.45%，顺序61.63%；context 双标签7.81%，顺序68.83%；shift_minus 双标签4.21%，顺序62.44%；shift_plus 双标签2.23%，顺序44.38%。",
+        "context的顺序在留词族80.0→84.7%、Magpie71.4→77.9%、OVOS61.6→68.8%，但OVOS双标签下降，整段概率打分基本不变。",
+        "固定报告或复现材料SHA 33648cda21b9a30477917f21cfd562158b58eb1351b51fd6f532bf269f2e3142"
+      ],
+      "next_step": "直接拟合序列候选相对差异而非局部标签。"
+    },
+    {
+      "id": "V453",
+      "versions": [
+        453
+      ],
+      "title": "已饱和CTC残差式过渡排序实际两头拟合",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "同289可支持普通训练行578 own–hard/far约束，基准CTC已接近饱和，仅4个非零所需残差；固定0.15残差目标，ridge按训练Gram对角中位数0.1倍。",
+        "center SHA 3a56719693057d975e10ebb2818ff4fbff85ca1ad2ecfabd5d1901ce4c34feab, RMSE 0.05764。",
+        "context SHA de579cd9c97b260f357a295e2a4dcc07e7a88d7be631133b364e45b6ba25e677, RMSE 0.05448。",
+        "historical 256 {'base': 180, 'center': 179, 'context': 181}",
+        "lex 64 {'base': 59, 'center': 59, 'context': 59}",
+        "magpie 52 {'base': 35, 'center': 35, 'context': 35}",
+        "ovos 53 {'base': 26, 'center': 25, 'context': 26}",
+        "train 289 {'base': 285, 'center': 285, 'context': 285}",
+        "双留出无收益，残差训练饱和只4有效约束。",
+        "固定报告或复现材料SHA c081b3117a47e103bde31cd51d84ed3d61416fc68468f72e2e001216dc5c5d70"
+      ],
+      "next_step": "改为所有普通对直接单位排序目标，避免只优化饱和基准误差。"
+    },
+    {
+      "id": "V454",
+      "versions": [
+        454
+      ],
+      "title": "直接普通词整段过渡排序真实双头拟合",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "同289行578约束全部单位目标，中心与上下文同48150参数、固定ridge；独立打分与固定0.2加权CTC，不调门槛。",
+        "center SHA a84b2682bc3bf520e8d3679f9d07573b904df0f63ac71137cd2572c611be067f, RMSE 0.38353。",
+        "context SHA 0beb80d8090b438f9d424f5112e43729a7a4ce7e8806580ea8e6df53970c7a43, RMSE 0.32124。",
+        "historical 256 {'base': 180, 'center': 184, 'context': 185, 'center_only': 169, 'context_only': 180}",
+        "lex 64 {'base': 59, 'center': 60, 'context': 60, 'center_only': 55, 'context_only': 62}",
+        "magpie 52 {'base': 35, 'center': 39, 'context': 39, 'center_only': 38, 'context_only': 42}",
+        "ovos 53 {'base': 26, 'center': 29, 'context': 30, 'center_only': 35, 'context_only': 39}",
+        "train 289 {'base': 285, 'center': 285, 'context': 285, 'center_only': 286, 'context_only': 288}",
+        "双留出Magpie35→39/52、OVOS26→30/53；独立context-only42/52、39/53，值得用其他渲染器反证但不是目标准入。",
+        "固定报告或复现材料SHA 9510ecabdf0af20a14cd45dc0574512fa02c10b20fe6ae8bc32573db393dbb0d"
+      ],
+      "next_step": "冻结权重进行新计算的448原件真实四路/两路跨渲染器推理及移位控制。"
+    },
+    {
+      "id": "V455",
+      "versions": [
+        455
+      ],
+      "title": "直接过渡排序跨渲染器整段四路严格验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "共448既有真实合成原件新执行冻结base及直接排序；4组来源/条件，真实前向并核验同span gap质量；保持center、context、±2tick及纯排序完整分母。",
+        "v420 ordinary eligible 192/192 完整组48：base 134 完整18 首项42；center 140 完整21 首项43；context 140 完整20 首项43；shift_minus 134 完整18 首项42；shift_plus 134 完整19 首项39；center_only 90 完整5 首项35；context_only 118 完整11 首项38；shift_minus_only 55 完整0 首项14；shift_plus_only 52 完整0 首项10。",
+        "v428 ordinary eligible 96/96 完整组24：base 70 完整12 首项19；center 71 完整12 首项20；context 69 完整11 首项19；shift_minus 63 完整7 首项17；shift_plus 63 完整7 首项18；center_only 52 完整5 首项15；context_only 57 完整6 首项16；shift_minus_only 32 完整0 首项8；shift_plus_only 25 完整0 首项4。",
+        "v428 target_intent eligible 32/32 完整组8：base 17 完整1 首项5；center 17 完整0 首项6；context 17 完整0 首项6；shift_minus 17 完整1 首项5；shift_plus 18 完整0 首项7；center_only 13 完整0 首项4；context_only 17 完整1 首项6；shift_minus_only 5 完整0 首项0；shift_plus_only 11 完整0 首项8。",
+        "v428 Mero eligible 16/16 完整组4：base 10 完整1 首项1；center 10 完整0 首项2；context 10 完整0 首项2；shift_minus 10 完整1 首项1；shift_plus 11 完整0 首项3；center_only 5 完整0 首项2；context_only 6 完整0 首项4；shift_minus_only 2 完整0 首项0；shift_plus_only 4 完整0 首项4。",
+        "v428 Vosen eligible 16/16 完整组4：base 7 完整0 首项4；center 7 完整0 首项4；context 7 完整0 首项4；shift_minus 7 完整0 首项4；shift_plus 7 完整0 首项4；center_only 8 完整0 首项2；context_only 11 完整1 首项2；shift_minus_only 3 完整0 首项0；shift_plus_only 7 完整0 首项4。",
+        "v423 target_intent eligible 32/32 完整组8：base 23 完整2 首项5；center 25 完整3 首项6；context 25 完整3 首项6；shift_minus 24 完整2 首项5；shift_plus 25 完整3 首项6；center_only 13 完整0 首项6；context_only 13 完整0 首项4；shift_minus_only 10 完整0 首项3；shift_plus_only 9 完整0 首项5。",
+        "v423 Mero eligible 16/16 完整组4：base 11 完整0 首项1；center 13 完整1 首项2；context 13 完整1 首项2；shift_minus 12 完整0 首项1；shift_plus 13 完整1 首项2；center_only 6 完整0 首项3；context_only 6 完整0 首项4；shift_minus_only 6 完整0 首项3；shift_plus_only 5 完整0 首项4。",
+        "v423 Vosen eligible 16/16 完整组4：base 12 完整2 首项4；center 12 完整2 首项4；context 12 完整2 首项4；shift_minus 12 完整2 首项4；shift_plus 12 完整2 首项4；center_only 7 完整0 首项3；context_only 7 完整0 首项0；shift_minus_only 4 完整0 首项0；shift_plus_only 4 完整0 首项1。",
+        "v443 ordinary eligible 64/64 完整组32：base 43 完整12 首项29；center 46 完整15 首项30；context 45 完整13 首项30；shift_minus 49 完整17 首项29；shift_plus 45 完整13 首项30；center_only 47 完整16 首项23；context_only 44 完整13 首项28；shift_minus_only 40 完整8 首项8；shift_plus_only 44 完整12 首项28。",
+        "v443 target_intent eligible 32/32 完整组8：base 12 完整0 首项4；center 12 完整0 首项5；context 12 完整0 首项5；shift_minus 12 完整0 首项4；shift_plus 13 完整0 首项6；center_only 11 完整0 首项5；context_only 15 完整0 首项6；shift_minus_only 10 完整0 首项0；shift_plus_only 11 完整0 首项8。",
+        "v443 Mero eligible 16/16 完整组4：base 8 完整0 首项0；center 8 完整0 首项1；context 8 完整0 首项1；shift_minus 7 完整0 首项0；shift_plus 9 完整0 首项2；center_only 5 完整0 首项2；context_only 6 完整0 首项4；shift_minus_only 2 完整0 首项0；shift_plus_only 6 完整0 首项4。",
+        "v443 Vosen eligible 16/16 完整组4：base 4 完整0 首项4；center 4 完整0 首项4；context 4 完整0 首项4；shift_minus 5 完整0 首项4；shift_plus 4 完整0 首项4；center_only 6 完整0 首项3；context_only 9 完整0 首项2；shift_minus_only 8 完整0 首项0；shift_plus_only 5 完整0 首项4。",
+        "Kale普通134→140/192，但同参数中心同为140且完整组21高于context20；Flock自然普通70→69/96，目标Mero完整1→0/4；全时表普通43→45/64而-2tick49/64，目标完整始终0。Kale Mero目标由1→2/4完整0→1/4，但中心和+2tick完全相同，不能因果归于过渡上下文。拒绝双目标晋升，保留可复用直接排序算法和所有负面证据。",
+        "固定报告或复现材料SHA 75fe4f23a9bf5c040314282c0ba589f434ef1097ec9f0fcd62425dff80c21ead, 9e1319230b9ea9802714659f33850545f07592769fdd1993daaabac996613e2f, e094761ae9495ebc54ca69f171236db3f01c774ccbb703f9769e44e05a2dd20f, 2ffab3007b53fb59bee7830a7e59fa997ac4f438bc4f85a89885177ffcfa39ec"
+      ],
+      "next_step": "后续仅以跨独立渲染器真实完整序列一致性为必要条件，优先探索改进生成音素身份与去源依赖的序列监督，而非继续重排已饱和候选。"
     }
   ]
 }
