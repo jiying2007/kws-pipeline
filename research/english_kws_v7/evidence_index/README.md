@@ -723,3 +723,11 @@ A两臂四角色实际训练48步各；held相对23→21/22，严格0；B双源�
 上一轮A最佳普通代理独立held相对11→9/12，B12/24不变、尾部1/12；四组新普通代理匹配48步（192更新3072音频呈现），A配对11/12恢复、B13/24且尾部3/12（Kale独有改善，Piper/Flock仍0/4）；全部严格0。144实际连续PCM流，每流四词、不重置编码器；固定rise A上一35正/21负→新36/28，B上一41/27→新47/43。旧目标诊断 A近0→2/12、B近5→9/12，目标正不变，否决新候选。C11两配对权重64诊断流22941窗口，事件及CTC argmax零差（host非SSC305）。定位词尾真实泛化瓶颈，原冻结研究基线与失败候选均留存，不降低任何产品门槛。
 
 参考：[Perceptual learning of co-articulation in speech](https://pmc.ncbi.nlm.nih.gov/articles/PMC2754852/)、[Acoustic cues in word segmentation](https://www.isca-archive.org/interspeech_2004/shatzman04_interspeech.pdf)。独立研究，不复现真人实验。
+
+### V840–V860：词尾上下文与高频局部证据头
+
+360新真实普通词最小尾音插入合成（280 R/M/V/B/S/Z＋80 N专项），18新词族、终止/后接元音对照、两开发源及第三Flock完全held，720实际双观察器前向。匹配同声线词族held普通42单位仅后接元音通过12、仅终止1、双23；N另12单位仅后接元音2、仅终止0、双10。56双相对且弱条件中心合格开发组用于七音素各三臂（10ms/40ms/偏移10ms），21独立实际head、2520更新80640袋呈现；非独立音频数量。108 held普通组10ms自主严格正负40/108、真57负22，40ms34/108、真68负36，偏移31/108、真50负26；N自主仅5/24、0/24、1/24。局部声学证据不能代替完整候选。
+
+216实际连续PCM流、每流4单词、固定generic查询/零阈值及120ms匹配延迟。A原完整查询候选正0/96；B旧研究同延迟158/336正152负→10ms门103正49负，召回损失，旧Vosen N门正4/4→0/4，不晋升。C11局部特征/点积分数/已知延迟门控实际216 held clips每臂，总79534帧、3888门判定零差；5136B状态、3844B每head权重，非端到端C11 Mel及SSC305。185测试三解释模式全部通过。下一阶段必须提升完整候选召回并联合局部尾音，不再硬门裁剪。
+
+参考：[Word boundary detection using landmarks](https://dspace.mit.edu/entities/publication/f0a5a9c4-b0f7-449f-86d4-c1875c5e3f99)、[Speech perception and lexical structure](https://pmc.ncbi.nlm.nih.gov/articles/PMC3514871/)，独立普通合成研究。

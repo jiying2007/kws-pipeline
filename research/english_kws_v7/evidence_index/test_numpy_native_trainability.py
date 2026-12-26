@@ -487,4 +487,8 @@ from test_localized_wave_swap import TestLocalizedWaveSwap
 
 from test_known_interval_insert import TestKnownIntervalInsert
 
+from test_coda_evidence import TestCodaEvidence
+
+from test_coda_evidence_c11 import TestCodaEvidenceC11
+
 if __name__=='__main__':unittest.main()
