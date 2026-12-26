@@ -546,6 +546,8 @@ from test_ctc_position_alignment import CtcPositionAlignmentTest
 
 from test_onset_acoustic_probe import OnsetAcousticProbeTest
 
+from test_recovered_observer_contract import ObserverTests as RecoveredObserverContractTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

@@ -840,3 +840,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V1016–V1029：逐音位块真实干预与原生观察器标签合同突破
 `phoneme_block_competition.py` 对多token音位按完整块删除/替换、准确CTC全路径质量，不用ASR拼写判断，也不是校准声学真值。V1012冻结16原音的312位置诊断：A /h/和EH弱，B schwa 0/8。实际72个原生速度/应力/独立词/删除替换、16个Flock局部时长与等总长sham，持续时间方案均未突破。新四根普通鼻尾弱音48原音三观察器和另16词典明确标注schwa控制：Whistle前者0/16、后者8/8；上游固定tokenizer静态标签确实存在系统性省略，不能把观察器原生标签约定当成原音缺音。HuBERT强弱AH同标签，独立Allophant与普通物理探针补弱存在但6目标真实删音对照仅2/6具双绝对支持。原目标门禁未放宽，未训练目标。参考[CTC音位GOP](https://www.isca-archive.org/interspeech_2024/cao24b_interspeech.html)、[Whistle官方模型](https://huggingface.co/THU-SPMI/whistle-small)、[INT8导出说明](https://huggingface.co/khoben/whistle-small-int8)，保留所有未通过和跳过实验。下一代保留全词完整目标要求，按已验证原生标签合同分工独立观察器，再用真正目标缺失对照证明每个必要音位。
+
+### V1030–V1045：恢复断点与观察器资格合同（研究未晋升）
+恢复检查点记录本轮生成/构造212音频项、828观察器前向、6普通物理探针拟合；当前恢复环境未能重新读回原始WAV、逐项后验和完整运行报告，故这些汇总为待复核的执行记录，不作声学验收或归档成功声明。记录中A最多11/12必要音位合同（关键元音身份0/4），B最多12/15（弱元音存在1/4，分隔符对照3/4，身份0/4），均未准入。新增[Gruut观察器](https://huggingface.co/bookbot/wav2vec2-ljspeech-gruut)的普通对照资格未建立，不能凭模型数量放宽门禁。当前可重新运行的恢复实现为 `observer_claim_contract.py`、`ctc_nonphone_marginal.py`、`test_recovered_observer_contract.py`：独立谱系、实际正/反边际、路径冲突、原始完整门禁保持及CTC非音素精确边缘化（保留未知词元）；4项测试在normal/-O/-OO各通过。它们是恢复后重新实现的代码，不声称等同丢失的原代码。复现：在本目录运行 `python -m unittest -v test_recovered_observer_contract`。不调整目标训练资格，不声称产品/设备验收。待恢复原始证据后补录报告和校验摘要，重点解决A元音身份、B弱元音存在及身份，不再盲目增加观察器。
