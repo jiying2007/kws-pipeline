@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    946
+    953
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11265,6 +11265,62 @@
         "固定报告及复现材料SHA a7046bed1922d42f49baf65ea111f808199082ee3fd2a2452426c88c5f1ddef2, 4d837e8e5b1baa5023bef7f13500bce98744b9f0bd648682b2c40611925fe3f4, 750438d20f655aefbde78acab3d66dc0e23690222df3924f8561b48d5bd447ac, 08d4b49cfe132507e502454953ae24b1217265ddd0809962c60acb7ec8b77e74, 911a0a17f6a2f70f08e799566b264ae6e704d301af69ffaa3a86b91fd47958a8"
       ],
       "next_step": "统一生成前合约与原生ID分离；重新冻结真实普通源资格而非直接扩大训练；独立第三观察器与新的强元音/弱元音对照仍需执行。"
+    },
+    {
+      "id": "V947-V949",
+      "versions": [
+        947,
+        948,
+        949
+      ],
+      "title": "位置级音素合约与官方词表量化列复核",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "父 2e86debc57c3710953b851801a29ead543bf989b。冻结既有FP32及INT8同输入3281 tick类别级验证，原始132条未新增推理；ID11两个版本均0最大胜出tick，无法证明该列的强阳性覆盖。ID24 96/97最大胜出，93共有；11/24竞争符号100/100联合胜出tick相同。两个官方词表罕见memo字面量静态核实，未反序列化。",
+        "{'11': {'symbol': 'ʌ', 'fp32_wins': 0, 'int8_wins': 0, 'matched_wins': 0, 'official_win_confusions': {}, 'quantized_win_confusions': {}, 'mean_abs_logp_delta': 0.3981907525442551, 'win_mean_abs_logp_delta': None, 'margin_vs_other_vowel_sign_agreement': None}, '24': {'symbol': 'ə', 'fp32_wins': 96, 'int8_wins': 97, 'matched_wins': 93, 'official_win_confusions': {'24': 93, '0': 1, '45': 1, '19': 1}, 'quantized_win_confusions': {'24': 93, '0': 3, '6': 1}, 'mean_abs_logp_delta': 0.3592620400109931, 'win_mean_abs_logp_delta': 0.14059631159776428, 'margin_vs_other_vowel_sign_agreement': None}, '11_vs_24': {'union_winning_ticks': 100, 'relative_sign_all': 3268, 'relative_sign_union': 100, 'relative_sign_union_total': 100}, '16': {'symbol': 'ɪ', 'fp32_wins': 44, 'int8_wins': 42, 'matched_wins': 42, 'official_win_confusions': {'16': 42, '56': 1, '0': 1}, 'quantized_win_confusions': {'16': 42}, 'mean_abs_logp_delta': 0.3386507185936774, 'win_mean_abs_logp_delta': 0.036365305838181074, 'margin_vs_other_vowel_sign_agreement': None}, '25': {'symbol': 'n', 'fp32_wins': 64, 'int8_wins': 65, 'matched_wins': 64, 'official_win_confusions': {'25': 64}, 'quantized_win_confusions': {'25': 64, '0': 1}, 'mean_abs_logp_delta': 0.3246176858409488, 'win_mean_abs_logp_delta': 0.016688261594493724, 'margin_vs_other_vowel_sign_agreement': None}, '56': {'symbol': 'ɛ', 'fp32_wins': 25, 'int8_wins': 29, 'matched_wins': 25, 'official_win_confusions': {'56': 25}, 'quantized_win_confusions': {'56': 25, '0': 2, '29': 1, '16': 1}, 'mean_abs_logp_delta': 0.35660996297928804, 'win_mean_abs_logp_delta': 0.07758372703251272, 'margin_vs_other_vowel_sign_agreement': None}}",
+        "V946观察器修正按上下文拆：Whistle后接元音7/12→12/12、停顿前4/12→2/12，三条绝对正边际全部出自Kokoro后接元音。实现逐word/syllable/phone ordinal、显式IPA/重读、原生渲染与观察器span、词表revision、摘要、实际WAV头和哈希校验。14条已生成V946重新按位置构建，28条参考路径和WAV回执验证通过；14条旧重读ə合约拒绝，回溯审计，不冒充预登记。",
+        "固定报告及复现材料SHA 24e2ab0d2ccd73ab4c2b3b9d664fcc39c78bda84bb74e44560e1e745da2f38ec, 812a57c8794d8d7a97f5bf07a97ed40328d8a90aa88273c89222236ae9d4538b, 4910a3aa74ce7a3a7d7c3b0adcbac828af90ddcbd62ddd70e2271a7de15c171b, 1f3db90805c398adca5ce2bb8167658556ee1f52ef89c181e9af008a19c711ca, c6ef8e78279d2661f1c9d4c455b0b155b5e19e49712f2b7992a72725bc244dae, 7fbe20587b2f053c1c785cd49d879850eba7fdcfcaa75f87a99fc98f62852ddd, 205505a870afe8a60e9a6a6f426c55763684301b393c9bedb3acb773e63c11d4, 056e8d118e91ed91861c848174310de16782e3910cca9dc64835b69b9794781f"
+      ],
+      "next_step": "相同预算用修正14条替换开发集，冻结其余28条；同时预登记全新普通对照验证位置合约。"
+    },
+    {
+      "id": "V950",
+      "versions": [
+        950
+      ],
+      "title": "14条修正普通开发源的等预算实际模型训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "4真实模型臂共256更新、512训练流呈现；重用精确V934初始化、旧模型基线、随机种子、开发词族、两种布局、固定评价PCM。替换14条，保留28条；每臂64步。448实际评价流，现有V912及V929不进训练。A严格辅助出现62→106，B38→38；A纠正+严格辅助现有评价384出现57→71，错误68→57，无关65→52，独立Flock11→14及错误20→19，无关24→21。B无通用优势，原来11/64→8/64新词族降。",
+        "{'lane': 'A', 'arm': 'weak', 'held': {'all': [63, 76, 60, 59, 49, 58], 'flock': [12, 12, 18, 19, 19, 27], 'piper': [31, 39, 17, 14, 7, 8], 'kale': [20, 25, 25, 26, 23, 23]}, 'fresh': [7, 7], 'ctc_presentations': [0, 0], 'base_weights_sha': 'd5e134ce6958751c3f1fd20af9ab31d2ed8685724682c7c8d528863d32d8e098', 'candidate_weights_sha': '1f35b54c8d7ee78932188b9cabdf626b61c901ed58885ad2b4a18a18b192e3a9'}",
+        "{'lane': 'A', 'arm': 'qualified_ctc', 'held': {'all': [57, 71, 68, 57, 65, 52], 'flock': [11, 14, 20, 19, 24, 21], 'piper': [27, 32, 16, 13, 14, 10], 'kale': [19, 25, 32, 25, 27, 21]}, 'fresh': [8, 12], 'ctc_presentations': [62, 106], 'base_weights_sha': '21fd33d7483243430b6b4bba441c900b0c23676cd6a46f8bc82ea9008c5e516d', 'candidate_weights_sha': '5aca87bb9f7cecd5fe3e37f1869e75ba744883242957324aaea720866ea45039'}",
+        "{'lane': 'B', 'arm': 'weak', 'held': {'all': [59, 57, 36, 36, 25, 19], 'flock': [20, 20, 15, 15, 16, 14], 'piper': [20, 21, 8, 8, 2, 2], 'kale': [19, 16, 13, 13, 7, 3]}, 'fresh': [11, 11], 'ctc_presentations': [0, 0], 'base_weights_sha': '04f294d0666608a196ca1d7edbbaf8090ff75d5c1ba8ce991378cb8ce186313c', 'candidate_weights_sha': '8977027c784e3a0f38223631314cd5c5f7b5581fad18df7bec22c3bce02b730b'}",
+        "{'lane': 'B', 'arm': 'qualified_ctc', 'held': {'all': [55, 57, 30, 37, 20, 17], 'flock': [20, 22, 13, 13, 15, 14], 'piper': [16, 19, 8, 8, 0, 0], 'kale': [19, 16, 9, 16, 5, 3]}, 'fresh': [11, 8], 'ctc_presentations': [38, 38], 'base_weights_sha': 'ea58dc3c593b605c90a5bfa68da0865a567ab19af86a465177f06bfb915a7dff', 'candidate_weights_sha': 'e2eb050fd2ae2d564649aa176b5d309aac0155e4c458c23dc9fa6ab4f993b405'}",
+        "固定报告及复现材料SHA dd67afe3f1bd90f72c6056fa7675abe880107ef8334c4126bd7f2159cdb57703, bacfeb49a987d3728eb28488df4181e191f7fe1dd3a3ea5b5f7ef473d4c53a1a, ec3c507bb520710ae93fb6739897b4b78f3c7fb0e5b095e49eab933e6d20ee28, 69d1a550d0a9bf77aa1304f391edbb3342a6b9924ea0422fc50569b322ff6231"
+      ],
+      "next_step": "拒绝端侧晋升，真正新普通词族上评估同一旧/新模型及强元音合约。"
+    },
+    {
+      "id": "V951-V953",
+      "versions": [
+        951,
+        952,
+        953
+      ],
+      "title": "前置合约新词族真实渲染与独立连续流反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "32独特新普通WAV，两渲染根两既有声线，四个STRUT/TRAP词族独立，预登记位置级约束、单点音素、同重读、样式/种子。实际64双观察器推理。Piper双相对8/8、Kokoro6/8，双严格6/16、4/16；强元音Whistle ID11全序列中仅3/16有最大胜出tick，HuBERT14/16；独立真实FP32新控制仍未运行。",
+        "{'piper': {'whistle': {'relative': 8, 'strict': 8, 'vowel_win_rows': [2, 7], 'vowel_win_ticks': [2, 7]}, 'hubert': {'relative': 8, 'strict': 12, 'vowel_win_rows': [8, 7], 'vowel_win_ticks': [9, 8]}, 'dual_relative': 8, 'dual_strict': 6}, 'kokoro': {'whistle': {'relative': 6, 'strict': 6, 'vowel_win_rows': [1, 5], 'vowel_win_ticks': [1, 5]}, 'hubert': {'relative': 8, 'strict': 11, 'vowel_win_rows': [6, 8], 'vowel_win_ticks': [7, 8]}, 'dual_relative': 6, 'dual_strict': 4}}",
+        "实际原始时长 24.576746 秒，越幅 0。8旧/新模型实际256次连续流评价，每个32流128出现；此前未训练新词族。A弱模型9→7，严格臂1→1；两B均0，仍无新词族通用能力。",
+        "{'A': {'old_weak': {'hit': 9, 'wrong_role': 7, 'unrelated': 9, 'ctc_strict': 0, 'rank_unrelated': 77}, 'new_weak': {'hit': 7, 'wrong_role': 8, 'unrelated': 2, 'ctc_strict': 0, 'rank_unrelated': 76}, 'old_qualified_ctc': {'hit': 1, 'wrong_role': 1, 'unrelated': 0, 'ctc_strict': 0, 'rank_unrelated': 85}, 'new_qualified_ctc': {'hit': 1, 'wrong_role': 6, 'unrelated': 0, 'ctc_strict': 2, 'rank_unrelated': 76}}, 'B': {'old_weak': {'hit': 0, 'wrong_role': 2, 'unrelated': 3, 'ctc_strict': 0, 'rank_unrelated': 71}, 'new_weak': {'hit': 0, 'wrong_role': 2, 'unrelated': 3, 'ctc_strict': 0, 'rank_unrelated': 69}, 'old_qualified_ctc': {'hit': 0, 'wrong_role': 2, 'unrelated': 2, 'ctc_strict': 2, 'rank_unrelated': 75}, 'new_qualified_ctc': {'hit': 0, 'wrong_role': 2, 'unrelated': 3, 'ctc_strict': 0, 'rank_unrelated': 70}}}",
+        "241锁定自动测试 normal/-O/-OO；无目标训练，严格门不降低，所有候选拒绝。",
+        "固定报告及复现材料SHA b064cde1f705705e616aeeecc9d63440e11146da45491cfe6d583794d9a57a87, a75215bed45004132512e1ea6f25dd6ff0004f25f0f368c83d82944b4c5bd98d, 779bd5ec66f3638aac7a6aa0f0d979e725742871b602689088ffc6e8a180bcf3, dff4fddfeebfa5d45b9b601f16d9a9a6eb74063c426a7076178b00ac663d2041, 6aefbad65ba1f8c72183673fe2131cac604ec4731ad071e915a6328e028c8e8b, c907f256f3fdf103f88c7c5cbd1115ae49a8bb1e2be79d1a113bae98830b749d, 8a7b089bc46046da87417f6aebc4c5cc514efdafa5600626b2d1ef2d36d8b980"
+      ],
+      "next_step": "修正输入合约必须保留，但不足以实现通用发音区分；新阶段应以类级可靠强阳性独立观察器与直接局部查询能力为门槛，停止相同小模型盲目加量。"
     }
   ]
 }

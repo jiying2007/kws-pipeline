@@ -526,4 +526,6 @@ from test_weak_vowel_diagnostic import WeakVowelDiagnosticTest
 
 from test_phonetic_label_diagnostic import PhoneticLabelDiagnosticTest
 
+from test_positional_phone_contract import PositionalPhoneContractTests
+
 if __name__=='__main__':unittest.main()
