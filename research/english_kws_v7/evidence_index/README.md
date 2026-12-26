@@ -831,3 +831,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V988–V995：冻结三源刷新、完整区间约束、声音注册及真实决策时钟
 144新渲染行（142唯一PCM，两个确定性跨lane删除重复保留），432三观察器前向。新增 `segment_boundary_supervision.py`，正例分子开始边界约束与正例绝对分数logmeanexp损失，六实际模型384步，重新确认正例可见性不等于事件准确率。直接声音注册三类模板 `enrollment_template_dtw.py` 使用跨渲染根同词形注册，5760实际DTW，固定旧开发阈值，独立新根有相对能力但仍存在绝对遗漏/角色误触。离线教师不部署。[声音注册声学词嵌入](https://arxiv.org/abs/1706.03818) 和 [PCL](https://arxiv.org/abs/2412.20805) 提供路线参考。[连续语音音频对比](https://arxiv.org/abs/2401.06485) 强调共发音和滑窗混淆。 `bounded_segment_decision.py` 用实际80/160ms因果决定时间而不是回填声学时刻；480流模型前向、1440解码重放，延迟可改善部分提前抢占但不能补救独立声源拒绝，所有新增候选拒绝，保留代码、失败权重、完整分母和复现材料。
+
+### V996–V1004：等预算声音注册、开放连续扫描、实际跨源度量及 C11 数值修复
+注册源库同预算回放及实际胜路径排除了仅增加库规模或重复步数解释。 `causal_interval_dtw.py` 按每个因果tick和所有有限年龄精确扫描，旧固定全负窗开发阈值使所有Melo银行正确事件0。 `aligned_audio_metric.py` 以准确DTW最小累计路径的分段梯度进行同词/近词/删首音/无关四类音频对比，冻结encoder、六组实际投影576步/1152呈现。 [声学词嵌入](https://arxiv.org/abs/1611.02550)、[W-CTC在线对齐](https://www.isca-archive.org/interspeech_2025/kim25d_interspeech.html)和[帧级对应学习](https://www.kamperh.com/papers/last%2Bengelbrecht%2Bkamper_spl2020.pdf)提供对照。72个新合成原始PCM、216观察器实际前向；固定独立普通词校准+新Melo预设全流复验均不满足召回，未晋升。 `causal_interval_dtw_c11.c/.h` 采用确定性原地年龄DP，实际FP32累计近并列导致路径长度突变，改FP64累计后2,916,480区间最大差5.96e-8、决策零变化；公开合成近并列回归。主机DP计时不是真机、未推广声学候选。保留研发与失败证据及可复现权重。

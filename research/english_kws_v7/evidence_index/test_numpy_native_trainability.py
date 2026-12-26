@@ -553,3 +553,9 @@ from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
 from test_enrollment_template_dtw import EnrollmentTemplateDtwTest
 
 from test_bounded_segment_decision import BoundedSegmentDecisionTest
+
+from test_causal_interval_dtw import CausalIntervalDtwTest
+
+from test_aligned_audio_metric import AlignedAudioMetricTest
+
+from test_causal_interval_dtw_c11 import CausalIntervalDtwC11Test

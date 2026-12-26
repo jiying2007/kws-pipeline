@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    995
+    1004
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11737,6 +11737,105 @@
         "固定报告及复现材料SHA c6f376cb3f562d4a0ebf2fd3134b849354d7d1e4d0f6ea1b65b6373ddc0333e2, 234d93822bcdf54d1dd98af0866fab2e302293a40dd4dc2ae99dc9af839b38c8, b1f2616e621e523018c27530aa555d2f1c782f3c7fece45b4031e4e681f3e6d4, 91c7bc5f1395b436c5f4ecdfca4f22c4313090ec3150e321d5f581da479f340b"
       ],
       "next_step": "不延长拖延来冒充声学改善，移向跨源声音注册/绝对存在证据的端侧轻量表征，再使用真正连续负样本。"
+    },
+    {
+      "id": "V996-V997",
+      "versions": [
+        996,
+        997
+      ],
+      "title": "同预算注册源库与绝对距离及真实路径反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "父291143b66cf4f7da5ad1b276099837bdffa09d42；V994准确距离矩阵复用，Melo48查询×4表征×5源库=960回放；Piper2、Kokoro2、两等量混合2、原混合4，旧开发阈值不变。混合开发预算不具备独立根，混合仅诊断。B学生Kokoro2正确10/16、删首音5/8；Piper2 10/16、7/8；混合2第一13/16、7/8，第二12/16、4/8，混合4 13/16、7/8；开发正确正例最远绝对距离cap后混合4降11/16、6/8。96条实际胜路径回读；B学生正确与删除接受的最大重复步中位均2，局部弱锚成本中位0.209/0.148，不能将过度warp或库数量独立解释为主因。",
+        "固定报告及复现材料SHA 901a0a00d63075c6f85d75584f542fe7b53915736d7f58e66cfc0a81413530f2, 6e398dcac42356114b4b61b5f252c3a3494c9fa11cb32b5ed93429a07461ee9e, 4fd50c525d4186cc0f8ae2470988810d8041fdb791406e7e0d1ee64d9f94d1bf, 88529ebc03cab9496968cfbe178f36cf58aebba9b0ff15f95ab0353b20ed0ee9, 45aee16230ccc4b4f3fb1ae33840390eed452f63882a1819d60d7a956a7a549a, 0c43bbe2e6821ee1dcc728f79c9c4b3fa1fd81e6e0d76d6d9461b4ecdee29316"
+      ],
+      "next_step": "在不使用测试音频人工起止点的全部连续窗中实测注册模板及开放拒绝。"
+    },
+    {
+      "id": "V998",
+      "versions": [
+        998
+      ],
+      "title": "准确因果全窗注册DTW与固定开放拒绝反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V987因果encoder全流输出，注册模板独立源同词形另行生成；逐tick所有有界年龄准确DTW，最小累计路径后按路径长度归一，角色与删除类竞争。开发32流192模板扫描，Melo持出32流384模板扫描。只以开发全部错误窗最高分固定cutoff，A0.284795 B0.254805。开发正例32/32每lane全部零正确事件；A原始相对正分29/32、B30/32但校准后0。新根每lane32正例/32删除，所有五库均0正确，B Kokoro2删首音10/32。没有把零事件当成功。",
+        "{'A|kokoro2': {'windows': 28196, 'negative_windows': 27748, 'negative_above': 1, 'hit': 0, 'omit_triggered': 0, 'events': 1, 'wrong': 1, 'oracle_pos_raw': 28, 'oracle_pos': 0}}",
+        "{'A|piper2': {'windows': 25416, 'negative_windows': 25055, 'negative_above': 0, 'hit': 0, 'omit_triggered': 0, 'events': 0, 'wrong': 0, 'oracle_pos_raw': 26, 'oracle_pos': 0}}",
+        "{'A|mixed2first': {'windows': 28928, 'negative_windows': 28505, 'negative_above': 0, 'hit': 0, 'omit_triggered': 0, 'events': 0, 'wrong': 0, 'oracle_pos_raw': 28, 'oracle_pos': 0}}",
+        "{'A|mixed2second': {'windows': 31178, 'negative_windows': 30753, 'negative_above': 1, 'hit': 0, 'omit_triggered': 0, 'events': 1, 'wrong': 0, 'oracle_pos_raw': 31, 'oracle_pos': 0}}",
+        "{'A|mixed4': {'windows': 32942, 'negative_windows': 32515, 'negative_above': 0, 'hit': 0, 'omit_triggered': 0, 'events': 0, 'wrong': 0, 'oracle_pos_raw': 28, 'oracle_pos': 0}}",
+        "{'B|kokoro2': {'windows': 25652, 'negative_windows': 25270, 'negative_above': 69, 'hit': 0, 'omit_triggered': 10, 'events': 24, 'wrong': 5, 'oracle_pos_raw': 29, 'oracle_pos': 0}}",
+        "{'B|piper2': {'windows': 26570, 'negative_windows': 26140, 'negative_above': 10, 'hit': 0, 'omit_triggered': 1, 'events': 2, 'wrong': 0, 'oracle_pos_raw': 28, 'oracle_pos': 0}}",
+        "{'B|mixed2first': {'windows': 26516, 'negative_windows': 26105, 'negative_above': 0, 'hit': 0, 'omit_triggered': 0, 'events': 0, 'wrong': 0, 'oracle_pos_raw': 30, 'oracle_pos': 0}}",
+        "{'B|mixed2second': {'windows': 27332, 'negative_windows': 26871, 'negative_above': 11, 'hit': 0, 'omit_triggered': 4, 'events': 9, 'wrong': 1, 'oracle_pos_raw': 30, 'oracle_pos': 0}}",
+        "{'B|mixed4': {'windows': 29312, 'negative_windows': 28900, 'negative_above': 1, 'hit': 0, 'omit_triggered': 0, 'events': 1, 'wrong': 1, 'oracle_pos_raw': 30, 'oracle_pos': 0}}",
+        "固定报告及复现材料SHA c5dd496054c7b34d524ad3cb594ff40daeba6daf34fdb26e54128d1ddd7598d9, d5fa88e013db9d2c9a4a5070c6e3c7fc6568abc7b1841ce974f291b4e729fd59, 73f8dd44193727b4c3f123a895ce06f094539de10c294fec3559f7ec945fedff, 5f7183c870ca54a1ab946398936302d8d7476482d6d738550ee33c339e09dcc0, ab16721b60fe7726ac7baa95bfee0fa9744a2631908329fda184d62e3dd3ec03, 00092196dbd0395a2b5ab9add28335849c9fcdecb7f4eac477c0e636d33ffb46"
+      ],
+      "next_step": "学习实际因果帧的跨源音频度量，同词与完整/删首音竞争，采用独立校准。"
+    },
+    {
+      "id": "V999",
+      "versions": [
+        999
+      ],
+      "title": "音频音频准确DTW路径可微度量实际训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "冻结V987因果encoder、两lane独立48x48单位初始化投影；仅V980双观察器合格开发组，每lane16连续流，隔离音频/连续名义准确段/初始最高删首音窗口三臂，同随机日程seed999每模型96步两音频/步，六实际模型576步1152呈现9216真实路径梯度。三角色及无关音频注册四类距离CE，两个独立源预设同预算；删首音真负例限制在该片段，不把真实完整语音误当无词。无目标合成标签用于训练。",
+        "{'lane': 'A', 'arm': 'isolated', 'weights_sha': 'ebc0130fdafc73d262f51f5e963b700e21c5eb0e0240e9310452540008cf7d28', 'parameters': 2304, 'steps': 96, 'presentations': 192, 'path_gradients': 1536, 'schedule_sha': 'cb83e0f9af0d8a60a4f10960f398945b8a6fedca3d607d32734bbb557eb98680', 'curve': [[1, 1.162904063187581], [24, 0.8047073665235965], [48, 0.4672238215820405], [72, 0.6069722824661907], [96, 0.35090607010201597]]}",
+        "{'lane': 'A', 'arm': 'continuous', 'weights_sha': '260149bc9649d5f2f79c17fe09f45e8fb41b7b9dc24dc8f7953540f64f0202c4', 'parameters': 2304, 'steps': 96, 'presentations': 192, 'path_gradients': 1536, 'schedule_sha': 'cb83e0f9af0d8a60a4f10960f398945b8a6fedca3d607d32734bbb557eb98680', 'curve': [[1, 1.1714829842395218], [24, 0.7833714248998009], [48, 0.49522281503363175], [72, 0.49155538675862565], [96, 0.45622111203810095]]}",
+        "{'lane': 'A', 'arm': 'hard', 'weights_sha': '3a8b96dea21382df72fd6df29552267f7c5fe00ab8d01e4c582fbc31a5e1f83b', 'parameters': 2304, 'steps': 96, 'presentations': 192, 'path_gradients': 1536, 'schedule_sha': 'cb83e0f9af0d8a60a4f10960f398945b8a6fedca3d607d32734bbb557eb98680', 'curve': [[1, 1.2436148131048543], [24, 0.9219750328771991], [48, 0.4065949597440257], [72, 0.5782416767036406], [96, 0.4757258366579863]]}",
+        "{'lane': 'B', 'arm': 'isolated', 'weights_sha': '2e59396c7995194dbbc5b5abada33f15eae750653d7a33549cb26f3961d95643', 'parameters': 2304, 'steps': 96, 'presentations': 192, 'path_gradients': 1536, 'schedule_sha': 'cb83e0f9af0d8a60a4f10960f398945b8a6fedca3d607d32734bbb557eb98680', 'curve': [[1, 1.0244066807374936], [24, 0.7620740402410957], [48, 0.6484306632092834], [72, 0.5172221295738368], [96, 0.48601612739258937]]}",
+        "{'lane': 'B', 'arm': 'continuous', 'weights_sha': '87eb6bfef63264e4ffbe067abb84d38ed8166cc2eaac992651714a73d49267a4', 'parameters': 2304, 'steps': 96, 'presentations': 192, 'path_gradients': 1536, 'schedule_sha': 'cb83e0f9af0d8a60a4f10960f398945b8a6fedca3d607d32734bbb557eb98680', 'curve': [[1, 1.0259889717055692], [24, 0.6304945801959209], [48, 0.5928213584748587], [72, 0.6047121869858956], [96, 0.5430085434211392]]}",
+        "{'lane': 'B', 'arm': 'hard', 'weights_sha': 'a0e94767d49b2117fd98d42d7407fe13988c71011e6d34923753c95c5631a293', 'parameters': 2304, 'steps': 96, 'presentations': 192, 'path_gradients': 1536, 'schedule_sha': 'cb83e0f9af0d8a60a4f10960f398945b8a6fedca3d607d32734bbb557eb98680', 'curve': [[1, 1.0501995772254316], [24, 0.8373626646173467], [48, 0.5163903831952842], [72, 0.5156957878329499], [96, 0.6020881610972321]]}",
+        "固定报告及复现材料SHA 2a30427239d0788f9d263fe060b8710dbc74f5c56af14683a65336564fa1b7b7, a3db0bee27f808a76e242118de7fb485f263918ae60aa96d06f2ebdd64764814, a2d239190fc2f60e1cace4ef2c0a948ce0a8efaa97a6bf761d1fb29cb45f07dc, 4c44b3a5cb1b1b42923809a88717f63dbd4feb55625237720333a919e8042456, 9edc05039954d217bf48a9e87de4e9093ae4aa23152b03e4e33895bb3ffbacff"
+      ],
+      "next_step": "独立V980非Melo旧held校准，旧V989 Melo及新Melo预设连续全窗保持固定分母。"
+    },
+    {
+      "id": "V1000-V1003",
+      "versions": [
+        1000,
+        1001,
+        1002,
+        1003
+      ],
+      "title": "新预设三观察器及独立冻结连续度量反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "新渲染4普通词形配对，三根各两预设，Melo新ID1/3非训练根；72条唯一PCM，73.746451秒，216三观察器真实前向，24/24双相对、21/24双存在且三存在21/24、49/72中性锚。无目标或近音目标训练，同词注册不等于零样本。V980非Melo旧held各arm同预算独立校准；V989旧暴露Melo和V1000新渲染Melo全量不用于拟合/阈值选择。身份单位矩阵和三训练臂共4×(192+384+192)=3072实际模板区间扫描。新Melo每lane16完整16删首音；旧Melo每lane32完整32删除。",
+        "{'arm': 'identity', 'thresholds': {'A': 0.3170346836782854, 'B': 0.2523650877800888}, 'old': {'A|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'A|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'A|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 0}, 'A|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 0}, 'A|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 0}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 11, 'wrong': 5, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 78}, 'B|piper2': {'hit': 0, 'omit_triggered': 1, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 10}, 'B|mixed2first': {'hit': 0, 'omit_triggered': 1, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 1}, 'B|mixed2second': {'hit': 0, 'omit_triggered': 4, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 12}, 'B|mixed4': {'hit': 0, 'omit_triggered': 1, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 2}}, 'fresh': {'A|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 2}, 'A|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'A|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 3}, 'A|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 1}, 'A|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}}}",
+        "{'arm': 'isolated', 'thresholds': {'A': 0.43737394128507123, 'B': 0.3623232669315114}, 'old': {'A|kokoro2': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 3, 'flow_rank': 0, 'negative_above': 18}, 'A|piper2': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 16}, 'A|mixed2first': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 3}, 'A|mixed2second': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 59}, 'A|mixed4': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 6}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 6, 'wrong': 3, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 40}, 'B|piper2': {'hit': 2, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 8}, 'B|mixed2first': {'hit': 0, 'omit_triggered': 7, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 41}, 'B|mixed2second': {'hit': 2, 'omit_triggered': 2, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 15}, 'B|mixed4': {'hit': 2, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 2}}, 'fresh': {'A|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 1}, 'A|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 1, 'flow_rank': 2, 'negative_above': 1}, 'A|mixed2first': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 1, 'flow_rank': 3, 'negative_above': 0}, 'A|mixed2second': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 1, 'flow_rank': 2, 'negative_above': 0}, 'A|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 3, 'negative_above': 0}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 5}, 'B|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 3}, 'B|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'B|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}}}",
+        "{'arm': 'continuous', 'thresholds': {'A': 0.4547800540827316, 'B': 0.4056552229921385}, 'old': {'A|kokoro2': {'hit': 3, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 1, 'flow_rank': 1, 'negative_above': 14}, 'A|piper2': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 6}, 'A|mixed2first': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 4}, 'A|mixed2second': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 18}, 'A|mixed4': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 4}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 4, 'wrong': 3, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 33}, 'B|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 1}, 'B|mixed2first': {'hit': 0, 'omit_triggered': 3, 'wrong': 2, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 27}, 'B|mixed2second': {'hit': 0, 'omit_triggered': 1, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 5}, 'B|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 1}}, 'fresh': {'A|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 1}, 'A|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 2}, 'A|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'A|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 2}, 'A|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 0}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 0}, 'B|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'B|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'B|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}}}",
+        "{'arm': 'hard', 'thresholds': {'A': 0.4166040950996362, 'B': 0.35122141735707474}, 'old': {'A|kokoro2': {'hit': 2, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 1, 'flow_rank': 1, 'negative_above': 19}, 'A|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 3, 'flow_rank': 2, 'negative_above': 57}, 'A|mixed2first': {'hit': 2, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 3, 'flow_rank': 0, 'negative_above': 38}, 'A|mixed2second': {'hit': 1, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 4, 'flow_rank': 4, 'negative_above': 28}, 'A|mixed4': {'hit': 3, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 1, 'flow_rank': 2, 'negative_above': 11}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 8, 'wrong': 7, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 91}, 'B|piper2': {'hit': 2, 'omit_triggered': 4, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 26}, 'B|mixed2first': {'hit': 2, 'omit_triggered': 6, 'wrong': 1, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 81}, 'B|mixed2second': {'hit': 2, 'omit_triggered': 3, 'wrong': 4, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 33}, 'B|mixed4': {'hit': 2, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 6}}, 'fresh': {'A|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'A|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 0}, 'A|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'A|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'A|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'B|kokoro2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'B|piper2': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 1, 'negative_above': 4}, 'B|mixed2first': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 0, 'negative_above': 0}, 'B|mixed2second': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}, 'B|mixed4': {'hit': 0, 'omit_triggered': 0, 'wrong': 0, 'oracle_pos': 0, 'flow_rank': 2, 'negative_above': 0}}}",
+        "新Melo仅隔离臂A混合2两组各1/16正确，B全臂全库0/16。连续硬负例在旧暴露A混合4仅3/32正确、B2/32，新全部0/16。无晋升。固定encoder后线性度量不能补救独立新源的绝对完整召回。",
+        "固定报告及复现材料SHA 88c20cf67a8021a05c4eabef249f9fe9e2540594822f95309cee2678995aaae3, 3911ba81699dcc27b3069fe725f19dbe40bc7ea4193db7bd8570710e04415b40, e70aba8f175b336cd97fb28200a1dd934298527aba1b06d5bfa9fdafc412115b, 27da1029e631f6f06c04abdacdb9239e32f4adf6c534fd28fee975135427a4d4, bde52aae9678ebe1ddd7d4dff53a7800a58d5a388a6a86a666ed38e520791dad, 6dca7ab6bd53def13d050daa0ad350ea5ac2ebe0f73ba8f0a125374b3ca9b966, a2fe4ad3a401274c31937f543ef4ba0df50038c49089afaa49f9c9b4c8141699, 32c1b1052146b9a36465c17a0e159c5b5d4b817b55b8c1dabbcaf88ca3b0eeaf, d7c31258f881aba12ef43a00e6fb9d2f177358dcff88d139097d89065870d8da, 22ffc8198eff65edd2a0c665c766df2d181ded6268db5202d1b1916fb26baf5b"
+      ],
+      "next_step": "不再盲目提升线性度量或扩大模板库；训练端需要真实连续全窗的相对与绝对判别，并直接更新有代表性的因果encoder，发音资格与开放拒绝独立。"
+    },
+    {
+      "id": "V1004",
+      "versions": [
+        1004
+      ],
+      "title": "C11增量区间DTW近并列数值缺陷修复",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "C11 caller-owned准确全窗DTW，按年龄降序原地更新、无需历史全部成本矩阵；旧FP32累计在2,916,480真实区间一处近并列路径长度改变，最大归一分差0.144115，另1角色变化，阈值0变化，不能称数值等价。改双精度累计、保留float输入输出；相同2,916,480真实区间复验，最大相对float输入参考5.9605e-8，原float64成本参考8.8059e-8，角色及门限0变化。增加合成5x5近并列回归（旧差0.0742857）。64真实PCM流，12模板DP计算主机ctypes计时4.69–8.21ms/秒音频，不含encoder/特征且非SSC305。单最大模板状态6340B，未部署。",
+        "{'arm': 'identity', 'lane': 'A', 'streams': 16, 'intervals': 740880, 'max_abs_f32': 2.9802322387695312e-08, 'max_abs_original_f64': 4.8549548825604916e-08, 'over_1e4': 0, 'role_changes': 0, 'threshold_changes': 0, 'dtw_ticks': 24432, 'host_seconds_ctypes': 0.4343836741754785, 'audio_seconds': 81.44, 'ms_per_audio_second': 5.333787747734265, 'max_state_one_template_bytes': 6340}",
+        "{'arm': 'identity', 'lane': 'B', 'streams': 16, 'intervals': 717360, 'max_abs_f32': 2.9802322387695312e-08, 'max_abs_original_f64': 4.627115623989653e-08, 'over_1e4': 0, 'role_changes': 0, 'threshold_changes': 0, 'dtw_ticks': 23760, 'host_seconds_ctypes': 0.37136832787655294, 'audio_seconds': 79.19999999999999, 'ms_per_audio_second': 4.688994038845366, 'max_state_one_template_bytes': 5990}",
+        "{'arm': 'hard', 'lane': 'A', 'streams': 16, 'intervals': 740880, 'max_abs_f32': 5.960464477539063e-08, 'max_abs_original_f64': 8.157735975622415e-08, 'over_1e4': 0, 'role_changes': 0, 'threshold_changes': 0, 'dtw_ticks': 24432, 'host_seconds_ctypes': 0.6684182250028243, 'audio_seconds': 81.44, 'ms_per_audio_second': 8.207492939622107, 'max_state_one_template_bytes': 6340}",
+        "{'arm': 'hard', 'lane': 'B', 'streams': 16, 'intervals': 717360, 'max_abs_f32': 5.960464477539063e-08, 'max_abs_original_f64': 8.805864992744716e-08, 'over_1e4': 0, 'role_changes': 0, 'threshold_changes': 0, 'dtw_ticks': 23760, 'host_seconds_ctypes': 0.5059030049596913, 'audio_seconds': 79.19999999999999, 'ms_per_audio_second': 6.387664204036508, 'max_state_one_template_bytes': 5990}",
+        "固定报告及复现材料SHA c571555850ee305f3f117cf0565ccf82e12ead5242a4537b66d2ea1392f4779b, 11a8111e66298e3c66508f64586cfd6307f3fdbaf8475c8e75741501925644ad, 1a39c84d2f07acccd200f37d6596f9a2118ad215175f41d8af046d496d1cb042, 221760d027adf6c4cfd6c7a3835b116ad397307b9667105c14e9d402b59e8f30, ae6da68ab1fc1f6db017cf446669c89d67426041e4b6bd97fae8f206e09a88fd, d50217eb48dc765a17cc06b900147037d5ea79c224ab2a6a0aedf59956f3d7c4, 341a5a27e5d3a73789666b5f9322cc6bf6207aea09a5da35fc4e11139f2a01ab, 8b12bd2d8437c96a730c9c374a6300512143d5b33181d7e481f60a1c7d3c0ffe, 96a0f6402bd83290aabbcd6fd04179ef66b779f5ce73ff1079af4eccd4ca618c"
+      ],
+      "next_step": "保留通过数值对照的通用组件；质量未达门限，不晋升当前注册模型。"
     }
   ]
 }
