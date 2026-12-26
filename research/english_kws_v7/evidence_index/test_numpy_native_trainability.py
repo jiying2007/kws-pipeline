@@ -1,6 +1,8 @@
 import itertools, unittest
 from query_distance import dtw_distance,rank_auc
 from endpoint_contract import EndpointBank,GapEndpointBank
+from joint_phone_ctc import anchored_loss_gradient,joint_foil_margin
+from phone_neighborhood import anchored_masses,edit_neighbors,alternatives_from_confusion,shared_focal_margin
 from numpy_stream_frontend import PCM40Stream,NativeNumpyStream
 from ordinary_verifier import fit_ridge_phone,phone_compatibility,fit_balanced_logistic,logistic_score,query_vector,fit_direct_linear,direct_score,query_position_features,fixed_position_score,position_margin_loss
 from discriminative_ctc import contrastive_ctc,contract_log_mass_per_tick,position_log_compatibility
@@ -301,6 +303,48 @@ class TestNative(unittest.TestCase):
                 q=x.copy();r=x.copy();q[idx]+=1e-5;r[idx]-=1e-5
                 z=(position_margin_loss(logsoftmax(q),(a,w),(b,v),tau)[0]-position_margin_loss(logsoftmax(r),(a,w),(b,v),tau)[0])/2e-5
                 self.assertAlmostEqual(d[idx],z,places=7)
+    def test_neighborhood_anchored_exact(self):
+        p=logsoftmax(np.random.default_rng(405).normal(size=(6,4)))
+        y=[[1,1],[1,2],[2,3]]
+        bank=GapEndpointBank({str(i):[a] for i,a in enumerate(y)},4,6,2)
+        for row in p:q=bank.push(row)
+        z=anchored_masses(p,y,2)
+        np.testing.assert_allclose(z,[q[str(i)][5] for i in range(3)],atol=1e-12)
+        with self.assertRaises(ValueError):anchored_masses(p,[[1],[1]])
+    def test_neighborhood_edit_exclusion(self):
+        z=edit_neighbors([1,1],4,allowed=[[1,2],[1]])
+        self.assertNotIn((1,2),z['sub']);self.assertNotIn((1,),z['del'])
+        self.assertEqual(len(z['ins']),len(set(z['ins'])))
+        a=np.zeros((4,4));a[1,2]=.6;a[1,3]=.3
+        self.assertEqual(alternatives_from_confusion(a,1,1,[3]),[2,3])
+    def test_shared_focal_gradient(self):
+        x=np.random.default_rng(408).normal(size=(4,4));w=np.array([.1,.2,.3,.4])
+        v,d=shared_focal_margin(logsoftmax(x),w,1,2)
+        for idx in np.ndindex(x.shape):
+            a=x.copy();b=x.copy();a[idx]+=1e-5;b[idx]-=1e-5
+            q=(shared_focal_margin(logsoftmax(a),w,1,2)[0]-shared_focal_margin(logsoftmax(b),w,1,2)[0])/2e-5
+            self.assertAlmostEqual(q,d[idx],places=7)
+        np.testing.assert_allclose(d.sum(1),0,atol=1e-12)
+    def test_joint_two_substitution_counterexample(self):
+        m=np.zeros((7,7));m[0,1]=m[-1,6]=1.
+        for i,z in enumerate([[9,1,15,8,10],[9,4,6,9,15],[5,15,5,1,11],[2,14,1,6,14],[10,10,2,13,2]],1):
+            m[i,[0,2,3,4,5]]=np.array(z)/sum(z)
+        p=np.log(np.maximum(m,1e-30));p-=np.logaddexp.reduce(p,axis=1,keepdims=True)
+        y=[[1,2,4,6],[1,3,4,6],[1,2,5,6],[1,3,5,6]]
+        a=np.exp(anchored_masses(p,y,8))
+        np.testing.assert_allclose(a,np.array([751944,512082,550332,1501272])/93657397,atol=1e-14)
+        self.assertGreater(a[0],a[1]);self.assertGreater(a[0],a[2]);self.assertGreater(a[3],a[0])
+    def test_anchored_joint_gradient(self):
+        x=np.random.default_rng(414).normal(size=(6,4));p=logsoftmax(x)
+        y=[1,1,2];n=[[1,3,2],[2,3,2]]
+        a,g=anchored_loss_gradient(p,y,2)
+        self.assertAlmostEqual(a,-anchored_masses(p,[y],2)[0],places=12)
+        v,d=joint_foil_margin(p,y,n,2)
+        for idx in np.ndindex(x.shape):
+            b=x.copy();c=x.copy();b[idx]+=1e-5;c[idx]-=1e-5
+            q=(joint_foil_margin(logsoftmax(b),y,n,2)[0]-joint_foil_margin(logsoftmax(c),y,n,2)[0])/2e-5
+            self.assertAlmostEqual(d[idx],q,places=7)
+        np.testing.assert_allclose(d.sum(1),0,atol=1e-12)
     def test_gru_gradient(self):
         r=np.random.default_rng(2);H=3;D=2;C=4
         shapes={'conv.weight':(H,D,3),'conv.bias':(H,),'gru.weight_ih_l0':(3*H,H),'gru.weight_hh_l0':(3*H,H),'gru.bias_ih_l0':(3*H,),'gru.bias_hh_l0':(3*H,),'out.weight':(C,H),'out.bias':(C,)}
@@ -314,4 +358,188 @@ class TestNative(unittest.TestCase):
             for idx in np.ndindex(v.shape):
                 old=v[idx];v[idx]=old+1e-5;a=loss();v[idx]=old-1e-5;b=loss();v[idx]=old
                 self.assertAlmostEqual(g[k][idx],(a-b)/2e-5,places=6)
+
+
+class TestObserverAgreement(unittest.TestCase):
+    def test_matched_quartets(self):
+        from observer_agreement import matched_quartets
+        a=[dict(id=i,group=['g'],index=i,scores=[int(k==i) for k in range(4)])for i in range(4)]
+        b=[dict(r) for r in a]
+        self.assertEqual(matched_quartets(a,b)['full4'],1)
+        b[1]['scores']=[1,1,0,0]
+        b[2]['scores']=[1,0,0,0]
+        b[3]['scores']=None
+        r=matched_quartets(a,b)
+        self.assertEqual((r['full4'],r['both_correct'],r['agree'],r['left_only'],r['comparable']),(0,1,1,3,3))
+        with self.assertRaises(ValueError):matched_quartets(a,b[:-1])
+        b[2]['group']=['other']
+        with self.assertRaises(ValueError):matched_quartets(a,b)
+
+class TestAcousticCues(unittest.TestCase):
+    def test_physical_controls(self):
+        from acoustic_cues import lpc_formants,voice_cues,center_frames
+        rng=np.random.default_rng(19);sr=12000;n=24000
+        # Known synthetic resonators driven by noise, no human source.
+        z=[]
+        for f,b in [(480,70),(1850,100),(2900,150)]:
+            p=np.exp(-np.pi*b/sr+2j*np.pi*f/sr);z.extend([p,p.conjugate()])
+        c=np.poly(z).real;x=rng.normal(size=n);y=np.zeros(n)
+        for i in range(len(c),n):y[i]=x[i]-c[1:]@y[i-len(c)+1:i][::-1]
+        roots=lpc_formants(y[12000:],sr,12)
+        for f in (480,1850,2900):self.assertTrue(any(abs(v-f)<130 for v,b in roots))
+        t=np.arange(600)/sr;p=np.sin(2*np.pi*180*t);q=rng.normal(size=len(t))
+        self.assertGreater(voice_cues(p,sr)['periodicity'],voice_cues(q,sr)['periodicity'])
+        self.assertGreater(voice_cues(p,sr)['low'],voice_cues(q,sr)['low'])
+        self.assertEqual(len(center_frames(y,sr,100,120)),0)
+        self.assertEqual(len(center_frames(y,sr,100,700)),3)
+
+    def test_sibilant_landmark(self):
+        from acoustic_cues import sibilant_region
+        sr=24000;t=np.arange(sr)/sr
+        a=.1*np.sin(2*np.pi*190*t)
+        rng=np.random.default_rng(90);a[9000:11400]+=rng.normal(0,.25,2400)
+        start,end=sibilant_region(a,sr,6000,15000)
+        self.assertTrue(8500<start<9800 and 10500<end<12000)
+        self.assertIsNone(sibilant_region(np.zeros(sr),sr,6000,15000))
+
+class TestDurationLatent(unittest.TestCase):
+    def test_extension_preserves_outer_tokens(self):
+        from duration_latent import extend_token_noise
+        x=np.arange(24,dtype=np.float32).reshape(1,2,12)
+        y=extend_token_noise(x,[3,2,5],1,6,np.full((1,2,4),-1,np.float32))
+        np.testing.assert_array_equal(y[...,:3],x[...,:3])
+        np.testing.assert_array_equal(y[...,9:14],x[...,5:10])
+        np.testing.assert_array_equal(y[...,4:8],-1)
+        with self.assertRaises(ValueError):extend_token_noise(x,[3,2,5],1,1,np.empty((1,2,0)))
+
+# Keep the active CI entry point unchanged; collect all appended offline suites.
+from test_matched_acoustic_contrast import Test as TestMatchedAcousticContrast
+from test_ctc_transition import Tests as TestCtcTransitionContracts
+from test_context_intervention import Tests as TestContextInterventionContracts
+from test_source_pair_balance import Tests as TestSourcePairBalanceContracts
+
+from test_ctc_sequence_risk import Tests as TestCtcSequenceRiskContracts
+from test_representation_alignment import Tests as TestRepresentationAlignmentContracts
+from test_onnx_tap_utils import Tests as TestOnnxTapContracts
+
+from test_context_availability import TestContextAvailability
+
+from test_aux_context import TestAuxContext
+
+from test_prefix_refresh import TestPrefixRefresh
+
+from test_delayed_occupancy import DelayTests
+
+from test_ctc_presence import PresenceTests
+
+from test_source_quota import SourceQuotaTests
+
+from test_causal_width import TestCausalWidth
+
+from test_cross_renderer_allocation import TestCrossRendererAllocation
+
+from test_frozen_projection import TestFrozenProjection
+
+from test_supervised_readout import TestSupervisedReadout
+
+from test_batched_open import TestBatchedOpen
+
+from test_candidate_sequence_distill import TestCandidateSequenceDistill
+
+from test_monotonic_query_match import TestMonotoneQueryMatch
+
+from test_query_match_head import TestQueryMatchHead
+
+from test_monotone_c11 import TestMonotoneC11
+
+from test_exact_window_search import TestExactWindowSearch
+
+from test_acoustic_anchor import TestAcousticAnchor
+
+from test_state_balanced_query import TestStateBalancedQuery
+
+from test_substring_edit import TestSubstringEdit
+
+from test_teacher_clock_contract import TestTeacherClockContract
+from test_ctc_endpoint_loss import TestCTCEndpointLoss
+
+from test_gru_history_counterfactual import TestGRUHistoryCounterfactual
+
+from test_hard_window_mining import TestHardWindowMining
+
+from test_window_verifier import TestWindowVerifier
+
+from test_local_relation_distill import TestLocalRelationDistill
+
+from test_phone_state_contrast import TestPhoneState
+from test_local_phone_probe import TestLocalPhoneProbe
+
+from test_conditional_state_locator import TestConditionalStateLocator
+
+from test_aligned_event_evidence import TestAlignedEventEvidence
+
+from test_paired_ctc_contrast import TestPairedCTCContrast
+from test_full_ctc_state import TestFullCTCState
+
+from test_edit_role_evidence import TestEditRoleEvidence
+
+from test_localized_wave_swap import TestLocalizedWaveSwap
+
+from test_known_interval_insert import TestKnownIntervalInsert
+
+from test_coda_evidence import TestCodaEvidence
+
+from test_coda_evidence_c11 import TestCodaEvidenceC11
+
+from test_speech_batch_intake import TestSpeechBatchIntake
+
+from test_future_suffix_probe import TestFutureSuffixProbe
+
+from test_candidate_grid_fit import TestCandidateGridFit
+
+from test_one_to_one_events import TestOneToOneEvents
+
+from test_event_count_loss import TestEventCountLoss
+
+from test_event_pulse_c11 import TestEventPulseC11
+
+from test_competitive_event_attribution import TestCompetitiveEventAttribution
+
+from test_completion_bag_ranking import TestCompletionBagRanking
+
+from test_causal_query_conditioning import TestCausalQueryConditioning
+
+from test_ordered_segment_graph import TestOrderedSegmentGraph
+
+from test_ordered_segment_emit_c11 import TestOrderedSegmentEmitC11
+
+from test_paired_phone_identity import TestPairedPhoneIdentity
+
+from test_phone_identity_anchor import TestPhoneIdentityAnchor
+
+from test_phone_identity_anchor_c11 import TestPhoneIdentityAnchorC11
+
+from test_render_input_contract import RenderInputContractTests
+from test_source_supervision import SourceSupervisionTest
+
+from test_weak_vowel_diagnostic import WeakVowelDiagnosticTest
+
+from test_phonetic_label_diagnostic import PhoneticLabelDiagnosticTest
+
+from test_positional_phone_contract import PositionalPhoneContractTests
+
+from test_explicit_ipa_bridge import ExplicitIpaBridgeTest
+
+from test_grouped_vowel_diagnostic import GroupedVowelDiagnosticTest
+
+from test_local_vowel_probe import LocalVowelProbeTest
+
+from test_causal_local_vowel import CausalLocalVowelTest
+
+from test_causal_local_vowel_c11 import TestCausalLocalVowelC11
+
+from test_excursion_mining import ExcursionMiningTest
+
+from test_ordered_local_confirmation import OrderedLocalConfirmationTest
+
 if __name__=='__main__':unittest.main()

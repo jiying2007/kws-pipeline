@@ -437,3 +437,391 @@ V387发现窗口归一化反例：追加8个blank-dominant数值行，AB原质�
 重要机制发现：同一历史连续PCM候选span，仅临界音素不同的受保护目标与近音合同，使用两者条件占用平均作为相同时间权重。冻结基准两词焦点双侧各4/5，普通续训三臂各5/5，纯CTC控制亦5/5；此前教师原始缓存各5/5。条件对齐不是独立音素真值，但至少表明当下局部信息存在、完整置信竞争不足。按家族固定焦点log odds>0再结合raw完整候选质量，历史40条的mean臂两词各5/5正存活、0/5近音且35负例均未超各自历史最弱正。**这只是oracle分离诊断，未拟合/登记正式阈值。** 再扩大真实96普通连续原始片段：CTC联合超历史oracle Mero/Vosen为0/4，mean为0/2。故仍否决Vosen晋升，不以旧数据选择产品阈值；Mero也需新的独立发音与锁定连续验证，不以少量历史实验认定达标。
 
 新增通用 `ordinary_verifier.py`：训练侧ridge与平衡logistic及线性phone-query head，独立乱序控制，固定候选span位置兼容，mean/soft-min的精确logit梯度，训练对照与不可达状态。30项自动数学测试正常/-O/-OO。科研参照 [MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)、[audio-text metric learning](https://www.isca-archive.org/interspeech_2025/jung25b_interspeech.html)、[GraphemeAug hard negatives](https://www.isca-archive.org/interspeech_2025/zhang25h_interspeech.html)。实际开发中的独立发音准入与真实产品验收均未通过/延期，所有失败精简入统一索引，权重与逐条记录留私有。下一阶段应固定局部身份和完整质量联合判别，增加独立多源相似词/共享前缀与普通负例研究，主要攻克Vosen开放误触；不继续无目的调阈值或单纯堆解码规则。
+
+### V405–V411：同窗多竞争、普通词局部实训及新公开原件负面验证
+
+训练侧312普通原件的2780弱位置，35 native音素有支持；只用其混淆分布选top3/top5竞争，加固定已知临界foil。新增 `phone_neighborhood.py` 对等长唯一参考批量精确锚定CTC（首尾非blank、内部gap8）、所有单替换/删除/插入邻域去重且排除合法路径、训练混淆竞争及共享时间logit梯度，构造枚举/有限差分。训练侧条件占用不是独立发音真值。
+
+原308条授权合成PCM连续41流：4720145样本、7371 tick每臂（历史40+普通96+此前未进入该候选训练的172普通词，含66词族held、52 Magpie异族、54 OVOS双隔离；Magpie骨干已曝光100普通同文本，不称完全新源，且所有172历史已在科研出现）。同span完整质量及所有一编辑邻域对照反证：mean原符号联合在历史35/普通96/扩围172，Mero 0/0/7、Vosen 0/2/3个负例≥各自历史最弱正；Vosen top3变0/1/3，Mero top3和top5仅4/5正存活。全一编辑最强竞争符号使Mero/Vosen多数正例被拒（单替换仅1/5与2/5，全部编辑两词各1/5）。不能把更严规则等同更好模型。
+
+固定V398 mean，原312普通TRAIN中184个同span弱参考单一替换配对，8无效120非单替换；匹配3臂CTC/known focal/top3+已知foil，多比较槽699；每臂130次实际优化、3120呈现、89350帧，总390步9360次268050帧。无目标训练、无降低门槛。三候选均实际重新前向全部308片段，局部收敛而新词族仍有错误；多foil臂Mero焦点+raw在新172由7降5，Vosen top5保持历史35和普通96无越界但新172仍3，不能晋升。
+
+从新发布者 [Phonon Synthetic TTS](https://huggingface.co/datasets/Infatoshi/phonon-synthetic-tts) 的固定公开版本6be46a8affae311b09d052157596b2db7a4488ec，严格选择普通synthetic记录、明确spoken_text和公开SHA，无source URL、排除目标/近音文本。发布者声明generic synthetic和排除owner clone/原人声；明确CC BY4.0元数据与生成音频作为研究训练语料，模型/voice逐行未注明，不称独立renderer/voice。三个source_id×两strata确定性选择36原件，全部公开SHA核验一致，新发布者/词族，本轮仅用于普通意图负面研究、不训练、不公开复制原音。真实6连续PCM流、四候选前向。旧mean焦点+raw Mero/Vosen仍3/7个负例超过历史最弱正，V408多foil仍3/7。即使成熟度/局部训练改善局部，也未解除陌生普通文本误收。
+
+普通TRAIN每音素期望log-p置信标准化（mean/std与经验分位），只对冻结mean原308真实连续缓存回读；Mero zsuffix在新172降至0但普通96出现1，Vosen zsuffix在35/96/172反而4/32/34。这些是诊断分数而非估计部署阈值，严禁事后挑选。33个NumPy自动测试正常/-O/-OO。
+
+科研参照 [phoneme-level contrastive learning](https://arxiv.org/abs/2412.20805)、[acoustic likelihood confidence](https://www.isca-archive.org/eurospeech_1995/rivlin95_eurospeech.html)、[Re-weighted interval loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)。本阶段结论：固定单一临界辅音身份不足以排除开放混淆语句。优先将新的普通同前缀/完整后缀难负例泛化和多位置联合身份监督落实为声学训练，再使用真正新独立来源完成固定验证；不得继续堆叠分数规则或把历史oracle当阈值。保持独立双目标准入、产品与SSC305延期，所有权重/失败证据与原始SHA私有保留。
+
+### V412–V426：双位置联合反证、新合成源、两架构观察器与真实覆盖训练
+
+数学上7 tick存在两个单替换均胜而双替换反超的精确反例，但427个已冻结普通弱参考仅1个稳定假设反例；真实词组原覆盖极少，新增192条普通控制亦未见此现象。故不继续用这个反例驱动复杂模型。新增通用 `joint_phone_ctc.py` 精确首尾非blank、内部gap约束联合CTC质量、logit梯度与有限差分。固定V398 mean及312普通TRAIN的三臂实际390更新、9360呈现、268050帧；308原始PCM/41连续流及36外部普通回放，联合臂在扩围172仍8/6例超过历史最弱正（Mero/Vosen），合同不晋升。35项自动测试正常/-O/-OO。
+
+新公开 [Prosodic ABX](https://huggingface.co/datasets/HaitongSUN/prosodic-abx) 两明确合成子集Google Standard/Kokoro各120原件，24流，四模型真实前向，固定历史oracle下原mean各Mero 2/0、Vosen 0/0；非自然FAR。新 [Kale nano](https://huggingface.co/KaleComputer/kale-tts-1-nano) Apache2固定官方INT8模型及四设计声线实际CPU生成192普通原件（160新词族、32旧族），另32目标/近音组合仅用于验证，未训练。Kale有Kokoro timing teacher血缘，不能称完全独立模型训练来源。
+
+新版ORT 1.32恢复先前ConvInteger阻塞的Whistle非官方INT8图：132原PCM对官方FP32旧缓存，3281 tick中3231 argmax一致、83/84相对对一致；不是新的独立观察器。新普通160四路径排序151/160、33/40完整四元、greedy75/160。32新目标意图：Whistle Mero12/16且目标4/4、完整0/4，Vosen16/16、目标4/4、完整4/4、greedy15/16。另一架构 [HuBERT ARPAbet ONNX](https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx) 原始41类字典与43输出以来源固定added tokens确证，实际96原件前向。普通64四路径63/64、整组15/16；Mero12/16、目标4/4、整组0/4、greedy0/16；Vosen13/16、目标4/4、整组2/4、greedy8/16。两架构均支持两目标的相对判别，但近音拒绝及完整开放解码尚不一致；不可用观察器一致当独立发音真值。原冻结学生目标和来源迁移未达到研究晋升。
+
+普通覆盖训练匹配两臂各120更新/2880呈现；额外48新源 vs 重复旧槽。同词族异声线37→43/48，双新词族与声线13→13/32，完整0/8。迁移仍受词族限制；保留未晋升候选、原始回执与复现命令。下一阶段将以双观察器逐条交叉及明确音素可控的更多独立渲染器、预冻结词族/声线隔离、完整四元组而非单个焦点或历史oracle为核心，先补Mero元音/近音及Vosen清浊完整序列。维持纯合成非商业研究，目标训练准入未建立，SSC305/真实产品验收延期。
+
+### V427–V431：真正新声学合成来源、逐条双观察器审计与同文本来源对照
+
+[Flock Speech Junco](https://huggingface.co/flockspeech/junco) 与 [Goldfinch](https://huggingface.co/flockspeech/goldfinch) 固定Apache2模型（Vocos MIT）和官方源码，直接显式IPA输入，128条实际原件：96匹配普通、32目标准入研究意图/近音（两个固定声线、两个速率/seed条件），2365184原始24k样本；同模型家族共用vocoder，不宣称两个独立渲染器。普通Junco/Goldfinch中位时长0.949/0.587秒，来源差异包含语速。两观察器与V398 mean/V425 coverage两固定学生各128实际前向。Whistle普通78/96、HuBERT69/96；两者分别Mero13/16与9/16、Vosen14/16与11/16。开放greedy各目标族仍低。
+
+新增通用 `observer_agreement.py`：严格同原件ID、完整四元组与预冻结参考序号，比较各观察器自身四路赢家，并列或不可比较不计通过，单独保留共同错误。旧Kale Mero两观察器16/16同赢家，共同正确12/16，4个相同双替换控制均被归为同一元音变体，完整0/4；Vosen共同13/16、完整2/4。新Flock普通共同正确65/96，完整7/24，同错12；Mero共同7/16、意图2/4、完整0/4；Vosen共同10/16、意图4/4、完整0/4。相对单观察器提高不等同可信发音证据。目标并未进入训练，观测一致亦非真值。
+
+同文本同前缀两臂实际训练，固定312旧普通+24共用Kale+24第二Kale声线 vs Junco；每臂120步/2880呈现，共240步/5760呈现/162808帧。Goldfinch未训练，同词族17→17/24、双新词族12→12/16、整组1/4不变；Kale双新词族11→14/32（完整0/8），旧控制48→46/48，多个历史集音素错误退化。拒绝把简单混源当代际突破。下一步以可独立物理验证的Mero元音和Vosen清浊控制及实际发音质量分层为核心，而不是增加判别规则或重复同文本训练。参照 [Synth4Kws](https://arxiv.org/abs/2407.16840) 与 [LLM-Synth4KWS](https://arxiv.org/abs/2505.22995) 的词组多样性和难负例研究，在本项目坚持源隔离和完整序列证据。36项自动数学/合同测试正常/-O/-OO。前一CI 51738178209 ARM依赖index超时（exit124），未进行ARM编译或模拟，门禁不放宽。维持纯合成非商业科研，目标训练准入未建立，真实产品和SSC305验收延期。
+
+### V432–V441：物理声学量化、局部时长因果干预与潜变量混淆反证
+
+依据 [Hillenbrand等英语元音声学研究](https://pubmed.ncbi.nlm.nih.gov/7759650/) 与 [Jongman等英语摩擦音声学研究](https://pubmed.ncbi.nlm.nih.gov/11008825/)，增加通用 `acoustic_cues.py` 物理特征与高频landmark：固定局部LPC频率/带宽、周期相关、低频及高频能量比，合成已知谐振器/周期与噪声fixture验证，不当作发音评分真值。128原Flock真实source encoder分配、两条原件默认mel及音频SHA精确复现；Mero部分自然焦点只有2–4 tick（21–43ms）。随后实际生成64普通+16目标意图原件，其他token预测时长不变，焦点匹配至至少10 tick。实际80条原件、三模型各80次前向。128原件物理回读中，普通元音F1方向4/4可测→8/8，目标2/2→3/4；Kale条件定位元音8/8方向，但±80ms偏移仍8/8与7/8，不具精确时序定位能力。后70%独立高频半峰摩擦音landmark使自然Flock目标方向4/4但延长3/4，普通4/8→3/8，不具普适性。
+
+严格同文本同声线自然/延长两臂实际192优化更新、5184呈现、147264帧；312旧普通+12 Junco普通，六词族训练，两留词族及Goldfinch留出；不使用名义时间位置作标签。双新Goldfinch4/4不变、Junco留族2/4不变，整体无普适收益，不晋升。新目标意图仅核验：Flock Mero双观察器共同四路3→5/8、整组0→1/2，但共同目标1/2不变，学生目标0/2；Vosen共同5→4/8、整组0/2。时长变更引起随机张量形状改变，故加入 `duration_latent.py` 精确保留非焦点latent逐样本，只在焦点中部插入新样本，原其他token时长和潜变量不变，真实16原件、48次前向。结果Mero共同5→4/8、整组1→0/2、目标1→2/2；Vosen共同4/8不变；物理方向Mero3/4、Vosen4/4，却仍完整0/2。声学信息存在但开放完整词判别不稳定；不是仅增加时长就可修复。总96新原件、288真实前向、192普通优化步，39项自动测试正常/-O/-OO。前一CI ARMv7-cross已成功、七项成功，Python合同仍执行；不绕过门禁。继续纯合成非商业研究，目标未准入训练，SSC305/产品验收延期。
+
+### 全时长匹配的跨随机种子声学对照
+
+`matched_acoustic_contrast.py` 提供固定 20ms / 5ms 网格的 16 个对数频带、两个随机种子的同文本/异文本配对谱差及固定区间统计。只有同源同全局时长表、同采样率、同形状和严格配对输入才具备因果对照意义；跨种子谱差不是独立声源、独立音素边界或发音真值。报告必须同时保留相同文本的随机种子噪声及固定 ±80ms 等宽移位对照，不能只报告有利的方向或删去无效区间。运行：
+
+```sh
+python3 -B research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
+python3 -B -OO research/english_kws_v7/evidence_index/test_matched_acoustic_contrast.py
+```
+
+### 不确定音素过渡的精确 CTC 路径边缘
+
+`ctc_transition.py` 计算每个有序非空白状态的首次进入时间概率，支持普通 CTC 和固定起止、限制连续空白长度的 CTC。重复音素保留独立位置并强制经过空白。完整发音候选合同以相等先验求和，不可达路径保留零质量；未知训练标签不可静默删除。还提供双向上下文过渡特征、配对充分统计量和训练集内 ridge 排序。它们是文本条件的弱声学证据，**不是声学边界真值**。左右帧窗口含一帧前看，当前仅为离线研究，不宣称端侧因果性能或部署资源。使用透传的固定共同端点，报告相同参数量中心控制、固定时间移位控制和所有分母。
+
+```sh
+python3 -B research/english_kws_v7/evidence_index/test_ctc_transition.py
+python3 -B -OO research/english_kws_v7/evidence_index/test_ctc_transition.py
+```
+
+### 合成源上下文的互补编码干预
+
+`context_intervention.py` 仅在同形状、同 dtype、匹配文本 token 布局的上下文编码上交换选定列，并同时生成互补干预；固定 token 时长与随机潜变量应由调用者验证。正向焦点替换与反向互补替换是同张量，不得重复计数。编码改变量、波形谱差和独立观察器区分均不等于完整发音真值。应报告原始双向可区分的联合分母与两种交换的共同方向；不得将混合目标语料自动作为训练标签。
+
+数值测试由现有 `test_numpy_native_trainability.py` 统一入口收集，并保留 `test_context_intervention.py` 单独运行方式。现有活动 CI 的保留 SHA 不变。
+
+### 匹配来源 × 词族训练权重
+
+`source_pair_balance.py` 只在完整正分数矩阵中平衡行、列质量；每个来源保留相同总权重，每个词族保留相同总权重。两个候选词共享同一格权重，避免相对标签类别失衡。评分必须只用预先冻结的训练格；普通弱合同上的完整解码与相对排序分开报告，逆质量矩阵作为等边际 placebo。来源/词族平衡不是音素真值或训练准入。数值测试加入既有锁定 CI 入口，不修改活动工作流保留哈希。
+
+```sh
+python3 -B research/english_kws_v7/evidence_index/test_source_pair_balance.py
+python3 -B -OO research/english_kws_v7/evidence_index/test_source_pair_balance.py
+```
+
+### 开放序列 CTC 概率与风险
+
+`ctc_sequence_risk.py` 支持全标签 prefix beam、候选精确质量重计算、无参考文本的有限候选最小期望编辑距离解码、固定 tie-break 编辑分解。其有限 N-best 风险使用互斥完整输出序列的实际质量，必须同时报告覆盖质量，不等于全路径风险。完整参考集合不可漏选，空序列按连续 blank 精确处理。
+精确一编辑质量划分对所有完整参考候选及所有一编辑输出去重；跨候选有不同编辑类型时只记入 ambiguous，剩余质量是真实大于一编辑的概率，不使用 beam 搜索。全路径蒙特卡洛风险使用独立逐帧类别抽样、CTC 折叠与 leave-one-out score-function 梯度；估计有方差，不代表真值或模型晋升。目标/近音仅可用于既有验证边界。
+新数值测试由原有锁定 CI 测试入口收集，活动工作流字节不变。
+
+`onnx_tap_utils.py` 仅提供通用离线 ONNX 输出声明工具；应复制模型并验证原输出逐元素等价，不修改权重或用于直接部署。`representation_alignment.py` 按物理采样中心对齐不同帧率表示，禁止有效区间外推，提供训练侧源均衡加权 PCA/CCA 与监督降秩投影。完整的同句错位对照、冻结普通训练探针及小学生匹配预算实验表明相关性与完整开放识别并不等价。离线教师探针非因果、弱标签非独立发音真值，不能直接转为目标训练准入。最新实验索引保留正负结果，原始音频及逐条私有输出不公开。
+
+`context_availability.py` 提供等长后缀因果干预、固定前缀块时钟、安全局部支持掩码与成对变化量；原始时钟、空间卷积支持和模型实际信息可用性必须分别验证。非流式模型中的动态量化、全局归一、注意力均可能带来未来依赖；固定时间戳本身不是因果证明。
+`aux_context.py` 提供仅用于训练的历史/未来均值读出及精确梯度、局部关系余弦目标。任何未来辅助读出必须在导出时彻底丢弃，因果学生自身不得读取未来；冻结结果需报告独立普通留出和已有目标验证，后者不作为训练或选择依据。新增测试覆盖字节级前缀契约、时钟与掩码、有限差分梯度及参数导出契约；原 CI 工作流保持不变。
+
+`prefix_refresh.py` 实现固定稀疏前缀刷新、严格过去值保持、有效帧中心化及离线过去索引中心化控制。离线过去索引控制的底层教师向量仍非因果，不可当成部署证据。实际逐前缀推理与原始PCM哈希绑定；训练侧分别拟合稀疏离线、因果保持、最多1 tick延迟及其他控制。训练前后缓存逐数组完全一致才复用已验证的探针；保持固定普通词划分，不允许目标验证选择模型。
+
+### V520–V528：任务级因果延迟、同文本跨源转移、同钟流式尾段压力
+
+`delayed_occupancy.py` 提供完整合同条件弱占据的共同内区间、有限延迟 KL、精确 logit 梯度、无填充回绕、等时长供体插值。 `test_delayed_occupancy.py` 由现有 NumPy 自动测试入口收集，验证有限差分、空支持拒绝、共同质量、供体归一及三帧首次进入/占据反例。完整 A 总质量 .918，最后一帧占据 .819，却只有 .009 质量在末帧首次进入，不能当作实时回调。
+
+固定 328 普通合成训练行、V398 初始权重，11 个匹配候选实际 1144 更新，32736 样本呈现，2816 次冻结评测；纯 CTC 重训导出字节及指标完全复现。教师完整仅 91/328，同文本同完整合同 94 组 eSpeak 3/138、TinyVoca 76/138。正负延迟、质量匹配和跨源弱占据移植均未解决完整序列与拒绝，所有候选否决。16 普通原 PCM 的四种等时长流式尾部干预，11 候选 704 实际增量前向及同量整块对照，固定同钟，所有共享前缀 logits 差 0；人工缺失或拼接并非真负例标签，相对分数不是误触发计数。96 项数值契约在正常、-O、-OO 通过；正式模型及真实产品验收暂缓。证据索引记录全部候选 SHA、关键分母、失败原因和私有复现报告哈希。
+
+科研参考：[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[Guiding Frame-Level CTC Alignments Using Self-knowledge Distillation](https://www.isca-archive.org/interspeech_2024/kim24d_interspeech.html)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)。本研究为独立有界对照，不声称复现论文结果。
+
+### V529–V543：精确 CTC 子串事件、共同前缀完成、真实部分重叠挑战
+
+`ctc_presence.py` 提供通用 CTC 折叠子串自动机（任意一种完整合同出现即事件）、共同前缀条件完成（直接保留 prefix-only 质量，避免概率相消）和显式有限窗口 forward-only 状态。非查询类可精确合并，重复音须跨 blank；穷举、稀有路径、有限差分、完整/重复/重叠、stream prefix parity 和显式窗口耗尽测试由现有入口统一执行。接口未设置阈值，不是生产实时触发器；吸收式事件不自动滚动、不得将子串当词边界。
+
+12 臂实际 1092 更新、36768 次普通样本呈现；固定历史原件 3072 次学生评测。不完整负例初始梯度极小；同查询、同输入物理时钟配对排序虽获得非饱和梯度，却未高于同预算 CTC。所有新候选否决。96 条新独立合成普通原件（8 词汇链、3 未进入当前训练声线、2 已知渲染器家族）每组 4 条：完整查询、真实短前缀、较短词尾、完整竞争尾词；不使用剪接冒充原件或将合成意图当独立真值。12 臂同钟实际增量 1152 前向（同量批次对照）、共同前缀再 1152 前向。真实新原件开放完整序列全部 0/96。两冻结独立观察器对原件及同钟各实际 forward，384 次；Kale 16/16 相对整组双支持且 29/64 严格双一致，Flock 2/8 相对整组、0/32 严格双一致。严格证据仍不足，但明确声源质量问题。下一阶段在新普通语料中优先利用可靠可控发音来源，同时保持跨源、跨词族、跨声线的真实对照。
+
+有限状态的 96 新普通输入两种自动机，192 次学生前向及 960 数值配对检查，最大差 <5e-16；NumPy float64 状态最大 1776 / 3544 字节、转移表 23088 / 46072 字节，并非 SSC305 内存或功耗测试。101 项数值测试正常/-O/-OO 完成。公开只保留聚合记录和可复用算法，完整原始音频、权重及逐条诊断私有留存。科研依据：[No Word Left Behind](https://arxiv.org/abs/2602.08930)、[CTC-aligned KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Re-Weighted Interval Loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)。本研究独立设计，未声称复现论文。
+
+### V544–V554：实际第二渲染器、词族/声线分割与来源质量配额消融
+
+研究使用 [Piper LibriTTS-R medium](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/libritts_r/medium/MODEL_CARD) 的固定版本、78,580,914 字节 ONNX、904 预置声线和发布者 eSpeak 前端；模型卡说明 [LibriTTS-R CC BY 4.0](https://www.openslr.org/141/) 及 Lessac 微调来源。纯合成非商业研究，未下载真人训练音频、不分发模型权重，不能声称与观察器训练谱系完全隔离。另固定 espeakng-loader 0.2.4 恢复 Flock 原厂 G2P。生成与输入合同使用实际提交 token，原件及留出标签私有。
+
+272 真新合成原件（144普通训练意图、80新真实留出、48前端诊断）+36 单声线新原件，合计 308。1088 原始/同钟两观察器真实推理+72 单声线raw推理。数值路径修复：验收近似归一的float32缓存后，先float64精确重新归一，再作长期概率守恒；增加220帧缓存回归，避免将舍入误差误认为真实概率错误。已完成教师后验缓存直接回读重算，未重跑前向。
+
+`source_quota.py` 提供确定性精确组级quota优化，穷举证明在固定文本组和4/4/4源数量下的质量/逆向选择，不读留出。质量152、逆向127、哈希135（训练侧弱证据）。同源音频相对分数高于时长基线不等于真实发音标签；真实留出双观察器严格全四组：Kale 1/8、Piper 0/8、Flock vendor 0/4。同声线Flock eSpeak前端对原32诊断及16新原件均未恢复严格完整；不能将不同声音的相对效果误归因于前端修复。
+
+八臂同预算800更新/25344普通呈现，2048冻结历史评估及2304额外真实普通 forward。新80原件匹配重复旧549错误，Kale519、Flock526、四声线Piper394、均衡432、质量434、逆向438、单声线Piper442；全部0/80开放严格完整。四声线教师双严格11/48低于单声线16/48，但真实留出错误394低于442，支持固定文本下声线多样性价值（随机波形不保证逐样本确定性）。质量优先分数不足以替代学生跨源验证。历史目标意图区分局部改善，不作为训练目标准入。105数值测试在normal/-O/-OO执行通过。正式双模型与真实设备验收未完成，后续优先扩大真实可控普通词族与跨声线来源，再比较容量上限；失败实验永久保留。
+
+参考 [Synth4KWS](https://www.isca-archive.org/syndata4genai_2024/zhu24_syndata4genai.html)、[TTS 域差异研究](https://www.isca-archive.org/syndata4genai_2024/park24b_syndata4genai.pdf) 与 [LLM-Synth4KWS](https://www.isca-archive.org/interspeech_2025/zhu25b_interspeech.html)。独立实验，不冒称复现文献结果。
+
+### V555–V565：容量上界、训练成熟度与同文本交叉声线的真实因果对照
+
+固定 V530 CTC 权重，实际生成 320 条普通合成原件：Piper 192（64 新词、64 同一八声线配额的旧文本、新词独立四声线留出64）、同新留出词汇的 Kale 64、同训练文本第二 Piper 声线 64。每原件提交音素 token 与 SHA 私存，两个观察器实际 raw forward 640 次。新 Piper 64 留出双严格仅13/64，Kale19/64，完整四条件双严格组均0/16；不是独立发音真值。所有新文本内容词与指定旧语料词汇隔离（载体除外），无目标、近音或真人训练。
+
+提供通用 `causal_width.py`，按 Conv 输入块和 GRU reset/update/new 门保留原宽度计算，扩大隐藏状态时新单元初始不改变 logits；实际16旧原件初始最大差 <2e-14，新增输出梯度非零。参数40875→109323、理论每40ms tick MAC 40464→108576，FP32权重163500→437292 字节；主机 NumPy 诊断并非 SSC305 验收。自动测试入口含正向、前缀、梯度、形状与确定性，108项正常/-O/-OO实际通过，不调整CI门限。
+
+先匹配五臂同预算510更新15040呈现，再固定两宽度同数据50%新普通回放追加384更新12288呈现，最后以相同槽日程将每一新词族的一半新增呈现替换同文本第二真实声线，追加384更新12288呈现。九臂共1278实际更新39616呈现，5280次冻结原件/同钟/历史学生前向另计训练诊断。新128条双源普通弱合同开放MBR错误/严格完整/共同前缀双条件整组：重复旧868/0/13，原Piper690/0/17；新词小宽689/0/16、大宽683/0/18；充分成熟小宽664/0/18、大宽639/1/13；交叉声线小宽650/1/19、大宽639/0/18。大宽单声线成熟训练55/64却仅1/128双源完整，排除继续单纯增加参数即可解决；交叉声线大宽对匹配对照中未训练的第二真实声线完整1/64→32/64，小宽0→8/64（该声线在交叉训练中已使用，不能当留出泛化）。48宽交叉改善部分新普通且减少参数上界成本，不能正式晋升；96宽未带来严格进步。重复训练与声线分配的干预均保存负面结果。新词相对旧词新声线的误差优势在8个词族簇重采样不稳定，不能据此宣称普遍提升。
+
+复现方法：使用固定原厂模型及精确原件、冻结旧和新增槽，训练侧选择独立的新词族/voice，读取报告所列 Baseline/Candidate SHA、同一调度哈希、各臂实际帧数与匹配对照；语料、完整逐条结果及权重留存私有证据包，不通过公开目录重复扩张。参考 [Synth4KWS](https://arxiv.org/abs/2407.16840) 与 [LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)，此处为独立有界实验，非复现论文。继续优先真正交叉文本×多声线×渲染器，放大普通声学覆盖并保持完全独立的新词族验证；待高容量真正泛化再蒸馏。纯合成研究未完成真实产品和设备验收。
+
+### V566–V572：等配额同词族跨渲染 vs 嵌套源混合
+
+384 条原始普通合成（16新训练词族256全网格、8新留出词族128），Piper和Kale各两训练、两留出声线，完整/真实前缀/短尾词/竞争尾词四角色。共用实际 vendor G2P 字符串，不声称独立G2P或此前未见渲染器。 `cross_renderer_allocation.py` 提供互补嵌套与交叉的确定性组级分配，每臂128新增行、每实际voice32、每词族8行，互补臂合并使用同一256训练原件。两个互补分配不是独立随机种子。固定16旧+16新回放，同宽度同初始化，八臂各192更新/6144呈现，总1536更新49152呈现；配对新增帧差24（两互补臂合计完全一致），真实时长不可强行等长。累计110数值测试normal/-O/-OO实际通过。
+
+双冻结观察器全原件768真实raw forward，严格双一致新训练 Piper31/128、Kale47/128，留出Piper18/64、Kale31/64，完整四角色双严格0/32。另4480冻结学生前向、2048同训练词族未见网格读出。该诊断在嵌套臂未见的是另一渲染、交叉臂未见的是同渲染另一声线，不是独立词族泛化。新128双源留出弱合同MBR错误和完整（每个宽度平均两互补分配）：48宽嵌套627.5、交叉604.5，完整均1.5/128；96宽嵌套589、交叉605.5，完整2.5 vs2/128。各臂新完整1–3/128。独立8词族簇描述性配对重采样不支持普遍交叉收益，96宽反向，历史目标意图未稳定改善。原始训练参考与从实际vendor IPA产生的粗ARPA路径236/256相符，新留出128/128相符；回读HuBERT原后验、不新增推理、保留原闸门，路径union没有增加严格正确行。不能靠修改标签、加参数或单纯跨源交叉制造验收成功。
+
+参考 [Synthetic Data’s Transformative Role](https://www.isca-archive.org/syndata4genai_2024/park24b_syndata4genai.pdf) 和 [WAVe](https://www.sciencedirect.com/science/article/pii/S0020025526005220) 关于合成域差异及音频/文本核验。此为独立有界设计，非复现论文。下一步以具有完整发音证据的独立普通源、大容量声学表示上界与盲测学习曲线为主，足够泛化后再蒸馏端侧。无目标、真人训练、产品或实际SSC305验收。所有候选SHA、原件、失败记录和复现私存，公开聚合不新增版本目录。
+
+### V573–V583：预训练声学表示上界、监督低秩及因果学生迁移
+
+冻结V566 256普通训练原件，保留128旧留出回归，新增128条8新词族双源独立声线留出。两原厂模型冻结tap中/晚层1024次真实前向，另8原始模型比对；384旧原件×两模型逐条缓存后验等价，最大log posterior差 <1e-6、argmax零改变。新原件G2P允许路径与手工ARPA全部一致，仍是合成意图非独立真实发音。Whistle512维40ms/HuBERT768维20ms原生帧率。共用43类ARPA空间（原厂Whistle单列native IPA合同），训练只用已知普通训练侧完整候选路径，不用目标或留出选择。
+
+`frozen_projection.py` 提供等utterance质量训练侧归一及 PCA；`supervised_readout.py` 实现task-trained affine/linear bottleneck/nonlinear读出和精确logit梯度。16匹配读出臂2048实际更新65536呈现，18读出模型4608冻结后验评价；原厂与候选所有类别开放beam24、精确全序列重评分、有限MBR及同音频真四候选的闭集比较。新128原件：Mel线性841错误/0MBR完整/10闭整组，Whistle晚层完整197/30/32，PCA32 394/8/10，监督rank32 248/25/32，HuBERT晚层完整257/27/27，监督rank32 229/47/28，MLP96 149/43/32，2帧均值40ms全维181/43/29。PCA128本固定优化预算下失败，不推断所有PCA拟合都无效。原厂HuBERT106/68/31，同原件Whistle原厂native另空间141/57/32。双原厂各自严格greedy一致38/128、四角色双严格1/32，未校准闭集融合32/32，不能以闭集相对排名替代开放完整或自然误触发。监督rank32可代数折叠为单线性读出，真实128×2冻结特征最大差8.53e-14、argmax零改变；预训练计算仍非因果、非端侧就绪。
+
+六轻量因果学生768更新24576呈现、1536冻结学生前向；同普通语料、40ms计数匹配（非独立音素边界），旧native backbone、统一ARPA head零初始化或近似native-informed暖启，对照CTC、supervised Whistle posterior KD和supervised hidden96辅助。零输出头塌缩；暖启纯CTC561/0/15，posterior579/2/9，hidden560/1/14。没有稳健蒸馏收益，严禁晋升。下一代利用可靠的大模型闭集普通声学分布进行精确候选序列相对学习，而非继续堆逐帧KD或加参数。原有目标发音准入、真实产品/设备验收继续暂缓。
+
+公开精确解码优化保留原beam与MBR，等长hypothesis批量精确质量+整数bit-vector编辑距离；16实际cached raw后验原新MAP/MBR、beam及logmass完全一致，进程CPU诊断8.61→6.72秒，非SSC305实测。116累计数值测试 normal/-O/-OO通过。首次评测序列化失败保留日志，修复numpy标量后按四条件组原子证据续作，未重训。完整原件、冻结表示、实际候选权重和实验回执保留私有。科研参考：[HuBERT](https://arxiv.org/abs/2106.07447)、[PhonMatchNet](https://www.isca-archive.org/interspeech_2023/lee23d_interspeech.html)；独立科研、非复现论文结果。
+
+### V584–V595：精确候选序列蒸馏、绝对补集与端侧迁移反证
+
+128新普通原件（8新词族、四角色、Piper/Kale各两留出声线），两原厂原始实际推理256次。新source的双严格greedy仅26/128，完整四角色3/32；原厂四候选融合闭集28/32，时长/active nuisance远低于实际候选排名但不等于同统计。原新留出vendor ARPA粗合同120/128相符，8不一致；HuBERT缓存回读union未新增完整正确，不修改原手工闸门。
+
+`candidate_sequence_distill.py` 精确计算不相交完整CTC序列并集、不可达掩码、有限候选条件KL及完整并集之外的OTHER概率与logit梯度。条件归一只表示该四候选内概率，绝对补集不是自然误触发标签。穷举真实路径的数学测试、梯度有限差分、重复/不可达/重叠防御，119累计数值测试normal/-O/-OO实际通过。固定V581暖启CTC学生、同256普通训练原件，原厂Whistle和HuBERT缓存实际后验得到训练四候选top255/256；固定T4 teacher概率融合、真候选概率匹配而其余均匀、错候选反序软分布控制，硬T1/T4及纯CTC。另同ARPA已训练Whistle全维读出teacher精确四候选总质量平均0.8536、训练闭集256/256，条件 vs 包含OTHER绝对KD；匹配同观察时钟padding对照及函数保持宽96对照。共14实际臂1344更新43008呈现，5760次冻结学生评估、1920次绝对概率审计前向、4096次训练保存核验前向。初次8臂全部训练完成保存权重后numpy标量JSON导出失败，原日志保留，实际SHA及最后train统计回读恢复，不重训。
+
+128新普通原件（开放MBR错误/完整/四候选闭组/同钟双条件组）：repeat CTC562/1/3/19，硬T4 560/0/11/21，双原厂teacher559/0/5/21，匹配均匀574/0/3/18，反序570/0/3/21；同ARPA teacher绝对557/1/3/19，条件566/1/4/22；padded CTC564/1/4/19，padded dual560/1/5/20；宽CTC563/0/3/20、宽dual557/0/4/19。新全部候选严格开放至多1/128，拒绝晋升。硬T4 closed3→11但绝对四候选mean log mass−16.70→−18.72（约0.13倍），正确mean log mass−20.41→−20.63；相对排名改善不能冒充绝对声学能力。逐原件绝对正确、四候选并集、blank概率按源/角色/词族留私有，公开只聚合。所有源配对及实际帧量保留。基于本轮真实反证，不继续仅堆CTC候选辅助；优先普通短语音频-音素查询匹配和单调定位因果学生，保持独立完整发音、绝对质量及同钟拒绝闸门。参考 [PhonMatchNet](https://www.isca-archive.org/interspeech_2023/lee23d_interspeech.html)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)、[Oracle Teacher](https://arxiv.org/abs/2111.03664)，此为独立实验非文献复现。纯合成非商业科研，真实目标及真机验收仍暂缓。
+
+### V596–V617：直接音频—音素查询匹配、前缀峰值绝对拒绝及C11头
+
+相对仅靠全CTC候选排序，换用双流查询条件表示及单调路径评分。三批新普通独立词族128+128+64=320实际原件、两冻结原厂观察器640真实raw推理。固定训练352实际普通原件（V566 256+旧两渲染各48，源各176），同组实际最大观察clock加160ms真实静音、不作尾帧flush。每真实音频4个真角色query、词族外等长度查询、保留carrier的重排/反序查询，固定平衡BCE，另测试实际纯静音训练，绝不将这些控制声称真人自然FAR。
+
+公开 `monotonic_query_match.py` 精确stay/advance完整对齐动态规划，每个查询状态至少一帧，log-mean-exp路径计数及帧数归一，已知起点的显式有界prefix forward-only；`query_match_head.py` 可训练的上下文音素嵌入与共享声学投影，数值梯度、路径数不变性、不可达与时钟prefix等价测试。冻结原因果backbone vs 联合普通CTC、排序辅助、Mel/长度/无序控制、静音对照等8臂各88更新；3臂同warm direct head对比重复训练/真实非full终点负例/最大prefix负例各44更新；2臂同组同声线实际完整正例与真负例的固定margin成对训练，matched终点vs prefix peak各44更新。13实际臂924更新、29568音频呈现、177408基础query对、2112额外负例、2112额外pair。4224实际评估行（含暴露回归），各自真实raw/同钟完整、6查询、实际纯静音与已知起点prefix扫描；共享冻结backbone缓存，只对joint重算开放CTC。
+
+第一新128：同钟四角色闭整组长度0/32、Mel1、bag1、单调path17、rank19、joint-rank19；单调完整26/32、false full22/96、prefix scan false51/96。冻结模型保留开放CTC，joint-rank也仅1/128开放完整。第二新128：重复训练扫描真31/32、误30/96；真实负例峰值训练真15/32、误10/96，明确召回代价。第三独立64：真实同词族同源同声线同clock pair margin，终点对照扫描真16/16、误27/48；pair-peak真16/16、误12/48（Piper14→7、Kale13→5），最终clock真16/16、误12/48不变，闭整组9→8/16。另一已暴露128上pair-peak相较pair-final真扫描31→21/32且误31→13/96，不能宣称召回普遍保持。固定零logit线仅研究比较，不声称产品校准、自然FAR或连续流式触发。
+
+C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内部分配、状态float数组；`query_match_head_c11.c/.h` 实际query上下文预计算、声学投影、local dot与逐帧DP，GCC -std=c11 -O2 -Wall -Wextra -Werror运行两个C11契约测试，编译测试纳入原自动入口（当前主机Clang不可用）。256真实held缓存query分数5756次prefix数学差5.70e-7，零决策变化，最大DP状态56字节；完整C11头192实际held缓存声学hidden流4292次prefix差9.85e-7，局部4.24e-6，零决策变化。私有实际pair-peak头8042参数、32168字节float32LE权重布局与单列原backbone SHA，尚需完整端侧因果backbone和滑窗运行。127累计数值/编译契约normal/-O/-OO真实通过，未改变CI门限。参考 [PhonMatchNet](https://www.isca-archive.org/interspeech_2023/lee23d_interspeech.html)、[Learning Audio-Text Agreement](https://www.isca-archive.org/interspeech_2022/shin22_interspeech.html)、[Soft-DTW](https://arxiv.org/abs/1703.01541)，独立有界实现非文献复现。下一代验证真实普通流、边界确认和绝对拒绝，同时完整接入因果runtime；无正式目标训练或真实SSC305验收。全部失败及原件、代码、SHA与复现私有保存，公开统一聚合。
+
+### V618–V634：精确多起点流式查询、全C11运行与真实整句反证
+
+年龄归一会改变候选排序：两状态三tick局部1、2、2，raw mass旧起点5.693>新4，但归一1.667<2。不能合并不同年龄raw DP称作等价。W=75（40ms tick，3s最大窗口）独立窗口穷举和caller-owned精确年龄环；每tick局部query分数仅计算一次。边界和事件独立比较rising、两tick、end token、end+两tick、峰值延迟以及步长2近似。
+
+320实际新合成原件：两批各128普通四角色双源双held声线，另64完整句子内部带查询；Piper每批留出声线不同，Kale沿用held声线，不证明语音基础模型谱系独立。仅用既有352条普通合成训练原件，88组、176真实拼接流encoder前向；3臂共144更新、2112组训练呈现、8448基础query对、2112困难成对窗。固定warm head/encoder/学习率与阈值；clip对照、连续正负最大窗margin、额外absolute BCE分开。
+
+第一新批混合流rise pair-final命中54/64，纯负流误90；pair-peak命中47/64，误44。第二新批五冻结头：pair-final 57/64、103；pair-peak 44/64、54；clip 39/64、51；stream-margin 52/64、57；stream-absolute 33/64、25。连续margin比等步clip多13正命中但多6纯负事件，absolute仍偏低召回。人工拼接及能量端点代理不是真实声学端点，实际发出样本时钟计命中、早晚、重复与误事件；绝不当自然FAR。4面板704冻结模型-流读出、6,793,744实际年龄分数独立对照、零阈值变化。真正64完整句子（无语音拼接）clip-level any：pair-final真12/16、负18/48；pair-peak真4/16、负6/48；clip真1/16、负3/48；stream-margin真7/16、负12/48；stream-absolute真3/16、负1/48。曝光后边界消融（不同score，非等价）stream-margin两端删真13/16、负24/48。不能简单移除边界，下一阶段应真实整句上下文实训、独立声学边界和跨声源完整证据。
+
+完整C11主机实现 pcm40_c11、causal_conv_gru、multistart_query、pcm_query_runtime：16k PCM到80mel、40ms 160维堆叠、归一、冻结causal Conv+GRU、query投影及全年龄窗口分数，无末端padding、无跨clip重置。真实pair-peak及新stream-margin头在160条连续PCM回放共31,129 ticks、1,546,337窗口分数，最大差2.15e-6、零阈值判定变化，两不同块划分逐值相同。GCC host纯C benchmark pair-peak 2.222488s/731.989875s音频，stream-margin 1.429615s/518.525875s；非SSC305 CPU或截止时间保证。pair-peak实际最大预分配23292字节（共享表、runtime、query embedding、全年龄ring和输出），权重182248字节（encoder/normalizer及单头），栈另计，GCC frame估算8912 byte。新三臂真实权重float32LE私有导出。新增 exact_window_search.py 独立穷举和事件策略内核，192实际缓存查询流全部逐值一致。132累计数值与C11编译契约 normal/-O/-OO 通过。失败和初始序列化错误均保留，真实产品与SSC305验收暂缓，纯合成非商业研究，无目标准入。
+
+技术参考：[CTC-aligned Audio-Text Embedding](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Cross-layer Discrimination Consistency](https://arxiv.org/abs/2412.12635)、[Streaming Small-Footprint KWS](https://openreview.net/pdf?id=B1xI_CgtvS)、[Memory Efficient Subsequence DTW](https://xavieranguera.com/papers/sdtw_icme2013.pdf)。自主不同归一目标和实验，不冒称文献复现。
+
+### V635–V660：整句上下文实训、双视角弱定位、真实大模型上界与声学编码器改变
+
+纯合成非商业普通科研，未将目标发音加入训练。1280条新原始单次整句合成：704训练（既有352普通词组×两原生载体）、256第一新词族双源独立载体、64 Flock第三源原生整句压力、128同新载体/声线已曝光普通词族控制、128第二新词族新载体。真实提交token、原始波形与模型回执私有留存。Kale分片最终报告引用错误，从原件SHA逐行回执恢复，没有重复生成。
+
+双视角弱定位 acoustic_anchor.py：同声线独立合成的孤立参考与完整句，以归一Mel/冻结hidden两个视角、固定长度区间时间伸缩余弦匹配。完整组111/176双视角一致，159/176正确模板得分优于竞争模板；并非独立音素边界真值，定位不一致回退无约束最大窗。state_balanced_query.py 的完整Viterbi状态核心softmin只作训练辅助，未将路径作为声学真值或改变部署分数。7个真实query头训练臂308更新、4928组呈现，首5臂等步孤立对照、整句最大窗、弱定位、核心状态辅助、绝对BCE，后2臂在首新面板曝光后固定整句/mixed BCE目标，只训练原训练数据，第二新词族载体冻结独立测试。
+
+第一新64正例/192负例固定rise：前序stream-margin 3/64、4/192；clip 0/64、1/192；whole-anchor 17/64、17/192；whole-core 17/64、14/192；whole-absolute 12/64、11/192。第二新32正例/96负例，两额外BCE臂都仅1/32、2/96，闭组22/32和21/32；不晋升。第三源whole-core 11/16、11/48，真实HuBERT严格完整子串正仅2/16（负0/48）；不作源准入。历史双目标仅20可用明确短语意图原件+48早期普通原件，12旧原件未找到不重构；共享query头历史诊断仍存在目标漏报、近音和其他query误触，不是双独立部署模型。
+
+实际592次原始整句大语音观察器推理：HuBERT256第一新, Whistle已固定非官方量化模型256（完整映射覆盖128，其余原结果保留不评分）、Flock HuBERT64、第二新Whistle覆盖子集16。substring_edit.py严格完整query相对子串最小编辑，HuBERT严格正26/64负0/192，Whistle严格正9/32负0/96；第二新子集严格正0/4但相对12/12。冻结HuBERT完整首末phone端点相对上界第一新60/64闭组、188/192两两，第三源12/16、43/48；相对能力不等于已验证完整发音，不能作为目标准入。轻量query头典型39/64闭组，明确声学encoder泛化为重点。
+
+追加真实普通整句39-phone声学encoder CTC与等步孤立对照，分别44更新/704呈现，完整载体意图路径预声明且全部可达、不声称独立音素真值。冻结初始第一新256句phone errors6077/7968，等步孤立5975、整句5850；完整句严格0/256三者。相对CTC闭组35/64→38/64，两两152/192→162/192；旧whole-core冻结query头在新encoder正18/64、负12/192（原17、14）。相对教师60/64还有很大差距，不晋升。整句encoder/CTC读出权重私有实际导出；ctc_readout_c11稳定log-softmax、适配后20173真实归一特征tick，C11与Python最大log posterior差2.47e-5、零argmax变化。此前whole-anchor全256真实PCM句完整C11链565277窗口、最大差2.60e-6、所有6事件规则判定一致、815.628s音频的主机纯C CPU7.209s；非SSC305。七个query头与新encoder实际权重私有保存。141累计数值及C11编译契约normal/-O/-OO通过。
+
+下一代应把强教师真正完整句的声学相对证据与端点约束引入小encoder，先验证跨词族/源和强教师到学生的迁移，再联合查询拒绝与独立目标发音准入。保持真实整句、固定阈值及对照，绝不以调整阈值、相对排序或host数值一致冒充产品验收。
+
+技术参考：[Learning Audio-Text Agreement](https://arxiv.org/abs/2206.15400)、[Streaming Open-vocabulary KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[Metric Learning for User-defined KWS](https://arxiv.org/abs/2211.00439)、[Training Keyword Spotters with Limited and Synthesized Speech Data](https://research.google/pubs/training-keyword-spotters-with-limited-and-synthesized-speech-data/)。独立科研而非文献复现。
+
+### V661–V679：强教师整句后验迁移、同帧循环状态诊断及负结果
+
+384条新原始合成（128同源同held声线各自身角色孤立参考、256新词族新载体整句），704既有训练整句＋64预登记新留出同PCM HuBERT真实推理，合计768。固定教师卷积400 sample/320 hop与学生四帧堆叠880/640物理overlap加权；352先前归一特征逐值一致。教师为非因果，完整声明路径条件占据属于弱文本合同，不是真实音素边界。训练组174/176完整教师relative，独立新64子集16/16组、48/48对照、严格完整子串正10/16负0/48。教师端点固定首/末phone的DP质量与梯度数值在实际窗口校验。teacher_clock_contract.py、ctc_endpoint_loss.py提供可复用精确时钟/端点目标，gru_history_counterfactual.py提供仅重置GRU而保留相同pre-GRU卷积激活的诊断。
+
+实际256曝光整句弱定位：完整54/64通过双视角孤立参考及教师弱区间相交（非独立边界），B局部候选13→C仅重置GRU19，但竞争尾负10→15，短尾0→2，Piper完整正4→4，Kale9→15。回到原部署连续state。W75扩至125共用窗逐值相同，正18/64、竞争负12/64不变；各自身实际同声线孤立参考完整正44/64，竞争负40/64，孤立也非拒绝解决。真实训练侧时间偏差：raw KL从0延迟2.291降至固定40ms的1.671，教师blank均值0.786与学生0.600；不表示识别改善。
+
+六个encoder臂各44更新/1408音频，全CTC对照、raw posterior、delayed、完整声明路径conditional occupancy、强教师相对端点span、span+delayed；另两个预登记等步CTC和span-delayed encoder固定的实际query头适配，各44更新/1408 query对。总352更新、8448 encoder音频呈现、2816 query呈现。只训练原704普通整句，未读留出或目标。冻结实际评估CTC窗口9,060,975与query窗口10,988,280。新独立64组原V658 encoder relative46/64，六新41、42、40、40、40、38/64；整句错误原4900/6800，六新4963、5164、5062、5160、4979、5056；所有严格完整句0/256。固定rise旧core正15/64负24/192，等步CTC+适配14/64负24/192，span+delay适配13/64负19/192。第三源相对9→12/16但绝对正10→8/16负11→12/48，不能晋升。新教师同16组原学生13/16、等步CTC14、raw/delay/conditional12、span和联合13，明显差于教师16/16。教师弱窗局部相对原14/16、CTC15/16、span15/16，原全局13/16、CTC14/16、span13/16；局部和全局误窗都需要优化。曝光四候选同窗reference-assisted margin单独评分，把16正、48负全判为margin>0；新组闭组较原raw下降，Flock联合相对提升不构成绝对拒绝。否决直接同窗margin触发。
+
+旧历史意图20明确短语、48普通原件实际原件重算，12缺失不重构。新共享query的两侧历史召回均未达标，不能当两个独立目标模型。强教师相对区分高，但当前posterior KD和教师峰值span辅助未稳健迁移；保留V658研究基线，停止同类增加训练步数。下一阶段改为学生实际最高误窗采矿，由强教师在同物理窗同时给出完整phone/context证据和相对监督，再针对跨音源/上下文表示迁移及绝对拒绝联合学习。目标准入仍未建立，真实产品与SSC305验收暂缓。
+
+真实预登记span-delayed＋适配头完整C11 PCM在64新整句原件131719次可达窗口，最大误差1.97e-6，零阈值判定与六事件规则变化；新encoder C11归一特征CTC后验最大误差1.74e-5，零argmax变化，主机纯C CPU1.10387s/199.143s音频，表+状态+分数最大24244 bytes不含权重/栈。6实际encoder和2适配query头全部私有float32LE导出。149累计数值/C11契约 normal/-O/-OO 通过，未冒称实际ARM。失败、原始后验、训练权重、复现命令均保留统一证据索引。
+
+技术参考：[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[Alignment Consistent CTC KD](https://www.microsoft.com/en-us/research/publication/improving-knowledge-distillation-of-ctc-trained-acoustic-models-with-alignment-consistent-ensemble-and-target-delay/)、[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[Discriminative Keyword Spotting](https://research.google/pubs/discriminative-keyword-spotting/)。自主固定时钟/真实窗实验，不声称复现文献。
+
+### V680–V700：学生实际最高误窗采矿、二阶段复核及教师局部表示迁移
+
+纯合成非商业普通科研。复用704已核对训练侧真实教师后验，实体化全部合法强教师CTC endpoint分数窗。同物理声学区间仅允许教师span在学生支持内，不能跳到另一处教师最佳窗。hard_window_mining.py 提供确定性高分非重叠选择、同物理窗教师分数和固定非零负例权重。初始176组1056负候选、87学生真实超零阈值负窗，教师同窗正相对负更强87/87，11/87与旧教师峰值窗重叠不足一半。相对证据并非独立音素真值。
+
+六个同起点/数据/44步臂：teacher峰窗对照、student hard1、hard2、hard2-teacher、joint-hard2、joint-teacher。后两联合实际encoder梯度与完整声明CTC及同学生窗局部端点margin。每臂352组/1408音频呈现，未读留出。第一新128单次整句原件全32正/96负固定rise：原11/32、7/96；teacher峰窗17/32、25/96；hard1 13/32、8/96；hard2与教师weight均15/32、12/96；joint-teacher16/32、11/96。联合CTC相对原21/32→25/32（joint-hard2）或24/32（联合teacher），严格完整句0。第二独立新128：原7/32、5/96；hard1 9/32、4/96；hard2 10/32、4/96；hard2-teacher 11/32、4/96；joint-teacher9/32、4/96。教师weight有小幅额外收益但首新负例增加及召回仍低；保留普通研究候选，不晋升。两个独立新各64实际HuBERT原始同PCM，均16/16相对闭组及48/48配对；严格正4/16与10/16，负0/48，不能当目标真值。
+
+二阶段复核器：训练侧2451实际去重窗口，每tick至多两个相同合法年龄候选（query与CTC各最高）。window_verifier.py 与 C11 复核特征含完整Viterbi核心状态均值/min/末项/边界、两种score与时长。5真实臂duration-only、双score、全特征linear、16隐层MLP、teacher-MLP各100全批梯度更新。第一新teacher-MLP正13/32负14/96（原11/32、7/96）；第二新16/32负15/96（原7/32、5/96）；第三Flock正9/16、负7/48（原10/16、11/48）。不能代替绝对拒绝，duration-only全部正负触发。C11 standalone特征与五个模型在7786真实候选窗38930分数读回，最大特征差9.54e-7、零logit判定变化；最大workspace1183字节，MLP权重/归一/列布局740字节。候选扫描仍Python，不冒称完整C11二阶段部署。
+
+实际中6/末12层HuBERT 256真实训练整句推理（64预声明source/context组），同PCM原posterior数值最大差9.54e-7、argmax零变化，隐藏按真实物理support池化。local_relation_distill.py：实际student选窗均值减自身整句均值、归一四角色向量Gram，严格同帧梯度。两新联合臂rel-mid和rel-late各44更新/1408音频，匹配joint-hard2等步控制已实际完成故不重复。第二新独立32/96控制9正6负，两个表示蒸馏同9正6负，CTC闭组均27/32；实际encoder比控制仅相对L2变化约0.17%与0.16%，不改跨词族性能。两个旧曝光/第三源读出无稳健改善，否决仅窗均值几何。实际新合成256、真实新teacher 384推理（两新子集128＋tapped256），8头/encoder臂352更新11264音频呈现，5复核器500全批更新；所有失败和原始缓存、代码、训练SHA完整保留。
+
+实际joint-teacher与rel-mid两批各64原始整句全C11 PCM，对比128746+116533=245279窗口；六事件规则/零阈值判定、CTC argmax均无变化，原始query最大差约1.8e-6；纯C host实际1.102946s/191.407625s及1.148639s/186.115625s音频，非SSC305。158累计数值与C11自动契约 normal/-O/-OO 通过。历史20明确目标意图+48普通原件实际重算，12缺失不重构，新模型尚不能满足双独立目标。保留原V658基线和hard2-teacher普通候选证据。下一代避免窗均值/阈值和全后验反复试验，重点逐phone局部强教师正负对照及同上下文最难辅音、末尾状态证据，并拓宽经验证的声源/普通词族覆盖。未建立目标准入，真实产品及SSC305继续暂缓。
+
+技术参考：[Regional Hard-Example Mining](https://ieeexplore.ieee.org/document/9053009/)、[Re-weighted Interval Loss](https://www.isca-archive.org/interspeech_2020/zhang20u_interspeech.html)、[Heterogeneous Knowledge Distillation](https://www.isca-archive.org/interspeech_2022/lee22_interspeech.html)、[Dual Data Scaling for Two-stage KWS](https://arxiv.org/abs/2510.10740)。自主对照不冒称论文复现。
+
+### V701–V716：局部音素状态对立、定向补语料与定位解耦
+
+前序 V680–V700 研究提交 `63b1ddf0bb83dfcd1c7c1b0ede0433cabd0cadc9` CI 51861389431 15/15 成功；main `e035b12f3e309bc0850dce1120fb90140aef19e8` 不变。纯合成普通语料、非商业科研。对原704真实教师后验执行声明路径完整变体单差异约束，176组中100/100合格单音素对立双角色教师同窗全序列和局部log odds均正确，76组不适用。三类关键对立仅4、4、0训练组。 `phone_state_contrast.py` 提供精确端点CTC逐位置后验（重复音素不合并）、单差异路径约束和固定权重双音素logistic精确梯度。新增两个联合模型各44实际更新/1408音频呈现，与既有同预算无辅助对照比较；逐状态与均匀同窗权重归一相同。
+
+128全新整句（4词族、两个源、两held声音、两新载体），64独立预登记同PCM教师前向，教师双角色同窗正确14/16，学生实际局部双正确6/16且新增辅助未增益。全新固定零阈值正/负原21/32、44/96，等步无辅助24/32、47/96，state和uniform同23/32、48/96。CTC闭组原14/32、无辅助17/32、state20/32、uniform18/32；严格整句0。旧曝光及第三独立源不支持晋升。两模型真实权重私有导出，state预登记64真实新PCM C11 host共127562窗，最大分差1.685e-6，六事件及零阈值判定、CTC argmax均零变化；纯C host 1.476202s/192.662375s音频，最大运行分配22816字节（不含模型权重/栈）；163契约normal/-O/-OO全通过。全发现285可执行测试均过，另torch模块本地不可运行，未冒称全测试覆盖。68历史原件真实诊断未建立双目标声学真值。
+
+新增六独立普通单差异词族96真实整句和96实际教师前向，44/48组、88/96行弱相对准入。实际144个小型ridge probes（原/新/合并、双源联合/单源训练、三表示和定位/均匀对照），固定L2、训练归一。 `local_phone_probe.py` 提供训练only标准化/固定线性读出。合并训练在有teacher状态定位的16 held组，GRU13/16、Mel12/16、pre-GRU11/16双正确，均匀窗分别0/16、2/16、2/16；直接CTC头6/16。单源迁移依然不稳。完全去教师定位、固定probe在学生CTC或query最高窗条件状态上读回全部128音频，CTC最高仅10/32双正确，query最高仅8/32；峰窗合取降低负例亦损失召回。证明局部信息存在，主要制约从单纯缺数据转向可泛化因果状态定位。该诊断非完整连续runtime复核，不晋升。224新原始合成、160新真实教师前向、88联合更新、2816音频呈现、144实际ridge拟合，失败和复现证据完整保存。目标训练未准入，真实产品/SSC305未运行。
+
+参考：[W-CTC forced alignment](https://www.isca-archive.org/interspeech_2025/kim25d_interspeech.html)、[KFC-KWS](https://arxiv.org/abs/2606.10365)、[When CTC Training Meets Acoustic Landmarks](https://arxiv.org/abs/1811.02063)。本研究是独立对照，不冒称复现论文。
+
+### V717–V734：因果条件状态定位与同窗竞争分类
+
+前序提交 `74171ae8577646c0eb4f10d69b326e696b0a52d1` CI 51863574903 15/15成功；main `e035b12f3e309bc0850dce1120fb90140aef19e8` 不变。原固定288普通真实teacher表示（200历史单差异角色、88定向角色），完整端点state含blank和repeat，物理时钟overlap投影到学生窗、再投影到合法单调路径。用可达目标期望能量与精确状态路径partition训练残差状态模型，encoder及原query头冻结。五模型（Mel/GRU/mix定位、mix错位2tick、mix均匀）各96次梯度更新、1152音频呈现，同预算480更新/5760呈现。 `conditional_state_locator.py` 提供精确可达状态后验及解析损失、同窗双竞争路径各时间归一后等权平均。条件能量不等于校准检测概率。
+
+两批各128全新普通合成整句，均4词族×4角色×双源×双held声音×两新载体；各64预声明教师同PCM真实推理，共256新原件、128新teacher推理。第一新16组32完整/近音角色：CTC学生自主候选窗的弱teacher状态中心平均偏差42.43→17.33ms、重叠0.283→0.620，错位对照84.23ms/0.109，均匀58.60ms/0.225；query窗87.38→46.77ms。第二新CTC峰候选窗弱teacher位置126.62→99.43ms，重叠0.214→0.490，错位153.92ms/0.047；同窗弱状态质量≥90%仅29/32。第二新query峰中心偏差118.39→121.54ms虽重叠0.135→0.425，仍表明定位有边界及路径候选问题。弱非因果teacher参考并非独立标注真值。
+
+实际每高tick最多两候选同窗query/CTC最高、原零阈值不变，冻结局部probe。第一新原正11/32负9/96，原CTC定位+Mel旧probe 11/32负3/96，mix-state+Mel旧probe 11/32负4/96；前次曝光原21/32负44/96、Mel-state 21/32负33/96。再用已准入52组104普通原件、208个真实教师无关峰窗训练81个ridge对立分类器；原/学到的定位、同窗双分支等权，query/CTC/双峰三构造和三表示全部保留。27新臂（三独立对立各一fit）加6冻探针在第二新及第一曝光整句真实逐tick评估。第二新原24/32负47/96，CTC-mix-Mel21/32负31/96；CTC-mix-conv23/32负40/96；CTC双分支Mel21/32负35/96。第一曝光CTC-mix-Mel9/32负5/96（原11/32负9/96）。没有同时保持正召回与绝对负拒绝；硬合取结构不会增加原漏唤机会。研究组件保留、新模型不晋升。
+
+`conditional_state_locator_c11.c/.h` 预投影+精确端点单state占据 caller-owned C11，实际第一新64固定因果特征172候选窗，第二新64固定特征410窗双分支，Py/C最大能量差约3.1e-11、占据约9.8e-12，探针符号零差异。纯局部函数host CPU分别0.04916s与0.67388s、最大工作区69584/118408字节（不含完整音频链与模型权重），不是SSC305实测。五定位器实际权重私有导出，167 CI入口契约normal/-O/-OO通过。所有真实原始记录、指标、淘汰理由、权重SHA和复现脚本存私有完整档案；公开只保留可复用代码、聚合指标和报告哈希。真实产品与SSC305继续暂缓，不改目标训练准入。
+
+参考：[CTC-aligned Audio-Text Embedding](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[CTC-synchronous Training](https://arxiv.org/abs/2005.04712)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)。独立研究对照，非论文复现。
+
+### V735–V753：无原阈值门控的绝对事件学习
+
+前序 `e56683614d747d7a8151c179899898c7f0ec9e5c` CI 51866174326 初次托管GCC固定fixture HTTP503基础设施失败（job160352326445），已单独申请一次重跑；fixture/scorer未改变。Main `e035b12f3e309bc0850dce1120fb90140aef19e8` 未改。全量普通已有288 teacher弱对齐音频2840逐phone状态，4完整查询词族互斥fold和1全训练fit，实际5全phone类均衡ridge探针。全量覆盖32类、各折29/29/30/31，未覆盖类中性处理。训练事件头使用折外读出，避免同词族训练泄漏。 `aligned_event_evidence.py` 从冻结base/learned条件定位状态提取逐phone本类、竞争margin、弱probe及状态扩展，保留平均、最弱、末位、下四分位、标准差；max袋与soft袋损失及梯度测试。原704普通整句实际27531候选窗，174有实际弱正袋、2无正袋只保留真实负训练；每3tick两个真实候选及各全局峰，正附近密集候选无人工teacher窗，prefix/short/rival/明确wrong窗计负。8等步MLP16头各132更新（1056总更新），包含原score-only、base定位、mix定位、soft bag、逐窗BCE、额外成对margin、仅局部、移除弱probe。完全移除原score正门限，以训练事件logit零独立触发。
+
+两批128全新的普通完整合成语音，双源双held声音及两新载体。第一新原13/32正、20/96负，mix-no-probe 17/32、13/96（7原漏正恢复、3原正失去、8旧负移除、1新增负），hard2-teacher 17/32、18/96。第二新原1/32、2/96，base-hard 8/32、6/96（恢复7、失去0、新增4负），mix-soft14/32、15/96，mix-no-probe3/32、6/96。旧曝光原24/32、47/96，V688复核22/32、26/96，新mix-no-probe22/32、32/96。逐窗BCE几乎全触发，soft袋提高正的代价为高误触，硬袋仍未稳定。三面板实际45322候选窗、407898新/旧复核读出，按实际来源、原漏检恢复/原正丢失及负事件分开统计；不得把单面板净改善称为产品。
+
+两新64预登记原PCM实际教师128前向，完整相对闭组16/16与16/16，严格查询第一11/16（Piper3/8、Kale8/8）、第二3/16（Piper0/8、Kale3/8），负均0/48，不是独立发音真值。16真实普通拼接流205.188625s、9792实际候选窗，内部连续无reset；同一头与0阈值对照保留/移除旧gate。第一新混合/纯负综合：baseline2/8正、2负事件，hard2-teacher4/8、1负，mix-no-probe3/8、4负（gate对照0/8、0负），mix-soft5/8、12负（gate0/8、1负）。第二新baseline1/8、0负、hard2-teacher2/8、1负，mix-no-probe2/8、3负（gate1/8、0负），base-hard2/8、5负（gate1/8、0负）。真实恢复机制成立但代价不可接受；弱教师查询终点事件归因非自然FAR和真实时延。
+
+`aligned_event_evidence_c11.c/.h` 实际新64归一特征128峰窗，逐phone精确定位后聚合/八MLP C11读回。原1e-7数值sanity因spread差3.371747e-7失败，保留失败；诊断容差2e-6重新测实际最大聚合差3.371747e-7、logit差1.168461e-6、零符号差异（没有修改声学阈值）。Python负责encoder及局部能量，含对照wrapper host约2.697s、最大额外工作区36648B，非完整C11 PCM链或SSC305。170 CI入口契约normal/-O/-OO均通过，八实际事件头私有float32LE保存。历史68原件双查询真实只读，12缺失不重构，B mix-hard目标意图5/5、近1/5、其他1/58（原5/5、3/5、11/58），A仅1/5（原2/5），不建立独立目标发音或双模型晋升。
+
+现有结果支撑下一步解决“强教师完整词/跨源覆盖不足＋连续候选绝对事件泛化”，不应仅进一步降低门限或堆后置复核器。纯合成非商业普通研究，未导入真人或目标训练、真实产品与SSC305仍暂缓。参考：[Margin-aware contrastive streaming KWS](https://www.isca-archive.org/interspeech_2026/zhang26ha_interspeech.html)、[CLAD](https://arxiv.org/abs/2401.06485)、[End-to-end streaming KWS](https://arxiv.org/abs/1812.02802)，自主对照而非论文复现。
+
+### V754–V779：完整发音证据、双独立普通代理与carrier因果验证
+
+前序 V734 固定fixture HTTP503的失败GCC单job重跑后 CI 51866174326 达15/15；V753提交 `443ce1b9299a2473d1646f7883a26f8577875ed5` 已正常推进 PR #970，CI 51869791281；main `e035b12f3e309bc0850dce1120fb90140aef19e8` 未改变。352新原始显式IPA：192训练/96held普通合成、64全新Piper目标意图只读诊断；实际两结构观察器704前向。同词族完整双严格192训练仅26行，96相对组中双严格成对仅3组（A仅Piper一组/B仅Kale两组），双相对174/192，96held双严格23、双相对90。真正wake carrier的两目标各0/4双完整严格，64 target-intent总双严格仅1（A非wake carrier），目标训练未准入。普通词组按全部声明路径判定，旧native可选假设仅诊断。
+
+实际双独立普通代理：all/relative × CTC/paired和strict-row各5编码器/方向，10×96更新15360普通/旧anchor呈现，`paired_ctc_contrast.py` 提供共同CTC分母正反序列margin及解析梯度、源均衡采样。四个严格成对臂因源覆盖缺失明确NOT_RUN。B严格单行仅Piper1、Kale8，Piper重复384次，属过拟合诊断；初次完成权重及报告后numpy整数schedule JSON失败，精确seed/组ID/源计数重建，保留初始错误，无训练重跑。A held phone errors164→108(strict-row)，相对35→31/48；B198→127(relative-pair)，相对31→30/48。独立新Piper诊断A原0/4→1/4、近0→1/12，B原4/4保持、近9→7/12、其他15→10/48(relative-pair)。旧Kale/Flock意图A0/8→5/8同时近1→7/24；B8/8保留但近19→16/24(all-pair)。完整声学与拒绝仍不能晋升。
+
+新Piper局部物理：R/M定向低带差16/16，F3-F2方向5/7可测；V/B高带16/16（错位7/16、5/16），S/Z周期性13/16但晚移14/16，不能建立独立真实边界。 `full_ctc_state.py` 逐位置全路径边缘blank与重复状态后验。native token错误审计发现B类native schwa/双元音第二符号反复删除，旧OW替代并没有增加本次严格行；不能把模型token删除直接当音频无发音。hey目标A的HuBERT suffix2/4而say4/4，B hey suffix4/4但prefix0/4，carrier亦是瓶颈。
+
+同四声线/seed、suffix IPA原封，32新carrier标点/长度token干预、64实际观察器前向。B标点使HuBERT前缀3→7/8、Whistle1→6/8但完整双严格仍0，所有干预未准入。再补普通非目标Hey/Say carrier80新原件（48train/32held），160实际观察器前向；24训练组及16 held成对双相对均全过，双严格训练0、held3/32。独立A/B relative-pair父模型各48步carrier适配（1536呈现总计）。新held 32普通carrier A相对27→31、B27→30，完整0，错误153→136及152→138；但目标Piper诊断A1/4、近1/12不变、其他0→1/48；B4/4、近7/12、其他10/48全不变。单独carrier适配不是完整目标解决。
+
+两个阶段的独立权重真实完整C11 PCM各64流共128流前向（64独立原件重复两候选版本），45882可达窗口、6事件/零阈值/CTC argmax均零差；12实际代理编码器私有float32LE导出，173 CI入口数值与C11契约 normal/-O/-OO通过。464新原始合成、928真实observer前向、实际10+2独立普通代理模型1056更新16896呈现，四个strict成对臂不可运行。严格门槛不动、无目标或真人训练、真实产品及SSC305未验收。继续依靠跨源可验证的完整发音和错误拒绝，而不是只看局部相对性能或改阈值。
+
+参考：[LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)、[PhonMatchNet](https://arxiv.org/abs/2308.16511)、[Spell4TTS](https://www.isca-archive.org/ssw_2023/fong23_ssw.pdf)、[Adversarial TTS overfit](https://www.isca-archive.org/syndata4genai_2024/park24b_syndata4genai.html)。独立对照研究，非论文复现。
+
+### V780–V793：显式编辑干预、开放质量与拒绝
+
+192 新真实普通合成原件、384 两观察器实际推理；原完整、删除、替换、插入四角色，独立词族及声线。固定 held 双相对 68/96，删除 24/24、替换22/24、插入4/24；双严格1/96；完整四角色合格1/24。显式四角色外质量中位仍高达99.56%/99.996%，旧64目标意图全组0/16且两观察器规范路径质量均0/64超过所有单编辑质量。闭集相对选择不能当开放发音准入。源时长删除下降20/24、插入增长18/24，Piper仅6/12插入增长，Kale12/12；不是独立真实音素边界。 `edit_role_evidence.py` 精确并集/均匀路径均值/外部质量，解析共同分母多类梯度；176自动测试三种解释模式通过。
+
+A两臂四角色实际训练48步各；held相对23→21/22，严格0；B双源插入零合格，原四角色两臂明确NOT_RUN。另做独立B三角色删替探索，48步各，64普通相对42→45，strict仍0。共192真实更新2880次普通及anchor呈现，旧目标未参与训练。固定query头和阈值下A正1/4不变、近1→2/12；B正4/4不变、近7→8/9、其他10→12/48。两独立实际新权重C11完整PCM 64流、22941窗口，事件/CTC argmax无差（host，非SSC305）。全部候选拒绝；不改变任何正式准入或产品门禁。
+
+参考：[CTC phoneme-level pronunciation assessment](https://www.isca-archive.org/interspeech_2024/cao24b_interspeech.html)、[LCS-CTC](https://arxiv.org/abs/2508.03937)。独立有界实验，非论文复现。下一代应以可验证完整编辑、尤其插入的源声学机制代替反复代理模型训练。
+
+### V794–V821：固定时钟局部插音与合法普通词桥
+
+144 Flock真实原始渲染，固定总时长和种子下0/4/8/12帧插音/相邻blank互补；96等长PCM双向局部与旁区替换（5ms淡化、区域外逐样本不变）；另48 Piper/Kale自然插入held原件和96合法普通词最小插入对。合计288源渲染、96波形反事实、768实际双观察器前向。局部谱差在开发、held各12/12高于等长旁区，held约18%时长块占谱差中位70.34%；双观察器固定剂量正反完整held0/12，局部放入/移除两方向强于旁区5/12。源局部可控不等于完整音素真值。原四个匹配自然/剂量训练臂均NOT_RUN；跨渲染器人为辅音插入held6/24组，完整词族0/6。
+
+改用合法普通词单辅音起始最小插入，双相对开发24/24、held22/24（两源各11/12、完整族4/6），双严格held仅5/48，全组0；不同词族和位置不是单变量直接对照。四独立普通代理CTC/配对臂各48步（192真实更新、3072普通/anchor呈现），A配对held7→8/8、B两臂14→16/16，完整A1→0/16、B0/32。已曝光目标诊断固定query头和阈值：A配对1/4不变、近1→0/12；B CTC正4/4不变、近7→5/12、其他10→9/48。保留两方向研究候选，不晋升目标或产品。实际两配对新权重64目标诊断PCM流C11回读通过，host非SSC305。178测试normal/-O/-OO通过。可复用 `localized_wave_swap.py` 严格物理局部替换和相同长度对照。
+
+参考：[Coarticulation in Articulatory Speech Synthesis](https://doi.org/10.1371/journal.pone.0060603)、[Phoneme-level prosody control](https://arxiv.org/abs/2211.16307)。独立研究，非论文复现。
+
+### V822–V839：独立合法词复现、已知区间 donor/假插入、尾部泛化
+
+144新自然普通词原件，12独立合法词对，三个渲染器各双声线；另12独立源渲染donor（仅物理检查），72真实PCM派生插入：独立音素意图donor、同长度同RMS包络噪声、相邻原PCM等长RMS sham，区域外逐样本严格不变。432实际双观察器前向。新自然held起始23/24、尾部9/12双相对，完整双严格6/72；Flock donor held自然9/12，独立donor完整正反仅2/12，局部胜双sham5/12，局部/整句同时胜且正反2/12；尾部0/4。独立物理S/Z方向2/2，R/M低频1/2且F3-F2缺失，V/B高带0/2，不将失败过度归因识别端。新增严格已知区间插入和匹配sham算法/数值契约，180测试三解释模式全过。
+
+上一轮A最佳普通代理独立held相对11→9/12，B12/24不变、尾部1/12；四组新普通代理匹配48步（192更新3072音频呈现），A配对11/12恢复、B13/24且尾部3/12（Kale独有改善，Piper/Flock仍0/4）；全部严格0。144实际连续PCM流，每流四词、不重置编码器；固定rise A上一35正/21负→新36/28，B上一41/27→新47/43。旧目标诊断 A近0→2/12、B近5→9/12，目标正不变，否决新候选。C11两配对权重64诊断流22941窗口，事件及CTC argmax零差（host非SSC305）。定位词尾真实泛化瓶颈，原冻结研究基线与失败候选均留存，不降低任何产品门槛。
+
+参考：[Perceptual learning of co-articulation in speech](https://pmc.ncbi.nlm.nih.gov/articles/PMC2754852/)、[Acoustic cues in word segmentation](https://www.isca-archive.org/interspeech_2004/shatzman04_interspeech.pdf)。独立研究，不复现真人实验。
+
+### V840–V860：词尾上下文与高频局部证据头
+
+360新真实普通词最小尾音插入合成（280 R/M/V/B/S/Z＋80 N专项），18新词族、终止/后接元音对照、两开发源及第三Flock完全held，720实际双观察器前向。匹配同声线词族held普通42单位仅后接元音通过12、仅终止1、双23；N另12单位仅后接元音2、仅终止0、双10。56双相对且弱条件中心合格开发组用于七音素各三臂（10ms/40ms/偏移10ms），21独立实际head、2520更新80640袋呈现；非独立音频数量。108 held普通组10ms自主严格正负40/108、真57负22，40ms34/108、真68负36，偏移31/108、真50负26；N自主仅5/24、0/24、1/24。局部声学证据不能代替完整候选。
+
+216实际连续PCM流、每流4单词、固定generic查询/零阈值及120ms匹配延迟。A原完整查询候选正0/96；B旧研究同延迟158/336正152负→10ms门103正49负，召回损失，旧Vosen N门正4/4→0/4，不晋升。C11局部特征/点积分数/已知延迟门控实际216 held clips每臂，总79534帧、3888门判定零差；5136B状态、3844B每head权重，非端到端C11 Mel及SSC305。185测试三解释模式全部通过。下一阶段必须提升完整候选召回并联合局部尾音，不再硬门裁剪。
+
+参考：[Word boundary detection using landmarks](https://dspace.mit.edu/entities/publication/f0a5a9c4-b0f7-449f-86d4-c1875c5e3f99)、[Speech perception and lexical structure](https://pmc.ncbi.nlm.nih.gov/articles/PMC3514871/)，独立普通合成研究。
+
+### V861–V864：原生语音源可行性及原件接入
+
+当前会话无可调用的Dot原生TTS/ASR原始音频批量接口，语音便笺仅可发送手机，不能批量取得原始WAV；未发送、未用未批准的付费API。128个私有计划原生请求全部NOT_RUN，要求四请求声线槽×两语速＋目标/近音/普通校准。通用 `speech_batch_intake.py` 验证原件来源/模型/声线元数据、原始哈希、PCM重复及格式时长剪切等诊断QC；64既有Piper原件回归64 QC_ONLY_PASS，冒充原生源则64/64拒绝。历史双观察器完整严格1/64只读回，不能把音质通过当发音准入。188数值与契约测试三模式通过。未实际生成 native 原件、未执行 native 识别或新模型训练；取得可导出真实原件后才进入独立盲评。
+
+### V865–V870：会话可下载原始WAV实际批次
+
+用户明确要直接在会话生成音频文件，而非调用外部API。实际由已授权云电脑既有免费Piper LibriTTS-R medium（两个新voice）和Flock Speech（两已知voice），两语速、16目标意图/近音/普通控制合成128真实原始WAV，256本地独立音素观察器前向；两目标样音按原件SHA一致交付会话。不是内置原生Dot音频模型，V861的原生请求不混充，全部仍NOT_RUN。
+
+128原始工程QC通过，原始时长80.62秒，目标/近音64双相对38、双严格0、四角色全部严格0/16；普通64双严格3。音频文件可实际下载，不代表目标发音真值，全部目标/近音不训练。完整原件、声线/速度、SHA和独立观察器报告私有留存。
+
+### V871–V875：固定前缀因果性与候选召回联合学习反证
+
+108条既有普通合成原始PCM、54组两自然上下文对照，5臂等长干预，切前PCM及Mel前缀完全一致，冻结原始归一化和观察位置。1080次双观察器实际前向：重复控制全部零差；匹配上下文尾部替换使二者108/108局部后验变化，名义中心距切点至少80ms的4177/4177与2127/2127观察帧变化。反转与静音在101/108原件产生实际波形变化，二者局部也全部变化。因果V853冻结局部头540次评分，每个对照9051前缀帧零差零符号变化；整段分数仍可变。弱位置切点不是实际音素真值，结论仅限未来依赖，不排除自然连读局部声学变化。
+
+原V870观察器缓存分解：意图A双后缀4/8、B 0/8，双完整皆0/8；A/B单编辑边双局部相对17/32、23/32，与整句相对完全相同，条件位置不是额外独立发音证据。
+
+用已注册56普通开发组、108既有暴露留组，实际164条连续PCM、两独立lane四臂匹配网格训练，首次640更新，复现实跑640更新结果逐字节相同。普通代理宽区间A命中46/96→37/96、错误事件45→45；B 267/336→210/336、错误343→280。A弱位置近时命中10→22但重复增加；B近时164→75。联合软评分未解决召回和拒绝，淘汰。不宣称真实远场FAR/FRR或产品性能。future_suffix_probe.py、candidate_grid_fit.py 与测试留于统一索引。
+
+原始研究：[HuBERT](https://arxiv.org/abs/2106.07447)、[Causal Temporal Relation Distillation](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.pdf)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.pdf)、[Streaming Small-Footprint Keyword Spotting](https://research.google/pubs/streaming-small-footprint-keyword-spotting-using-sequence-to-sequence-models/)。转向具备真实候选召回能力的因果端到端任务头，并以新的独立词族和声源验证；不能仅继续局部阈值或权重微调。
+
+### V876：一对一事件匹配与近接真实重复压力
+
+冻结V874模型及归一化、零阈值，复用既有普通留组108组原件，实际216连续PCM流（原交替400ms间隔与同角色连续重复80ms间隔），432角色扫描和864头评分。精确一对一匹配以最大匹配数及最小绝对总时差为目标；[0,160ms]弱中心是诊断窗口，不是真实发音边界。A原布局query10/96、joint22/96按时命中；86/74漏中83/64低分、3/10持续正无沿。B query164/336、joint75/336；漏172/261中低分74/120、持续正无沿98/141。几何完成格点存在并非声学识别正确。B近接query178/336，500ms冷却151/336，错误365→229但丢失27已匹配代理真事件；不得以冷却减少错误晋升。没有新训练或目标准入。通用 one_to_one_events.py 与反例测试保留。下一步应分别解决A召回与B持续高分缺新边界，并使用新词族及独立渲染器做冻结验证。
+
+### V877–V894：独立事件计数、共享blank竞争、零间隔留组反证
+
+24个新普通词族，240真实原件、480独立观察器前向；A开发24/24、留35/36相对，B开发19/24、留19/36。43已支持普通开发组+72独立留组。直接学习每一出现弱窗口恰好一次脉冲、外部blank，不让全局计数把两个事件集中在一次出现；重叠窗口禁止。与等计数均匀标签匹配对照，另加独立因果起始辅助和无冷却状态机。两lane三臂960更新；共享blank互斥计数四臂640更新。A源迁移仍失败；B原留组竞争重启62/288命中、错角色73，基线57/288、错120，为暴露诊断而非晋升。
+
+随后真实新8普通B词族96原件、192观察器前向，三声源、Piper新voice。所有新留组192连续流、384角色扫描；四布局含固定能量裁剪外侧静音的0间隔重复及竞争控制，不训练或调节阈值。基线102/768命中、错292，竞争重启80/768错161，第三源44→20/256，零间隔重复17→10/192；淘汰。精确计数与边界辅助仍未解决跨源完成/拒绝，不能把静音起始信号当成真实词边界。两个C11 FP64头与状态/共享blank互斥实现累计95964个实际PCM衍生特征帧评分，零符号或事件变化；头权重含归一化11408B；未测整条PCM链/SSC305。留存 event_count_loss.py / event_pulse_c11.c/h 与数值反例及204项测试。336实际原件、672实际观察器前向、1600优化步。保持纯合成非商业研究，不做目标训练或产品验收。
+
+参考：[Streaming RNN-T KWS](https://arxiv.org/abs/1710.09617)、[End-to-End Streaming KWS](https://research.google/pubs/end-to-end-streaming-keyword-spotting/)、[W-CTC Streaming Open-vocabulary KWS](https://www.isca-archive.org/interspeech_2025/kim25d_interspeech.pdf)。后续采用真正声学编码器、逐出现计数、共享blank竞争联合训练，而非冻结后验上的更多局部门或冷却。
+
+### V895：固定竞争评分失效分源归因
+
+对V892已有192实际连续流、384角色扫描执行同原PCM及权重回放，逐条事件与前批一致；固定弱参考768出现中80命中，688漏分解为低于blank566、竞争高于意图60、重启拦截51、已有正分无上升11。相对基线丢85（低于blank75、竞争6、重启4），获得63。第三源44→20/256，丢34获10；其他源58→60/512，丢51获53。真正限制主要是未形成正声学分数，而非单纯重复或重启，后续以等预算解冻/梯度截断编码器为因果控制，不在同一留组调门限。competitive_event_attribution.py 为通用归因及反例，保持研究代理与非产品口径。
+
+### V896–V898：无关词排名反证及真实因果编码器梯度控制
+
+同192普通连续PCM流实际384真查询与384同PCM不同词族假查询，768等四tick完成bag，不另调阈值。通用基线目标相对无关621/768，竞争训练后347/768；近音451→487，目标高于blank361→142。第三声源相对无关211→104/256，目标高于blank161→51，无关100→54。说明不只是全局分数降低，完整无关词判别也损坏。completion_bag_ranking.py 留通用指标。
+
+直接可微隐藏编码/固定有序查询分块和对比交互、同PCM无关查询真负例、共享blank逐出现计数，进行等初始化/批次/预算冻结与解冻真实训练，普通43开发组86连续流，四臂512头更新/256编码器更新、2048流呈现。冻头编码器逐项不变；解冻A/B实际权重变化及非零梯度。已暴露V881留组A20→31/288、错角色48→49; B8→14/288、错12→26；已暴露独立压力B2→14/768、错32→90、无关事件16→135，第三源0→6/256。A共享16丢4获15，B共享6丢2获8，B压力共享2获12，754仍共同漏。不能晋升。固定查询摘要不是完整有序匹配，下一代可微完整路径与真无关拒绝联合训练；新留组验证，不再冻结打分器微调。causal_query_conditioning.py / 两组数值契约，210测试三模式通过。
+
+### V899–V909：完整有序区间、精确不重叠事件图与独立拒绝验证
+
+数学合同：每个start/end独立stay/advance完整路径，raw log mass、最佳路径及合法path count分开记录，时长与路径数归一化；共同blank零分，分母全部互不重叠完整区间，分子每弱窗口恰一指定角色。穷举微型图分数/梯度及有限差分、六弱路径计数、AB_B与ABAB、空图、不重复消耗前缀反例。实时推理当前最大正区间即时发射，无未来、无冷却；不等价于离线最优。ordinary代理43开发组86流，四匹配训练臂256头更新/128编码器更新、512流呈现，同PCM无关图要求无完成。暴露留组A冻34→解冻64/288但错角色22→50，B40→34/288；旧B压力84→96/768、错80→63、无关100→75，仍不可晋升。
+
+12新普通词族144原件、126.05秒、288实际双观察器推理。A双相对36/36，B14/36（第三源0/12）。独立新留组288实际连续PCM流（四布局含0间隔重复与竞争），冻结初始图及两臂：A冻54→解冻88/576、错27→22但错时36→70、无关45→95；第三源12→27/192；配对保留30丢24获58。B冻72→解冻57/576、错24→40、无关86→70，初始图79/576错121无关196；配对保留30丢42获27。仍未达模型标准。FP32 C11复用多起点环及新不重叠发射，576实际流评分、54604帧、2,419,984窗比较，最大分差1.621e-6、0事件差异，峰值环/状态scratch A3472B/B2912B，host wrapper而非整链或SSC305。215测试三模式通过。代码和失败结果长期保留，不做目标训练或产品验收。下一步集中实际音素身份与完整路径共同学习、真无关拒绝和跨声源语料质量；不再调时钟/阈值制造结果。
+
+### V910–V923：逐音素身份、正确/竞争CTC与直接路径anchor
+
+匹配43普通合格开发组86流，相同初始化/批次/64更新。纯有序图、逐出现CTC、CTC及近音路径排名六臂384真实头/编码更新；纯图与V900解冻所有数组完全一致。直接路径状态加入有界音素对blank log赔率，边界blank对非blank；精确可微梯度及平移不变。anchor和anchor＋CTC排名四臂256头/编码更新；合计640实际步、1280流呈现。普通名义CTC严格不代表实际发音真值。
+
+16新普通词族，主组三神经渲染器192原件另14不同Flock G2P真实原件，206唯一WAV约162.96s、零剪切；18相同token行复用原始SHA。224行448实际双观察器推理（含36重复控制前向）。A主双相对38/48、B30/48，双严格A4、B0。B Flock同声线同seed，实际变token8对4→3，另8组相同输入精确控制2→2；原生G2P不解决问题。
+
+冻结新词族主组384连续PCM流另同源B64流，五头实际2240流评分，四布局含0间隔重复和竞争。A纯图107/768错角色102无关141，anchor98/768错70无关67，CTC与排名89/90且错误增加；anchor+CTC91/768。B纯图62/768错31无关4，CTC71错34无关4，CTC排名67错15无关4，anchor61错58，anchor+CTC32错6无关0。B排名第三源25→16/256，A anchor第三源25→21/256。没有跨所有源和召回同时改善，全部否决晋升。FP32 C11状态anchor+环+不重叠竞争共768主组音频衍生流、67320帧、2,971,012窗，分差最大1.61e-6、0事件差。环状态scratch2912B，不是整链或SSC305。220数值/契约测试三模式通过。真实失败权重和复现方法保留。
+
+下一阶段优先源发音资格及真实声学信息，而非再重叠损失。扩展可控声源元数据：[Kokoro 82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache-2.0）、[官方音素ONNX输入示例](https://github.com/hexgrad/kokoro/blob/main/examples/export.py)、[Pocket TTS无克隆版](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning)（CC-BY-4.0）；本轮仅查阅，未下载运行。先核定模型/声线许可、实际发音及根模型独立性。参考[音素对比学习](https://arxiv.org/abs/2412.20805)与[序列判别训练](https://arxiv.org/abs/1808.00639)，不能将其他模型的结果当本项目实测。
+
+### 新声源实际准入与输入约束（V924–V929）
+
+`render_input_contract.py` 固定音素 token、BOS/EOS、实际 style 行及向量摘要；仅允许等长、同向量且一个内部 ID 改变的受控比较。它不判断声学正确性，不把同一模型中两条 voice 当成独立渲染器。可用 `python -m unittest test_render_input_contract` 检查非法音素、截断、风格错配和假单音素替换。另见 [实际 ONNX 发布](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/commit/468588286ebb2dd77c25b9771e5d165896538cce)，固定 Apache-2.0 公开量化模型及两内置声线，三个资产 93,405,596 字节、各 SHA-256 验证；CPU 推理、不克隆、不付费。原版字典 [固定 revision](https://huggingface.co/hexgrad/Kokoro-82M/raw/f3ff3571791e39611d31c381e3a41a3af07b4987/config.json)，不静默舍弃未知音素。
+
+96 个不同原始 PCM16 WAV，142.125s，10个文件共17个量化前越幅采样；192次双观察器实际前向。64普通样本按以前已暴露词族和两个声线匹配比较：A Piper12/16、Kale15/16、Flock11/16、Kokoro16/16；B Piper12/16、Kale12/16、Flock6/16、Kokoro16/16。Kokoro 两声线均支持 A/B 各8/8普通相对词族，严格完整组仅1/16与3/16。额外32目标及近音诊断：原生10个单ID固定style对全部双相对支持，literal 10对亦全部支持，但不同编码/行属于不同输入条件。A 全四角色相对0/2每条件，B 2/2每条件；双观察器完整严格0/8所有四角色组。两观察器相对支持既非绝对声学真值也非产品验收，禁止目标训练。普通源进入新增独立词族验证，不据已暴露面板直接晋升。223项锁定数值/契约测试 normal/-O/-OO 均通过；额外全目录发现410测试中1项因本地未安装Torch无法导入，不宣称全目录通过。
+
+随后冻结8个从历史计划中排除的新普通词族，在相同两个 Kokoro 预设上真实生成32个不同原始WAV（47.025s、7个越幅点），16个同style单ID对全部输入约束通过，64次双观察器实际推理。A/B各8/8双相对、各2/8双严格完整组；各16个单条中7个双严格。不是新的独立渲染器或声线验证。合计128原始WAV、189.15s、256真实观察前向。**普通音素对源级相对证据晋升为下一轮普通代理训练候选，不将目标词或近音晋升。** 下一阶段冻结本批，新增不重叠普通开发词族并与相同预算旧源训练控制比较，保留独立声线与渲染器测试。参考 [LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)、[DMA-KWS](https://arxiv.org/abs/2605.22120)，借鉴难负例与两阶段验证而非照搬他人真实语料。当前未训练新唤醒权重、未验收产品。
+
+### 配对源替换、证据粒度和根谱系（V930–V936）
+
+Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训练中 Piper 双相对通过的21组普通词，匹配词族与两声线槽位，真实生成42个 Kokoro 原始WAV（59.65s、5个越幅点），84次双观察器前向，21/21双相对；严格完整个体仅A3/24、B1/18，无完整双严格对。锁定此前新普通词与旧压力板作为评价，不进入训练。用 `source_supervision.py` 明确不同粒度证据：弱对比/查询角色不等于完整转写；严格个体才有资格附加完整CTC，不允许目标及近音诊断训练。原新配对均计入分母，不用新分数删掉困难词。V929的新普通词16对双相对通过，其中双严格4、仅一个严格6、两者均不严格6。
+
+[发布者谱系](https://huggingface.co/KaleComputer/kale-tts-1-base)表明 Kale Base 是 Kokoro 音素规划/时序的衍生教师，Nano 的波形生成器不同但规划谱系相关；因此独立根压力源 Flock 与相关 Kale 转移分开报告，Piper 是旧基线来源。两条内置 voice 也不是两个根模型。
+
+冻结目标诊断（无新前向、无修改门禁）：A 同元音辅音对两观察器各16/16相对，固定辅音的元音竞争分别13/16与10/16，仍是全角色失败。B 完整相对角色两观察器各16/16行，HuBERT严格12/16，Whistle严格0/16。Whistle末尾弱元音缺失16/16，15/16仅差该弱元音，HuBERT仅1/16恰好该差异。该二次归因不允许删除参考弱元音产生通过；需独立普通词自然弱化/音节鼻音控制与实际声学确认，区别发音现象和观察器表示差异。A 下一步重点元音对比及共同前缀/韵尾，B弱元音与尾鼻音。 
+
+8个实际训练臂、每臂64步，合计512头/编码器真实更新、1024流呈现；严格CTC附加仅A62、B38合格逐出现呈现。旧源、新源弱监督、新源+严格CTC、等预算旧新各半混合，旧主三渲染器与新Lexical冻结板896流评分。A主板命中71/384→63、57、97，错误角色81→60、68、83，无关103→49、65、113；新词板5/64→7、8、3。B主板74/384→59、55、85，错误角色61→36、30、39，无关34→25、20、16；新词板11/64→11、11、9。B混合收益主要来自相关Kale17→27/128，独立Flock18→20，旧Piper39→38，非普适突破。A混合错误增多，B混合新词板下降；均不晋升。227自动测试通过normal/-O/-OO，纳入原数值测试入口；完整失败权重保留。选择下一阶段应解决具体音素发音/观察器不一致和独立根声源资格，而非再重复同预算混合或CTC筛选。
+
+### V937–V940：弱元音/尾鼻音独立诊断
+固定语音和观察器区间，对完整路径、删减一个参考音素路径计算同窗CTC质量边际；`weak_vowel_diagnostic.py` 提供可复用诊断及不依赖观察器的声学轨迹，不改变正式参考或唤醒准入。两个合成源的普通诊断对照证明尾鼻音检测与弱元音支持不能混为一谈；同PCM移位对照不支持单一相位修复。保留所有失败记录及复现摘要，原始语音和逐行私有研究证据不上公开仓库。参照 [Davidson等生产研究](https://doi.org/10.5334/labphon.224) 和 [Whistle模型说明](https://huggingface.co/THU-SPMI/whistle-small)；观察器差异不等于发音真值。
+
+### V941–V946：发音输入与观察器标签的版本化纠错
+官方 Whistle 词表 [静态锁定版本](https://huggingface.co/THU-SPMI/whistle-small/blob/743b95dc9c9a3755ada8d21e8a5b9df7bd3f990e/tokenizer_mul10.tknz) 证明 `ʌ` 与 `ə` 分别为 11、24；旧显式输入和标签约定不可混用。`phonetic_label_diagnostic.py` 对明确字形、参考路径、匹配空模型进行独立诊断，不修改既有验收值。保留原始结果与修正解释；实际普通音频重读元音同声线同输入单点修复后，双严格有所提高，尚未达到完整发音准入，未进行新端侧训练。局部谱的同时跨源跨词族对照及 CTC 帧数量/空白概率反证不构成发音真值或自然 FAR 证明。
+
+### V947–V953：位置级合约与新词族反证
+`positional_phone_contract.py` 从稳定词/音节/音素位置、显式IPA、重读和原生跨度建立可验证映射与摘要，并验证WAV头、PCM和实际渲染输入。既有量化/FP32缓存按类别回查，历史STRUT最大胜出无覆盖，不能以总体一致率替代。修复的14条普通开发语料进入同预算配对训练；新词族的独立连续流验证仍失败。保留真实训练权重摘要、失败理由、复现材料与旧、新独立根指标，不放宽目标门禁。
+
+### V954–V964：独立属性音素头、宽类反证及局部声学判别
+[Allophant](https://huggingface.co/kgnlp/allophant) 的可组合发音特征头与[量化导出](https://huggingface.co/allan-valin/allophant-onnx)完成真实原始PCM推理；它不是新的SSL根，不满足强元音严格辨别。`explicit_ipa_bridge.py`、`grouped_vowel_diagnostic.py` 分别保留严格输入映射及独立的宽类诊断，不合并到目标验收路径。预冻结新词族宽类相对证据尚可，绝对路径不足。`local_vowel_probe.py` 是本轮实际拟合的固定局部声学探针，六个权重数学复现一致。源独立训练、词族独立评价仍有绝对拒绝缺口，不声称流式/实机/唤醒模型晋升。
+
+### V965–V971：因果局部元音检测、真实误触负例及C11验证
+`causal_local_vowel.py` 和 C11 对应实现共享已有PCM log-Mel帧计算，五帧65ms因果窗及持久性/重臂解码。严格流式同PCM数值与事件对照明确局部三类OTHER能降低误触但尚无端侧晋升能力。混合源训练及真实最高错误窗负例、线性和16隐藏节点模型实际执行；独立Flock根全尝试中源资格不足，不能裁剪分母。保留所有失败指标、权重摘要、C11资源及主机基准，未进行目标唤醒训练或实机/自然FAR声明。[Discriminative KWS](https://research.google/pubs/discriminative-keyword-spotting/) 和[流式KWS综述](https://vbn.aau.dk/ws/files/482619784/Deep_Spoken_Keyword_Spotting_An_Overview.pdf) 提示置信判断须在全部时间序列进行。
+
+### V972–V977：误触连续段、完整词确认与边界反证
+`excursion_mining.py` 复用固定开发负样本的原始时钟分段并保持等预算；实测旧硬挖掘已覆盖所有开发错误连续段，新训练在已知源改善但独立根未联合改善。`ordered_local_confirmation.py` 以同一PCM的局部提议与后继同角色完整词事件作因果确认；旧完整词模型没有事件，零错误不构成优化。明确 C11 回调失败后的已消费计数及终止状态，强制reset，并复验完整PCM。离线三观察器边界反证提示删尾/近尾与删始不同，不能把启发式波形切片当成音素边界真值。保留失败候选和评价完整分母。
