@@ -731,3 +731,7 @@ A两臂四角色实际训练48步各；held相对23→21/22，严格0；B双源�
 216实际连续PCM流、每流4单词、固定generic查询/零阈值及120ms匹配延迟。A原完整查询候选正0/96；B旧研究同延迟158/336正152负→10ms门103正49负，召回损失，旧Vosen N门正4/4→0/4，不晋升。C11局部特征/点积分数/已知延迟门控实际216 held clips每臂，总79534帧、3888门判定零差；5136B状态、3844B每head权重，非端到端C11 Mel及SSC305。185测试三解释模式全部通过。下一阶段必须提升完整候选召回并联合局部尾音，不再硬门裁剪。
 
 参考：[Word boundary detection using landmarks](https://dspace.mit.edu/entities/publication/f0a5a9c4-b0f7-449f-86d4-c1875c5e3f99)、[Speech perception and lexical structure](https://pmc.ncbi.nlm.nih.gov/articles/PMC3514871/)，独立普通合成研究。
+
+### V861–V864：原生语音源可行性及原件接入
+
+当前会话无可调用的Dot原生TTS/ASR原始音频批量接口，语音便笺仅可发送手机，不能批量取得原始WAV；未发送、未用未批准的付费API。128个私有计划原生请求全部NOT_RUN，要求四请求声线槽×两语速＋目标/近音/普通校准。通用 `speech_batch_intake.py` 验证原件来源/模型/声线元数据、原始哈希、PCM重复及格式时长剪切等诊断QC；64既有Piper原件回归64 QC_ONLY_PASS，冒充原生源则64/64拒绝。历史双观察器完整严格1/64只读回，不能把音质通过当发音准入。188数值与契约测试三模式通过。未实际生成 native 原件、未执行 native 识别或新模型训练；取得可导出真实原件后才进入独立盲评。

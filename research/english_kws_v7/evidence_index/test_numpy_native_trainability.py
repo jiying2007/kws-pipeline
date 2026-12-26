@@ -491,4 +491,6 @@ from test_coda_evidence import TestCodaEvidence
 
 from test_coda_evidence_c11 import TestCodaEvidenceC11
 
+from test_speech_batch_intake import TestSpeechBatchIntake
+
 if __name__=='__main__':unittest.main()

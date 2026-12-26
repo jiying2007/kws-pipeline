@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    860
+    864
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -10577,6 +10577,39 @@
         "固定报告/复现材料SHA edf4816565b1a8247e22d76403ac0d9eb51091266ff7878729f2c0ebd874f98b, b22b5cedc94abed6b6451dff4ba9bb73027b0300d2aae54c75dc5cf316c20f8c, ec4aef94776b26ce64de213063613fc577a85f24bad3816a168bd9eb4ab0bee9, 3f65c8d903d9495c5ea198411c3a50e0da0a443f3aefca656069e72d7776d1c9, 5d56fa1f93e5d6031a743ca578d6060596f79e8556ad75b04fa3f531bafbc350"
       ],
       "next_step": "优先形成真实因果可用的完整候选、词尾正负联合对照，再决定端侧架构；不得阈值调参冒充模型达标。"
+    },
+    {
+      "id": "V861-V862",
+      "versions": [
+        861,
+        862
+      ],
+      "title": "Dot原生语音源批量入口能力审查与真实原件适配",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定main 6b4759d25822af7cd09224b3e86c465b71a3a178，研究父5b205befc986c469f3ce545dc4b9be3201cad729。V793 CI51875052047 15/15完成，PR #970按前序推进到V821 dac72ecc437b980902b47a2b2c296a9f73af5c11。",
+        "当前会话未提供原生TTS/ASR原始音频批量接口，语音便笺仅面向已连接手机的发送，不能当作原始WAV批量生成或读取，不执行发送。外部付费接口未经批准，不调用。128计划待原生音频返回（目标/近音和普通校准、四请求声线槽及两语速），全部NOT_RUN；声线槽不等实际speaker identity。",
+        "可复用PCM16原件来源/模型/声线元数据绑定、原文件字节SHA和PCM身份、重复、格式、时长、活动/能量、clipping的诊断质检。64既有Piper原件回归64/64仅QC通过，将同64原件声称为原生源则64/64拒绝。历史双观察器完整严格1/64、整组0/16只回读，非新推理/正式准入。",
+        "固定报告及复现材料SHA 6e155a1623dc212ad558ce98c9ba028ddaf2e26ac58b842dd69448b31f4a7b12, f5af35f6c3d19c1462ba698bab8d9a44e0b540b329dab0254bc1ed6f5593fce0, b4cface433298cd55b1e15d72cd088f9151cea1114e4953cb70dedecea00446b, 99cd6dde5c818c7a8193537c33666315dfa1908b6716f5ddfadddf38ca90e9fe, 704a20280660b590e3e47807e71867fd80619b0be5ab0d1e286331face3ab807, f6c6d11ad3047c1f2c1be663379820a1f77aa2b430246e586c33d426b6ce03ab"
+      ],
+      "next_step": "若原生可调用且能返回实际文件，首先跑小批盲评；不把普通质量通过当音素真值，不凭文本自产自评。"
+    },
+    {
+      "id": "V863-V864",
+      "versions": [
+        863,
+        864
+      ],
+      "title": "原件批量接入自动测试与能力阻塞登记",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "188实际数值/契约测试normal/-O/-OO全部通过，新增缺失/错误来源、重复PCM、错误字节hash、路径和剪切检查。无原生新音频、无新推理或模型训练；明确不伪称完成。后续取得原始可导出语音及独立可读文件识别接口后可直接接续。",
+        "既有合法开源本地合成及观察器流程可继续，与原生源能力分别登记。",
+        "固定报告及复现材料SHA f8606a286a5b5719e50107eb8eac7ee7904af9ece08fcd5c4cf4d34accf336bf, c77cf662c02f4a153ba43359d644e615ae75c4bfa850b3d4063ea369851a707e, a94b7b7a93b16fdf81fa75164e4d2a68d6f9fe0d16f95a775c4b9c437c4b940c, f920ea06e019b38884a08adabf0699e64ed988ce6232bf91f863746dc1879392, 4ce945d39060b507be8b25da788303925c354cb75b6bc75a340cde4fb7d0c159"
+      ],
+      "next_step": "保持私有计划、公开通用QC代码和测试，待原生能力真实可用，不调用未批准的收费API。"
     }
   ]
 }
