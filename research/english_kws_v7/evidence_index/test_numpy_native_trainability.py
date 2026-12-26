@@ -522,4 +522,6 @@ from test_phone_identity_anchor_c11 import TestPhoneIdentityAnchorC11
 from test_render_input_contract import RenderInputContractTests
 from test_source_supervision import SourceSupervisionTest
 
+from test_weak_vowel_diagnostic import WeakVowelDiagnosticTest
+
 if __name__=='__main__':unittest.main()

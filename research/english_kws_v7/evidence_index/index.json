@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    936
+    940
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11179,6 +11179,41 @@
         "固定报告及复现材料SHA e0ebceebd23330c5693b3ac35e854e5aad031fcc61a1d4ccb4c008e712c9b1bf, f5439df7836795ad98b8d682b1661814c62604477103ce42e2272f33715ac06d, e47dd4a733d1156798c8b0927ff965204b4748a6b71832807a5e618c5d8cd650, ccaf7572a4c8c670da452eacbc293fefbe123771b2d8333db41eb15aecacde7f, ff02bab5edda65a72620cc824b36c4b278037df79541c282f7cee6fc2e050fc4, bec72634dcb64c7d640f48abfb17f89acf8e36ab39a5af6d3622624623a6f245, aea6c6cf4a0c0c3301637b4274f347ac0c94789ce7f0e533d55d2f649cf30200, 820c44895b8c8487b528b99e77bbd87a8f12af4de79c8334fba36403f8904aaa, 53116241aeaf6707f0ff9061e12fa8b12d0de151caa41a0b9da3b9900b772bd9"
       ],
       "next_step": "源质量提高并不充分传递至当前小模型的召回与错误联合指标；A需元音/共同前缀韵尾，B需弱元音与尾鼻音自然弱化的独立普通声学对照，严格目标门禁保持；Pocket无克隆模型对比仍待真实执行。"
+    },
+    {
+      "id": "V937-V938",
+      "versions": [
+        937,
+        938
+      ],
+      "title": "冻结弱元音删减路径边际及跨源普通干预",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "父 9e10b89d63fa8ec075eaefeb215a92dc87d21558。冻结同一16 B角色原始PCM、两个观察器，原生贪婪重折叠一致且缓存哈希一致，12个同条HuBERT严格而Whistle恰仅弱元音缺失；完整路径和删弱元音对比保持相同帧区间，Whistle全段正边际0/16，HuBERT13/16；近似尾部同窗口4/16和15/16。声学独立测量低中高带能量和周期性轨迹，不声称分类或发音真值。",
+        "{'whistle': {'strict': 0, 'full_positive': 0, 'tail_positive': 4}, 'hubert': {'strict': 12, 'full_positive': 13, 'tail_positive': 15}, 'intersection': 12}",
+        "两个独立渲染器根，既有各两声线，96独特普通诊断原始WAV 89.808秒，固定0.75缩放无越幅，原始浮点保存。保持Kokoro同组同上下文样式向量，Piper同声线同种子请求。新词族与旧plan检查；删减是声学干预而非自然文本真值。A 3组固定辅音的普通元音对，B 3组普通尾鼻音弱元音干预，包含非鼻音、强元音、停顿前和后接元音。",
+        "固定报告及复现材料SHA 2b310bd5e9d00e6f835a556cae51e010423cb527f0d3cd740c8a2110d616e115, 52771851a06335f1aed1ab3994b2146c11efecb4c850f2786dcb2c8a50a96219, 5819304352a88ebe3fe81c8f22ba92ec48854b7acb947ff30142652dcf52fbc4, 9b10eae8c9e04313a639dbd7c32a19a6275c35425ce6a0fdd0a089e1a1c9dc41, 86a3386895daa127b709a85e3ff48aa8a083ddc42c32403e61c8a3b42f967ef6, 38add7785d2dbfc8c45099ed8b157d82a44120237ae256546a0eb72265009a41, 66240332a160f5083c0a6778133ae1701ca9145dbcf8ace36c1b082f7c381a9f"
+      ],
+      "next_step": "同一原始PCM双观察器真实前向，按同一组判别边际；目标仅诊断，严禁删参考使验收通过。"
+    },
+    {
+      "id": "V939-V940",
+      "versions": [
+        939,
+        940
+      ],
+      "title": "弱元音跨渲染器观察器偏差和PCM相位反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "192次新普通双观察器真实前向；96次固定目标诊断PCM重新推理(含原位、80与640样本移位)，总288。Kokoro和Piper普通弱元音完整路径Whistle正边际0/24，HuBERT17/24；普通尾鼻音同组完全和非鼻音的两个观察器正确双边际12/12；A双相对Kokoro3/6、Piper4/6。",
+        "{'A|kokoro|pause': {'hubert': {'groups': 6, 'relative_pairs': 3, 'strict_rows': 8}, 'whistle': {'groups': 6, 'relative_pairs': 3, 'strict_rows': 5}}, 'A|piper|pause': {'hubert': {'groups': 6, 'relative_pairs': 5, 'strict_rows': 10}, 'whistle': {'groups': 6, 'relative_pairs': 5, 'strict_rows': 2}}, 'B|kokoro|before_vowel': {'hubert': {'groups': 6, 'full_positive': 6, 'omitted_negative': 6, 'paired_vowel_direction': 6, 'paired_both_signs': 6, 'full_strict': 2}, 'whistle': {'groups': 6, 'full_positive': 0, 'omitted_negative': 6, 'paired_vowel_direction': 2, 'paired_both_signs': 0, 'full_strict': 0}}, 'B|kokoro|pause': {'hubert': {'groups': 6, 'full_positive': 6, 'omitted_negative': 2, 'paired_vowel_direction': 6, 'paired_both_signs': 2, 'full_strict': 5, 'nasal_paired_direction': 6, 'nasal_both_signs': 6}, 'whistle': {'groups': 6, 'full_positive': 0, 'omitted_negative': 6, 'paired_vowel_direction': 3, 'paired_both_signs': 0, 'full_strict': 0, 'nasal_paired_direction': 6, 'nasal_both_signs': 6}}, 'B|piper|before_vowel': {'hubert': {'groups': 6, 'full_positive': 0, 'omitted_negative': 6, 'paired_vowel_direction': 6, 'paired_both_signs': 0, 'full_strict': 0}, 'whistle': {'groups': 6, 'full_positive': 0, 'omitted_negative': 6, 'paired_vowel_direction': 5, 'paired_both_signs': 0, 'full_strict': 0}}, 'B|piper|pause': {'hubert': {'groups': 6, 'full_positive': 5, 'omitted_negative': 5, 'paired_vowel_direction': 6, 'paired_both_signs': 4, 'full_strict': 2, 'nasal_paired_direction': 6, 'nasal_both_signs': 6}, 'whistle': {'groups': 6, 'full_positive': 0, 'omitted_negative': 6, 'paired_vowel_direction': 1, 'paired_both_signs': 0, 'full_strict': 0, 'nasal_paired_direction': 6, 'nasal_both_signs': 6}}}",
+        "{'scope': 'Identical PCM content shifted into existing silence; 0/5/40ms, same length. Integer-shift context control. No gate change.', 'phase': {'whistle': {'0': {'strict': 0, 'positive_margin': 0, 'decode_changes': 0, 'margin_sign_changes': 0}, '80': {'strict': 0, 'positive_margin': 0, 'decode_changes': 3, 'margin_sign_changes': 0}, '640': {'strict': 0, 'positive_margin': 0, 'decode_changes': 0, 'margin_sign_changes': 0}}, 'hubert': {'0': {'strict': 12, 'positive_margin': 13, 'decode_changes': 0, 'margin_sign_changes': 0}, '80': {'strict': 7, 'positive_margin': 10, 'decode_changes': 7, 'margin_sign_changes': 3}, '640': {'strict': 10, 'positive_margin': 13, 'decode_changes': 4, 'margin_sign_changes': 0}}}, 'ordinary_cross_observer': {'piper': {'dual_A_pairs': 4, 'B_dual_nasal_pairs': 6, 'B_full_positive': {'whistle': 0, 'hubert': 5}, 'B_strong_vowel_strict': {'whistle': 0, 'hubert': 0}}, 'kokoro': {'dual_A_pairs': 3, 'B_dual_nasal_pairs': 6, 'B_full_positive': {'whistle': 0, 'hubert': 12}, 'B_strong_vowel_strict': {'whistle': 0, 'hubert': 0}}}}",
+        "原始PCM完全保留，仅移动已有静音位置；整数40ms移位对照。Whistle 0/16所有移位，不是单一相位导致；HuBERT严格12→7→10/16，说明上下文及相位不可单独归因。230锁定测试三模式通过。没有新模型候选，没有修改任何接受参考或门槛。",
+        "固定报告及复现材料SHA 1cca970397854b7f82971a37755450c53f4b5d1319782bff11d42d51c2e4721c, 68a876344c0a78044c4094cbe89397baa8e579fbdeab11cd1bbc4203236078a6, e639d1cb5658ade90b9e41e2f408b3b765e38b8ca1d2478fa02d7331d6237882, 92fd343b6954e3e17e3f569ec1c81046be6673d2458d728c451feeb53e6a9c12, dbc6122667b5993f7979edab934449c67f2541a070da69149497b3c93640b883, 01e9e57af606b87a1b5056c0915bdf43cd7a9026abed5eba0c407ca413ed036b, 869ccfac7322b93529938fc4cef2617436e886e7b8c01f1dd8f8b4252fb22a08"
+      ],
+      "next_step": "优先核验Whistle原生标签库存与另一个独立高分辨率声学观察器；不应把Whistle全缺弱元音等同于合成错误。独立盲声学尾部标注/高分辨率音素证据尚未完成，严格门不变。"
     }
   ]
 }
