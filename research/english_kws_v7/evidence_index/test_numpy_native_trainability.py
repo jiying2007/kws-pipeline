@@ -503,4 +503,6 @@ from test_event_count_loss import TestEventCountLoss
 
 from test_event_pulse_c11 import TestEventPulseC11
 
+from test_competitive_event_attribution import TestCompetitiveEventAttribution
+
 if __name__=='__main__':unittest.main()

@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    894
+    895
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -10833,6 +10833,46 @@
         "固定报告及复现材料SHA d479ed55610bc44aa832b2ee6673906729ed9dc59ed404c78668c39f08351706, cfa1f5c93db182b89002893d2f1417627be7eeaba57f0af4f2ab226b0fe6860e, 0485c0b2de2c89db2202678a16650806ff7569c6053309592528f395586e6fbf, ba9667ed83a2411103aaa9a30585188b5ccb04e6e4385126b14ca69aabf15e00, ab212cfb9876ed1899cc00cf5cd9e1473427b61306d36f40b9251e0f691b9298, 6ed53fb27df383da28c1cc135b2a9291895e89a24d0670c4e596e91f990f84d3"
       ],
       "next_step": "冻结头学习不能解决跨源根本声学区分；下一代应直接因果端到端编码器＋逐出现计数及共享blank竞争共同训练，严格源族分离与非静音连续验证，不再局部分数叠加或依赖静音重启。"
+    },
+    {
+      "id": "V895",
+      "versions": [
+        895
+      ],
+      "title": "固定竞争事件失败归因（跨源低于blank主导）",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定父34c1d02ad3fbe58d830a6420d97df924e0891bfe；V892既有新词族现已暴露，固定原PCM重新实际计算192连续流384角色扫描，逐一确认原冻结基线及竞争重启精确事件序列完全一致，无重训阈值变化。弱参考窗口768意图，实际匹配80，漏688中566分数低于blank、60竞争领先、51重启拦截、11正无沿；没有无法计算格点或匹配冲突。基线102命中，丢失85、获得63，丢失85中75低于blank、6竞争、4重启。",
+        "第三源基线44→20/256，丢34（26低于blank、5竞争、3重启），获得10；其他两源58→60/512，丢51、获53，低于blank仍是主因。重启本身不是主要瓶颈，不能将整体表现解释成单纯静音依赖。此为固定声学评分的分解，不是真实发音真值。",
+        "{'stratum': 'all|all', 'reasons': {'below_blank': 566, 'rearm_block': 51, 'rival_wins': 60, 'matched': 80, 'positive_no_rise': 11}, 'lost_baseline': {'rearm_block': 4, 'below_blank': 75, 'rival_wins': 6}, 'base_hits': 102, 'candidate_hits': 80, 'gain': 63}",
+        "{'stratum': 'all|alternating', 'reasons': {'below_blank': 138, 'matched': 31, 'rival_wins': 11, 'rearm_block': 8, 'positive_no_rise': 4}, 'lost_baseline': {'below_blank': 20, 'rival_wins': 2, 'rearm_block': 2}, 'base_hits': 33, 'candidate_hits': 31, 'gain': 22}",
+        "{'stratum': 'all|close', 'reasons': {'below_blank': 144, 'matched': 23, 'rearm_block': 15, 'rival_wins': 8, 'positive_no_rise': 2}, 'lost_baseline': {'below_blank': 26, 'rearm_block': 1, 'rival_wins': 1}, 'base_hits': 35, 'candidate_hits': 23, 'gain': 16}",
+        "{'stratum': 'all|voiced_repeat', 'reasons': {'below_blank': 145, 'rearm_block': 11, 'matched': 10, 'rival_wins': 23, 'positive_no_rise': 3}, 'lost_baseline': {'below_blank': 14, 'rival_wins': 3}, 'base_hits': 17, 'candidate_hits': 10, 'gain': 10}",
+        "{'stratum': 'all|voiced_rival', 'reasons': {'below_blank': 139, 'rearm_block': 17, 'rival_wins': 18, 'matched': 16, 'positive_no_rise': 2}, 'lost_baseline': {'rearm_block': 1, 'below_blank': 15}, 'base_hits': 17, 'candidate_hits': 16, 'gain': 15}",
+        "{'stratum': 'piper|all', 'reasons': {'below_blank': 206, 'matched': 29, 'rearm_block': 15, 'rival_wins': 6}, 'lost_baseline': {'below_blank': 16, 'rival_wins': 1, 'rearm_block': 1}, 'base_hits': 24, 'candidate_hits': 29, 'gain': 23}",
+        "{'stratum': 'piper|alternating', 'reasons': {'below_blank': 47, 'matched': 13, 'rival_wins': 3, 'rearm_block': 1}, 'lost_baseline': {'below_blank': 2, 'rival_wins': 1, 'rearm_block': 1}, 'base_hits': 7, 'candidate_hits': 13, 'gain': 10}",
+        "{'stratum': 'piper|close', 'reasons': {'below_blank': 47, 'matched': 10, 'rearm_block': 5, 'rival_wins': 2}, 'lost_baseline': {'below_blank': 4}, 'base_hits': 7, 'candidate_hits': 10, 'gain': 7}",
+        "{'stratum': 'piper|voiced_repeat', 'reasons': {'below_blank': 58, 'matched': 3, 'rearm_block': 3}, 'lost_baseline': {'below_blank': 5}, 'base_hits': 5, 'candidate_hits': 3, 'gain': 3}",
+        "{'stratum': 'piper|voiced_rival', 'reasons': {'below_blank': 54, 'matched': 3, 'rearm_block': 6, 'rival_wins': 1}, 'lost_baseline': {'below_blank': 5}, 'base_hits': 5, 'candidate_hits': 3, 'gain': 3}",
+        "{'stratum': 'kale|all', 'reasons': {'below_blank': 189, 'matched': 31, 'rearm_block': 12, 'rival_wins': 20, 'positive_no_rise': 4}, 'lost_baseline': {'below_blank': 33}, 'base_hits': 34, 'candidate_hits': 31, 'gain': 30}",
+        "{'stratum': 'kale|alternating', 'reasons': {'below_blank': 42, 'matched': 12, 'rival_wins': 6, 'positive_no_rise': 2, 'rearm_block': 2}, 'lost_baseline': {'below_blank': 9}, 'base_hits': 10, 'candidate_hits': 12, 'gain': 11}",
+        "{'stratum': 'kale|close', 'reasons': {'below_blank': 45, 'matched': 9, 'rival_wins': 5, 'positive_no_rise': 2, 'rearm_block': 3}, 'lost_baseline': {'below_blank': 12}, 'base_hits': 12, 'candidate_hits': 9, 'gain': 9}",
+        "{'stratum': 'kale|voiced_repeat', 'reasons': {'below_blank': 52, 'matched': 4, 'rival_wins': 5, 'rearm_block': 3}, 'lost_baseline': {'below_blank': 5}, 'base_hits': 5, 'candidate_hits': 4, 'gain': 4}",
+        "{'stratum': 'kale|voiced_rival', 'reasons': {'below_blank': 50, 'rearm_block': 4, 'matched': 6, 'rival_wins': 4}, 'lost_baseline': {'below_blank': 7}, 'base_hits': 7, 'candidate_hits': 6, 'gain': 6}",
+        "{'stratum': 'flock|all', 'reasons': {'below_blank': 171, 'rearm_block': 24, 'rival_wins': 34, 'matched': 20, 'positive_no_rise': 7}, 'lost_baseline': {'rearm_block': 3, 'below_blank': 26, 'rival_wins': 5}, 'base_hits': 44, 'candidate_hits': 20, 'gain': 10}",
+        "{'stratum': 'flock|alternating', 'reasons': {'below_blank': 49, 'matched': 6, 'rearm_block': 5, 'rival_wins': 2, 'positive_no_rise': 2}, 'lost_baseline': {'below_blank': 9, 'rival_wins': 1, 'rearm_block': 1}, 'base_hits': 16, 'candidate_hits': 6, 'gain': 1}",
+        "{'stratum': 'flock|close', 'reasons': {'below_blank': 52, 'matched': 4, 'rearm_block': 7, 'rival_wins': 1}, 'lost_baseline': {'below_blank': 10, 'rearm_block': 1, 'rival_wins': 1}, 'base_hits': 16, 'candidate_hits': 4, 'gain': 0}",
+        "{'stratum': 'flock|voiced_repeat', 'reasons': {'below_blank': 35, 'rearm_block': 5, 'rival_wins': 18, 'matched': 3, 'positive_no_rise': 3}, 'lost_baseline': {'below_blank': 4, 'rival_wins': 3}, 'base_hits': 7, 'candidate_hits': 3, 'gain': 3}",
+        "{'stratum': 'flock|voiced_rival', 'reasons': {'below_blank': 35, 'rearm_block': 7, 'rival_wins': 13, 'matched': 7, 'positive_no_rise': 2}, 'lost_baseline': {'rearm_block': 1, 'below_blank': 3}, 'base_hits': 5, 'candidate_hits': 7, 'gain': 6}",
+        "{'stratum': 'nonflock|all', 'reasons': {'below_blank': 395, 'matched': 60, 'rearm_block': 27, 'rival_wins': 26, 'positive_no_rise': 4}, 'lost_baseline': {'below_blank': 49, 'rival_wins': 1, 'rearm_block': 1}, 'base_hits': 58, 'candidate_hits': 60, 'gain': 53}",
+        "{'stratum': 'nonflock|alternating', 'reasons': {'below_blank': 89, 'matched': 25, 'rival_wins': 9, 'rearm_block': 3, 'positive_no_rise': 2}, 'lost_baseline': {'below_blank': 11, 'rival_wins': 1, 'rearm_block': 1}, 'base_hits': 17, 'candidate_hits': 25, 'gain': 21}",
+        "{'stratum': 'nonflock|close', 'reasons': {'below_blank': 92, 'matched': 19, 'rival_wins': 7, 'positive_no_rise': 2, 'rearm_block': 8}, 'lost_baseline': {'below_blank': 16}, 'base_hits': 19, 'candidate_hits': 19, 'gain': 16}",
+        "{'stratum': 'nonflock|voiced_repeat', 'reasons': {'below_blank': 110, 'matched': 7, 'rearm_block': 6, 'rival_wins': 5}, 'lost_baseline': {'below_blank': 10}, 'base_hits': 10, 'candidate_hits': 7, 'gain': 7}",
+        "{'stratum': 'nonflock|voiced_rival', 'reasons': {'below_blank': 104, 'rearm_block': 10, 'matched': 9, 'rival_wins': 5}, 'lost_baseline': {'below_blank': 12}, 'base_hits': 12, 'candidate_hits': 9, 'gain': 9}",
+        "固定报告、代码、复现材料SHA f058af4cb90123776b22230207d399799d53a55bdcfb12509ffebd08654a7d3a, 1b62174b5f14f1e1c947f2dca24b880abd48e959719e256ed9f66a14e4bfbb84, a74daf6ff014bafae5891ca3418216348d5c5c721d2f87f49122068ab21f2ea0, 99f26bb000b96813232c5d7e1681c3a4f5e991e560335f7ef676e81fe052b087, bb4154504c0fc29070a4535bce638fa3165ef84aaa46e0fb15bbdc1c8a6d46e6"
+      ],
+      "next_step": "等预算因果编码器解冻与梯度截断对照；保持相同事件损失、数据、初始化与阈值，新独立源族才考察晋升。不再优先调重启或冷却。"
     }
   ]
 }
