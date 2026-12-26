@@ -476,4 +476,6 @@ from test_local_phone_probe import TestLocalPhoneProbe
 
 from test_conditional_state_locator import TestConditionalStateLocator
 
+from test_aligned_event_evidence import TestAlignedEventEvidence
+
 if __name__=='__main__':unittest.main()

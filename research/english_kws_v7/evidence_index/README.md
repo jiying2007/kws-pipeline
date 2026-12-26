@@ -673,3 +673,15 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 `conditional_state_locator_c11.c/.h` 预投影+精确端点单state占据 caller-owned C11，实际第一新64固定因果特征172候选窗，第二新64固定特征410窗双分支，Py/C最大能量差约3.1e-11、占据约9.8e-12，探针符号零差异。纯局部函数host CPU分别0.04916s与0.67388s、最大工作区69584/118408字节（不含完整音频链与模型权重），不是SSC305实测。五定位器实际权重私有导出，167 CI入口契约normal/-O/-OO通过。所有真实原始记录、指标、淘汰理由、权重SHA和复现脚本存私有完整档案；公开只保留可复用代码、聚合指标和报告哈希。真实产品与SSC305继续暂缓，不改目标训练准入。
 
 参考：[CTC-aligned Audio-Text Embedding](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)、[CTC-synchronous Training](https://arxiv.org/abs/2005.04712)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)。独立研究对照，非论文复现。
+
+### V735–V753：无原阈值门控的绝对事件学习
+
+前序 `e56683614d747d7a8151c179899898c7f0ec9e5c` CI 51866174326 初次托管GCC固定fixture HTTP503基础设施失败（job160352326445），已单独申请一次重跑；fixture/scorer未改变。Main `e035b12f3e309bc0850dce1120fb90140aef19e8` 未改。全量普通已有288 teacher弱对齐音频2840逐phone状态，4完整查询词族互斥fold和1全训练fit，实际5全phone类均衡ridge探针。全量覆盖32类、各折29/29/30/31，未覆盖类中性处理。训练事件头使用折外读出，避免同词族训练泄漏。 `aligned_event_evidence.py` 从冻结base/learned条件定位状态提取逐phone本类、竞争margin、弱probe及状态扩展，保留平均、最弱、末位、下四分位、标准差；max袋与soft袋损失及梯度测试。原704普通整句实际27531候选窗，174有实际弱正袋、2无正袋只保留真实负训练；每3tick两个真实候选及各全局峰，正附近密集候选无人工teacher窗，prefix/short/rival/明确wrong窗计负。8等步MLP16头各132更新（1056总更新），包含原score-only、base定位、mix定位、soft bag、逐窗BCE、额外成对margin、仅局部、移除弱probe。完全移除原score正门限，以训练事件logit零独立触发。
+
+两批128全新的普通完整合成语音，双源双held声音及两新载体。第一新原13/32正、20/96负，mix-no-probe 17/32、13/96（7原漏正恢复、3原正失去、8旧负移除、1新增负），hard2-teacher 17/32、18/96。第二新原1/32、2/96，base-hard 8/32、6/96（恢复7、失去0、新增4负），mix-soft14/32、15/96，mix-no-probe3/32、6/96。旧曝光原24/32、47/96，V688复核22/32、26/96，新mix-no-probe22/32、32/96。逐窗BCE几乎全触发，soft袋提高正的代价为高误触，硬袋仍未稳定。三面板实际45322候选窗、407898新/旧复核读出，按实际来源、原漏检恢复/原正丢失及负事件分开统计；不得把单面板净改善称为产品。
+
+两新64预登记原PCM实际教师128前向，完整相对闭组16/16与16/16，严格查询第一11/16（Piper3/8、Kale8/8）、第二3/16（Piper0/8、Kale3/8），负均0/48，不是独立发音真值。16真实普通拼接流205.188625s、9792实际候选窗，内部连续无reset；同一头与0阈值对照保留/移除旧gate。第一新混合/纯负综合：baseline2/8正、2负事件，hard2-teacher4/8、1负，mix-no-probe3/8、4负（gate对照0/8、0负），mix-soft5/8、12负（gate0/8、1负）。第二新baseline1/8、0负、hard2-teacher2/8、1负，mix-no-probe2/8、3负（gate1/8、0负），base-hard2/8、5负（gate1/8、0负）。真实恢复机制成立但代价不可接受；弱教师查询终点事件归因非自然FAR和真实时延。
+
+`aligned_event_evidence_c11.c/.h` 实际新64归一特征128峰窗，逐phone精确定位后聚合/八MLP C11读回。原1e-7数值sanity因spread差3.371747e-7失败，保留失败；诊断容差2e-6重新测实际最大聚合差3.371747e-7、logit差1.168461e-6、零符号差异（没有修改声学阈值）。Python负责encoder及局部能量，含对照wrapper host约2.697s、最大额外工作区36648B，非完整C11 PCM链或SSC305。170 CI入口契约normal/-O/-OO均通过，八实际事件头私有float32LE保存。历史68原件双查询真实只读，12缺失不重构，B mix-hard目标意图5/5、近1/5、其他1/58（原5/5、3/5、11/58），A仅1/5（原2/5），不建立独立目标发音或双模型晋升。
+
+现有结果支撑下一步解决“强教师完整词/跨源覆盖不足＋连续候选绝对事件泛化”，不应仅进一步降低门限或堆后置复核器。纯合成非商业普通研究，未导入真人或目标训练、真实产品与SSC305仍暂缓。参考：[Margin-aware contrastive streaming KWS](https://www.isca-archive.org/interspeech_2026/zhang26ha_interspeech.html)、[CLAD](https://arxiv.org/abs/2401.06485)、[End-to-end streaming KWS](https://arxiv.org/abs/1812.02802)，自主对照而非论文复现。
