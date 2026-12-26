@@ -816,3 +816,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V947–V953：位置级合约与新词族反证
 `positional_phone_contract.py` 从稳定词/音节/音素位置、显式IPA、重读和原生跨度建立可验证映射与摘要，并验证WAV头、PCM和实际渲染输入。既有量化/FP32缓存按类别回查，历史STRUT最大胜出无覆盖，不能以总体一致率替代。修复的14条普通开发语料进入同预算配对训练；新词族的独立连续流验证仍失败。保留真实训练权重摘要、失败理由、复现材料与旧、新独立根指标，不放宽目标门禁。
+
+### V954–V964：独立属性音素头、宽类反证及局部声学判别
+[Allophant](https://huggingface.co/kgnlp/allophant) 的可组合发音特征头与[量化导出](https://huggingface.co/allan-valin/allophant-onnx)完成真实原始PCM推理；它不是新的SSL根，不满足强元音严格辨别。`explicit_ipa_bridge.py`、`grouped_vowel_diagnostic.py` 分别保留严格输入映射及独立的宽类诊断，不合并到目标验收路径。预冻结新词族宽类相对证据尚可，绝对路径不足。`local_vowel_probe.py` 是本轮实际拟合的固定局部声学探针，六个权重数学复现一致。源独立训练、词族独立评价仍有绝对拒绝缺口，不声称流式/实机/唤醒模型晋升。

@@ -528,4 +528,10 @@ from test_phonetic_label_diagnostic import PhoneticLabelDiagnosticTest
 
 from test_positional_phone_contract import PositionalPhoneContractTests
 
+from test_explicit_ipa_bridge import ExplicitIpaBridgeTest
+
+from test_grouped_vowel_diagnostic import GroupedVowelDiagnosticTest
+
+from test_local_vowel_probe import LocalVowelProbeTest
+
 if __name__=='__main__':unittest.main()

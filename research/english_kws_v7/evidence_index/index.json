@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    953
+    964
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11321,6 +11321,90 @@
         "固定报告及复现材料SHA b064cde1f705705e616aeeecc9d63440e11146da45491cfe6d583794d9a57a87, a75215bed45004132512e1ea6f25dd6ff0004f25f0f368c83d82944b4c5bd98d, 779bd5ec66f3638aac7a6aa0f0d979e725742871b602689088ffc6e8a180bcf3, dff4fddfeebfa5d45b9b601f16d9a9a6eb74063c426a7076178b00ac663d2041, 6aefbad65ba1f8c72183673fe2131cac604ec4731ad071e915a6328e028c8e8b, c907f256f3fdf103f88c7c5cbd1115ae49a8bb1e2be79d1a113bae98830b749d, 8a7b089bc46046da87417f6aebc4c5cc514efdafa5600626b2d1ef2d36d8b980"
       ],
       "next_step": "修正输入合约必须保留，但不足以实现通用发音区分；新阶段应以类级可靠强阳性独立观察器与直接局部查询能力为门槛，停止相同小模型盲目加量。"
+    },
+    {
+      "id": "V954-V956",
+      "versions": [
+        954,
+        955,
+        956
+      ],
+      "title": "Allophant 独立音素头真实准入与弱元音辨别",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "父8f8103abe58aecc1c618b04b485f986612102bc2。官方kgnlp/allophant Apache-2.0，基于XLS-R-300m及Common Voice eSpeak标注，不宣称新SSL根；不同的发音属性组合头。量化发布allan-valin/allophant-onnx固定e4caecc2e9b69b1b4b9a004f80060e50eed94136，357,372,101B SHA256 609dceeee6e4ad2ed0eca9db9712a4124777fce252847b6e8be1f04ce64aa519，词表1536B git blob6821532b56d182e629312f47f0c8a5d35f91c459。两资产实际下载校验并本地CPU 160次真实推理。137原生类，ə8、ʌ45、n19、n̩131，完全开放贪心；显式IPA映射先登记，不增加正式可选弱元音路径。普通强元音0/16双向相对、严格2/32，STRUT最大类胜出0/16；弱元音普通配对方向23/24、绝对完整17/24，非鼻音对照12/12；目标B相对四角色16/16、完整参考优于删弱元音16/16，但严格0/16，未出现n̩贪心，不能作发音真值。",
+        "{'ordinary|A|kokoro|pause': {'groups': 6, 'strict': 0, 'rows': 12, 'relative_groups': 0, 'relative_rows': 6, 'errors': 17, 'tokens': 36}}",
+        "{'ordinary|A|piper|pause': {'groups': 6, 'strict': 1, 'rows': 12, 'relative_groups': 1, 'relative_rows': 7, 'errors': 18, 'tokens': 36}}",
+        "{'ordinary|B|kokoro|before_vowel': {'groups': 6, 'strict': 0, 'rows': 12, 'relative_groups': 5, 'relative_rows': 11, 'errors': 37, 'tokens': 62, 'complete_margin_positive': 5, 'syllabic_margin_positive': 6, 'syllabic_decoded': 0, 'syllabic_exact': 0, 'omission_exact': 0, 'schwa_win_rows': 1, 'vowel_direction': 6, 'vowel_both_sign': 5}}",
+        "{'ordinary|B|kokoro|pause': {'groups': 6, 'strict': 1, 'rows': 24, 'relative_groups': 0, 'relative_rows': 14, 'errors': 56, 'tokens': 100, 'complete_margin_positive': 6, 'syllabic_margin_positive': 6, 'syllabic_decoded': 0, 'syllabic_exact': 0, 'omission_exact': 0, 'schwa_win_rows': 0, 'vowel_direction': 6, 'vowel_both_sign': 3, 'nasal_direction': 6, 'nasal_both_sign': 6}}",
+        "{'ordinary|B|piper|before_vowel': {'groups': 6, 'strict': 0, 'rows': 12, 'relative_groups': 0, 'relative_rows': 6, 'errors': 37, 'tokens': 62, 'complete_margin_positive': 0, 'syllabic_margin_positive': 3, 'syllabic_decoded': 0, 'syllabic_exact': 0, 'omission_exact': 0, 'schwa_win_rows': 0, 'vowel_direction': 5, 'vowel_both_sign': 0}}",
+        "{'ordinary|B|piper|pause': {'groups': 6, 'strict': 0, 'rows': 24, 'relative_groups': 1, 'relative_rows': 18, 'errors': 63, 'tokens': 100, 'complete_margin_positive': 6, 'syllabic_margin_positive': 6, 'syllabic_decoded': 0, 'syllabic_exact': 0, 'omission_exact': 0, 'schwa_win_rows': 1, 'vowel_direction': 6, 'vowel_both_sign': 6, 'nasal_direction': 6, 'nasal_both_sign': 6}}",
+        "{'strong|V|kokoro|pause': {'groups': 8, 'strict': 0, 'rows': 16, 'relative_groups': 0, 'relative_rows': 8, 'errors': 25, 'tokens': 48, 'vowel_win_rows': [0, 1]}}",
+        "{'strong|V|piper|pause': {'groups': 8, 'strict': 2, 'rows': 16, 'relative_groups': 0, 'relative_rows': 8, 'errors': 20, 'tokens': 48, 'vowel_win_rows': [0, 4]}}",
+        "{'target|A|kokoro-q8-literal|pause': {'groups': 2, 'strict': 0, 'rows': 8, 'relative_groups': 0, 'relative_rows': 6, 'errors': 37, 'tokens': 48}}",
+        "{'target|A|kokoro-q8-native|pause': {'groups': 2, 'strict': 0, 'rows': 8, 'relative_groups': 0, 'relative_rows': 6, 'errors': 38, 'tokens': 48}}",
+        "{'target|B|kokoro-q8-literal|pause': {'groups': 2, 'strict': 0, 'rows': 8, 'relative_groups': 2, 'relative_rows': 8, 'errors': 21, 'tokens': 56, 'complete_margin_positive': 8, 'syllabic_margin_positive': 8, 'syllabic_decoded': 0, 'syllabic_exact': 0, 'omission_exact': 0, 'schwa_win_rows': 1}}",
+        "{'target|B|kokoro-q8-native|pause': {'groups': 2, 'strict': 0, 'rows': 8, 'relative_groups': 2, 'relative_rows': 8, 'errors': 19, 'tokens': 56, 'complete_margin_positive': 8, 'syllabic_margin_positive': 8, 'syllabic_decoded': 0, 'syllabic_exact': 0, 'omission_exact': 0, 'schwa_win_rows': 2}}",
+        "固定报告及复现材料SHA 47420020ecd947da2871043d010fa47a607b0094faa24adcf5aad899dacd3c06, 1d7cf866f03a62e3540072b8684e63ee595469c758a4e494d279ddab032e3293, 76e505e8986300803b6f14bfd76cda9da817a875a42a0411cfb9f799323ef2f6, 1652bef1ecc129a21214e928821c2c4dc3437694f74d3c25796a6204e5dc3ee1, b5e65bfeadaac183e30651624b3945eb8fc89cb8f407d58133279c531a25635d, fbcc2853886476951ec3cd8c3f47606d06fa3a541e8448f6e0b3ff4e7c7253f0, 30caa2efa2ada292a810c22674eca7ae77dd6555435c1a58b02f3ba51e4d4cdd, 401462ca268fc523fad19d64d4b601bacbf9f5ce885fe7efcac6d404b67fd9b9, 5f5afdb326b6d368712d21a7cb52d5dcf51e2373e2dfe716b189a2b05bfb0b25, a476f0ddf4ce1009d8bbc94bf437c94952010999126ae456540880c7b9316ab7"
+      ],
+      "next_step": "同PCM外部标准化反证；宽元音类别诊断及新词族冻结验证，不调整门槛。"
+    },
+    {
+      "id": "V957",
+      "versions": [
+        957
+      ],
+      "title": "第三观察器原始波形与外部归一化反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "48次相同PCM外部归一化真实推理，出版社原始波形主线保留；普通32强元音严格2→2，成对0→0，STRUT胜出0→0；目标16严格0→0，删弱元音完整相对16→16。输出变化不构成前处理修复。",
+        "{'strong': {'rows': 32, 'strict_raw': 2, 'strict_normalized': 2, 'decode_changes': 1, 'mean_absolute_logp_delta': 0.053361680077954776, 'strut_win_raw': 0, 'strut_win_normalized': 0, 'raw_pairs': 0, 'normalized_pairs': 0}, 'target': {'rows': 16, 'strict_raw': 0, 'strict_normalized': 0, 'decode_changes': 10, 'mean_absolute_logp_delta': 0.04966017805993261, 'margin_raw_positive': 16, 'margin_normalized_positive': 16}}",
+        "固定报告及复现材料SHA c4d7d6105084f8294f8f50040abb47bf105c7b64d52c78c8671b634acd8f698f, c99073421b8b732b5822f740c0412e7c6a46ba13329a77e193bdde3efa18e49f, b9ba8c338f710b2873453f8d6a9681ea23397abd3cfc3bd82a2588fed3e58688"
+      ],
+      "next_step": "不继续单一归一化调参；检验宽元音组诊断在全新词族是否仍有方向。"
+    },
+    {
+      "id": "V958-V960",
+      "versions": [
+        958,
+        959,
+        960
+      ],
+      "title": "独立新词族宽元音分组方向与严格路径反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "先从V951已暴露错误类型构造分组假设（宽类别非等价IPA，互不重叠），固定等先验路径平均概率和明确单位置，冻结V958新四词族后才执行。实际32唯一新普通WAV、96次三观察器真实前向。旧暴露Allophant规范0/16、宽14/16；独立新词族规范0/16、宽13/16 (Piper7/8,Kokoro6/8)。Whistle新严格3/32，HuBERT15/32。覆盖不证明物理真值，不得加入正式门禁。",
+        "{'exposed|piper': {'groups': 8, 'canonical_pair': 0, 'broad_pair': 8, 'broad_rows': 16, 'strict': 2, 'vowel_win_rows': [0, 4]}, 'exposed|kokoro': {'groups': 8, 'canonical_pair': 0, 'broad_pair': 6, 'broad_rows': 14, 'strict': 0, 'vowel_win_rows': [0, 1]}, 'fresh|piper': {'groups': 8, 'canonical_pair': 0, 'broad_pair': 7, 'broad_rows': 15, 'strict': 0, 'vowel_win_rows': [0, 7], 'whistle': {'relative': 4, 'strict': 2}, 'hubert': {'relative': 5, 'strict': 6}}, 'fresh|kokoro': {'groups': 8, 'canonical_pair': 0, 'broad_pair': 6, 'broad_rows': 13, 'strict': 0, 'vowel_win_rows': [0, 4], 'whistle': {'relative': 5, 'strict': 1}, 'hubert': {'relative': 8, 'strict': 9}}}",
+        "固定报告及复现材料SHA 0aa1422b224db22ea5bc70c4223ad30e6ccd9b1191fb22218eecbf15e591a8f8, d256bb2198e70d2076ce03689c488c52f42216cb6e910d9f41e623b373691104, 76b53966f6d733f8888499819a07a46cb2af9c71bd2cc248ee23a00b263a6f52, 19f337aeae376aa8c1bc6539e8ed92357302148a7767f132192681a1d31a2812, 1a00de2b4af0e8bb522d1da6f2d8b50490580afd99e4ec88be84435c0960f9a0, 440a14470dc93478bac6def47708705a5ee0f99acb70ca5f6acdf6e56a7f7289, a898f0f5579b38daf203af81adc006399d571c6796b46f6a06cb87315eab3d7a, ed873960583d9e9da5091505c6d88726b860a2e96b47b75a280ded52364d6a82, 9e39a62e6ca56d59f2c05e3f988788570d7e1696566df35725565d39e4e64106, 310a7194e87b0bb772db602fcd7afcb10c28ac9f417b9a59960cce54c134bb46"
+      ],
+      "next_step": "用全新普通开发词族训练固定局部谱读出，现有两套评价词族完全不入训练。"
+    },
+    {
+      "id": "V961-V964",
+      "versions": [
+        961,
+        962,
+        963,
+        964
+      ],
+      "title": "独立普通开发源局部声学探针的真实拟合与跨源评估",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "新四普通开发词族实际32唯一新WAV，96次三观察器实际前向。Whistle+HuBERT双相对资格12/16，Piper和Kokoro各6/8，每根独立12条，其他4配对保留未进入拟合。Allophant宽组13/16。六组真实岭回归拟合（各源3臂：时长、局部谱均值、局部有序谱），固定零阈值、训练独立中心/尺度，V951/V958均未入拟合。跨源跨词族：Kokoro→Piper时长16/16、有序谱16/16但两侧正确绝对6/16；Piper→Kokoro时长9/16、有序谱14/16但两侧正确绝对6/16。排序能力未等于绝对拒绝；局部探针非因果流式端侧模型，候选不晋升。两套不同词族及两个源共64新真实WAV（本阶段累计400真实观察器前向）。",
+        "{'source': 'piper', 'arm': 'duration', 'train': 12, 'metrics': {'held_old|piper': {'relative': 8, 'both_sign': 6, 'individual': 14, 'groups': 8}, 'held_old|kokoro': {'relative': 6, 'both_sign': 3, 'individual': 11, 'groups': 8}, 'held_new|piper': {'relative': 8, 'both_sign': 3, 'individual': 11, 'groups': 8}, 'held_new|kokoro': {'relative': 3, 'both_sign': 2, 'individual': 10, 'groups': 8}}, 'weights_sha': '477403529bf8dab6d0e87ec9f0ba402465d5a177e3e670fc2b67ff1b81970773'}",
+        "{'source': 'piper', 'arm': 'pooled', 'train': 12, 'metrics': {'held_old|piper': {'relative': 8, 'both_sign': 6, 'individual': 14, 'groups': 8}, 'held_old|kokoro': {'relative': 6, 'both_sign': 3, 'individual': 11, 'groups': 8}, 'held_new|piper': {'relative': 8, 'both_sign': 5, 'individual': 13, 'groups': 8}, 'held_new|kokoro': {'relative': 8, 'both_sign': 3, 'individual': 11, 'groups': 8}}, 'weights_sha': 'f3aba12c5d2041c876a273daa52f1e87689f131dc4adaa0bf836885547c3d6ab'}",
+        "{'source': 'piper', 'arm': 'ordered', 'train': 12, 'metrics': {'held_old|piper': {'relative': 8, 'both_sign': 6, 'individual': 14, 'groups': 8}, 'held_old|kokoro': {'relative': 6, 'both_sign': 4, 'individual': 12, 'groups': 8}, 'held_new|piper': {'relative': 8, 'both_sign': 4, 'individual': 12, 'groups': 8}, 'held_new|kokoro': {'relative': 8, 'both_sign': 2, 'individual': 10, 'groups': 8}}, 'weights_sha': '24b0be0535db583d39cebb0872ceb20a25cc8e65afcaf8bc394bbfa420cbe2f0'}",
+        "{'source': 'kokoro', 'arm': 'duration', 'train': 12, 'metrics': {'held_old|piper': {'relative': 8, 'both_sign': 5, 'individual': 13, 'groups': 8}, 'held_old|kokoro': {'relative': 6, 'both_sign': 1, 'individual': 9, 'groups': 8}, 'held_new|piper': {'relative': 8, 'both_sign': 3, 'individual': 11, 'groups': 8}, 'held_new|kokoro': {'relative': 3, 'both_sign': 0, 'individual': 8, 'groups': 8}}, 'weights_sha': '9d0ebbe9da58bb876a8a812d78bb84a2caaca696b57651cef3ba2e4e2718d839'}",
+        "{'source': 'kokoro', 'arm': 'pooled', 'train': 12, 'metrics': {'held_old|piper': {'relative': 6, 'both_sign': 0, 'individual': 8, 'groups': 8}, 'held_old|kokoro': {'relative': 8, 'both_sign': 6, 'individual': 14, 'groups': 8}, 'held_new|piper': {'relative': 7, 'both_sign': 0, 'individual': 7, 'groups': 8}, 'held_new|kokoro': {'relative': 8, 'both_sign': 4, 'individual': 12, 'groups': 8}}, 'weights_sha': 'a9c4d2b967388968139ac3d7b9d44261e6459d5eb7c4f8c0159faa5652bd8621'}",
+        "{'source': 'kokoro', 'arm': 'ordered', 'train': 12, 'metrics': {'held_old|piper': {'relative': 8, 'both_sign': 3, 'individual': 11, 'groups': 8}, 'held_old|kokoro': {'relative': 8, 'both_sign': 7, 'individual': 15, 'groups': 8}, 'held_new|piper': {'relative': 8, 'both_sign': 3, 'individual': 11, 'groups': 8}, 'held_new|kokoro': {'relative': 8, 'both_sign': 5, 'individual': 13, 'groups': 8}}, 'weights_sha': '091590e0d2b848f57c5faf7a9b12c972c0efa424b9330b6e497fdbf699dbeeaf'}",
+        "六权重公开复用函数与私有拟合完全一致（max error0）。250锁定自动测试三模式。",
+        "固定报告及复现材料SHA 179918df693128c381e4d11cc7d2e59ddd50a10e44984c4c5c3fd378dd9d9963, 77b13a767351a4e5d43c20044caa9fe472ef59df07a7c3d51a096b06a8eea1f5, 823193a8380bfebbcadad6e66befa01a0da7a805b645a5d4295ecce8a47727d3, f98214ec131e34019577a699247ac62ee9d8bf2c789cb2d8d0fbce4695274155, b10553ee06a5f578bfbfd31e2a6d8b0135bbb4da3487e75a0a6f44f61ba861d7, 9e73db355994db6c78f090f98ccb353410bd794400598b7680430a13fc83f01b, 5774be38ff8423567fee04db4b7d5a4d074b997926f6958857750aa7c6688ca7, 203a5c5561a88aee5bf1ba4aa3b480beadb56b6414c5f4abf7dfbf4d9b7eb86c, 45fea566c1cec13b2f9981ea6ae0fcaae7c0c296a7c025faadef44b983ede5fd, 7b92bef8442c46a543140d963b1c05917de835ff6f135cc645ce47b9f5561696"
+      ],
+      "next_step": "下阶段在可复现普通源监督上优化绝对区分和未见源拒绝，使用流式可因果局部区域而非整句后验；再检验独立双目标，禁止将近音门槛替代为宽类。"
     }
   ]
 }
