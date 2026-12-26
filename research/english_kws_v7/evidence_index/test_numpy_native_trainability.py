@@ -559,3 +559,7 @@ from test_causal_interval_dtw import CausalIntervalDtwTest
 from test_aligned_audio_metric import AlignedAudioMetricTest
 
 from test_causal_interval_dtw_c11 import CausalIntervalDtwC11Test
+
+from test_aligned_audio_encoder_gradient import AlignedAudioEncoderGradientTest
+
+from test_registered_interval_verifier import RegisteredIntervalVerifierTest
