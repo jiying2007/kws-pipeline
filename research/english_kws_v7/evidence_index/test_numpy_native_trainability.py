@@ -505,4 +505,8 @@ from test_event_pulse_c11 import TestEventPulseC11
 
 from test_competitive_event_attribution import TestCompetitiveEventAttribution
 
+from test_completion_bag_ranking import TestCompletionBagRanking
+
+from test_causal_query_conditioning import TestCausalQueryConditioning
+
 if __name__=='__main__':unittest.main()
