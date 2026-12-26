@@ -497,4 +497,6 @@ from test_future_suffix_probe import TestFutureSuffixProbe
 
 from test_candidate_grid_fit import TestCandidateGridFit
 
+from test_one_to_one_events import TestOneToOneEvents
+
 if __name__=='__main__':unittest.main()

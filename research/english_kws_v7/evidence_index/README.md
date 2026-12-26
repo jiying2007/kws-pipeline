@@ -751,3 +751,7 @@ A两臂四角色实际训练48步各；held相对23→21/22，严格0；B双源�
 用已注册56普通开发组、108既有暴露留组，实际164条连续PCM、两独立lane四臂匹配网格训练，首次640更新，复现实跑640更新结果逐字节相同。普通代理宽区间A命中46/96→37/96、错误事件45→45；B 267/336→210/336、错误343→280。A弱位置近时命中10→22但重复增加；B近时164→75。联合软评分未解决召回和拒绝，淘汰。不宣称真实远场FAR/FRR或产品性能。future_suffix_probe.py、candidate_grid_fit.py 与测试留于统一索引。
 
 原始研究：[HuBERT](https://arxiv.org/abs/2106.07447)、[Causal Temporal Relation Distillation](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.pdf)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.pdf)、[Streaming Small-Footprint Keyword Spotting](https://research.google/pubs/streaming-small-footprint-keyword-spotting-using-sequence-to-sequence-models/)。转向具备真实候选召回能力的因果端到端任务头，并以新的独立词族和声源验证；不能仅继续局部阈值或权重微调。
+
+### V876：一对一事件匹配与近接真实重复压力
+
+冻结V874模型及归一化、零阈值，复用既有普通留组108组原件，实际216连续PCM流（原交替400ms间隔与同角色连续重复80ms间隔），432角色扫描和864头评分。精确一对一匹配以最大匹配数及最小绝对总时差为目标；[0,160ms]弱中心是诊断窗口，不是真实发音边界。A原布局query10/96、joint22/96按时命中；86/74漏中83/64低分、3/10持续正无沿。B query164/336、joint75/336；漏172/261中低分74/120、持续正无沿98/141。几何完成格点存在并非声学识别正确。B近接query178/336，500ms冷却151/336，错误365→229但丢失27已匹配代理真事件；不得以冷却减少错误晋升。没有新训练或目标准入。通用 one_to_one_events.py 与反例测试保留。下一步应分别解决A召回与B持续高分缺新边界，并使用新词族及独立渲染器做冻结验证。
