@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    864
+    870
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -10610,6 +10610,41 @@
         "固定报告及复现材料SHA f8606a286a5b5719e50107eb8eac7ee7904af9ece08fcd5c4cf4d34accf336bf, c77cf662c02f4a153ba43359d644e615ae75c4bfa850b3d4063ea369851a707e, a94b7b7a93b16fdf81fa75164e4d2a68d6f9fe0d16f95a775c4b9c437c4b940c, f920ea06e019b38884a08adabf0699e64ed988ce6232bf91f863746dc1879392, 4ce945d39060b507be8b25da788303925c354cb75b6bc75a340cde4fb7d0c159"
       ],
       "next_step": "保持私有计划、公开通用QC代码和测试，待原生能力真实可用，不调用未批准的收费API。"
+    },
+    {
+      "id": "V865-V868",
+      "versions": [
+        865,
+        866,
+        867,
+        868
+      ],
+      "title": "会话可下载音频文件实际批量生成与观察器",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定父be3ee409bf4c70dafcc407d445ef00acd49432dc，用户明确会话中直接生成音频文件而非外部API。当前未开放可独立调用内置原生音频模型；此次使用已授权云电脑免费开源模型Piper LibriTTS-R medium及Flock两voice，不混淆来源，V861原生128项仍NOT_RUN。",
+        "实际新生成128原始PCM16 WAV：Piper两个新声线64条，Flock两既有独立发布voice64条，16词意图/对照×4实际voice×2语速，明确IPA发音意图；128原件均保持原始SHA，256独立不同架构本地音素观察器真实前向、同PCM盲推理。样音两条直接以原件副本发送会话，SHA一致。音频已真实生成并交付，不等于发音已验收。",
+        "固定报告及复现材料SHA 37d1f1fd57f392e865f8a0b7c767de394d8a6842f4e8a744d1ece100c31f3f89, a1db94e3bcceca4574521f2459c2cbc0a7bac1d05ed5bb632a822d7cbc890e36, eb1d9d958b8d73885b2445029b80925e5b96a33a0be084f555738aad9ecf9cba, d18b7149cdbda73621e2e2d2e96aeaaaeb93dbad6fd15b650ae3723bb1439457, 6a4fbd1abb48e80399db3b454f360f76aee8dea3f335730de442b5931073b47f, c6c8ece0d3af23d8d55c38bffed98765e7df898c1d4826f778f58a8d99d57ffc, a0ad93fb16c86702ff76d6e61d7753d44f1ce594c1cb44b30f049bf9ac464c32, e17ad2de20507e5fe7bf3185d679d3c84034e032fe06a49c21b1dc2295bbf52c, 261b6d8738223c91ec70ccf8eb4a2cbe7bf687de7ecdda40090e1072a80dec31, ab534025f906b638e4f5b0a4c33e4208c2eb92d83b1d6f61d36c9583e8ecb4cb, 476a10ac0a2837fd8eb7b20af252d87d6fb26f8c19cdaf72fbbb2fc74a3ad244, 9dd71a80e5dc94c65a10a1a6e538992fcffc6b37bb827feab553f75463a6d5d1, 625d350e941e32c2e7cd5c7e54278657f9925055f4a215f82f3dd40c7afe9329"
+      ],
+      "next_step": "以真实原件双严格准入，不将会话文件生成等同原生模型推理。"
+    },
+    {
+      "id": "V869-V870",
+      "versions": [
+        869,
+        870
+      ],
+      "title": "批量原件质检与发音证据实际否决",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "128/128原始音频工程QC通过，实际总原始时长80.62秒。目标/近音64条双相对38、双严格0、完整四角色严格0/16；目标意图A5/8和B7/8相对双正确、严格各0/8，普通64条双严格3。音频可下载但不建立可靠唤醒发音准入，所有目标/近音不训练，没有新模型训练或真实产品验收。原生语音模型接口仍不可用，不将本地TTS冒作原生。",
+        "{'A|piper': {'groups': 4, 'rows': 16, 'dual_strict': 0, 'dual_relative': 7, 'strict_group': 0, 'relative_group': 0, 'target_rows': 4, 'target_dual_strict': 0, 'target_dual_relative': 4}, 'A|flock': {'groups': 4, 'rows': 16, 'dual_strict': 0, 'dual_relative': 8, 'strict_group': 0, 'relative_group': 0, 'target_rows': 4, 'target_dual_strict': 0, 'target_dual_relative': 1}, 'A|all': {'groups': 8, 'rows': 32, 'dual_strict': 0, 'dual_relative': 15, 'strict_group': 0, 'relative_group': 0, 'target_rows': 8, 'target_dual_strict': 0, 'target_dual_relative': 5}, 'B|piper': {'groups': 4, 'rows': 16, 'dual_strict': 0, 'dual_relative': 11, 'strict_group': 0, 'relative_group': 1, 'target_rows': 4, 'target_dual_strict': 0, 'target_dual_relative': 3}, 'B|flock': {'groups': 4, 'rows': 16, 'dual_strict': 0, 'dual_relative': 12, 'strict_group': 0, 'relative_group': 0, 'target_rows': 4, 'target_dual_strict': 0, 'target_dual_relative': 4}, 'B|all': {'groups': 8, 'rows': 32, 'dual_strict': 0, 'dual_relative': 23, 'strict_group': 0, 'relative_group': 1, 'target_rows': 8, 'target_dual_strict': 0, 'target_dual_relative': 7}, 'all|piper': {'groups': 8, 'rows': 32, 'dual_strict': 0, 'dual_relative': 18, 'strict_group': 0, 'relative_group': 1, 'target_rows': 8, 'target_dual_strict': 0, 'target_dual_relative': 7}, 'all|flock': {'groups': 8, 'rows': 32, 'dual_strict': 0, 'dual_relative': 20, 'strict_group': 0, 'relative_group': 0, 'target_rows': 8, 'target_dual_strict': 0, 'target_dual_relative': 5}, 'all|all': {'groups': 16, 'rows': 64, 'dual_strict': 0, 'dual_relative': 38, 'strict_group': 0, 'relative_group': 1, 'target_rows': 16, 'target_dual_strict': 0, 'target_dual_relative': 12}}",
+        "{'rows': 64, 'dual_strict': 3, 'sources': {'hubert': {'strict': 8}, 'whistle': {'strict': 8}}}",
+        "固定报告及复现材料SHA d6d7a90a6620dbb6d7a25c762ef1ed3a2d8531c5cb2bc953280fca1436e0da7e, 763d9b02890d45ffab06d69fd5e7d49d78f90413e5523e8badca5b679f7eae55, 6f03a95c0bc0eacf6daa51ff71325a97da8db2101de42aab94742cbe27588abb, 81dc29f8366204adcc1838c943e25f279b880df7189c1679ce47a864cce58de4, 5bc4ab45a049c4ecd23a6b9faaa8dc6b7ed78ff1612158c8f63797b6fba0ad9b"
+      ],
+      "next_step": "后续若当前会话内置原生音频生成能力实际开放，独立产出并盲测；本地批次作为研究诊断保留。"
     }
   ]
 }
