@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    987
+    995
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11638,6 +11638,105 @@
         "固定报告及复现材料SHA 9fc6d837f43275e57b4a214dfab0d22115668c395a2234b31e1c7c2b831ec173, b38d1c26a2f732da6e0868815b544e55ca68109abe830bdc02b2308463c4631e, 5e93e1390512b51ba58756a26925a8dee3d88cd217f2f36b13814f4a5d9a3088, d1b5f8e7e084cc6a36140dc9ea2b8d9c0463f02867ba0207e88bbed7b076b1ff"
       ],
       "next_step": "保留普通词直接graph改善为研究证据，但停止叠加遗漏峰值惩罚；建立完整首音存在与角色无关定位的合格监督，先提高独立源完整召回，再冻结门限评估目标。"
+    },
+    {
+      "id": "V988-V991",
+      "versions": [
+        988,
+        989,
+        990,
+        991
+      ],
+      "title": "新三源首音显式删除与冻结资格复验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "父181d189d9340066ec3853d86734c2f2f5b4fa434；新渲染8普通词形配对，三权重根各两预设，144渲染行、142唯一PCM、140.414535秒。两重复PCM为跨lane相同尾部删首音的确定性输出；保留固定48组分母并说明关联，不能当144独立样本。432真实三观察器前向。双相对43/48，双存在46/48，三存在44/48，角色中性锚106/144；Melo双相对A8/8 B6/8，双存在均7/8。冻结held全量保留，不以资格裁剪，不将新渲染视为全部历史未见词根。",
+        "固定报告及复现材料SHA e8f04b3f1d1f3732d877b6d9adc5fd176d2b0237bed730b40b9f7df8f80d1f31, 68370678426abe6ad96ff16121e6dc70a7cdee64d38daa6657bd24cfc2e05953, 6926e770ed2ef04b99e492db2f2bb2d87ed49dd1faee2ee6e60587bccbc5adc9, cbf68155aca537778fd06acfcf23575e5adea6ca259fb1daa06088668cec49a6, 434381257e8be1ac5b52cbec68d7ffbc1fb0f26522e36060479517537dadea5f, 68e6352b22d903e1a3182fa560589859ac13f6dd33cfaf4977c7958f9040a7f9, 49c8fedff8081cfecf44694ea875b1826539341673beee657a1ca3547dcc425b"
+      ],
+      "next_step": "用同旧开发组、固定初始化和旧图权重比较首尾联合约束、正例绝对分数与实际事件。"
+    },
+    {
+      "id": "V992-V993",
+      "versions": [
+        992,
+        993
+      ],
+      "title": "图分子首边约束与正例绝对损失反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "两lane每lane同V980 8合格开发组16流；V950初始化及V987图权重原样复用，三个新臂每lane 64同随机步骤、2流每步，6实际模型/384步/768呈现。仅限制正例图分子开始边界（能量弱起点±80ms，名义frame起点），全部候选仍在分母竞争；另固定0.2权重正例logmeanexp logistic损失。无阈值改变。历史暴露held每lane64正例64删首音，新hold每lane96正例96删首音，480新流模型前向；延迟另项。",
+        "{'lane': 'A', 'arm': 'initial', 'sha': '5aca87bb9f7cecd5fe3e37f1869e75ba744883242957324aaea720866ea45039', 'exposed': {'pos': 64, 'omitted': 64, 'events': 41, 'omit_events': 28, 'hit': 6, 'omit_triggered': 28, 'correct_bag_positive': 9, 'boundary_bag_positive': 9, 'boundary_unblocked_positive': 6, 'mistimed': 5, 'wrong': 2}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 66, 'omit_events': 33, 'mistimed': 4, 'hit': 27, 'omit_triggered': 33, 'correct_bag_positive': 30, 'boundary_bag_positive': 30, 'wrong': 2}}",
+        "{'lane': 'A', 'arm': 'graph', 'sha': '76925aa2a6c7af9344e99598325687cc54d2e5f8e0df3564c8ea27945a3922b8', 'exposed': {'pos': 64, 'omitted': 64, 'events': 13, 'hit': 9, 'omit_triggered': 0, 'correct_bag_positive': 12, 'boundary_bag_positive': 12, 'boundary_unblocked_positive': 9, 'mistimed': 4}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 12, 'hit': 12, 'omit_triggered': 0, 'correct_bag_positive': 12, 'boundary_bag_positive': 12}}",
+        "{'lane': 'A', 'arm': 'boundary', 'sha': '962d6b861c9a53c11d21327df5271a53650550ef00545f57941becd60f76f361', 'exposed': {'pos': 64, 'omitted': 64, 'events': 13, 'hit': 9, 'omit_triggered': 0, 'correct_bag_positive': 12, 'boundary_bag_positive': 12, 'boundary_unblocked_positive': 9, 'mistimed': 4}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 12, 'hit': 10, 'omit_triggered': 0, 'correct_bag_positive': 12, 'boundary_bag_positive': 12, 'mistimed': 2}}",
+        "{'lane': 'A', 'arm': 'positive', 'sha': 'bb172d0f9655b05386bde28a2d7040a2bbc2c41efbc73265614608e7150471d2', 'exposed': {'pos': 64, 'omitted': 64, 'events': 62, 'mistimed': 21, 'wrong': 8, 'omit_events': 8, 'hit': 25, 'omit_triggered': 8, 'correct_bag_positive': 52, 'boundary_bag_positive': 48, 'boundary_unblocked_positive': 23}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 108, 'mistimed': 58, 'omit_events': 27, 'hit': 12, 'omit_triggered': 27, 'correct_bag_positive': 65, 'boundary_bag_positive': 61, 'wrong': 11}}",
+        "{'lane': 'A', 'arm': 'joint', 'sha': '051371afe822a0ced99d60ffea7b6669a352247d1a7f81c1f215241f8c330e7f', 'exposed': {'pos': 64, 'omitted': 64, 'events': 61, 'mistimed': 21, 'wrong': 8, 'omit_events': 7, 'hit': 25, 'omit_triggered': 7, 'correct_bag_positive': 52, 'boundary_bag_positive': 48, 'boundary_unblocked_positive': 23}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 108, 'mistimed': 58, 'omit_events': 27, 'hit': 12, 'omit_triggered': 27, 'correct_bag_positive': 65, 'boundary_bag_positive': 61, 'wrong': 11}}",
+        "{'lane': 'B', 'arm': 'initial', 'sha': 'e2eb050fd2ae2d564649aa176b5d309aac0155e4c458c23dc9fa6ab4f993b405', 'exposed': {'pos': 64, 'omitted': 64, 'events': 21, 'hit': 11, 'omit_triggered': 10, 'correct_bag_positive': 11, 'boundary_bag_positive': 11, 'boundary_unblocked_positive': 11, 'omit_events': 10}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 4, 'hit': 2, 'omit_triggered': 2, 'correct_bag_positive': 2, 'boundary_bag_positive': 2, 'omit_events': 2}}",
+        "{'lane': 'B', 'arm': 'graph', 'sha': '60ced111d4595676c40c22dee366322eeb85a317b13cb20522df45e705d12041', 'exposed': {'pos': 64, 'omitted': 64, 'events': 39, 'wrong': 5, 'hit': 19, 'omit_triggered': 8, 'correct_bag_positive': 29, 'boundary_bag_positive': 18, 'boundary_unblocked_positive': 10, 'omit_events': 8, 'mistimed': 7}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 25, 'hit': 12, 'omit_triggered': 2, 'correct_bag_positive': 20, 'boundary_bag_positive': 15, 'mistimed': 9, 'wrong': 2, 'omit_events': 2}}",
+        "{'lane': 'B', 'arm': 'boundary', 'sha': 'f69eec47af8b8c20f79efc2d7cc81aa1cc001ca740787cbefd8f300d46636e33', 'exposed': {'pos': 64, 'omitted': 64, 'events': 35, 'hit': 9, 'omit_triggered': 6, 'correct_bag_positive': 28, 'boundary_bag_positive': 27, 'boundary_unblocked_positive': 11, 'omit_events': 6, 'wrong': 4, 'mistimed': 16}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 37, 'hit': 17, 'omit_triggered': 0, 'correct_bag_positive': 34, 'boundary_bag_positive': 34, 'mistimed': 17, 'wrong': 3}}",
+        "{'lane': 'B', 'arm': 'positive', 'sha': '50505a099fb646ba2f4a21311226464472b73673d0760ed39698bca78c7eaacc', 'exposed': {'pos': 64, 'omitted': 64, 'events': 123, 'mistimed': 45, 'omit_events': 59, 'hit': 2, 'omit_triggered': 59, 'correct_bag_positive': 64, 'boundary_bag_positive': 64, 'boundary_unblocked_positive': 5, 'wrong': 17}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 184, 'mistimed': 56, 'omit_events': 90, 'hit': 13, 'omit_triggered': 90, 'correct_bag_positive': 93, 'boundary_bag_positive': 91, 'wrong': 25}}",
+        "{'lane': 'B', 'arm': 'joint', 'sha': 'e925e77602deffe101aa82b0649f78d30ee48587e22ccb57a0a2199bf64f49c9', 'exposed': {'pos': 64, 'omitted': 64, 'events': 118, 'mistimed': 49, 'omit_events': 54, 'hit': 4, 'omit_triggered': 54, 'correct_bag_positive': 62, 'boundary_bag_positive': 62, 'boundary_unblocked_positive': 7, 'wrong': 11}, 'fresh': {'pos': 96, 'omitted': 96, 'events': 166, 'mistimed': 56, 'omit_events': 82, 'hit': 14, 'omit_triggered': 82, 'correct_bag_positive': 82, 'boundary_bag_positive': 80, 'wrong': 14}}",
+        "B旧暴露正例峰值正分29→64/64，正确事件19→2，删首音误触8→59；绝对正例增强非解决途径。新B边界图12→17/96且删首音2→0，但独立Melo仅4→2/32，A新12→10/96；不能晋升。",
+        "固定报告及复现材料SHA bc91d98a197a8f7706a66b6e62f117d6b045ee0dbec3218073c6985ff9f29bbf, cab856e68337cb17fd4e981e0b3b2a573931d3c4bf7607ba33cc6273e113cdbb, ce387513dd0138ef4ebb9a79c91923e3fb95823ddb4aa744b5d045a01b0881ea, b51f5bc144f3d782871ca2fae58aafe5229dd814af5d07b9436a561b9c5db8d4, ec9b074375eaa177d3ea3f603caf0bf2669fc2d1ac13ca27b16240700561fa46, b1f2616e621e523018c27530aa555d2f1c782f3c7fece45b4031e4e681f3e6d4, 1f7b8667c483ba5bfb7e7400de9847dc16aa10d5729889085f305e579218680d"
+      ],
+      "next_step": "停止正例峰值或遗漏惩罚叠加；分数可见性、时间决策和跨源真正词形证据需要独立诊断。"
+    },
+    {
+      "id": "V994",
+      "versions": [
+        994
+      ],
+      "title": "跨源声音注册三类模板完整DTW上界",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "直接声音注册上界：同词形其他渲染根模板，Piper/Kokoro只对方，Melo用二者，注册音不是零样本或模型训练。固定全活动段含40ms余量，不使用角色时间定位；完整DTW两端必须匹配，标准累计距离最小路径再除路径长；两个完整角色与显式删除三类模板竞争。仅V980 dev定每lane/表征的最大错误分阈值，严格超过才接受；固定后新144行，1152 dev +4608 held=5760实际DTW；四种表征Mel、V987学生、Whistle/HuBERT平方根后验。离线上界不能冒充流式。",
+        "{'A|all|mel': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 48, 'hit': 6, 'wrong_accept': 0, 'omit_accept': 0}}",
+        "{'A|all|student': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 55, 'hit': 15, 'wrong_accept': 4, 'omit_accept': 0}}",
+        "{'A|all|whistle': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 64, 'hit': 28, 'wrong_accept': 0, 'omit_accept': 2}}",
+        "{'A|all|hubert': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 68, 'hit': 48, 'wrong_accept': 0, 'omit_accept': 9}}",
+        "{'A|melo|mel': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 17, 'hit': 4, 'wrong_accept': 0, 'omit_accept': 0}}",
+        "{'A|melo|student': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 18, 'hit': 4, 'wrong_accept': 1, 'omit_accept': 0}}",
+        "{'A|melo|whistle': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 19, 'hit': 8, 'wrong_accept': 0, 'omit_accept': 1}}",
+        "{'A|melo|hubert': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 23, 'hit': 16, 'wrong_accept': 0, 'omit_accept': 5}}",
+        "{'B|all|mel': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 48, 'hit': 30, 'wrong_accept': 10, 'omit_accept': 7}}",
+        "{'B|all|student': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 50, 'hit': 37, 'wrong_accept': 5, 'omit_accept': 13}}",
+        "{'B|all|whistle': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 58, 'hit': 30, 'wrong_accept': 6, 'omit_accept': 1}}",
+        "{'B|all|hubert': {'rows': 72, 'positive': 48, 'omitted': 24, 'relative_correct': 57, 'hit': 42, 'wrong_accept': 2, 'omit_accept': 3}}",
+        "{'B|melo|mel': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 12, 'hit': 8, 'wrong_accept': 3, 'omit_accept': 6}}",
+        "{'B|melo|student': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 13, 'hit': 13, 'wrong_accept': 2, 'omit_accept': 7}}",
+        "{'B|melo|whistle': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 20, 'hit': 8, 'wrong_accept': 0, 'omit_accept': 1}}",
+        "{'B|melo|hubert': {'rows': 24, 'positive': 16, 'omitted': 8, 'relative_correct': 17, 'hit': 13, 'wrong_accept': 0, 'omit_accept': 2}}",
+        "事后双教师AND（非候选选择）A28/48正确、0错角色、1/24删首音误触；B27/48正确、2错角色、1/24删首音误触。独立Melo A8/16且0/8删首音，B6/16且1/8。教师仍有绝对拒绝问题，学生尚远。",
+        "固定报告及复现材料SHA 07af7ed09c9577fa0cc1179e14f1186a905d094fde2591d19f81d67ff0bc2211, 03067589e2388ecd94d5c7da7e97569d2ef661acf70ab13277cc482914ab4c5f, 59428899c6efa3e67d01fdd3ada893dd8bcdde8cf7c6e4faa497f451c75b0fc6, 422cc7e0c22a8ba9cc33e49859c631d83d64a869d0cf9b76bf361c2bf2a207af, 434ebc7774ad0adf83a64018e73cc8ce2e26cb3ee8d13d8498eb3417ec776864, 8737fba00e847f8bbe43c2f6bf880ff80afbbc0ce017ada9b678a01acdd4f68f"
+      ],
+      "next_step": "优先研究轻量表征的独立模板身份和开放连续拒绝；只将教师注册作为上界，不将封闭排名当真值。"
+    },
+    {
+      "id": "V995",
+      "versions": [
+        995
+      ],
+      "title": "实际有界决策延迟与错误抢占反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定0/80/160ms实际决策延迟全比，不能把选中声学端点回填成决定时钟。每个正分开始固定截止时刻，保留最高边，截止真实发射并消费至决策tick；不给末尾pending虚假flush。两lane五模型各48新流，共480模型前向和1440解码重放；所有三延迟保留，不在held选策略。",
+        "{'lane': 'A', 'arm': 'initial', 'delay': {'0': {'all': {'hit': 27, 'omit_triggered': 33, 'events': 66, 'wrong': 2, 'mistimed': 4}, 'melo': {'hit': 4, 'omit_triggered': 8}}, '2': {'all': {'hit': 23, 'omit_triggered': 33, 'events': 66, 'wrong': 2, 'mistimed': 8}, 'melo': {'hit': 4, 'omit_triggered': 8}}, '4': {'all': {'hit': 2, 'omit_triggered': 31, 'events': 66, 'wrong': 5, 'mistimed': 27}, 'melo': {'hit': 0, 'omit_triggered': 8}}}}",
+        "{'lane': 'A', 'arm': 'graph', 'delay': {'0': {'all': {'hit': 12, 'omit_triggered': 0, 'events': 12, 'wrong': 0, 'mistimed': 0}, 'melo': {'hit': 0, 'omit_triggered': 0}}, '2': {'all': {'hit': 8, 'omit_triggered': 1, 'events': 12, 'wrong': 1, 'mistimed': 2}, 'melo': {'hit': 0, 'omit_triggered': 0}}, '4': {'all': {'hit': 0, 'omit_triggered': 1, 'events': 11, 'wrong': 2, 'mistimed': 8}, 'melo': {'hit': 0, 'omit_triggered': 0}}}}",
+        "{'lane': 'A', 'arm': 'boundary', 'delay': {'0': {'all': {'hit': 10, 'omit_triggered': 0, 'events': 12, 'wrong': 0, 'mistimed': 2}, 'melo': {'hit': 0, 'omit_triggered': 0}}, '2': {'all': {'hit': 8, 'omit_triggered': 1, 'events': 12, 'wrong': 0, 'mistimed': 3}, 'melo': {'hit': 0, 'omit_triggered': 0}}, '4': {'all': {'hit': 1, 'omit_triggered': 2, 'events': 12, 'wrong': 2, 'mistimed': 7}, 'melo': {'hit': 0, 'omit_triggered': 0}}}}",
+        "{'lane': 'A', 'arm': 'positive', 'delay': {'0': {'all': {'hit': 12, 'omit_triggered': 27, 'events': 108, 'wrong': 11, 'mistimed': 58}, 'melo': {'hit': 7, 'omit_triggered': 1}}, '2': {'all': {'hit': 39, 'omit_triggered': 26, 'events': 108, 'wrong': 11, 'mistimed': 32}, 'melo': {'hit': 13, 'omit_triggered': 1}}, '4': {'all': {'hit': 52, 'omit_triggered': 23, 'events': 108, 'wrong': 11, 'mistimed': 20}, 'melo': {'hit': 9, 'omit_triggered': 1}}}}",
+        "{'lane': 'A', 'arm': 'joint', 'delay': {'0': {'all': {'hit': 12, 'omit_triggered': 27, 'events': 108, 'wrong': 11, 'mistimed': 58}, 'melo': {'hit': 7, 'omit_triggered': 1}}, '2': {'all': {'hit': 41, 'omit_triggered': 26, 'events': 108, 'wrong': 11, 'mistimed': 30}, 'melo': {'hit': 14, 'omit_triggered': 1}}, '4': {'all': {'hit': 52, 'omit_triggered': 23, 'events': 108, 'wrong': 11, 'mistimed': 20}, 'melo': {'hit': 9, 'omit_triggered': 1}}}}",
+        "{'lane': 'B', 'arm': 'initial', 'delay': {'0': {'all': {'hit': 2, 'omit_triggered': 2, 'events': 4, 'wrong': 0, 'mistimed': 0}, 'melo': {'hit': 0, 'omit_triggered': 0}}, '2': {'all': {'hit': 2, 'omit_triggered': 2, 'events': 4, 'wrong': 0, 'mistimed': 0}, 'melo': {'hit': 0, 'omit_triggered': 0}}, '4': {'all': {'hit': 0, 'omit_triggered': 1, 'events': 4, 'wrong': 0, 'mistimed': 3}, 'melo': {'hit': 0, 'omit_triggered': 0}}}}",
+        "{'lane': 'B', 'arm': 'graph', 'delay': {'0': {'all': {'hit': 12, 'omit_triggered': 2, 'events': 25, 'wrong': 2, 'mistimed': 9}, 'melo': {'hit': 4, 'omit_triggered': 2}}, '2': {'all': {'hit': 14, 'omit_triggered': 2, 'events': 25, 'wrong': 2, 'mistimed': 7}, 'melo': {'hit': 0, 'omit_triggered': 2}}, '4': {'all': {'hit': 8, 'omit_triggered': 4, 'events': 25, 'wrong': 3, 'mistimed': 10}, 'melo': {'hit': 0, 'omit_triggered': 2}}}}",
+        "{'lane': 'B', 'arm': 'boundary', 'delay': {'0': {'all': {'hit': 17, 'omit_triggered': 0, 'events': 37, 'wrong': 3, 'mistimed': 17}, 'melo': {'hit': 2, 'omit_triggered': 0}}, '2': {'all': {'hit': 23, 'omit_triggered': 1, 'events': 37, 'wrong': 3, 'mistimed': 10}, 'melo': {'hit': 4, 'omit_triggered': 0}}, '4': {'all': {'hit': 17, 'omit_triggered': 1, 'events': 37, 'wrong': 6, 'mistimed': 13}, 'melo': {'hit': 2, 'omit_triggered': 0}}}}",
+        "{'lane': 'B', 'arm': 'positive', 'delay': {'0': {'all': {'hit': 13, 'omit_triggered': 90, 'events': 184, 'wrong': 25, 'mistimed': 56}, 'melo': {'hit': 11, 'omit_triggered': 32}}, '2': {'all': {'hit': 29, 'omit_triggered': 89, 'events': 184, 'wrong': 28, 'mistimed': 37}, 'melo': {'hit': 14, 'omit_triggered': 32}}, '4': {'all': {'hit': 45, 'omit_triggered': 82, 'events': 184, 'wrong': 29, 'mistimed': 24}, 'melo': {'hit': 5, 'omit_triggered': 32}}}}",
+        "{'lane': 'B', 'arm': 'joint', 'delay': {'0': {'all': {'hit': 14, 'omit_triggered': 82, 'events': 166, 'wrong': 14, 'mistimed': 56}, 'melo': {'hit': 10, 'omit_triggered': 27}}, '2': {'all': {'hit': 32, 'omit_triggered': 81, 'events': 166, 'wrong': 16, 'mistimed': 36}, 'melo': {'hit': 14, 'omit_triggered': 27}}, '4': {'all': {'hit': 46, 'omit_triggered': 72, 'events': 166, 'wrong': 21, 'mistimed': 23}, 'melo': {'hit': 4, 'omit_triggered': 26}}}}",
+        "A正例增强160ms提高12→52/96但删首音23/96；B边界80ms23/96且1/96删首音，Melo4/32且0/32。B正例增强删首音82/96仍不合格。延迟不是声学补救，无统一晋升候选。",
+        "固定报告及复现材料SHA c6f376cb3f562d4a0ebf2fd3134b849354d7d1e4d0f6ea1b65b6373ddc0333e2, 234d93822bcdf54d1dd98af0866fab2e302293a40dd4dc2ae99dc9af839b38c8, b1f2616e621e523018c27530aa555d2f1c782f3c7fece45b4031e4e681f3e6d4, 91c7bc5f1395b436c5f4ecdfca4f22c4313090ec3150e321d5f581da479f340b"
+      ],
+      "next_step": "不延长拖延来冒充声学改善，移向跨源声音注册/绝对存在证据的端侧轻量表征，再使用真正连续负样本。"
     }
   ]
 }

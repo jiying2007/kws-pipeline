@@ -547,3 +547,9 @@ from test_ctc_position_alignment import CtcPositionAlignmentTest
 from test_onset_acoustic_probe import OnsetAcousticProbeTest
 
 if __name__=='__main__':unittest.main()
+
+from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
+
+from test_enrollment_template_dtw import EnrollmentTemplateDtwTest
+
+from test_bounded_segment_decision import BoundedSegmentDecisionTest

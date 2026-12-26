@@ -828,3 +828,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V978–V987：新MeloTTS原生首音干预与直接完整词图
 新增MeloTTS独立权重发行，三渲染根144个独立PCM普通词及8个原生符号纠错对照；448实际观察器调用。明确显式token删除不同于启发式波形裁切；相对区分48/48，双首音存在44/48，严格开放完整路径仍不足。保留 `ctc_position_alignment.py` 精确Viterbi定位及角色中性锚点、`onset_acoustic_probe.py` 局部物理声学诊断，30实际岭拟合中增加锚点覆盖不必然改善跨源拒绝。两lane四模型256实际优化步骤，固定连续PCM评估graph训练降低删首音误触但完整召回仍低；额外遗漏峰值惩罚反而损害独立源召回，全部拒绝。无目标训练或产品晋升。[MeloTTS模型](https://huggingface.co/csukuangfj/vits-melo-tts-en)与[原生符号修正](https://github.com/k2-fsa/sherpa-onnx/blob/master/scripts/melo-tts/test.py)作为可复现来源。
+
+### V988–V995：冻结三源刷新、完整区间约束、声音注册及真实决策时钟
+144新渲染行（142唯一PCM，两个确定性跨lane删除重复保留），432三观察器前向。新增 `segment_boundary_supervision.py`，正例分子开始边界约束与正例绝对分数logmeanexp损失，六实际模型384步，重新确认正例可见性不等于事件准确率。直接声音注册三类模板 `enrollment_template_dtw.py` 使用跨渲染根同词形注册，5760实际DTW，固定旧开发阈值，独立新根有相对能力但仍存在绝对遗漏/角色误触。离线教师不部署。[声音注册声学词嵌入](https://arxiv.org/abs/1706.03818) 和 [PCL](https://arxiv.org/abs/2412.20805) 提供路线参考。[连续语音音频对比](https://arxiv.org/abs/2401.06485) 强调共发音和滑窗混淆。 `bounded_segment_decision.py` 用实际80/160ms因果决定时间而不是回填声学时刻；480流模型前向、1440解码重放，延迟可改善部分提前抢占但不能补救独立声源拒绝，所有新增候选拒绝，保留代码、失败权重、完整分母和复现材料。
