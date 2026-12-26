@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    876
+    894
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -10721,6 +10721,118 @@
         "固定报告、代码与复现材料SHA e63264ac6b0b91fd88130599019aa3390e22fb6f7bb661309d50396dadbda36a, e17e4a470aa28d51871d45121faa07d55fc229b8c62471543f284ecf6eba4281, e7bf589a27897ebb88cc1076044465cbc7e795ef944085f8398bda72cf438203, a475741a3b6b12fb664c8d3b780e2cb5255bc906b63f23ffc9b96dd30a34e64d, 7799b4e4085f7b91e58051ccd2ca4e097f2028e10924bf45ff6dde6ca3fb4584"
       ],
       "next_step": "分别针对A低分召回与B持续高分无沿的事件边界学习，预先冻结新普通词族与独立渲染器，不以冷却减少错误制造提升。"
+    },
+    {
+      "id": "V877-V881",
+      "versions": [
+        877,
+        878,
+        879,
+        880,
+        881
+      ],
+      "title": "独立普通词族发音源资格与真实原件验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定父b9cdbe4be96b945cf57fe5821e067cd775b57697；24新普通词族严格区分12开发/12留族，两开发神经源、第三渲染器仅留组，Piper留组新voice。240实际WAV原件、198.27秒、0剪切，480实际不同架构观察器前向。A开发双相对24/24，留35/36；B开发19/24，留19/36；双严格开发A/B各1组，留A3 B2。普通相对支持仅作研究代理，目标/近音不生成不训练。",
+        "{'train|A|all': {'pairs': 24, 'dual_relative': 24, 'dual_strict': 1}, 'train|A|piper': {'pairs': 12, 'dual_relative': 12, 'dual_strict': 0}, 'train|A|kale': {'pairs': 12, 'dual_relative': 12, 'dual_strict': 1}, 'train|B|all': {'pairs': 24, 'dual_relative': 19, 'dual_strict': 1}, 'train|B|piper': {'pairs': 12, 'dual_relative': 9, 'dual_strict': 1}, 'train|B|kale': {'pairs': 12, 'dual_relative': 10, 'dual_strict': 0}, 'held|A|all': {'pairs': 36, 'dual_relative': 35, 'dual_strict': 3}, 'held|A|piper': {'pairs': 12, 'dual_relative': 12, 'dual_strict': 0}, 'held|A|kale': {'pairs': 12, 'dual_relative': 12, 'dual_strict': 3}, 'held|A|flock': {'pairs': 12, 'dual_relative': 11, 'dual_strict': 0}, 'held|B|all': {'pairs': 36, 'dual_relative': 19, 'dual_strict': 2}, 'held|B|piper': {'pairs': 12, 'dual_relative': 6, 'dual_strict': 0}, 'held|B|kale': {'pairs': 12, 'dual_relative': 8, 'dual_strict': 2}, 'held|B|flock': {'pairs': 12, 'dual_relative': 5, 'dual_strict': 0}}",
+        "固定报告及复现材料SHA 7c89d7c2d443dfa1a43e3edaac61af3251b0a1365163f4ae38c130bd6e4c756a, 1365806c44782016d7fe9dc28a85e23de31c637aa3520fa8d1b4ad78fce9f318, c1e7b3d777658dff920001b5267ba1bcf316523f3dd86ae4829e3af38d40c1dc, cd9cb8065392acc89dd38c7f920a88a1eed9fc3991f98d5a0863bd53de18dd3e, 731d04060843ab1c3afa594c3c1e237cbff712d64dd8386a4c5ebb5693284703, 98e4843158e21d46ba026111e9078e43d9fe5aaaa3d2ff65561581f3161055ca, 75e3bfb9095b16c8cedeac76ffcd4391c592148d260c6808fbe189382d7504fa, bf49df4d7fdb1055ad803b31e091e5eb39ed5fe15b4b6c25210db6b19746cf16, 2eee591f841f5c0dc9166efac77dab8565389cbb2997f566198254ddbbe23f93, d6e9bb1aad199c3746cfdadbfee004e4c0e537be0a9429693647597ae9fe64fd"
+      ],
+      "next_step": "保留源族差异与真正独立留组，不用词意图替代语音真值。"
+    },
+    {
+      "id": "V882-V884",
+      "versions": [
+        882,
+        883,
+        884
+      ],
+      "title": "精确逐出现事件计数与独立重启头",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "43双相对支持普通开发组、72新留组，实际86开发流144留组连续流（两种间隔、两角色）; 两lane三臂共960真实优化步、11520流角色呈现；固定40ms因果骨干、基线通用query、1302参数双输出头。精确每一出现弱窗口恰好一个发射，窗口外blank；对照均匀单计数标签与边界辅助；按独立能量末端代理匹配0至160ms，零分界，无冷却。A冻基线55/288、错角色84，精确77/288、错187，联合81/288错196，联合重启69/288错171，第三声源命中18→3。B冻基线57/288错120，联合104/288错304，联合重启80/288错193。无晋升。",
+        "实际C11 FP64单头/重启在288留组角色扫描31988帧，最大误差5.33e-15、零符号/事件差异；权重与归一化11408B、单头scratch188B，host wrapper不是端到端或SSC305。",
+        "{'lane': 'A', 'arm': 'frozen_generic', 'all': {'pos': 288, 'hit': 55, 'events': 215, 'miss': 233, 'wrong_role': 84, 'mistimed': 70, 'outside': 4, 'duplicate': 2}, 'close': {'pos': 144, 'hit': 29, 'events': 101, 'miss': 115, 'wrong_role': 41, 'mistimed': 30, 'duplicate': 1}, 'third': {'pos': 96, 'hit': 18, 'events': 81, 'miss': 78, 'wrong_role': 33, 'mistimed': 26, 'duplicate': 2, 'outside': 2}}",
+        "{'lane': 'A', 'arm': 'uniform', 'all': {'pos': 288, 'hit': 2, 'events': 3, 'miss': 286, 'wrong_role': 1}, 'close': {'pos': 144, 'hit': 2, 'events': 3, 'miss': 142, 'wrong_role': 1}, 'third': {'pos': 96, 'hit': 1, 'events': 2, 'miss': 95, 'wrong_role': 1}}",
+        "{'lane': 'A', 'arm': 'exact', 'all': {'pos': 288, 'hit': 77, 'events': 376, 'miss': 211, 'wrong_role': 187, 'mistimed': 112}, 'close': {'pos': 144, 'hit': 38, 'events': 196, 'miss': 106, 'wrong_role': 98, 'mistimed': 60}, 'third': {'pos': 96, 'hit': 6, 'events': 140, 'miss': 90, 'wrong_role': 69, 'mistimed': 65}}",
+        "{'lane': 'A', 'arm': 'joint', 'all': {'pos': 288, 'hit': 81, 'events': 391, 'miss': 207, 'wrong_role': 196, 'mistimed': 114}, 'close': {'pos': 144, 'hit': 41, 'events': 201, 'miss': 103, 'wrong_role': 101, 'mistimed': 59}, 'third': {'pos': 96, 'hit': 4, 'events': 130, 'miss': 92, 'wrong_role': 64, 'mistimed': 62}}",
+        "{'lane': 'A', 'arm': 'joint_rearm', 'all': {'pos': 288, 'hit': 69, 'events': 342, 'miss': 219, 'wrong_role': 171, 'mistimed': 102}, 'close': {'pos': 144, 'hit': 34, 'events': 176, 'miss': 110, 'wrong_role': 89, 'mistimed': 53}, 'third': {'pos': 96, 'hit': 3, 'events': 115, 'miss': 93, 'wrong_role': 57, 'mistimed': 55}}",
+        "{'lane': 'B', 'arm': 'frozen_generic', 'all': {'pos': 288, 'hit': 57, 'events': 275, 'miss': 231, 'duplicate': 7, 'wrong_role': 120, 'mistimed': 86, 'outside': 5}, 'close': {'pos': 144, 'hit': 30, 'events': 124, 'miss': 114, 'duplicate': 4, 'wrong_role': 54, 'mistimed': 34, 'outside': 2}, 'third': {'pos': 96, 'hit': 17, 'events': 87, 'miss': 79, 'duplicate': 3, 'wrong_role': 40, 'mistimed': 25, 'outside': 2}}",
+        "{'lane': 'B', 'arm': 'uniform', 'all': {'pos': 288, 'hit': 3, 'events': 40, 'miss': 285, 'wrong_role': 20, 'mistimed': 17}, 'close': {'pos': 144, 'hit': 1, 'events': 21, 'miss': 143, 'wrong_role': 11, 'mistimed': 9}, 'third': {'pos': 96, 'hit': 3, 'events': 36, 'miss': 93, 'wrong_role': 18, 'mistimed': 15}}",
+        "{'lane': 'B', 'arm': 'exact', 'all': {'pos': 288, 'hit': 47, 'events': 490, 'miss': 241, 'wrong_role': 246, 'mistimed': 195, 'duplicate': 2}, 'close': {'pos': 144, 'hit': 24, 'events': 258, 'miss': 120, 'wrong_role': 131, 'mistimed': 102, 'duplicate': 1}, 'third': {'pos': 96, 'hit': 20, 'events': 197, 'miss': 76, 'wrong_role': 100, 'mistimed': 75, 'duplicate': 2}}",
+        "{'lane': 'B', 'arm': 'joint', 'all': {'pos': 288, 'hit': 104, 'events': 621, 'miss': 184, 'wrong_role': 304, 'mistimed': 208, 'outside': 2, 'duplicate': 3}, 'close': {'pos': 144, 'hit': 51, 'events': 310, 'miss': 93, 'wrong_role': 152, 'mistimed': 105, 'outside': 1, 'duplicate': 1}, 'third': {'pos': 96, 'hit': 30, 'events': 204, 'miss': 66, 'wrong_role': 100, 'mistimed': 72, 'outside': 2}}",
+        "{'lane': 'B', 'arm': 'joint_rearm', 'all': {'pos': 288, 'hit': 80, 'events': 386, 'miss': 208, 'mistimed': 113, 'wrong_role': 193}, 'close': {'pos': 144, 'hit': 41, 'events': 198, 'miss': 103, 'wrong_role': 99, 'mistimed': 58}, 'third': {'pos': 96, 'hit': 21, 'events': 112, 'miss': 75, 'mistimed': 35, 'wrong_role': 56}}",
+        "固定报告及复现材料SHA 7d5273f9107b17f439eb1631fd8e55b759624a2a721bf8249091c9e269649a38, f8c55a9e76fed96baba0a4e2e2ac70fc217811ee5eae289a2e93e0c417a83e0f, 41c101653811aa671ac70f60c5849db004918b4f9d2d3e2be35daa47c43083f2, 5ad5396a91790c82544715f1567e8d22fad2e951023ab33a2396b3320bddd3da"
+      ],
+      "next_step": "单角色独立计数不能充分拒绝竞争词；引入共享blank与角色互斥的精确事件目标。"
+    },
+    {
+      "id": "V885-V886",
+      "versions": [
+        885,
+        886
+      ],
+      "title": "共享blank双角色精确竞争计数",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "同一43开发组重新训练、同原72已暴露留组仅诊断，四实际训练臂共640真实优化步、3840流对呈现（7680角色呈现），同一归一化、零阈值，逐窗口恰好一次目标角色、其他角色竞争blank。互斥评分为min(角色分数,角色-竞争)严格0以上。A竞争重启25/288错69，相比冻基55/288错84召回损失。B竞争联合重启62/288错73，相比冻基57/288错120；第三声源20/96错36，基17/96错40。仅暴露诊断候选，不晋升；需新独立持出。",
+        "{'lane': 'A', 'arm': 'frozen_generic', 'all': {'pos': 288, 'hit': 55, 'events': 215, 'miss': 233, 'wrong_role': 84, 'mistimed': 70, 'outside': 4, 'duplicate': 2}, 'close': {'pos': 144, 'hit': 29, 'events': 101, 'miss': 115, 'wrong_role': 41, 'mistimed': 30, 'duplicate': 1}, 'third': {'pos': 96, 'hit': 18, 'events': 81, 'miss': 78, 'wrong_role': 33, 'mistimed': 26, 'duplicate': 2, 'outside': 2}}",
+        "{'lane': 'A', 'arm': 'exact', 'all': {'pos': 288, 'hit': 47, 'events': 212, 'miss': 241, 'wrong_role': 97, 'mistimed': 68}, 'close': {'pos': 144, 'hit': 23, 'events': 112, 'miss': 121, 'wrong_role': 48, 'mistimed': 41}, 'third': {'pos': 96, 'hit': 11, 'events': 90, 'miss': 85, 'wrong_role': 37, 'mistimed': 42}}",
+        "{'lane': 'A', 'arm': 'joint', 'all': {'pos': 288, 'hit': 31, 'events': 159, 'miss': 257, 'wrong_role': 86, 'mistimed': 42}, 'close': {'pos': 144, 'hit': 17, 'events': 88, 'miss': 127, 'wrong_role': 46, 'mistimed': 25}, 'third': {'pos': 96, 'hit': 2, 'events': 59, 'miss': 94, 'wrong_role': 34, 'mistimed': 23}}",
+        "{'lane': 'A', 'arm': 'joint_rearm', 'all': {'pos': 288, 'hit': 25, 'events': 128, 'miss': 263, 'wrong_role': 69, 'mistimed': 34}, 'close': {'pos': 144, 'hit': 14, 'events': 72, 'miss': 130, 'wrong_role': 37, 'mistimed': 21}, 'third': {'pos': 96, 'hit': 1, 'events': 44, 'miss': 95, 'wrong_role': 24, 'mistimed': 19}}",
+        "{'lane': 'B', 'arm': 'frozen_generic', 'all': {'pos': 288, 'hit': 57, 'events': 275, 'miss': 231, 'duplicate': 7, 'wrong_role': 120, 'mistimed': 86, 'outside': 5}, 'close': {'pos': 144, 'hit': 30, 'events': 124, 'miss': 114, 'duplicate': 4, 'wrong_role': 54, 'mistimed': 34, 'outside': 2}, 'third': {'pos': 96, 'hit': 17, 'events': 87, 'miss': 79, 'duplicate': 3, 'wrong_role': 40, 'mistimed': 25, 'outside': 2}}",
+        "{'lane': 'B', 'arm': 'exact', 'all': {'pos': 288, 'hit': 81, 'events': 339, 'miss': 207, 'wrong_role': 137, 'mistimed': 118, 'duplicate': 1, 'outside': 2}, 'close': {'pos': 144, 'hit': 44, 'events': 181, 'miss': 100, 'wrong_role': 71, 'mistimed': 64, 'outside': 2}, 'third': {'pos': 96, 'hit': 26, 'events': 147, 'miss': 70, 'wrong_role': 58, 'mistimed': 61, 'outside': 2}}",
+        "{'lane': 'B', 'arm': 'joint', 'all': {'pos': 288, 'hit': 68, 'events': 285, 'miss': 220, 'wrong_role': 115, 'mistimed': 99, 'outside': 3}, 'close': {'pos': 144, 'hit': 36, 'events': 147, 'miss': 108, 'wrong_role': 54, 'mistimed': 54, 'outside': 3}, 'third': {'pos': 96, 'hit': 22, 'events': 139, 'miss': 74, 'wrong_role': 64, 'mistimed': 50, 'outside': 3}}",
+        "{'lane': 'B', 'arm': 'joint_rearm', 'all': {'pos': 288, 'hit': 62, 'events': 184, 'miss': 226, 'wrong_role': 73, 'mistimed': 49}, 'close': {'pos': 144, 'hit': 33, 'events': 97, 'miss': 111, 'wrong_role': 36, 'mistimed': 28}, 'third': {'pos': 96, 'hit': 20, 'events': 74, 'miss': 76, 'wrong_role': 36, 'mistimed': 18}}",
+        "固定报告及复现材料SHA b884c8da6633c7954b63094f0b216b20b889b61caf8498be5d1311ae3d9d1462, 99ae3537857658fe2d365c152144a76ad254ff0f17ce7acbe1df529251e15387"
+      ],
+      "next_step": "固定真实B候选和全部比较臂，另取8新普通词族验证，禁止再拟合。"
+    },
+    {
+      "id": "V887-V891",
+      "versions": [
+        887,
+        888,
+        889,
+        890,
+        891
+      ],
+      "title": "独立B泛化新词族与三来源原件",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V882/V885全部候选先于新留组结果，8新普通B词族、48声线词对，96实际原始WAV、85.10秒、0剪切；192双观察器实际前向，双相对32/48、双严格1/48，第三源仅5/16相对支持。新Piper声线；未训练。",
+        "{'held|B|all': {'pairs': 48, 'dual_relative': 32, 'dual_strict': 1}, 'held|B|piper': {'pairs': 16, 'dual_relative': 15, 'dual_strict': 0}, 'held|B|kale': {'pairs': 16, 'dual_relative': 12, 'dual_strict': 1}, 'held|B|flock': {'pairs': 16, 'dual_relative': 5, 'dual_strict': 0}}",
+        "固定报告及复现材料SHA b84d5e9096127afee493191767d07cee391f3d3c55226d5b405663119c97347d, 23f2ef2e2931c310ee2c800aa73ac632b50f9c6c29ca47444be7cd08086bb620, e609ae3dbd3dc06cb827cdeaa9b1725c7898da503517803b94b3b210ba846251, aa7ef2c152b3fa80207ad076f8c896c8ea7e55402c9753b896212ba472b538ee, 34e9ddbfd6c2341c80417f3e5189d4fe29cf2bb911e894fac552985b7390e2d2, 2f0c67962c326cb426dd8e2d0728ecba278005c97736e728960eede3f1c7366b, c24d3f4e6c148f03748d152d698fc248e77a54c29e09956ec4de09399cb487ae, df93a422e605120d1cf16072d7ce8df5169834394aa848992e88f6d098b5d4d6, 064a492812c062ac64f4d6d92363b6f18ac1393fb63afa54fb0830e03af92ddc, 8272d552b9f10dcad61032719a63f3d15c51f3da4c0748899af78b192a863afe"
+      ],
+      "next_step": "实际全部新留组、4种流布局评估，不能仅筛高质量子集制造成功。"
+    },
+    {
+      "id": "V892-V894",
+      "versions": [
+        892,
+        893,
+        894
+      ],
+      "title": "独立新留组带无静音连接反证及C11互斥验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "实际192连续PCM流384角色扫描，四布局（原交替400ms、近接重复80ms、固定能量规则裁外侧静音0间隔重复/匹配竞争），冻结全部B候选无重训、阈值不变。通用基线102/768错角色292；V885竞争联合重启80/768错161，召回退化，第三源20/256对基线44/256；零间隔重复10/192（基17），零间隔竞争16/192（基17）。V882联合231/768错777；V885精确154/768错394。候选全部不晋升。计数分配反例，两次脉冲落同一出现比每次恰一脉冲损失大；重叠窗口拒绝。",
+        "实际竞争FP64 C11四臂63976帧最大误差4.44e-15、0符号/事件变化，权重11408B每头、单头scratch196B，一起保存定位与误拒失败。204项测试三模式通过。此次真实原件336、672教师前向、1600优化步，产品接受仍未执行。",
+        "{'arm': 'v882-exact', 'all|all': {'pos': 768, 'hit': 168, 'events': 1451, 'miss': 600, 'wrong_role': 665, 'mistimed': 606, 'duplicate': 5, 'outside': 7}, 'close|all': {'pos': 192, 'hit': 38, 'events': 332, 'miss': 154, 'wrong_role': 165, 'mistimed': 127, 'duplicate': 2}, 'voiced_repeat|all': {'pos': 192, 'hit': 48, 'events': 410, 'miss': 144, 'wrong_role': 188, 'mistimed': 169, 'duplicate': 1, 'outside': 4}, 'voiced_rival|all': {'pos': 192, 'hit': 46, 'events': 376, 'miss': 146, 'mistimed': 183, 'wrong_role': 144, 'outside': 3}, 'all|flock': {'pos': 256, 'hit': 68, 'events': 632, 'miss': 188, 'wrong_role': 280, 'mistimed': 282, 'duplicate': 2}}",
+        "{'arm': 'v882-joint', 'all|all': {'pos': 768, 'hit': 231, 'events': 1738, 'miss': 537, 'wrong_role': 777, 'mistimed': 711, 'outside': 15, 'duplicate': 4}, 'close|all': {'pos': 192, 'hit': 65, 'events': 443, 'miss': 127, 'wrong_role': 218, 'mistimed': 158, 'duplicate': 2}, 'voiced_repeat|all': {'pos': 192, 'hit': 49, 'events': 433, 'miss': 143, 'wrong_role': 189, 'mistimed': 188, 'outside': 7}, 'voiced_rival|all': {'pos': 192, 'hit': 51, 'events': 447, 'miss': 141, 'wrong_role': 166, 'mistimed': 222, 'outside': 8}, 'all|flock': {'pos': 256, 'hit': 68, 'events': 589, 'miss': 188, 'wrong_role': 261, 'mistimed': 251, 'duplicate': 4, 'outside': 5}}",
+        "{'arm': 'v882-joint-rearm', 'all|all': {'pos': 768, 'hit': 97, 'events': 793, 'miss': 671, 'wrong_role': 372, 'mistimed': 323, 'outside': 1}, 'close|all': {'pos': 192, 'hit': 36, 'events': 286, 'miss': 156, 'wrong_role': 141, 'mistimed': 109}, 'voiced_repeat|all': {'pos': 192, 'hit': 12, 'events': 110, 'miss': 180, 'wrong_role': 51, 'mistimed': 46, 'outside': 1}, 'voiced_rival|all': {'pos': 192, 'hit': 13, 'events': 110, 'miss': 179, 'mistimed': 56, 'wrong_role': 41}, 'all|flock': {'pos': 256, 'hit': 30, 'events': 267, 'miss': 226, 'wrong_role': 125, 'mistimed': 111, 'outside': 1}}",
+        "{'arm': 'v885-exact', 'all|all': {'pos': 768, 'hit': 154, 'events': 918, 'miss': 614, 'mistimed': 365, 'wrong_role': 394, 'duplicate': 1, 'outside': 4}, 'close|all': {'pos': 192, 'hit': 40, 'events': 248, 'miss': 152, 'wrong_role': 112, 'mistimed': 94, 'duplicate': 1, 'outside': 1}, 'voiced_repeat|all': {'pos': 192, 'hit': 35, 'events': 218, 'miss': 157, 'wrong_role': 87, 'mistimed': 95, 'outside': 1}, 'voiced_rival|all': {'pos': 192, 'hit': 41, 'events': 236, 'miss': 151, 'wrong_role': 87, 'mistimed': 106, 'outside': 2}, 'all|flock': {'pos': 256, 'hit': 52, 'events': 392, 'miss': 204, 'mistimed': 179, 'wrong_role': 159, 'duplicate': 1, 'outside': 1}}",
+        "{'arm': 'v885-joint', 'all|all': {'pos': 768, 'hit': 131, 'events': 820, 'miss': 637, 'mistimed': 376, 'wrong_role': 306, 'duplicate': 2, 'outside': 5}, 'close|all': {'pos': 192, 'hit': 38, 'events': 226, 'miss': 154, 'wrong_role': 81, 'mistimed': 103, 'duplicate': 2, 'outside': 2}, 'voiced_repeat|all': {'pos': 192, 'hit': 21, 'events': 186, 'miss': 171, 'mistimed': 96, 'wrong_role': 68, 'outside': 1}, 'voiced_rival|all': {'pos': 192, 'hit': 33, 'events': 200, 'miss': 159, 'wrong_role': 67, 'mistimed': 98, 'outside': 2}, 'all|flock': {'pos': 256, 'hit': 44, 'events': 372, 'miss': 212, 'mistimed': 190, 'wrong_role': 134, 'duplicate': 2, 'outside': 2}}",
+        "{'arm': 'v885-joint-rearm', 'all|all': {'pos': 768, 'hit': 80, 'events': 454, 'miss': 688, 'mistimed': 212, 'wrong_role': 161, 'outside': 1}, 'close|all': {'pos': 192, 'hit': 23, 'events': 137, 'miss': 169, 'wrong_role': 46, 'mistimed': 68}, 'voiced_repeat|all': {'pos': 192, 'hit': 10, 'events': 85, 'miss': 182, 'mistimed': 44, 'wrong_role': 31}, 'voiced_rival|all': {'pos': 192, 'hit': 16, 'events': 92, 'miss': 176, 'mistimed': 49, 'wrong_role': 26, 'outside': 1}, 'all|flock': {'pos': 256, 'hit': 20, 'events': 185, 'miss': 236, 'mistimed': 103, 'wrong_role': 62}}",
+        "{'arm': 'frozen_generic', 'all|all': {'pos': 768, 'hit': 102, 'events': 699, 'miss': 666, 'wrong_role': 292, 'mistimed': 285, 'outside': 20}, 'close|all': {'pos': 192, 'hit': 35, 'events': 197, 'miss': 157, 'mistimed': 68, 'wrong_role': 88, 'outside': 6}, 'voiced_repeat|all': {'pos': 192, 'hit': 17, 'events': 130, 'miss': 175, 'mistimed': 54, 'wrong_role': 54, 'outside': 5}, 'voiced_rival|all': {'pos': 192, 'hit': 17, 'events': 127, 'miss': 175, 'wrong_role': 45, 'mistimed': 61, 'outside': 4}, 'all|flock': {'pos': 256, 'hit': 44, 'events': 322, 'miss': 212, 'wrong_role': 138, 'mistimed': 135, 'outside': 5}}",
+        "固定报告及复现材料SHA d479ed55610bc44aa832b2ee6673906729ed9dc59ed404c78668c39f08351706, cfa1f5c93db182b89002893d2f1417627be7eeaba57f0af4f2ab226b0fe6860e, 0485c0b2de2c89db2202678a16650806ff7569c6053309592528f395586e6fbf, ba9667ed83a2411103aaa9a30585188b5ccb04e6e4385126b14ca69aabf15e00, ab212cfb9876ed1899cc00cf5cd9e1473427b61306d36f40b9251e0f691b9298, 6ed53fb27df383da28c1cc135b2a9291895e89a24d0670c4e596e91f990f84d3"
+      ],
+      "next_step": "冻结头学习不能解决跨源根本声学区分；下一代应直接因果端到端编码器＋逐出现计数及共享blank竞争共同训练，严格源族分离与非静音连续验证，不再局部分数叠加或依赖静音重启。"
     }
   ]
 }

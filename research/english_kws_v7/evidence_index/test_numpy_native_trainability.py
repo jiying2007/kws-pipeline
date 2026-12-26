@@ -499,4 +499,8 @@ from test_candidate_grid_fit import TestCandidateGridFit
 
 from test_one_to_one_events import TestOneToOneEvents
 
+from test_event_count_loss import TestEventCountLoss
+
+from test_event_pulse_c11 import TestEventPulseC11
+
 if __name__=='__main__':unittest.main()
