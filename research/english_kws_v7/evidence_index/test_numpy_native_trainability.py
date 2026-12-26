@@ -478,4 +478,7 @@ from test_conditional_state_locator import TestConditionalStateLocator
 
 from test_aligned_event_evidence import TestAlignedEventEvidence
 
+from test_paired_ctc_contrast import TestPairedCTCContrast
+from test_full_ctc_state import TestFullCTCState
+
 if __name__=='__main__':unittest.main()

@@ -685,3 +685,17 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 `aligned_event_evidence_c11.c/.h` 实际新64归一特征128峰窗，逐phone精确定位后聚合/八MLP C11读回。原1e-7数值sanity因spread差3.371747e-7失败，保留失败；诊断容差2e-6重新测实际最大聚合差3.371747e-7、logit差1.168461e-6、零符号差异（没有修改声学阈值）。Python负责encoder及局部能量，含对照wrapper host约2.697s、最大额外工作区36648B，非完整C11 PCM链或SSC305。170 CI入口契约normal/-O/-OO均通过，八实际事件头私有float32LE保存。历史68原件双查询真实只读，12缺失不重构，B mix-hard目标意图5/5、近1/5、其他1/58（原5/5、3/5、11/58），A仅1/5（原2/5），不建立独立目标发音或双模型晋升。
 
 现有结果支撑下一步解决“强教师完整词/跨源覆盖不足＋连续候选绝对事件泛化”，不应仅进一步降低门限或堆后置复核器。纯合成非商业普通研究，未导入真人或目标训练、真实产品与SSC305仍暂缓。参考：[Margin-aware contrastive streaming KWS](https://www.isca-archive.org/interspeech_2026/zhang26ha_interspeech.html)、[CLAD](https://arxiv.org/abs/2401.06485)、[End-to-end streaming KWS](https://arxiv.org/abs/1812.02802)，自主对照而非论文复现。
+
+### V754–V779：完整发音证据、双独立普通代理与carrier因果验证
+
+前序 V734 固定fixture HTTP503的失败GCC单job重跑后 CI 51866174326 达15/15；V753提交 `443ce1b9299a2473d1646f7883a26f8577875ed5` 已正常推进 PR #970，CI 51869791281；main `e035b12f3e309bc0850dce1120fb90140aef19e8` 未改变。352新原始显式IPA：192训练/96held普通合成、64全新Piper目标意图只读诊断；实际两结构观察器704前向。同词族完整双严格192训练仅26行，96相对组中双严格成对仅3组（A仅Piper一组/B仅Kale两组），双相对174/192，96held双严格23、双相对90。真正wake carrier的两目标各0/4双完整严格，64 target-intent总双严格仅1（A非wake carrier），目标训练未准入。普通词组按全部声明路径判定，旧native可选假设仅诊断。
+
+实际双独立普通代理：all/relative × CTC/paired和strict-row各5编码器/方向，10×96更新15360普通/旧anchor呈现，`paired_ctc_contrast.py` 提供共同CTC分母正反序列margin及解析梯度、源均衡采样。四个严格成对臂因源覆盖缺失明确NOT_RUN。B严格单行仅Piper1、Kale8，Piper重复384次，属过拟合诊断；初次完成权重及报告后numpy整数schedule JSON失败，精确seed/组ID/源计数重建，保留初始错误，无训练重跑。A held phone errors164→108(strict-row)，相对35→31/48；B198→127(relative-pair)，相对31→30/48。独立新Piper诊断A原0/4→1/4、近0→1/12，B原4/4保持、近9→7/12、其他15→10/48(relative-pair)。旧Kale/Flock意图A0/8→5/8同时近1→7/24；B8/8保留但近19→16/24(all-pair)。完整声学与拒绝仍不能晋升。
+
+新Piper局部物理：R/M定向低带差16/16，F3-F2方向5/7可测；V/B高带16/16（错位7/16、5/16），S/Z周期性13/16但晚移14/16，不能建立独立真实边界。 `full_ctc_state.py` 逐位置全路径边缘blank与重复状态后验。native token错误审计发现B类native schwa/双元音第二符号反复删除，旧OW替代并没有增加本次严格行；不能把模型token删除直接当音频无发音。hey目标A的HuBERT suffix2/4而say4/4，B hey suffix4/4但prefix0/4，carrier亦是瓶颈。
+
+同四声线/seed、suffix IPA原封，32新carrier标点/长度token干预、64实际观察器前向。B标点使HuBERT前缀3→7/8、Whistle1→6/8但完整双严格仍0，所有干预未准入。再补普通非目标Hey/Say carrier80新原件（48train/32held），160实际观察器前向；24训练组及16 held成对双相对均全过，双严格训练0、held3/32。独立A/B relative-pair父模型各48步carrier适配（1536呈现总计）。新held 32普通carrier A相对27→31、B27→30，完整0，错误153→136及152→138；但目标Piper诊断A1/4、近1/12不变、其他0→1/48；B4/4、近7/12、其他10/48全不变。单独carrier适配不是完整目标解决。
+
+两个阶段的独立权重真实完整C11 PCM各64流共128流前向（64独立原件重复两候选版本），45882可达窗口、6事件/零阈值/CTC argmax均零差；12实际代理编码器私有float32LE导出，173 CI入口数值与C11契约 normal/-O/-OO通过。464新原始合成、928真实observer前向、实际10+2独立普通代理模型1056更新16896呈现，四个strict成对臂不可运行。严格门槛不动、无目标或真人训练、真实产品及SSC305未验收。继续依靠跨源可验证的完整发音和错误拒绝，而不是只看局部相对性能或改阈值。
+
+参考：[LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)、[PhonMatchNet](https://arxiv.org/abs/2308.16511)、[Spell4TTS](https://www.isca-archive.org/ssw_2023/fong23_ssw.pdf)、[Adversarial TTS overfit](https://www.isca-archive.org/syndata4genai_2024/park24b_syndata4genai.html)。独立对照研究，非论文复现。
