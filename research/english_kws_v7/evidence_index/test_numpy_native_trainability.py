@@ -493,4 +493,8 @@ from test_coda_evidence_c11 import TestCodaEvidenceC11
 
 from test_speech_batch_intake import TestSpeechBatchIntake
 
+from test_future_suffix_probe import TestFutureSuffixProbe
+
+from test_candidate_grid_fit import TestCandidateGridFit
+
 if __name__=='__main__':unittest.main()

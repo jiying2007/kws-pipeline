@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    870
+    875
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -10645,6 +10645,54 @@
         "固定报告及复现材料SHA d6d7a90a6620dbb6d7a25c762ef1ed3a2d8531c5cb2bc953280fca1436e0da7e, 763d9b02890d45ffab06d69fd5e7d49d78f90413e5523e8badca5b679f7eae55, 6f03a95c0bc0eacf6daa51ff71325a97da8db2101de42aab94742cbe27588abb, 81dc29f8366204adcc1838c943e25f279b880df7189c1679ce47a864cce58de4, 5bc4ab45a049c4ecd23a6b9faaa8dc6b7ed78ff1612158c8f63797b6fba0ad9b"
       ],
       "next_step": "后续若当前会话内置原生音频生成能力实际开放，独立产出并盲测；本地批次作为研究诊断保留。"
+    },
+    {
+      "id": "V871-V872",
+      "versions": [
+        871,
+        872
+      ],
+      "title": "同原始PCM前缀未来上下文反事实与因果控制",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "固定父13e09648f63a3a03ee73eed24ee6a0c43fd648e3；54组108既有纯合成普通原件（含先前N类），原件/重复/反转尾部/静音尾部/相同组另一上下文尾部5臂，等长且切点前PCM逐样本一致，冻结原件归一化、局部音素位置及前端相等性。两独立观察器1080实际前向，重复108/108零变化。匹配上下文尾部改变两观察器108/108局部log后验；切点前至少80ms名义输出中心4177/4177与2127/2127帧改变，反转/静音有101/108真实波形变化且均改变局部后验。冻结V853因果头540实际评分，四对照各9051已完成输入帧最大差0、符号变化0；整段分数却变化，不能当因果输出。此结果为非因果依赖，不能排除自然重合成存在真实连读发音变化，干预切点为弱位置而非真实音素边界。",
+        "{'hubert': {'repeat': {'n': 108, 'local_log_delta_gt_1e_4': 0, 'local_log_delta_median': 0.0, 'early_frames': 4177, 'early_changed': 0, 'distinct_waveform': 0}, 'reverse': {'n': 108, 'local_log_delta_gt_1e_4': 101, 'local_log_delta_median': 2.4204492582670945, 'early_frames': 4177, 'early_changed': 3891, 'distinct_waveform': 101}, 'mute': {'n': 108, 'local_log_delta_gt_1e_4': 101, 'local_log_delta_median': 2.4168103394649005, 'early_frames': 4177, 'early_changed': 3891, 'distinct_waveform': 101}, 'matched_context': {'n': 108, 'local_log_delta_gt_1e_4': 108, 'local_log_delta_median': 4.33138265421437, 'early_frames': 4177, 'early_changed': 4177, 'distinct_waveform': 108}}, 'whistle': {'repeat': {'n': 108, 'local_log_delta_gt_1e_4': 0, 'local_log_delta_median': 0.0, 'early_frames': 2127, 'early_changed': 0, 'distinct_waveform': 0}, 'reverse': {'n': 108, 'local_log_delta_gt_1e_4': 101, 'local_log_delta_median': 7.2349509962553125, 'early_frames': 2127, 'early_changed': 1983, 'distinct_waveform': 101}, 'mute': {'n': 108, 'local_log_delta_gt_1e_4': 101, 'local_log_delta_median': 6.6271349291924215, 'early_frames': 2127, 'early_changed': 1983, 'distinct_waveform': 101}, 'matched_context': {'n': 108, 'local_log_delta_gt_1e_4': 108, 'local_log_delta_median': 8.655202477776959, 'early_frames': 2127, 'early_changed': 2127, 'distinct_waveform': 108}}}",
+        "{'repeat': {'prefix_frames': 9051, 'max_prefix_delta': 0.0, 'prefix_sign_changes': 0, 'whole_clip_sign_changes': 0}, 'reverse': {'prefix_frames': 9051, 'max_prefix_delta': 0.0, 'prefix_sign_changes': 0, 'whole_clip_sign_changes': 4}, 'mute': {'prefix_frames': 9051, 'max_prefix_delta': 0.0, 'prefix_sign_changes': 0, 'whole_clip_sign_changes': 5}, 'matched_context': {'prefix_frames': 9051, 'max_prefix_delta': 0.0, 'prefix_sign_changes': 0, 'whole_clip_sign_changes': 10}}",
+        "固定报告及复现材料SHA a5db0037d5b36a09af09f28bc01c1b280a841ae0e39381530b1d29793c5f53fa, 6a118d5bee0b93c187bb4c228661aae48f18bbef96ed1736b1b13bcea6cab965, 1199f94ebb4ad84f09268b1130f8fa76bb3d990969a129c987a47a1bb0ace0d3, 745e1f27722511171e433e12898c5555bcabc0f7d103058c05974d472cca45c5, dafb1ac752c4e4fd26e00e9cdfc6eb3e2a16930d31774c5c220f34f171faecd7"
+      ],
+      "next_step": "不得把离线观察器局部条件后验当成实时独立发音真值；仅把在经过固定延迟、实际前缀输入与独立声源上仍稳定的证据作为训练假设。"
+    },
+    {
+      "id": "V873",
+      "versions": [
+        873
+      ],
+      "title": "原批次完整词与局部证据分解",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "只读V870 128原件已有双观察器缓存，无新声源或新推理。双严格意图各0/8；A双前缀2/8双后缀4/8，B双前缀1/8双后缀0/8；A Piper双后缀4/4但双前缀0/4。64个单编辑相对边，A17/32 B23/32局部双相对，完整路径双相对完全同一组。对称条件位置并非独立声学真值。",
+        "{'A|piper': {'target_n': 4, 'target_dual_prefix': 0, 'target_dual_suffix': 4, 'target_dual_full': 0, 'edges': 16, 'dual_local': 8, 'dual_whole': 8}, 'A|flock': {'target_n': 4, 'target_dual_prefix': 2, 'target_dual_suffix': 0, 'target_dual_full': 0, 'edges': 16, 'dual_local': 9, 'dual_whole': 9}, 'A|all': {'target_n': 8, 'target_dual_prefix': 2, 'target_dual_suffix': 4, 'target_dual_full': 0, 'edges': 32, 'dual_local': 17, 'dual_whole': 17}, 'B|piper': {'target_n': 4, 'target_dual_prefix': 0, 'target_dual_suffix': 0, 'target_dual_full': 0, 'edges': 16, 'dual_local': 11, 'dual_whole': 11}, 'B|flock': {'target_n': 4, 'target_dual_prefix': 1, 'target_dual_suffix': 0, 'target_dual_full': 0, 'edges': 16, 'dual_local': 12, 'dual_whole': 12}, 'B|all': {'target_n': 8, 'target_dual_prefix': 1, 'target_dual_suffix': 0, 'target_dual_full': 0, 'edges': 32, 'dual_local': 23, 'dual_whole': 23}}",
+        "固定报告及复现材料SHA 36c6e0c7bb24e43b455e899201cb2089ea117c4302331560ad859d2a0425b14d, 4162ccdaba4cb8e7156855a8ba0eac4d57caa0563de5f8b807c9a07689cb070e"
+      ],
+      "next_step": "不扩大同一批次目标训练，不把局部条件分数当独立证据。"
+    },
+    {
+      "id": "V874-V875",
+      "versions": [
+        874,
+        875
+      ],
+      "title": "普通代理候选召回与局部联合软评分对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "冻结V817两独立骨干、V638通用query、V853局部10ms头；56已通过弱准入普通开发组与108既有暴露普通留组，164条真实连续普通PCM流，每流4次词出现、双角色评分。匹配帧标注弱中心及延迟、五特征基线遮盖局部项、联合保留局部项；两lane各2臂160步，首次共640实际优化步、独立复现实跑640步，34736帧/单轮两臂，最多不作统计独立样本。旧留组仅诊断。A宽区间hit46/96→37/96、错误事件45→45；弱位置近时10→22但重复7→18。B hit267/336→210/336，错误343→280且近时164→75。两路线均否决；没有目标训练、阈值调整或产品晋升。基于修正组命名空间实际重复拟合结果完全一致，通用函数自动测试。",
+        "{'A': {'query': {'held': {'pos': 96, 'hit': 46, 'proxy_close': 10, 'frames': 6384, 'false': 45, 'duplicate': 7}, 'flock': {'pos': 32, 'hit': 18, 'proxy_close': 8, 'frames': 1938, 'false': 19, 'duplicate': 5}}, 'joint': {'held': {'false': 45, 'pos': 96, 'hit': 37, 'proxy_close': 22, 'frames': 6384, 'duplicate': 18}, 'flock': {'false': 8, 'pos': 32, 'hit': 13, 'proxy_close': 6, 'frames': 1938, 'duplicate': 2}}}, 'B': {'query': {'held': {'false': 343, 'duplicate': 159, 'pos': 336, 'hit': 267, 'proxy_close': 164, 'frames': 23832}, 'flock': {'false': 115, 'duplicate': 63, 'pos': 112, 'hit': 79, 'proxy_close': 47, 'frames': 7296}}, 'joint': {'held': {'false': 280, 'pos': 336, 'hit': 210, 'proxy_close': 75, 'frames': 23832, 'duplicate': 110}, 'flock': {'false': 86, 'pos': 112, 'hit': 65, 'proxy_close': 24, 'frames': 7296, 'duplicate': 32}}}}",
+        "固定报告及复现材料SHA b0c6fee2dd78bc17443fd3a157f2b99260696c176b25a054601fdb8abdd0e644, 43f8eefe87149013ad1c8d51d1d4b274b9de972193615522da5f7f7d43d5dc25, d290f0afb197917b209aa1edcbe63911fe54c1493cac41dc3e83bb35d1bb37f1, 89c52ebb8e96ba7e9e9ec450462635d8fce53b28a3097dffaee69a2bb8b6b20e"
+      ],
+      "next_step": "改用真正的候选召回学习及连续开放拒绝，不再在现有弱位置标签或局部分数上做硬门/软加权微调；冻结新词族与新声源验证。"
     }
   ]
 }

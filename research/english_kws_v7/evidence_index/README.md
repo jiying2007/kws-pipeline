@@ -741,3 +741,13 @@ A两臂四角色实际训练48步各；held相对23→21/22，严格0；B双源�
 用户明确要直接在会话生成音频文件，而非调用外部API。实际由已授权云电脑既有免费Piper LibriTTS-R medium（两个新voice）和Flock Speech（两已知voice），两语速、16目标意图/近音/普通控制合成128真实原始WAV，256本地独立音素观察器前向；两目标样音按原件SHA一致交付会话。不是内置原生Dot音频模型，V861的原生请求不混充，全部仍NOT_RUN。
 
 128原始工程QC通过，原始时长80.62秒，目标/近音64双相对38、双严格0、四角色全部严格0/16；普通64双严格3。音频文件可实际下载，不代表目标发音真值，全部目标/近音不训练。完整原件、声线/速度、SHA和独立观察器报告私有留存。
+
+### V871–V875：固定前缀因果性与候选召回联合学习反证
+
+108条既有普通合成原始PCM、54组两自然上下文对照，5臂等长干预，切前PCM及Mel前缀完全一致，冻结原始归一化和观察位置。1080次双观察器实际前向：重复控制全部零差；匹配上下文尾部替换使二者108/108局部后验变化，名义中心距切点至少80ms的4177/4177与2127/2127观察帧变化。反转与静音在101/108原件产生实际波形变化，二者局部也全部变化。因果V853冻结局部头540次评分，每个对照9051前缀帧零差零符号变化；整段分数仍可变。弱位置切点不是实际音素真值，结论仅限未来依赖，不排除自然连读局部声学变化。
+
+原V870观察器缓存分解：意图A双后缀4/8、B 0/8，双完整皆0/8；A/B单编辑边双局部相对17/32、23/32，与整句相对完全相同，条件位置不是额外独立发音证据。
+
+用已注册56普通开发组、108既有暴露留组，实际164条连续PCM、两独立lane四臂匹配网格训练，首次640更新，复现实跑640更新结果逐字节相同。普通代理宽区间A命中46/96→37/96、错误事件45→45；B 267/336→210/336、错误343→280。A弱位置近时命中10→22但重复增加；B近时164→75。联合软评分未解决召回和拒绝，淘汰。不宣称真实远场FAR/FRR或产品性能。future_suffix_probe.py、candidate_grid_fit.py 与测试留于统一索引。
+
+原始研究：[HuBERT](https://arxiv.org/abs/2106.07447)、[Causal Temporal Relation Distillation](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.pdf)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.pdf)、[Streaming Small-Footprint Keyword Spotting](https://research.google/pubs/streaming-small-footprint-keyword-spotting-using-sequence-to-sequence-models/)。转向具备真实候选召回能力的因果端到端任务头，并以新的独立词族和声源验证；不能仅继续局部阈值或权重微调。
