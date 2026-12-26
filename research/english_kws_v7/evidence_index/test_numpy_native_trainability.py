@@ -550,6 +550,8 @@ from test_recovered_observer_contract import ObserverTests as RecoveredObserverC
 
 from test_tail_spectral_probe import TailSpectralProbeTests
 
+from test_numeric_render_receipt import NumericRenderReceiptTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

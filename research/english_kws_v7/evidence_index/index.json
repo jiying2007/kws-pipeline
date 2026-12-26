@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1048
+    1049
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -12186,6 +12186,21 @@
         "固定报告及复现摘要 475a112fb33165e80d0602dc8d57d0a666a96b8521818e5ccb3a6d200f903d10, 33e5b568235e810dda75bfa674a37de3526f1a6f82eebf52bfe8c76c4016811b, 7329b86f1e30cc4b20b5731db9d29ba6826d67c1f6d5338f1634cef6be302a1f, ed458807e32806a3f9774081167fd21d635025f098c4f1cb285c245fee54ccca, 33e5b568235e810dda75bfa674a37de3526f1a6f82eebf52bfe8c76c4016811b, 5ac5c11fc6eb2c238c93c086e2218deff569bffa3c4edc7a5634ec52a2b4fd21, 02d76933a4da07779a47332d9862473674a841d8454fed4c6919d94de49097c9, ada7cd39a492b5b7c877acc66bd0e38be824eafddca5fbd9bda33068e362f53d, 9ff4a3f8a792a10810c949e865f077613a8947fd274d27f5adbed176fd854b2c"
       ],
       "next_step": "不要把相对匹配晋升为单条绝对资格；以独立且词族不重叠的原生音素干预，先验证声学身份而非调门限，继续Mero关键元音及Vosen弱元音。"
+    },
+    {
+      "id": "V1049",
+      "versions": [
+        1049
+      ],
+      "title": "合成参数旧字符串摘要与实际FP32张量一致性纠错",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V1048发现的两个Piper风格摘要差异，使用原发布配置的三个标量重建原两种Python表示（长度1与1.0），6/6原始旧/新摘要逐条精确复现，实际float32输入位模式相同、seed和voice相同；应按本条修正之前保守未确认结论，不重跑训练。非音素发音真值。",
+        "全部六组保留，二类存在绝对时长2/6、谱2/6、联合3/6；三类存在绝对均2/6，全部强弱/删除/替换拒绝仅时长1/6，谱与联合0/6。仍否决晋升。3项新回归三模式均通过。",
+        "复现摘要 448a22bdb01ae9f1dc428b1869c8c480acd86c070b62cd67fd33972d38f8788e, 6beea52f5182ef07498884582b9fe70b75f4edcd5f9376174e4f3d18c62337ed, 58ff691a732c9ee091aa251f474fca2ca4a3526e9e7a60a9444cbfa8b6f6e133, 638556ee741762c1200f78d10ddc18da7dc6eb4fbde1d38a286a2c81884376d4"
+      ],
+      "next_step": "采用实际张量bitwise校验与旧摘要兼容，继续验证独立源与音位身份，拒绝将相对分数当作准入。"
     }
   ]
 }

@@ -846,3 +846,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V1046–V1048：无观察器尾部物理声学对照与双重留组反证
 恢复两份已有私有归档，646成员CRC与整包SHA一致。固定原始PCM，不新增观察器推理或目标训练。`tail_spectral_probe.py`以高频摩擦完整段为锚，提取尾部时间、能量、分段谱形；不使用ASR对齐。四个独立渲染根、两个词族、48普通原件的二类/三类岭探针共48拟合；同预算修复截断摩擦反例后再次48拟合，权重摘要一致。独立根16/16相对但仅7/16绝对（联合），同根+词族同时留出最佳35/48个角色、7/16完整组。六目标原生对照，两个风格摘要不符保留分母；其余四组受控，弱音存在绝对最多2/6、三类反例全拒绝0/6。淘汰作为准入判据。修复末尾纯摩擦虚构尾段的反例，测试4项normal/-O/-OO通过，主机约0.97ms/音频秒仅离线特征，非SSC305。参考[Schwa Variants in American English](https://www.isca-archive.org/interspeech_2008/bunnell08_interspeech.html)，注意元音实现受上下文影响。复现实验和失败权重留私有归档；公开仅通用算法、回归及汇总。执行 `python -m unittest -v test_tail_spectral_probe`；原完整目标门禁不变。
+
+### V1049：原生渲染参数摘要纠错（不重训）
+`numeric_render_receipt.py`先核对历史字符串原始SHA，再比较实际float32张量位模式。根据[原发布Piper配置](https://huggingface.co/rhasspy/piper-voices/blob/refs%2Fpr%2F31/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx.json)精确重建旧/新6/6摘要，长度1和1.0编码不同而实际张量一致，修正V1048两组保守未确认结果。完整六组二类存在绝对联合3/6，三类存在绝对2/6，全部反例联合拒绝0/6（时长1/6）。仍不能晋升。3新增回归normal/-O/-OO通过，`python -m unittest -v test_numeric_render_receipt`。未重复拟合，不修改旧索引记录。
