@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    923
+    929
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11096,6 +11096,44 @@
         "固定报告及复现材料SHA ad2a3d69f2861be8ab9a787e0fad208623319a51c02a0f1103572bb4de20d38e, 428b8aef038ddc7befa35eec4eb67384e6586470c62049bc04db101babc4cc32, a9064da48173ba23823bcbfd43803ef9efe5ea8953139b79016df915b3d84378, a1c9338c4b7e34b906b7f29fc2e746e03fb9cf13f2fd47e0b46461080cea9575, 976f4cea23a03bd680c9f6116c693d8a3b8a006a4a0c75d8bc0af104c84af8fd, 3e545db3483d26df043b6d80e5615cc92faf952361f17ce53e6fe646a3da1fa5"
       ],
       "next_step": "应优先攻坚高质量、可独立验证的语料源及声学身份；明确候选仅适于研究，不能以错误拒绝提升牺牲召回。新源元数据候选Kokoro 82M Apache-2.0及Pocket TTS CC-BY-4.0，仅查阅发布资料未下载/运行，须登记来源、许可、声线和实际发音；禁用真人录音克隆。"
+    },
+    {
+      "id": "V924-V926",
+      "versions": [
+        924,
+        925,
+        926
+      ],
+      "title": "Kokoro实际量化声源准入与严格单音素ID对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定父31254bab9a707cb177f10100a768fd338c5bddf6；Apache-2.0公开ONNX Community Kokoro revision 468588286ebb2dd77c25b9771e5d165896538cce，三资产共93405596字节SHA核验；CPU真实生成96不同原始PCM16 WAV、142.125秒、10文件共17个越幅点。192次真实双观察前向，同一原件固定预处理。普通64原件按已暴露16词族、2声线与既有3神经源对照。两声线为同根源，不计入两独立源。",
+        "原生10个近音单ID同style对全部双相对通过；literal 10对也全部通过，但输入ID与style行不同，必须分开；A每输入条件四角色双相对0/2，B2/2；双严格完整四角色组0/8。禁止将相对排名或输入正确等同实际发音真值，目标及近音全部仅诊断。未训练模型。",
+        "{'A|piper': {'voice_groups': 16, 'relative': 12, 'strict': 0, 'both_voice_relative': 5, 'both_voice_strict': 0}, 'A|kale': {'voice_groups': 16, 'relative': 15, 'strict': 3, 'both_voice_relative': 7, 'both_voice_strict': 0}, 'A|flock': {'voice_groups': 16, 'relative': 11, 'strict': 1, 'both_voice_relative': 3, 'both_voice_strict': 0}, 'A|kokoro-q8': {'voice_groups': 16, 'relative': 16, 'strict': 1, 'both_voice_relative': 8, 'both_voice_strict': 0}, 'B|piper': {'voice_groups': 16, 'relative': 12, 'strict': 0, 'both_voice_relative': 5, 'both_voice_strict': 0}, 'B|kale': {'voice_groups': 16, 'relative': 12, 'strict': 0, 'both_voice_relative': 5, 'both_voice_strict': 0}, 'B|flock': {'voice_groups': 16, 'relative': 6, 'strict': 0, 'both_voice_relative': 1, 'both_voice_strict': 0}, 'B|kokoro-q8': {'voice_groups': 16, 'relative': 16, 'strict': 3, 'both_voice_relative': 8, 'both_voice_strict': 1}}",
+        "{'matched_exposed|A|kokoro-q8': {'groups': 16, 'dual_relative': 16, 'dual_strict': 1, 'dual_relative_rows': 32, 'dual_strict_rows': 7}, 'matched_exposed|B|kokoro-q8': {'groups': 16, 'dual_relative': 16, 'dual_strict': 3, 'dual_relative_rows': 32, 'dual_strict_rows': 8}, 'target_diagnostic|A|kokoro-q8-literal': {'groups': 2, 'dual_relative': 0, 'dual_strict': 0, 'dual_relative_rows': 4, 'dual_strict_rows': 0}, 'target_diagnostic|A|kokoro-q8-native': {'groups': 2, 'dual_relative': 0, 'dual_strict': 0, 'dual_relative_rows': 4, 'dual_strict_rows': 0}, 'target_diagnostic|B|kokoro-q8-literal': {'groups': 2, 'dual_relative': 2, 'dual_strict': 0, 'dual_relative_rows': 8, 'dual_strict_rows': 0}, 'target_diagnostic|B|kokoro-q8-native': {'groups': 2, 'dual_relative': 2, 'dual_strict': 0, 'dual_relative_rows': 8, 'dual_strict_rows': 0}}",
+        "固定报告及复现材料SHA b26004acd2adeb78fba4918c2b6f866a513c8d2c633c39aa30e5894fbf6150dd, dcc900f69d253b113d013052c7414ccaaf12e3cb6816ace8ea8c8e810046f95f, 06a5e6eec7dec84e2500616f3194780fcfbac2980a8c8f838c4b84389301efb7, 4fc683d313ff45b864ddb676857bcb195fd42f89c329ac9a6ea837476eb0ceea, 49a590d394741ca6f285bc4bb46c531d620fbe5742fa93be263225ec05e99766, 09340a3ade2c1a16030652eb41a3dbadcf76fb5f8a00aca99d90f8ca9b918b31, 6a67fcc9d056aff08e42798af0f3bc65d330b2f08105f8c4280009119e001c99, 9ad621abd8df5c1dddffcc2fa653ebbc424a5fc2d0498472086422cf6c5e7f20, 896c1b0c17aa8ea595e1ad8132cd9506c344b394e34de17c337604ccf4789308, 5c19e773a994bac2fc994af8af1679f4de9b4abbe165025fcf6a80dd5cab6ef4"
+      ],
+      "next_step": "高质量声源在已暴露普通词族相对证据显著改善，先验证额外未暴露普通词族，保留失配和声线限制；不得据此准入目标。"
+    },
+    {
+      "id": "V927-V929",
+      "versions": [
+        927,
+        928,
+        929
+      ],
+      "title": "新普通词族冻结Kokoro单音素对验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "8未暴露普通词族，2同根声线、32预登记原件，64真实双观察前向，不使用既有面板标签筛选。AW参考缺失时预检失败，无生成和结果；冻结前替换为有效普通组。",
+        "实际唯一原件 32，原始总秒 47.0250，越幅采样点 7。",
+        "{'fresh_lexical|A|kokoro-q8': {'groups': 8, 'dual_relative': 8, 'dual_strict': 2, 'dual_relative_rows': 16, 'dual_strict_rows': 7}, 'fresh_lexical|B|kokoro-q8': {'groups': 8, 'dual_relative': 8, 'dual_strict': 2, 'dual_relative_rows': 16, 'dual_strict_rows': 7}}",
+        "223锁定数值及契约测试三模式通过；目录发现410测试中一项未安装Torch无法导入，不宣称全目录通过。",
+        "固定报告及复现材料SHA 585a08db5d9f219258ff1d776be4d8ffe19c3bbf2fe784ea1bc3d70719c4689a, 894ceb23b899e28cc0250600fd4f01aed1f551883404919145f1f952d0ffb2e2, cccb0ab6172240aa6f4b472632f29f9926b36b2385aa50230955e321fe14fa57, 23d1ee346460d70102588379f3b60a1dc8940d3c25ef157500674ce34add5530, fc470dee735a8a75eaf9e093698b29400d2685f3a2e44800610106b8465e1a92, 6f9321edf307c64a3845e8b0ec14e4ff4c33fe6aac5dd2c11e6b3e268527bba1"
+      ],
+      "next_step": "独立词族普通声源资格与目标完整发音门禁分离；准入普通代理训练须另建开发词族，保持本批冻结；目标/近音仍不准入。另评估Pocket无克隆模型和原生声学观测。"
     }
   ]
 }
