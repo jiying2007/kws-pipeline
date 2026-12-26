@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    977
+    987
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11569,6 +11569,75 @@
         "固定报告及复现材料SHA 2f362bba871897042447b453c658238ab02d0a95e709c8df92c89e11360711d2, 5cf43d17ac4111d67c5573a9122db226b3dca715e1e18a132f17e648da863e6a, 68744d00ab96442731ff33ed7d4ea8a2130d1879d6cb0afe43dad0f1a906f4bb, e31dc5a7f3d4698b90e5cab651604c3b249ac1de0e91c5803528cc6fd0a11143, cc19bff43c62fe7b0fc866b6f13a7e8531fb0903053f9efbdd1100004ddc1455, 35592ef3287adb5c7f14145f62b0d7cfb003b35dda82184e23a63663eaf0e244, 057292869b11d712e7d2bd1ac053ca18f50a3c90d282f665eee4642962895e40, fb5cdc18d864e0fcea5fc31f83b4d00d984a8634694f4d8b2344fffb921e489f, c1be32d046ca486a4b2edff1289ed497630167a982b80f34800cf657c2755cb9"
       ],
       "next_step": "优先对真实可控初始辅音与完整边界的变化进行独立证据验证，再构建显式完整词确认；停止以零词事件的门和相对分数冒充绝对声学能力。"
+    },
+    {
+      "id": "V978-V980",
+      "versions": [
+        978,
+        979,
+        980
+      ],
+      "title": "新MeloTTS独立权重与显式首音删除语料",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "父5ebf3c0c79c152d326edf2f6b63e0e0e3575da37；三渲染根各两预设，48普通词组，每组两角色及显式首音token删除；144唯一PCM，142.676916秒，无削顶。MeloTTS官方MIT模型，固定revision 9969cf40233d9ee504a6e1cde8aee9bab3ecf985，模型SHA256 5f72fbbc4105b008de8141049c0535b7a99a527ddb80fcbc0c0ac8a046997544。不同权重发行不等于完全独立架构；预设不是经验证独立说话人。同风格或同请求种子不保证真实随机实现一致，token审计通过，不是发音真值。",
+        "固定报告及复现材料SHA 0fd3487aaaad015bd7a4be8a6cfbb55cf1ff750fe1becfc582f531ccffe3e55f, c4dd15662f8d3a93ffd2ebcb390ce2a5095405f72221fc3a565c082ab3652203, 374c14b525d17a6af14dfc350fcef5f3096646021d02f742fabefe9912a69d67, 227a506bedcb3e942aabfd9850eac3ed6fab1481915f476fb66226fd81398239, a03ffcdf372c5c33228650b6f3c4aa24a4b6985337cef99441be5970223833d3"
+      ],
+      "next_step": "独立观察器核对完整首音与显式删除，固定源及词族划分。"
+    },
+    {
+      "id": "V981-V983",
+      "versions": [
+        981,
+        982,
+        983
+      ],
+      "title": "三观察器首音证据与独立局部声学探针",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "432同原始PCM真实观察器调用；48/48双观察器相对首音区分，44/48双完整首音存在对显式删除，41/48三者一致。A24/24 B20/24双存在；Melo A8/8 B5/8。Melo新词族 A4/4 B2/4。严格开放全词不足（Allophant 0/144）。角色中性首音定位107/144（A43/72 B64/72）；12实际岭回归，不用冻结held拟合，资格不足保留分母。A混合新Melo全三角色0/4，B 2/4；单纯局部物理特征未解决绝对拒绝。",
+        "固定报告及复现材料SHA 9456ac15d701b8bde7d28f7dc4617dd30a07a93580a692e8b0e1ed2d421a4d08, c9f1aa287a9a193e3aa40409039b9ed12b2cb17879495f7f2fb9afeb9db3de6b, 11a1a3a653c6a890350f4826a37fd6b8a492360bb2f2b6b8b3131211d6f8134c, e8790769d5b598231f4e5d9307b7ebd3411e0e6736b06774b426e21cae306b7e, 4a467c353da6cda8d54bc21f00e44a2a2e7af4f530307da9914d437660f3a419"
+      ],
+      "next_step": "检查原生token歧义；独立共同carrier时钟作为消融而非真值。"
+    },
+    {
+      "id": "V984-V986",
+      "versions": [
+        984,
+        985,
+        986
+      ],
+      "title": "原生V符号错误对照与carrier定位消融",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "8额外实际普通词原音，16双观察器调用。仅Melo原生ID14替换为104，官方导出已有修正依据。正确ID相对margin双观察器均8/8改善；Whistle相对8/8 vs6/8，HuBERT完整2/8 vs0/8。carrier统一定位覆盖107→126/144（A43→58 B64→68）。18真实岭拟合，A mixed新Melo全三角色0/4，B从2/4降到0/4。覆盖增长不等于音素边界真值或跨源改善。",
+        "固定报告及复现材料SHA c9358c637dd6d27d331ac2c3d341b0aeddc9740912bf81df01c56e5ccc53309c, 02677c29d8036071e18f14a2e6c9d099d225290a5f8f89db6be557f6c45ba83b, 11f86cb9f4e7013074e1f88700c22a9c5c63b08fdf7c76540aaea917b8b32f8e, aa32b1c6bcbccbb6c49567780aea1bc00ac1a088433710593b73571d43f9b0b4, 28f0f34642584fd3280a12a6b2718d49ad5616d7e9056e1b8156bb1cc2fd6a12, 873f32b85bdb4c2a48b04fb3293233944683eec617eb7022f855b164696cb7af"
+      ],
+      "next_step": "直接比较显式缺失首音的连续PCM完整query训练；不调门限。"
+    },
+    {
+      "id": "V987",
+      "versions": [
+        987
+      ],
+      "title": "显式首音缺失的连续PCM图训练与峰值惩罚反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "普通词两独立lane各8开发组16流及16 held组32流，完整和删除首音同PCM两固定布局。四实训模型各64步，两流/step，合计256步512呈现；192冻结流模型评价。两种损失同预算同初始化（V950），graph vs graph+固定0.2遗漏跨度内最高错误分数softplus。每lane 64完整及64删首音出现，禁止目标训练、门限调整或产品声明。",
+        "{'lane': 'A', 'arm': 'initial', 'weight_sha': '5aca87bb9f7cecd5fe3e37f1869e75ba744883242957324aaea720866ea45039', 'all': {'pos': 64, 'omitted': 64, 'events': 41, 'omit_events': 28, 'hit': 6, 'omit_triggered': 28, 'mistimed': 5, 'wrong': 2}, 'new_melo': {'pos': 16, 'omitted': 16, 'events': 10, 'hit': 2, 'omit_triggered': 8, 'omit_events': 8}}",
+        "{'lane': 'A', 'arm': 'graph', 'weight_sha': '76925aa2a6c7af9344e99598325687cc54d2e5f8e0df3564c8ea27945a3922b8', 'all': {'pos': 64, 'omitted': 64, 'events': 13, 'hit': 9, 'omit_triggered': 0, 'mistimed': 4}, 'new_melo': {'pos': 16, 'omitted': 16, 'events': 2, 'hit': 2, 'omit_triggered': 0}}",
+        "{'lane': 'A', 'arm': 'omission', 'weight_sha': '3067672691b160593c9dc164200f2fb446213d5d064ec7ef2d29efeed31eaa9d', 'all': {'pos': 64, 'omitted': 64, 'events': 3, 'hit': 3, 'omit_triggered': 0}, 'new_melo': {'pos': 16, 'omitted': 16, 'events': 0, 'hit': 0, 'omit_triggered': 0}}",
+        "{'lane': 'B', 'arm': 'initial', 'weight_sha': 'e2eb050fd2ae2d564649aa176b5d309aac0155e4c458c23dc9fa6ab4f993b405', 'all': {'pos': 64, 'omitted': 64, 'events': 21, 'hit': 11, 'omit_triggered': 10, 'omit_events': 10}, 'new_melo': {'pos': 16, 'omitted': 16, 'events': 2, 'hit': 2, 'omit_triggered': 0}}",
+        "{'lane': 'B', 'arm': 'graph', 'weight_sha': '60ced111d4595676c40c22dee366322eeb85a317b13cb20522df45e705d12041', 'all': {'pos': 64, 'omitted': 64, 'events': 39, 'wrong': 5, 'hit': 19, 'omit_triggered': 8, 'omit_events': 8, 'mistimed': 7}, 'new_melo': {'pos': 16, 'omitted': 16, 'events': 9, 'hit': 5, 'omit_triggered': 4, 'omit_events': 4}}",
+        "{'lane': 'B', 'arm': 'omission', 'weight_sha': 'afe67914f908b67c8b8cee0406f05610004d76d1dc7877011f5aa39111769569', 'all': {'pos': 64, 'omitted': 64, 'events': 30, 'hit': 11, 'omit_triggered': 8, 'omit_events': 8, 'wrong': 2, 'mistimed': 9}, 'new_melo': {'pos': 16, 'omitted': 16, 'events': 2, 'hit': 0, 'omit_triggered': 0, 'mistimed': 2}}",
+        "A graph命中6→9/64、删首音误触28→0/64，但召回仍低；额外遗漏惩罚9→3，不能晋升。B graph11→19、删首音10→8；额外遗漏惩罚19→11且仍8误触。独立Melo新词族A graph2/16，B5/16；遗漏模型均0/16。全部拒绝，保留失败权重与实际逐事件。",
+        "固定报告及复现材料SHA 9fc6d837f43275e57b4a214dfab0d22115668c395a2234b31e1c7c2b831ec173, b38d1c26a2f732da6e0868815b544e55ca68109abe830bdc02b2308463c4631e, 5e93e1390512b51ba58756a26925a8dee3d88cd217f2f36b13814f4a5d9a3088, d1b5f8e7e084cc6a36140dc9ea2b8d9c0463f02867ba0207e88bbed7b076b1ff"
+      ],
+      "next_step": "保留普通词直接graph改善为研究证据，但停止叠加遗漏峰值惩罚；建立完整首音存在与角色无关定位的合格监督，先提高独立源完整召回，再冻结门限评估目标。"
     }
   ]
 }

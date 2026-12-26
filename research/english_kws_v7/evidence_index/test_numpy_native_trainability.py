@@ -542,4 +542,8 @@ from test_excursion_mining import ExcursionMiningTest
 
 from test_ordered_local_confirmation import OrderedLocalConfirmationTest
 
+from test_ctc_position_alignment import CtcPositionAlignmentTest
+
+from test_onset_acoustic_probe import OnsetAcousticProbeTest
+
 if __name__=='__main__':unittest.main()
