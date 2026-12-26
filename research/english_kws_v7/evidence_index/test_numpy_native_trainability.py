@@ -483,4 +483,6 @@ from test_full_ctc_state import TestFullCTCState
 
 from test_edit_role_evidence import TestEditRoleEvidence
 
+from test_localized_wave_swap import TestLocalizedWaveSwap
+
 if __name__=='__main__':unittest.main()

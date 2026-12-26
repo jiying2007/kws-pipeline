@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    793
+    821
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -10105,6 +10105,162 @@
         "固定报告/复现材料SHA a415f70ccc9e40627eb93180408f28a80c2a844ab6252b503fac5f73b11094d2, 98ba85998b0ee80fb877e17cb5734372271ed4edee640010229ffff6009b4c48"
       ],
       "next_step": "下一代优先寻找可控音素插入的独立合成机制，使用物理段边界/完整序列开放质量，先在普通新源新词族证实而不是反复代理训练。"
+    },
+    {
+      "id": "V794-V797",
+      "versions": [
+        794,
+        795,
+        796,
+        797
+      ],
+      "title": "固定源总时长的插音剂量实验",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定main 6b4759d25822af7cd09224b3e86c465b71a3a178、研究父8c19f41f901c65a959e59541b90f2bc3e38874ba，PR仍V779前序CI运行。144真实新Flock渲染、12新普通词族，2声线同框架，开发与held各6族；自然原/插入与同一插入encoder固定总时长0/4/8/12帧分配（插入声符帧和相邻blank互相补偿，其他源时长及noise shape/seed固定）。288实际双观察器前向；剂量和名义块不是声学真值。",
+        "固定报告/复现材料SHA 0111772101145ecc16b4b64a86d0a27e451cbed2024942e6b79d6caff78d7867, 9019e8a13712da62a9a98412f929df1749d6da95364beff89f0b22495b40f7ad, 6b0f2382b924b8b747f6410c7bb3d9757fded671f569001b160c6badd2bf63de, acf89d244225b34c0f8f94d090266e92c25817494a9834b9ba7a35309bb2c146, ddc43a066b60fc2c2cff4e87737c87c27443da4ae7c47b1e374a388ae6a7c540, 3b45ece0bc9af71d3491b3951ee85ce9657cc2acb02e77af26c113c8251e1630, 830b9e5a95da99b84a7a822dd382e17e3e05517c997b64b59a36eac2c302f769, 269a5fa30b61256cc315c6b4b276d4b39f307aaf1025b3080942cc33fdcdbd79, a0429ab3d678dae9f21299b79c3e52f15f5e96e1bd4b4bba9132ae3d4ca2b8ee, 8fc587a7b5ce952a511ab242aaf041e639553cd2b302da4ed56dafa26a14f545, 5a22ce305984631b34adb1a304fb93608dd6b4149a34240db218607594bc617d, 134a75e5472e2d62e55048ef55626af4a9b0b0b173ccc7a3e7b06498126b7b42, ebea918891e40d5c24b1a50871457a32159412e16776e87aec81320fcfa50cb4, e1933f257305eb24c30838479ac346274678adb3c0964301ffed968783f04e29"
+      ],
+      "next_step": "独立声学局部替换，检验相对得分是否由该物理区域引起。"
+    },
+    {
+      "id": "V798-V801",
+      "versions": [
+        798,
+        799,
+        800,
+        801
+      ],
+      "title": "同PCM时钟双向局部与等长旁区因果替换",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "96真实波形局部替换，0剂量与12剂量固定长度，双向put/remove各局部和等长不相交旁区。边缘5ms线性淡化、区域外逐样本相等、所有换入音频不同；192实际双观察器前向。可复用局部交换、等长对照、局部能量代码与测试。开发12组剂量双相对1、held0；两观察器同方向局部put/remove均优于旁区的开发6/12与held5/12，但联合剂量完整相对/局部因果资格仅1/12和0/12；自然语料与剂量资格交集不足。",
+        "train|all {'groups': 12, 'natural_pair': 2, 'dose_pair': 1, 'dose_increase': 8, 'monotone': 1, 'local_causal': 6, 'qualified': 1, 'hubert': {'median_dose_change': 1.2702963701159904, 'dose_positive': [2, 3, 3, 3], 'median_outside': [0.9999997091591019, 0.9999719128367339, 0.9999947444324452, 0.9999939922217214, 0.9999997100367519, 0.999998690150149], 'swap_median': {'put_local': 1.2343964432362955, 'put_control': 0.42828183759472704, 'remove_local': 1.2062905467604592, 'remove_control': 0.2059553203395108}}, 'whistle': {'median_dose_change': 2.20122683708659, 'dose_positive': [2, 3, 4, 5], 'median_outside': [0.9999996269925389, 0.99999677705643, 0.9999997994754192, 0.999999735741914, 0.9999984693340036, 0.9999987584447476], 'swap_median': {'put_local': 2.760590473491787, 'put_control': 0.12652539142400876, 'remove_local': 0.9081823997372558, 'remove_control': 0.06128996823748878}}}",
+        "train|flock {'groups': 12, 'natural_pair': 2, 'dose_pair': 1, 'dose_increase': 8, 'monotone': 1, 'local_causal': 6, 'qualified': 1, 'hubert': {'median_dose_change': 1.2702963701159904, 'dose_positive': [2, 3, 3, 3], 'median_outside': [0.9999997091591019, 0.9999719128367339, 0.9999947444324452, 0.9999939922217214, 0.9999997100367519, 0.999998690150149], 'swap_median': {'put_local': 1.2343964432362955, 'put_control': 0.42828183759472704, 'remove_local': 1.2062905467604592, 'remove_control': 0.2059553203395108}}, 'whistle': {'median_dose_change': 2.20122683708659, 'dose_positive': [2, 3, 4, 5], 'median_outside': [0.9999996269925389, 0.99999677705643, 0.9999997994754192, 0.999999735741914, 0.9999984693340036, 0.9999987584447476], 'swap_median': {'put_local': 2.760590473491787, 'put_control': 0.12652539142400876, 'remove_local': 0.9081823997372558, 'remove_control': 0.06128996823748878}}}",
+        "held|all {'groups': 12, 'natural_pair': 3, 'dose_pair': 0, 'dose_increase': 7, 'monotone': 1, 'local_causal': 5, 'qualified': 0, 'hubert': {'median_dose_change': 0.5696388878178578, 'dose_positive': [2, 3, 4, 2], 'median_outside': [0.9999341628019807, 0.9999985301176375, 0.9999987829413175, 0.9999988578115092, 0.9999988963203315, 0.9999981249654476], 'swap_median': {'put_local': 0.34750395827009584, 'put_control': 0.1518613538708511, 'remove_local': 0.44694231861974476, 'remove_control': 0.17943130470188784}}, 'whistle': {'median_dose_change': 0.5103752258093079, 'dose_positive': [2, 4, 4, 6], 'median_outside': [0.9999629920552634, 0.9999863864333034, 0.9999987211478547, 0.9999988405130233, 0.999999554927742, 0.9999998881979892], 'swap_median': {'put_local': 0.43982617380575295, 'put_control': 0.10669830752106702, 'remove_local': 0.4961018149217784, 'remove_control': 0.005427475609966592}}}",
+        "held|flock {'groups': 12, 'natural_pair': 3, 'dose_pair': 0, 'dose_increase': 7, 'monotone': 1, 'local_causal': 5, 'qualified': 0, 'hubert': {'median_dose_change': 0.5696388878178578, 'dose_positive': [2, 3, 4, 2], 'median_outside': [0.9999341628019807, 0.9999985301176375, 0.9999987829413175, 0.9999988578115092, 0.9999988963203315, 0.9999981249654476], 'swap_median': {'put_local': 0.34750395827009584, 'put_control': 0.1518613538708511, 'remove_local': 0.44694231861974476, 'remove_control': 0.17943130470188784}}, 'whistle': {'median_dose_change': 0.5103752258093079, 'dose_positive': [2, 4, 4, 6], 'median_outside': [0.9999629920552634, 0.9999863864333034, 0.9999987211478547, 0.9999988405130233, 0.999999554927742, 0.9999998881979892], 'swap_median': {'put_local': 0.43982617380575295, 'put_control': 0.10669830752106702, 'remove_local': 0.4961018149217784, 'remove_control': 0.005427475609966592}}}",
+        "固定报告/复现材料SHA 30a8e5146758f0693d8670eacb77d284ee945afa4aeb665c4cbd164560bee26d, fa6c4fb7eb3bef038997e650f5df1f70c6d20172ddfecaf2b62078a7891b6b7b, 77892aa1aa04f0cd58ca4c2221df32c6badd20c129fc19f5f87e7bc9e0df77b2, ac35f03b918bb6c6ba9323cf2ca36090327cf4a0d1451c2d94a5d77e35efb2c6, 64504d4ac21365b363b9b44089bf3b5720db6efa879ea9325c5152f3ace2c03c, 7f6ee37ceed71f4f3cf7c7e1139e818fec5778bf7f316722895b1554fc3ef289, adc9afe83ce484a6a2091f0add4d2c3d01f0518c089ec50aa3620a2263b48b79, 52539e5857156fb296994aefc1a25e8b918e3d44544423a627e452a1ff4f2597, 7919a2c2fc2d3ac5bacecdaf0f9daf7d5df1938fe81a18e3effb504a6f039438, 5ab47200ee5362c13012da62c4756acab0b83c4fc5c2a4c2d83780f0b6a1482e, 6ebca9fa2a273a9c5982d3fd28a9229c4c3b13dc85f2832bff9e684a6fc99935, a3207d5f92eb62dfbbd5c942fdb8ccd61bc48e27e46032e3a201a525aaff799a"
+      ],
+      "next_step": "不把局部声学因果当完整音素真值；跨源自然插入另验。"
+    },
+    {
+      "id": "V802-V806",
+      "versions": [
+        802,
+        803,
+        804,
+        805,
+        806
+      ],
+      "title": "自然插入跨渲染器held独立对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同六个held普通词族，Piper/Kale两渲染器各两声音，自然原/插入48新原始波形，96真实双观察器前向。24组双相对6，Kale5/12、Piper1/12；六词族全部声线跨源正确0/6。词族为独立统计单元，不双计声音。",
+        "{'held|all': {'groups': 24, 'natural_pair': 6}, 'held|kale': {'groups': 12, 'natural_pair': 5}, 'held|piper': {'groups': 12, 'natural_pair': 1}}",
+        "固定报告/复现材料SHA a7cc41af50b9d5a373854182440e15771c0ba47b4da3b008e277275bb1437e55, ec2514090a3e6179888fa442216a6d01fbea333edbec6bc15f41d330cb423829, 8d2507868f16d703d11088f6cd83139a55f0f0de4d13316e13aabc7c21f3bde7, 0b9a3771da3d405f9ef20c1feca42a7265ad7c654039ac4414f067d5a4be6fee, 4f54a394ff9b811142e199edbcbf2a04593fc6f727d64ae67860f81b60d89be3, d4877d8fe97d1f3f1137f8d8996f3e3c1aa32300ca4b15ee2266892e9d6e11c2, 170de4dd181462944bfa0914a072d3837c51f9f249d7d09aa4910035f47ee387, 77fb18c13269c991bed197a7bdcbf5f38cd240aed510fe32dd82a78275cfa73b, d7540e444a28a0166b32af4ff11dd0eb256323ff36513d24f5835c9e49af75f5, 1fdc10301eda3afbcc35d83bf83d26907d8070db859ccc7f7ca03ce62a2eab70"
+      ],
+      "next_step": "拒绝将人为不自然相邻辅音插入当普通可靠训练材料。"
+    },
+    {
+      "id": "V807-V811",
+      "versions": [
+        807,
+        808,
+        809,
+        810,
+        811
+      ],
+      "title": "独立物理定位与原四方案准入失败",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "178CI入口自动数值测试normal/-O/-OO全过。固定原始时钟的局部谱差显著：开发/held各12/12高于等长旁区，中位71.64%/70.34%总谱差集中在约18%时长的源块，原始波形差仍分散（中位22.94%/20.12%）。局部物理差存在却不自动说明正确音素。原natural/dose A/B四臂均无双voice联合资格，明确NOT_RUN；未训练新模型。",
+        "{'train': {'groups': 12, 'wave_local_more_than_duration': 6, 'local_logmel_gt_control': 12, 'median_local_fraction': 0.2294278536966008, 'median_duration_fraction': 0.18284879677284743, 'median_logmel_local_fraction': 0.7163973450660706, 'median_local_logmel': 4.070837020874023, 'median_control_logmel': 0.45827335119247437}, 'held': {'groups': 12, 'wave_local_more_than_duration': 6, 'local_logmel_gt_control': 12, 'median_local_fraction': 0.20115366704111193, 'median_duration_fraction': 0.1807967313585291, 'median_logmel_local_fraction': 0.7033655941486359, 'median_local_logmel': 2.58303165435791, 'median_control_logmel': 0.34245923161506653}}",
+        "{'flock': {'train': {'families': 6, 'natural_pair': 0, 'dose_pair': 0, 'dose_increase': 2, 'monotone': 0, 'local_causal': 2, 'qualified': 0}, 'held': {'families': 6, 'natural_pair': 0, 'dose_pair': 0, 'dose_increase': 2, 'monotone': 0, 'local_causal': 1, 'qualified': 0}}, 'cross': {'held': {'families': 6, 'natural_pair': 0}}}",
+        "{'A-natural': {'status': 'NOT_RUN_MATCHED_QUALIFIED_TWO_VOICE_COVERAGE', 'lane': 'A', 'kind': 'natural', 'groups': {}}, 'A-dose': {'status': 'NOT_RUN_MATCHED_QUALIFIED_TWO_VOICE_COVERAGE', 'lane': 'A', 'kind': 'dose', 'groups': {}}, 'B-natural': {'status': 'NOT_RUN_MATCHED_QUALIFIED_TWO_VOICE_COVERAGE', 'lane': 'B', 'kind': 'natural', 'groups': {}}, 'B-dose': {'status': 'NOT_RUN_MATCHED_QUALIFIED_TWO_VOICE_COVERAGE', 'lane': 'B', 'kind': 'dose', 'groups': {}}}",
+        "A-parent {'flock': {'all': {'groups': 4, 'natural_pair': 1, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 83, 'outside': 0.999999997738364}, 'flock': {'groups': 4, 'natural_pair': 1, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 83, 'outside': 0.999999997738364}}, 'cross': {'all': {'groups': 8, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 68, 'outside': 0.9999951144292205}, 'kale': {'groups': 4, 'natural_pair': 0, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 39, 'outside': 0.9999999178498853}, 'piper': {'groups': 4, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 29, 'outside': 0.9999685462769385}}}",
+        "B-parent {'flock': {'all': {'groups': 8, 'natural_pair': 3, 'dose_pair': 2, 'strict': 0, 'rows': 32, 'errors': 175, 'outside': 0.9999999999950802}, 'flock': {'groups': 8, 'natural_pair': 3, 'dose_pair': 2, 'strict': 0, 'rows': 32, 'errors': 175, 'outside': 0.9999999999950802}}, 'cross': {'all': {'groups': 16, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 32, 'errors': 150, 'outside': 0.9999999997639023}, 'kale': {'groups': 8, 'natural_pair': 2, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 74, 'outside': 0.999999999792622}, 'piper': {'groups': 8, 'natural_pair': 2, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 76, 'outside': 0.9999999997639023}}}",
+        "固定报告/复现材料SHA 0a2f806b17cd5197f632efebb85a84f12a86899d763fa9ad30ed1b120f0e1ce5, 74c8578c14541e9b8b81be9d2167a8c130a1848f9f8ccaf0c8e8f1dffb294173, 8a0171e89ddbcaf783d21172e9c1c893ed2ccd8b87670b695874e71ad6989269, 5cfab0c0036736f119777bc8159727f79e89f2e0cb713ffed1999b95861158a4, b9cff86565c1bf53d2962095b98874db681fe6998281b7823dd49871bc1f03a1, c3778e43d414f7234c493bfcbd88d21e403104381589c25aa2a80eac2e95549e, 1273fe72bb7301f95c2b893ba725e3df579589a3e0104bceea09d9337732b00e, eab3ecf02ab6db457ea870c92f57b047a0f89d42425e727ac9f8e5d5f1a0b67a, a5cb902a230acb44875d064ce1d6d9288d7db69b436aaf474ee1f25deb94eaa3, eec1bf1fb54c50fc40a3ae3926e4afaf3c475f14134236045d657bab3a5c5aab, 90e0ff88c748e545f72e3db8127add5b166b9aad435e0287dcafd8f23cee90c3, c8b54cf34dde8357872f84821f133c17db8ea8d5c58410f0d7e399d67bdb4ffb, 9cfe98f2a62000fa2597cfb3978777f317cf77e7a95612ba11997ca4c82fe9ed, 6ad6cf7d56aa2cfa23ae24c27349f4a8933c394b31e8ddd36d397eb6ff056374"
+      ],
+      "next_step": "改用真实普通词的合法单音素插入，而不是连续不自然辅音。"
+    },
+    {
+      "id": "V812-V816",
+      "versions": [
+        812,
+        813,
+        814,
+        815,
+        816
+      ],
+      "title": "合法普通词最小插入对新源真实生成",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "独立12新真实普通词对，每对合法单辅音起始插入、非任意连续辅音串；开发6族、held6族；两独立渲染器各2声线。96新原始波形192真实双观察器前向。与不自然插入是不同词族/位置，不能作为单变量因果对照。开发双相对24/24、held22/24（两源各11/12）；全声线双相对held词族4/6。完整双严格仅开发4/48、held5/48，全组0；held两观察器显式二角色外质量中位94.29%/99.835%。虽相对证据显著强于人为插入6/24，仍不能宣称目标音素真值。",
+        "{'train|all': {'groups': 24, 'natural_pair': 24}, 'train|kale': {'groups': 12, 'natural_pair': 12}, 'train|piper': {'groups': 12, 'natural_pair': 12}, 'held|all': {'groups': 24, 'natural_pair': 22}, 'held|kale': {'groups': 12, 'natural_pair': 11}, 'held|piper': {'groups': 12, 'natural_pair': 11}}",
+        "固定报告/复现材料SHA 9f8ec2a8b8827e9283daab1d88797fd5ec43fc51a9a9bff19be4cf8194257c93, de1a8c701da31600572df282196d3d166ff00ae08ff7f548ee9b559371798127, d3372f5f6a8b19a3f17c0327a995cc501fcbdef14a3b9d4facf8072bdd4deb67, 57541b08db2e6c13fa9eaab419905b41e99de02b15525994de45f3d1002ca06b, 71d8203b06b5fbd304ad4ea67004475320dae20258ac49afdf41dd72bf9c38cd, 11f7c48ca8e3061d08fef7f74dfcf4dc06c8956cd52ee8faed879ccf315bf4c8, c54e8c75d575486b8398775a98b6b15f0b201c78ced5731fb51db6f03cdf0bd9, eaf1c4563471a98fc12d893ab0e594e7c70c1d9947e00856c67c4a8535504ba3, f06b6d502db3e8a4a0e0fbceadd9cd022eaffec02dd6222871b69830360f8c9c, f9fda0220e63dd59324de26b38ccf5e4a07a7ee7c412a337366a7036c56afbff, 5141fb2af72cb0382f7090919674bc3b10e059bd00037f55a6bf8d5771583c2d"
+      ],
+      "next_step": "只使用开发双相对通过完整成对且两渲染器覆盖的普通词；同剂量CTC与配对对照。"
+    },
+    {
+      "id": "V817-V818",
+      "versions": [
+        817,
+        818
+      ],
+      "title": "合法插入普通双独立代理真实匹配训练对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "4实际训练臂，192更新，3072实际普通及旧anchor呈现；其余NOT_RUN。固定V776独立初始权重及普通held族，不训练任何目标/近音。A合法held相对7/8→8/8(pair)，B14/16→16/16(CTC/pair)，完整A1/16→0、B0/32不变。人为插入额外对照仍差，非普遍迁移。",
+        "A-ctc {'status': 'TRAINED', 'lane': 'A', 'kind': 'ctc', 'groups': {'kale': 4, 'piper': 4}, 'steps': 48, 'new_presentations': 384, 'anchor_presentations': 384, 'initial_sha': '56ac318c0a6a7f115a64b8fcddb78f7ffb9904e88b289bdcfdff2a87b0506932', 'weights_sha': 'd51611f0fa32123a1b3c01e2a6a6be0c8130dce1d95dc11b32a9e166b301fd92', 'curve': [{'step': 12, 'ctc': 0.654468704699122, 'pair': 0.0, 'anchor': 2.3605361236358915}, {'step': 24, 'ctc': 0.6060795800545755, 'pair': 0.0, 'anchor': 1.9794884994887023}, {'step': 36, 'ctc': 0.5302093398878422, 'pair': 0.0, 'anchor': 2.0513371369692197}, {'step': 48, 'ctc': 0.44862368754440357, 'pair': 0.0, 'anchor': 1.7934554680329444}], 'seconds': 40.00321040400013}",
+        "A-pair {'status': 'TRAINED', 'lane': 'A', 'kind': 'pair', 'groups': {'kale': 4, 'piper': 4}, 'steps': 48, 'new_presentations': 384, 'anchor_presentations': 384, 'initial_sha': '56ac318c0a6a7f115a64b8fcddb78f7ffb9904e88b289bdcfdff2a87b0506932', 'weights_sha': '3a988e0a01cba591f585346e700c832070e2f066a573806a57fad4dd6685f264', 'curve': [{'step': 12, 'ctc': 0.6615622357461141, 'pair': 0.4186134742341359, 'anchor': 2.364409418571222}, {'step': 24, 'ctc': 0.6027393262056787, 'pair': 0.32906939512053063, 'anchor': 1.985143249149278}, {'step': 36, 'ctc': 0.5205602549856033, 'pair': 0.40890652841999725, 'anchor': 2.072787131538361}, {'step': 48, 'ctc': 0.4508491027390133, 'pair': 0.37039896160562735, 'anchor': 1.8029001059000207}], 'seconds': 39.102516124999966}",
+        "B-ctc {'status': 'TRAINED', 'lane': 'B', 'kind': 'ctc', 'groups': {'kale': 8, 'piper': 8}, 'steps': 48, 'new_presentations': 384, 'anchor_presentations': 384, 'initial_sha': 'cabcb92339453ff200eb91d73e826fd59a675574bbc055cba90e9b653cc9b6f5', 'weights_sha': '66241091aa7d4d973d740e77a8dd62c2ec0b184f185d1055732807ab1e8b9b6b', 'curve': [{'step': 12, 'ctc': 1.173803416738376, 'pair': 0.0, 'anchor': 2.430298093209088}, {'step': 24, 'ctc': 1.0670212386442448, 'pair': 0.0, 'anchor': 2.190625633211654}, {'step': 36, 'ctc': 0.6686345704531432, 'pair': 0.0, 'anchor': 2.118128556742793}, {'step': 48, 'ctc': 0.5954871392342946, 'pair': 0.0, 'anchor': 1.9507228718380436}], 'seconds': 38.150585708004655}",
+        "B-pair {'status': 'TRAINED', 'lane': 'B', 'kind': 'pair', 'groups': {'kale': 8, 'piper': 8}, 'steps': 48, 'new_presentations': 384, 'anchor_presentations': 384, 'initial_sha': 'cabcb92339453ff200eb91d73e826fd59a675574bbc055cba90e9b653cc9b6f5', 'weights_sha': '9b4c50380f57d44c087e01c4f7c23b6ecdc711f7a7623cf4bddc0ced0923ce82', 'curve': [{'step': 12, 'ctc': 1.164704881414843, 'pair': 0.42837186034932495, 'anchor': 2.434297085911856}, {'step': 24, 'ctc': 1.0686714905414016, 'pair': 0.40510562184596977, 'anchor': 2.187365713542974}, {'step': 36, 'ctc': 0.6632707846774062, 'pair': 0.28138496871127855, 'anchor': 2.124367533687657}, {'step': 48, 'ctc': 0.6042822730669357, 'pair': 0.35889872373620973, 'anchor': 1.9550277370896039}], 'seconds': 41.31547816398961}",
+        "A-parent {'lexical': {'all': {'groups': 8, 'natural_pair': 7, 'dose_pair': 0, 'strict': 1, 'rows': 16, 'errors': 36, 'outside': 0.9998240500520588}, 'kale': {'groups': 4, 'natural_pair': 3, 'dose_pair': 0, 'strict': 1, 'rows': 8, 'errors': 20, 'outside': 0.9999759163789084}, 'piper': {'groups': 4, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 16, 'outside': 0.9993586333875552}}, 'flock': {'all': {'groups': 4, 'natural_pair': 1, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 83, 'outside': 0.999999997738364}, 'flock': {'groups': 4, 'natural_pair': 1, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 83, 'outside': 0.999999997738364}}, 'cross': {'all': {'groups': 8, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 68, 'outside': 0.9999951144292205}, 'kale': {'groups': 4, 'natural_pair': 0, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 39, 'outside': 0.9999999178498853}, 'piper': {'groups': 4, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 29, 'outside': 0.9999685462769385}}}",
+        "A-ctc {'lexical': {'all': {'groups': 8, 'natural_pair': 6, 'dose_pair': 0, 'strict': 1, 'rows': 16, 'errors': 27, 'outside': 0.9894225103200605}, 'kale': {'groups': 4, 'natural_pair': 2, 'dose_pair': 0, 'strict': 1, 'rows': 8, 'errors': 15, 'outside': 0.9939671141179265}, 'piper': {'groups': 4, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 12, 'outside': 0.9826017819676945}}, 'flock': {'all': {'groups': 4, 'natural_pair': 0, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 91, 'outside': 0.9999999990710096}, 'flock': {'groups': 4, 'natural_pair': 0, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 91, 'outside': 0.9999999990710096}}, 'cross': {'all': {'groups': 8, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 67, 'outside': 0.9999988243591353}, 'kale': {'groups': 4, 'natural_pair': 0, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 35, 'outside': 0.9999999117456397}, 'piper': {'groups': 4, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 32, 'outside': 0.9999924113381793}}}",
+        "A-pair {'lexical': {'all': {'groups': 8, 'natural_pair': 8, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 27, 'outside': 0.9902170874408092}, 'kale': {'groups': 4, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 14, 'outside': 0.995085824508726}, 'piper': {'groups': 4, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 13, 'outside': 0.9841958692043795}}, 'flock': {'all': {'groups': 4, 'natural_pair': 0, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 90, 'outside': 0.9999999971946305}, 'flock': {'groups': 4, 'natural_pair': 0, 'dose_pair': 1, 'strict': 0, 'rows': 16, 'errors': 90, 'outside': 0.9999999971946305}}, 'cross': {'all': {'groups': 8, 'natural_pair': 0, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 68, 'outside': 0.9999989653185103}, 'kale': {'groups': 4, 'natural_pair': 0, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 35, 'outside': 0.9999999212049213}, 'piper': {'groups': 4, 'natural_pair': 0, 'dose_pair': 0, 'strict': 0, 'rows': 8, 'errors': 33, 'outside': 0.9999941073961975}}}",
+        "B-parent {'lexical': {'all': {'groups': 16, 'natural_pair': 14, 'dose_pair': 0, 'strict': 0, 'rows': 32, 'errors': 84, 'outside': 0.9996038228119914}, 'kale': {'groups': 8, 'natural_pair': 8, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 34, 'outside': 0.9996268276934983}, 'piper': {'groups': 8, 'natural_pair': 6, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 50, 'outside': 0.9995873209008653}}, 'flock': {'all': {'groups': 8, 'natural_pair': 3, 'dose_pair': 2, 'strict': 0, 'rows': 32, 'errors': 175, 'outside': 0.9999999999950802}, 'flock': {'groups': 8, 'natural_pair': 3, 'dose_pair': 2, 'strict': 0, 'rows': 32, 'errors': 175, 'outside': 0.9999999999950802}}, 'cross': {'all': {'groups': 16, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 32, 'errors': 150, 'outside': 0.9999999997639023}, 'kale': {'groups': 8, 'natural_pair': 2, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 74, 'outside': 0.999999999792622}, 'piper': {'groups': 8, 'natural_pair': 2, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 76, 'outside': 0.9999999997639023}}}",
+        "B-ctc {'lexical': {'all': {'groups': 16, 'natural_pair': 16, 'dose_pair': 0, 'strict': 0, 'rows': 32, 'errors': 67, 'outside': 0.9996402511230131}, 'kale': {'groups': 8, 'natural_pair': 8, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 39, 'outside': 0.9995667987373462}, 'piper': {'groups': 8, 'natural_pair': 8, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 28, 'outside': 0.9996604911593755}}, 'flock': {'all': {'groups': 8, 'natural_pair': 2, 'dose_pair': 1, 'strict': 0, 'rows': 32, 'errors': 170, 'outside': 0.9999999999662219}, 'flock': {'groups': 8, 'natural_pair': 2, 'dose_pair': 1, 'strict': 0, 'rows': 32, 'errors': 170, 'outside': 0.9999999999662219}}, 'cross': {'all': {'groups': 16, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 32, 'errors': 144, 'outside': 0.999999998963683}, 'kale': {'groups': 8, 'natural_pair': 3, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 82, 'outside': 0.999999999687109}, 'piper': {'groups': 8, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 62, 'outside': 0.9999999915066009}}}",
+        "B-pair {'lexical': {'all': {'groups': 16, 'natural_pair': 16, 'dose_pair': 0, 'strict': 0, 'rows': 32, 'errors': 66, 'outside': 0.9995478422374449}, 'kale': {'groups': 8, 'natural_pair': 8, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 38, 'outside': 0.9995255004620927}, 'piper': {'groups': 8, 'natural_pair': 8, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 28, 'outside': 0.9995677289640937}}, 'flock': {'all': {'groups': 8, 'natural_pair': 2, 'dose_pair': 1, 'strict': 0, 'rows': 32, 'errors': 171, 'outside': 0.9999999999779021}, 'flock': {'groups': 8, 'natural_pair': 2, 'dose_pair': 1, 'strict': 0, 'rows': 32, 'errors': 171, 'outside': 0.9999999999779021}}, 'cross': {'all': {'groups': 16, 'natural_pair': 4, 'dose_pair': 0, 'strict': 0, 'rows': 32, 'errors': 145, 'outside': 0.9999999988512908}, 'kale': {'groups': 8, 'natural_pair': 3, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 84, 'outside': 0.9999999997590288}, 'piper': {'groups': 8, 'natural_pair': 1, 'dose_pair': 0, 'strict': 0, 'rows': 16, 'errors': 61, 'outside': 0.9999999938596369}}}",
+        "固定报告/复现材料SHA 8037127daa6ef5489c9d7d872940066b34f6052ce3a94ebf3f313ca09b0f8b04, d9f5e830fad6c155dae098ba4ddff562f298bf98a2c0c144c4500e03f71bba95, 47b82f57da979c905ca32ae52f4fb863ad6f5633e395d164f8d935fe57f82f5a, a28e2da987f63740b3763472cc87f2616c38e7569a2803cf3dc6cdd303a0be57, be8a3b323d59067502ac602c91d5c443b5f70f094c97dac5283b959dccc65073, f13a934c423e30d21a8a5ef347484d56754ed58b231bd65eef1113e2abefbcf7, dff458e826a3edd7b96b56da0c808f1fac14dc655b3976a592645cfe4fd0905e, 75020c48bf21e33e7b0f5f23b0465d0191d2dff005a3febe0deb85a55e0ff11f"
+      ],
+      "next_step": "新普通词held与已曝光人为插入额外对照分开，固定事件阈值验证。"
+    },
+    {
+      "id": "V819-V820",
+      "versions": [
+        819,
+        820
+      ],
+      "title": "固定事件真实回归与可用候选C11运行",
+      "scope": "HOST_ENGINEERING",
+      "decision": "REJECTED",
+      "observations": [
+        "旧目标意图仅暴露诊断，与固定generic query及零阈值比较，不改变训练门槛和产品状态。A pair意图1/4保持、近1→0/12、其他1/48；B CTC意图4/4保持、近7→5/12、其他10→9/48。两个方向均出现有限拒绝收益，保留研究候选；未有独立完整准入，不晋升。",
+        "{'A-parent': {'target_n': 4, 'target_hit': 1, 'other_n': 48, 'other_hit': 1, 'near_n': 12, 'near_hit': 1}, 'A-ctc': {'target_n': 4, 'target_hit': 0, 'other_n': 48, 'other_hit': 1, 'near_n': 12, 'near_hit': 0}, 'A-pair': {'target_n': 4, 'target_hit': 1, 'other_n': 48, 'other_hit': 1, 'near_n': 12, 'near_hit': 0}, 'B-parent': {'other_n': 48, 'other_hit': 10, 'target_n': 4, 'target_hit': 4, 'near_n': 12, 'near_hit': 7}, 'B-ctc': {'other_n': 48, 'other_hit': 9, 'target_n': 4, 'target_hit': 4, 'near_n': 12, 'near_hit': 5}, 'B-pair': {'other_n': 48, 'other_hit': 9, 'target_n': 4, 'target_hit': 4, 'near_n': 12, 'near_hit': 6}}",
+        "{'A': {'scope': 'Independent ordinary lexical insertion-pair-adapted lane encoder plus unchanged generic query head complete C11 PCM on 32 direct Piper target-intent originals. One actual weight per lane privately exported. Diagnostic only. Host only, no SSC305.', 'streams': 32, 'ticks': 1051, 'checks': 11148, 'max_score_diff': 1.934616360443897e-06, 'max_local_diff': 1.6541331545827376e-05, 'decision_changes': 0, 'event_changes': {'rise': 0, 'end': 0, 'two': 0, 'end-two': 0, 'peak-delay': 0, 'stride2': 0}, 'ctc_max_abs': 1.262083925368529e-05, 'ctc_argmax_changes': 0, 'audio_seconds': 43.043625, 'cpu_seconds': 0.268295, 'max_stream_bytes': 19960}, 'B': {'scope': 'Independent ordinary lexical insertion-pair-adapted lane encoder plus unchanged generic query head complete C11 PCM on 32 direct Piper target-intent originals. One actual weight per lane privately exported. Diagnostic only. Host only, no SSC305.', 'streams': 32, 'ticks': 1107, 'checks': 11793, 'max_score_diff': 1.8820332687852215e-06, 'max_local_diff': 1.1476526876413873e-05, 'decision_changes': 0, 'event_changes': {'rise': 0, 'end': 0, 'two': 0, 'end-two': 0, 'peak-delay': 0, 'stride2': 0}, 'ctc_max_abs': 2.0499474388202543e-05, 'ctc_argmax_changes': 0, 'audio_seconds': 45.423625, 'cpu_seconds': 0.29501, 'max_stream_bytes': 20436}}",
+        "固定报告/复现材料SHA 5e1ae249e18f209f45635155f5089421b00cb67cad31b8b99171e8f77ec173d5, fcfb092db51cc2373a5b081048ea1e54598b5f15863ac33cb9ce20839a2efd3c, e831eb0f99e5061ddf77fc7f812226ca492f513a6d257f1fa3264f3a70ee1b32, 88abee8750856e11bfba7b0f22a65aa2043e899e9d97c9acbbfa294fbcda6556, 052e04d208dcbac1bc06941661f414990a0352b018372b11c2becd9843aca237, 7bc666557eda2a0280130dcec02b81b47c0a1a65626bcef5576a6dc30f11d03a, 49c78f8592726536285561d70728008e013ddcb49223a63df14edc4957e67352"
+      ],
+      "next_step": "未建立双模型完整声音证据，候选不晋升。"
+    },
+    {
+      "id": "V821",
+      "versions": [
+        821
+      ],
+      "title": "局部插入因果证据与合法词最小对阶段裁决",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "288新原始源渲染、96实际等时钟PCM局部反事实、768真实双观察器前向；4实际普通代理训练臂，原剂量匹配四臂未运行。物理局部谱差可控但开放完整路径仍弱；合法词最小对更强，A pair/B CTC历史目标诊断有有限拒绝改善，尚未独立确认，保留为研究候选而非目标准入。",
+        "全部保留真实失败和成功代码与索引；目标合成训练权限不变，无人类录音训练，正式双唤醒及SSC305仍未验收。",
+        "固定报告/复现材料SHA e14e19f95fbf0dcac69876bea0b9bb687bdd20716c7cf3cd2844b76abe6e0d15, 7b67fd59696794b04fda2a4d73fb98afcb5e5de6f612e336b530accb2f9093ea"
+      ],
+      "next_step": "下一阶段独立考察词边界与合法起始插音的实际声学定位，不能靠闭集相对或重复人为插音训练宣称落地。"
     }
   ]
 }
