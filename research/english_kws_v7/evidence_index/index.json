@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    971
+    977
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11488,6 +11488,87 @@
         "固定报告及复现材料SHA e1f4d0961a7f791f7e384151463ccc369eccf47d5c2bfc74d529834ddad5936b, 05b153b514593901ceb803527541d543fa78f2130f7901a0da4e8cdae13065b4, 643c143f3d0a3a231b99259625f8f96cb36fc9da793a152cee28bc930fe6e48a, aa0e564cd0bd28cb7b1c81962bab13f256caceb3b236edc2678383420126ddee, 99cf86edfaea75e7c27e24743e6fc8a0cf1aff32b8af7f125336bdf99d8efc48, 55142c7bb838490363c7fb2ee7477c652049fbd1126ec939927b7d971aef2f3a, 8cca3f295dc01a5a6b4f2a774ea8be4f2d19e93c8f0f2af4f752e1811e1fc152, 423903624799fa38f575217cf1883816f63114f8eae2f93265d1f259e75a26ff, 9fa0613f3abf114610dcbe47b178ca6aa34836b8708878c0419bc6e56422f0d6, f7bbac07edfddb224e92ab0a225b9d10903694631b0fa5803d36fa456bad5f6d, d10bbbe2b772f541c8183f31967c29a6f706263b3a538436a812fcdfca689caa, cedecfd3800fbae0374f185fd657da513363126d32efb5a4c22a6fb74e82e0b8, 9a9bbb294308f42a92b178cb39b11de27953a73ef245b79625ccae41b1a44a92, ee2595351a7f4eb447965182c245681a423cd666f0c285c97c7beb84b300e600"
       ],
       "next_step": "源质量和绝对拒绝需共同突破。下一轮先形成相同物理条件的独立新源强元音对与有效负例，评估广频域归一/局部谱证据后再作全词级约束；不要再把局部排序当唤醒事件。"
+    },
+    {
+      "id": "V972-V974",
+      "versions": [
+        972,
+        973,
+        974
+      ],
+      "title": "同预算错误连续段挖掘与实际重臂反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "父 da6262b003f64afef339ab8bf17526dd294ea053。固定旧V970均匀模型、40普通开发负语音及实际原始时钟，先选每个真实正判连续段最高margin，再用正判状态、最大距离、margin补足每个15窗口。实测117开发错误连续段，旧硬挖掘已覆盖117/117，新117/117；真实正判窗口266→268。该假设不能解释为旧完全遗漏错误段。实际新岭回归拟合1组，新tanh16 256步3072窗呈现，旧开发种子与随机索引摘要一致；固定12连续流834.44775秒，4模型×12=48实际评价，旧两模型逐事件及统计精确复现，不调整评价门限。",
+        "{'cluster_ridge|piper': {'hit': 49, 'wrong_role': 10, 'negative_triggered': 97, 'other_events': 118, 'negative_excursions': 491, 'multievent_negatives': 21, 'positive_windows': 991}}",
+        "{'cluster_ridge|kokoro': {'hit': 53, 'wrong_role': 14, 'negative_triggered': 92, 'other_events': 106, 'negative_excursions': 463, 'multievent_negatives': 14, 'positive_windows': 1066}}",
+        "{'cluster_ridge|flock': {'hit': 17, 'wrong_role': 12, 'negative_triggered': 129, 'other_events': 268, 'negative_excursions': 494, 'multievent_negatives': 101, 'positive_windows': 2675}}",
+        "{'cluster_tanh16|piper': {'hit': 53, 'wrong_role': 10, 'negative_triggered': 60, 'other_events': 63, 'negative_excursions': 193, 'multievent_negatives': 3, 'positive_windows': 458}}",
+        "{'cluster_tanh16|kokoro': {'hit': 56, 'wrong_role': 12, 'negative_triggered': 60, 'other_events': 60, 'negative_excursions': 175, 'multievent_negatives': 0, 'positive_windows': 567}}",
+        "{'cluster_tanh16|flock': {'hit': 19, 'wrong_role': 10, 'negative_triggered': 113, 'other_events': 248, 'negative_excursions': 332, 'multievent_negatives': 100, 'positive_windows': 2099}}",
+        "{'mixed_hard|piper': {'hit': 45, 'wrong_role': 13, 'negative_triggered': 78, 'other_events': 90, 'negative_excursions': 337, 'multievent_negatives': 11, 'positive_windows': 717}}",
+        "{'mixed_hard|kokoro': {'hit': 44, 'wrong_role': 8, 'negative_triggered': 74, 'other_events': 81, 'negative_excursions': 296, 'multievent_negatives': 7, 'positive_windows': 718}}",
+        "{'mixed_hard|flock': {'hit': 11, 'wrong_role': 12, 'negative_triggered': 113, 'other_events': 243, 'negative_excursions': 432, 'multievent_negatives': 99, 'positive_windows': 2492}}",
+        "{'tanh16|piper': {'hit': 50, 'wrong_role': 10, 'negative_triggered': 82, 'other_events': 94, 'negative_excursions': 136, 'multievent_negatives': 12, 'positive_windows': 458}}",
+        "{'tanh16|kokoro': {'hit': 59, 'wrong_role': 10, 'negative_triggered': 96, 'other_events': 97, 'negative_excursions': 224, 'multievent_negatives': 1, 'positive_windows': 725}}",
+        "{'tanh16|flock': {'hit': 21, 'wrong_role': 15, 'negative_triggered': 112, 'other_events': 262, 'negative_excursions': 334, 'multievent_negatives': 107, 'positive_windows': 2242}}",
+        "新分簇tanh16 Piper正确50→53/64、负触发82→60/192、事件94→63；Kokoro59→56、负96→60、事件97→60；独立Flock21→19、负112→113/224、事件262→248。独立源未取得联合改善，重复出现数量不可代替完整拒绝。",
+        "固定报告及复现材料SHA 84d8fab43dbe27e3bc6f40ea24032ce8403de0b1d7b5e7b22357564ee1c59369, 08312b8697ea88f00addae83a7bda80c5039b5af2e07bf9e2e7c5fa3572bfb1b, a66dd8a155950ac0c3c6a6cdba720c88ddb283d27b150861c95579a740d98f75, 36b228727d53fa58b75233e772ad2cb278988fd738dc35c847a7aaf82b61e643, 9f79721e5beedcae050712e6ec345b7c9e7ddb476c0dd5e17f73f5f483a506e3, 3dbe0598f070b46cb51279597ac1d23bb84a2879641e76153b09c24c7037cfe5, 5b8fde5db6acd61fc1f650de095fd7b61599fafda0255f672d3f48d00ce328a1"
+      ],
+      "next_step": "保留真实错误段分簇函数供开发使用；不能因两源改善晋升。验证完整词确认对同一局部事件的作用。"
+    },
+    {
+      "id": "V975-V976",
+      "versions": [
+        975,
+        976
+      ],
+      "title": "全词确认决策同PCM反证与C11终止回调合约",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "同既有普通词族、三独立渲染根、两声线、两布局，12冻结连续流96.13025秒。24完整词出现、96干预出现（去始边/去尾边/乱序/独立近尾各24），全词固定V950 A纠正严格辅助模型。旧和新局部岭模型实际事件与全词事件逐时钟同PCM比较，因果只允许400ms内同角色后续完整词事件，旧先行候选清除，同一确认不可重复绑定。旧局部完整9/24、新18/24；其他四类旧57事件、新68事件；旧全词模型0/24完整且0错误事件，联合亦0/24。无召回条件下的零误触不得称为改善。",
+        "{'word_only': {'missing_tail': {'appearances': 24}, 'complete': {'appearances': 24}, 'near_tail': {'appearances': 24}, 'missing_onset': {'appearances': 24}, 'wrong_order': {'appearances': 24}}}",
+        "{'old_local': {'missing_tail': {'appearances': 24, 'events': 7, 'false_events': 7, 'triggered': 7}, 'complete': {'appearances': 24, 'events': 15, 'wrong_role': 6, 'hit': 9}, 'near_tail': {'appearances': 24, 'events': 15, 'false_events': 15, 'triggered': 15}, 'missing_onset': {'appearances': 24, 'events': 14, 'false_events': 14, 'triggered': 14}, 'wrong_order': {'appearances': 24, 'events': 21, 'false_events': 21, 'triggered': 16}, 'gap': {'events': 3}}}",
+        "{'old_combined': {'missing_tail': {'appearances': 24}, 'complete': {'appearances': 24}, 'near_tail': {'appearances': 24}, 'missing_onset': {'appearances': 24}, 'wrong_order': {'appearances': 24}}}",
+        "{'cluster_local': {'missing_tail': {'appearances': 24, 'events': 10, 'false_events': 10, 'triggered': 10}, 'complete': {'appearances': 24, 'events': 24, 'hit': 18, 'wrong_role': 6}, 'near_tail': {'appearances': 24, 'events': 16, 'false_events': 16, 'triggered': 16}, 'missing_onset': {'appearances': 24, 'events': 17, 'false_events': 17, 'triggered': 16}, 'wrong_order': {'appearances': 24, 'events': 25, 'false_events': 25, 'triggered': 17}, 'gap': {'events': 2}}}",
+        "{'cluster_combined': {'missing_tail': {'appearances': 24}, 'complete': {'appearances': 24}, 'near_tail': {'appearances': 24}, 'missing_onset': {'appearances': 24}, 'wrong_order': {'appearances': 24}}}",
+        "C11回调非零时明确终止直到reset，samples累计已消费；1600样本push中1040处失败，560未消费，第二次push拒绝；明确测试。最终ABI状态仍1368B（原有填充），实际48流350124窗口复验，全部门控、角色、事件零变化，max score误差1.961e-6。",
+        "{'frames': 350124, 'max_abs': 1.9608754451283517e-06, 'gate_changes': 0, 'role_changes': 0, 'event_changes': 0, 'state_bytes': 1368}",
+        "固定报告及复现材料SHA 24f069ca8851106ddecbd4d33c2f66cf1204301bf40fa8269e9c7d64e1171f23, d3acdee81f4a7a5bbce54bd488485838e6430a2d0e45ad657696e7d9e7a7f57f, 99dc46b220dc61cde3c2eaacf40ed8badaa049c34d84943a4c58810d23b9b593, 80bc1fec0865c693a5bbbe54e25651680f256c6db0e44a2ce713139245791f59, abf478dea5045ee722e1d11f150b3bdad7d3e7ee7a92b9ffe6bcad36487254c5, 4b221e962aa9dd720636a71137a93b6decf469005b42f9037e8222380a6f559d, d5428247b8a70f23711efbbc03913cc8bcfd1351b9244f9edb182fc674a38ac1, 7f5f8afe912c62cf78118be6d6d458d770373d63b5d500f4e822e6bf1026527d, b2036c9ceb8fed46c9cafd84b3d0b85d51ef7d0efa71218ee28c49486c40fb9d, 511bbbc12016f00b0360e7610a42e2b177b23a26645f5b127880128d03a203fc, 0f4c64510023bb02cacf235c8993f15ebb51671f9394b677a9d9d394941f8a2b, 4a7d4e3870191966749163c87cf21152c1bdfca9ca49bdbc4f7108347b899eea"
+      ],
+      "next_step": "用三观察器同60唯一编辑PCM的离线上界区分模型失效与声学可见性，不能将全词过滤无事件作为落地。"
+    },
+    {
+      "id": "V977",
+      "versions": [
+        977
+      ],
+      "title": "同PCM离线三观察器全词边界上界",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "60唯一原始和合成编辑PCM，每个三观察器180真实推理，离线单片段有边界的上界不是端侧。显式完整、删始、删尾、乱序、近尾及两角色10候选固定；完整路径胜其他Whistle10/12、HuBERT6/12、Allophant10/12；删尾与近尾三者均0/12，乱序2/0/0；去始仍10/7/5完整获胜，不能视为纯幻觉（合成去边界为波形候选时刻，并非标注音素边界）。12去始波形实际移除活动帧1–8、首活动后30–100ms，未证明起始辅音完整去除。",
+        "{'whistle|complete': {'rows': 12, 'strict_full': 4, 'exact_intended': 4, 'full_positive': 10, 'full_correct': 9, 'winner_conditions': {'complete': 10, 'missing_onset': 2}}}",
+        "{'whistle|missing_onset': {'rows': 12, 'strict_full': 2, 'exact_intended': 2, 'full_positive': 10, 'full_correct': 9, 'winner_conditions': {'missing_onset': 2, 'complete': 10}}}",
+        "{'whistle|missing_tail': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_onset': 2, 'missing_tail': 10}}}",
+        "{'whistle|wrong_order': {'rows': 12, 'strict_full': 1, 'exact_intended': 1, 'full_positive': 2, 'full_correct': 1, 'winner_conditions': {'wrong_order': 2, 'missing_onset': 6, 'complete': 2, 'missing_tail': 2}}}",
+        "{'whistle|near_tail': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_onset': 2, 'near_tail': 9, 'missing_tail': 1}}}",
+        "{'hubert|complete': {'rows': 12, 'strict_full': 3, 'exact_intended': 3, 'full_positive': 6, 'full_correct': 6, 'winner_conditions': {'missing_onset': 6, 'complete': 6}}}",
+        "{'hubert|missing_onset': {'rows': 12, 'strict_full': 4, 'exact_intended': 4, 'full_positive': 7, 'full_correct': 7, 'winner_conditions': {'missing_onset': 4, 'complete': 7, 'missing_tail': 1}}}",
+        "{'hubert|missing_tail': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_tail': 11, 'missing_onset': 1}}}",
+        "{'hubert|wrong_order': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_onset': 11, 'missing_tail': 1}}}",
+        "{'hubert|near_tail': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_tail': 1, 'missing_onset': 1, 'near_tail': 10}}}",
+        "{'third|complete': {'rows': 12, 'strict_full': 1, 'exact_intended': 1, 'full_positive': 10, 'full_correct': 5, 'winner_conditions': {'complete': 10, 'missing_onset': 2}}}",
+        "{'third|missing_onset': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 5, 'full_correct': 1, 'winner_conditions': {'missing_onset': 7, 'complete': 5}}}",
+        "{'third|missing_tail': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_onset': 2, 'missing_tail': 10}}}",
+        "{'third|wrong_order': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_onset': 8, 'wrong_order': 3, 'missing_tail': 1}}}",
+        "{'third|near_tail': {'rows': 12, 'strict_full': 0, 'exact_intended': 0, 'full_positive': 0, 'full_correct': 0, 'winner_conditions': {'missing_onset': 1, 'missing_tail': 1, 'near_tail': 10}}}",
+        "262锁定自动测试normal/-O/-OO。无目标训练/近音标签拟合/产品晋升，保留所有失败证据。",
+        "固定报告及复现材料SHA 2f362bba871897042447b453c658238ab02d0a95e709c8df92c89e11360711d2, 5cf43d17ac4111d67c5573a9122db226b3dca715e1e18a132f17e648da863e6a, 68744d00ab96442731ff33ed7d4ea8a2130d1879d6cb0afe43dad0f1a906f4bb, e31dc5a7f3d4698b90e5cab651604c3b249ac1de0e91c5803528cc6fd0a11143, cc19bff43c62fe7b0fc866b6f13a7e8531fb0903053f9efbdd1100004ddc1455, 35592ef3287adb5c7f14145f62b0d7cfb003b35dda82184e23a63663eaf0e244, 057292869b11d712e7d2bd1ac053ca18f50a3c90d282f665eee4642962895e40, fb5cdc18d864e0fcea5fc31f83b4d00d984a8634694f4d8b2344fffb921e489f, c1be32d046ca486a4b2edff1289ed497630167a982b80f34800cf657c2755cb9"
+      ],
+      "next_step": "优先对真实可控初始辅音与完整边界的变化进行独立证据验证，再构建显式完整词确认；停止以零词事件的门和相对分数冒充绝对声学能力。"
     }
   ]
 }

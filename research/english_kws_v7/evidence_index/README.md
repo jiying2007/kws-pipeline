@@ -822,3 +822,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V965–V971：因果局部元音检测、真实误触负例及C11验证
 `causal_local_vowel.py` 和 C11 对应实现共享已有PCM log-Mel帧计算，五帧65ms因果窗及持久性/重臂解码。严格流式同PCM数值与事件对照明确局部三类OTHER能降低误触但尚无端侧晋升能力。混合源训练及真实最高错误窗负例、线性和16隐藏节点模型实际执行；独立Flock根全尝试中源资格不足，不能裁剪分母。保留所有失败指标、权重摘要、C11资源及主机基准，未进行目标唤醒训练或实机/自然FAR声明。[Discriminative KWS](https://research.google/pubs/discriminative-keyword-spotting/) 和[流式KWS综述](https://vbn.aau.dk/ws/files/482619784/Deep_Spoken_Keyword_Spotting_An_Overview.pdf) 提示置信判断须在全部时间序列进行。
+
+### V972–V977：误触连续段、完整词确认与边界反证
+`excursion_mining.py` 复用固定开发负样本的原始时钟分段并保持等预算；实测旧硬挖掘已覆盖所有开发错误连续段，新训练在已知源改善但独立根未联合改善。`ordered_local_confirmation.py` 以同一PCM的局部提议与后继同角色完整词事件作因果确认；旧完整词模型没有事件，零错误不构成优化。明确 C11 回调失败后的已消费计数及终止状态，强制reset，并复验完整PCM。离线三观察器边界反证提示删尾/近尾与删始不同，不能把启发式波形切片当成音素边界真值。保留失败候选和评价完整分母。

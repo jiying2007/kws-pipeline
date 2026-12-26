@@ -29,10 +29,10 @@ static int frame(kws_local_vowel_state *s,const kws_pcm40_tables *t,const kws_lo
 }
 int kws_local_vowel_push(kws_local_vowel_state *s,const kws_pcm40_tables *t,const kws_local_vowel_model *m,const int16_t *pcm,size_t n,kws_local_vowel_emit emit,void *ctx)
 {
-    if(!s||!t||!m||(!pcm&&n)||!emit||(m->dim!=20&&m->dim!=100)||s->used>=400||s->slot>=5||s->frames_seen>5||n>UINT64_MAX-s->samples)return -1;
+    if(!s||!t||!m||(!pcm&&n)||!emit||(m->dim!=20&&m->dim!=100)||s->failed||s->used>=400||s->slot>=5||s->frames_seen>5||n>UINT64_MAX-s->samples)return -1;
     if(m->adapt!=0&&m->adapt!=1)return -1;
     for(size_t j=0;j<m->dim;j++)if(!isfinite(m->scale[j])||m->scale[j]<=0||!isfinite(m->mean[j]))return -1;
     for(size_t j=0;j<=m->dim;j++)for(int c=0;c<3;c++)if(!isfinite(m->w[j][c]))return -1;
-    for(size_t i=0;i<n;i++){s->pcm[s->used++]=pcm[i];s->samples++;if(s->used==400){int e=frame(s,t,m,emit,ctx);memmove(s->pcm,s->pcm+160,240*sizeof(int16_t));s->used=240;if(e)return -1;}}
+    for(size_t i=0;i<n;i++){s->pcm[s->used++]=pcm[i];s->samples++;if(s->used==400){int e=frame(s,t,m,emit,ctx);memmove(s->pcm,s->pcm+160,240*sizeof(int16_t));s->used=240;if(e){s->failed=1;return -1;}}}
     return 0;
 }

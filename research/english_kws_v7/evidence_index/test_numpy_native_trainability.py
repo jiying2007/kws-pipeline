@@ -538,4 +538,8 @@ from test_causal_local_vowel import CausalLocalVowelTest
 
 from test_causal_local_vowel_c11 import TestCausalLocalVowelC11
 
+from test_excursion_mining import ExcursionMiningTest
+
+from test_ordered_local_confirmation import OrderedLocalConfirmationTest
+
 if __name__=='__main__':unittest.main()
