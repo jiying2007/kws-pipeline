@@ -699,3 +699,11 @@ C11实际工程阶段：`monotone_query_stream.c/.h` 显式有界窗口、无内
 两个阶段的独立权重真实完整C11 PCM各64流共128流前向（64独立原件重复两候选版本），45882可达窗口、6事件/零阈值/CTC argmax均零差；12实际代理编码器私有float32LE导出，173 CI入口数值与C11契约 normal/-O/-OO通过。464新原始合成、928真实observer前向、实际10+2独立普通代理模型1056更新16896呈现，四个strict成对臂不可运行。严格门槛不动、无目标或真人训练、真实产品及SSC305未验收。继续依靠跨源可验证的完整发音和错误拒绝，而不是只看局部相对性能或改阈值。
 
 参考：[LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)、[PhonMatchNet](https://arxiv.org/abs/2308.16511)、[Spell4TTS](https://www.isca-archive.org/ssw_2023/fong23_ssw.pdf)、[Adversarial TTS overfit](https://www.isca-archive.org/syndata4genai_2024/park24b_syndata4genai.html)。独立对照研究，非论文复现。
+
+### V780–V793：显式编辑干预、开放质量与拒绝
+
+192 新真实普通合成原件、384 两观察器实际推理；原完整、删除、替换、插入四角色，独立词族及声线。固定 held 双相对 68/96，删除 24/24、替换22/24、插入4/24；双严格1/96；完整四角色合格1/24。显式四角色外质量中位仍高达99.56%/99.996%，旧64目标意图全组0/16且两观察器规范路径质量均0/64超过所有单编辑质量。闭集相对选择不能当开放发音准入。源时长删除下降20/24、插入增长18/24，Piper仅6/12插入增长，Kale12/12；不是独立真实音素边界。 `edit_role_evidence.py` 精确并集/均匀路径均值/外部质量，解析共同分母多类梯度；176自动测试三种解释模式通过。
+
+A两臂四角色实际训练48步各；held相对23→21/22，严格0；B双源插入零合格，原四角色两臂明确NOT_RUN。另做独立B三角色删替探索，48步各，64普通相对42→45，strict仍0。共192真实更新2880次普通及anchor呈现，旧目标未参与训练。固定query头和阈值下A正1/4不变、近1→2/12；B正4/4不变、近7→8/9、其他10→12/48。两独立实际新权重C11完整PCM 64流、22941窗口，事件/CTC argmax无差（host，非SSC305）。全部候选拒绝；不改变任何正式准入或产品门禁。
+
+参考：[CTC phoneme-level pronunciation assessment](https://www.isca-archive.org/interspeech_2024/cao24b_interspeech.html)、[LCS-CTC](https://arxiv.org/abs/2508.03937)。独立有界实验，非论文复现。下一代应以可验证完整编辑、尤其插入的源声学机制代替反复代理模型训练。

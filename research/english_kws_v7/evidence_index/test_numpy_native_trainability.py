@@ -481,4 +481,6 @@ from test_aligned_event_evidence import TestAlignedEventEvidence
 from test_paired_ctc_contrast import TestPairedCTCContrast
 from test_full_ctc_state import TestFullCTCState
 
+from test_edit_role_evidence import TestEditRoleEvidence
+
 if __name__=='__main__':unittest.main()

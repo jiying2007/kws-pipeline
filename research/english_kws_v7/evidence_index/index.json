@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    779
+    793
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -9975,6 +9975,136 @@
         "固定报告或复现材料SHA 4f09ed1f49740c56e6649dba43025cb878072ffe1aba37f8058f82330d01ca52, 7c0e528dd0fe289a2dde1640122561a4cf0ffbe09ce14ba688fb93db83eaff81"
       ],
       "next_step": "下一代分离源生成、完整词序列和observer词典桥的失配：更多独立可物理校验的完整普通词与词边界监督，核查目标相对局部/完整路径而非继续堆泛化代理训练。"
+    },
+    {
+      "id": "V780-V783",
+      "versions": [
+        780,
+        781,
+        782,
+        783
+      ],
+      "title": "完整普通词音素编辑因果干预与双观察器",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "当前公开main独立移动为6b4759d25822af7cd09224b3e86c465b71a3a178，变更为两份计划/夜间回归记录，未改研究代码。候选固定ae7216db2cd5b99f45823c18e54ac3b5d2751ddf；前序PR仍按实际CI。",
+        "192新真实合成原始普通carrier句，12独立词族、开发/held各6族，每族原完整、删除、替换、插入四角色、两声源、各两声线。held词族及Piper声音未见；不包含目标/近音训练。使用显式音素输入，同声源声线seed固定；生成指令不等音素真值。384真实双观察器前向，全部同PCM校验；最初观察提前启动缺上游文件，不产生推理结果，留痕并待前置完成后真实执行。",
+        "固定报告/复现材料SHA 99fa934a2c7fb2873007f2bc8de8e05604454466803572504c639f7da8bc7be7, c6d3af311ca5146fddaf96651bddb3d59ede2642a8d0a94795926a122a65e9ba, 4ad7ee3cf3dcafa5c9a73245236e2376f8d94b73f0f21474971776797b6de644, 88894afc095f217fd34f403d4b250db494f2024b402569cea7b595299ba44bf6, 734eb688291be147d40b6f76e6b603ddcf937ba15d980cf5f15cac1e48c20981, 14e1cbdcf1a4a0576b9a89ecb8f5c7dc519f29245069aa62e1ea9f958c45f845, 2b8689c17461cc136f3514818c5006d0579dff36390317e456b820f658234717, c57486ff9f747363355d00d9c13ea7ae1f67c219a8f6f1bc9cc96457a9a81653, 8c1c4a853054428099a1e1ee53bbb3de9aaef64947c86b7b67311cea96e645b7, 6e318f534fdf8237f96bd9f24caf0c58cfa2cafcc82f7379d5519c3b67409d40, cb110d1c8428a15ee3beceb64f5f8645998242bc7f5e51d503a4cd99b6cd8376, 920abd94e4303f6fec0a4aa097593db5ad4060d3eef7593953755a27a82f9f43"
+      ],
+      "next_step": "精确分离显式角色相对选择与完整开放概率。"
+    },
+    {
+      "id": "V784",
+      "versions": [
+        784
+      ],
+      "title": "精确角色概率与单编辑开放质量诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "新增可复用 disjoint role CTC精确概率、均匀路径角色分数、显式外部质量、共同分母多角色解析梯度。现有严格门槛不动。96开发双相对70/96、24全组2、双严格0；96 held双相对68/96、全组1、双严格1。删/替/插held双相对24/24、22/24、4/24，插入成为显著独立瓶颈。HuBERT/Whistle held显式四角色外质量中位99.5609%/99.9963%。旧64目标意图同PCM仅双相对38/64，完整双严格1/64，全组0/16，四角色外质量中位97.5880%/99.9913%；两者均0/64规范质量超过所有单编辑质量。封闭相对正确不可当完整发音证据。",
+        "held|all {'groups': 24, 'rows': 96, 'dual_group': 1, 'dual_strict_group': 0, 'dual_relative': 68, 'dual_strict': 1, 'role_dual': [18, 24, 22, 4], 'models': {'hubert': {'role_correct': 70, 'union_correct': 70, 'strict': 2, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9956085491547946, 'role_correct_by_role': [18, 24, 23, 5]}, 'whistle': {'role_correct': 78, 'union_correct': 78, 'strict': 5, 'abs_majority': 2, 'exact_bigger_than_all_edits': 3, 'median_outside': 0.9999630842954801, 'role_correct_by_role': [24, 24, 23, 7]}}}",
+        "held|kale {'groups': 12, 'rows': 48, 'dual_group': 1, 'dual_strict_group': 0, 'dual_relative': 34, 'dual_strict': 1, 'role_dual': [9, 12, 11, 2], 'models': {'hubert': {'role_correct': 35, 'union_correct': 35, 'strict': 1, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9942982808125935, 'role_correct_by_role': [9, 12, 12, 2]}, 'whistle': {'role_correct': 39, 'union_correct': 39, 'strict': 5, 'abs_majority': 2, 'exact_bigger_than_all_edits': 3, 'median_outside': 0.9999726860998848, 'role_correct_by_role': [12, 12, 11, 4]}}}",
+        "held|piper {'groups': 12, 'rows': 48, 'dual_group': 0, 'dual_strict_group': 0, 'dual_relative': 34, 'dual_strict': 0, 'role_dual': [9, 12, 11, 2], 'models': {'hubert': {'role_correct': 35, 'union_correct': 35, 'strict': 1, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9976718519268502, 'role_correct_by_role': [9, 12, 11, 3]}, 'whistle': {'role_correct': 39, 'union_correct': 39, 'strict': 0, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9999479595827911, 'role_correct_by_role': [12, 12, 12, 3]}}}",
+        "train|all {'groups': 24, 'rows': 96, 'dual_group': 2, 'dual_strict_group': 0, 'dual_relative': 70, 'dual_strict': 0, 'role_dual': [21, 24, 23, 2], 'models': {'hubert': {'role_correct': 75, 'union_correct': 75, 'strict': 10, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.996873335166522, 'role_correct_by_role': [22, 24, 24, 5]}, 'whistle': {'role_correct': 73, 'union_correct': 73, 'strict': 3, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9999301084440977, 'role_correct_by_role': [22, 24, 23, 4]}}}",
+        "train|kale {'groups': 12, 'rows': 48, 'dual_group': 1, 'dual_strict_group': 0, 'dual_relative': 36, 'dual_strict': 0, 'role_dual': [11, 12, 12, 1], 'models': {'hubert': {'role_correct': 38, 'union_correct': 38, 'strict': 5, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9927839038723505, 'role_correct_by_role': [11, 12, 12, 3]}, 'whistle': {'role_correct': 38, 'union_correct': 38, 'strict': 1, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9998055028666697, 'role_correct_by_role': [12, 12, 12, 2]}}}",
+        "train|piper {'groups': 12, 'rows': 48, 'dual_group': 1, 'dual_strict_group': 0, 'dual_relative': 34, 'dual_strict': 0, 'role_dual': [10, 12, 11, 1], 'models': {'hubert': {'role_correct': 37, 'union_correct': 37, 'strict': 5, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9989546878432598, 'role_correct_by_role': [11, 12, 12, 2]}, 'whistle': {'role_correct': 35, 'union_correct': 35, 'strict': 2, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9999952618153064, 'role_correct_by_role': [10, 12, 11, 2]}}}",
+        "{'diagnostic|all': {'groups': 16, 'rows': 64, 'dual_group': 0, 'dual_strict_group': 0, 'dual_relative': 38, 'dual_strict': 1, 'role_dual': [14, 14, 3, 7], 'models': {'hubert': {'role_correct': 46, 'union_correct': 46, 'strict': 10, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9758804341543599, 'role_correct_by_role': [16, 14, 8, 8]}, 'whistle': {'role_correct': 49, 'union_correct': 49, 'strict': 5, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9999128434812795, 'role_correct_by_role': [14, 15, 8, 12]}}}, 'diagnostic|piper': {'groups': 16, 'rows': 64, 'dual_group': 0, 'dual_strict_group': 0, 'dual_relative': 38, 'dual_strict': 1, 'role_dual': [14, 14, 3, 7], 'models': {'hubert': {'role_correct': 46, 'union_correct': 46, 'strict': 10, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9758804341543599, 'role_correct_by_role': [16, 14, 8, 8]}, 'whistle': {'role_correct': 49, 'union_correct': 49, 'strict': 5, 'abs_majority': 0, 'exact_bigger_than_all_edits': 0, 'median_outside': 0.9999128434812795, 'role_correct_by_role': [14, 15, 8, 12]}}}}",
+        "固定报告/复现材料SHA b7057ad231820bcb2ba1dc304d649e27100e31bde13326812242802e316fe856, cd9c95770eee14be42cb3a07260f2900ab28f43e98ca5923925b1e6e177767e6, 467a779aa892603685067bfebaeab423b6a04afbd55df095a29b5abdb54cf78e, e4efbea64b4b4bae34ba41978559bddf6be12788b7c6dda45adb0b8350bc631c, a330ec0fe41fbdbf049509ac2033b9ac73b5a08d530815c6951b5eef99ea06b0, 78c79dfbb6f06fe5d1f6d65b476323e7c5109a2b121c13839f9abf2df19782b1"
+      ],
+      "next_step": "固定合格弱相对普通角色训练与对照；未准入、未训练目标。"
+    },
+    {
+      "id": "V785-V786",
+      "versions": [
+        785,
+        786
+      ],
+      "title": "四角色独立代理训练及冻结真实验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "A两独立臂各48更新384新+384旧呈现；插入每源仅一行反复采样，属稀疏诊断。B两四角色臂两源插入均无双相对合格行，NOT_RUN，绝不改门槛。A held原相对23/32，CTC21/32，多角色22/32；严格全0，phone errors125→137/134；旧目标意图相对21→22/23但标准角色由7/8降3/8（两carrier），所有错误53→66。",
+        "A-ctc {'status': 'TRAINED', 'lane': 'A', 'kind': 'ctc', 'coverage': {'piper-0': 3, 'piper-1': 4, 'piper-2': 4, 'piper-3': 1, 'kale-0': 3, 'kale-1': 4, 'kale-2': 4, 'kale-3': 1}, 'steps': 48, 'new_presentations': 384, 'anchor_presentations': 384, 'initial_sha': '56ac318c0a6a7f115a64b8fcddb78f7ffb9904e88b289bdcfdff2a87b0506932', 'weights_sha': '2c174f8bdc3b262711a6d8602b3355e9495ccefc11fa94b23c982f2fe3f3b63f', 'curve': [{'step': 12, 'ctc': 1.4312437528467878, 'contrast': 0.0, 'anchor': 2.108002580683518}, {'step': 24, 'ctc': 1.2164666792182965, 'contrast': 0.0, 'anchor': 2.3403533405192225}, {'step': 36, 'ctc': 0.9098518136685663, 'contrast': 0.0, 'anchor': 2.1077958751392663}, {'step': 48, 'ctc': 0.9037706552770765, 'contrast': 0.0, 'anchor': 2.050498846868903}], 'seconds': 12.869429605998448}",
+        "A-roles {'status': 'TRAINED', 'lane': 'A', 'kind': 'roles', 'coverage': {'piper-0': 3, 'piper-1': 4, 'piper-2': 4, 'piper-3': 1, 'kale-0': 3, 'kale-1': 4, 'kale-2': 4, 'kale-3': 1}, 'steps': 48, 'new_presentations': 384, 'anchor_presentations': 384, 'initial_sha': '56ac318c0a6a7f115a64b8fcddb78f7ffb9904e88b289bdcfdff2a87b0506932', 'weights_sha': 'dc15f742d92dfbb94e013f3ba31b2e12a33bc93f46caeb7a0e0fecd850e81f2f', 'curve': [{'step': 12, 'ctc': 1.4528701883269655, 'contrast': 0.9666013045646649, 'anchor': 2.103656909178587}, {'step': 24, 'ctc': 1.230852299000406, 'contrast': 1.0032314557940094, 'anchor': 2.33010045506535}, {'step': 36, 'ctc': 0.9003534111469526, 'contrast': 0.8825801324210607, 'anchor': 2.101924169841449}, {'step': 48, 'ctc': 0.9177475838884456, 'contrast': 0.9156258629277455, 'anchor': 2.0417164910675525}], 'seconds': 14.81467601499753}",
+        "B-ctc {'status': 'NOT_RUN_MISSING_DUAL_RELATIVE_SOURCE_ROLE', 'lane': 'B', 'kind': 'ctc', 'coverage': {'piper-0': 7, 'piper-1': 8, 'piper-2': 7, 'piper-3': 0, 'kale-0': 8, 'kale-1': 8, 'kale-2': 8, 'kale-3': 0}}",
+        "B-roles {'status': 'NOT_RUN_MISSING_DUAL_RELATIVE_SOURCE_ROLE', 'lane': 'B', 'kind': 'roles', 'coverage': {'piper-0': 7, 'piper-1': 8, 'piper-2': 7, 'piper-3': 0, 'kale-0': 8, 'kale-1': 8, 'kale-2': 8, 'kale-3': 0}}",
+        "A-parent {'held': {'piper': {'rows': 16, 'relative': 15, 'strict': 0, 'errors': 51, 'median_outside': 0.9999987442701579, 'role_relative': [4, 4, 4, 3]}, 'kale': {'rows': 16, 'relative': 8, 'strict': 0, 'errors': 74, 'median_outside': 0.9999995980465826, 'role_relative': [4, 4, 0, 0]}, 'all': {'rows': 32, 'relative': 23, 'strict': 0, 'errors': 125, 'median_outside': 0.9999994152151088, 'role_relative': [8, 8, 4, 3]}}, 'old': {'piper': {'rows': 32, 'relative': 21, 'strict': 0, 'errors': 53, 'median_outside': 0.9980785729071899, 'role_relative': [7, 4, 5, 5]}, 'all': {'rows': 32, 'relative': 21, 'strict': 0, 'errors': 53, 'median_outside': 0.9980785729071899, 'role_relative': [7, 4, 5, 5]}}}",
+        "A-ctc {'held': {'piper': {'rows': 16, 'relative': 12, 'strict': 0, 'errors': 58, 'median_outside': 0.9999990126310581, 'role_relative': [4, 4, 3, 1]}, 'kale': {'rows': 16, 'relative': 9, 'strict': 0, 'errors': 79, 'median_outside': 0.9999998628789276, 'role_relative': [4, 4, 1, 0]}, 'all': {'rows': 32, 'relative': 21, 'strict': 0, 'errors': 137, 'median_outside': 0.9999993844016276, 'role_relative': [8, 8, 4, 1]}}, 'old': {'piper': {'rows': 32, 'relative': 22, 'strict': 1, 'errors': 66, 'median_outside': 0.9976495165231185, 'role_relative': [3, 4, 8, 7]}, 'all': {'rows': 32, 'relative': 22, 'strict': 1, 'errors': 66, 'median_outside': 0.9976495165231185, 'role_relative': [3, 4, 8, 7]}}}",
+        "A-roles {'held': {'piper': {'rows': 16, 'relative': 13, 'strict': 0, 'errors': 57, 'median_outside': 0.9999988623226151, 'role_relative': [4, 4, 3, 2]}, 'kale': {'rows': 16, 'relative': 9, 'strict': 0, 'errors': 77, 'median_outside': 0.9999997770953584, 'role_relative': [4, 4, 1, 0]}, 'all': {'rows': 32, 'relative': 22, 'strict': 0, 'errors': 134, 'median_outside': 0.9999995102535467, 'role_relative': [8, 8, 4, 2]}}, 'old': {'piper': {'rows': 32, 'relative': 23, 'strict': 1, 'errors': 66, 'median_outside': 0.9975470074308677, 'role_relative': [3, 5, 8, 7]}, 'all': {'rows': 32, 'relative': 23, 'strict': 1, 'errors': 66, 'median_outside': 0.9975470074308677, 'role_relative': [3, 5, 8, 7]}}}",
+        "B-parent {'held': {'piper': {'rows': 32, 'relative': 20, 'strict': 0, 'errors': 137, 'median_outside': 0.9999997360820398, 'role_relative': [6, 8, 6, 0]}, 'kale': {'rows': 32, 'relative': 22, 'strict': 0, 'errors': 153, 'median_outside': 0.9999999868184495, 'role_relative': [6, 8, 8, 0]}, 'all': {'rows': 64, 'relative': 42, 'strict': 0, 'errors': 290, 'median_outside': 0.9999999341166015, 'role_relative': [12, 16, 14, 0]}}, 'old': {'piper': {'rows': 32, 'relative': 24, 'strict': 0, 'errors': 99, 'median_outside': 0.9999895931444932, 'role_relative': [6, 8, 5, 5]}, 'all': {'rows': 32, 'relative': 24, 'strict': 0, 'errors': 99, 'median_outside': 0.9999895931444932, 'role_relative': [6, 8, 5, 5]}}}",
+        "固定报告/复现材料SHA 029b8d5da49c1e53a568de40c9b2778d2fffb108454c1b45765ee42219d13039, 74b5e4e9bb303d5fee69d81499943455eeea1c241c82336fc7c65b0ffa4b69c7, 1df97952be37b58d650ba7c5c93df0f6d96882e45c6ccc696cf7378677d35e19, 48ef32597ff62d75de523031e110afa428ac0f5a40e44fcce24014b986fdd608, 30c73057afed8cb08e5bd5d43140ab7a481c358e8cd3b6ac9b2b3f7a73aab4ad, ad3a0adb5de7d7cf7ecf2cbe8ed5c9e6db792285e28f11236c466fa0e3486ecf, 2b1e6139e5021917d775b17c0c709a3eca0729d73f1f2beecec462e27e3c061d, aa85c835468373f64cf270f3bceec639b1a234d24a598917dd729124160b2e77"
+      ],
+      "next_step": "原四角色B未执行保留。A否决，B仅做独立三角色删/替探索诊断。"
+    },
+    {
+      "id": "V787-V788",
+      "versions": [
+        787,
+        788
+      ],
+      "title": "数值契约与独立物理时长对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "176个CI入口自动测试normal/-O/-OO均通过。源合成删音held时长下降20/24，插音变长18/24；Piper插入6/12而Kale12/12。物理有效活动时长方向同样不稳定。固定同源同声线seed的原始全部不同PCM哈希；真实token干预不是可独立保证的完整自然音素序列。",
+        "{'train|piper': {'groups': 12, 'delete_shorter': 12, 'insert_longer': 4, 'active_delete_shorter': 12, 'active_insert_longer': 5, 'delete_median_ms': -104.48979591836732, 'insert_median_ms': -11.609977324263}, 'train|kale': {'groups': 12, 'delete_shorter': 10, 'insert_longer': 10, 'active_delete_shorter': 10, 'active_insert_longer': 12, 'delete_median_ms': -62.5, 'insert_median_ms': 49.99999999999993}, 'train|all': {'groups': 24, 'delete_shorter': 22, 'insert_longer': 14, 'active_delete_shorter': 22, 'active_insert_longer': 17, 'delete_median_ms': -90.63492063492058, 'insert_median_ms': 25.000000000000135}, 'held|piper': {'groups': 12, 'delete_shorter': 12, 'insert_longer': 6, 'active_delete_shorter': 11, 'active_insert_longer': 6, 'delete_median_ms': -81.26984126984127, 'insert_median_ms': 5.804988662131527}, 'held|kale': {'groups': 12, 'delete_shorter': 8, 'insert_longer': 12, 'active_delete_shorter': 8, 'active_insert_longer': 12, 'delete_median_ms': -24.99999999999991, 'insert_median_ms': 50.00000000000004}, 'held|all': {'groups': 24, 'delete_shorter': 20, 'insert_longer': 18, 'active_delete_shorter': 19, 'active_insert_longer': 18, 'delete_median_ms': -54.024943310657605, 'insert_median_ms': 40.63492063492063}}",
+        "固定报告/复现材料SHA c4a532d14bc507e2b4bb7275c5964c89a9119fab207fc91c359f68c39831957e, 07fe6f44b262bb73626e8b4cbbbecf856e98ae672e0a3c162b561e53020b3b48, cfe6d4809152dca9ffcc20579113123451e8c5b7f2ef28b08606799a08ccfe3f, 5790a1ea8950ae2b48079bb24f4aaae12b57c48b64d270336ab8765dfe12f148, 29f32074afe6792e84f399a334ff7b7313676b918cf5a58760cc334bd2a7454e"
+      ],
+      "next_step": "重点验证插入可控性，拒绝把时长当真实边界。"
+    },
+    {
+      "id": "V789-V790",
+      "versions": [
+        789,
+        790
+      ],
+      "title": "B独立三角色删除替换探索对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "两臂各48更新288新+384旧呈现，仅使用双相对合格开发完整/删除/替换角色，插入全部不训练。该探索在四角色结果后启动，held已有观察器曝光，不宣称新独立确认；原B四角色NOT_RUN不变。64普通held相对42→45/45，error290→263，但严格0；插入角色Piper仍0/8、Kale3/8。旧32目标意图相对24→25，strict仍0，error99→89。",
+        "B-ctc {'status': 'TRAINED', 'lane': 'B', 'kind': 'ctc', 'coverage': {'piper-0': 7, 'piper-1': 8, 'piper-2': 7, 'kale-0': 8, 'kale-1': 8, 'kale-2': 8}, 'steps': 48, 'new_presentations': 288, 'anchor_presentations': 384, 'initial_sha': 'cabcb92339453ff200eb91d73e826fd59a675574bbc055cba90e9b653cc9b6f5', 'weights_sha': 'dffc6950c184a714ee2e67f574a1b742aa8cbc7c7d66ecbd26dd686736d6161b', 'curve': [{'step': 12, 'ctc': 1.4411780204670397, 'contrast': 0.0, 'anchor': 2.7556266309688633}, {'step': 24, 'ctc': 1.1371107292082498, 'contrast': 0.0, 'anchor': 2.389514330660928}, {'step': 36, 'ctc': 1.1666780532321699, 'contrast': 0.0, 'anchor': 2.2108050864844735}, {'step': 48, 'ctc': 0.9743931123740994, 'contrast': 0.0, 'anchor': 2.124974273998281}], 'seconds': 10.488092286992469}",
+        "B-roles {'status': 'TRAINED', 'lane': 'B', 'kind': 'roles', 'coverage': {'piper-0': 7, 'piper-1': 8, 'piper-2': 7, 'kale-0': 8, 'kale-1': 8, 'kale-2': 8}, 'steps': 48, 'new_presentations': 288, 'anchor_presentations': 384, 'initial_sha': 'cabcb92339453ff200eb91d73e826fd59a675574bbc055cba90e9b653cc9b6f5', 'weights_sha': '162db0390216b49b4b54071c66dd2378f65cca21f0e7c494f6d3e5419bf4ab34', 'curve': [{'step': 12, 'ctc': 1.4378386410789021, 'contrast': 0.7526927172747656, 'anchor': 2.764327481610551}, {'step': 24, 'ctc': 1.1186630794474341, 'contrast': 0.6006786815493412, 'anchor': 2.406920217276495}, {'step': 36, 'ctc': 1.1538182786635975, 'contrast': 0.5841797572837605, 'anchor': 2.2371122180079075}, {'step': 48, 'ctc': 0.9554487034979577, 'contrast': 0.5485858897066299, 'anchor': 2.150147977967097}], 'seconds': 16.843013618999976}",
+        "B-parent {'held': {'piper': {'rows': 32, 'relative': 20, 'strict': 0, 'errors': 137, 'median_outside': 0.9999997360820398, 'role_relative': [6, 8, 6, 0]}, 'kale': {'rows': 32, 'relative': 22, 'strict': 0, 'errors': 153, 'median_outside': 0.9999999868184495, 'role_relative': [6, 8, 8, 0]}, 'all': {'rows': 64, 'relative': 42, 'strict': 0, 'errors': 290, 'median_outside': 0.9999999341166015, 'role_relative': [12, 16, 14, 0]}}, 'old': {'piper': {'rows': 32, 'relative': 24, 'strict': 0, 'errors': 99, 'median_outside': 0.9999895931444932, 'role_relative': [6, 8, 5, 5]}, 'all': {'rows': 32, 'relative': 24, 'strict': 0, 'errors': 99, 'median_outside': 0.9999895931444932, 'role_relative': [6, 8, 5, 5]}}}",
+        "B-ctc {'held': {'piper': {'rows': 32, 'relative': 22, 'strict': 0, 'errors': 116, 'median_outside': 0.9999994518458272, 'role_relative': [7, 8, 7, 0]}, 'kale': {'rows': 32, 'relative': 23, 'strict': 0, 'errors': 147, 'median_outside': 0.9999999981730929, 'role_relative': [6, 7, 7, 3]}, 'all': {'rows': 64, 'relative': 45, 'strict': 0, 'errors': 263, 'median_outside': 0.9999999451228426, 'role_relative': [13, 15, 14, 3]}}, 'old': {'piper': {'rows': 32, 'relative': 25, 'strict': 0, 'errors': 89, 'median_outside': 0.9999814443429258, 'role_relative': [8, 8, 5, 4]}, 'all': {'rows': 32, 'relative': 25, 'strict': 0, 'errors': 89, 'median_outside': 0.9999814443429258, 'role_relative': [8, 8, 5, 4]}}}",
+        "B-roles {'held': {'piper': {'rows': 32, 'relative': 21, 'strict': 0, 'errors': 119, 'median_outside': 0.9999991550686986, 'role_relative': [6, 8, 7, 0]}, 'kale': {'rows': 32, 'relative': 24, 'strict': 0, 'errors': 144, 'median_outside': 0.999999997591579, 'role_relative': [6, 7, 8, 3]}, 'all': {'rows': 64, 'relative': 45, 'strict': 0, 'errors': 263, 'median_outside': 0.9999999547244975, 'role_relative': [12, 15, 15, 3]}}, 'old': {'piper': {'rows': 32, 'relative': 25, 'strict': 0, 'errors': 89, 'median_outside': 0.9999838149535049, 'role_relative': [8, 8, 5, 4]}, 'all': {'rows': 32, 'relative': 25, 'strict': 0, 'errors': 89, 'median_outside': 0.9999838149535049, 'role_relative': [8, 8, 5, 4]}}}",
+        "固定报告/复现材料SHA b3974316bfdb73158df023a1748bf9e58e390c406783817a73b910ebdee296c3, 86dfbb2a833dfafa8697332d6fa31b4d2fa3bd0666a7dcf0f68482c27afe14c3, 5efd75beda33ff740bdb327938ef446710eaf1c68cf4215c41b3d4b17ca3ed42, f147905cc5257420561ff167e3102875881a2e27841bd0893d602ae0845033df, 6622936cd415ad0ef32832791874788391bad97291e5cf0b5ab304b8c8706703, b17cf23ae4632fa5e73e2a65f414e7f55348a762656460fb814a926c61626b10"
+      ],
+      "next_step": "没有证据支持开放式唤醒晋升。"
+    },
+    {
+      "id": "V791-V792",
+      "versions": [
+        791,
+        792
+      ],
+      "title": "实际C11权重导出和固定事件回归",
+      "scope": "HOST_ENGINEERING",
+      "decision": "REJECTED",
+      "observations": [
+        "A四角色/B三角色各实际权重导出float32LE，同64旧Piper目标意图原PCM完整C11，22941窗口、六事件/零阈值/CTC argmax无差；服务器host资源非SSC305。因真实声学效果拒绝晋升。A目标1/4保持，近1→2/12，其他1/48；B目标4/4保持，近7→8/9，其他10→12/48。普通相对/phone error改善不等错误拒绝。",
+        "{'A': {'scope': 'Independent ordinary edit-role-adapted lane encoder plus unchanged generic query head complete C11 PCM on 32 direct Piper target-intent originals. One actual weight per lane privately exported. Diagnostic only. Host only, no SSC305.', 'streams': 32, 'ticks': 1051, 'checks': 11148, 'max_score_diff': 2.310270007299664e-06, 'max_local_diff': 1.853897402659399e-05, 'decision_changes': 0, 'event_changes': {'rise': 0, 'end': 0, 'two': 0, 'end-two': 0, 'peak-delay': 0, 'stride2': 0}, 'ctc_max_abs': 2.1832486545747543e-05, 'ctc_argmax_changes': 0, 'audio_seconds': 43.043625, 'cpu_seconds': 0.137418, 'max_stream_bytes': 19960}, 'B': {'scope': 'Independent ordinary edit-role-adapted lane encoder plus unchanged generic query head complete C11 PCM on 32 direct Piper target-intent originals. One actual weight per lane privately exported. Diagnostic only. Host only, no SSC305.', 'streams': 32, 'ticks': 1107, 'checks': 11793, 'max_score_diff': 1.545082971343703e-06, 'max_local_diff': 9.659174248000113e-06, 'decision_changes': 0, 'event_changes': {'rise': 0, 'end': 0, 'two': 0, 'end-two': 0, 'peak-delay': 0, 'stride2': 0}, 'ctc_max_abs': 1.26292320317134e-05, 'ctc_argmax_changes': 0, 'audio_seconds': 45.423625, 'cpu_seconds': 0.08218, 'max_stream_bytes': 20436}}",
+        "{'A-parent': {'target_n': 4, 'target_hit': 1, 'other_n': 48, 'other_hit': 1, 'near_n': 12, 'near_hit': 1}, 'A-ctc': {'target_n': 4, 'target_hit': 1, 'other_n': 48, 'other_hit': 1, 'near_n': 12, 'near_hit': 2}, 'A-roles': {'target_n': 4, 'target_hit': 1, 'other_n': 48, 'other_hit': 1, 'near_n': 12, 'near_hit': 2}, 'B-parent': {'other_n': 48, 'other_hit': 10, 'target_n': 4, 'target_hit': 4, 'near_n': 12, 'near_hit': 7}, 'B-ctc': {'other_n': 48, 'other_hit': 12, 'target_n': 4, 'target_hit': 4, 'near_n': 12, 'near_hit': 8}, 'B-roles': {'other_n': 48, 'other_hit': 12, 'target_n': 4, 'target_hit': 4, 'near_n': 12, 'near_hit': 9}}",
+        "固定报告/复现材料SHA df2c841c211c410d9ee5c8c684f55e5edf1007883ca00e44cc684c08eba7431b, fd7b4fb0e8437be73102a81137c1e2d716f2c44fa493661380592ee1ded1ccbd, 8f6206b4013174ebab94b0af9e0bbc34d3143beed48194265ee158978b6e2090, 42f1072232fafb7dd8aaca3b4327fbcf994c04c72e76e69e012ed72b4aae2b82, 4c710206dddadaf4c6f42b90b02945869ff8b799152995690c7ff1bcf3acf4b8, 7bbea5feb151788f16a8d13f8ad8fb9c23edce369d0af38d421c27b0b417b8a3, edd38634142b882dae4eb363b7e2f3242d0b068db9063ca6a5b9fe7a703d393d"
+      ],
+      "next_step": "候选留存，不改主线/门槛。"
+    },
+    {
+      "id": "V793",
+      "versions": [
+        793
+      ],
+      "title": "普通编辑角色研究阶段裁决",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "192新原始合成、384真实观察器前向、四实际独立普通代理对照192优化更新、2880音频呈现（A1536+B1344）。两B四角色不可执行不算训练。现有目标诊断重复读取，所有目标/近音未训练，真实产品和SSC305未验收。",
+        "可控删除及替换较强，插入极弱且声源不同；封闭角色外仍有大量概率质量。方向性指标及工程一致性均不能代替完整目标独立证据。",
+        "固定报告/复现材料SHA a415f70ccc9e40627eb93180408f28a80c2a844ab6252b503fac5f73b11094d2, 98ba85998b0ee80fb877e17cb5734372271ed4edee640010229ffff6009b4c48"
+      ],
+      "next_step": "下一代优先寻找可控音素插入的独立合成机制，使用物理段边界/完整序列开放质量，先在普通新源新词族证实而不是反复代理训练。"
     }
   ]
 }
