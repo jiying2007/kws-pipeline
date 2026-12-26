@@ -715,3 +715,11 @@ A两臂四角色实际训练48步各；held相对23→21/22，严格0；B双源�
 改用合法普通词单辅音起始最小插入，双相对开发24/24、held22/24（两源各11/12、完整族4/6），双严格held仅5/48，全组0；不同词族和位置不是单变量直接对照。四独立普通代理CTC/配对臂各48步（192真实更新、3072普通/anchor呈现），A配对held7→8/8、B两臂14→16/16，完整A1→0/16、B0/32。已曝光目标诊断固定query头和阈值：A配对1/4不变、近1→0/12；B CTC正4/4不变、近7→5/12、其他10→9/48。保留两方向研究候选，不晋升目标或产品。实际两配对新权重64目标诊断PCM流C11回读通过，host非SSC305。178测试normal/-O/-OO通过。可复用 `localized_wave_swap.py` 严格物理局部替换和相同长度对照。
 
 参考：[Coarticulation in Articulatory Speech Synthesis](https://doi.org/10.1371/journal.pone.0060603)、[Phoneme-level prosody control](https://arxiv.org/abs/2211.16307)。独立研究，非论文复现。
+
+### V822–V839：独立合法词复现、已知区间 donor/假插入、尾部泛化
+
+144新自然普通词原件，12独立合法词对，三个渲染器各双声线；另12独立源渲染donor（仅物理检查），72真实PCM派生插入：独立音素意图donor、同长度同RMS包络噪声、相邻原PCM等长RMS sham，区域外逐样本严格不变。432实际双观察器前向。新自然held起始23/24、尾部9/12双相对，完整双严格6/72；Flock donor held自然9/12，独立donor完整正反仅2/12，局部胜双sham5/12，局部/整句同时胜且正反2/12；尾部0/4。独立物理S/Z方向2/2，R/M低频1/2且F3-F2缺失，V/B高带0/2，不将失败过度归因识别端。新增严格已知区间插入和匹配sham算法/数值契约，180测试三解释模式全过。
+
+上一轮A最佳普通代理独立held相对11→9/12，B12/24不变、尾部1/12；四组新普通代理匹配48步（192更新3072音频呈现），A配对11/12恢复、B13/24且尾部3/12（Kale独有改善，Piper/Flock仍0/4）；全部严格0。144实际连续PCM流，每流四词、不重置编码器；固定rise A上一35正/21负→新36/28，B上一41/27→新47/43。旧目标诊断 A近0→2/12、B近5→9/12，目标正不变，否决新候选。C11两配对权重64诊断流22941窗口，事件及CTC argmax零差（host非SSC305）。定位词尾真实泛化瓶颈，原冻结研究基线与失败候选均留存，不降低任何产品门槛。
+
+参考：[Perceptual learning of co-articulation in speech](https://pmc.ncbi.nlm.nih.gov/articles/PMC2754852/)、[Acoustic cues in word segmentation](https://www.isca-archive.org/interspeech_2004/shatzman04_interspeech.pdf)。独立研究，不复现真人实验。

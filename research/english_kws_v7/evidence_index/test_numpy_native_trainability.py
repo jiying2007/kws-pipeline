@@ -485,4 +485,6 @@ from test_edit_role_evidence import TestEditRoleEvidence
 
 from test_localized_wave_swap import TestLocalizedWaveSwap
 
+from test_known_interval_insert import TestKnownIntervalInsert
+
 if __name__=='__main__':unittest.main()
