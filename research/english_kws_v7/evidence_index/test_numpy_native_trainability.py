@@ -524,4 +524,6 @@ from test_source_supervision import SourceSupervisionTest
 
 from test_weak_vowel_diagnostic import WeakVowelDiagnosticTest
 
+from test_phonetic_label_diagnostic import PhoneticLabelDiagnosticTest
+
 if __name__=='__main__':unittest.main()

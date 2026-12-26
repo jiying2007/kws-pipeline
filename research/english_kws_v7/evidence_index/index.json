@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    940
+    946
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11214,6 +11214,57 @@
         "固定报告及复现材料SHA 1cca970397854b7f82971a37755450c53f4b5d1319782bff11d42d51c2e4721c, 68a876344c0a78044c4094cbe89397baa8e579fbdeab11cd1bbc4203236078a6, e639d1cb5658ade90b9e41e2f408b3b765e38b8ca1d2478fa02d7331d6237882, 92fd343b6954e3e17e3f569ec1c81046be6673d2458d728c451feeb53e6a9c12, dbc6122667b5993f7979edab934449c67f2541a070da69149497b3c93640b883, 01e9e57af606b87a1b5056c0915bdf43cd7a9026abed5eba0c407ca413ed036b, 869ccfac7322b93529938fc4cef2617436e886e7b8c01f1dd8f8b4252fb22a08"
       ],
       "next_step": "优先核验Whistle原生标签库存与另一个独立高分辨率声学观察器；不应把Whistle全缺弱元音等同于合成错误。独立盲声学尾部标注/高分辨率音素证据尚未完成，严格门不变。"
+    },
+    {
+      "id": "V941-V942",
+      "versions": [
+        941,
+        942
+      ],
+      "title": "官方原生音素库存静态审计：非重读元音映射错误",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "父 3428b2f12d8b4bbfdc5406047f0ffeefad810cea。Apache-2.0 Whistle官方tokenizer固定revision 743b95dc9c9a3755ada8d21e8a5b9df7bd3f990e，24,304,800字节，SHA256 4be8c9593ae6afc772067554022481c53dc5ea2cd889d1036e992bb02c493130。仅静态pickle opcode读取，未反序列化、未执行外部代码。75类官方映射ID11=ʌ、24=ə、16=ɪ、25=n；旧普通/目标部分显式ə输入与11参考不一致。官方词典部分普通后擦音弱尾及塞音弱尾直接无弱元音符号，说明标签约定可能不同，非发音真值。量化ONNX75类与先前FP32实际132条比较98.48%最大音素一致，但导出物元数据无词表绑定，明确不是新独立证据。V924明确不匹配16条，V931 14条普通显式重读ə输入需校正，V938 48条明确含ə且旧参考11。原始证据不重写。",
+        "固定报告及复现材料SHA e2695539ed1f8f6a1fab5def3f7879f204ffa2bd303246f405f3ad0e03c94189, fdeecdac55dfbf1c22a386a0f8740f0981bc3faffe12e367bf3119d7c925bb52, 54f992238b75e18007c7b601e2a70efd952d16df32dbebfe3ffd7754f9a6891d, a3285a9fb844b3a2dcb3b1f7661b2a23a76957a1497a3d74f47b64532f3f7a6d"
+      ],
+      "next_step": "显式字形/重读分离，冻结缓存重算同窗边际，保留旧结果并登记修正解释；禁止把变更作为模型准入通过。"
+    },
+    {
+      "id": "V943-V944",
+      "versions": [
+        943,
+        944
+      ],
+      "title": "匹配窗口空模型反证与轻量声学干预探针",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "原先冻结目标16条和普通72条B诊断双观察器缓存，实际176后验行重新审计，无新模型前向。Whistle改显式ə ID后，普通完整正边际0→3/24、相对14/24（旧11/24），严格仍0/24；目标正边际及严格仍0/16。HuBERT普通24/24成对、17/24完整；目标严格12/16不变。",
+        "{'ordinary|kokoro|before_vowel': {'whistle': {'old_positive': 0, 'new_positive': 3, 'old_direction': 2, 'new_direction': 6, 'new_strict': 0}, 'hubert': {'old_positive': 6, 'new_positive': 6, 'old_direction': 6, 'new_direction': 6, 'new_strict': 2}}, 'ordinary|kokoro|pause': {'whistle': {'old_positive': 0, 'new_positive': 0, 'old_direction': 3, 'new_direction': 2, 'new_strict': 0}, 'hubert': {'old_positive': 6, 'new_positive': 6, 'old_direction': 6, 'new_direction': 6, 'new_strict': 5}}, 'ordinary|piper|before_vowel': {'whistle': {'old_positive': 0, 'new_positive': 0, 'old_direction': 5, 'new_direction': 6, 'new_strict': 0}, 'hubert': {'old_positive': 0, 'new_positive': 0, 'old_direction': 6, 'new_direction': 6, 'new_strict': 0}}, 'ordinary|piper|pause': {'whistle': {'old_positive': 0, 'new_positive': 0, 'old_direction': 1, 'new_direction': 0, 'new_strict': 0}, 'hubert': {'old_positive': 5, 'new_positive': 5, 'old_direction': 6, 'new_direction': 6, 'new_strict': 2}}, 'target|target|pause': {'whistle': {'old_positive': 0, 'new_positive': 0, 'old_direction': 0, 'new_direction': 0, 'new_strict': 0}, 'hubert': {'old_positive': 13, 'new_positive': 13, 'old_direction': 0, 'new_direction': 0, 'new_strict': 12}}}",
+        "独立波形候选定位70/72，不声称真实边界；两个未定位成对保留为失败，名义320ms同宽局部22组，Whistle方向12/22，空白边际13/22、固定平均token边际9/22、乱序5/22；HuBERT22/22、11/22、19/22、11/22。强元音局部正边际仅1/12与2/12，非可靠强阳性控制。均匀四符号无时间证据CTC 4帧log(7/15)、8帧log(462/210)，空白偏置8帧负边际，均非物理存在检验。",
+        "{'duration': {'correct': 11, 'held': 22}, 'pooled': {'correct': 13, 'held': 22}, 'ordered': {'correct': 15, 'held': 22}, 'permuted': {'correct': 10, 'held': 22}}",
+        "六折同时跨独立渲染器与词族，22已定位配对：仅时长11、谱均值13、有序谱15、乱序10；两个未定位仍计入完整24组。能辨别指定合成干预部分信号而不是发音真值。无需新目标训练。",
+        "固定报告及复现材料SHA c7906007d140e2130c93e2617cb3e44358b8471176ec3f7d86899d1fc3d1dcab, c67e2d13eee027a850b3b0b7857de532cf7d4a67dc429690aab4388ed1177579, feeec30a74332d0f547f9d01fe440e58c4ef3953673d7ca25d03210178189fb4, 59d288bb6b661a9d00567c4f3fd30d4c592ae4c5d2b1dd1764c8992dc1715579, bb8d0e8775ac04fe0fbea208d29203f981dbd10948b257274a82a2f578da6293, 94e103868cfe5cc1b9124df529265a329086fa219f63da91d6e9e510f83110ea"
+      ],
+      "next_step": "修正普通重读输入并跑同语料声源对照；保留严格门，后续独立声学观察器需可靠局部阳性验证。"
+    },
+    {
+      "id": "V945-V946",
+      "versions": [
+        945,
+        946
+      ],
+      "title": "普通重读音素输入修复与实际再合成",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V931 14条已暴露普通开发样本：实际14新原始WAV20.45秒，保持Kokoro同声线同样式向量、速度和词族，单token重读ə→ʌ；第二个非重读明确保留ə及ID24。28次真实观察器前向，旧缓存配对固定。WAV真实24000Hz，旧/新报告继承字段28条标记不符（实际转换读WAV头，不影响原推理）。Whistle严格1/14→3/14、HuBERT6/14→10/14、双严格1/14→3/14，两边相对组7/7不变；Whistle14/14词典路径与字面路径偏好上升。",
+        "{'whistle': {'old_historical': 1, 'old_literal': 0, 'old_lexical': 1, 'new_lexical': 3, 'new_preference_increase': 14}, 'hubert': {'old_historical': 6, 'old_literal': 6, 'old_lexical': 6, 'new_lexical': 10, 'new_preference_increase': 0}, 'dual': {'old_historical': 1, 'old_literal': 0, 'old_lexical': 1, 'new_lexical': 3}, 'dual_pairs': {'old': 7, 'new': 7}}",
+        "234锁定测试normal/-O/-OO。没有新端侧训练、没有门槛修订、没有目标通过新证据。",
+        "固定报告及复现材料SHA a7046bed1922d42f49baf65ea111f808199082ee3fd2a2452426c88c5f1ddef2, 4d837e8e5b1baa5023bef7f13500bce98744b9f0bd648682b2c40611925fe3f4, 750438d20f655aefbde78acab3d66dc0e23690222df3924f8561b48d5bd447ac, 08d4b49cfe132507e502454953ae24b1217265ddd0809962c60acb7ec8b77e74, 911a0a17f6a2f70f08e799566b264ae6e704d301af69ffaa3a86b91fd47958a8"
+      ],
+      "next_step": "统一生成前合约与原生ID分离；重新冻结真实普通源资格而非直接扩大训练；独立第三观察器与新的强元音/弱元音对照仍需执行。"
     }
   ]
 }
