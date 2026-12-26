@@ -534,4 +534,8 @@ from test_grouped_vowel_diagnostic import GroupedVowelDiagnosticTest
 
 from test_local_vowel_probe import LocalVowelProbeTest
 
+from test_causal_local_vowel import CausalLocalVowelTest
+
+from test_causal_local_vowel_c11 import TestCausalLocalVowelC11
+
 if __name__=='__main__':unittest.main()

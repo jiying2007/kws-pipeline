@@ -49,6 +49,11 @@ static void frame(const kws_pcm40_tables *t,const int16_t *p,float *out)
         out[j]=.5f*(a+b);
     }
 }
+int kws_pcm40_frame(const kws_pcm40_tables *t,const int16_t *pcm,float *out40)
+{
+    if(!t||!pcm||!out40)return -1;
+    frame(t,pcm,out40);return 0;
+}
 int kws_pcm40_push(kws_pcm40_state *s,const kws_pcm40_tables *t,const int16_t *pcm,size_t count,kws_pcm40_emit emit,void *ctx)
 {
     if(!s||!t||(!pcm&&count)||!emit||s->used>=400||s->frames>=4||count>UINT64_MAX-s->samples)return -1;

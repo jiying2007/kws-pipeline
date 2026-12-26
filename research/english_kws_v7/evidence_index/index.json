@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    964
+    971
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11405,6 +11405,89 @@
         "固定报告及复现材料SHA 179918df693128c381e4d11cc7d2e59ddd50a10e44984c4c5c3fd378dd9d9963, 77b13a767351a4e5d43c20044caa9fe472ef59df07a7c3d51a096b06a8eea1f5, 823193a8380bfebbcadad6e66befa01a0da7a805b645a5d4295ecce8a47727d3, f98214ec131e34019577a699247ac62ee9d8bf2c789cb2d8d0fbce4695274155, b10553ee06a5f578bfbfd31e2a6d8b0135bbb4da3487e75a0a6f44f61ba861d7, 9e73db355994db6c78f090f98ccb353410bd794400598b7680430a13fc83f01b, 5774be38ff8423567fee04db4b7d5a4d074b997926f6958857750aa7c6688ca7, 203a5c5561a88aee5bf1ba4aa3b480beadb56b6414c5f4abf7dfbf4d9b7eb86c, 45fea566c1cec13b2f9981ea6ae0fcaae7c0c296a7c025faadef44b983ede5fd, 7b92bef8442c46a543140d963b1c05917de835ff6f135cc645ce47b9f5561696"
       ],
       "next_step": "下阶段在可复现普通源监督上优化绝对区分和未见源拒绝，使用流式可因果局部区域而非整句后验；再检验独立双目标，禁止将近音门槛替代为宽类。"
+    },
+    {
+      "id": "V965-V967",
+      "versions": [
+        965,
+        966,
+        967
+      ],
+      "title": "局部元音因果流式与显式OTHER绝对拒绝反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "父 afb2475382d504e25ad20cc50454b8357a3d7aea。固定25ms帧10ms步长、五帧因果窗65ms感受野、周期性/RMS门、3连续tick边沿/3非匹配重臂。训练源独立，6组实际类平衡岭回归（原始谱均值/有序谱/过去归一化有序谱），每根12合格普通开发正样本、20其他开发负样本，60正窗口/300负窗口。既有2类二元模型作固定门对照。8连续流584.009375秒，正出现128、其他384，8模型×8流64实际评价；未用目标及近音训练。64因果前缀检查误差0。",
+        "{'piper|pooled|own': {'pos': 64, 'hit': 62, 'wrong_role': 16, 'negative_clips': 192, 'negative_triggered': 123, 'other_events': 140, 'duplicates': 9, 'gap_events': 0, 'candidate_interval_hit': 54}}",
+        "{'piper|pooled|cross': {'pos': 64, 'hit': 58, 'wrong_role': 38, 'negative_clips': 192, 'negative_triggered': 163, 'other_events': 362, 'duplicates': 11, 'gap_events': 0, 'candidate_interval_hit': 40}}",
+        "{'piper|ordered|own': {'pos': 64, 'hit': 62, 'wrong_role': 12, 'negative_clips': 192, 'negative_triggered': 125, 'other_events': 148, 'duplicates': 1, 'gap_events': 0, 'candidate_interval_hit': 54}}",
+        "{'piper|ordered|cross': {'pos': 64, 'hit': 40, 'wrong_role': 43, 'negative_clips': 192, 'negative_triggered': 157, 'other_events': 306, 'duplicates': 7, 'gap_events': 0, 'candidate_interval_hit': 35}}",
+        "{'piper|adapt_ordered|own': {'pos': 64, 'hit': 46, 'wrong_role': 9, 'negative_clips': 192, 'negative_triggered': 98, 'other_events': 109, 'duplicates': 0, 'gap_events': 0, 'candidate_interval_hit': 43}}",
+        "{'piper|adapt_ordered|cross': {'pos': 64, 'hit': 34, 'wrong_role': 29, 'negative_clips': 192, 'negative_triggered': 160, 'other_events': 254, 'duplicates': 2, 'gap_events': 0, 'candidate_interval_hit': 21}}",
+        "{'piper|binary|own': {'pos': 64, 'hit': 62, 'wrong_role': 67, 'negative_clips': 192, 'negative_triggered': 192, 'other_events': 502, 'duplicates': 31, 'gap_events': 56, 'candidate_interval_hit': 56}}",
+        "{'piper|binary|cross': {'pos': 64, 'hit': 64, 'wrong_role': 73, 'negative_clips': 192, 'negative_triggered': 192, 'other_events': 564, 'duplicates': 18, 'gap_events': 0, 'candidate_interval_hit': 55}}",
+        "{'kokoro|pooled|own': {'pos': 64, 'hit': 54, 'wrong_role': 11, 'negative_clips': 192, 'negative_triggered': 162, 'other_events': 211, 'duplicates': 0, 'gap_events': 0, 'candidate_interval_hit': 46}}",
+        "{'kokoro|pooled|cross': {'pos': 64, 'hit': 22, 'wrong_role': 16, 'negative_clips': 192, 'negative_triggered': 83, 'other_events': 104, 'duplicates': 4, 'gap_events': 4, 'candidate_interval_hit': 6}}",
+        "{'kokoro|ordered|own': {'pos': 64, 'hit': 43, 'wrong_role': 4, 'negative_clips': 192, 'negative_triggered': 108, 'other_events': 139, 'duplicates': 0, 'gap_events': 0, 'candidate_interval_hit': 38}}",
+        "{'kokoro|ordered|cross': {'pos': 64, 'hit': 9, 'wrong_role': 9, 'negative_clips': 192, 'negative_triggered': 52, 'other_events': 57, 'duplicates': 0, 'gap_events': 0, 'candidate_interval_hit': 6}}",
+        "{'kokoro|adapt_ordered|own': {'pos': 64, 'hit': 29, 'wrong_role': 26, 'negative_clips': 192, 'negative_triggered': 63, 'other_events': 85, 'duplicates': 2, 'gap_events': 0, 'candidate_interval_hit': 28}}",
+        "{'kokoro|adapt_ordered|cross': {'pos': 64, 'hit': 11, 'wrong_role': 9, 'negative_clips': 192, 'negative_triggered': 31, 'other_events': 36, 'duplicates': 0, 'gap_events': 1, 'candidate_interval_hit': 9}}",
+        "{'kokoro|binary|own': {'pos': 64, 'hit': 64, 'wrong_role': 61, 'negative_clips': 192, 'negative_triggered': 192, 'other_events': 468, 'duplicates': 7, 'gap_events': 0, 'candidate_interval_hit': 64}}",
+        "{'kokoro|binary|cross': {'pos': 64, 'hit': 64, 'wrong_role': 82, 'negative_clips': 192, 'negative_triggered': 192, 'other_events': 471, 'duplicates': 35, 'gap_events': 86, 'candidate_interval_hit': 43}}",
+        "{'frames': 350124, 'max_abs': 1.9608754451283517e-06, 'gate_changes': 0, 'role_changes': 0, 'event_changes': 0, 'state_bytes': 1368, 'model_bytes': 2032, 'shared_table_bytes': 12440}",
+        "C11真实连续PCM 48流350124窗score，1.97e-6内误差，无门控/角色/事件变化。不声称自然FAR，拒绝绝对门不足的所有候选。",
+        "固定报告及复现材料SHA 8a4e9628c2ca650e18c8d7f3f8c27d8e07fcd80ce5ba8860abd0a3a4fc7ae52f, 4ef702b9786822721f7f207933f9d56d74b06c9c50375cbdccdb822b8ea61d6e, 42d7675ecb169e3eaec6a1da33ffeb2ae3b50dd084bbbda277ce14d1fb8abb5e, 53d4df648217c0335526b4c563d0b7d438797cd08e77866c757bb49f1623f164, 7cba6ee6c69b0bf0d272fb6eb8ce67b13c7bf82d5bb37215174076a12e95d907, aee8d2a96278db94ac9eac24c3a808430f1f9cb7a662a3d7c9e92a0f2276e01f, 2a7464e43b1eb72d8a40307120f1b956c12f99d4eb2416bab6a55b352758d06e, e84605a292f746a319b54058d50a15f5c041d650514f8a7dd970f1ffa73ac369, c80c2fa4dd846d45cff41d85d6393f379cc2b078f3989610a2c27875775cf9e7, 01fa91d26e8817cf09664db82ca98882ab1976a3f645f72f5c0ba68b03a08dad, a419bfa3b2a31abc1ec0df775b11ea8587380ccf6552944dc799380807149806, 7e056d516fcabb4253b54c70faa760eb863454102b8c89c77973a3a6abefef26"
+      ],
+      "next_step": "用双源开发、真实最高错误窗口负例，独立Flock声源所有尝试保留；停止在同一个暴露评价上调阈值。"
+    },
+    {
+      "id": "V968-V969",
+      "versions": [
+        968,
+        969
+      ],
+      "title": "独立第三渲染根的实际弱元音普通质检",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "同既有两个完全留出词族集，独立Flock两既有声线实际生成32唯一原始WAV11.776秒，无PCM越幅；96次真实三观察器前向。Whistle相对6/16，HuBERT8/16，Allophant规范6/16、宽5/16，双相对5/16。弱源本身资格不足，继续全部保留用于完整源压力评价，不删分母。",
+        "{'whistle': {'relative': 6, 'strict': 2}, 'hubert': {'relative': 8, 'strict': 6}, 'third': {'relative': 6, 'strict': 3}, 'dual_relative': 5, 'third_broad': 5}",
+        "固定报告及复现材料SHA 191ebf728f0e0f6bdaa01b972a6281d0973da9ff301c5f44ef9675ee6dbfd83b, 34633223ec1aed160e4479f08fb8d6927d20a26a4117b1ccebda05922c51d54a, b16bd26145ebb4f4c85d53de561ea66964683e3eb2c51c27579a3874b73dfa38, 17b347434e1cfb82cf20f8f131787859e4cbedb78cecbbdaa67c2d707ed36647, e6031b72afa8b22a239940c0a7ae4b1459e1ebada119156ea9de3d710cf3b3c2, 9d7097f4364e02a306f2883bac892472896a6fbb5c5bcb3c2e8e146ad41f0796, a156dda1f5c12fc215c7e3576570c9f8feefe52a050a061b33713a2f9160c3a2"
+      ],
+      "next_step": "独立Flock正32、其他普通56原始，2布局，每个模型4流；记录全样本与合格子集诊断。"
+    },
+    {
+      "id": "V970-V971",
+      "versions": [
+        970,
+        971
+      ],
+      "title": "混合源最高真实错误窗与非线性拒绝实际反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "固定两个根普通开发24正样本120窗口、40无关负样本每个15窗口；等剂量均匀与真实最高目标vsOTHER margin 15负窗口。两岭回归和两真正训练模型（线性softmax、tanh16各256步，共512优化步6144窗呈现），相同随机抽样、固定阈值。原8流与独立Flock4流250.438375秒共834.44775秒，56实际模型流评价。混合硬负例Piper正确49→45/64，误触负片128→78/192；Kokoro56→44，负102→74；独立Flock13→11/64，负121→113/224。tanh16 Flock21/64但112/224误触，线性22/64、120/224。独立资格已通过5/16对，完整20合格出现最多12命中，44不合格最多10命中，模型弱和源弱同时存在。",
+        "{'mixed_uniform|piper': {'pos': 64, 'hit': 49, 'wrong_role': 8, 'negative_clips': 192, 'negative_triggered': 128, 'other_events': 187, 'duplicates': 0, 'gap_events': 0}}",
+        "{'mixed_uniform|kokoro': {'pos': 64, 'hit': 56, 'wrong_role': 8, 'negative_clips': 192, 'negative_triggered': 102, 'other_events': 112, 'duplicates': 0, 'gap_events': 0}}",
+        "{'mixed_uniform|flock': {'pos': 64, 'hit': 13, 'wrong_role': 6, 'negative_clips': 224, 'negative_triggered': 121, 'other_events': 220, 'duplicates': 1, 'gap_events': 3}}",
+        "{'mixed_hard|piper': {'pos': 64, 'hit': 45, 'wrong_role': 13, 'negative_clips': 192, 'negative_triggered': 78, 'other_events': 90, 'duplicates': 1, 'gap_events': 0}}",
+        "{'mixed_hard|kokoro': {'pos': 64, 'hit': 44, 'wrong_role': 8, 'negative_clips': 192, 'negative_triggered': 74, 'other_events': 81, 'duplicates': 1, 'gap_events': 0}}",
+        "{'mixed_hard|flock': {'pos': 64, 'hit': 11, 'wrong_role': 12, 'negative_clips': 224, 'negative_triggered': 113, 'other_events': 243, 'duplicates': 0, 'gap_events': 0}}",
+        "{'linear_softmax|piper': {'pos': 64, 'hit': 54, 'wrong_role': 22, 'negative_clips': 192, 'negative_triggered': 120, 'other_events': 138, 'duplicates': 18, 'gap_events': 1}}",
+        "{'linear_softmax|kokoro': {'pos': 64, 'hit': 64, 'wrong_role': 10, 'negative_clips': 192, 'negative_triggered': 148, 'other_events': 175, 'duplicates': 0, 'gap_events': 0}}",
+        "{'linear_softmax|flock': {'pos': 64, 'hit': 22, 'wrong_role': 17, 'negative_clips': 224, 'negative_triggered': 120, 'other_events': 301, 'duplicates': 0, 'gap_events': 0}}",
+        "{'tanh16|piper': {'pos': 64, 'hit': 50, 'wrong_role': 10, 'negative_clips': 192, 'negative_triggered': 82, 'other_events': 94, 'duplicates': 0, 'gap_events': 0}}",
+        "{'tanh16|kokoro': {'pos': 64, 'hit': 59, 'wrong_role': 10, 'negative_clips': 192, 'negative_triggered': 96, 'other_events': 97, 'duplicates': 0, 'gap_events': 0}}",
+        "{'tanh16|flock': {'pos': 64, 'hit': 21, 'wrong_role': 15, 'negative_clips': 224, 'negative_triggered': 112, 'other_events': 262, 'duplicates': 0, 'gap_events': 0}}",
+        "{'piper_old_ordered|flock': {'pos': 64, 'hit': 13, 'wrong_role': 20, 'negative_clips': 224, 'negative_triggered': 140, 'other_events': 281, 'duplicates': 0, 'gap_events': 2}}",
+        "{'kokoro_old_ordered|flock': {'pos': 64, 'hit': 18, 'wrong_role': 15, 'negative_clips': 224, 'negative_triggered': 114, 'other_events': 153, 'duplicates': 1, 'gap_events': 3}}",
+        "{'mixed_uniform': {'unqualified_pos': 44, 'qualified_pos': 20, 'unqualified_hit': 6, 'qualified_hit': 7}, 'mixed_hard': {'unqualified_pos': 44, 'qualified_pos': 20, 'qualified_hit': 7, 'unqualified_hit': 4}, 'linear_softmax': {'unqualified_pos': 44, 'qualified_pos': 20, 'unqualified_hit': 10, 'qualified_hit': 12}, 'tanh16': {'unqualified_pos': 44, 'qualified_pos': 20, 'unqualified_hit': 10, 'qualified_hit': 11}, 'piper_old_ordered': {'unqualified_pos': 44, 'qualified_pos': 20, 'unqualified_hit': 4, 'qualified_hit': 9}, 'kokoro_old_ordered': {'unqualified_pos': 44, 'qualified_pos': 20, 'qualified_hit': 9, 'unqualified_hit': 9}}",
+        "{'frames': 166748, 'max_abs': 1.328513700382672e-06, 'gate_changes': 0, 'role_changes': 0, 'event_changes': 0}",
+        "{'samples': 28032450, 'ticks': 175185, 'events': 828, 'gates': 57492, 'cpu_seconds': 21.013809, 'ms_per_audio_second': 11.993990679, 'state_bytes': 1368, 'model_bytes': 2032, 'shared_table_bytes': 12440, 'checksum': -24229.465839373}",
+        "实际C11纯C主机基准三遍584.009375秒，非SSC305测量；状态1368B、模型2032B(100维上界)、共享表12440B，最早65ms+20ms连续门限≈85ms。255锁定测试normal/-O/-OO通过；无目标/近音训练和晋升。",
+        "固定报告及复现材料SHA e1f4d0961a7f791f7e384151463ccc369eccf47d5c2bfc74d529834ddad5936b, 05b153b514593901ceb803527541d543fa78f2130f7901a0da4e8cdae13065b4, 643c143f3d0a3a231b99259625f8f96cb36fc9da793a152cee28bc930fe6e48a, aa0e564cd0bd28cb7b1c81962bab13f256caceb3b236edc2678383420126ddee, 99cf86edfaea75e7c27e24743e6fc8a0cf1aff32b8af7f125336bdf99d8efc48, 55142c7bb838490363c7fb2ee7477c652049fbd1126ec939927b7d971aef2f3a, 8cca3f295dc01a5a6b4f2a774ea8be4f2d19e93c8f0f2af4f752e1811e1fc152, 423903624799fa38f575217cf1883816f63114f8eae2f93265d1f259e75a26ff, 9fa0613f3abf114610dcbe47b178ca6aa34836b8708878c0419bc6e56422f0d6, f7bbac07edfddb224e92ab0a225b9d10903694631b0fa5803d36fa456bad5f6d, d10bbbe2b772f541c8183f31967c29a6f706263b3a538436a812fcdfca689caa, cedecfd3800fbae0374f185fd657da513363126d32efb5a4c22a6fb74e82e0b8, 9a9bbb294308f42a92b178cb39b11de27953a73ef245b79625ccae41b1a44a92, ee2595351a7f4eb447965182c245681a423cd666f0c285c97c7beb84b300e600"
+      ],
+      "next_step": "源质量和绝对拒绝需共同突破。下一轮先形成相同物理条件的独立新源强元音对与有效负例，评估广频域归一/局部谱证据后再作全词级约束；不要再把局部排序当唤醒事件。"
     }
   ]
 }

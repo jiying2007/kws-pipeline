@@ -819,3 +819,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V954–V964：独立属性音素头、宽类反证及局部声学判别
 [Allophant](https://huggingface.co/kgnlp/allophant) 的可组合发音特征头与[量化导出](https://huggingface.co/allan-valin/allophant-onnx)完成真实原始PCM推理；它不是新的SSL根，不满足强元音严格辨别。`explicit_ipa_bridge.py`、`grouped_vowel_diagnostic.py` 分别保留严格输入映射及独立的宽类诊断，不合并到目标验收路径。预冻结新词族宽类相对证据尚可，绝对路径不足。`local_vowel_probe.py` 是本轮实际拟合的固定局部声学探针，六个权重数学复现一致。源独立训练、词族独立评价仍有绝对拒绝缺口，不声称流式/实机/唤醒模型晋升。
+
+### V965–V971：因果局部元音检测、真实误触负例及C11验证
+`causal_local_vowel.py` 和 C11 对应实现共享已有PCM log-Mel帧计算，五帧65ms因果窗及持久性/重臂解码。严格流式同PCM数值与事件对照明确局部三类OTHER能降低误触但尚无端侧晋升能力。混合源训练及真实最高错误窗负例、线性和16隐藏节点模型实际执行；独立Flock根全尝试中源资格不足，不能裁剪分母。保留所有失败指标、权重摘要、C11资源及主机基准，未进行目标唤醒训练或实机/自然FAR声明。[Discriminative KWS](https://research.google/pubs/discriminative-keyword-spotting/) 和[流式KWS综述](https://vbn.aau.dk/ws/files/482619784/Deep_Spoken_Keyword_Spotting_An_Overview.pdf) 提示置信判断须在全部时间序列进行。
