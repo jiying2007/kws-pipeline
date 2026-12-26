@@ -509,4 +509,8 @@ from test_completion_bag_ranking import TestCompletionBagRanking
 
 from test_causal_query_conditioning import TestCausalQueryConditioning
 
+from test_ordered_segment_graph import TestOrderedSegmentGraph
+
+from test_ordered_segment_emit_c11 import TestOrderedSegmentEmitC11
+
 if __name__=='__main__':unittest.main()
