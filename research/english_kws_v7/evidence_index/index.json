@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    909
+    923
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11006,6 +11006,96 @@
         "固定报告及复现材料SHA 8074f4c8beb2f2cab76bdceb1b13d4f6af68ef3027333013d85eceea2837d847, 2bef5d82e8e4e37d1ade88b423014129aadca87fa491cd167536a93db3d0ffc6, 3dbd03bc8f4585d5e6e93344ead5b6eba2d4bf34e532c8386224518b192df7c6, 9a639f7ebb1c07478ef3a69e8488063146e119bd84534fed9b6708b50ed30727, dbe947467d9c68cf15e13816c5f989b5a4d4668834c9ede99d6c27d6451a90f3, 88fcd746a0c3cd6d0abf5e19d3c7061c41927ead3ed518b00778e9e38a3f0af7"
       ],
       "next_step": "下阶段应对完整路径的实际音素身份进行训练约束并联合开放拒绝，纠正弱物理末端与错误候选段校准，而非直接增加窗口或调整阈值；新声源需发音资格。"
+    },
+    {
+      "id": "V910-V911",
+      "versions": [
+        910,
+        911
+      ],
+      "title": "完整有序图结合逐出现音素身份与近音对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定父9ff91c372ce6a15d961beb198feb847a7ff7d187；43普通合格开发组，真实86流、相同两个既有因果骨干/投影/随机批次，图＋同PCM无关查询保持；三臂纯图、图加逐出现CTC、CTC加正确对竞争路径logistic排名；两lane六臂64步共384真实头/编码更新768流呈现。纯图与V900解冻所有权重数组逐项完全相同，非新增收益；CTC头实际更新。已暴露A纯图64/288、CTC34、CTC排名42；B纯图34/288、CTC30、排名20；旧B压力96/768→62/54。A普通CTC相对207→211/216但完整3→3/5，B226→224/225；不将CTC名义转写等同实际声学。",
+        "{'lane': 'A', 'arm': 'graph', 'all': {'events': 143, 'unrelated': 32, 'ctc_occ': 288, 'ctc_rank': 207, 'ctc_strict': 3, 'pos': 288, 'hit': 64, 'pos_above_blank': 125, 'unrelated_above_blank': 21, 'rank_unrelated': 250, 'wrong_role': 50, 'mistimed': 29}, 'third': {'events': 35, 'unrelated': 0, 'ctc_occ': 96, 'ctc_rank': 94, 'ctc_strict': 0, 'pos': 96, 'hit': 17, 'pos_above_blank': 30, 'unrelated_above_blank': 0, 'rank_unrelated': 81, 'wrong_role': 9, 'mistimed': 9}, 'stress': None}",
+        "{'lane': 'A', 'arm': 'ctc', 'all': {'events': 100, 'unrelated': 12, 'ctc_occ': 288, 'ctc_rank': 211, 'ctc_strict': 3, 'pos': 288, 'hit': 34, 'pos_above_blank': 76, 'unrelated_above_blank': 10, 'rank_unrelated': 221, 'wrong_role': 42, 'mistimed': 24}, 'third': {'events': 26, 'unrelated': 0, 'ctc_occ': 96, 'ctc_rank': 95, 'ctc_strict': 0, 'pos': 96, 'hit': 12, 'pos_above_blank': 22, 'unrelated_above_blank': 0, 'rank_unrelated': 73, 'wrong_role': 8, 'mistimed': 6}, 'stress': None}",
+        "{'lane': 'A', 'arm': 'ctc_rank', 'all': {'events': 101, 'unrelated': 16, 'ctc_occ': 288, 'ctc_rank': 216, 'ctc_strict': 5, 'pos': 288, 'hit': 42, 'pos_above_blank': 83, 'unrelated_above_blank': 12, 'rank_unrelated': 217, 'wrong_role': 37, 'mistimed': 22}, 'third': {'events': 27, 'unrelated': 0, 'ctc_occ': 96, 'ctc_rank': 93, 'ctc_strict': 2, 'pos': 96, 'hit': 15, 'pos_above_blank': 25, 'unrelated_above_blank': 0, 'rank_unrelated': 70, 'wrong_role': 6, 'mistimed': 6}, 'stress': None}",
+        "{'lane': 'B', 'arm': 'graph', 'all': {'events': 106, 'unrelated': 41, 'ctc_occ': 288, 'ctc_rank': 226, 'ctc_strict': 2, 'pos': 288, 'hit': 34, 'pos_above_blank': 90, 'unrelated_above_blank': 21, 'rank_unrelated': 264, 'mistimed': 39, 'wrong_role': 33}, 'third': {'events': 38, 'unrelated': 24, 'ctc_occ': 96, 'ctc_rank': 76, 'ctc_strict': 0, 'pos': 96, 'hit': 14, 'pos_above_blank': 24, 'unrelated_above_blank': 8, 'rank_unrelated': 86, 'mistimed': 8, 'wrong_role': 16}, 'stress': {'events': 254, 'unrelated': 75, 'ctc_occ': 768, 'ctc_rank': 591, 'ctc_strict': 4, 'pos': 768, 'hit': 96, 'pos_above_blank': 244, 'unrelated_above_blank': 58, 'rank_unrelated': 624, 'mistimed': 95, 'wrong_role': 63}}",
+        "{'lane': 'B', 'arm': 'ctc', 'all': {'events': 72, 'unrelated': 28, 'ctc_occ': 288, 'ctc_rank': 224, 'ctc_strict': 0, 'pos': 288, 'hit': 30, 'pos_above_blank': 46, 'unrelated_above_blank': 13, 'rank_unrelated': 228, 'mistimed': 23, 'wrong_role': 19}, 'third': {'events': 33, 'unrelated': 20, 'ctc_occ': 96, 'ctc_rank': 66, 'ctc_strict': 0, 'pos': 96, 'hit': 13, 'pos_above_blank': 15, 'unrelated_above_blank': 5, 'rank_unrelated': 77, 'mistimed': 7, 'wrong_role': 13}, 'stress': {'events': 196, 'unrelated': 79, 'ctc_occ': 768, 'ctc_rank': 592, 'ctc_strict': 0, 'pos': 768, 'hit': 62, 'pos_above_blank': 178, 'unrelated_above_blank': 62, 'rank_unrelated': 575, 'mistimed': 69, 'wrong_role': 65}}",
+        "{'lane': 'B', 'arm': 'ctc_rank', 'all': {'events': 54, 'unrelated': 34, 'ctc_occ': 288, 'ctc_rank': 225, 'ctc_strict': 5, 'pos': 288, 'hit': 20, 'pos_above_blank': 36, 'unrelated_above_blank': 17, 'rank_unrelated': 226, 'wrong_role': 13, 'mistimed': 21}, 'third': {'events': 25, 'unrelated': 19, 'ctc_occ': 96, 'ctc_rank': 64, 'ctc_strict': 0, 'pos': 96, 'hit': 11, 'pos_above_blank': 11, 'unrelated_above_blank': 5, 'rank_unrelated': 80, 'wrong_role': 9, 'mistimed': 5}, 'stress': {'events': 168, 'unrelated': 79, 'ctc_occ': 768, 'ctc_rank': 603, 'ctc_strict': 2, 'pos': 768, 'hit': 54, 'pos_above_blank': 142, 'unrelated_above_blank': 66, 'rank_unrelated': 561, 'mistimed': 56, 'wrong_role': 58}}",
+        "固定报告及复现材料SHA 5a0a9a8b4ef929877fb6d1dd5db3ff77bb5e1c6d687d9f21ef0fcf9b01310e89, 7011e372c8d2a27e5386044ff1b3aa72e5bd7c146ccdfe893dbddd6284da6b39, 7a16d65acd68ccbd0cc5799831b77e98e59bd2d1bdc32b3088a3bb1785a6d7cf, f9ced25844d2d4e04dfc20da0a811cc0cab95adb17ed60706c0f6789572064eb, 2ec04bfc44e1a197b488d7dfee6099310ea8381f45684c6e5a073793f9afd177"
+      ],
+      "next_step": "将具体音素身份直接进入每一个有序路径状态，并在新词族冻结验证。"
+    },
+    {
+      "id": "V912-V916",
+      "versions": [
+        912,
+        913,
+        914,
+        915,
+        916
+      ],
+      "title": "独立新普通词族和同源前端成对验证原件",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "16新普通词族，192主组真实原始WAV＋14个Flock原生G2P不同token实际原件，206不同原始WAV、162.96秒、0剪切；18同token行精确原件引用，不冒称新独立声源。224观察行448实际前向，其中36重复原件观察器前向保留控制；三神经渲染器，Piper两新voice，B额外Flock原生同源分组不纳入主指标。A主双相对38/48、双严格4；B主双相对30/48、双严格0，Flock直输6/16，native5/16，同源不构成新独立来源。无任何目标/近音训练。",
+        "{'held|A|all': {'pairs': 48, 'dual_relative': 38, 'dual_strict': 4}, 'held|A|piper': {'pairs': 16, 'dual_relative': 12, 'dual_strict': 0}, 'held|A|kale': {'pairs': 16, 'dual_relative': 15, 'dual_strict': 3}, 'held|A|flock': {'pairs': 16, 'dual_relative': 11, 'dual_strict': 1}, 'held|B|all': {'pairs': 64, 'dual_relative': 35, 'dual_strict': 0}, 'held|B|piper': {'pairs': 16, 'dual_relative': 12, 'dual_strict': 0}, 'held|B|kale': {'pairs': 16, 'dual_relative': 12, 'dual_strict': 0}, 'held|B|flock': {'pairs': 16, 'dual_relative': 6, 'dual_strict': 0}, 'held|B|flock-native': {'pairs': 16, 'dual_relative': 5, 'dual_strict': 0}}",
+        "固定报告及复现材料SHA 9ad34b92a286e301895bff4026e6a068780761af84f984abcc88cea0ed5b7afb, cbff7101a8958038eab719d8bca2540a31b75a1dd2745abd73e1158e19b63bed, 856cbdd60c218bcad249dee0f325c2d8c6997f6b29da7a25d2d4f23eda3acf71, 62f05348f0a1c5a066a6813a7ae01aaf827d9023ccadaf3f1f0a5eeb4f30ed60, 1b60413828b1598de95c28650baee7a5d409a1c75f8e13af349e1ae35fbba7db, 3f2ed3c4cfd04a2e50b737f1e4598ca2f5b78fda421a2e25af8d3250aa5498e9, 5491d34c67872e569abc3ba6153393fe88bcf78629830b5801fff455ddcb49fd, bfd1e53313b0253a5d8553684d4e6ddad91465bd0066533e84dbf7c7fb2adc5b, 583ac16b394e1b04c19e996ff859c668e54f97cae60cb24f0a20cd757a2be765, 1119fbe074aeccd164e36b533643c9db65d5adff9710f10a67a16beb5db3dcf4"
+      ],
+      "next_step": "原始源全部评价，native同源额外诊断与主组分离，禁止筛选造成功。"
+    },
+    {
+      "id": "V917-V920",
+      "versions": [
+        917,
+        918,
+        919,
+        920
+      ],
+      "title": "有序图逐状态音素身份anchor与同源G2P反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "直接为每个音素状态提供有界音素对blank log odds，边界提供blank对其他音素；精确梯度/平移不变，图路径训练直接更新CTC头和因果编码器，不将同架构另一个头当独立观察器。相同开发/预算，2lane两臂anchor、anchor+CTC排名，共256头/编码更新512流呈现；已暴露A69/288、43/288，B30/288、9/288；旧B压力75/768、13/768；参考纯图96。",
+        "Flock同voice同seed前端16对，其中实际改变8对双相对4→3/8、1获2失；同token 8对2→2且逐SHA复用一致。原生前端不能解决B声源资格。",
+        "{'lane': 'A', 'arm': 'anchor', 'held': {'events': 141, 'unrelated': 41, 'ctc_occ': 288, 'ctc_rank': 226, 'ctc_strict': 0, 'pos': 288, 'hit': 69, 'pos_above_blank': 132, 'unrelated_above_blank': 34, 'rank_unrelated': 260, 'wrong_role': 43, 'mistimed': 29}, 'stress': None}",
+        "{'lane': 'A', 'arm': 'anchor_ctc', 'held': {'events': 101, 'unrelated': 22, 'ctc_occ': 288, 'ctc_rank': 209, 'ctc_strict': 4, 'pos': 288, 'hit': 43, 'pos_above_blank': 92, 'unrelated_above_blank': 18, 'rank_unrelated': 220, 'mistimed': 25, 'wrong_role': 33}, 'stress': None}",
+        "{'lane': 'B', 'arm': 'anchor', 'held': {'events': 111, 'unrelated': 20, 'ctc_occ': 288, 'ctc_rank': 228, 'ctc_strict': 4, 'pos': 288, 'hit': 30, 'pos_above_blank': 94, 'unrelated_above_blank': 11, 'rank_unrelated': 277, 'mistimed': 50, 'wrong_role': 31}, 'stress': {'events': 199, 'unrelated': 47, 'ctc_occ': 768, 'ctc_rank': 595, 'ctc_strict': 0, 'pos': 768, 'hit': 75, 'pos_above_blank': 162, 'unrelated_above_blank': 33, 'rank_unrelated': 650, 'mistimed': 61, 'wrong_role': 63}}",
+        "{'lane': 'B', 'arm': 'anchor_ctc', 'held': {'events': 34, 'unrelated': 22, 'ctc_occ': 288, 'ctc_rank': 232, 'ctc_strict': 0, 'pos': 288, 'hit': 9, 'pos_above_blank': 28, 'unrelated_above_blank': 13, 'rank_unrelated': 222, 'wrong_role': 11, 'mistimed': 14}, 'stress': {'events': 66, 'unrelated': 55, 'ctc_occ': 768, 'ctc_rank': 606, 'ctc_strict': 1, 'pos': 768, 'hit': 13, 'pos_above_blank': 48, 'unrelated_above_blank': 45, 'rank_unrelated': 528, 'wrong_role': 18, 'mistimed': 35}}",
+        "固定报告及复现材料SHA 5ecf03b9ae844718aaf97e1fcccbd7e378fd0c7ae73939a01f081102bfa18022, a31511aafaab32398ef7be0da3afca07dfe1a583ff87fdad8a676b7dbc43b5de, 9171a1273a6220036b643627469190252a1f4e435a83d4784f5f0e4fc21e8c5d, 577686e71e5903fe21e756d31175c793a5f3250751f9e394c4cdea1f64555b8f, 361a2cc668d636fffe2928ba4192ec186cd8fa1fb6258b019589f45054bfaf29, dcce35c09cdd77187c8fa41cfb5d546516f153d53873af8c7c7f3180b2d48a05"
+      ],
+      "next_step": "固定五种训练方式工件及声源计划，新留组完整路径、普通音素身份和无关词联合评价。"
+    },
+    {
+      "id": "V921-V923",
+      "versions": [
+        921,
+        922,
+        923
+      ],
+      "title": "独立新词族联合身份训练反证与FP32完整anchor验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "实际448连续流，主组三来源384流、额外B原生前端64流，不合并独立来源；每lane5固定头共2240实际流评分，无重训、阈值不变、四布局含零静音重复/竞争。A主纯图107/768错角色102无关141；CTC89错126无关187；排名90错129无关176；anchor98错70无关67，召回下降，错误下降；anchor+CTC91错80无关103。A anchor排名无关617/768优于566，但原始普通完整音素CTC0/768仍未解决。B主纯图62/768错31无关4，CTC71错34无关4，CTC排名67错15无关4，anchor61错58无关6，anchor+CTC32错6无关0。B排名第三源16/256较纯图25/256下降。A anchor配对55保留52丢43获，B排名31保留31丢36获，不能晋升。",
+        "实际FP32 C11完整phone anchor+精确多起点环+不重叠角色发射，主组实际原PCM衍生特征，非整链或SSC305；{'A': {'anchor': {'streams': 192, 'frames': 16298, 'score_checks': 718422, 'max_norm_score_error': 1.6088941645620025e-06, 'event_sequence_changes': 0, 'peak_ring_scratch_bytes': 2912, 'host_wrapper_cpu_ns': 1752892635}, 'anchor_ctc': {'streams': 192, 'frames': 16298, 'score_checks': 718422, 'max_norm_score_error': 1.2753101747975393e-06, 'event_sequence_changes': 0, 'peak_ring_scratch_bytes': 2912, 'host_wrapper_cpu_ns': 1509090194}}, 'B': {'anchor': {'streams': 192, 'frames': 17362, 'score_checks': 767084, 'max_norm_score_error': 1.5968826518886203e-06, 'event_sequence_changes': 0, 'peak_ring_scratch_bytes': 2912, 'host_wrapper_cpu_ns': 2006294224}, 'anchor_ctc': {'streams': 192, 'frames': 17362, 'score_checks': 767084, 'max_norm_score_error': 1.3890042849240558e-06, 'event_sequence_changes': 0, 'peak_ring_scratch_bytes': 2912, 'host_wrapper_cpu_ns': 1577493755}}}",
+        "220项自动测试三模式通过。共10训练组640头及640真实编码器步、1280流呈现，206原始WAV及448观察器前向（含36重复控制）；没有目标训练和产品验收。",
+        "{'lane': 'A', 'arm': 'graph', 'primary': {'events': 317, 'unrelated': 141, 'ctc_occ': 768, 'ctc_rank': 582, 'ctc_strict': 0, 'pos': 768, 'hit': 107, 'pos_above_blank': 297, 'unrelated_above_blank': 119, 'rank_unrelated': 566, 'mistimed': 108, 'wrong_role': 102}, 'third': {'events': 101, 'unrelated': 46, 'ctc_occ': 256, 'ctc_rank': 183, 'ctc_strict': 0, 'pos': 256, 'hit': 25, 'pos_above_blank': 94, 'unrelated_above_blank': 33, 'rank_unrelated': 193, 'mistimed': 41, 'wrong_role': 35}, 'native_same_lineage': None, 'paired': None}",
+        "{'lane': 'A', 'arm': 'ctc', 'primary': {'events': 335, 'unrelated': 187, 'ctc_occ': 768, 'ctc_rank': 534, 'ctc_strict': 1, 'pos': 768, 'hit': 89, 'pos_above_blank': 313, 'unrelated_above_blank': 143, 'rank_unrelated': 547, 'wrong_role': 126, 'mistimed': 120}, 'third': {'events': 100, 'unrelated': 66, 'ctc_occ': 256, 'ctc_rank': 194, 'ctc_strict': 0, 'pos': 256, 'hit': 25, 'pos_above_blank': 93, 'unrelated_above_blank': 48, 'rank_unrelated': 189, 'wrong_role': 39, 'mistimed': 36}, 'native_same_lineage': None, 'paired': {'pos': 768, 'shared': 50, 'lost': 57, 'gained': 39, 'both_miss': 622}}",
+        "{'lane': 'A', 'arm': 'ctc_rank', 'primary': {'events': 334, 'unrelated': 176, 'ctc_occ': 768, 'ctc_rank': 534, 'ctc_strict': 2, 'pos': 768, 'hit': 90, 'pos_above_blank': 310, 'unrelated_above_blank': 140, 'rank_unrelated': 550, 'wrong_role': 129, 'mistimed': 115}, 'third': {'events': 101, 'unrelated': 62, 'ctc_occ': 256, 'ctc_rank': 192, 'ctc_strict': 0, 'pos': 256, 'hit': 21, 'pos_above_blank': 93, 'unrelated_above_blank': 45, 'rank_unrelated': 191, 'wrong_role': 42, 'mistimed': 38}, 'native_same_lineage': None, 'paired': {'pos': 768, 'shared': 52, 'lost': 55, 'gained': 38, 'both_miss': 623}}",
+        "{'lane': 'A', 'arm': 'anchor', 'primary': {'events': 225, 'unrelated': 67, 'ctc_occ': 768, 'ctc_rank': 541, 'ctc_strict': 0, 'pos': 768, 'hit': 98, 'pos_above_blank': 209, 'unrelated_above_blank': 45, 'rank_unrelated': 617, 'wrong_role': 70, 'mistimed': 57}, 'third': {'events': 63, 'unrelated': 24, 'ctc_occ': 256, 'ctc_rank': 180, 'ctc_strict': 0, 'pos': 256, 'hit': 21, 'pos_above_blank': 59, 'unrelated_above_blank': 11, 'rank_unrelated': 212, 'wrong_role': 23, 'mistimed': 19}, 'native_same_lineage': None, 'paired': {'pos': 768, 'shared': 55, 'lost': 52, 'gained': 43, 'both_miss': 618}}",
+        "{'lane': 'A', 'arm': 'anchor_ctc', 'primary': {'events': 260, 'unrelated': 103, 'ctc_occ': 768, 'ctc_rank': 536, 'ctc_strict': 2, 'pos': 768, 'hit': 91, 'pos_above_blank': 233, 'unrelated_above_blank': 85, 'rank_unrelated': 552, 'wrong_role': 80, 'mistimed': 89}, 'third': {'events': 82, 'unrelated': 46, 'ctc_occ': 256, 'ctc_rank': 194, 'ctc_strict': 0, 'pos': 256, 'hit': 23, 'pos_above_blank': 70, 'unrelated_above_blank': 34, 'rank_unrelated': 188, 'wrong_role': 31, 'mistimed': 28}, 'native_same_lineage': None, 'paired': {'pos': 768, 'shared': 53, 'lost': 54, 'gained': 38, 'both_miss': 623}}",
+        "{'lane': 'B', 'arm': 'graph', 'primary': {'events': 154, 'unrelated': 4, 'ctc_occ': 768, 'ctc_rank': 574, 'ctc_strict': 1, 'pos': 768, 'hit': 62, 'pos_above_blank': 139, 'unrelated_above_blank': 2, 'rank_unrelated': 695, 'mistimed': 61, 'wrong_role': 31}, 'third': {'events': 47, 'unrelated': 2, 'ctc_occ': 256, 'ctc_rank': 162, 'ctc_strict': 0, 'pos': 256, 'hit': 25, 'pos_above_blank': 40, 'unrelated_above_blank': 2, 'rank_unrelated': 235, 'mistimed': 14, 'wrong_role': 8}, 'native_same_lineage': {'events': 48, 'unrelated': 1, 'ctc_occ': 256, 'ctc_rank': 162, 'ctc_strict': 0, 'pos': 256, 'hit': 29, 'pos_above_blank': 43, 'unrelated_above_blank': 1, 'rank_unrelated': 222, 'mistimed': 10, 'wrong_role': 9}, 'paired': None}",
+        "{'lane': 'B', 'arm': 'ctc', 'primary': {'events': 148, 'unrelated': 4, 'ctc_occ': 768, 'ctc_rank': 599, 'ctc_strict': 4, 'pos': 768, 'hit': 71, 'pos_above_blank': 136, 'unrelated_above_blank': 0, 'rank_unrelated': 685, 'mistimed': 43, 'wrong_role': 34}, 'third': {'events': 38, 'unrelated': 0, 'ctc_occ': 256, 'ctc_rank': 181, 'ctc_strict': 0, 'pos': 256, 'hit': 20, 'pos_above_blank': 35, 'unrelated_above_blank': 0, 'rank_unrelated': 230, 'mistimed': 12, 'wrong_role': 6}, 'native_same_lineage': {'events': 34, 'unrelated': 0, 'ctc_occ': 256, 'ctc_rank': 163, 'ctc_strict': 0, 'pos': 256, 'hit': 21, 'pos_above_blank': 34, 'unrelated_above_blank': 0, 'rank_unrelated': 214, 'mistimed': 7, 'wrong_role': 6}, 'paired': {'pos': 768, 'shared': 33, 'lost': 29, 'gained': 38, 'both_miss': 668}}",
+        "{'lane': 'B', 'arm': 'ctc_rank', 'primary': {'events': 120, 'unrelated': 4, 'ctc_occ': 768, 'ctc_rank': 613, 'ctc_strict': 5, 'pos': 768, 'hit': 67, 'pos_above_blank': 123, 'unrelated_above_blank': 0, 'rank_unrelated': 694, 'mistimed': 38, 'wrong_role': 15}, 'third': {'events': 26, 'unrelated': 0, 'ctc_occ': 256, 'ctc_rank': 179, 'ctc_strict': 0, 'pos': 256, 'hit': 16, 'pos_above_blank': 24, 'unrelated_above_blank': 0, 'rank_unrelated': 237, 'mistimed': 7, 'wrong_role': 3}, 'native_same_lineage': {'events': 27, 'unrelated': 0, 'ctc_occ': 256, 'ctc_rank': 162, 'ctc_strict': 0, 'pos': 256, 'hit': 18, 'pos_above_blank': 26, 'unrelated_above_blank': 0, 'rank_unrelated': 220, 'mistimed': 6, 'wrong_role': 3}, 'paired': {'pos': 768, 'shared': 31, 'lost': 31, 'gained': 36, 'both_miss': 670}}",
+        "{'lane': 'B', 'arm': 'anchor', 'primary': {'events': 167, 'unrelated': 6, 'ctc_occ': 768, 'ctc_rank': 564, 'ctc_strict': 0, 'pos': 768, 'hit': 61, 'wrong_role': 58, 'pos_above_blank': 161, 'unrelated_above_blank': 0, 'rank_unrelated': 698, 'mistimed': 48}, 'third': {'events': 50, 'unrelated': 4, 'ctc_occ': 256, 'ctc_rank': 154, 'ctc_strict': 0, 'pos': 256, 'hit': 25, 'wrong_role': 17, 'pos_above_blank': 48, 'unrelated_above_blank': 0, 'rank_unrelated': 235, 'mistimed': 8}, 'native_same_lineage': {'events': 43, 'unrelated': 4, 'ctc_occ': 256, 'ctc_rank': 159, 'ctc_strict': 0, 'pos': 256, 'hit': 26, 'wrong_role': 11, 'pos_above_blank': 41, 'unrelated_above_blank': 0, 'rank_unrelated': 224, 'mistimed': 6}, 'paired': {'pos': 768, 'shared': 23, 'lost': 39, 'gained': 38, 'both_miss': 668}}",
+        "{'lane': 'B', 'arm': 'anchor_ctc', 'primary': {'events': 47, 'unrelated': 0, 'ctc_occ': 768, 'ctc_rank': 610, 'ctc_strict': 4, 'pos': 768, 'hit': 32, 'pos_above_blank': 47, 'unrelated_above_blank': 0, 'rank_unrelated': 697, 'mistimed': 9, 'wrong_role': 6}, 'third': {'events': 15, 'unrelated': 0, 'ctc_occ': 256, 'ctc_rank': 183, 'ctc_strict': 0, 'pos': 256, 'hit': 9, 'pos_above_blank': 17, 'unrelated_above_blank': 0, 'rank_unrelated': 232, 'mistimed': 5, 'wrong_role': 1}, 'native_same_lineage': {'events': 15, 'unrelated': 0, 'ctc_occ': 256, 'ctc_rank': 169, 'ctc_strict': 0, 'pos': 256, 'hit': 9, 'pos_above_blank': 17, 'unrelated_above_blank': 0, 'rank_unrelated': 230, 'mistimed': 5, 'wrong_role': 1}, 'paired': {'pos': 768, 'shared': 17, 'lost': 45, 'gained': 15, 'both_miss': 691}}",
+        "固定报告及复现材料SHA ad2a3d69f2861be8ab9a787e0fad208623319a51c02a0f1103572bb4de20d38e, 428b8aef038ddc7befa35eec4eb67384e6586470c62049bc04db101babc4cc32, a9064da48173ba23823bcbfd43803ef9efe5ea8953139b79016df915b3d84378, a1c9338c4b7e34b906b7f29fc2e746e03fb9cf13f2fd47e0b46461080cea9575, 976f4cea23a03bd680c9f6116c693d8a3b8a006a4a0c75d8bc0af104c84af8fd, 3e545db3483d26df043b6d80e5615cc92faf952361f17ce53e6fe646a3da1fa5"
+      ],
+      "next_step": "应优先攻坚高质量、可独立验证的语料源及声学身份；明确候选仅适于研究，不能以错误拒绝提升牺牲召回。新源元数据候选Kokoro 82M Apache-2.0及Pocket TTS CC-BY-4.0，仅查阅发布资料未下载/运行，须登记来源、许可、声线和实际发音；禁用真人录音克隆。"
     }
   ]
 }

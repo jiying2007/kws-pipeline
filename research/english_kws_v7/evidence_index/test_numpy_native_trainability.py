@@ -513,4 +513,10 @@ from test_ordered_segment_graph import TestOrderedSegmentGraph
 
 from test_ordered_segment_emit_c11 import TestOrderedSegmentEmitC11
 
+from test_paired_phone_identity import TestPairedPhoneIdentity
+
+from test_phone_identity_anchor import TestPhoneIdentityAnchor
+
+from test_phone_identity_anchor_c11 import TestPhoneIdentityAnchorC11
+
 if __name__=='__main__':unittest.main()
