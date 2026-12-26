@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1015
+    1029
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -11990,6 +11990,154 @@
         "固定报告及复现材料SHA 2c3047cbdda68e6f1e098591031ca10db0647b5e8ff9c335e2049bc12fb7e5fd, 708d14bdf23501298a1b7b11cf5225ed71b79d3e80ffe1e249696521eb390f76, 0bfb148d737523b56f62ae43921f01eae36140a3833c4d2c4294f29a0a8bd2a5, ce5592c2b311642a4b06bf362d1b689f8f72356f9d373f37eacba6346a8995ad, 711806217e994a5f555b851c32e3708bd8ab877e02aac2e80a47065d76cd1814, 99e68752afb4a10bd4cb274b476605bba8bbc78f20be4670857ad8c265fe810a, 1bfd24bf6df29ffcffd6ad99365351b5a76f4f3b59012f9b6ef6513defda1499, 1143939a9e35d052f3192a02fe01b25e26e29b68a16d298e2c42872b1ceb9078, 24f4da5506ef475d3a5af408be26026373d80c7ab43229ed318f55b20d973c12, aa2e5d1388aa6603a9959e7d505e49e8430e26500886dfe6e1e608e9e80bed60, a620fb3e282aca53d25a1bec6cdb8d7424afed1c43775b86b40cf9c0ac4027de"
       ],
       "next_step": "优先实现真目标严格发音准入，查明完整路径尤其弱元音与词尾；不要把普通词相对得分或孤立目标意图当作可部署模型。"
+    },
+    {
+      "id": "V1016-V1017",
+      "versions": [
+        1016,
+        1017
+      ],
+      "title": "全音位块无拼写CTC竞争及双目标弱点定位",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "父102a4822737ab7b629f2494367b21c73ba7a45c5。V1012真实冻结16目标原件三观察器48后验，按完整原生音位块（双元音多token整体）精确逐位删除和替换，而非强制定位当标签。音位完全通过需canonical高于删除及有限替换，非校准真值；HuBERT强弱AH同token明确不可用作身份对照。312位置观察，双观察器A /h/3/8、EH3/8、R7/8；B初始V5/8、弱schwa 0/8、S和N各7/8；定位到真实主要问题。",
+        "{'A|whistle': {'all_positions': 1, 'strict': 1, 'positions': [{'phone': 'HH', 'delete_pass': 3, 'sub_pass': 5, 'both': 3, 'median_del': -0.5813564525678334, 'median_sub': 0.021308444197996046}, {'phone': 'EY', 'delete_pass': 6, 'sub_pass': 6, 'both': 6, 'median_del': 2.774999490080006, 'median_sub': 1.6079455169268497}, {'phone': 'M', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 8.505844677240082, 'median_sub': 5.411837339231205}, {'phone': 'EH', 'delete_pass': 7, 'sub_pass': 3, 'both': 3, 'median_del': 3.9848693699455064, 'median_sub': -0.3721693426124908}, {'phone': 'R', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 5.156931960930889, 'median_sub': 9.229451187201702}, {'phone': 'OW', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 12.270916732640824, 'median_sub': 6.834572352548589}]}}",
+        "{'A|hubert': {'all_positions': 4, 'strict': 2, 'positions': [{'phone': 'HH', 'delete_pass': 6, 'sub_pass': 7, 'both': 6, 'median_del': 1.9930596553325368, 'median_sub': 6.074410586453693}, {'phone': 'EY', 'delete_pass': 8, 'sub_pass': 6, 'both': 6, 'median_del': 3.397593916427395, 'median_sub': 2.143885136278973}, {'phone': 'M', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 3.547522118992926, 'median_sub': 5.932378728187045}, {'phone': 'EH', 'delete_pass': 7, 'sub_pass': 6, 'both': 6, 'median_del': 2.837741440339689, 'median_sub': 1.5721816872416126}, {'phone': 'R', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 0.7803389145893771, 'median_sub': 4.95899961038274}, {'phone': 'OW', 'delete_pass': 7, 'sub_pass': 7, 'both': 6, 'median_del': 0.7659376610461999, 'median_sub': 1.0451590689729886}]}}",
+        "{'A|third': {'all_positions': 0, 'strict': 0, 'positions': [{'phone': 'HH', 'delete_pass': 4, 'sub_pass': 6, 'both': 3, 'median_del': 0.06596490029751223, 'median_sub': 4.428140775610966}, {'phone': 'EY', 'delete_pass': 8, 'sub_pass': 7, 'both': 7, 'median_del': 4.202639673562981, 'median_sub': 3.185005949643876}, {'phone': 'M', 'delete_pass': 8, 'sub_pass': 7, 'both': 7, 'median_del': 4.568233513921603, 'median_sub': 5.827986307575925}, {'phone': 'EH', 'delete_pass': 7, 'sub_pass': 3, 'both': 2, 'median_del': 2.923800273827754, 'median_sub': -0.13965371575325936}, {'phone': 'R', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 0.9722711464622922, 'median_sub': 1.4160253874250621}, {'phone': 'OW', 'delete_pass': 6, 'sub_pass': 8, 'both': 6, 'median_del': 1.5321386554662766, 'median_sub': 1.5625376946880465}]}}",
+        "{'A|dual|HH': {'both': 3, 'triple': 3}}",
+        "{'A|dual|EY': {'both': 6, 'triple': 6}}",
+        "{'A|dual|M': {'both': 7, 'triple': 7}}",
+        "{'A|dual|EH': {'both': 3, 'triple': 1}}",
+        "{'A|dual|R': {'both': 7, 'triple': 7}}",
+        "{'A|dual|OW': {'both': 6, 'triple': 5}}",
+        "{'B|whistle': {'all_positions': 0, 'strict': 0, 'positions': [{'phone': 'HH', 'delete_pass': 8, 'sub_pass': 8, 'both': 8, 'median_del': 2.7452896853240807, 'median_sub': 5.498201684411062}, {'phone': 'EY', 'delete_pass': 6, 'sub_pass': 5, 'both': 5, 'median_del': 4.383873902933195, 'median_sub': 1.8326922261708765}, {'phone': 'V', 'delete_pass': 8, 'sub_pass': 5, 'both': 5, 'median_del': 6.252176625351718, 'median_sub': 0.9841000871004395}, {'phone': 'OW', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 4.098948410867167, 'median_sub': 1.694119585598064}, {'phone': 'S', 'delete_pass': 8, 'sub_pass': 7, 'both': 7, 'median_del': 4.742047543133642, 'median_sub': 3.1601334103960284}, {'phone': 'AH0', 'delete_pass': 0, 'sub_pass': 0, 'both': 0, 'median_del': -5.520399097722801, 'median_sub': -2.3759384570690574}, {'phone': 'N', 'delete_pass': 8, 'sub_pass': 8, 'both': 8, 'median_del': 1.6208674960588523, 'median_sub': 6.456911319621852}]}}",
+        "{'B|hubert': {'all_positions': 2, 'strict': 2, 'positions': [{'phone': 'HH', 'delete_pass': 7, 'sub_pass': 8, 'both': 7, 'median_del': 2.6658198995754923, 'median_sub': 6.920030155585802}, {'phone': 'EY', 'delete_pass': 7, 'sub_pass': 5, 'both': 5, 'median_del': 1.4782123031225876, 'median_sub': 0.5165606189277279}, {'phone': 'V', 'delete_pass': 8, 'sub_pass': 8, 'both': 8, 'median_del': 1.8320002682440513, 'median_sub': 3.0306540816741796}, {'phone': 'OW', 'delete_pass': 7, 'sub_pass': 4, 'both': 4, 'median_del': 0.8554966979987517, 'median_sub': 0.0625952462956616}, {'phone': 'S', 'delete_pass': 8, 'sub_pass': 8, 'both': 8, 'median_del': 2.3605306371615646, 'median_sub': 2.2102957121496463}, {'phone': 'AH0', 'delete_pass': 6, 'sub_pass': 8, 'both': 6, 'median_del': 0.6531693100368368, 'median_sub': 1.5854751896693586}, {'phone': 'N', 'delete_pass': 7, 'sub_pass': 8, 'both': 7, 'median_del': 1.1081592819195687, 'median_sub': 3.7586514067603165}]}}",
+        "{'B|third': {'all_positions': 5, 'strict': 0, 'positions': [{'phone': 'HH', 'delete_pass': 7, 'sub_pass': 7, 'both': 7, 'median_del': 1.5923188637899006, 'median_sub': 5.545592783902681}, {'phone': 'EY', 'delete_pass': 8, 'sub_pass': 7, 'both': 7, 'median_del': 4.72537583524502, 'median_sub': 3.0603963436920196}, {'phone': 'V', 'delete_pass': 8, 'sub_pass': 8, 'both': 8, 'median_del': 6.295564992078483, 'median_sub': 2.628134733348154}, {'phone': 'OW', 'delete_pass': 8, 'sub_pass': 7, 'both': 7, 'median_del': 4.784241462187856, 'median_sub': 2.000209176664237}, {'phone': 'S', 'delete_pass': 8, 'sub_pass': 8, 'both': 8, 'median_del': 4.954304477572179, 'median_sub': 2.511885054433355}, {'phone': 'AH0', 'delete_pass': 8, 'sub_pass': 8, 'both': 8, 'median_del': 1.940500672805498, 'median_sub': 0.9889053340043974}, {'phone': 'N', 'delete_pass': 7, 'sub_pass': 8, 'both': 7, 'median_del': 3.7979900323991798, 'median_sub': 2.6133173936703473}]}}",
+        "{'B|dual|HH': {'both': 7, 'triple': 7}}",
+        "{'B|dual|EY': {'both': 5, 'triple': 5}}",
+        "{'B|dual|V': {'both': 5, 'triple': 5}}",
+        "{'B|dual|OW': {'both': 4, 'triple': 4}}",
+        "{'B|dual|S': {'both': 7, 'triple': 7}}",
+        "{'B|dual|AH0': {'both': 0, 'triple': 0}}",
+        "{'B|dual|N': {'both': 7, 'triple': 6}}",
+        "固定报告及复现材料SHA c653ed1c7a4029395c6521ae372a6280db2ceb1a699408e7cc902f771df2e990, 5e44d0e74bce85e9ea34505f0c84ff06794108073f6fca24a5bbc1b2315dd3ec, 6d504513cb1faf0893e7c9726be57aab5f695bab71cea82f401030896467a3ca, 8556b1409f7f11cadc89c6ef4f98ede478fd58de8a209a94eb13106bd6456939, b423e7537fc7b59536f08fd23324062061a265740e469d920e60ed5568bd25fe"
+      ],
+      "next_step": "实际原生变体、局部持续时间与等量sham，不将相对证据当作完整准入。"
+    },
+    {
+      "id": "V1018-V1022",
+      "versions": [
+        1018,
+        1019,
+        1020,
+        1021,
+        1022
+      ],
+      "title": "真实目标时长/原生音位控制与等量sham反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "72实际新目标原生变体三模型根，16实际Flock局部时长变体；各自全部独特PCM、无削顶，合计88新原音，264真实观察器前向。Flock四个基线不改时长精确重渲PCM哈希一致，逐音位时长改变与等总长sham，不能视为实际音素声学边界。A载体去重音、速度、独立尾词、H删除及EH删除/替换；B速度、独立词、schwa应力/删除/替换及S-Z。仅不改完整发音意图变体单列诊断，独立词为另合同。无目标训练。",
+        "{'group': 'A|baseline', 'rows': 8, 'dual_all': 1, 'triple_all': 0, 'dual_strict': 1, 'triple_strict': 0, 'dual_both_gate': 1, 'positions': {'HH': {'dual_pass': 3, 'triple_pass': 3, 'whistle_delete_median': -0.5813564525678334}, 'EY': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 2.774999490080006}, 'M': {'dual_pass': 7, 'triple_pass': 7, 'whistle_delete_median': 8.505844677240082}, 'EH': {'dual_pass': 3, 'triple_pass': 1, 'whistle_delete_median': 3.9848693699455064}, 'R': {'dual_pass': 7, 'triple_pass': 7, 'whistle_delete_median': 5.156931960930889}, 'OW': {'dual_pass': 6, 'triple_pass': 5, 'whistle_delete_median': 12.270916732640824}}}",
+        "{'group': 'A|carrier_unstressed', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': -0.04480969552511915}, 'EY': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 1.1270876293125012}, 'M': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 6.109673866670359}, 'EH': {'dual_pass': 3, 'triple_pass': 1, 'whistle_delete_median': 1.810241548554289}, 'R': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 6.220921095120776}, 'OW': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 13.094924336483128}}}",
+        "{'group': 'A|eh_local', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 1, 'triple_pass': 0, 'whistle_delete_median': -0.711306190179418}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 1.8711769579183075}, 'M': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 5.340862925285652}, 'EH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': 1.5833222599790906}, 'R': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 3.5720817012601094}, 'OW': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': 9.06812038906124}}}",
+        "{'group': 'A|eh_sub_ae', 'rows': 6, 'dual_all': 2, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 3, 'triple_pass': 3, 'whistle_delete_median': 0.1323646544930277}, 'EY': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 4.428982161880646}, 'M': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 8.13926177951563}, 'EH': {'dual_pass': 5, 'triple_pass': 1, 'whistle_delete_median': 5.009685795186501}, 'R': {'dual_pass': 6, 'triple_pass': 5, 'whistle_delete_median': 5.094219082314114}, 'OW': {'dual_pass': 5, 'triple_pass': 3, 'whistle_delete_median': 8.011432685280365}}}",
+        "{'group': 'A|h_local', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 1, 'triple_pass': 0, 'whistle_delete_median': 0.6482320980452729}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 5.286461540545682}, 'M': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 5.782000228125908}, 'EH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': 2.85203667322639}, 'R': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 4.157294830513353}, 'OW': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': 6.62241557329013}}}",
+        "{'group': 'A|joint', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -0.18468692570876222}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 2.994689187939312}, 'M': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 4.2430558025718685}, 'EH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': 0.12868879950819112}, 'R': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 3.648291493893471}, 'OW': {'dual_pass': 2, 'triple_pass': 1, 'whistle_delete_median': 8.775861101762818}}}",
+        "{'group': 'A|joint_sham', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -0.8013189712222712}, 'EY': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 2.7547174855038032}, 'M': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 5.611270049602759}, 'EH': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 0.21357489679597785}, 'R': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 3.969549688088436}, 'OW': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 10.61562050138366}}}",
+        "{'group': 'A|no_eh', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': 1.0083852392778274}, 'EY': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 5.513477837957563}, 'M': {'dual_pass': 3, 'triple_pass': 3, 'whistle_delete_median': 0.1176974591461244}, 'EH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -5.121172896594953}, 'R': {'dual_pass': 3, 'triple_pass': 1, 'whistle_delete_median': 4.074233125396508}, 'OW': {'dual_pass': 6, 'triple_pass': 5, 'whistle_delete_median': 6.236688520199503}}}",
+        "{'group': 'A|no_h', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -8.733499091432034}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': -11.357119355437032}, 'M': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 8.261535732355648}, 'EH': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 3.1070056000119033}, 'R': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 8.645147591244678}, 'OW': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 15.704685461564425}}}",
+        "{'group': 'A|slow150', 'rows': 6, 'dual_all': 1, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 0.8800482726123051}, 'EY': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 2.7248861723313715}, 'M': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 6.86034011730451}, 'EH': {'dual_pass': 2, 'triple_pass': 1, 'whistle_delete_median': 2.404565719328563}, 'R': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 6.080033121477016}, 'OW': {'dual_pass': 5, 'triple_pass': 4, 'whistle_delete_median': 15.64301227982941}}}",
+        "{'group': 'A|word_only', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'M': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 3.8494659239074607}, 'EH': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -0.9522655920982346}, 'R': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 8.515353172384353}, 'OW': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 11.119806207530477}}}",
+        "{'group': 'B|baseline', 'rows': 8, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 7, 'triple_pass': 7, 'whistle_delete_median': 2.7452896853240807}, 'EY': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 4.383873902933195}, 'V': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 6.252176625351718}, 'OW': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 4.098948410867167}, 'S': {'dual_pass': 7, 'triple_pass': 7, 'whistle_delete_median': 4.742047543133642}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -5.520399097722801}, 'N': {'dual_pass': 7, 'triple_pass': 6, 'whistle_delete_median': 1.6208674960588523}}}",
+        "{'group': 'B|no_schwa', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 6, 'triple_pass': 5, 'whistle_delete_median': 1.6463987043355681}, 'EY': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 3.0254449809410398}, 'V': {'dual_pass': 3, 'triple_pass': 3, 'whistle_delete_median': 4.706452261244061}, 'OW': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 3.249813738965658}, 'S': {'dual_pass': 3, 'triple_pass': 3, 'whistle_delete_median': 2.244908465468412}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -5.36680177187831}, 'N': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': -0.9232288414403342}}}",
+        "{'group': 'B|s_z', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 2.5755869747011158}, 'EY': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 4.28076653561808}, 'V': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 5.220378504614262}, 'OW': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 5.098069727273098}, 'S': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': 3.72780882739601}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -4.734716970910426}, 'N': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 2.3609582312999926}}}",
+        "{'group': 'B|schwa_high', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 0.9416341533737675}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 0.9634578702473151}, 'V': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 2.37257258262499}, 'OW': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 0.5547414881262274}, 'S': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 3.3359191562171358}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -5.580293117918236}, 'N': {'dual_pass': 2, 'triple_pass': 1, 'whistle_delete_median': 3.826845676134285}}}",
+        "{'group': 'B|schwa_low', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 1.4718370884328924}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 1.225047952695625}, 'V': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 4.711054508702675}, 'OW': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 1.2507083936169514}, 'S': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 3.9217252963751847}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -6.4542827125724545}, 'N': {'dual_pass': 2, 'triple_pass': 1, 'whistle_delete_median': 2.5320894685340885}}}",
+        "{'group': 'B|schwa_stress', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 3.1936174484469424}, 'EY': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 1.5830564187189005}, 'V': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 4.899774486364895}, 'OW': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 4.886197125682694}, 'S': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 4.536572495982794}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -6.348122841112356}, 'N': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 2.2005971634605945}}}",
+        "{'group': 'B|schwa_sub_ih', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 6, 'triple_pass': 5, 'whistle_delete_median': 3.130594523631677}, 'EY': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 5.70464488893849}, 'V': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 6.659570129358724}, 'OW': {'dual_pass': 3, 'triple_pass': 3, 'whistle_delete_median': 4.342403642137538}, 'S': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 4.647490088457214}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -5.964950781334}, 'N': {'dual_pass': 5, 'triple_pass': 5, 'whistle_delete_median': 1.3739231672977938}}}",
+        "{'group': 'B|sham_high', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 2, 'triple_pass': 0, 'whistle_delete_median': 1.9422692692021402}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 2.7184051868128813}, 'V': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 3.5448115435965217}, 'OW': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -1.487951608495865}, 'S': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 2.275809016784793}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -3.130416760986141}, 'N': {'dual_pass': 2, 'triple_pass': 1, 'whistle_delete_median': 0.8624176480007337}}}",
+        "{'group': 'B|sham_low', 'rows': 2, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 1.2894596855451832}, 'EY': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': 2.715008144539044}, 'V': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 5.667708559661665}, 'OW': {'dual_pass': 1, 'triple_pass': 1, 'whistle_delete_median': -0.40616327725866164}, 'S': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 4.784291005642698}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -4.724650625227987}, 'N': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 1.8630731784425043}}}",
+        "{'group': 'B|slow150', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'HH': {'dual_pass': 6, 'triple_pass': 3, 'whistle_delete_median': 2.959949852375491}, 'EY': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 4.37728687866688}, 'V': {'dual_pass': 5, 'triple_pass': 4, 'whistle_delete_median': 5.198452291569098}, 'OW': {'dual_pass': 4, 'triple_pass': 4, 'whistle_delete_median': 3.4607640702587803}, 'S': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 4.658838686938584}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -4.746246960449005}, 'N': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 1.9940384370625042}}}",
+        "{'group': 'B|word_only', 'rows': 6, 'dual_all': 0, 'triple_all': 0, 'dual_strict': 0, 'triple_strict': 0, 'dual_both_gate': 0, 'positions': {'V': {'dual_pass': 2, 'triple_pass': 2, 'whistle_delete_median': 4.524201019374355}, 'OW': {'dual_pass': 5, 'triple_pass': 4, 'whistle_delete_median': 6.582265056302582}, 'S': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 5.62240356043678}, 'AH0': {'dual_pass': 0, 'triple_pass': 0, 'whistle_delete_median': -5.137279230124728}, 'N': {'dual_pass': 6, 'triple_pass': 6, 'whistle_delete_median': 2.640269366079583}}}",
+        "A基线1/8双严格且全部有限位置正，新增慢速一组全部位置正但严格0/6；未取得新的兼具条件完整音频。B基线、慢速、独立词、局部schwa两剂量、等量sham全部双schwa证据0，持续时间修复假设未支持。",
+        "固定报告及复现材料SHA fe73fad903949f159f101b10d41e4eb047121db41b11bbec94f7f817536fe3b4, 420f47b3ccbcd89b453dbd6686fb448d523a8eabe29e9fa60903944355e07e2f, 7d04383753b2d2112c2cd5b5903ffc377977505e7f52a6cc6fc4f960c2c7fdd0, 6de63c119d0a0ca3ae5d7f43b13edefd9542712f07445b368edd71789e149ab5, 03432ee54092e616596b6a30df79a96d310abfb1ef5e1c53c4262c44cbf52d66, b12401d59469434d1b15359a4274e73da1aed08511bafdf93469ba79b7768557, 4b9c6c8adee280a78034fa283579eadd4c1405283ee84c57845e29abee187c4c"
+      ],
+      "next_step": "以普通已知弱元音上下文检验观察器能力；避免对错误标注合同无限延长语音。"
+    },
+    {
+      "id": "V1023-V1025",
+      "versions": [
+        1023,
+        1024,
+        1025
+      ],
+      "title": "四源普通弱元音对照揭示观察器系统性偏差",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "四根两预设，两个普通含弱元音鼻尾词形，canonical/强元音/删除3类，共48实际唯一PCM，144实际三观察器前向。Whistle完整schwa相对删除0/16，HuBERT16/16、Allophant16/16；真实删除拒绝分别16/16、11/16、9/16；实际相对canonical>deleted且deleted<0 分别8/16、11/16、9/16。这并非某目标特有。强元音实际hypothesis相对删除Whistle1/16、Hubert16/16（强弱同ID）及Allophant16/16，不能误把canonical schwa在强元音行的旧key当实际强元音支持。W/H弱邻位锚训练仅Piper1对Kokoro0，原预登记物理探针全部跳过，无虚假训练。",
+        "{'all|whistle': {'groups': 16, 'canonical_delete_pass': 0, 'deletion_reject': 16, 'relative': 8, 'strong_delete_pass': 0}}",
+        "{'all|hubert': {'groups': 16, 'canonical_delete_pass': 16, 'deletion_reject': 11, 'relative': 11, 'strong_delete_pass': 16}}",
+        "{'all|third': {'groups': 16, 'canonical_delete_pass': 16, 'deletion_reject': 9, 'relative': 9, 'strong_delete_pass': 16}}",
+        "固定报告及复现材料SHA 7191ce8126c90606e70f6f52fe91ab69b196a9342aeb05616ae2ee951dde7588, 3a4dac993253ae2d4776d32b35c5f24593056e79aa35151485b28cbf26a639ab, d60a0902ba4030e8fc77ea9eae77439d2355c68290dcd5331f272d44dce2e7bc, 825c7862355f6ca038ee86b8e257790196f4e1872a8eea0589c8ddd4892f17b5, 9b6f723b8e071ef56c0f1effc399d1353b323857b16d839688efa65574eb5c0c, 8dac80d786bcb60e843d5ada00034d62fea5f4038eef144839eab8fdb00cabff"
+      ],
+      "next_step": "静态核查官方词典标签约定，另作独立模型弱元音存在性对照和物理弱锚探针。"
+    },
+    {
+      "id": "V1026",
+      "versions": [
+        1026
+      ],
+      "title": "官方原生发音标签约定实证及独立弱存在探针",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "上游model tree main HEAD 83add32 与INT8衍生说明checkpoint revision一致；官方tokenizer文件SHA256 4be8c9593ae6afc772067554022481c53dc5ea2cd889d1036e992bb02c493130，与本地24.3MB精确对应。仅静态字面opcode读取，不执行pickle。英语已知鼻尾词多项训练本原词典标签省略弱元音（lesson/listen/chosen/reason），其他词含明确schwa，表明观察器标签约定确有差异；衍生转换缺完整复现收据仍如实保留。",
+        "{'en_about': {'occurrences': 1, 'ids': [24, 57, 23, 64, 60], 'phones': ['ə', 'b', 'a', 'ʊ', 't'], 'has_schwa': True, 'offset': 4612661}}",
+        "{'en_sofa': {'occurrences': 1, 'ids': [3, 45, 64, 41, 24], 'phones': ['s', 'o', 'ʊ', 'f', 'ə'], 'has_schwa': True, 'offset': 6200462}}",
+        "{'en_merrow': {'occurrences': 0, 'unresolved': True}}",
+        "{'en_mero': {'occurrences': 0, 'unresolved': True}}",
+        "{'en_vosen': {'occurrences': 0, 'unresolved': True}}",
+        "{'en_son': {'occurrences': 1, 'ids': [3, 25], 'phones': ['s', 'n'], 'has_schwa': False, 'offset': 6205596}}",
+        "{'en_sun': {'occurrences': 1, 'ids': [3, 11, 25], 'phones': ['s', 'ʌ', 'n'], 'has_schwa': False, 'offset': 6258877}}",
+        "{'en_lesson': {'occurrences': 1, 'ids': [70, 56, 3, 25], 'phones': ['l', 'ɛ', 's', 'n'], 'has_schwa': False, 'offset': 5585940}}",
+        "{'en_listen': {'occurrences': 1, 'ids': [70, 16, 3, 25], 'phones': ['l', 'ɪ', 's', 'n'], 'has_schwa': False, 'offset': 5602719}}",
+        "{'en_chosen': {'occurrences': 1, 'ids': [39, 45, 64, 31, 25], 'phones': ['t͡ʃ', 'o', 'ʊ', 'z', 'n'], 'has_schwa': False, 'offset': 4950610}}",
+        "{'en_reason': {'occurrences': 1, 'ids': [63, 40, 31, 25], 'phones': ['ɹ', 'i', 'z', 'n'], 'has_schwa': False, 'offset': 6030930}}",
+        "基于独立模型HuBERT/Allophant重新检验弱元音存在（不声称Hubert强弱身份区分），合格dev只有Kokoro/Piper同一普通词各1组，共2组4行。实际三岭探针训练，跨根8组完整保留，物理6/8相对及绝对，频谱6/8相对5/8绝对，联合6/8相对及绝对。样本极少且弱锚/资格非标签真值。B目标六实际同源删除对照，H/A绝对存在且删除拒绝仅2/6，目标未晋升。原门禁不以Whistle漏标签直接放宽。",
+        "{'mode': 'physical', 'groups': 2, 'rows': 4, 'dim': 77, 'sha': 'a2cf9caafc374e8be50e4e82a6e39cefb2eee195625beeab318c34b01bf4e8e9'}",
+        "{'mode': 'spectral', 'groups': 2, 'rows': 4, 'dim': 140, 'sha': 'dad1788022b61f10a4debc7bf7a04f0cfcda88aee5367afb87eba26ab3c93251'}",
+        "{'mode': 'joint', 'groups': 2, 'rows': 4, 'dim': 217, 'sha': '46f881c4d12ff2f992483efa3ed8ffa2d26f7eac0ec13e306065ecb9f219787e'}",
+        "固定报告及复现材料SHA 17bec0aea7584574e76fa0bd485dd2f3cb893890d29d38bed602d7d61a495528, 7e9ce9951dca0ec717b061dca81768c7ed0966b5a8b87a497773c6747dc2925c, 28f73a3d49c8ec5eb5991ae689c057d621067278c03beeea7c7619690dff8a72, 051bed4826d5a8d5cdb62fb6b5b146b8f2b40a6204d8a7c50087ec5640304988"
+      ],
+      "next_step": "在词典明确标注schwa的真实普通词上下文验证观察器，避免将能力错归合成源；继续独立弱元音存在/身份区别。"
+    },
+    {
+      "id": "V1027-V1029",
+      "versions": [
+        1027,
+        1028,
+        1029
+      ],
+      "title": "上下文匹配的观察器能力正控制与原生弱元音路径反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "两个词典明确标注schwa的词形上下文（初始/词尾），Kokoro/Piper各两预设、canonical和显式删除，16实际唯一PCM、48三观察器推理。Whistle canonical高于delete 8/8、实际删除拒绝8/8且相对8/8；此前鼻尾16/16全无canonical绝对支持。HuBERT canonical7/8、第三4/8，两者实际删除拒绝与相对均8/8。直接控制证实Whistle非全局无法观测schwa，而是上下文及训练标签约定受限。原B目标不含schwa的原生路径：Whistle reduced strict2/8，有限剩余全位置4/8，canonical严格0/8；reduced不能证明目标弱元音存在。完整声学门禁不变，不将字典约定当实际音频发音真值。",
+        "{'C|whistle': {'groups': 4, 'canonical_pass': 4, 'deleted_reject': 4, 'relative': 4}}",
+        "{'all|whistle': {'groups': 8, 'canonical_pass': 8, 'deleted_reject': 8, 'relative': 8}}",
+        "{'C|hubert': {'groups': 4, 'canonical_pass': 4, 'deleted_reject': 4, 'relative': 4}}",
+        "{'all|hubert': {'groups': 8, 'canonical_pass': 7, 'deleted_reject': 8, 'relative': 8}}",
+        "{'C|third': {'groups': 4, 'canonical_pass': 0, 'deleted_reject': 4, 'relative': 4}}",
+        "{'all|third': {'groups': 8, 'canonical_pass': 4, 'deleted_reject': 8, 'relative': 8}}",
+        "{'D|whistle': {'groups': 4, 'canonical_pass': 4, 'deleted_reject': 4, 'relative': 4}}",
+        "{'D|hubert': {'groups': 4, 'canonical_pass': 3, 'deleted_reject': 4, 'relative': 4}}",
+        "{'D|third': {'groups': 4, 'canonical_pass': 4, 'deleted_reject': 4, 'relative': 4}}",
+        "固定报告及复现材料SHA c1f8c64059e300b3b9d0956e39bfc67d60deab6e4ec1c5761a06f0b824432d66, 727b0017dbc62c78d633d89ce20e90eee95c33a7c06898148dce521a4809d988, 58ead324d7c4f7ad276cbf73200d80b4ffd74da4c792f23463a1f4c501619ab8, b941451b56b257fc6a654266ee341b999a729007392cf1801af0f9709fa90b54, e7792155047428c9e428d74da3756c106819ac380af94cc798a5ec131b626db2, 8dac80d786bcb60e843d5ada00034d62fea5f4038eef144839eab8fdb00cabff"
+      ],
+      "next_step": "下一阶段固定按音位和文本原生标签合同选择经过正控制验证的独立观察器，另以真实显式目标缺失对照证明弱音存在/身份，再取得完整目标源资格。"
     }
   ]
 }
