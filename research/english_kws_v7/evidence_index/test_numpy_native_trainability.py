@@ -620,6 +620,9 @@ from test_position_margin_loss import PositionMarginLossTest
 from test_deletion_odds import DeletionOddsTest
 from test_occurrence_contract import OccurrenceContractTests
 
+from test_context_ctc import ContextCtcTests
+from test_native_duration import NativeDurationTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
