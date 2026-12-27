@@ -617,6 +617,7 @@ from test_matched_domain_probe import MatchedDomainProbeTest
 from test_conditional_phone_score import ConditionalPhoneScoreTest
 from test_position_path import PositionPathTest
 from test_position_margin_loss import PositionMarginLossTest
+from test_deletion_odds import DeletionOddsTest
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
