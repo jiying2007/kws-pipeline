@@ -573,6 +573,8 @@ from test_event_presence_ring import EventPresenceRingTests
 
 from test_boundary_residual import BoundaryResidualTests
 
+from test_filler_competition import FillerCompetitionTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
