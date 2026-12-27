@@ -603,6 +603,9 @@ from test_piper_ids import TestNativePiperIds
 from test_source_split_contract import TestSourceSplitContract
 from test_voice_subspace import TestVoiceSubspace
 from test_qualified_view_schedule import TestQualifiedViewSchedule
+from test_phone_corpus import TestPhoneCorpus
+from test_coarse_ctc import TestCoarseCTC
+from test_phone_alignment import TestPhoneAlignment
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

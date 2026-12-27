@@ -1,37 +1,37 @@
-"""Exact ordered manner-run objective: delete blank then merge equal classes.
-
-A deterministic coarser language of phone paths. This is auxiliary only;
-fine phone CTC remains necessary to distinguish same-manner/repeated phones.
-"""
-from __future__ import annotations
-import torch
-
-def collapse_runs(seq):
-    return [x for i,x in enumerate(seq) if i==0 or x!=seq[i-1]]
-
-def project_log_probs(log_probs, mapping, classes):
-    if log_probs.ndim!=3 or len(mapping)!=log_probs.shape[-1] or mapping[0]!=0 or not all(type(x)is int and 0<=x<classes for x in mapping) or any(x==0 for x in mapping[1:]):raise ValueError("invalid mapping")
-    if not torch.isfinite(log_probs).all():raise ValueError("nonfinite phone logits")
-    pieces=[]
-    for k in range(classes):
-        inds=[i for i,c in enumerate(mapping) if c==k]
-        pieces.append(torch.logsumexp(log_probs[...,inds],-1) if inds else torch.full_like(log_probs[...,0],-1e30))
-    return torch.stack(pieces,-1)
-
-def run_nll(log_probs,lengths,labels,target_lengths):
-    """T,B,C log-probs; labels B,K, canonical adjacent-distinct nonblank runs."""
-    if log_probs.ndim!=3 or labels.ndim!=2:raise ValueError("invalid ranks")
-    T,B,C=log_probs.shape
-    if labels.shape[0]!=B or lengths.shape!=(B,) or target_lengths.shape!=(B,) or labels.shape[1]<1 or any(t.dtype!=torch.long for t in [lengths,labels,target_lengths]):raise ValueError("invalid shapes")
-    K=labels.shape[1];cols=torch.arange(K,device=labels.device)[None,:];valid=cols<target_lengths[:,None]
-    if not torch.isfinite(log_probs).all() or not ((lengths>0)&(lengths<=T)&(target_lengths>0)&(target_lengths<=K)&(target_lengths<=lengths)).all() or not ((labels[valid]>0)&(labels[valid]<C)).all() or (labels[:,:-1].eq(labels[:,1:])&valid[:,1:]).any():raise ValueError("invalid lengths or target runs")
-    # Finite sentinel underflows to zero without -inf/-inf autograd NaNs.
-    z=log_probs.new_full((B,1),-1e30);a=torch.cat([torch.zeros_like(z),z.expand(-1,K)],1)
-    labels=labels.clamp(0,C-1)
-    for t in range(T):
-        blank=log_probs[t,:,0:1];phone=log_probs[t].gather(1,labels)
-        stay=torch.logaddexp(a[:,1:]+blank,a[:,1:]+phone)
-        step=a[:,:-1]+phone
-        nxt=torch.cat([a[:,0:1]+blank,torch.logaddexp(stay,step).masked_fill(~valid,-1e30)],1)
-        a=torch.where((t<lengths)[:,None],nxt,a)
-    return -a.gather(1,target_lengths[:,None]).squeeze(1)
+"""Exact fine-to-coarse CTC marginalization and causal encoder width expansion."""
+import numpy as np
+def coarse_map(phone_ids,out=43):
+    groups=[('AA','AO','AH','ER'),('AE','EH','IH','IY'),('AW','AY','EY','OW','OY'),('UH','UW'),('P','B','T','D','K','G'),('F','V','S','Z','SH','ZH','TH','DH','HH'),('CH','JH'),('M','N','NG'),('R','L','W','Y')]
+    result=np.full(out,len(groups)+1,int);result[0]=0;used=set()
+    for idx,phones in enumerate(groups,1):
+        for p in phones:
+            k=int(phone_ids[p])
+            if k<=0 or k>=out or k in used:raise ValueError('bad mapping')
+            used.add(k);result[k]=idx
+    if used!=set(phone_ids.values()):raise ValueError('phone coverage mismatch')
+    return result
+def coarse_loss(logp,target,mapping,ctc):
+    lp=np.asarray(logp,float);m=np.asarray(mapping,int);target=np.asarray(target,int)
+    if lp.ndim!=2 or m.shape!=(lp.shape[1],)or m[0]!=0 or np.any(m[1:]==0)or set(m)!=set(range(m.max()+1))or np.any(target<=0)or np.any(target>=len(m)):raise ValueError('invalid map')
+    coarse=np.stack([np.logaddexp.reduce(lp[:,m==i],axis=1)for i in range(m.max()+1)],axis=1)
+    y=m[target];count=len(y)+int(np.sum(y[1:]==y[:-1]))
+    if len(lp)<count:return None
+    loss,g=ctc(coarse,y);fine=g[:,m]*np.exp(lp-coarse[:,m]);return loss,fine
+def expand_encoder(p,new_h=96,seed=1096):
+    h=len(p['conv.bias'])
+    if new_h<h:raise ValueError('not expansion')
+    if new_h==h:return {k:v.copy()for k,v in p.items()}
+    rng=np.random.default_rng(seed);q={}
+    v=p['conv.weight'];q['conv.weight']=rng.normal(0,.03,(new_h,*v.shape[1:]));q['conv.weight'][:h]=v
+    q['conv.bias']=np.zeros(new_h);q['conv.bias'][:h]=p['conv.bias']
+    for name in ('gru.weight_ih_l0','gru.weight_hh_l0'):
+        z=rng.normal(0,.03,(3*new_h,new_h))
+        for k in range(3):
+            z[k*new_h:k*new_h+h,:]=0;z[k*new_h:k*new_h+h,:h]=p[name][k*h:(k+1)*h]
+        q[name]=z
+    for name in ('gru.bias_ih_l0','gru.bias_hh_l0'):
+        z=np.zeros(3*new_h)
+        for k in range(3):z[k*new_h:k*new_h+h]=p[name][k*h:(k+1)*h]
+        q[name]=z
+    q['out.weight']=np.zeros((p['out.weight'].shape[0],new_h));q['out.weight'][:,:h]=p['out.weight'];q['out.bias']=p['out.bias'].copy()
+    return q
