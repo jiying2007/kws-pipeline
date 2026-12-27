@@ -589,6 +589,8 @@ from test_word_embedding_loss import WordEmbeddingLossTests
 from test_embedding_ring import EmbeddingRingTests
 from test_temporal_pool import TemporalPoolTests
 
+from test_interval_loss import TestContinuousIntervalLoss
+from test_context_probe import TestEndpointContextProbe
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
