@@ -591,6 +591,10 @@ from test_temporal_pool import TemporalPoolTests
 
 from test_interval_loss import TestContinuousIntervalLoss
 from test_context_probe import TestEndpointContextProbe
+from test_score_distill import TestCausalIntervalScoreDistill
+from test_proposal import TestCausalBlockProposals
+from test_proposal_block import TestProposalBlockC11
+from test_voice_stress_contract import TestVoiceStressContract
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
