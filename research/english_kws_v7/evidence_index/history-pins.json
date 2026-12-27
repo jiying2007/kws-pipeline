@@ -1071,6 +1071,15 @@
         1110
       ],
       "prefix_sha256": "6da447db6903e420132a0c6fd9f8472915573f42b8d3895d0bd5e0046181e152"
+    },
+    {
+      "source_commit": "ce9b3688ab4e8184cd0018e6d47144c70925d5a8",
+      "record_count": 717,
+      "version_span": [
+        8,
+        1111
+      ],
+      "prefix_sha256": "9459edc9eb9602f2fbecf2c54538e114c4e8559f41401ac083e3f4ef8cbbf8cd"
     }
   ]
 }
