@@ -849,3 +849,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V1049：原生渲染参数摘要纠错（不重训）
 `numeric_render_receipt.py`先核对历史字符串原始SHA，再比较实际float32张量位模式。根据[原发布Piper配置](https://huggingface.co/rhasspy/piper-voices/blob/refs%2Fpr%2F31/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx.json)精确重建旧/新6/6摘要，长度1和1.0编码不同而实际张量一致，修正V1048两组保守未确认结果。完整六组二类存在绝对联合3/6，三类存在绝对2/6，全部反例联合拒绝0/6（时长1/6）。仍不能晋升。3新增回归normal/-O/-OO通过，`python -m unittest -v test_numeric_render_receipt`。未重复拟合，不修改旧索引记录。
+
+### V1050：尾部局部性反例与显式区间合同
+原60 PCM（48普通/12目标诊断）后缀干预，无ASR或新训练。旧全片尾段在80/140/200ms间隔后追加异音各0/60保持；no-op 60/60。静音岛候选弱幅180/180保持、原60/60保持，真实活动端点相邻追加59/59变化（4个裁剪本身变化单列）；高幅后缀1倍/3倍仅7/60及1/60，拒绝自动分割声称。`bounded_tail_probe.py`使用外部已核定的样本区间，边窗仅补零，三幅度三间隔540/540保持，原60/60保持（含缺失），并非自动定位或发音真值。6项focused回归normal/-O/-OO通过，不重训已否决探针。`tail_locality_candidate.py`仅保留失败研究与反例。复现 `python -m unittest -v test_tail_locality_candidate test_bounded_tail_probe`。
