@@ -599,6 +599,10 @@ from test_phase_audit import TestPhaseAudit
 from test_rank_proposal import TestRankProposal
 from test_rank_energy import TestRankEnergyC11
 from test_verify_model import TestSmallProposalVerifier
+from test_piper_ids import TestNativePiperIds
+from test_source_split_contract import TestSourceSplitContract
+from test_voice_subspace import TestVoiceSubspace
+from test_qualified_view_schedule import TestQualifiedViewSchedule
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
