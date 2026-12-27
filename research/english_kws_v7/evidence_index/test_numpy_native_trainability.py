@@ -595,6 +595,10 @@ from test_score_distill import TestCausalIntervalScoreDistill
 from test_proposal import TestCausalBlockProposals
 from test_proposal_block import TestProposalBlockC11
 from test_voice_stress_contract import TestVoiceStressContract
+from test_phase_audit import TestPhaseAudit
+from test_rank_proposal import TestRankProposal
+from test_rank_energy import TestRankEnergyC11
+from test_verify_model import TestSmallProposalVerifier
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
