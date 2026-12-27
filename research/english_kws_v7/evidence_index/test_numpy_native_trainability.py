@@ -609,6 +609,7 @@ from test_phone_alignment import TestPhoneAlignment
 from test_local_anchor import TestLocalAnchor
 from test_causal_clock import TestCausalClock
 from test_stack20 import TestStack20C11
+from test_native_duration_contrast import NativeDurationContrastTest
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
