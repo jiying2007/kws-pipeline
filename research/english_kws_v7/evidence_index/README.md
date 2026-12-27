@@ -1184,3 +1184,7 @@ V1112固定220原始PCM、事先冻结切点，静音或高能后缀440实际反
 下一代优先多位置普通真实删除与插入、元音/短闭锁等非临界角色覆盖，独立前缀资格与自主候选边界联合；暂停只围绕R/M、V/B、S/Z临界位置训练和硬门禁。必须改进普通整词与开放拒绝后才迁移目标。
 
 参考 [CORD-KWS](https://arxiv.org/abs/2609.31869)、[PLCL](https://arxiv.org/abs/2412.20805)、[GraphemeAug](https://arxiv.org/abs/2505.14814)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)。本轮为独立受限普通合成研究，不是论文指标复现。
+
+### 多位置路径与声学证据
+`occurrence_contract.py` 将音素出现实例映射到完整token区间，并按删除后相同序列归并，禁止将等价路径当作多个独立物理缺失标签。闭集合角色竞争拒绝不同角色之间共享序列；均匀CTC路径参考仅供诊断，不能替代开放语音拒绝或真实音素证据。复现多位置四角色对照时使用私有实验清单固定原始PCM、源根、词族与真实前缀；不重校准历史留出。
+`python3 -B research/english_kws_v7/evidence_index/test_occurrence_contract.py`（正常、-O、-OO）。
