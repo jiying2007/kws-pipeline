@@ -571,6 +571,8 @@ from test_factorized_event import FactorizedTests
 from test_joint_witness import JointWitnessTests
 from test_event_presence_ring import EventPresenceRingTests
 
+from test_boundary_residual import BoundaryResidualTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
