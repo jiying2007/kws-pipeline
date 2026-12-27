@@ -623,6 +623,9 @@ from test_occurrence_contract import OccurrenceContractTests
 from test_context_ctc import ContextCtcTests
 from test_native_duration import NativeDurationTests
 
+from test_sequence_attention import SequenceAttentionTests
+from test_context_role_mass import ContextRoleMassTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
