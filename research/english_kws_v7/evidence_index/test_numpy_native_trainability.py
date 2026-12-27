@@ -612,6 +612,9 @@ from test_stack20 import TestStack20C11
 from test_native_duration_contrast import NativeDurationContrastTest
 from test_phase_local_evidence import PhaseLocalEvidenceTest
 from test_edge_acoustic_probe import EdgeAcousticProbeTest
+from test_carrier_bracket import CarrierBracketTest
+from test_matched_domain_probe import MatchedDomainProbeTest
+from test_conditional_phone_score import ConditionalPhoneScoreTest
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
