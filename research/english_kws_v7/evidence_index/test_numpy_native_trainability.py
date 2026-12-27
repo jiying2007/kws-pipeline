@@ -562,6 +562,8 @@ from test_contrast_ctc_diagnostic import ExactCtcTests
 from test_local_transition_features import TransitionFeatureTests
 from test_neutral_anchor_contract import NeutralAnchorTests
 
+from test_transition_support import TransitionSupportTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
