@@ -564,6 +564,9 @@ from test_neutral_anchor_contract import NeutralAnchorTests
 
 from test_transition_support import TransitionSupportTests
 
+from test_negative_event_sampling import EventSamplingTests
+from test_positive_gradient_guard import GradientGuardTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
