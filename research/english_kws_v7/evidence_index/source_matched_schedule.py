@@ -1,40 +1,27 @@
-"""Source-preserving, equal-presentation schedule for nested training subsets."""
-from collections import defaultdict,deque
-import random
+"""Verify paired-source training without changing the semantic supervision or budget."""
+import numpy as np
 
-def remap_batches(batches, source_by_id, subset, *, seed):
-    """Map each source slot to a subset item, cycling shuffled per-source pools.
+def paired_schedule(count,steps,seed):
+    if type(count)is not int or type(steps)is not int or count<=0 or steps<=0:raise ValueError("invalid schedule extent")
+    rng=np.random.default_rng(seed)
+    return np.stack([rng.integers(0,count,steps),rng.integers(0,count,steps)],axis=1)
 
-    No item repeats within a batch; per-source cycles exhaust all candidates
-    before reuse, except a queued candidate may be deferred within a batch.
-    """
-    subset=list(subset)
-    if len(set(subset))!=len(subset) or not subset:raise ValueError("distinct nonempty subset required")
-    pools=defaultdict(list)
-    for i in subset:
-        if i not in source_by_id:raise ValueError("unknown subset item")
-        pools[source_by_id[i]].append(i)
-    rng=random.Random(seed);queues={s:deque() for s in pools}
-    result=[]
-    for batch in batches:
-        batch=list(batch);out=[];used=set()
-        for i in batch:
-            if i not in source_by_id:raise ValueError("unknown schedule item")
-            s=source_by_id[i]
-            if s not in pools:raise ValueError("missing source in subset")
-            q=queues[s]
-            if not any(j not in used for j in q):
-                if q:
-                    remaining=[j for j in pools[s] if j not in q]
-                    if not any(j not in used for j in remaining):raise ValueError("batch exceeds distinct source pool")
-                    rng.shuffle(remaining);q.extend(remaining)
-                else:
-                    r=pools[s].copy();rng.shuffle(r);q.extend(r)
-            for _ in range(len(q)):
-                j=q.popleft()
-                if j not in used:break
-                q.append(j)
-            else:raise ValueError("batch exceeds distinct source pool")
-            out.append(j);used.add(j)
-        result.append(out)
-    return result
+def validate_pairs(pairs,forbidden_ids):
+    seen=set()
+    if not pairs:raise ValueError("empty pairs")
+    for a,b in pairs:
+        if a['path']!=b['path'] or a['partition']!='dev' or b['partition']!='dev':raise ValueError("semantic or partition mismatch")
+        for row in (a,b):
+            if row['i'] in forbidden_ids:raise ValueError("held or diagnostic member")
+        k=(a['i'],b['i'])
+        if k in seen:raise ValueError("duplicate pair")
+        seen.add(k)
+    return len(seen)
+
+def source_budget(schedule,arm):
+    s=np.asarray(schedule)
+    if s.ndim!=2 or s.shape[1]!=2 or len(s)==0 or not np.issubdtype(s.dtype,np.integer)or np.any(s<0):raise ValueError("invalid schedule")
+    if arm=='old':return (s.size,0)
+    if arm=='little':return (0,s.size)
+    if arm=='mixed':return (len(s),len(s))
+    raise ValueError("unknown arm")

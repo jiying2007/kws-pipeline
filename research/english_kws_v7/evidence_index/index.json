@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1062
+    1066
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -12396,6 +12396,63 @@
         "固定报告、关联审核及计划摘要 ca88fb7439819a56437f4e16ba984c0632f2ae7b282b29e26e899cce0099d314 d832ea138e76fad3c22860ad84501c3a2d9a0a57a3a8abfacb7746b6b7a9ac6f 3965d942cd3f0d493728c481a3152f14262e91f9c138270829c47a20df257a86"
       ],
       "next_step": "有限垃圾词分数仍不能提供跨根绝对身份，停止局部得分再拟合；取得真正新增独立声源普通词证据和高质量音素表示，重新训练因果声学编码器。"
+    },
+    {
+      "id": "V1063",
+      "versions": [
+        1063
+      ],
+      "title": "新增重新训练DDSP声源的原生音素控制与双观察器实推",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "Little TTS 固定发布revision 550ce03fe781da74272d3103cfac5d282d819704，19523380B ONNX SHA256 c1f5ef8776fb058eb7fe5b6a0ffcd7a92df3d28da68497fbf84bfccf184cb8fa；元数据SHA 488ba7f292e39c9489af7d6cf5af0d474f827ee15f2a51ad60b3136239608aea。DDSP重新训练声源受TinyVoca启发，两音色同根，权重CC BY-NC4.0研究限定。固定原生音素与stress ID，非文本ASR确认，108条新唯一原PCM、91.275秒、0削波；原始WAV和native时长逐条核验，separator108/108零时长，不代表声学词间边界。",
+        "恢复Whistle INT8 100234902B SHA04452b16c79698b48ae846d520b3ef6d54df26f022ac6c186599440908542d69；HuBERT INT8 121921968B SHA87d0debefeef6ebbc2b5e5bcdafeeebf171714c424abe517c66cedac198eba06。相同PCM 216实际推理。96普通32三角色组：A16组16双相对、15双相对及存在、7严格双观察器单条；B16组13双相对、10双相对及存在、1严格双观察器单条。开发A4/4 B2/4完整相对资格。12目标仅诊断四组相对及存在4/4但严格完整双观察器0/12，仍不准入。",
+        "报告、观察器及native回读SHA bc3714b050b2c46e27d0d57249369e182652c6bd013aabfe6daa1b023dc33d48 36afbdaf2137e64065316aecba2cc0419bfa4c146743d38c4ca9d02ab9927ad0 09db09c73b742bc8f835ce42372ee351e82aa923baab36b75b41123d83523f06 a2616d117f57d5a8f40abf25fd56a7efeaeea7996b6bcb0b585432c7151fb9ed 635b1831ed5099067d11b2f7a39314c8ee85f8aad4fdfd11b8ee89425bae045b"
+      ],
+      "next_step": "只使用普通双相对及存在的开发组做匹配词族跨源对照，目标隔离。"
+    },
+    {
+      "id": "V1064",
+      "versions": [
+        1064
+      ],
+      "title": "真实新声源同词族等预算因果编码及事件训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V987固定双lane，A4合格新源组12配对，B2组6配对，与历史合格普通开发语义路径逐项相同；old/little/mixed三臂每lane64更新每步2条，混合64旧+64新；6臂384真实编码/查询头更新768呈现，原图+.2长度归一原生CTC，固定零发射阈值。不含目标或held。A原12/80错5，新源15/80错26，混合12/80错18；第二词族原11/96错4，混合13/96错2；新Little held原6/48错2，混合5/48错1。B原19/80错60，新源11/80错18，混合4/80错8；第二词族原10/96错31，新源11/96错12；Little held原5/48错22，旧源训练11/48错12，新源5/48错11。全根未同步改善。",
+        "同预算源结构契约3项测试三模式通过。报告与计划及匹配校验SHA aac4cc2821ed7a55714d8b94fbbf2d6c4c5c679bd932f33d799fc14fc4693d38 a47dc12b916e76408ca039a8eb73fc1903986f4b89917d5214715fa721e47d89 04012c2677109d0ec21f812be1277d60ee7d787f55e778a97f4587f06023b150"
+      ],
+      "next_step": "B新源仅一个开发词族两音色，扩展普通词族覆盖并固定角色序列对照。"
+    },
+    {
+      "id": "V1065",
+      "versions": [
+        1065
+      ],
+      "title": "B新声源普通词族显式扩增及观察器准入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同一DDSP根增加四个开发词族和两个新留组，两音色、三角色，36新唯一原PCM，另72真实观察器推理；开发8组7双相对、5双相对存在合格，留组4组双相对4、存在1，严格双观察器完整0/36。合计144原PCM全部唯一，121.259秒，0削波；288实际推理，原始PCM及native时长144/144核验。B合格开发2→7组（一个→4个词族，实际合格组来自不同音色但同一新根）。目标不参与扩增。",
+        "报告、计划、双观察器和native回读SHA 62d9e1288f6f894246575fd393ff08bd392a1e61685297b87ec1eb3b804337d7 e20cb2dd4ef7435060b4873af5f792ee7fdd2066dfa1ec6f8cdf74de232d94bd 2cbbf875a976b03180933a6a4df33c8f0988af9b8b9dd0437a4955962642e078 4f76270eb111567a3faec016dc697f56152138bf698b1a5eda1640218a80fb14"
+      ],
+      "next_step": "等角色序列和优化预算实训窄组与扩展组，验证历史根和真正新留组。"
+    },
+    {
+      "id": "V1066",
+      "versions": [
+        1066
+      ],
+      "title": "B开发词族覆盖扩展的等角色等预算实训及四冻板证据",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V987 B固定初始化，窄2组与扩展7组；固定相同角色序列，64实际更新每步2条，两臂128更新256呈现。历史80代理事件窄12命中19错→扩展23/35（原19/60）；历史96词族12/15→11/16（原10/31）；Little历史词族48事件3/18→14/25（原5/22）；新增词族16事件3/0→4/1（原2/11）。扩展较原多个板改善但第一历史Melo仅2/32、第二Melo0/32（原5、3），Little旧板错误22→25；没有全根一致，候选不晋升。",
+        "V1063–V1066共8训练臂512真实优化步1024呈现，7 focused三模式通过。新合成与观察器CPU端推理完成，不声称设备算力或自然FAR。非商业科研权重和私有目标诊断原件不放公开仓库。报告及计划SHA ab8a9defc3b0f579da2aca94e0fd5338516a29327046ff9757a63fe74a2fcc58 19a7cac3b86e1809b72c8444e57d7f6eb95656bcfe31cf3e7b303af1cafcb806"
+      ],
+      "next_step": "扩词族对绝对召回有实质帮助但单一DDSP根伤害Melo迁移；下一阶段增加同词族独立高质量声源并做根平衡的真实因果编码训练，保留拒绝门禁。"
     }
   ]
 }
