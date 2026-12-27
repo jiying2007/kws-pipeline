@@ -578,6 +578,8 @@ from test_filler_competition import FillerCompetitionTests
 from test_native_timing_receipt import NativeTimingReceiptTests
 from test_source_matched_schedule import SourceMatchedScheduleTests
 
+from test_matcha_render import MatchaRenderTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

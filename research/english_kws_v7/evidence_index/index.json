@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1066
+    1068
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -12453,6 +12453,36 @@
         "V1063–V1066共8训练臂512真实优化步1024呈现，7 focused三模式通过。新合成与观察器CPU端推理完成，不声称设备算力或自然FAR。非商业科研权重和私有目标诊断原件不放公开仓库。报告及计划SHA ab8a9defc3b0f579da2aca94e0fd5338516a29327046ff9757a63fe74a2fcc58 19a7cac3b86e1809b72c8444e57d7f6eb95656bcfe31cf3e7b303af1cafcb806"
       ],
       "next_step": "扩词族对绝对召回有实质帮助但单一DDSP根伤害Melo迁移；下一阶段增加同词族独立高质量声源并做根平衡的真实因果编码训练，保留拒绝门禁。"
+    },
+    {
+      "id": "V1067",
+      "versions": [
+        1067
+      ],
+      "title": "新增Matcha流匹配声学根与Vocos实际双观察器准入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "官方Matcha acoustic 74157681B SHAed98d46b279bdb88a85cc8bcca17dcc39d9f80a50652754d3aa640283418448e；Vocos 53884024B SHA0574a135aa1db2de6e181050db2ec528496cacd4a4701fc5d7faf9f9804c0081。原生IPA+BOS/EOS、官方交错pad、中心Hann重叠相加。72新唯一22.05k PCM、60.790秒、0削波、全部原始WAV SHA核查。66普通+6目标只诊断，144实际Whistle/HuBERT推理。普通A8组8双相对及存在，B14组4双相对及存在；目标A相对及存在1/1，B相对但存在0/1，严格双完整0/6。不准入目标。",
+        "Matcha LJSpeech单一读者，Little HiFi-TTS 92。声学图和方法独立，但Vocos训练包含LibriTTS-R与LJSpeech，不能把整个预训练语料或跨语料人物身份视为独立。Matcha发布元数据未标明权重专用许可，本地非商业研究且不再分发权重。新增4项自动测试三模式通过。",
+        "固定计划、报告、独立观察器与来源摘要 54fff78b3347dbbaa415de9c5c04eea41884454ebf95a6deb1bafbcd3e2e2231 c4724bc956d81cf5ecf7af8680b6918ad22d7f519bc2182591138613156e49d8 c20c6c81a8946dc46c731ee03d3018643d173fdc7b3300f8ac3d5b37f46f6f7e cea44aa5d532976e194a87f1e5b8bb9b6f378f4a74e324df8fbf0a5d43aa6a56 56a975e87f3257f53170156c35693fa8973d61413a56bca19cb54f047edcc37c 2adc7837ac98cf1c3dde8ebf9d4a058d4d129b86b0f90f486efc100fc21a660b"
+      ],
+      "next_step": "以源根和模型SHA、PCM及路径同一性与分区强制契约为基础，同一词族比较根覆盖效果，标记跨语料人员身份未知。"
+    },
+    {
+      "id": "V1068",
+      "versions": [
+        1068
+      ],
+      "title": "同预算词族及声学根条件控制的因果编码三路加窄基线实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "两lane各2个开发交集合格词族6语义配对，校验独立根及模型SHA、PCM SHA不同、路径相同、dev隔离；跨语料真实人物身份未证。A和B各窄Little、宽Little、宽Matcha、宽混合4臂64更新、2条/步，宽臂完全相同词族路径角色序列，混合每根64条。8臂512实际更新1024呈现，固定V987初始化及零阈值。保留原、窄以及宽同根基线。",
+        "A宽Little历史14/80错15→宽混合15错41；另词族9/96错27→14错66；Little留组2/48错3→3错1；Matcha留组2/24错1→0错9。B宽Little历史19/80错48→宽混合20错51；历史另词族8/96错28→7错30；Little留组9/48错33→8错35；Matcha留组3/32错9→5错12；Little新增族2/16错9→6错9。B另词族Melo普通事件0/32（宽Little2/32），非全根提升。宽Matcha未改善联合门禁。",
+        "固定报告与计划 SHA 0a016b949dded0939c98a25e666d6f9550e07de773bb43e39d1179e944f52fe9 8c5b4500fc15c520e4a2160b3caf92a3e443e2effd7b67837f7eaec0608519b3；4项新通用代码测试三模式通过。非端侧、非真实自然FAR。"
+      ],
+      "next_step": "停止两词族微调；优先建立数十个普通匹配开发词族并实际资格筛选，保证训练覆盖和源根均衡，在独立冻结词族上再次验证，不把合成音色当真人独立性。"
     }
   ]
 }
