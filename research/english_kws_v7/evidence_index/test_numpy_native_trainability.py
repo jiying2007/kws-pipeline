@@ -606,6 +606,9 @@ from test_qualified_view_schedule import TestQualifiedViewSchedule
 from test_phone_corpus import TestPhoneCorpus
 from test_coarse_ctc import TestCoarseCTC
 from test_phone_alignment import TestPhoneAlignment
+from test_local_anchor import TestLocalAnchor
+from test_causal_clock import TestCausalClock
+from test_stack20 import TestStack20C11
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
