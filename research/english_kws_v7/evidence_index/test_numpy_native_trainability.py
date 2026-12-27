@@ -555,6 +555,10 @@ from test_numeric_render_receipt import NumericRenderReceiptTests
 from test_tail_locality_candidate import TailLocalityTests
 from test_bounded_tail_probe import BoundedTailProbeTests
 
+from test_pronunciation_collision_contract import PronunciationCollisionTests
+from test_vowel_local_features import VowelLocalTests
+from test_contrast_ctc_diagnostic import ExactCtcTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

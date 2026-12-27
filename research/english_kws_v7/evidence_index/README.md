@@ -852,3 +852,6 @@ Kokoro 优秀的局部相对证据不等于全音素路径正确。固定旧训�
 
 ### V1050：尾部局部性反例与显式区间合同
 原60 PCM（48普通/12目标诊断）后缀干预，无ASR或新训练。旧全片尾段在80/140/200ms间隔后追加异音各0/60保持；no-op 60/60。静音岛候选弱幅180/180保持、原60/60保持，真实活动端点相邻追加59/59变化（4个裁剪本身变化单列）；高幅后缀1倍/3倍仅7/60及1/60，拒绝自动分割声称。`bounded_tail_probe.py`使用外部已核定的样本区间，边窗仅补零，三幅度三间隔540/540保持，原60/60保持（含缺失），并非自动定位或发音真值。6项focused回归normal/-O/-OO通过，不重训已否决探针。`tail_locality_candidate.py`仅保留失败研究与反例。复现 `python -m unittest -v test_tail_locality_candidate test_bounded_tail_probe`。
+
+### V1051：天然同音、显式元音干预与非同音近词分流
+遵守[既有主发音合同](https://github.com/jiying2007/kws-data/blob/650de23475b77416e5257aeeb0aab68e4e140399/research/english_mero_meh_20261118/PRONUNCIATION.md)，保留天然碰撞诊断，不追溯重标或把同音拼写视为严格负例。参考[Baxter 的北美合流声学研究](https://repository.upenn.edu/server/api/core/bitstreams/0f80f32c-fac4-478f-881a-1389455c752d/content)和[Flite原生API](https://github.com/festvox/flite/blob/master/include/flite.h)。116真实渲染行、113唯一PCM，四预设同一谱系；四天然拼写对照均原生音位串重叠，其中一预设字节完全同音。75实际普通词岭拟合，同预设+词族双留出最佳20/24相对、8/24绝对，pre-r普通最多14/16相对6/16绝对，四目标显式干预最多2/4绝对。历史三根6单token真实PCM对照至少双观察器0/6绝对，邻音边界共识2/6、物理探针最多1/6；另四根8三角色辅音近词/删除完整严格仍0。`pronunciation_collision_contract.py`将天然碰撞、技术对照和严格负例候选分开，后者仍经过原完整门禁。`vowel_local_features.py`仅在外部区间分析，`contrast_ctc_diagnostic.py`确切CTC路径质量和定位；8 focused回归三模式通过。原目标未准入，所有失败证据保留。
