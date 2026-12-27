@@ -584,6 +584,11 @@ from test_lexicon_pairs import LexiconPairsTests
 from test_paired_continuous import PairedContinuousTests
 from test_span_witness import SpanWitnessTests
 
+from test_representation_probe import RepresentationProbeTests
+from test_word_embedding_loss import WordEmbeddingLossTests
+from test_embedding_ring import EmbeddingRingTests
+from test_temporal_pool import TemporalPoolTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
