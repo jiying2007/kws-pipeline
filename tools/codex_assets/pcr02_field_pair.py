@@ -4,7 +4,7 @@ Reference slots are imported offline from the independent QIVW protocol.
 Each WAV is one uninterrupted session. Labels and provenance are caller declarations.
 """
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -131,10 +131,11 @@ def delivery_identity(key, samples, feed_only=False):
     return item
 
 
-def validate_delivery(ends, count, samples, *, step=False):
-    if (not isinstance(ends, list) or len(ends) != count or
+def validate_delivery(ends, count, samples, *, step=False, packet_samples=None):
+    quantum = packet_samples if packet_samples is not None else (80 if step else 640)
+    if (type(quantum) is not int or quantum <= 0 or not isinstance(ends, list) or len(ends) != count or
             any(type(n) is not int or not 0 < n <= samples or
-                (n != samples and n % (80 if step else 640)) for n in ends) or ends != sorted(ends)):
+                (n != samples and n % quantum) for n in ends) or ends != sorted(ends)):
         raise ValueError("Expected ordered callback input block ends")
 
 
@@ -295,17 +296,25 @@ def endpoint_summary(cases, marks, events, deliveries):
     return output
 
 
-def match_stream(targets, words, ends, samples):
-    """Assign each callback once. The next target cuts the 300 ms grace period."""
-    validate_delivery(ends, len(words), samples)
-    hits, extras, overlap = {}, Counter(), Counter()
+def _delivery_slots(targets, ends):
     i = 0
-    for word, end in zip(words, ends):
+    for end in ends:
         while i < len(targets) and targets[i][2] + 4800 < end:
             i += 1
         while i + 1 < len(targets) and targets[i+1][1] < end:
             i += 1
-        if i == len(targets) or end <= targets[i][1]:
+        yield i if i < len(targets) and end > targets[i][1] else None
+
+
+def _match_stream(targets, words, ends, samples, *, packet_samples=None):
+    if packet_samples is None:
+        validate_delivery(ends, len(words), samples)
+    else:
+        validate_delivery(ends, len(words), samples, packet_samples=packet_samples)
+    hits, extras, overlap = {}, Counter(), Counter()
+    contested = set()
+    for word, end, i in zip(words, ends, _delivery_slots(targets, ends)):
+        if i is None:
             extras["outside"] += 1
             continue
         # This is a timing ambiguity, not proof of the acoustic source.
@@ -315,10 +324,18 @@ def match_stream(targets, words, ends, samples):
                     "current_only" if current else "neither"] += 1
         if word != targets[i][0]:
             extras["wrong_word"] += 1
+            contested.add(i)
         elif i in hits:
             extras["duplicate"] += 1
+            contested.add(i)
         else:
             hits[i] = end
+    return hits, extras, overlap, hits.keys() - contested
+
+
+def match_stream(targets, words, ends, samples):
+    """Assign each callback once. The next target cuts the 300 ms grace period."""
+    hits, extras, overlap, _ = _match_stream(targets, words, ends, samples)
     return hits, extras, overlap
 
 
@@ -331,15 +348,16 @@ def mixed_summary(cases, candidate, observed, reference=None, expected=None):
         extras = {s: Counter() for s in sides}
         overlap = {s: Counter() for s in sides}
         by_word = {}
+        single_by_word = defaultdict(Counter)
         files = samples = 0
         for key, (source, targets, _, n) in cases.items():
             if source != kind:
                 continue
             files += 1
             samples += n
-            hits = {}
+            hits, singles = {}, {}
             for side, (words, ends) in sides.items():
-                hits[side], extra, ambiguous = match_stream(targets, words[key], ends[key], n)
+                hits[side], extra, ambiguous, singles[side] = _match_stream(targets, words[key], ends[key], n)
                 extras[side].update(extra)
                 overlap[side].update(ambiguous)
             for i, (word, _, stop) in enumerate(targets):
@@ -350,14 +368,18 @@ def mixed_summary(cases, candidate, observed, reference=None, expected=None):
                 for side in sides:
                     if i in hits[side]:
                         group[side].append((hits[side][i] - stop) / 16)
+                    single_by_word[word][side] += i in singles[side]
                 if reference is not None:
                     common = group.setdefault("paired", [])
                     if i in hits["r1"] and i in hits["qivw"]:
                         common.append((hits["r1"][i] - hits["qivw"][i]) / 16)
-        for group in by_word.values():
+                    single_by_word[word]["both"] += i in singles["r1"] and i in singles["qivw"]
+        for word, group in by_word.items():
+            strict = single_by_word[word]
             for side in sides:
                 values = group[side]
                 group[side] = dict(hits=len(values), misses=group["targets"] - len(values),
+                                   single_hits=strict[side], single_misses=group["targets"] - strict[side],
                                    early=sum(v < 0 for v in values),
                                    median_offset_ms=median(values) if values else None,
                                    max_offset_ms=max(values, default=None))
@@ -367,6 +389,9 @@ def mixed_summary(cases, candidate, observed, reference=None, expected=None):
                 group["pairs"] = dict(both=len(diff), r1_only=r-len(diff), qivw_only=q-len(diff),
                                       neither=group["targets"]-r-q+len(diff),
                                       median_r1_minus_qivw_ms=median(diff) if diff else None)
+                r, q, both = strict["r1"], strict["qivw"], strict["both"]
+                group["single_pairs"] = dict(both=both, r1_only=r-both, qivw_only=q-both,
+                                             neither=group["targets"]-r-q+both)
         results.append(dict(kind=kind, files=files, samples=samples, by_word=by_word,
                             extras=extras, overlap_callbacks=overlap))
     return results
