@@ -668,6 +668,10 @@ from test_rowwise_int8 import RowwiseInt8Tests
 
 from test_feature_kd_clock import ClockTests as FeatureKDClockTests
 
+from test_activation_lowrank import ActivationLowrankTests
+from test_reduced_rank_regression import ReducedRankRegressionTests
+from test_fixed_receptive_tile import FixedReceptiveTileTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
