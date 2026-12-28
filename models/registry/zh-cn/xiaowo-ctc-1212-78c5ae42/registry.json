@@ -1,0 +1,64 @@
+{
+  "applies_to": "F20 optional K2 corroboration; not a standalone product model",
+  "architecture": {
+    "architecture": "causal_ds_tcn_direct",
+    "classes": [
+      "background",
+      "你好小窝",
+      "小窝小窝"
+    ],
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "feature_dim": 32,
+    "hidden_dim": 64,
+    "kernels": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "objective": "terminal-window-cross-entropy",
+    "schema": "research-direct-kws-spec-v1"
+  },
+  "checkpoint": "ctc.pt",
+  "deployable": "ctc.qdq.onnx",
+  "hashes": {
+    "ctc.pt": "30244c84d976f00f51d9525c9cadeb29e6df67ca0d982c2035501ae1820aea62",
+    "ctc.qdq.onnx": "78c5ae42dd837b727e22f496711b9cc522aa69014326b963bc80c1a5ce873368"
+  },
+  "lifecycle": "research-stage",
+  "model_identity": "r4-1212-ctc-qdq-78c5ae42",
+  "ptq_receipt_sha256": "27471ef67071b9599dfa7bc6544f7b3a9a49679d16c53d588004c93746639fbd",
+  "scope": "observed-synthetic-weak-label-v1",
+  "source_recipe": {
+    "augment": true,
+    "hints": true,
+    "noise": "pcm-white-smoothed-15-25db-half-v1",
+    "seed": 1212,
+    "steps": 150,
+    "width": 1
+  },
+  "training_catalog_sha256": "4074de3086a7b31367dcc2de965d5541c2417cdaf116366d25cd6d726364e4d8",
+  "training_receipt_sha256": "0452dd5f2c71785521680eb60582d3058864dbb467996629d462236e011be94b",
+  "training_sources": {
+    "research/candidate_encoders/torch_models.py": "c8cc94e8779581d3f4d54bd24b8683877823bd77796d061bfbafcb64f0d3587f",
+    "research/direct_fit/runner.py": "e1875e8a9397edc9bedc77f54cbe52b4351dde37c20b289de2b9f00f929437a7",
+    "research/direct_kws/model.py": "51a3d29df65d6d289bfe4e9c0238c40e95231fc46c70c0499ed7d2d0dc7740dc",
+    "tools/codex_assets/npu_ctc_r3.py": "447684fe0f441cfb4f14565c15ec1fab4a23db75e992ea1a9f4de02acdcce58f",
+    "tools/codex_assets/npu_pair.py": "5720c13a754aa141410356dff4148b0893b765ffe125e3bff630d28060742cb4",
+    "tools/codex_assets/npu_tcn.py": "b137abf087ea95c976d5b2a1acd340c3ed6058cab8b680d7e70b5a538661e070",
+    "training/audit_dataset.py": "40f01f7aaeb74a13670da385d9a830ddb8c2743afd566ed5293afe968320908d",
+    "training/frontend.py": "d8ae687303d5c9c6bfdf6539c94f4ae463d910a4837ed77633d7656ff02a582e",
+    "training/frontend_spec.py": "fbd17236e1449101bed6df8f105baad476edb0b005e6e45cb83ebc7971d166e6"
+  }
+}
