@@ -1286,3 +1286,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1213–V1215：条件CTC序列训练、真实多尺度流状态、边界标签消融
 
 [ctc_conditioned_occupancy.py](ctc_conditioned_occupancy.py) 提供完整或开放前缀条件占用率、概率门控与穷举/梯度验证；[causal_multiscale_emission.py](causal_multiscale_emission.py) 提供低算力因果多尺度卷积GRU及同起点逐块状态实现。可选PyTorch，冻结普通开发与历史/新跨根词族实际训练和评估；权重与原始音频保留在所有者私有归档。研究依据：[序列蒸馏](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[CTC尖峰时序蒸馏](https://www.isca-archive.org/interspeech_2019/kurata19_interspeech.html)、[Delayed-KD](https://arxiv.org/abs/2505.22069)。继续目标隔离、未晋升、产品验收暂缓。
+
+### V1216：小型预训练声学图切分
+
+[onnx_intermediate.py](onnx_intermediate.py) 实现含控制流词法捕获的ONNX依赖闭包提取，[可选ONNX测试](test_onnx_intermediate.py) 针对真实拓扑错误的最小复现。实际小模型四切点、同普通训练数据三臂等预算训练、冻结普通回归和隔离诊断，未晋升。依据：[ZIPA source](https://huggingface.co/anyspeech/zipa-small-crctc-500k/tree/dfe87c97662606fa6db90ad06f627d4363314744)、[layer-wise analysis](https://arxiv.org/abs/2211.03929)、[on-device distillation](https://arxiv.org/abs/2307.02720)。复现：运行可选测试，按私有归档 reproduce.md 的固定阶段和已登记资产SHA执行提取、特征、训练、固定开发校准/回归与资源测量。
