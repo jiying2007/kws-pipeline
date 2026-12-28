@@ -634,6 +634,11 @@ from test_ctc_occurrence import CtcOccurrenceTests
 from test_ctc_occurrence_loss import OccurrenceLossTests
 from test_ctc_occurrence_runtime import CtcOccurrenceRuntimeTests
 
+from test_composed_query import ComposedQueryTests
+from test_native_occurrence import NativeOccurrenceTests
+from test_sequence_coverage import SequenceCoverageTests
+from test_ordered_occurrence import OrderedOccurrenceTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

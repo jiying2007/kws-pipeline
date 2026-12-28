@@ -33,3 +33,8 @@ int kws_occurrence_step(kws_occurrence_state *s, const double *prob, double *acc
     if (!isfinite(mass)||fabs(mass-1.)>1e-8) return -1;
     double *tmp=s->prev;s->prev=s->next;s->next=tmp;s->accepted=a;*accepted=fmin(1.,fmax(0.,a));return 0;
 }
+int kws_occurrence_frames(kws_occurrence_state *s, const double *probs, size_t frames, double *out) {
+    if (!s || !probs || !out || s->classes < 2 || frames > SIZE_MAX/s->classes) return -1;
+    for (size_t t=0;t<frames;++t) if (kws_occurrence_step(s,probs+t*s->classes,out+t)) return -1;
+    return 0;
+}

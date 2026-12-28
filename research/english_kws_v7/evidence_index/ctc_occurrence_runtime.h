@@ -14,4 +14,5 @@ typedef struct {
 int kws_occurrence_init(kws_occurrence_state *s, size_t states, size_t classes,
                         const uint16_t *dest, double *prev, double *next);
 int kws_occurrence_step(kws_occurrence_state *s, const double *prob, double *accepted);
+int kws_occurrence_frames(kws_occurrence_state *s, const double *probs, size_t frames, double *out);
 #endif
