@@ -1302,3 +1302,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1219：近期联合事件蒸馏三臂对照
 
 [ctc_recent_pair_torch.py](ctc_recent_pair_torch.py) 与 [ctc_pair_distillation.py](ctc_pair_distillation.py) 提供可微的近期四桶，保持跨cutoff repeat和prefix状态，显式支持部分标签并集、单/双边缘及联合匹配损失；实际三臂对照和新普通词族冻结压力，原始后验和权重私有留存。参考 [Differentiable WFSTs](https://arxiv.org/abs/2010.01003)；数学正确不等于产品性能。
+
+### V1220：实际两级召回、预算与教师复核
+
+[cascade_budget.py](cascade_budget.py)、[cascade_gate.c](cascade_gate.c)、[cascade_gate.h](cascade_gate.h) 是整数采样时钟/因果上升候选预算的Python/C11契约，在真实轨迹上逐位一致。条件实际前向/独立oracle/紧凑全模型反证保存在私有可复现包。参考 [Google mobile cascade](https://research.google/pubs/a-cascade-architecture-for-keyword-spotting-on-mobile-devices/) 与 [Monophone-based two-stage wake word](https://ieeexplore.ieee.org/abstract/document/8462227/)。

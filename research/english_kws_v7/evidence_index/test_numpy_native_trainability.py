@@ -728,3 +728,6 @@ from test_ctc_pair_partition import PairPartitionTests
 
 from test_ctc_recent_pair_torch import RecentPairTests
 from test_ctc_pair_distillation import PairDistillationTests
+
+from test_cascade_budget import CascadeBudgetTests
+from test_cascade_gate_native import CascadeNativeTests
