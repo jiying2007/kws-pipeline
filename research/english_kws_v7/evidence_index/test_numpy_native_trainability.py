@@ -667,6 +667,8 @@ from test_prefix_peak_alignment import PrefixPeakAlignmentTests
 from test_spectral_residual import SpectralResidualTests
 from test_rowwise_int8 import RowwiseInt8Tests
 
+from test_feature_kd_clock import ClockTests as FeatureKDClockTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
