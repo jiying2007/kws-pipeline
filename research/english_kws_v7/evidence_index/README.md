@@ -1246,3 +1246,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1187：时钟对齐的局部表示蒸馏
 
 [feature_kd_clock.py](feature_kd_clock.py) / [test_feature_kd_clock.py](test_feature_kd_clock.py) 固定物理完成时间，防止把教师名义中心或未来音频误当已可用输入。教师2520+320k，学生2800+320k才安全。直接局部表示MSE+余弦联合实验未改善完整普通事件。实际训练、权重、缓存与复现清单保留于私有归档。学术动机：[DistilHuBERT](https://arxiv.org/abs/2110.01900) 和 [Interspeech 2023](https://www.isca-archive.org/interspeech_2023/shim23_interspeech.pdf)。不等同产品验收。
+
+### V1188–V1191：有限支持预训练表示的结构性压缩
+
+[activation_lowrank.py](activation_lowrank.py) 对比权重与真实训练输出统计的低秩分解，[reduced_rank_regression.py](reduced_rank_regression.py) 校正级联误差，[fixed_receptive_tile.py](fixed_receptive_tile.py) 固定物理支持和计算形状，三者配套确定性单测。参见[Jaderberg等低秩卷积](https://arxiv.org/abs/1405.3866)、[小模型KWS低秩压缩](https://www.isca-archive.org/interspeech_2016/tucker16_interspeech.html)；真实两档压缩头重新训练未通过严格错误拒绝，所有原始权重及实验私有归档。
