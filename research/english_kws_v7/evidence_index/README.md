@@ -1278,3 +1278,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1207–V1210：可微CTC完成蒸馏、真实重复时序及隔离目标诊断
 
 [ctc_recent_torch.py](ctc_recent_torch.py) 为精确任一近期完成后验可微实现，[ctc_emission_distill.py](ctc_emission_distill.py) 为复用音素发射头和空白/非空白因子化KD（可选PyTorch）；[event_policy.py](event_policy.py) 分开实际可用时间、逐lane冷却和离线一对一事件配对。全部含测试。强教师/选中候选在新词族跨根和重复/相邻控制评测；三独立观察器隔离目标结果不准入训、不晋升。参见[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[CTC-aligned Audio-Text Embedding](https://arxiv.org/abs/2406.07923)、[Whistle](https://arxiv.org/abs/2406.02166)。
+
+### V1211–V1212：紧凑预训练对照、独立观察器量纲与联合准入审计
+
+同一冻结普通开发与已暴露双根连续PCM，比较[ZIPA-small](https://huggingface.co/anyspeech/zipa-small-crctc-500k)与[ZIPA-large](https://huggingface.co/anyspeech/zipa-large-crctc-500k)，重复/相邻事件按相同规则验证，私有隔离目标仅诊断。依据[ZIPA论文](https://arxiv.org/abs/2505.23170)、[Whistle原始模型](https://huggingface.co/THU-SPMI/whistle-small)、[Whistle量化派生](https://huggingface.co/khoben/whistle-small-int8)、[HuBERT音素导出](https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx)。[observer_qualification.py](observer_qualification.py) 与测试为复用后验、空白编号、普通开发门槛和严格路径检查；详细可重复命令、模型及数据逐件哈希留存于所有者私有归档。模型均未晋升，产品验收仍暂缓。

@@ -698,6 +698,8 @@ from test_ctc_recent_torch import RecentTorchTests
 from test_ctc_emission_distill import EmissionDistillTests
 from test_event_policy import EventPolicyTests
 
+from test_observer_qualification import ObserverQualificationTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
