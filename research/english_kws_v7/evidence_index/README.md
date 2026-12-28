@@ -1233,3 +1233,6 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1172–V1175 真实普通最小词体竞争与强教师转移
 `sequence_competition.py` 区分同输入完整CTC路径替换/缺失竞争与字面出现否定；正完整短语包含的词体不能当出现负例。`ctc_substitution_mass.py` 计算精确全输入零/一替换和任意同长度路径质量，不依赖测试词对负例词表；同长度条件质量不是开放事件。`mass_verifier.py` 训练集标准化、平衡L2逻辑验证器，五组真实拟合零差复核。各模块测试正常/-O/-OO。384步×12（8真最小词对四角色两根，4旧训练重放），AdamW 0.0003/0.0001；ARPA三臂、IPA两臂同预算。仅普通合成训练，目标与历史留出隔离。ZIPA-large同固定CC BY4.0权重、外部预训练含真人；只用作研究上界。真实前缀每个cut实际重新计算，不从整段后验裁切。公开只聚合证据、通用代码、测试、基线/模型SHA；私有档保留原始材料、计划回执、后验、完整训练和失败日志。
 参考 [Discriminative keyword spotting](https://www.isca-archive.org/nolisp_2007/keshet07_nolisp.html)、[Phoneme-level contrastive learning](https://arxiv.org/abs/2412.20805)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)。本实验独立，非论文评测复现、非自然FAR或设备验收。
+
+### V1176 固定采样时钟扫描与重叠证据
+`event_scan_contract.py` 区分严格不相交、关联时限内及截止后仍重叠的正确查询证据；仅严格无重叠与独立负查询参与扫描阈值校准。不是检测器或重触发策略。`test_event_scan_contract.py` 正常/-O/-OO。真实扫描使用160ms步长、1920ms历史窗、每次真实独立重编码，渲染时标只用于评分。私有证据含冻结开发及留出拼接PCM、逐窗后验、完整分数、原错误校准和修正结果；无目标训练、自然FAR或SSC305验收。

@@ -657,6 +657,8 @@ from test_sequence_competition import SequenceCompetitionTests
 from test_ctc_substitution_mass import SubstitutionMassTests
 from test_mass_verifier import MassVerifierTests
 
+from test_event_scan_contract import EventScanContractTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
