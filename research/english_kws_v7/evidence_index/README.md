@@ -1312,3 +1312,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1221：候选窗专用残差与失败归因
 
 [conditional_emission_refiner.py](conditional_emission_refiner.py) 保留原冻结CTC头，添加同参数双前向/可见窗双向残差；[candidate_ceiling.py](candidate_ceiling.py) 将固定候选、复核和服务截止失败分别统计。真实两臂训练未晋升；大教师原生截取图精确复核保留在私有包。参考 [Dual Data Scaling for Robust Two-Stage KWS](https://arxiv.org/abs/2510.10740)。
+
+### V1222：原生深度探针与保留分类器的残差剪枝
+
+[depth_projection.py](depth_projection.py)、[depth_linear_probe.py](depth_linear_probe.py) 为训练限定白化、等容量实训及全维度线性上界对照。[onnx_residual_prune.py](onnx_residual_prune.py) 显式验证残差结构并保留子图捕获依赖，原输出分类器不变。真实权重、裁剪图及同窗证据私有归档。参考 [Zipformer ICLR](https://proceedings.iclr.cc/paper_files/paper/2024/file/c1bb0e3b062f0a443f2cc8a4ec4bb30d-Paper-Conference.pdf)；不以层深或剪枝成功替代声学/端侧验收。

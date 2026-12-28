@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1221
+    1222
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14702,6 +14702,24 @@
         "冻结训练/普通Dev/新板结果/深度截取SHA 8a84fef6b0059114cbcdea48bdee5a07b535da93c858c44a75e5ce3186eb84de / c71c0e41baf470feebd4b0f68361823471c24fa1dc5d494e3f2fb7c805992a21 / 4674adc1a00e90e498329ebbc8cb3b723397a1d399b8eb5f3a2b7cd54fdd7e3c / f051eab6e1ec6f2c39aff70ea603ff97b074d159405e0ceff0a190926ec8a809；PR#970 V1175精确CI52277522671 15/15成功，推进V1176双亲合并保留原历史并维持一行导入修复，CAS081e64f8d6df03e985e0be22d8dd683857c6e58e，待新CI。无商品实时接受或模型晋升。"
       ],
       "next_step": "停止对冻结小Stage2表示继续添加双向残差头；以40合法候选中的大教师39为上界，先比较大教师44.99/102.24MB真实截取的专用条件小头，同选窗、同预算、同普通开发监督，找到声学关键深度再压缩或分解；并另行攻克8个门控遗漏。新独立普通评估冻结，目标及近音永久隔离，不以工程数据冒充产品验收。"
+    },
+    {
+      "id": "V1222",
+      "versions": [
+        1222
+      ],
+      "title": "原生深度等容量实训与教师原分类器残差剪枝",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "复用V1221仅普通训练154真实被选窗、相同teacher post/463查询/192调度；原小Stage2同窗隐层384维，对大教师原生Stage1/2/3 512/768/1024维分别154真实图前向共462，同PCM哈希12888 20ms frames/深度。只对这些普通训练帧拟合256维冻结PCA白化，固定拼接相同160原特征，4组416维/108223等参数头，冻结正交方向符号与有限/形状约束；PCA单独拟合非目标或新板。每层192更新3072呈现260752帧9216实际查询7984已知hard，总768更新12288呈现1043008帧36864查询实例。四权重SHA small a99e3ad5f3bc4e9c8d2789d44b21160abdb69df9c05571c1966fc1faaf013585；large-stage1-combine 177b87f4021b01d8daa03ce369e481c68bfaa7e99ae784ca52df82ee193db98d；large-stage2-combine d661684ccb2b95153aab3d2da3cfcb90362e926f604cf87e960ff9b02cb5e40e；large-stage3-combine bc3abf2acef9b31afba6b637012f9a9299e63bfbaf271ddae6c5bad1ec533551。",
+        "四组实际等rank岭回归（52959参数）直接拟合同窗教师中心log后验，共4次12888帧真实闭式fit；8组线性/GRU同rank互补。额外完整隐层不经PCA的4组诊断扫真实图462，同原训练窗全通道标准化后拟合完整教师输出，参数69215/85471/117983/150495，不等容量仅上界诊断；对应训练KL .5431/.5592/.3984/.4109。等rank岭回归KL .5919/.6284/.5168/.5301，不能用训练拟合替代实际完整序列。8个线性权重SHA：ridge-small 1cb95d9fe10e4a4dce504ed25a5ab396b9c5592aaabbe3f31625c2fe730cc069；ridge-large-stage1-combine de8ca5a4881f9c667a10628e3accf4c3e12ada9a867a179bde7ef29bfaa03654；ridge-large-stage2-combine 48fc0a9f85508f8c6e0e8ce6dffaf94c0444e89d9550af7b475e24b9a9c7d16c；ridge-large-stage3-combine dafb190864ce8b0683b7c10941afb4c7755a7f000c09bc7a3d67c6d00bc3add4；full-linear-small b9db7979525aefc77af28df7d226f0680f1cbbe1508d98bac147e44ae0a9dd74；full-linear-large-stage1-combine 565949edfbd0d4e600c7624d8dfe57b5d31438adc0832c8986ed4239b525aa73；full-linear-large-stage2-combine 35444890b523aecbffa8927febd0e31d8b9247daf70da66caec6efdf33a8c552；full-linear-large-stage3-combine 50c4f9c025d386777cfe33620ae58d13af47cdf1523d4be7add4a292159ca284。",
+        "普通冻结Dev22合法选窗，原基线与4深度探针、大教师 baseline 13/24正0竞争负0缺流0晚2严格；small 11/24正0竞争负0缺流0晚0严格；large-stage1-combine 15/24正0竞争负0缺流0晚0严格；large-stage2-combine 15/24正0竞争负0缺流0晚0严格；large-stage3-combine 15/24正0竞争负0缺流0晚0严格；teacher 16/24正0竞争负0缺流0晚8严格。历史已暴露43窗 baseline 27/48正1竞争负0缺流0晚3严格；small 16/48正0竞争负0缺流0晚0严格；large-stage1-combine 26/48正0竞争负0缺流0晚0严格；large-stage2-combine 26/48正0竞争负0缺流0晚0严格；large-stage3-combine 23/48正1竞争负0缺流0晚0严格；teacher 36/48正1竞争负0缺流0晚29严格。新12普通词族R/M、V/B、S/Z各4，65恢复计划去重（非穷尽），新Piper851与训练未用Pocket Charles旧预置两个独立合成根，96唯一PCM143.061s零削波，连续538.56s、3270 ticks、1057实际Stage2扫描图/头；35真实候选教师图/140深度头、105截取图。新独立板 baseline 20/48正2竞争负0缺流0晚3严格；small 11/48正0竞争负0缺流0晚0严格；large-stage1-combine 19/48正0竞争负0缺流0晚0严格；large-stage2-combine 14/48正2竞争负0缺流0晚0严格；large-stage3-combine 18/48正1竞争负0缺流0晚0严格；teacher 26/48正1竞争负0缺流0晚14严格。所有新GRU严格0/48，拒绝将截取深度增加视为已解决声学。目标隔离诊断:{'baseline': {'positive_n': 12, 'positive_hit': 12, 'strict_hit': 0, 'negative_n': 84, 'false': 18}, 'small': {'positive_n': 12, 'positive_hit': 2, 'strict_hit': 0, 'negative_n': 84, 'false': 0}, 'large-stage1-combine': {'positive_n': 12, 'positive_hit': 6, 'strict_hit': 0, 'negative_n': 84, 'false': 1}, 'large-stage2-combine': {'positive_n': 12, 'positive_hit': 2, 'strict_hit': 0, 'negative_n': 84, 'false': 4}, 'large-stage3-combine': {'positive_n': 12, 'positive_hit': 5, 'strict_hit': 0, 'negative_n': 84, 'false': 4}}，不作训练或阈值。",
+        "等rank线性同冻门Dev/新独立压力前冻结：新板 ridge-small 6/48正0竞争负0缺流0晚0严格；ridge-large-stage1-combine 28/48正1竞争负0缺流0晚0严格；ridge-large-stage2-combine 22/48正1竞争负0缺流0晚0严格；ridge-large-stage3-combine 8/48正0竞争负0缺流0晚0严格；完整隐层线性额外新板已暴露而只作诊断：full-linear-small 2/48正0竞争负0缺流0晚0严格；full-linear-large-stage1-combine 26/48正1竞争负0缺流0晚1严格；full-linear-large-stage2-combine 24/48正1竞争负0缺流0晚0严格；full-linear-large-stage3-combine 17/48正0竞争负0缺流0晚0严格。岭投影限制不等于主要困难，完整维度亦不恢复严格音素序列。同选35窗教师贪心742个符号，基线相对教师编辑错误305，深度1/2/3 GRU533/522/506，完整线性深度2为444；相对教师并非真实PER。新普通29合法候选/48，19门遗漏；大教师3复核遗漏，学生基线9、GRU小18/深度1 10/深度2 15/深度3 11，主机服务0遗漏（注册carrier截止而非SSC305终端）。",
+        "关键转向：不重学CTC输出层。六个预登记内部残差支路保留原x旁路，原最终分类器及各编码combiner不变。ONNX首版拒绝嵌套图（真实教师有控制流），改为精确递归收集子图捕获祖先值，保持依赖不丢失；无修改剪枝同6实际Dev窗max0，测试包含子图捕获。真实剪枝模型238411130B SHAe4d9162a6f14d3d8e0292a4a910fe81c83b643ce858b497cd7f34ad4e641d85e相对309932532B减23.08%，13125→10125 nodes、1929→1455 initializers。Dev22 actual 15/24正0竞争负0缺流0晚6严格，新板已暴露35实际同窗 25/48正1竞争负0缺流0晚12严格（大教师同窗26/48 1负14严格），保留25正及12严格而非重新学习头严格0。仅有这组新的剪枝变体实际推理，不声称产品晋升/真机。主机pruned单次中位79.96ms/p99 102.18ms不同进程非隔离成本；图仍不适合直接低算力部署。",
+        "保留6个前后端通用文件，PCA3×3、线性3×3、最终含子图捕获ONNX剪枝4×3，30测试通过。冻结/头/新板/剪枝结果SHA f94716bfad95857816e870ef702d0f6e07aac9d4168733a8754a75bc2fd13edc / edfd795389c4a170c4169a26a1efb7ac834526bd41d7ef8ce91e4f7f1f084b49 / 9108493d83f5a49763ccce4985fb284bd355e7a391ef49b5815c14a602bf85e9 / e778072d1d64e8873b7505525ee32447d2b2195f9162e0d6ab47ef7b0c10535f. PR#970 V1176新CI52280900432尚运行，不越过未完成门禁。无模型晋升、无SSC305验收。"
+      ],
+      "next_step": "停止继续盲目加深截取后重学输出层；保留已实测的原生完整分类器，下一轮在普通Dev上做逐块剪除敏感度、选择保真组合并重校准/专门蒸馏，目标减到明显低于当前238MB且保住严格完整序列。另独立检修候选门遗漏19/48，需新普通板；预先冻结资源预算、两个识别方向和缺失/竞争拒绝，目标永久隔离。"
     }
   ]
 }

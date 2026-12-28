@@ -734,3 +734,7 @@ from test_cascade_gate_native import CascadeNativeTests
 
 from test_conditional_emission_refiner import ConditionalRefinerTests
 from test_candidate_ceiling import CandidateCeilingTests
+
+from test_depth_projection import DepthProjectionTests
+from test_depth_linear_probe import DepthLinearProbeTests
+from test_onnx_residual_prune import ResidualPruneTests
