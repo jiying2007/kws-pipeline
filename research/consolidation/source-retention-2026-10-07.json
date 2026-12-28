@@ -15393,9 +15393,9 @@
     {
       "path": ".github/workflows/repository-cleanup.yml",
       "mode": "100644",
-      "bytes": 18351,
-      "sha256": "f076967b173bde1af114d38bb37fed4c998d92f2240150fb4633838ff384ace5",
-      "git_blob_sha1": "3223397bc7db40e8f8c530283d74daeb7ac97584"
+      "bytes": 18633,
+      "sha256": "563f5c91385ff26f2da75df7e891d25c2795fe164f42b1a527f0441fa7262505",
+      "git_blob_sha1": "f1ebcc4cbefa9ed91edc18a650428c0e9a891506"
     },
     {
       "path": ".github/workflows/research-arm-runtime.yml",
@@ -55867,6 +55867,33 @@
         }
       ],
       "execution_authority": "Offline replay tests use constructed fixtures. This receipt does not authorize inference, training, promotion or device qualification."
+    },
+    {
+      "id": "repository-cleanup-empty-run-response-20261229",
+      "date": "2026-12-29",
+      "base_commit": "4957ae4c98fc5d4edf58ab6df24513fae3e76a93",
+      "previous_manifest_sha256": "4b3285e9a3cd5a021b5f718a73739985c4b268ce9366bf4189cd8ae0db6e3fd5",
+      "workflow_source_changed": true,
+      "scope": "Fail closed when the workflow-run query does not produce exactly one complete JSON response.",
+      "files": [
+        {
+          "path": ".github/workflows/repository-cleanup.yml",
+          "before": {
+            "path": ".github/workflows/repository-cleanup.yml",
+            "mode": "100644",
+            "bytes": 18351,
+            "sha256": "f076967b173bde1af114d38bb37fed4c998d92f2240150fb4633838ff384ace5",
+            "git_blob_sha1": "3223397bc7db40e8f8c530283d74daeb7ac97584"
+          },
+          "after": {
+            "path": ".github/workflows/repository-cleanup.yml",
+            "mode": "100644",
+            "bytes": 18633,
+            "sha256": "563f5c91385ff26f2da75df7e891d25c2795fe164f42b1a527f0441fa7262505",
+            "git_blob_sha1": "f1ebcc4cbefa9ed91edc18a650428c0e9a891506"
+          }
+        }
+      ]
     }
   ],
   "current_added_active_workflows": [
