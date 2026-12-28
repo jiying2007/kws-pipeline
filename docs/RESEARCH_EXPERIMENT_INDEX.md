@@ -10,6 +10,10 @@
 - V480 局部末音加强在开发迁移组损失 2 条「你好小窝」，淘汰该规则。V481 整词对齐仍待验证。其他反例、数据限制和阶段决定见 [交付说明](../research/f20-stage-v479/README.md)。
 - 算法和自动测试见 [F20 集成](../integration/amlogic/)及 [V479 门禁测试](../integration/amlogic/stage_r1/v479/gate-contract.c)。在仓库根目录运行 `python3 -B -m tools.codex_assets.f20_stage_delivery --verify` 校验留存内容。隔离运行包校验、SDK 构建和目标架构测试步骤见 [交付说明](../research/f20-stage-v479/README.md)。
 
+## 中文 R1 V218–V220 历史开发诊断
+
+[历史诊断索引](../research/f20-r1-development-history/README.md)保留混音下的漏检反例、复核和重置归因、V220 四种工作点的回放结果，以及已核到的对照和执行程序指纹。历史候选源码快照和目标分母仍有缺口。开发诊断用于后续复测选题。
+
 ## 冻结模型夜间硬负例回归
 
 - [归因报告](../plan/nightly-far-regression-20261226.md)记录 2 次误唤醒、8 小时暴露、FAR 0.25/h 和 95% 上界 0.786974/h。两个反例对应种子 1103、3301。按 [.github 工作流](../.github/workflows/far-nightly.yml)中的冻结模型校验和聚合步骤复现。
