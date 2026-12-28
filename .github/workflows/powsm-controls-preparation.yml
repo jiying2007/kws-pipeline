@@ -28,7 +28,7 @@ jobs:
         run: python3 -I -S -B research/english_kws_v7/phonetic_intervention/powsm_catalog_preflight.py "$RUNNER_TEMP/powsm-catalog-preflight"
       - name: Preserve public catalog evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: powsm-catalog-preflight-${{ github.run_id }}
           path: ${{ runner.temp }}/powsm-catalog-preflight
@@ -88,7 +88,7 @@ jobs:
           "$probe_python" -I -B research/english_kws_v7/phonetic_intervention/powsm_dependency_preflight.py finish --output "$RUNNER_TEMP/powsm-dependency-preflight"
       - name: Retain public dependency receipts only
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: powsm-cpu-dependency-preflight-${{ github.run_id }}
           path: ${{ runner.temp }}/powsm-dependency-preflight
