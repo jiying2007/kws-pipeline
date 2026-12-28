@@ -4,6 +4,8 @@
 
 ## 1. 行业依据与项目指标
 
+- 正式技术规范 [ETSI TS 103 504 V1.1.2 (2026-07)](https://www.etsi.org/deliver/etsi_ts/103500_103599/103504/01.01.02_60/ts_103504v010102p.pdf#page=30) §5.4/§6.3–6.4/§7：远讲语音助手 FRR 建议每测试条件至少 60 次唤醒试验；DUT 的 FAR 流程使用 24 小时通用语音，报告素材来源及其中实际唤醒短语出现情况，FAR 以单位时间错误唤醒数表示。规范描述测量及报告方法，不规定本项目合格阈值。其无目标泛语音设备程序与本项目「无唤醒意图」实际运营流是不同测试口径，两者分别报告。现阶段 40h 与 0.10/h 等仍是项目自定研究目标，不是 ETSI 的强制合格值。
+
 - Amazon [AVS 声学测试说明](https://developer.amazon.com/en-US/blogs/alexa/device-makers/2023/08/acoustic-certification-alexa-august-2023) 将 FRR、FAR 和响应准确率分开，在近场、远场、安静、设备播放、背景噪声中测试。
 - Google [Small-footprint multi-channel keyword spotting](https://research.google/pubs/small-footprint-multi-channel-keyword-spotting/) 报告固定 0.1 FA/hour 工作点的 FRR；[Google Assistant contextual ASR](https://research.google/pubs/keyword-spotting-for-google-assistant-using-contextual-speech-recognition/) 区分端侧误接受、误拒绝和后级上下文验证。
 - [Interspeech 2023 DET research](https://www.isca-archive.org/interspeech_2023/ribeiro23_interspeech.pdf) 使用 FRR/FAh 曲线，将 0.1 FA/h 下约 5% FRR 作为体验参考，10% 在一些场景可接受；[Interspeech 2025 confusable phrase research](https://www.isca-archive.org/interspeech_2025/zhang25h_interspeech.pdf) 单独研究近音混淆。
@@ -48,7 +50,7 @@ Hey Mero /heɪ ˈmɛroʊ/ 与 Hey Marrow 在有 Mary/marry/merry 合并等相关
 
 ## 4. 统计和审计
 
-报告每个词、声源、家庭/说话人、场景、困难负例族的分子/分母、点估计及不确定性，包含 UNKNOWN、UNAVAILABLE、错读和代价。FRR/剪辑误触提供单侧 Wilson 描述性上界；相同家庭或派生录音相关时需家庭/会话级 bootstrap 或既有 G5 家庭配对区间，不把逐条 Wilson 当独立人群推断。DET 曲线用于开发，锁定集只验证冻结工作点。极小分母不能证明可靠、0 次误触不证明真实 FAR=0，也不要求每个小切片估计量完全不回退。
+报告每个词、声源、家庭/说话人、场景、困难负例族的分子/分母、点估计及不确定性，包含 UNKNOWN、UNAVAILABLE、错读和代价。FRR/剪辑误触提供单侧 Wilson 描述性上界；相同家庭或派生录音相关时需家庭/会话级 bootstrap 或既有 G5 家庭配对区间，不把逐条 Wilson 当独立人群推断。DET 曲线用于开发，锁定集只验证冻结工作点。极小分母不能证明可靠、0 次误触不证明真实 FAR=0，也不要求每个小切片估计量完全不回退。按 ETSI 建议，未来真实主要条件逐条件预登记至少 60 次有效唤醒试验、足够独立说话人/母轨和各自目标；不足时为未建立证据。现有数字评分的合并门（numeric_all_checks）仅表示 pooled research checks，不表示每场景达标；即使整体95/96通过而远场1/1漏唤，也不得宣布远场通过。逐条件支持数量和结果必须独立呈现。
 
 ## 5. 新增可执行读回（不改历史 G5）
 

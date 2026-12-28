@@ -82,6 +82,22 @@ class IndustryMetricsTests(unittest.TestCase):
         d,r=fixture(False);d["scenes"].append("far");reseal(d,r)
         a=evaluate(d,r)["lanes"]["MERO"];self.assertIsNone(a["scene_counts"]["far"]["frr"]["rate"]);self.assertEqual(a["continuous_unintended"]["by_scene"]["far"]["hours"],0);self.assertFalse(a["numeric_checks"]["registered_scene_coverage"])
         r["lanes"]["MERO"]["clips"]["pM0"]=[30000];a=evaluate(d,r)["lanes"]["MERO"];self.assertEqual(a["extra_target_clip_events"],1);self.assertEqual(a["hits"],95)
+    def test_pooled_pass_not_condition_qualification(self):
+        d,r=fixture(False);d["scenes"].append("far")
+        for a in d["clips"]:
+            if a["id"] in ("pM0","pV0"):a["scene"]="far"
+        d["streams"][0]["scene"]="far"
+        r["lanes"]["MERO"]["clips"]["pM0"]=[]
+        r["lanes"]["VOSEN"]["clips"]["pV0"]=[]
+        reseal(d,r);z=evaluate(d,r)
+        self.assertTrue(z["numeric_all_checks"])
+        self.assertEqual(z["numeric_scope"],"pooled_research_metrics_only")
+        self.assertEqual(z["scene_qualification"],"NOT_ESTABLISHED")
+        for k in KEYS:
+            a=z["lanes"][k]["scene_counts"]["far"]
+            self.assertEqual(a["frr"]["rate"],1.0)
+            self.assertFalse(a["confirmed_trial_floor_met"])
+            self.assertEqual(a["condition_qualification"],"NOT_ESTABLISHED")
     def test_missing_review_digest(self):
         d,r=fixture();del d["split_review_sha256"];reseal(d,r)
         with self.assertRaisesRegex(ValueError,"pinned annotation"):evaluate(d,r)

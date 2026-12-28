@@ -169,7 +169,10 @@ def evaluate(design, replay):
         latency=percentile(delays,.95)
         results[k]={"planned":planned,"confirmed":confirmed,"hits":hit,"planned_recall":hit/planned if planned else None,
                     "frr_confirmed":frr,"frr_budget":frr_budget,"family_counts":dict(families),
-                    "scene_counts":{s:{**dict(scene_counts[s]),"frr":rate(scene_counts[s]["confirmed"]-scene_counts[s]["hits"],scene_counts[s]["confirmed"])}for s in scenes},
+                    "scene_counts":{s:{**dict(scene_counts[s]),"frr":rate(scene_counts[s]["confirmed"]-scene_counts[s]["hits"],scene_counts[s]["confirmed"]),
+                                       "etsi_recommended_trial_floor":60,
+                                       "confirmed_trial_floor_met":scene_counts[s]["confirmed"]>=60,
+                                       "condition_qualification":"NOT_ESTABLISHED"}for s in scenes},
                     "equivalent_diagnostic":dict(equivalent),"near_distinct":near_stats,"other_wake":cross_stats,
                     "open_clip_diagnostic":dict(open_stats),"unknown_diagnostic":dict(unknown),"label_mismatches":dict(mismatches),
                     "extra_target_clip_events":extra_events,"p95_latency_samples":latency,"continuous_unintended":op,
@@ -185,7 +188,10 @@ def evaluate(design, replay):
     # This module cannot verify corpus provenance, acoustic truth or real board measurements.
     return {"schema":"english-kws-industry-eval-report-v1","scope":design["scope"],"design_sha256":raw_digest(design),
             "lanes":results,"system_continuous_unintended":system,
+            # Pooled checks are not condition-level or device qualification.
+            "numeric_scope":"pooled_research_metrics_only",
             "numeric_all_checks":all(all(v["numeric_checks"].values()) for v in results.values()) and system is not None and system["bound_met"],
+            "scene_qualification":"NOT_ESTABLISHED",
             "source_qualification_verified":False,"product_acceptance":"NOT_ESTABLISHED","promotion_allowed":False}
 
 def read_pinned(path,pin):
