@@ -1250,3 +1250,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1188–V1191：有限支持预训练表示的结构性压缩
 
 [activation_lowrank.py](activation_lowrank.py) 对比权重与真实训练输出统计的低秩分解，[reduced_rank_regression.py](reduced_rank_regression.py) 校正级联误差，[fixed_receptive_tile.py](fixed_receptive_tile.py) 固定物理支持和计算形状，三者配套确定性单测。参见[Jaderberg等低秩卷积](https://arxiv.org/abs/1405.3866)、[小模型KWS低秩压缩](https://www.isca-archive.org/interspeech_2016/tucker16_interspeech.html)；真实两档压缩头重新训练未通过严格错误拒绝，所有原始权重及实验私有归档。
+
+### V1192–V1194：严格普通查询面板与按需级联
+
+[cascade_budget.py](cascade_budget.py) 以开发组确定调用预算及有序查询证据，[query_gate.py](query_gate.py) 提供通用门控特征，[compute_token_bucket.py](compute_token_bucket.py) 保证逐时刻累计样本计算预算；均有单测。真实宽面板及按需调用仅为合成研究上界，重模型不部署，不能用处理样本代替CPU或延迟验收。文献：[移动端级联唤醒](https://research.google/pubs/a-cascade-architecture-for-keyword-spotting-on-mobile-devices/)。

@@ -672,6 +672,10 @@ from test_activation_lowrank import ActivationLowrankTests
 from test_reduced_rank_regression import ReducedRankRegressionTests
 from test_fixed_receptive_tile import FixedReceptiveTileTests
 
+from test_cascade_budget import CascadeBudgetTests
+from test_query_gate import QueryGateTests
+from test_compute_token_bucket import ComputeTokenBucketTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
