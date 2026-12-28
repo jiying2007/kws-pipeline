@@ -9,7 +9,7 @@ class ResidualMaskTests(unittest.TestCase):
  def sample(self):
   x=helper.make_tensor_value_info('x',TensorProto.FLOAT,[1]);y=helper.make_tensor_value_info('y',TensorProto.FLOAT,[1]);w=helper.make_tensor('w',TensorProto.FLOAT,[1],[2.])
   n=[helper.make_node('Mul',['x','w'],['f'],name='f'),helper.make_node('Sub',['f','x'],['d'],name='d'),helper.make_node('Mul',['d','w'],['s'],name='s'),helper.make_node('Add',['x','s'],['y'],name='b')]
-  return helper.make_model(helper.make_graph(n,'g',[x],[y],[w]),opset_imports=[helper.make_opsetid('',17)])
+  return helper.make_model_gen_version(helper.make_graph(n,'g',[x],[y],[w]),opset_imports=[helper.make_opsetid('',17)])
  def test_mask_contract(self):
   m=self.sample();n=mask_residuals(m,['b']);self.assertEqual(len(m.graph.input),1);self.assertEqual(len(n.graph.input),2);self.assertEqual([q.name for q in n.graph.input],['x','residual_mask']);self.assertEqual(n.graph.output[0].name,'y')
   if importlib.util.find_spec('onnxruntime')is not None:
