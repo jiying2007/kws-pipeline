@@ -754,3 +754,6 @@ from test_ordinary_quality_gate import OrdinaryQualityGateTests
 
 from test_boundary_receipt import BoundaryReceiptTests
 from test_recipe_selection import RecipeSelectionTests
+
+from test_root_pair_summary import RootPairSummaryTests
+from test_evidence_weight import EvidenceWeightTests

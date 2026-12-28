@@ -1337,3 +1337,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1227：跨独立根词界/声线控制
 
 [boundary_receipt.py](boundary_receipt.py) 核验离线拼接和有效低能量区间（不等于词界）；[recipe_selection.py](recipe_selection.py) 仅按开发集选择原生配方，对独立根与完整词族共同支持进行排序。真实三根冻结held/fresh验证未达到足量训练准入。参考 [Synth4KWS](https://arxiv.org/abs/2407.16840)、[LLM-Synth4KWS](https://www.isca-archive.org/interspeech_2025/zhu25b_interspeech.pdf)、[TTS punctuation](https://arxiv.org/abs/2407.18879)、[Pocket TTS](https://kyutai-labs.github.io/pocket-tts/)。仅科研。
+
+### V1228：命名根对证据及等预算两路训练
+
+[root_pair_summary.py](root_pair_summary.py) 统计同一命名根对与音素对的双角色完整词族覆盖；[evidence_weight.py](evidence_weight.py) 明确普通正例严格/弱/弃权与省略体独立证据权重。真实两路普通代理继续训练未改善独立根绝对拒绝，均淘汰。参考 [Synth4KWS](https://arxiv.org/abs/2407.16840)、[LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)、[GraphemeAug](https://arxiv.org/abs/2505.14814)。仅科研。

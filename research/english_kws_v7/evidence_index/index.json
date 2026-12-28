@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1227
+    1228
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14810,6 +14810,24 @@
         "合计474输入、402真原生合成、72离线拼接，1896真图前向（1296+312+288）；7焦点测试normal/-O/-OO共21通过。真实普通新词族、PCM、posterior、失败及冻结方法在owner-private证据包；公开仅通用算法、测试和聚合证据。无训练、无产品/SSC305晋升。"
       ],
       "next_step": "按独立普通前缀/词体/完整短语质量控制选择声线，再扩展真正独立的匹配完整词族；优先修复Pocket词首和不同根共同词体证据。固定原门、普通词族新鲜hold、目标和近目标永久隔离。弱证据仅用于单独软监督对照，不修改严格准入，不使用拼接训练。达到足够共同完整词族才进行按同预算真实双模型训练。"
+    },
+    {
+      "id": "V1228",
+      "versions": [
+        1228
+      ],
+      "title": "命名跨源覆盖与两路普通代理等预算实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V1227严格证据重用：命名根对×音素对，原dev Little/Piper BV 1/2，其余0；原hold全0；原fresh Little/Pocket MR 1/2，其余0，跨根≥2合计相同不表明固定训练根对可用。逐role第一诊断prefix/body/conjunction/omission/open分别保留，诊断prefix/body不替代同一完整路径严格门。eff1fefe2c87ef37db610742ea5eec6ce9dd629e2215d27b47f6c21a115bd61a",
+        "V1228预登记18非目标普通字典词族（部分非日常字典名），MR/BV/SZ各6，历史恢复计划文件89去重；12 dev(每类4)，6 fresh(每类2)。指定Little92/Piper611原生boundary开发，Pocket Charles natural完整根留出，不在dev推理/训练；168条真实native PCM零剪切、不拼接，96 dev和72 fresh×4真实图=672。仍旧严格原规则不降门，实际dev roots严格角色5/24与7/24，Little/Piper共同完整MR 1/4，BV/SZ各0/4；fresh三个独立根各4/12、6/12、7/12，完整跨三根MR 1/2，BV/SZ各0/2，跨2根亦仅这1/6，所有通过族保留matched omission和open veto。实际fresh Charles prefix teacher/HU各12/12及full 7/11 of12。1d66531d59f2bca01e9b556b522e94dd99d80cc3035b593c036931d5be37a907",
+        "真实同预算两独立普通代理训练（A MR、B BV/SZ，不是两目标最终模型）。恢复V1103 c96_20通用因果卷积GRU基础权重SHA a25e1b8018f14ce2453c5f2e64ad128a716987cf594e4cc169fd2a5d477873ac，106219参数，20ms时钟，V352固定normalizer，192旧纯合成V1172 train-only replay。每lane二臂(普通意图CTC、严格/弱/弃权加权CTC)，96×16=1536呈现，四次实际优化384 updates/6144 presentations/435982 ticks；相同lane同seed同schedule，独立优化器。严格及弱普通正例12/6，总48正例，其余30弃权；省略对照9/48双体exact；弱权重.35、unknown0，不把弱真值化。实际加权有效呈现A1060.60/B899.50，控制1536；首次base结果json int64序列化失败在训练之前，修复后完整执行。冻结dev最大负例与q99，先冻结6权重再fresh。71e851b3c478d1a496948623929e7072dcde131ad223ecd2dc38a5d04da72aa1",
+        "实际权重与指标：A-base SHA 059a082725096b59cff30667213a7e79fde513b668da699dfe2853854e84839f dev max 3/16, fresh max 4/12 false 0, q99 8/12 false 1, held Pocket max 0/4 q99 1/4 false 1；A-intent SHA c20e1ac193f84c1588ade299b7640f7198a7b9bb24ced0c56370c16ba0607435 dev max 15/16, fresh max 4/12 false 0, q99 7/12 false 0, held Pocket max 0/4 q99 0/4 false 0；A-qualified SHA 30591bfedaffd7d7117ec5e9046915a0a131fbc55e72453994a2c8e9c1aecf26 dev max 10/16, fresh max 4/12 false 0, q99 4/12 false 0, held Pocket max 0/4 q99 0/4 false 0；B-base SHA 059a082725096b59cff30667213a7e79fde513b668da699dfe2853854e84839f dev max 9/32, fresh max 2/24 false 1, q99 16/24 false 3, held Pocket max 2/8 q99 6/8 false 0；B-intent SHA d925c367aa43aff24f0848f69782acc330477c2efd21af99808bd0e7d9cbdd65 dev max 18/32, fresh max 1/24 false 0, q99 12/24 false 1, held Pocket max 0/8 q99 2/8 false 0；B-qualified SHA ac697f2969bc8e0082e9b3336b484185f46f8e3b1ea710278caae74c9c8f96a6 dev max 6/32, fresh max 1/24 false 0, q99 13/24 false 2, held Pocket max 0/8 q99 1/8 false 1。各模型固定72全板独立查询，跨lane无关也计误触；冻结max下A三臂4/12无false但Pocket0/4；B基础2/24 1 false，两训练1/24各0 false、Pocket由2/8降0/8。q99加权无稳健双lane收益，拒绝两种续训，不晋升。48632603a04964c8e17cb60086368ed4c23e8650f8751335f49f8dd1640ff5ba",
+        "独立观察器已严格通过的fresh正例A9/B8也未得到学生绝对识别：A基础3/9、意图和加权各1/9；B基础1/8、意图0/8、加权1/8。故不只是合成语料错误；有观察器完整支持仍无法得到学生完整绝对拒绝。按命名根对分层与权重函数96行真实证据精确回核，7 focused tests×3 modes=21 passed。2e458ab8ce23a696a6524e16b49952ebf789bda1b2d2cadcd2a37fe9c00e268a",
+        "同架构单线程Dot CPU Torch仅特征序列前向、固定72流三次测量中位A-base:0.835,A-intent:0.815,A-qualified:0.849,B-base:0.951,B-intent:0.988,B-qualified:0.959 ms/audio-second，FP32参数424876 B，进程peak RSS248388 KiB含Python全资源，非嵌入式内存/实时/SSC305。非流式验收。d5001ad2d50b943ce75b9136e0d6433cbb107351e8da7e68ba936665cc07c263. CI V1194首次503 fixture GET导致3/15失败、仅重试失败job后二次15/15，全保留同head未改门。后继V1198进入队列。"
+      ],
+      "next_step": "停止用更少合格样本直接续训作为主要方向，严格声学支持不等于小模型绝对识别。先在已合格普通词族同一PCM上把真实强教师与轻学生的词体和完整查询差异定位到实际音素对，重点BV/SZ则独立音素局部和完整词体缺陷。候选方案应利用教师局部可见证据或更鲁棒的直接查询识别并在严格独立普通板上绝对拒绝，不能依赖开放阈值放宽或目标训练。固定根对×音素覆盖；保留两个模型的独立优化和门禁。"
     }
   ]
 }
