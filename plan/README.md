@@ -129,6 +129,8 @@ python3 -m unittest tests.test_iteration_harness tests.test_iford_report_adapter
 - manifest：`{"id","split":"train|dev|sealed","pcm_sha256","file_sha256","speaker_id","source_id","room_id","engine"}`；`pcm_sha256` = WAV `data` 块 raw PCM 哈希，`file_sha256` = 容器字节哈希
 - 数据现状与缺口见 `plan/data-inventory-20261217.md`（41 上 42 条中文 TTS 种子已验清单；旧划分有 5 名说话人跨 split，不可直接复用）
 
+`build_aishell_sealed_manifest.py` 和 `enrich_manifest_hashes.py` 将原始 PCM 的指纹写入 `pcm_sha256`，将 WAV 容器指纹写入 `wav_sha256`。如果旧清单曾把整个 WAV 的指纹写入 `pcm_sha256`，配对检查前须从原始 WAV 同时重建训练与封存清单。空 WAV 不计入 AISHELL 清单和共同曝光。
+
 ## 判胜规则（替代旧"逐条件零退化"门）
 
 1. 预注册单一主指标：固定 FAR 上限下的 **worst-keyword FRR**；

@@ -1353,8 +1353,11 @@ class TestAishellSealedManifest(unittest.TestCase):
             self._write_wav(root / "train" / "S0002" / "BAC009S0002W0122.wav", 16000)
             self._write_wav(root / "train" / "S0002" / "BAC009S0002W0123.wav", 32000)
             self._write_wav(root / "train" / "S0003" / "BAC009S0003W0001.wav", 16000)
-            rows, hours = basm.build(root)
+            self._write_wav(root / "train" / "S0004" / "empty.wav", 0)
+            excluded = []
+            rows, hours = basm.build(root, excluded_empty=excluded)
             self.assertEqual(len(rows), 3)
+            self.assertEqual(excluded, ["train/S0004/empty.wav"])
             self.assertEqual(set(hours), {"aishell-S0002", "aishell-S0003"})
             self.assertAlmostEqual(hours["aishell-S0002"], 3.0 / 3600.0, places=6)
             for r in rows:
@@ -1362,6 +1365,8 @@ class TestAishellSealedManifest(unittest.TestCase):
                 self.assertEqual(r["expected"], [])
                 self.assertEqual(r["source_id"], "openslr-33-aishell1")
                 self.assertEqual(len(r["pcm_sha256"]), 64)
+                self.assertEqual(r["wav_sha256"], hashlib_sha256((root / r["path"]).read_bytes()))
+                self.assertNotEqual(r["pcm_sha256"], r["wav_sha256"])
                 self.assertTrue(r["speaker_id"].startswith("aishell-"))
 
     def test_rejects_wrong_sample_rate(self):
@@ -1408,9 +1413,22 @@ class TestEnrichManifestHashes(unittest.TestCase):
                       "--source-id", "openslr-18-thchs30", "--split", "train",
                       "--out", str(out)])
             row = json.loads(out.read_text(encoding="utf-8").strip())
-            self.assertEqual(row["pcm_sha256"], hashlib_sha256(wav.read_bytes()))
+            self.assertEqual(row["pcm_sha256"], hashlib_sha256(b"\x11\x22" * 100))
+            self.assertEqual(row["wav_sha256"], hashlib_sha256(wav.read_bytes()))
             self.assertEqual(row["source_id"], "openslr-18-thchs30")
             self.assertEqual(row["split"], "train")
+
+            sealed_root = root / "sealed"
+            rewrapped = sealed_root / "dev" / "S0002" / "rewrapped.wav"
+            rewrapped.parent.mkdir(parents=True)
+            raw = wav.read_bytes()
+            junk_chunk = b"JUNK\x04\x00\x00\x00meta"
+            riff_size = (int.from_bytes(raw[4:8], "little") + len(junk_chunk)).to_bytes(4, "little")
+            rewrapped.write_bytes(raw[:4] + riff_size + raw[8:12] + junk_chunk + raw[12:])
+            sealed, _ = basm.build(sealed_root)
+            self.assertNotEqual(sealed[0]["wav_sha256"], row["wav_sha256"])
+            self.assertEqual(sealed[0]["pcm_sha256"], row["pcm_sha256"])
+            self.assertEqual(rig.check([row], sealed)["pcm_hash_overlap_count"], 1)
 
 
 def hashlib_sha256(data: bytes) -> str:
