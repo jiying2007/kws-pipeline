@@ -1200,3 +1200,14 @@ ZIPA：[ACL 2025](https://aclanthology.org/2025.acl-long.961/)、[官方代码](
 
 ### 精度对照、双组成和直接IPA训练
 V1143复核旧ZIPA-500k INT8同权重身份，FP32同权重精度对照及独立large容量对照均固定版本和哈希，非流式前缀必须实际重编码。`composed_query.py` 仅显式有限边界变体，`ordered_occurrence.py` 的任意插入有序概率仅诊断上限，禁止作为产品规则。`native_occurrence.py` 接收已编译C11内核与固定自动机，批帧模式保留逐帧接口，全部源代码在本目录。`sequence_coverage.py` 为参考序列占有率辅助，不推定物理边界。测试 `test_composed_query.py`、`test_native_occurrence.py`、`test_ordered_occurrence.py`、`test_sequence_coverage.py` 正常/-O/-OO。独立普通两词校准与留出冻结，目标素材只作隔离诊断。外部教师和历史底座来源独立登记；本项目新增训练输入为合成材料，不宣称外部预训练来自纯合成。
+
+### 因果编码器宽度与普通完整短语序列监督（V1151–V1155）
+`causal_widen.py` 保持 Conv-GRU reset/update/new 旧门块、旧卷积输出、旧隐状态和旧投影，扩宽的新通道活跃但初始不能写旧通道或输出；不依赖模型框架。 `sequence_supervision.py` 对完整意图序列与普通教师弱标签分别计算长度归一CTC，再按冻结权重混合，非帧级未来信息回归，不宣称教师标签是真实发音。两项模块的 focused tests 使用本目录 `numpy_native_trainability.py`，运行：
+```sh
+for mode in '' -O -OO; do
+  python3 $mode research/english_kws_v7/evidence_index/test_causal_widen.py
+  python3 $mode research/english_kws_v7/evidence_index/test_sequence_supervision.py
+done
+```
+实际训练采用 20ms 因果栈、旧普通合成数据重放、独立新普通两词短语、固定开发筛选和等步数日程。最初 384 步（每步 4 旧/4 新）；第二阶段 512 步（2 旧/2 第一组/4 第二组），Adam 学习率 0.0005/0.00035，权重衰减 0.0001。模型、源模型、字典、计划、原始 PCM、独立观察器后验、实际训练脚本和固定随机日程均由私有证据档案保留；精确权重 SHA 和聚合表现见索引。校准使用未参与训练的历史普通双词开发，留出不拟合；事件绝对概率使用完整输入，不报告自然 FAR 或产品验收。Pocket 为独立合成根源留出，Little/Piper 不同声线不是独立模型家族。外部教师预训练来源含真人语音，本项目新训练输入纯合成。
+参考：[Streaming phoneme alignment MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)、[Causal temporal relation distillation](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.html)、[Unrestricted Vocabulary Keyword Spotting Using LSTM-CTC](https://www.isca-archive.org/interspeech_2016/zhuang16_interspeech.html)。这些论文支持序列识别与因果一致性研究方向，本实验不是复现其论文指标。

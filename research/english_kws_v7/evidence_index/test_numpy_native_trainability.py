@@ -639,6 +639,9 @@ from test_native_occurrence import NativeOccurrenceTests
 from test_sequence_coverage import SequenceCoverageTests
 from test_ordered_occurrence import OrderedOccurrenceTests
 
+from test_causal_widen import TestCausalWiden
+from test_sequence_supervision import TestSequenceSupervision
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
