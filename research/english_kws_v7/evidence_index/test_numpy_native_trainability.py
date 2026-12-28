@@ -741,3 +741,6 @@ from test_onnx_residual_prune import ResidualPruneTests
 
 from test_onnx_residual_mask import ResidualMaskTests
 from test_causal_energy_endpoint import EnergyEndpointTests
+
+from test_causal_peak_scheduler import PeakSchedulerTests
+from test_causal_peak_c import PeakCTests

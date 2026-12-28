@@ -1320,3 +1320,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1223：逐残差块真实敏感度和保真组合剪枝
 
 [onnx_residual_mask.py](onnx_residual_mask.py) 提供动态残差屏蔽诊断，动态图不减少计算；结合V1222静态剪枝验证输出等价。8块保真Pareto优于盲删，12块严格序列退化。[causal_energy_endpoint.py](causal_energy_endpoint.py) 的预算内候选补充在Dev淘汰，保留可复现负证据。参考 [Accurate and Structured Pruning for Efficient ASR](https://www.microsoft.com/en-us/research/publication/accurate-and-structured-pruning-for-efficient-automatic-speech-recognition/) 和 [Metric-driven pruning](https://www.isca-archive.org/interspeech_2023/bekal23_interspeech.html)。合成科研，未晋升。
+
+### V1224：固定预算候选采样与因果峰确认
+
+[causal_peak_scheduler.py](causal_peak_scheduler.py)、[causal_peak_scheduler.c](causal_peak_scheduler.c)、[causal_peak_scheduler.h](causal_peak_scheduler.h) 支持同窗近因果rise/峰确认/有界重试和全局整数信用；Python/C11真实轨迹对照与自动测试。密集候选未在独立板兑现综合收益，分开保留在线调用与已暴露oracle失败归因。参考 [Two-stage streaming KWS](https://pubmed.ncbi.nlm.nih.gov/35303660/)、[Streaming KWS](https://research.google/pubs/streaming-keyword-spotting-on-mobile-devices/)、[Speculation, detection and verification](https://cdn.amazon.science/1c/5a/b66b809645cbb2df174020fba966/unified-speculation-detection-and-verification-keyword-spotting.pdf)，仅科研。
