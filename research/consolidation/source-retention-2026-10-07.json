@@ -55836,6 +55836,34 @@
         }
       ],
       "execution_authority": "Constructed mathematical fixtures and existing offline host tests."
+    },
+    {
+      "id": "english-v7-industry-metrics-ci-retention-20261229",
+      "date": "2026-12-29",
+      "base_commit": "1c23c9c1a8d145f4dcabe4836fe29f013e52419e",
+      "workflow_source_commit": "d89f64c3f9c9cde1832dcadefe1085506c6252e6",
+      "previous_manifest_sha256": "85e86da534a43150e0c3207ff478828de589978daa27cb8a2d9b350af27ae910",
+      "workflow_source_changed": true,
+      "scope": "Record the active workflow byte identity for the added prospective acoustic-acceptance metric tests.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14854,
+            "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
+            "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15143,
+            "sha256": "d8b791089baf3f24108b96a435eeee85264263bbfd0fe81a9a457ed35d0ac85f",
+            "git_blob_sha1": "2920a719320e827cfbd2e595779a4526ad94ecd6"
+          }
+        }
+      ]
     }
   ],
   "current_added_active_workflows": [
@@ -56010,9 +56038,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 14854,
-      "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
-      "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+      "bytes": 15143,
+      "sha256": "d8b791089baf3f24108b96a435eeee85264263bbfd0fe81a9a457ed35d0ac85f",
+      "git_blob_sha1": "2920a719320e827cfbd2e595779a4526ad94ecd6"
     },
     {
       "path": ".github/workflows/powsm-controls-preparation.yml",
