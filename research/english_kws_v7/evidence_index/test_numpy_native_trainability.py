@@ -694,6 +694,10 @@ from test_ctc_recent_completion import CTCRecentCompletionTests
 from test_recent_query_match import RecentQueryMatcherTests
 from test_ctc_recent_completion_native import NativeRecentCompletionTests
 
+from test_ctc_recent_torch import RecentTorchTests
+from test_ctc_emission_distill import EmissionDistillTests
+from test_event_policy import EventPolicyTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

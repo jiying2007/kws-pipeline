@@ -1274,3 +1274,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1204–V1206：声学拒绝与流式完成时效解耦
 
 [acoustic_event_contract.py](acoustic_event_contract.py) 区分真正声学不存在与同查询仍重叠的晚窗；晚窗仍计时效失败。[ctc_recent_completion.py](ctc_recent_completion.py) 保持原始CTC/KMP状态，计算尾部完成事件，[recent_query_match.py](recent_query_match.py) 实验独立近期蒸馏头（未晋升）；[ctc_recent_completion.c](ctc_recent_completion.c) 和[ctc_recent_completion.h](ctc_recent_completion.h) 提供无堆原生实现，配套穷举及真实后验等价验证。固定开发协议两独立合成根真实强教师研究上界，区别产品验收。依据：[ZIPA INT8 teacher](https://huggingface.co/anyspeech/zipa-large-crctc-500k)、[U2-KWS](https://arxiv.org/abs/2312.09760)、[Pocket TTS no-clone](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning)。
+
+### V1207–V1210：可微CTC完成蒸馏、真实重复时序及隔离目标诊断
+
+[ctc_recent_torch.py](ctc_recent_torch.py) 为精确任一近期完成后验可微实现，[ctc_emission_distill.py](ctc_emission_distill.py) 为复用音素发射头和空白/非空白因子化KD（可选PyTorch）；[event_policy.py](event_policy.py) 分开实际可用时间、逐lane冷却和离线一对一事件配对。全部含测试。强教师/选中候选在新词族跨根和重复/相邻控制评测；三独立观察器隔离目标结果不准入训、不晋升。参见[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[CTC-aligned Audio-Text Embedding](https://arxiv.org/abs/2406.07923)、[Whistle](https://arxiv.org/abs/2406.02166)。
