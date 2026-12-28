@@ -1229,3 +1229,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1168–V1170 能量安全与跨幅度独立对照
 `guarded_occurrence.py` 保持完成窗口时标，拒绝窗输出blank，严格分段不跨越未知区域；几何融合仅同一clip的研究分数，并非同一流式事件。 `pcm_gain_balance.py` 为PCM16确定性增益衰减和轮换日程；`capped_window_rms.py` 限制放大增益，恒定窗标记无证据但不宣称VAD。三模块 focused tests 正常/-O/-OO。实际同预算256步×8、AdamW 0.0003、衰减0.0001；不使用目标、真实录音或留出训练。私有归档包含冻结词族计划、原始PCM及合成回执、双臂权重、训练日程、真实前向与所有查询分数；保留原始错误回执，独立后验重算修正聚合元数据，未变更冻结阈值。复现命令见私有执行清单；公开仅通用代码、聚合及哈希。
 参考 [CUPE](https://arxiv.org/abs/2508.15316)、[SNR weighted energy VAD](https://www.isca-archive.org/interspeech_2009/tan09_interspeech.html)、[White listing and score normalization](https://www.isca-archive.org/interspeech_2012/zhang12e_interspeech.html)。本研究不是论文复现，也没有自然FAR、目标训练或SSC305验收。
+
+### V1172–V1175 真实普通最小词体竞争与强教师转移
+`sequence_competition.py` 区分同输入完整CTC路径替换/缺失竞争与字面出现否定；正完整短语包含的词体不能当出现负例。`ctc_substitution_mass.py` 计算精确全输入零/一替换和任意同长度路径质量，不依赖测试词对负例词表；同长度条件质量不是开放事件。`mass_verifier.py` 训练集标准化、平衡L2逻辑验证器，五组真实拟合零差复核。各模块测试正常/-O/-OO。384步×12（8真最小词对四角色两根，4旧训练重放），AdamW 0.0003/0.0001；ARPA三臂、IPA两臂同预算。仅普通合成训练，目标与历史留出隔离。ZIPA-large同固定CC BY4.0权重、外部预训练含真人；只用作研究上界。真实前缀每个cut实际重新计算，不从整段后验裁切。公开只聚合证据、通用代码、测试、基线/模型SHA；私有档保留原始材料、计划回执、后验、完整训练和失败日志。
+参考 [Discriminative keyword spotting](https://www.isca-archive.org/nolisp_2007/keshet07_nolisp.html)、[Phoneme-level contrastive learning](https://arxiv.org/abs/2412.20805)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)。本实验独立，非论文评测复现、非自然FAR或设备验收。

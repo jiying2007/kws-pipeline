@@ -654,6 +654,10 @@ from test_guarded_occurrence import GuardedOccurrenceTests
 from test_pcm_gain_balance import PcmGainBalanceTests
 from test_capped_window_rms import CappedWindowRmsTests
 
+from test_sequence_competition import SequenceCompetitionTests
+from test_ctc_substitution_mass import SubstitutionMassTests
+from test_mass_verifier import MassVerifierTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
