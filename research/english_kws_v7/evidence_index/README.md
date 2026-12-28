@@ -1225,3 +1225,7 @@ done
 实际流程：624 条普通合成开发、192 已暴露历史留出、独立新36校准和72留出；固定20ms组（120ms 完整窗、80ms步距，中心16个5ms帧每四帧平均），同训练日程640×16；输入维度统一128、同种子初始化和小GRU，另一对暖启动原生43类ARPAbet和127码点IPA使用同原ARPA底座、同20ms mel及日程。全窗通道门和RMS均须等窗口完成，最早输出组中心延迟92.5ms，不代表整链路延迟。单独已有普通七角色开发组用于192步同预算CTC及事件margin对照。独立目标隔离数据只作诊断，绝不训练或调目标阈值。私有科研档案保留版本锁定资产、所有实际前向和后验、固定数据日程、实际权重、训练与失败日志、源代码许可；公开仅本项目通用算法、测试、聚合证据及可复现参数。
 
 V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执。 `window_energy_guard.py` 只接受调用者显式给定的最小RMS和最大允许增益；不合格窗须abstain，不允许从归一化输入反推能量。测试正常/-O/-OO；没有在目标或留出上选择阈值。
+
+### V1168–V1170 能量安全与跨幅度独立对照
+`guarded_occurrence.py` 保持完成窗口时标，拒绝窗输出blank，严格分段不跨越未知区域；几何融合仅同一clip的研究分数，并非同一流式事件。 `pcm_gain_balance.py` 为PCM16确定性增益衰减和轮换日程；`capped_window_rms.py` 限制放大增益，恒定窗标记无证据但不宣称VAD。三模块 focused tests 正常/-O/-OO。实际同预算256步×8、AdamW 0.0003、衰减0.0001；不使用目标、真实录音或留出训练。私有归档包含冻结词族计划、原始PCM及合成回执、双臂权重、训练日程、真实前向与所有查询分数；保留原始错误回执，独立后验重算修正聚合元数据，未变更冻结阈值。复现命令见私有执行清单；公开仅通用代码、聚合及哈希。
+参考 [CUPE](https://arxiv.org/abs/2508.15316)、[SNR weighted energy VAD](https://www.isca-archive.org/interspeech_2009/tan09_interspeech.html)、[White listing and score normalization](https://www.isca-archive.org/interspeech_2012/zhang12e_interspeech.html)。本研究不是论文复现，也没有自然FAR、目标训练或SSC305验收。
