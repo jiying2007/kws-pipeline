@@ -751,3 +751,6 @@ from test_query_proposal_head import ProposalHeadTests
 
 from test_query_path_audit import QueryPathAuditTests
 from test_ordinary_quality_gate import OrdinaryQualityGateTests
+
+from test_boundary_receipt import BoundaryReceiptTests
+from test_recipe_selection import RecipeSelectionTests

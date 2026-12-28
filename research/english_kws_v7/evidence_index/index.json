@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1226
+    1227
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14792,6 +14792,24 @@
         "真实普通训练准入规则：完整teacher+独立HuBERT均exact且pair-relative，Whistle相对支持，同词族对应省略控制无完整匹配/独立gate错误；要求两角色齐全。隔离合格Little17/48/Piper9/48，两根各5/24和2/24完整配对词族，共根完整交集0/24，仅3同角色共根合格。原最佳窗Little17/Piper8，完整词族4/2，共根0、共角色3。选出少量正样本并不能建立跨源完整对照，故不能直接过滤后训练声称有收益。8焦点自动测试三模式24通过；无训练或产品晋升。实际源/观察器/完整词证据、失败及可复现方法精简保存， summary SHA ec4eae210537130497c632e3bfcb6cb358002fc065ac060d970444186c06c2c6 quality SHA a0723cb931f292eaaeb7890154649b644337cfdfb9627f7151b3652222afb127 variant SHA a5172caed2074700f5b349844f7198a20ad0375d64f10b8980c162626f4eb93a."
       ],
       "next_step": "不要根据单一整体源分或Whistle字面严格0淘汰源，不要把观测替代当发音真值。针对普通词族前缀/词体相互影响，建设前缀发音可控且自然完整词组的多根语料：同一普通词组显式控制词界/语速/前缀声线，包含匹配省略、竞争和真实无关；冻结独立观察器普通前缀约定并外部对照，目标/近目标永久隔离。用完整词族双方的跨源合格覆盖作为训练准入，达到足量后再按固定轻量架构实训；不可仅选择厌难正样本来人为提高表现。原门和rank8仅研究基线。"
+    },
+    {
+      "id": "V1227",
+      "versions": [
+        1227
+      ],
+      "title": "三独立语音根词界控制与声线词首证据",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V1227新12普通词族，R/M、V/B、S/Z各4，dev/hold各6，与81已恢复计划去重。三独立合成根Little92、Piper611、Pocket Cosette，252真原生渲染和72精确同源前缀/词体拼接（额外80ms零样本、保留原内部静音，仅离线诊断），共324观测、319不同PCM（5个重复通用前缀），零削波。拼接不训练。标点native实际中位总时长差Little+202.69ms/Piper+5.78ms/Pocket+80ms，最长内部低能量段差分别+140/+10/0ms，不能视作精确词界。Pocket拼接24/24正例超过1.92s，保留失败。PCM拼接逐样本核验。9f8f245b4b4497c9e7a4153e9352386fc7436d56bb602b84d1ec0dfa27e00b63",
+        "固定四图Whistle raw、独立HuBERT、完整ZIPA teacher、rank8（后两者不是两个独立观察器根），dev和hold均162输入×4=648真前向；dev选用Little boundary/Piper boundary/Pocket natural，完整双角色跨至少两根支持1/6，全3根0，跨根同角色3；冻结hold为0/6及0/6、同角色2。三种全同recipe hold亦全0/6，不能晋升。公开选择模块仅接纳native、冻结dev选择、每独立根一次，精确复现8组合，保持原门。Dev ad2ae0b1103419ab7b3892a6aea59fa92c5fcfdefa3a5588afa05cdccf606a1a hold 06c08c7dfc0e3e87c1015c08922eeb7b52629e0a5c30511de7edbbf11c6c55b2",
+        "二级开发诊断Pocket同根 voice/context，78新PCM、130.64s、零削波、312独立真实图前向。原Cosette自然完整前缀teacher/HuBERT 0/12与0/12；前置普通自然上下文10/12与8/12，完整7与4/12，严格完整族0。Charles natural前缀12/12与12/12，完整7与3/12，3/12严格角色、1完整族；加上下文无增益。同一根声线有显著词首差异；Cosette不能代表全部Pocket。0813a0c8266de7c75d29a1446d0b47b8d2019355a805c8c5a59b9b5008ff4c6c",
+        "新鲜独立6普通词族（与82历史计划去重）在推理前冻结Little/Piper boundary及Charles natural，72新PCM、4图288真前向；每根4/12严格角色、1/6完整族。跨至少两根完整支持1/6、三根0、共享角色4。Charles新族前缀teacher及HuBERT各10/12，不能当作同板因果比较。仍无跨源规模化训练资格。7cc8fbcc62362c88b78feb6f520ee2eb60ed25a31627c6673c8c832e6482aef7",
+        "独立绝对门原阈值、完整teacher相对及body exact、匹配省略、共同open veto的事后弱证据层（不是真值、不得替代严格门）：dev跨两根1/6三根0；hold两根2/6三根1；新鲜两根1/6三根0。不能作为晋升，后续仅可独立软监督研究。22f0cdc3c25604877fcb9be0af858b5fe927133f7c07a8b129b2ccfbe9a7b0ee",
+        "合计474输入、402真原生合成、72离线拼接，1896真图前向（1296+312+288）；7焦点测试normal/-O/-OO共21通过。真实普通新词族、PCM、posterior、失败及冻结方法在owner-private证据包；公开仅通用算法、测试和聚合证据。无训练、无产品/SSC305晋升。"
+      ],
+      "next_step": "按独立普通前缀/词体/完整短语质量控制选择声线，再扩展真正独立的匹配完整词族；优先修复Pocket词首和不同根共同词体证据。固定原门、普通词族新鲜hold、目标和近目标永久隔离。弱证据仅用于单独软监督对照，不修改严格准入，不使用拼接训练。达到足够共同完整词族才进行按同预算真实双模型训练。"
     }
   ]
 }

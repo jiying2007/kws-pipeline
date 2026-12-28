@@ -1333,3 +1333,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1226：独立观察器与前缀/词体分离归因
 
 [query_path_audit.py](query_path_audit.py) 保留非blank路径跨度、精确与编辑距离、前缀/词体分解及有界前缀观察器替代（不改变词体）；[ordinary_quality_gate.py](ordinary_quality_gate.py) 训练普通词族完整配对质量准入、明确独立观察器及省略控制。真实多源同窗与同cut长前文对照、普通前缀再渲染、观察器约定检查，交集不足故不晋升。参考 [Whistle](https://arxiv.org/abs/2406.02166)、[HuBERT](https://arxiv.org/abs/2106.07447)、[TTS for KWS](https://arxiv.org/abs/2407.18879)。仅科研。
+
+### V1227：跨独立根词界/声线控制
+
+[boundary_receipt.py](boundary_receipt.py) 核验离线拼接和有效低能量区间（不等于词界）；[recipe_selection.py](recipe_selection.py) 仅按开发集选择原生配方，对独立根与完整词族共同支持进行排序。真实三根冻结held/fresh验证未达到足量训练准入。参考 [Synth4KWS](https://arxiv.org/abs/2407.16840)、[LLM-Synth4KWS](https://www.isca-archive.org/interspeech_2025/zhu25b_interspeech.pdf)、[TTS punctuation](https://arxiv.org/abs/2407.18879)、[Pocket TTS](https://kyutai-labs.github.io/pocket-tts/)。仅科研。
