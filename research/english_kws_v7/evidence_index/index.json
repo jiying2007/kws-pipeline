@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1228
+    1229
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14828,6 +14828,26 @@
         "同架构单线程Dot CPU Torch仅特征序列前向、固定72流三次测量中位A-base:0.835,A-intent:0.815,A-qualified:0.849,B-base:0.951,B-intent:0.988,B-qualified:0.959 ms/audio-second，FP32参数424876 B，进程peak RSS248388 KiB含Python全资源，非嵌入式内存/实时/SSC305。非流式验收。d5001ad2d50b943ce75b9136e0d6433cbb107351e8da7e68ba936665cc07c263. CI V1194首次503 fixture GET导致3/15失败、仅重试失败job后二次15/15，全保留同head未改门。后继V1198进入队列。"
       ],
       "next_step": "停止用更少合格样本直接续训作为主要方向，严格声学支持不等于小模型绝对识别。先在已合格普通词族同一PCM上把真实强教师与轻学生的词体和完整查询差异定位到实际音素对，重点BV/SZ则独立音素局部和完整词体缺陷。候选方案应利用教师局部可见证据或更鲁棒的直接查询识别并在严格独立普通板上绝对拒绝，不能依赖开放阈值放宽或目标训练。固定根对×音素覆盖；保留两个模型的独立优化和门禁。"
+    },
+    {
+      "id": "V1229",
+      "versions": [
+        1229
+      ],
+      "title": "同音频算子与音素位置归因、实际因果教师等预算训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V1228同PCM、5个不同student权重168×5=840真前向，4教师图原post SHA回读不重复计。精确全串CTC、精确两互斥前导marker路径并集、原生literal occurrence按同dev否定max/q99各自冻结；student原float32精确得分重算float64最大绝对log差0.000155474以内，严格决策等价。首次HU映射误将已有1-based phone IDs再次加1，发现严格样本greedy矛盾后对照V1212实际词表纠正，旧错误stdout私有明确作废，无重复模型推理。e07912ecf299b9305ce540e8943c649cc8e2029f3fc931d057ccb829f069e67f",
+        "暴露同一72板：A A-base|exact 4/12 false 0；A A-base|occurrence 4/12 false 0；A A-qualified|occurrence 1/12 false 0；A teacher|exact 0/12 false 0；A teacher|occurrence 12/12 false 0；A teacher|exact-with-leading-boundary 12/12 false 0；A rank8|occurrence 12/12 false 0；A hubert|occurrence 12/12 false 0；B A-base|exact 2/24 false 1；B A-base|occurrence 2/24 false 2；B B-qualified|occurrence 0/24 false 0；B teacher|exact 0/24 false 0；B teacher|occurrence 9/24 false 0；B teacher|exact-with-leading-boundary 9/24 false 0；B rank8|occurrence 10/24 false 1；B hubert|occurrence 0/24 false 0。强ZIPA前导词边界marker属字表约定，不删任意phone；A teacher exact0→12/12、B0→9/24，occurrence同；学生对应exact4/12与2/24，occurrence4/12与2/24且B false2；换算子不是学生根因。HuBERT原严格映射和学生共享ARPA phone1..39，不同额外类保留。原门未放宽。",
+        "同PCM受条件状态后验的单音素对称替换，目标和竞争路径占用分别正规化后平均、同拓扑判定，非音素边界真值；literal完整包含事件为前缀和体子事件、嵌套质量核验。MR|teacher|all 局部12/12 全相对12 词体相对12 整串greedy10 体greedy12 前缀greedy12；MR|A-base|all 局部11/12 全相对11 词体相对11 整串greedy0 体greedy1 前缀greedy1；MR|A-qualified|all 局部10/12 全相对10 词体相对10 整串greedy0 体greedy0 前缀greedy7；MR|teacher|strict 局部9/9 全相对9 词体相对9 整串greedy9 体greedy9 前缀greedy9；MR|A-base|strict 局部8/9 全相对8 词体相对8 整串greedy0 体greedy0 前缀greedy1；MR|A-qualified|strict 局部7/9 全相对7 词体相对7 整串greedy0 体greedy0 前缀greedy5；BV|teacher|all 局部12/12 全相对12 词体相对12 整串greedy0 体greedy0 前缀greedy12；BV|A-base|all 局部12/12 全相对12 词体相对12 整串greedy0 体greedy0 前缀greedy1；BV|B-qualified|all 局部12/12 全相对12 词体相对12 整串greedy0 体greedy0 前缀greedy8；SZ|teacher|all 局部11/12 全相对11 词体相对11 整串greedy10 体greedy11 前缀greedy11；SZ|teacher|strict 局部8/8 全相对8 词体相对8 整串greedy8 体greedy8 前缀greedy8；SZ|A-base|all 局部10/12 全相对10 词体相对10 整串greedy0 体greedy0 前缀greedy2；SZ|A-base|strict 局部6/8 全相对6 词体相对6 整串greedy0 体greedy0 前缀greedy1；SZ|B-qualified|all 局部10/12 全相对10 词体相对10 整串greedy0 体greedy1 前缀greedy7；SZ|B-qualified|strict 局部7/8 全相对7 词体相对7 整串greedy0 体greedy0 前缀greedy5。关键反证BV即便未严格合格的12正例，强教师和轻模型单差位相对均12/12、完整greedy均0；MR严格9轻模型局部8/9而整串greedy0/9，SZ严格8轻模型局部6/8而整串0/8。主要不止单差位，而是其他完整序列与拒绝。5cbf5147afd760274304c836edb67f97dc465230ea92ecc21e97fd0b0e0209b7",
+        "实际固定物理可见cut：原native波形结束（保留原末端静音）+0/80/160ms，不是语音真实结束标注；168×3×8=4032真前向，teacher/rank8/HU每504，五学生每504；不使用cut后PCM，full-dev门和same-cut-dev门分列。A teacher occurrence各cut12/12 0 false, 学生基础4/12 0 false；B teacher full-dev门10/24、10/24、9/24皆0 false，same-cut门13/24 1 false、11/24 0、11/24 0；HU full-dev门0，same-cut9/24、13/24、13/24均0 false。B学生没有改善。b218b1b68c519a8c783778ee60e9d199f71669e47ba2ef97c9e7361b1b3a5505",
+        "V1228 dev96 PCM每四个20ms student tick真实HuBERT endpoint prefix cut560+320*t，nominal合法teacher400+320*t，1108真前向，实际帧数1108/1108且每次student全特征prefix bit-identical，时钟合同不宣称teacher绝对物理音素边界。Full同index与真正endpoint快照平均blank87.915% vs76.564%，非blank argmax128 vs112，不是同软目标。额外3类合并为OTHER不丢概率。公开时钟1108一致且OTHER质量误差7.77e-6内。ad5e5fb453eecdada5403292b53628828be43ff788fdff4869daacb9a6553ac5",
+        "同V1228原base a25e1b8018f14ce2453c5f2e64ad128a716987cf594e4cc169fd2a5d477873ac、同归一/192旧train-only replay/每路96×16固定schedule，CTC加.5 factorized blank/nonblank HU KD等预算全上下文 vs endpoint快照，两独立普通代理lane共4真实训练：384更新6144呈现435982 ticks，KD ticks 35132。第一次缺nn导入未update即失败，修复完成。A-fullkd SHA 4fec7859c391719b565b8580d8ee4ab39a7f322664cb4879f4a75598b684849c dev 11/16 false 0, 暴露原板 0/12 false 0, 新冻结板 0/12 false 0, 新q99 0/12 false 0；A-causalkd SHA 3230cecdf86370eb12359830e8754af21a86d26099514b8bc7af599f2dd32f4a dev 13/16 false 0, 暴露原板 5/12 false 0, 新冻结板 0/12 false 0, 新q99 0/12 false 0；B-fullkd SHA 5faf667c58b8ceeecb0fe8f9074597d64dadb3ac2653d605a8112379e9444a5a dev 13/32 false 0, 暴露原板 1/24 false 1, 新冻结板 1/24 false 0, 新q99 13/24 false 1；B-causalkd SHA 8efd6422c10b27c8da1f45dbc0eb068d964843ffa0be61e7f4c7724e4897f0d8 dev 14/32 false 0, 暴露原板 0/24 false 0, 新冻结板 0/24 false 1, 新q99 12/24 false 2。新72真PCM全9不同student权重，另原板72×9，1296真前向。旧A causalKD5/12 0 false对基础4/12 0 false，不转移新板；新A所有五臂0/12；B新基础3/24 0 false，intent0，fullKD1/24 0、causalKD0/24 1 false。所有KD淘汰不晋升。7e7903c299eab07d6797b319b458819205faa66c5befab2901ce1492e75c3bb8",
+        "新受控普通词六配对(与91恢复计划文件去重，两MR长词属同词根簇，不能称6独立词根)，72真实合成PCM、全4观察图288实际前向；Little/Piper/Charles合格角色7/12、5/12、5/12，MR一完整共三根，BV/SZ无跨根完整。事后新query阈值诊断明确不晋升：在旧dev96与新query完全缺失的同原文路径上，4 KD权重×96=384真推理，原得分只复用；A原base exact0/12 0 false，按长度7/12 1 false，按query cohort max11/12 21 false；A causalKD length0、cohort8/12 22 false。B base exact3/24 0 false、length5/24 1 false、cohort21/24 14 false；B causalKD0/24 1 false、length2/24 2 false、cohort21/24 13 false。强教师新板原冻结dev absolute occurrence A12/12 0 false、B15/24 0 false；rank8 A12/12 0 false、B16/24 0 false。原强教师不满足SSC305大小和复杂度，不能代替小模型落地。任何新阈值均事后不晋升。74945e58ee9edf62467533f4d431fd57e57133043e5e186837556ddcd95d02b1",
+        "真实forward至少7948（840+4032+1108+1296+288+384，此外192训练后开发前向，训练更新不混计）；8 focused tests×3模式24通过；V1198 CI原armv7 apt安装timeout124，2依赖失败，failed-only重试后15/15通过，V1199下一exact head进入CI。所有数据、权重、原始试验和淘汰在owner-private ZIP；public通用算法与聚合。"
+      ],
+      "next_step": "强教师在新板相对有效但资源不合，轻模型单差位可区分却不形成完整词身份；停止反复阈值与单局部差位微调或稀疏endpoint KD。下一阶段以强教师真实完整路径为上界，分解学生非差异位置遗漏/插入与prefix/body联合时序，设计上下文和完整序列训练而非局部二分类；尤其BV/SZ独立根仍未完整支持。采用新的独立词根(注意形态簇隔离)和自然负例，冻结绝对拒绝；可以验证更广 phoneme acoustic pretrain 或资源约束的教师结构迁移，不能用真实目标/真机假验收。"
     }
   ]
 }

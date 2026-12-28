@@ -1341,3 +1341,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1228：命名根对证据及等预算两路训练
 
 [root_pair_summary.py](root_pair_summary.py) 统计同一命名根对与音素对的双角色完整词族覆盖；[evidence_weight.py](evidence_weight.py) 明确普通正例严格/弱/弃权与省略体独立证据权重。真实两路普通代理继续训练未改善独立根绝对拒绝，均淘汰。参考 [Synth4KWS](https://arxiv.org/abs/2407.16840)、[LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)、[GraphemeAug](https://arxiv.org/abs/2505.14814)。仅科研。
+
+### V1229：真实同音频算子及音素位置归因
+
+[ctc_path_contrast.py](ctc_path_contrast.py) 精确CTC状态后验、显式前导marker并集与对称单差位诊断；[causal_teacher_tick.py](causal_teacher_tick.py) 有界可用样本和合并额外标签的质量守恒。实际同可见PCM、四次普通代理实训，因未改善新词根拒绝而淘汰。参考 [MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)、[Less Peaky CTC alignment](https://arxiv.org/abs/2406.02560)。仅科研。

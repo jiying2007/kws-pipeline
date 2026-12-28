@@ -757,3 +757,6 @@ from test_recipe_selection import RecipeSelectionTests
 
 from test_root_pair_summary import RootPairSummaryTests
 from test_evidence_weight import EvidenceWeightTests
+
+from test_ctc_path_contrast import CTCPathContrastTests
+from test_causal_teacher_tick import CausalTeacherTickTests
