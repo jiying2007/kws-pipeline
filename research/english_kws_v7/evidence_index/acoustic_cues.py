@@ -49,7 +49,7 @@ def center_frames(x,sr,start,end,ms=30):
 
 def sibilant_region(x,sr,search_start,search_end):
     """Waveform-only high-band energy landmark; no voicing score used.
-    
+
     Return a contiguous half-peak region measured on 20ms/5ms windows,
     or None. Search bounds are a predeclared locator, not a phone label.
     """

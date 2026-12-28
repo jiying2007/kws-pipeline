@@ -60,6 +60,49 @@ def combine(base, stream, rescue):
     return result
 
 
+def plain(value):
+    """Convert numpy scalars and nested sequences into JSON-safe values."""
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, np.ndarray):
+        return plain(value.tolist())
+    if isinstance(value, (list, tuple)):
+        return [plain(item) for item in value]
+    return value
+
+
+def event_sources(base, stream, candidate):
+    """Record the first source that wins each combined event."""
+    origins = {}
+    for t in base:
+        origins[int(t)] = "gate42"
+    for t in stream:
+        origins.setdefault(int(t), "stream")
+    for t in candidate:
+        origins.setdefault(int(t), "candidate")
+    return origins
+
+
+def annotate_events(events, origins, stream_scores, candidate_scores, base_scores=None):
+    """Attach confidence and source to combined events for the new harness."""
+    base_scores = {} if base_scores is None else base_scores
+    rows = []
+    for t, k in events:
+        t, k = int(t), int(k)
+        source = origins.get(t, "unknown")
+        if source == "stream":
+            confidence = float(stream_scores.get(t, 1.0))
+        elif source == "candidate":
+            confidence = float(candidate_scores.get(t, 1.0))
+        elif source == "gate42":
+            confidence = float(base_scores.get(t, 1.0))
+        else:
+            confidence = 1.0
+        confidence = min(max(confidence, 0.0), 1.0)
+        rows.append([t, k, confidence, source])
+    return rows
+
+
 def load_suite(suite):
     return list(inputs(suite))
 
@@ -79,6 +122,12 @@ def main():
                    help="ablate Gate42 outputs and window verification, retain primary pair features")
     p.add_argument("--output", type=Path)
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--events-output", type=Path,
+                   help="write per-event Gate44B replay for one threshold pair")
+    p.add_argument("--events-lo", type=float, default=0.25,
+                   help="pair threshold for --events-output (default: 0.25)")
+    p.add_argument("--events-hi", type=float, default=1.0,
+                   help="path threshold for --events-output (default: 1.00)")
     a = p.parse_args()
     if a.stream_only and (not a.aligned or a.triple or a.repeat_check):
         p.error("--stream-only requires --aligned alone")
@@ -86,10 +135,18 @@ def main():
         p.error("--triple requires --repeat-check without --aligned")
     if a.independent and not a.triple:
         p.error("--independent requires --triple")
+    allowed_lo = (.25,) if a.independent else (.15,.20,.25,.30,.35,.40,.45,.50,.55)
+    allowed_hi = (.10,.20,.25,.30,.35,.40,.45,.50,.55,.60,.65,.70,.75,1.)
+    if not any(abs(a.events_lo - value) < 1e-9 for value in allowed_lo):
+        p.error(f"--events-lo must be one of {allowed_lo}")
+    if not any(abs(a.events_hi - value) < 1e-9 for value in allowed_hi):
+        p.error(f"--events-hi must be one of {allowed_hi}")
     torch.set_num_threads(1)
     net = npu_ptq.session(a.model.read_bytes())
     head = json.loads((a.root/"classifier.json").read_text())["model"]
     data = {}
+    event_data = {}
+    events_key = f"{a.events_lo:.2f}-{a.events_hi:.2f}"
     for suite in ("repeat", "speech", "transfer", "playback", "mixed"):
         ref = json.loads((a.root/f"s02{suite}.json").read_text())["results"]
         # eSpeak NG must not be initialized twice in the same process.
@@ -108,42 +165,94 @@ def main():
             run = src["runs"]["gate42"]
             seq, word = scores(d["q"], d["h"], head)
             stream = {}
+            stream_scores = {}
             for t, row in zip(d["t"], np.sqrt(seq*word)):
                 k = int(row.argmax())
                 if row[k] >= (.60, .70)[k]:
                     stream[int(t)] = k+1
+                    stream_scores[int(t)] = float(row[k])
             words = primary(net, raw)[0]
-            rows = (list(aligned(words, d["t"], seq)) if a.aligned else
-                    list(support(words, run["requests"], src["scores"])))
+            aligned_rows = list(aligned(words, d["t"], seq))
+            rows = aligned_rows if a.aligned else list(support(words, run["requests"], src["scores"]))
             selected = {}
+            selected_scores = {}
             if a.repeat_check:
-                selected = {t:k for t,k,x,y in aligned(words, d["t"], seq) if x>=.25 and y>=.55}
+                repeat_rows = list(aligned(words, d["t"], seq))
+                selected = {int(t):int(k) for t,k,x,y in repeat_rows if x>=.25 and y>=.55}
+                selected_scores = {int(t):min(float(x), float(y))
+                                   for t,k,x,y in repeat_rows if x>=.25 and y>=.55}
             if a.triple:
-                rows = [(t,k,x,y) for t,k,x,y,z in corroborated(aligned(words, d["t"], seq),rows)
+                rows = [(t,k,x,y) for t,k,x,y,z in corroborated(aligned_rows,rows)
                         if z>=.5]
             if a.independent:
-                extra = {t:k for t,k,x,y in rows if x>=.45 and y>=.30}
+                extra = {int(t):int(k) for t,k,x,y in rows if x>=.45 and y>=.30}
+                extra_scores = {int(t):min(float(x), float(y))
+                                for t,k,x,y in rows if x>=.45 and y>=.30}
                 extra.update(selected)
+                extra_scores.update(selected_scores)
                 selected = extra
+                selected_scores = extra_scores
                 rows = [(int(t), int(path.argmax())+1, 1., float(path.max()))
                         for t,path in zip(d["t"], seq)]
-            for lo in (.15,.20,.25,.30,.35,.40,.45,.50,.55):
-                if a.independent and lo != .25:
-                    continue
-                for hi in (.10,.20,.25,.30,.35,.40,.45,.50,.55,.60,.65,.70,.75,1.):
-                    candidate = {t:k for t,k,x,y in rows if x>=lo and y>=hi and
-                                 (a.independent or not a.repeat_check or k==2)}
-                    candidate.update(selected)
-                    e = combine({} if a.stream_only else dict(run["events"]), stream, candidate)
+            base_events = {} if a.stream_only else dict(run["events"])
+            base_scores = {}
+            score_cache = src.get("scores", {})
+            for t, k in base_events.items():
+                row = score_cache.get(str(int(t)))
+                if (isinstance(row, (list, tuple)) and len(row) > 1
+                        and isinstance(row[1], (list, tuple, np.ndarray))):
+                    soft = row[1]
+                    index = int(k) - 1
+                    if 0 <= index < len(soft):
+                        base_scores[int(t)] = float(soft[index])
+            for lo in allowed_lo:
+                for hi in allowed_hi:
+                    candidate = {}
+                    candidate_scores = {}
+                    for t,k,x,y in rows:
+                        if x>=lo and y>=hi and (a.independent or not a.repeat_check or k==2):
+                            candidate[int(t)] = int(k)
+                            candidate_scores[int(t)] = min(float(x), float(y))
+                    for t,k in selected.items():
+                        candidate[t] = k
+                        candidate_scores.setdefault(t, selected_scores.get(t, 1.0))
+                    e = combine(base_events, stream, candidate)
                     r = bench.summary(e, spans, names)
-                    data.setdefault(f"{lo:.2f}-{hi:.2f}", {})[name] = [
+                    key = f"{lo:.2f}-{hi:.2f}"
+                    data.setdefault(key, {})[name] = [
                         *r["hits"], r["false_events"], r["wrong_multiple"], r["near"], r["conversation"]]
+                    if key == events_key:
+                        origins = event_sources(base_events, stream, candidate)
+                        event_data.setdefault(name, {
+                            "spans": plain(spans),
+                            "events": annotate_events(
+                                e, origins, stream_scores, candidate_scores, base_scores),
+                        })
             print(name, data["0.25-1.00"][name], data["0.25-0.55"][name], flush=True)
     if not a.dry_run:
         if not a.output:
             p.error("need --output")
         with a.output.open("x") as f:
             json.dump(data, f, allow_nan=False)
+    if a.events_output is not None:
+        if not event_data:
+            p.error(f"no replay events produced for {events_key}")
+        payload = {
+            "schema": "kws-iford-gate44b-events-v1",
+            "configuration": {
+                "lo": a.events_lo,
+                "hi": a.events_hi,
+                "aligned": a.aligned,
+                "repeat_check": a.repeat_check,
+                "triple": a.triple,
+                "independent": a.independent,
+                "stream_only": a.stream_only,
+                "l5": a.l5,
+            },
+            "suites": event_data,
+        }
+        with a.events_output.open("x") as f:
+            json.dump(payload, f, allow_nan=False)
 
 
 if __name__ == "__main__":

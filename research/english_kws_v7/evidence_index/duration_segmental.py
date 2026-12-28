@@ -76,7 +76,7 @@ def viterbi(logits,duration_logits,oracle_count=None):
 
 def count_logposterior(logits,duration_logits):
     """Exact label-count marginal over all segment paths, no reference count.
-    
+
     O(T^2 D) scalar-state DP using blank vs sum of all phone probabilities.
     Count modes are not sequence modes; this is a research decoder factor.
     """

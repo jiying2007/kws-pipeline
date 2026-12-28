@@ -41,9 +41,9 @@ python3 -B research/english_kws_v7/evidence_index/qbye.py \
 本轮用通用实现重新计算 V138 已保存的 24 个特征、180 行比较、600 个不同 DTW/时长对比，900 个距离/差值与原结果完全一致、180/180 相对排序一致（最大绝对差 0）。这是**缓存特征算术复现**，不是新前向、音频生成或独立声学验证。可移植的原始证据和该次命令回执仍在同一私有交付。
 
 ### 多层对比和单条诊断（V139–V142）
-   
+
 `contrast.py` 是新增通用研究数学模块：固定帧归一化、DTW 配对有向差、等渲染器权重、单条特征中心、训练内估计来源/声线扰动子空间、按普通词汇组平衡的渲染器截距。实际私有研究以冻结 WavLM-large checkpoint（SHA-256 `fdee460e529396ddb2f8c8e8ce0ad74cfb747b726bc6f612e666c7c1e1963c9d`）为教师，新增 188 次真实前向、8208 帧。候选算法源码 SHA-256 `0be28188ff1b332255471801ec6daad9cc441d20ecbc90a1f4ac56a85d9b7`。相同 checkpoint/普通样本固定最终层+完整句基线。V139 48/48 跨渲染器相对配对及 16/16 新词汇对照，但单条绝对证据 V140–V142 均未达预设门槛。保留全部负面结果；私有原始输入与缓存/代码/精确报告身份分开归档。既有确认 V139 相同模型最终层与原 32 目标诊断缓存比较最大差 1.51e-4，非位级等价。无正式训练、无晋升、无 SSC305 实机。
-   
+
 仅允许已明确同源同内容的配对方向诊断，不是可运行的单条 KWS。所有例程接受特征，不读取原始音频或启动模型。对照层及音素目标标签必须来自显式私有 roster；源平衡不等于真实发音、独立数据或商业许可。
 
 ### 配对关系知识蒸馏及其反证（V143–V146）
@@ -59,12 +59,12 @@ python3 -B research/english_kws_v7/evidence_index/qbye.py \
 | Hard Gram | `937f27b616551b0bc5f8c86c00b0bce4456ab8378ae78401f8ea168a9bb8dc59` |
 | Teacher Gram | `9abc00186a8e549dabde5f4d17f5e610e31fd99cede8af556e547b25c3e5c706` |
 
-论文背景：[Relational Knowledge Distillation](https://openaccess.thecvf.com/content_CVPR_2019/html/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.html)、[CTC segment KD](https://www.isca-archive.org/interspeech_2019/ding19b_interspeech.html)。本研究独立适配有向音素对比，不等同论文模型或效果。 
+论文背景：[Relational Knowledge Distillation](https://openaccess.thecvf.com/content_CVPR_2019/html/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.html)、[CTC segment KD](https://www.isca-archive.org/interspeech_2019/ding19b_interspeech.html)。本研究独立适配有向音素对比，不等同论文模型或效果。
 
 ### 不允许悄然改写失败研究
 
-`history-pins.json` 固定早先已公开的 V8–V142 的45项记录/135阶段规范化 JSON 前缀哈希和完整 Git commit。默认 `verify.py index` 检查所有前缀。添加新阶段时，同时从确切上一公开 HEAD 取旧 index，使用 `verify.py append --previous <previous-index.json> --index index.json`。原前缀必须完全一致，开头不能移动、拒绝不可改成通过，历史公共链接不可删除；新证据纠正旧研究时追加新的、有来源绑定的 superseding 记录而非擦除历史。当前真实从37cc622ecea3eb2145d3adb4841bb461d6eb5dc2的45项到49项，只添加4项。 
-   
+`history-pins.json` 固定早先已公开的 V8–V142 的45项记录/135阶段规范化 JSON 前缀哈希和完整 Git commit。默认 `verify.py index` 检查所有前缀。添加新阶段时，同时从确切上一公开 HEAD 取旧 index，使用 `verify.py append --previous <previous-index.json> --index index.json`。原前缀必须完全一致，开头不能移动、拒绝不可改成通过，历史公共链接不可删除；新证据纠正旧研究时追加新的、有来源绑定的 superseding 记录而非擦除历史。当前真实从37cc622ecea3eb2145d3adb4841bb461d6eb5dc2的45项到49项，只添加4项。
+
 ### 匿名声学单位与不确定性保留（V147–V154）
 
 `acoustic_units.py` 提供源/utterance等权球面聚类、CTC去重复序列、同文本DTW中位时长参照、帧残差主子空间、固定排名后验，以及只接受确切官方量化器字节的无反序列化中心提取。V147直接聚类未达门槛，V148未运行；V149 38组×3渲染器规范表示通过普通开发筛查，原始同roster也有13/16，不能将扩展roster收益全归为对齐。V150完整三臂顺序预训练实际876更新，无候选晋升。

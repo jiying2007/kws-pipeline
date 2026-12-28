@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 
 def sha256(path):
-    return hashlib.file_digest(open(path,'rb'),'sha256').hexdigest()
+    with open(path, 'rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 def inspect_wav(path):
     p=Path(path)

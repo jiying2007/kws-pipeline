@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "sealed": 7006,
+    "train": 13388
+  },
+  "errors": [],
+  "overlaps": {},
+  "pcm_hash_overlap_count": 0,
+  "schema": "kws-retrain-isolation-gate-v1",
+  "sealed_manifest_sha256": "03ede1ce59a545f330413cbb77db7aecb3f285ba5b59e31fa2344f3de982308f",
+  "speakers": {
+    "sealed": 15,
+    "train": 60
+  },
+  "train_manifest_sha256": "e5d9ed9124ba5518d545009594a9f565df21ae986a264da7b8a6092fef5cc79c",
+  "valid": true
+}
