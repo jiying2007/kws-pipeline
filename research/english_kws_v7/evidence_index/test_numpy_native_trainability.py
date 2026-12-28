@@ -648,6 +648,8 @@ from test_monotone_anchor import MonotoneAnchorTests
 from test_window_rms import WindowRmsTests
 from test_occurrence_pair_margin import PairMarginTests
 
+from test_window_energy_guard import EnergyGuardTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
