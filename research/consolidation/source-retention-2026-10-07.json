@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 93484,
-      "sha256": "cc7afb606b5ee95cd6fbcea01bb0da228194fbc9e61820581fdee03c093ac4be",
-      "git_blob_sha1": "465bcaf3194d41e7d6cde1a350eda28b45c23f63"
+      "bytes": 94696,
+      "sha256": "66fe8107dd94fe854250491ac607146f7b4c05f896b2150ae610c450f26e3a24",
+      "git_blob_sha1": "fdf06fdbbbc02f395a9182d8fbb3d8b416c63fc9"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55718,6 +55718,124 @@
         }
       ],
       "execution_authority": "Existing hosted test environment only. Tests with optional dependencies retain their skip guards. This change grants no device or publication authority."
+    },
+    {
+      "id": "english-kws-unified-evidence-index-20261224",
+      "date": "2026-12-24",
+      "base_commit": "244b41d9f4ff971d34217c76fa1f55089513e698",
+      "previous_manifest_sha256": "6578f80d7bf47c83cef81b6306260bcdfce29aaf17ab326bc302d54525a6bd71",
+      "workflow_source_changed": true,
+      "scope": "Add offline English KWS evidence-index guards and cached-feature QbyE contracts to existing CI environments.",
+      "rationale": "Register exact active CI source identity for PR #945 without modifying immutable historical workflow receipts or weakening checks.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93484,
+            "sha256": "cc7afb606b5ee95cd6fbcea01bb0da228194fbc9e61820581fdee03c093ac4be",
+            "git_blob_sha1": "465bcaf3194d41e7d6cde1a350eda28b45c23f63"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94129,
+            "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
+            "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
+          }
+        }
+      ],
+      "execution_authority": "Existing host test environment only. No device, training or product approval."
+    },
+    {
+      "id": "english-kws-numpy-student-ci-retention-20261225",
+      "date": "2026-12-25",
+      "base_commit": "071c69e928e957d21beea50873b1d3c489614e5c",
+      "source_commit": "4fc45870b147fac8a2867c505a7757739be1d565",
+      "previous_manifest_sha256": "86ee62099cd4514602cc9327c86839efcc54dc3a23d072045e5d24748bdcafd2",
+      "workflow_source_changed": true,
+      "scope": "Register exactly the three added NumPy student numerical contract test invocations in the existing acoustic environment.",
+      "rationale": "Repair current active workflow byte pin after the V342–V346 test integration. Preserve original retained workflow, historical maintenance entries, all required checks and qualification gates.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94129,
+            "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
+            "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94529,
+            "sha256": "e70c3846390bbb0e0b4ff0fd3e490a8ef393504fa13de00a00ef28f6f9764c95",
+            "git_blob_sha1": "27e39e022ee58b6f86b735a399bf6b79eea79bde"
+          }
+        }
+      ],
+      "execution_authority": "Constructed mathematical fixtures only; no audio generation, private data, fit or device qualification."
+    },
+    {
+      "id": "english-kws-unified-evidence-index-integration-20261228",
+      "date": "2026-12-28",
+      "base_commit": "6b4759d25822af7cd09224b3e86c465b71a3a178",
+      "previous_manifest_sha256": "670372a841da98f861e0a02584b0e13150d42874b47eda29a59453a846ffe672",
+      "workflow_source_changed": true,
+      "scope": "Integrate the English evidence-index checks with the current main workflow.",
+      "rationale": "Retain both the current main checks and the offline English evidence-index checks while preserving the historical workflow receipt.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93651,
+            "sha256": "8f09bf3ec1f400e101f8b228040e71af3fdd90dca224c7ee97f3d7fe0a12b734",
+            "git_blob_sha1": "6ae4be0ace3139821ddb4af5090d4f0972b7e74e"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94296,
+            "sha256": "3929be510c0c506265c9f933ce1ac0c24a34b8adf35ba3dd2371447a129fae22",
+            "git_blob_sha1": "f3bb004cceeb2e95ce2ec69cbcf1ce7ea9d2ea38"
+          }
+        }
+      ],
+      "execution_authority": "Existing host test environment only."
+    },
+    {
+      "id": "english-kws-evidence-stack-integration-20261228",
+      "date": "2026-12-28",
+      "base_commit": "8e8d4c9e5a5628eb2f189b2afd9e31d06065044a",
+      "source_commit": "674728406c2b5853477c08e133fb4efec4108bcd",
+      "previous_manifest_sha256": "2d545cb0c79a609f8704adccd94e645618aa28861911c366fc08810af9680ca5",
+      "workflow_source_changed": true,
+      "scope": "Retain the offline NumPy student tests together with the current main and English evidence-index checks.",
+      "rationale": "Bind the merged active workflow bytes while keeping the original branch receipts readable.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94296,
+            "sha256": "3929be510c0c506265c9f933ce1ac0c24a34b8adf35ba3dd2371447a129fae22",
+            "git_blob_sha1": "f3bb004cceeb2e95ce2ec69cbcf1ce7ea9d2ea38"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94696,
+            "sha256": "66fe8107dd94fe854250491ac607146f7b4c05f896b2150ae610c450f26e3a24",
+            "git_blob_sha1": "fdf06fdbbbc02f395a9182d8fbb3d8b416c63fc9"
+          }
+        }
+      ],
+      "execution_authority": "Constructed mathematical fixtures and existing offline host tests."
     },
     {
       "id": "english-v7-common-word-evidence-readback-20261218",

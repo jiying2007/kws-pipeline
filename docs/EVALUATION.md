@@ -145,6 +145,8 @@ Synthetic calibration/test/qualification rendering rotates positive domains `far
 
 `kws_raw_stream` consumes raw PCM16 blocks through the same C engine without per-clip resets. `eval/long_far_stream.py` exercises continuous negative streams and preserves false-accept evidence.
 
+On success the runner emits a final JSONL line `{"type":"stats","recording":...,"processed_samples":N}` reporting the engine's accepted-sample count. The harness reconciles this against the samples it wrote to stdin and rejects `supply != consumption` (a silently truncated stream — e.g. Windows text-mode `0x1A` as EOF — otherwise inflates apparent exposure). `summary.json` records `supplied_samples`, `runner_processed_samples`, `consumption_mismatch_samples` and `consumption_verified`; a stream whose consumption cannot be verified cannot be `qualified`. Legacy runners without stats require the explicit `--allow-unverified-consumption` flag and are always marked unverified.
+
 `.github/workflows/far-nightly.yml` is a recurring hosted/synthetic regression. It may detect state accumulation regressions, but its generated exposure is **not** an independent natural-speech FAR/hour measurement. Natural-speech FAR evidence needs long real continuous background audio through the final microphone/enclosure/AFE path and those original WAV bytes must be retained/bound by evaluation provenance.
 
 ## Current diagnostic priority and admission boundary
