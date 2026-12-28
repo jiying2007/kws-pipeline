@@ -663,6 +663,10 @@ from test_event_scan_contract import EventScanContractTests
 from test_ctc_prefix_moments import PrefixMomentTests
 from test_ctc_projected_partition import ProjectedPartitionTests
 
+from test_prefix_peak_alignment import PrefixPeakAlignmentTests
+from test_spectral_residual import SpectralResidualTests
+from test_rowwise_int8 import RowwiseInt8Tests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
