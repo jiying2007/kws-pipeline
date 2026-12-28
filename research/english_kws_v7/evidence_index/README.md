@@ -1294,3 +1294,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1217：原生多速率残差融合
 
 [native_bypass_contract.py](native_bypass_contract.py) 复现可见窗口内ZIPA原生重复上采样与每通道学习残差融合；严格维数、长度、有限值、相位和边界测试。实际四切点/32组旁路复算、两组等预算训练、新普通跨根压力评估。修正旧冻结投影聚合器错误类名导入，保留正确测试。参考 [Zipformer](https://arxiv.org/abs/2310.11230) 与 [Icefall implementation](https://github.com/k2-fsa/icefall/blob/master/egs/librispeech/ASR/zipformer/zipformer.py)。目标隔离，未晋升；私有归档保留精确命令及全部真实推理材料。
+
+### V1218：同可见窗互斥事件质量
+
+[ctc_pair_partition.py](ctc_pair_partition.py) 将两个完整CTC查询分解为互斥的均无、仅A、仅B和共存四事件，穷举测试与真实后验边缘校验。两独立观察器真实前向和已暴露错误/匹配正例审计保留在私有归档。不能将观察器证据替代声学真值或阈值校准。参考 [Whistle](https://arxiv.org/abs/2406.02166)、[Streaming Small-Footprint KWS](https://openreview.net/pdf?id=B1xI_CgtvS)。
