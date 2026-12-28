@@ -1258,3 +1258,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1195–V1198：非因果窗口二级早退验证器与独立词族
 
 [visible_window_contract.py](visible_window_contract.py) 限定已可见PCM，[projected_occurrence_table.py](projected_occurrence_table.py) 沿用C11原始折叠再规范转移，[open_panel_competition.py](open_panel_competition.py) 在固定面板内保留绝对质量的竞争评分，均配套单测。四层上下文实际训练、按需前向、新词族合成复验的完整权重与失败记录私有保留；科研阶段不晋升产品。参考[HuBERT-EE](https://arxiv.org/abs/2204.06328) 和[中间CTC辅助损失](https://arxiv.org/abs/2102.03216)。
+
+### V1199：原始后验批量精确反算与面板基数诊断
+
+[batched_ctc_literal.py](batched_ctc_literal.py) 精确合并查询外的重置类、用确定空白填充批次，配套参考数值与长间隔反例测试。固定阈值复核历史原始后验；24查询竞争不得等价于独立两查询。实验原始身份关联和逐窗证据保留在私有档案。
