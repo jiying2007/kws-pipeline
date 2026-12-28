@@ -1,0 +1,6 @@
+--- a/sherpa-onnx/csrc/keyword-spotter-transducer-impl.h
++++ b/sherpa-onnx/csrc/keyword-spotter-transducer-impl.h
+@@ -349,2 +349,3 @@
+     SHERPA_ONNX_CHECK(stream->GetContextGraph() != nullptr);
++    r.frame_offset = stream->GetNumProcessedFrames() / model_->SubsamplingFactor();
+     r.hyps.begin()->second.context_state = stream->GetContextGraph()->Root();

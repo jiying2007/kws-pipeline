@@ -1,0 +1,267 @@
+--- a/sherpa-onnx/c-api/c-api.h
++++ b/sherpa-onnx/c-api/c-api.h
+@@ -1793,6 +1793,34 @@
+     const SherpaOnnxKeywordSpotter *spotter,
+     const SherpaOnnxOnlineStream *stream);
+ 
++/* R1 review extension for the pinned 320-dimension / 263-token Zipformer.
++ * Data is borrowed only for the duration of the observer call. first_frame
++ * is the absolute encoder frame offset within this OnlineStream. Use the
++ * matching readiness function for the exact feature boundary. */
++typedef void (*SherpaOnnxKeywordEncoderObserver)(
++    void *user_data, int64_t first_frame, const float *embeddings,
++    int32_t num_frames, int32_t dimension);
++
++SHERPA_ONNX_API int32_t SherpaOnnxIsKeywordStreamReadyForReview(
++    const SherpaOnnxKeywordSpotter *spotter, const SherpaOnnxOnlineStream *stream);
++
++SHERPA_ONNX_API int32_t SherpaOnnxDecodeKeywordStreamWithObserver(
++    const SherpaOnnxKeywordSpotter *spotter, const SherpaOnnxOnlineStream *stream,
++    SherpaOnnxKeywordEncoderObserver observer, void *user_data);
++
++/* The caller serializes the model calls and retains spotter ownership.
++ * Both functions return 1 on success or 0 on failure. Decoder inputs have
++ * rows*2 tokens and outputs have rows*320 values. */
++SHERPA_ONNX_API int32_t SherpaOnnxRunKeywordReviewDecoder(
++    const SherpaOnnxKeywordSpotter *spotter, const int64_t *prefixes,
++    int32_t rows, float *projections);
++
++/* Pair rows*320 encoder values with rows*320 projected decoder values.
++ * The output has rows*263 logit values. */
++SHERPA_ONNX_API int32_t SherpaOnnxRunKeywordReviewJoiner(
++    const SherpaOnnxKeywordSpotter *spotter, const float *embeddings,
++    const float *projections, int32_t rows, float *logits);
++
+ /**
+  * @brief Reset a keyword stream after a keyword is detected.
+  *
+--- a/sherpa-onnx/c-api/c-api.cc
++++ b/sherpa-onnx/c-api/c-api.cc
+@@ -1097,6 +1097,40 @@
+   spotter->impl->DecodeStream(stream->impl.get());
+ }
+ 
++int32_t SherpaOnnxIsKeywordStreamReadyForReview(const SherpaOnnxKeywordSpotter *spotter,
++                                                const SherpaOnnxOnlineStream *stream) {
++  return spotter && stream && spotter->impl->IsReadyForReview(stream->impl.get());
++}
++
++int32_t SherpaOnnxDecodeKeywordStreamWithObserver(
++    const SherpaOnnxKeywordSpotter *spotter, const SherpaOnnxOnlineStream *stream,
++    SherpaOnnxKeywordEncoderObserver observer, void *user_data) {
++  if (!observer || !SherpaOnnxIsKeywordStreamReadyForReview(spotter, stream)) return 0;
++  spotter->impl->DecodeWithObserver(stream->impl.get(), observer, user_data);
++  return 1;
++}
++
++int32_t SherpaOnnxRunKeywordReviewDecoder(const SherpaOnnxKeywordSpotter *spotter,
++                                        const int64_t *prefixes, int32_t rows, float *projections) {
++  if (!spotter) return 0;
++  try {
++    return spotter->impl->RunReviewDecoder(prefixes, rows, projections);
++  } catch (const std::exception &) {
++    return 0;
++  }
++}
++
++int32_t SherpaOnnxRunKeywordReviewJoiner(const SherpaOnnxKeywordSpotter *spotter,
++                                       const float *embeddings, const float *projections,
++                                       int32_t rows, float *logits) {
++  if (!spotter) return 0;
++  try {
++    return spotter->impl->RunReviewJoiner(embeddings, projections, rows, logits);
++  } catch (const std::exception &) {
++    return 0;
++  }
++}
++
+ void SherpaOnnxResetKeywordStream(const SherpaOnnxKeywordSpotter *spotter,
+                                   const SherpaOnnxOnlineStream *stream) {
+   if (!spotter || !stream) return;
+--- a/sherpa-onnx/csrc/keyword-spotter.h
++++ b/sherpa-onnx/csrc/keyword-spotter.h
+@@ -92,6 +92,8 @@
+ 
+ class KeywordSpotterImpl;
+ 
++using KeywordEncoderObserver = void (*)(void *, int64_t, const float *, int32_t, int32_t);
++
+ class KeywordSpotter {
+  public:
+   explicit KeywordSpotter(const KeywordSpotterConfig &config);
+@@ -122,6 +124,7 @@
+    * Return false otherwise
+    */
+   bool IsReady(OnlineStream *s) const;
++  bool IsReadyForReview(OnlineStream *s) const;
+ 
+   // Remember to call it after detecting a keyword
+   void Reset(OnlineStream *s) const;
+@@ -138,6 +141,10 @@
+    * @param n Number of streams in `ss`.
+    */
+   void DecodeStreams(OnlineStream **ss, int32_t n) const;
++  void DecodeWithObserver(OnlineStream *s, KeywordEncoderObserver observer, void *data) const;
++  bool RunReviewDecoder(const int64_t *prefixes, int32_t rows, float *projections) const;
++  bool RunReviewJoiner(const float *embeddings, const float *projections,
++                       int32_t rows, float *logits) const;
+ 
+   KeywordResult GetResult(OnlineStream *s) const;
+ 
+--- a/sherpa-onnx/csrc/keyword-spotter.cc
++++ b/sherpa-onnx/csrc/keyword-spotter.cc
+@@ -172,6 +172,25 @@
+   impl_->DecodeStreams(ss, n);
+ }
+ 
++bool KeywordSpotter::IsReadyForReview(OnlineStream *s) const {
++  return impl_->IsReady(s, true);
++}
++
++void KeywordSpotter::DecodeWithObserver(OnlineStream *s,
++                                       KeywordEncoderObserver observer, void *data) const {
++  impl_->DecodeStreams(&s, 1, observer, data);
++}
++
++bool KeywordSpotter::RunReviewDecoder(const int64_t *prefixes, int32_t rows,
++                                     float *projections) const {
++  return impl_->RunReviewDecoder(prefixes, rows, projections);
++}
++
++bool KeywordSpotter::RunReviewJoiner(const float *embeddings, const float *projections,
++                                    int32_t rows, float *logits) const {
++  return impl_->RunReviewJoiner(embeddings, projections, rows, logits);
++}
++
+ KeywordResult KeywordSpotter::GetResult(OnlineStream *s) const {
+   return impl_->GetResult(s);
+ }
+--- a/sherpa-onnx/csrc/keyword-spotter-impl.h
++++ b/sherpa-onnx/csrc/keyword-spotter-impl.h
+@@ -30,11 +30,17 @@
+   virtual std::unique_ptr<OnlineStream> CreateStream(
+       const std::string &keywords) const = 0;
+ 
+-  virtual bool IsReady(OnlineStream *s) const = 0;
++  virtual bool IsReady(OnlineStream *s, bool exact_boundary = false) const = 0;
+ 
+   virtual void Reset(OnlineStream *s) const = 0;
+ 
+-  virtual void DecodeStreams(OnlineStream **ss, int32_t n) const = 0;
++  virtual void DecodeStreams(OnlineStream **ss, int32_t n,
++                             KeywordEncoderObserver observer = nullptr,
++                             void *data = nullptr) const = 0;
++  virtual bool RunReviewDecoder(const int64_t *prefixes, int32_t rows,
++                               float *projections) const = 0;
++  virtual bool RunReviewJoiner(const float *embeddings, const float *projections,
++                              int32_t rows, float *logits) const = 0;
+ 
+   virtual KeywordResult GetResult(OnlineStream *s) const = 0;
+ };
+--- a/sherpa-onnx/csrc/keyword-spotter-transducer-impl.h
++++ b/sherpa-onnx/csrc/keyword-spotter-transducer-impl.h
+@@ -187,13 +187,15 @@
+     return stream;
+   }
+ 
+-  bool IsReady(OnlineStream *s) const override {
+-    return s->GetNumProcessedFrames() + model_->ChunkSize() <
+-           s->NumFramesReady();
++  bool IsReady(OnlineStream *s, bool exact_boundary = false) const override {
++    const int32_t required = s->GetNumProcessedFrames() + model_->ChunkSize();
++    const int32_t available = s->NumFramesReady();
++    return exact_boundary ? required <= available : required < available;
+   }
+   void Reset(OnlineStream *s) const override { InitOnlineStream(s); }
+ 
+-  void DecodeStreams(OnlineStream **ss, int32_t n) const override {
++  void DecodeStreams(OnlineStream **ss, int32_t n,
++                     KeywordEncoderObserver observer = nullptr, void *data = nullptr) const override {
+     for (int32_t i = 0; i < n; ++i) {
+       auto s = ss[i];
+       auto r = s->GetKeywordResult(true);
+@@ -258,6 +260,16 @@
+     auto pair = model_->RunEncoder(std::move(x), std::move(states),
+                                    std::move(processed_frames));
+ 
++    if (observer && n == 1) {
++      const auto info = pair.first.GetTensorTypeAndShapeInfo();
++      const auto shape = info.GetShape();
++      if (shape.size() == 3 && shape[0] == 1 && shape[1] == 4 && shape[2] == 320 &&
++          info.GetElementType() == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT) {
++        observer(data, all_processed_frames[0] / model_->SubsamplingFactor(),
++                 pair.first.GetTensorData<float>(), 4, 320);
++      }
++    }
++
+     decoder_->Decode(std::move(pair.first), ss, &results);
+ 
+     std::vector<std::vector<Ort::Value>> next_states =
+@@ -269,6 +281,55 @@
+     }
+   }
+ 
++  bool RunReviewDecoder(const int64_t *prefixes, int32_t rows,
++                        float *projections) const override {
++    constexpr int32_t kEmbeddingDim = 320;
++    constexpr int32_t kPrefixDim = 2;
++    constexpr int32_t kVocab = 263;
++    if (!projections || !prefixes || rows <= 0 || rows > 512 ||
++        model_->VocabSize() != kVocab || model_->ContextSize() != kPrefixDim) {
++      return false;
++    }
++    Ort::AllocatorWithDefaultOptions alloc;
++    std::array<int64_t, 2> context_shape{rows, kPrefixDim};
++    auto context_input = Ort::Value::CreateTensor<int64_t>(alloc, context_shape.data(), 2);
++    std::copy_n(prefixes, rows * kPrefixDim, context_input.GetTensorMutableData<int64_t>());
++    auto projected = model_->RunDecoder(std::move(context_input));
++    const auto info = projected.GetTensorTypeAndShapeInfo();
++    const auto shape = info.GetShape();
++    if (shape.size() != 2 || shape[0] != rows || shape[1] != kEmbeddingDim ||
++        info.GetElementType() != ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT) {
++      return false;
++    }
++    std::copy_n(projected.GetTensorData<float>(), rows * kEmbeddingDim, projections);
++    return true;
++  }
++
++  bool RunReviewJoiner(const float *embeddings, const float *projections,
++                       int32_t rows, float *logits) const override {
++    constexpr int32_t kEmbeddingDim = 320;
++    constexpr int32_t kVocab = 263;
++    if (!embeddings || !projections || !logits || rows <= 0 || rows > 512 ||
++        model_->VocabSize() != kVocab) {
++      return false;
++    }
++    Ort::AllocatorWithDefaultOptions alloc;
++    std::array<int64_t, 2> encoder_shape{rows, kEmbeddingDim};
++    auto encoder_input = Ort::Value::CreateTensor<float>(alloc, encoder_shape.data(), 2);
++    auto projected = Ort::Value::CreateTensor<float>(alloc, encoder_shape.data(), 2);
++    std::copy_n(embeddings, rows * kEmbeddingDim, encoder_input.GetTensorMutableData<float>());
++    std::copy_n(projections, rows * kEmbeddingDim, projected.GetTensorMutableData<float>());
++    auto output = model_->RunJoiner(std::move(encoder_input), std::move(projected));
++    const auto info = output.GetTensorTypeAndShapeInfo();
++    const auto shape = info.GetShape();
++    if (shape.size() != 2 || shape[0] != rows || shape[1] != kVocab ||
++        info.GetElementType() != ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT) {
++      return false;
++    }
++    std::copy_n(output.GetTensorData<float>(), rows * kVocab, logits);
++    return true;
++  }
++
+   KeywordResult GetResult(OnlineStream *s) const override {
+     TransducerKeywordResult decoder_result = s->GetKeywordResult(true);
+ 
+@@ -347,9 +408,10 @@
+     SHERPA_ONNX_CHECK_EQ(r.hyps.Size(), 1);
+ 
+     SHERPA_ONNX_CHECK(stream->GetContextGraph() != nullptr);
+-    r.frame_offset = stream->GetNumProcessedFrames() / model_->SubsamplingFactor();
+     r.hyps.begin()->second.context_state = stream->GetContextGraph()->Root();
+ 
++    // Decoder resets retain the feature stream. Preserve its output clock.
++    r.frame_offset = stream->GetNumProcessedFrames() / model_->SubsamplingFactor();
+     stream->SetKeywordResult(r);
+     stream->SetStates(model_->GetEncoderInitStates());
+   }
