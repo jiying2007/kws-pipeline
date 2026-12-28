@@ -1239,3 +1239,6 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 
 ### V1177–V1180 同可见前缀的CTC折叠计数与符号投影
 `ctc_prefix_moments.py` 以精确路径概率和折叠计数学习不同输出时钟下的同前缀分布；`ctc_projected_partition.py` 在原始路径折叠之后进行声明的标签投影，保留前一原始标签，忽略符号仍能打断重复；提供精确完整路径、剩余质量、出现概率和投影计数。穷举小路径验证，两个focused tests正常/-O/-OO。实际四臂384×12、同Base与日程、AdamW .0003/.0001，真实1694个普通训练可见前缀（ZIPA-large固定权重，无整段未来后验裁切）。冻结开发后测试既有普通留出、连续流及新12词族双源。私有归档保留真实原始后验、样本时标、训练权重、负结果、实际前向和聚合回执。原始符号语义修复改善教师研究结果，四臂均未晋升。参考 [Delayed-KD](https://arxiv.org/abs/2505.22069)、[Alignment-consistent CTC distillation](https://www.microsoft.com/en-us/research/publication/improving-knowledge-distillation-of-ctc-trained-acoustic-models-with-alignment-consistent-ensemble-and-target-delay/)。独立研究而非论文复现。
+
+### V1181–V1186 有界局部声学蒸馏、频带残差、预训练前端闭包
+`prefix_peak_alignment.py` 按真实可见前缀一致峰和单调匹配、明确采样支持生成训练带，不宣称教师物理时标。`spectral_residual.py` 在原4×40栈不变下增加当前帧频带差，暖扩卷积新列全零。`rowwise_int8.py` 逐时间行激活量化，完整局部支持必须独立真实前缀验证。三个focused tests正常/-O/-OO。完整图闭包、子图捕获失败和修正、原全张量量化的反证、逐行INT8图及实际原始后验和新权重在私有档；仅公开通用算法和聚合回执，不发布第三方权重。局部模型384×12五臂；新冻结局部表示132799参数头768×12三臂，普通合成训练。参考 [CARL](https://www.isca-archive.org/interspeech_2022/tian22_interspeech.html)、[Factorized KD](https://doi.org/10.1016/j.specom.2024.103071)。自然载句与历史隔离目标诊断不进入训练；无自然FAR和SSC305设备验收。
