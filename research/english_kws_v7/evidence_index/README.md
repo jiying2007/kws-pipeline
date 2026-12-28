@@ -1194,3 +1194,6 @@ V1112固定220原始PCM、事先冻结切点，静音或高能后缀440实际反
 
 ### 角色交换完整序列对照与变体质量语义
 `sequence_attention.py` 为语音帧查询、音素出现实例上下文键、独立背景键与精确单调对齐的研究实现，带有限差分梯度及完成窗口批评分。没有声学准入、产品阈值或真实设备验收。真实七臂权重及负结果保留在独立私有档案。 `context_role_mass.py` 区分独特路径的集合并集与预声明均匀变体先验平均，分别返回可达数量及别名/不可达状态；历史V1126不回写。运行 `test_sequence_attention.py`、`test_context_role_mass.py` 正常/-O/-OO。
+
+### 独立ZIPA研究教师、开放事件后验和C11内核
+ZIPA：[ACL 2025](https://aclanthology.org/2025.acl-long.961/)、[官方代码](https://github.com/lingjzhu/zipa)、[固定CC BY 4.0模型发布](https://huggingface.co/anyspeech/zipa-small-crctc-500k/tree/dfe87c97662606fa6db90ad06f627d4363314744)。固定模型及token哈希见V1134。`zipa_frontend.py` 提供独立NumPy前端及可选固定kaldi-native-fbank 1.24.0 native参考；无依赖时只跳过native一致性测试，本轮两个实际路径已通过。`ipa_arpabet_lattice.py` 是最小编辑歧义下限，不是唯一真值。`ctc_trie_union.py`、`ctc_occurrence.py`、`ctc_occurrence_loss.py` 分别为精确离散序列并集、任意位置字面出现概率、显式事件/无事件梯度；`ctc_occurrence_runtime.c/.h` 为调用者提供状态的C11无分配内核。公开测试不下载模型或读取音频。教师为非流式模型，所有可见前缀必须实际重编码；因果学生才可按完成时钟逐步累积。原始图、全部posterior/实际前缀、冻结校准、候选权重、隔离诊断回执保存于私有证据。不得把普通词代理通过或模型后验视为自然FAR和SSC305验收。

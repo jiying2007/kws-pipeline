@@ -626,6 +626,14 @@ from test_native_duration import NativeDurationTests
 from test_sequence_attention import SequenceAttentionTests
 from test_context_role_mass import ContextRoleMassTests
 
+from test_zipa_frontend import ZipaFrontendTests
+from test_ipa_contract import IpaContractTests
+from test_ctc_trie_union import CtcTrieUnionTests
+from test_ipa_arpabet_lattice import IpaArpabetTests
+from test_ctc_occurrence import CtcOccurrenceTests
+from test_ctc_occurrence_loss import OccurrenceLossTests
+from test_ctc_occurrence_runtime import CtcOccurrenceRuntimeTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
