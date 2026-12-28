@@ -1,39 +1,6 @@
 # Preserve the original SDK frontend for standalone callers and differential tests.
-read_pinned("${q}/core/reference64_fbank.c" c5b3816a084ab601f079128fd2ff7b88ce11fe8fcb863e65b9d094ce10b85eee mel)
-read_pinned("${q}/core/reference64_fbank.h" acecd368487db6106420561d925916a7a92bb5321ea54d47c084070e8307d925 mel_header)
-string(FIND "${mel}" "int r1d_fbank_fbank_init(" first)
-string(FIND "${mel}" "#ifdef KWS_B_PROFILE\nstatic int r1d_fbank_fbank_frame_profile_impl" last)
-string(SUBSTRING "${mel}" 0 ${first} fft)
-string(SUBSTRING "${mel}" ${last} -1 frame)
-string(FIND "${frame}" "int r1d_fbank_fbank_callback(" first)
-string(FIND "${frame}" "#ifdef KWS_B_PROFILE\nint r1d_fbank_fbank_frame" last)
-string(SUBSTRING "${frame}" 0 ${first} body)
-string(SUBSTRING "${frame}" ${last} -1 profile)
-set(mel "/* Modified for PCR02 contiguous mel bands. */\n#include \"r1_mel.h\"\n${fft}${body}${profile}")
-string(REPLACE "r1d_fbank_fbank *s" "r1_mel_bank *s" mel "${mel}")
-if(PCR02_R1_INPLACE_FFT)
-  # Both arrays belong exclusively to this stream. The pinned caller already
-  # zeroes the imaginary part before every FFT, so only permute the real part.
-  string(REPLACE [=[    double re[512], im[512];
-    for(unsigned i=0;i<512;i++){re[i]=s->re[i];im[i]=s->im[i];}]=]
-    "    double *restrict re = s->re, *restrict im = s->im;" mel "${mel}")
-  string(REPLACE "v=im[i];im[i]=im[j];im[j]=v;" "" mel "${mel}")
-  string(REPLACE "    for(unsigned i=0;i<512;i++){s->re[i]=(double)re[i];s->im[i]=(double)im[i];}"
-    "" mel "${mel}")
-  foreach(check "restrict re = s->re" "memset(s->im,0,sizeof(s->im))")
-    string(FIND "${mel}" "${check}" found)
-    if(found LESS 0)
-      message(FATAL_ERROR "Unexpected in-place FFT template")
-    endif()
-  endforeach()
-endif()
-string(REPLACE "r1d_fbank_fbank_frame" "r1_mel_frame" mel "${mel}")
-string(REPLACE "s->magic!=R1DCF_BANK_MAGIC" "s->magic!=R1_MEL_MAGIC" mel "${mel}")
-string(REPLACE "s->tables->povey" "s->povey" mel "${mel}")
-string(REPLACE "for(unsigned k=0;k<257;k++) energy+=s->re[k]*s->tables->mel[m*257+k];"
-  "unsigned k=s->first[m];\n        for(unsigned j=s->offset[m]; j<s->offset[m+1]; ++j) energy+=s->re[k++]*s->weights[j];"
-  mel "${mel}")
-string(REPLACE "Dense increasing-bin" "Nonzero increasing-bin" mel "${mel}")
+include("${CMAKE_CURRENT_LIST_DIR}/../common/r1_compact_mel.cmake")
+r1_generate_compact_mel("${q}" "${PCR02_R1_INPLACE_FFT}" PCR02 r1_mel.h mel)
 string(REPLACE "    r1d_fbank_fbank bank;\n    r1d_fbank_tables tables;" "    r1_mel_bank bank;" stream "${stream}")
 string(REPLACE "    double table_data[R1D_TABLE_FLOATS];" "" stream "${stream}")
 string(REPLACE "r1d_fbank_fbank_frame(" "r1_mel_frame(" stream "${stream}")

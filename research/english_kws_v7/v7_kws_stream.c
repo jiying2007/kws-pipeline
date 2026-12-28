@@ -1,4 +1,5 @@
 #include "v7_kws_stream.h"
+#include "v7_fp_contract.h"
 #include <float.h>
 #include <limits.h>
 #include <math.h>
@@ -6,9 +7,6 @@
 #include <stdint.h>
 #include <string.h>
 
-#ifdef __FAST_MATH__
-#error "V7 model parity prohibits -ffast-math"
-#endif
 _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,
                "model requires IEEE754 binary32");
 _Static_assert(sizeof(int16_t)==2 && CHAR_BIT==8,
@@ -203,6 +201,8 @@ static int frame_logits(en_v7_kws_stream *s, float logits[4]) {
             for (k=0u;k<=EN_V7_KWS_LEFT;++k)
                 value+=s->memory[layer][k][i]*
                        memory_weight[i*(EN_V7_KWS_LEFT+1u)+k];
+            /* ReLU would otherwise mask NaN or negative infinity as zero. */
+            if (!isfinite(value)) return EN_V7_KWS_BAD_NUMERIC;
             next[i]=value>0.0f?value:0.0f;
         }
         memcpy(activ,next,sizeof(activ));

@@ -1,4 +1,5 @@
 #include "v7_ctc_scored.h"
+#include "v7_fp_contract.h"
 
 #include <math.h>
 #include <string.h>
