@@ -683,6 +683,8 @@ from test_open_panel_competition import OpenPanelCompetitionTests
 
 from test_batched_ctc_literal import BatchedCTCLiteralTests
 
+from test_ctc_zone_occurrence import CTCZoneOccurrenceTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
