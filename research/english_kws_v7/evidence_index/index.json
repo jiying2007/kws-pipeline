@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1230
+    1231
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14866,6 +14866,27 @@
         "6 focused test normal/-O/-OO 18通过；本轮真实前向至少936(288+648)，另192训练后开发推理(两A臂各32、两B臂各64)，训练更新不混计。V1199旧CI 15/15成功；最新PR head已被另一执行者更新，CAS拒绝旧更新，未强推且不冒充本轮提交。"
       ],
       "next_step": "补充关键帧语义和完整词时序已显示局部改善却无法转移。停止局部条件头、再搜阈值以及当前微小代理续训。下一代优先把真正独立的多词根普通语音全标签语音表示预训练和完整事件建模结合，利用更广已登记合成素材验证较强teacher/student架构转移，独立声源和词族冻结。保持门禁、目标隔离、轻量资源边界，未有真正质量提升不能晋升。"
+    },
+    {
+      "id": "V1231",
+      "versions": [
+        1231
+      ],
+      "title": "广词族全音素监督与较强预训练表征迁移、源×词族因子诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V1172仅train 72词族、Little92/Piper222共576原合成PCM SHA回读，实际576 HuBERT ARPA前向；221/576自由完整路径+峰>=.5, 1188合格音素槽，共3044意图音素，35/39意图、34/39合格覆盖。ZIPA small Stage1 8653973B 确认256维，实际历史576同PCM特征SHA复用不重复计，20ms栅格为40ms输出重复并按stage0长度截断；非流式缓存, 非物理音素时钟。首次误认192维在首个模型推理前中止，改正。fdba57581600a5b357728c2e8c9ede1c62b6f23b1a3d13bd95c4b63e089d9edf",
+        "三等预算普通表征预训练，同base a25e1b8018f14ce2453c5f2e64ad128a716987cf594e4cc169fd2a5d477873ac、冻结576×原schedule512×32每臂，CTC合格1/其余意图.25；raw CTC、raw全标签槽平衡、Stage1冻结大表征+adapter与ARPA CTC。1536更新49152呈现3294456 ticks，33805槽呈现。raw-ctc SHA 2ba9bb0d5134ce9ca4a45f233a5c65b77cba9423b79d27c0b440fc0cc372a2fe fit exact 307/576, errors 366/3044, params 106219；raw-slot SHA 00f4f307261f63b6bc0901958b45025efd885846db24e4e44077f08a332a7cee fit exact 269/576, errors 479/3044, params 106219；stage1-ctc SHA 649766ea5fb568761037df9b76566a2d19b3a4ffd76ee13f7c0c591569c2355c fit exact 545/576, errors 32/3044, params 147339。Stage1大表征训练集明显提高但未证明迁移。6353177f78b35572f8b511283389fefb85a8e749c0e9a318f0ad576a1e153506",
+        "V1228 dev96真实Stage1前向，新三预训练权重独立A/B共六路96x16续训，原schedule+192 replay，576更新9216呈现646096 ticks。A-raw-ctc SHA 5e6a1636e3471d96587f085d05f2cc6806beec8409b4c7b2b7b115887ecdc07a dev 14/16 false 0；B-raw-ctc SHA ae4cb65bbb8f1068ebf4889fe455f484532c4fd3ee24ec650ebeda61169f21b7 dev 21/32 false 0；A-raw-slot SHA d9c3406351b16f701b18286a8b1c956cc83c346a0a512deebfd88cf082deca24 dev 14/16 false 0；B-raw-slot SHA de5b68d8e96fbc518b2526d9fd9d7031e87595cbfaab4b2619f0c0c5c7abe86a dev 17/32 false 0；A-stage1-ctc SHA 561fcd90ca426ec80a9fbca0a9247703b749086dcd5d3b134bbc9a6c39be0d9d dev 16/16 false 0；B-stage1-ctc SHA dd741587c31b3b708c06f6b2f625d3fb333e57e37fe2457c23100a93271287d3 dev 32/32 false 0。Stage1双方dev16/16、32/32，不能用于验证。87a84be5bf682b659d9dd94f91eb715214147c79476a21ee41c69648532f46a9",
+        "补充缺失AW/DH/OY/TH/UH普通词覆盖，96实际合成PCM零削波及192真实观察/Stage1前向；历史V1172 hold含book，整组8条剔除仅留诊断。88新train+576旧train=664覆盖39/39意图及39/39自由教师合格音素位置，新增49条合格样本。四独立原lane raw/Stage1等预算延续128x24，共512更新12288呈现852338 ticks，4096覆盖呈现。A-raw-ctc-coverage SHA f729bd9a687bbf6c34dbff3a7b6fd986432fb7c04a02427109e5619d8ed4978b dev 15/16 false 0；B-raw-ctc-coverage SHA 339daca2e9fba6c04e986035ad558703cc641d83fc2adccf835961f4f8f9cc70 dev 32/32 false 0；A-stage1-ctc-coverage SHA 396a75f144091cf715e23f62d813e90d30540870aff26709df2358ec8bc69c78 dev 16/16 false 0；B-stage1-ctc-coverage SHA 4dbd991292db41d73e2054faf3a8320c43646a4e99f1fde1f3b08ab040b0b0a9 dev 32/32 false 0，冻结阈值后才评hold。a132f35bd342a29f36dd31e68811825e83625a1626d3cf7af74b991eeaa10a7c",
+        "95恢复计划回查、六独立词族含部分字典专名，72新实际合成PCM，115.3591875s零clipping，三root Pocket stage-held。72 Stage1真前向、14不同student权重×72=1008、四观察图×72=288。各root严格合格1/12、5/12、3/12，同两root完整词族0/6，不能视为真实发音真值。7adf04857b82395c075494932de87e43fc786f8a7621d2e39dee9132ab45b2dd",
+        "新冻结板严格dev-max exact/occurrence：A|base exact 5/12 false 1, occurrence 5/12 false 1；A|raw-ctc-broad exact 6/12 false 1, occurrence 5/12 false 1；A|raw-slot-broad exact 3/12 false 1, occurrence 3/12 false 1；A|stage1-ctc-broad exact 5/12 false 0, occurrence 5/12 false 0；A|A-raw-ctc exact 3/12 false 0, occurrence 3/12 false 0；A|A-raw-slot exact 2/12 false 1, occurrence 2/12 false 1；A|A-stage1-ctc exact 6/12 false 0, occurrence 6/12 false 0；A|A-raw-ctc-coverage exact 1/12 false 0, occurrence 1/12 false 0；A|A-stage1-ctc-coverage exact 5/12 false 0, occurrence 4/12 false 0；B|base exact 9/24 false 1, occurrence 6/24 false 1；B|raw-ctc-broad exact 3/24 false 1, occurrence 1/24 false 1；B|raw-slot-broad exact 0/24 false 0, occurrence 0/24 false 0；B|stage1-ctc-broad exact 4/24 false 1, occurrence 1/24 false 1；B|B-raw-ctc exact 1/24 false 1, occurrence 1/24 false 1；B|B-raw-slot exact 0/24 false 1, occurrence 0/24 false 0；B|B-stage1-ctc exact 4/24 false 2, occurrence 4/24 false 2；B|B-raw-ctc-coverage exact 2/24 false 1, occurrence 2/24 false 1；B|B-stage1-ctc-coverage exact 6/24 false 2, occurrence 5/24 false 2。A Stage1续训6/12 false0较base5/12 false1，B Stage1覆盖6/24 false2较base9/24 false1仍退化；所有拒绝晋升。强教师历史门 A10/12 B11/24 false0，rank8 B14/24 false1。563762e553befc549aacad1dfad2eefb66fbf37eeca70903e8d1472eccda42a0",
+        "新板独立观察与ARPA意图PER：原base192/336错误、全串1/72；Stage1 B覆盖123/336错误、全串4/72，严格9合格正例49音素base28错，Stage1 B覆盖13错且全串1/9，独立HuBERT0/49(合格定义包含该观察器，非独立真值)。基线每root70/60/62错，Stage1 B覆盖39/46/38；同源Piper也不完整。Stage1新72的host图median 15.834ms/整窗，两thread，不含端板或真实流延迟；头147339参数 vs raw106219。重型图未通过资源门禁。168b2b442de2b21eb8bd16639cd2e49e40bc841548a911005a3baa49da5d77d2",
+        "另做V1172已训练历史语料内部因子拆分，按词/简化词干和音素体同簇60+12家族，全新随机头，不用历史学生权重。单Little /双根训练、raw/Stage1四等预算256×24，1024 updates24576 presentations1696914 ticks，明确非全局未知。mel-single-little SHA 9e57534633feb6be639c7a9d35618a729e8b9c53e88531d104fbc9c6cdc699b6 new-family Little 234/242, Piper 234/242 errors, complete0/48 each；mel-two-roots SHA 1542345b2c632eef9febf4b32f107fffa83d91f9d703266b5362d9d1bf8129ba new-family Little 234/242, Piper 234/242 errors, complete0/48 each；stage1-single-little SHA 1695cc0e7bca482adf54b25c36f4d80907144f6f0a8ec2478eebb858b47cabd8 new-family Little 161/242, Piper 187/242 errors, complete0/48 each；stage1-two-roots SHA 8db50da8b764de553153952a020eaeacee637a8bb91133aec6669593f5905797 new-family Little 151/242, Piper 159/242 errors, complete0/48 each。Stage1显著降错误，双根进一步降低；全串仍0，单靠局部/有限词族迁移不够。54605f2190d2dd194b1c9df6fd501ebeb6ed99784262a5d3ab1b379a9dd5f954",
+        "合计17个新权重、3648真实更新、95232呈现、真实非训练前向7032（576HU+192覆盖+96dev stage1+72held stage1+288hold observer+1008hold student+1728 broad fit回读+576lane dev+192覆盖dev+2304因子回读），5 focused tests×normal/-O/-OO=15通过、576 Stage1栅格长度核对。#970已独立合并到main 1c23c9c1a8d145f4dcabe4836fe29f013e52419e，证据跨度至V1199非模型晋升；持续staging索引。"
+      ],
+      "next_step": "较强Stage1明显改善音素错误但fit545/576到新板仅4/72全串为巨大泛化缺口，且B错误触发增加。停止同小语料续训及覆盖计数代替质量。下一代面向自然多词句、跨语音生成根的多样音素上下文覆盖与独立资格，先验证源/词族迁移；预注册分组数据和强教师独立路径，采用更大语料及多源一致监督，再压缩至端侧。保持目标隔离、冻结负例门和新词族，真实产品验收延期。"
     }
   ]
 }

@@ -1349,3 +1349,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1230：自由全标签时间槽与独立音素身份
 
 [free_label_slots.py](free_label_slots.py) 明确同PCM时钟、无强制路径的完整自由greedy teacher门、分离槽与全标签竞争；两路四个真实候选未改善冻结新板，淘汰。参考 [Less Peaky CTC](https://arxiv.org/abs/2406.02560)、[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[CTC-aligned audio-text KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)。仅科研。
+
+### V1231：宽词族声学表征、覆盖补齐与独立两路训练
+
+[representation_contract.py](representation_contract.py) 定义固定全可见窗Stage1栅格和音素权重质量守恒；17新训练权重、全39音素覆盖、源词族因子分解，未达冻结验收。参考 [ZIPA](https://arxiv.org/abs/2505.23170)、[S3RL](https://www.isca-archive.org/interspeech_2023/yang23y_interspeech.html)、[Synthetic heterogeneous KD](https://www.isca-archive.org/interspeech_2022/lee22_interspeech.html)。仅科研。
