@@ -1254,3 +1254,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1192–V1194：严格普通查询面板与按需级联
 
 [cascade_budget.py](cascade_budget.py) 以开发组确定调用预算及有序查询证据，[query_gate.py](query_gate.py) 提供通用门控特征，[compute_token_bucket.py](compute_token_bucket.py) 保证逐时刻累计样本计算预算；均有单测。真实宽面板及按需调用仅为合成研究上界，重模型不部署，不能用处理样本代替CPU或延迟验收。文献：[移动端级联唤醒](https://research.google/pubs/a-cascade-architecture-for-keyword-spotting-on-mobile-devices/)。
+
+### V1195–V1198：非因果窗口二级早退验证器与独立词族
+
+[visible_window_contract.py](visible_window_contract.py) 限定已可见PCM，[projected_occurrence_table.py](projected_occurrence_table.py) 沿用C11原始折叠再规范转移，[open_panel_competition.py](open_panel_competition.py) 在固定面板内保留绝对质量的竞争评分，均配套单测。四层上下文实际训练、按需前向、新词族合成复验的完整权重与失败记录私有保留；科研阶段不晋升产品。参考[HuBERT-EE](https://arxiv.org/abs/2204.06328) 和[中间CTC辅助损失](https://arxiv.org/abs/2102.03216)。

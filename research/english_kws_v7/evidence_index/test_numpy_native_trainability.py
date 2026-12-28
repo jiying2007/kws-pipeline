@@ -677,6 +677,10 @@ from test_cascade_budget import CascadeBudgetTests
 from test_query_gate import QueryGateTests
 from test_compute_token_bucket import ComputeTokenBucketTests
 
+from test_visible_window_contract import VisibleWindowContractTests
+from test_projected_occurrence_table import ProjectedOccurrenceTableTests
+from test_open_panel_competition import OpenPanelCompetitionTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
