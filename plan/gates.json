@@ -1,0 +1,27 @@
+{
+  "schema": "kws-iteration-gates-v1",
+  "primary_metric": "worst_keyword_frr_at_fixed_far",
+  "non_inferiority_margin": 0.01,
+  "far_parity_abs_per_hour": 0.1,
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 12345,
+    "confidence": 0.95,
+    "cluster": "speaker_id"
+  },
+  "qualification": {
+    "overall_frr_max": 0.05,
+    "overall_frr_upper95_max": 0.065,
+    "per_keyword_frr_max": 0.05,
+    "per_keyword_frr_upper95_max": 0.08,
+    "far_per_hour_max": 0.1,
+    "far_upper95_per_hour_max": 0.13,
+    "min_negative_hours": 30.0,
+    "min_positive_per_keyword": 600,
+    "min_speakers": 40,
+    "p95_word_end_latency_ms_max": 500.0,
+    "p99_inference_ms_max": 40.0,
+    "cpu_pct_max": 4.0,
+    "rss_mb_max": 80.0
+  }
+}

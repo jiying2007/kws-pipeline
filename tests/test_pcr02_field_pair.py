@@ -129,6 +129,24 @@ class FieldPair(unittest.TestCase):
                                                      median_r1_minus_qivw_ms=-40))
         self.assertEqual(groups["1"]["clipped"], 1)
         self.assertEqual(groups["2"]["pairs"]["qivw_only"], 1)
+        self.assertEqual(groups["1"]["single_pairs"], dict(both=1, r1_only=1, qivw_only=0, neither=0))
+
+    def test_strict_stream_rejects_wrong_before_correct_and_later_duplicate(self):
+        targets = [(1, 0, 640), (2, 1280, 1920), (1, 3200, 3840)]
+        cases = {self.key: ("development_stream", targets, self.path, 9600)}
+        candidate = {self.key: [2, 1, 2, 2, 1, 2]}
+        observed = {self.key: [640, 640, 1920, 1920, 3840, 9600]}
+        reference = {self.key: [1, 2, 1]}
+        expected = {self.key: [640, 1920, 3840]}
+        result, = field.mixed_summary(cases, candidate, observed, reference, expected)
+        first, second = result["by_word"][1], result["by_word"][2]
+        self.assertEqual(first["r1"]["hits"], 2)
+        self.assertEqual(first["r1"]["single_hits"], 1)
+        self.assertEqual(first["single_pairs"], dict(both=1, r1_only=0, qivw_only=1, neither=0))
+        self.assertEqual(second["r1"]["hits"], 1)
+        self.assertEqual(second["r1"]["single_hits"], 0)
+        self.assertEqual(second["single_pairs"], dict(both=0, r1_only=0, qivw_only=1, neither=0))
+        self.assertEqual(result["extras"]["r1"], {"wrong_word": 1, "duplicate": 1, "outside": 1})
 
     def test_join_preserves_clip_boundaries_without_reset(self):
         from tools.codex_assets.pcr02_r1_room_pack import joined

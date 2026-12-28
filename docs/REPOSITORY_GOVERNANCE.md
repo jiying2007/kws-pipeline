@@ -50,6 +50,20 @@ evidence that `main` is unprotected.
 Steady-state branch cleanup, immutable historical tags/archives, source-controlled
 research CI and retained evidence history remain part of the repository contract.
 
+## Research retention before branch cleanup
+
+[The experiment index](RESEARCH_EXPERIMENT_INDEX.md) records the materials
+that must remain available after an execution branch closes. Integrate reusable
+algorithm code and automated tests through reviewed pull requests. Record the
+experiment identity, metric counts and denominators, exact baseline and
+candidate revisions, rejection reasons, and reproduction entry points in Git.
+Keep independently measured device evidence and hosted results distinguishable.
+
+Before removing a branch, verify that its required material is readable from
+the default branch or an approved retained ref. For a squash merge, also verify
+retention of the original candidate commit when the index cites its exact SHA.
+An expiring CI artifact or a SHA without a retained ref is insufficient.
+
 ## Governance re-audit boundary
 
 GitHub rulesets are platform state, not Git tree state. Re-read and verify the
