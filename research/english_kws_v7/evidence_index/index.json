@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1155
+    1166
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -13737,6 +13737,157 @@
         "V1151–V1155共1656唯一原音与逐PCM/WAV哈希实际核验，1697.5479秒、0削波、1656真实ZIPA large全句前向，5个实际新权重、2304优化更新18432 CTC呈现，源根及词族独立，6新增focused tests正常/-O/-OO通过；不新设每版公开目录，保留精简失败记录。原音核验SHA be339beb3e3266fc5ef595e65c8141cce48da5deb6de6cebc4ad974567ca0d8e。外部预训练教师包含人类语音，本研究新增训练数据纯合成。"
       ],
       "next_step": "当前0完整句和独立新根0绝对正不能支持产品。下一阶段优先规模更大的多独立合成根普通完整序列、预训练高质量声学表征/实际因果容量对照；保持真实目标隔离及独立开放拒绝门限，不继续微观阈值、边界或局部二分类。"
+    },
+    {
+      "id": "V1156",
+      "versions": [
+        1156
+      ],
+      "title": "CUPE3官方预训练CNN真实加载和完整窗口依赖审查",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "CUPE-3-en-base 官方AGPL3.0，固定revision 5ca02b224e41884c4533021105e7bd50c846a320，safetensors 54184600字节SHA 295b2456e9337c0c25b72061a9370bdc69f82511f3d26edf7f2883fc2f0c0201；发布者源码固定027022a75af02cb338d05782a8e90346b3dab3cb，模型源码Git blob b6fcc73f6e95b3014e1e6dc67d40d8b33bb65a80。实际安装CPU Torch2.10.0官方wheel，严格安全张量加载13.54M参数，不读取pickle。外部模型含真人预训练，非商业隔离研究，不公开发布其权重、许可源码衍生产品。",
+        "官方卷积名义623样本，但全窗均值门使16/16真实中心位置受名义范围外扰动（最大1.44059），不能当38.9ms全依赖。完整实际前缀48次数值核对最大1.73e-6。120ms完整窗+80ms步距，中心16个5ms帧四帧池化，声明92.5ms最大组中心可用延迟。3项时标测试三模式通过。报告SHA aa424a2c8959e796bfbc0e4e2722aabf20ab582ec4c4edbb3fcd3610d6c4d63c。",
+        "固定624普通合成开发（144旧/96第一/384第二）、192历史留出、36新校准72新留，共924音频，19462真实模型窗口、332批调用，77848输出步，原幅度输入前向116.79秒；首次运行缺训练RMS归一化，后续V1163明确纠正，不作为CUPE原生性能结论。提取SHA ab3adca851f35756b95d26788ac4961dc5c74c230a83660b0c519a1d85fa1255。"
+      ],
+      "next_step": "先检查实际可用时标和新普通板，验证预训练表示与等维因果头。"
+    },
+    {
+      "id": "V1157",
+      "versions": [
+        1157
+      ],
+      "title": "新独立词族普通双词缺失/替换冻结板",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "24完全新普通词族12校准/12留出，三源Little开发/Piper新声音与Pocket独立声学根留出。108新唯一原始PCM/WAV及SHA逐项校验127.7130秒零削波；真实完整、首词替换、首词缺失各36。固定其他body交叉查询，校准12正48负，留出24正96负，未用于任何训练或拟合预训练投影。报告SHA cf493712a7cd5706c8579f422ad5982c6f4fe2a0a02f7964f0148bec69204bba。"
+      ],
+      "next_step": "用开发最大负例冻结校准，每个模型独立，留出只作验证。"
+    },
+    {
+      "id": "V1158",
+      "versions": [
+        1158
+      ],
+      "title": "冻结原幅度CUPE表示和同宽随机因果CTC头",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "同624训练、同640步×16、同72136参数头，三臂原mel、CUPE原幅度logphones及embedding（训练仅冻结正交投影128），1920更新30720呈现。权重 raw-mel SHA 33dc39d6cd978980ab69020888efc94b7ee5b5987448eae2ba0ea39c99c6c4ee 640步/10240呈现；cupe-logphones SHA d0d3f878aee88586fd6ae49a9d8ec471eb3b52779f75525861ca4a09fb1b423d 640步/10240呈现；cupe-embedding SHA c0c1a8bf7324a8fa4e5f1136dceafd5968bf8c03e05784378cc9cb5ec3a1ee91 640步/10240呈现。三臂历史误1628/1768、新留604/646，完整0/72，全部坍缩到极有限输出；3项训练集投影测试三模式通过。注意原幅度CUPE缺发布者单位RMS合同，不能据此否决完整CUPE。报告SHA 49d4f92fde24c66a4af9ff8a9a1c59aaf3ff3f240910e764009d6d227cc0d635。"
+      ],
+      "next_step": "精确核验原幅度退化，补全整个120ms原mel上下文与真实同窗教师对照；查发布者原生预处理。"
+    },
+    {
+      "id": "V1159",
+      "versions": [
+        1159
+      ],
+      "title": "新普通板原ARPA与随机头绝对拒绝对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "prior-arpa 正14/24 负3/96 相对20/24；raw-mel 正0/24 负0/96 相对8/24；cupe-logphones 正0/24 负0/96 相对3/24；cupe-embedding 正0/24 负0/96 相对8/24。基线旧96宽ARPAbet正14/24负3/96，3个新品种正0/24，不能把全拒绝解释为有效拒绝。每臂冻结本板普通校准，绝不拟合留出。报告SHA a5ae9cdc3ee20211e8dbcaec6770395ecbbb4d428d3da1b840ec24d35ea9a735。"
+      ],
+      "next_step": "保留旧声学底座作为正向对照，不继续无暖初始化的随机头。"
+    },
+    {
+      "id": "V1160",
+      "versions": [
+        1160
+      ],
+      "title": "全窗Mel等维对照与同窗弱教师蒸馏反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "128维全窗mel（124冻结投影+4相位），两个同初始化640步×16，1280更新20480呈现；同窗口完成时钟，624普通实际教师头前向，同窗温度2/权重0.5 KL，870624 KD步，无未到未来后验。raw-full-context SHA 3441ad322609ef226e30f0b0e60f238770f72d399abd414f1fcbff095ac280dc 640步/10240呈现；raw-full-distilled SHA 8b0a2d15ef6ce376c64fb522194c9e96ef3a4a69d0ebec5b0634e79f0ae2237f 640步/10240呈现。raw-full-context 正0/24 负0/96 相对9/24；raw-full-distilled 正0/24 负0/96 相对11/24。两臂历史1628/1768，新留604/646，完整0；教师本身未合格，故不是合格大模型蒸馏的否定。报告SHA cdb598422035604df09f0ff24bb21c75c00c821e4b52a631b83b650562bc2574 / c3ca6aed9f941da9f86cdd4a7f8b64c7d09e6b511396553fa7f912e32ef0b78a。"
+      ],
+      "next_step": "转向稳定原生声学底座和发布者正确输入合同。"
+    },
+    {
+      "id": "V1161",
+      "versions": [
+        1161
+      ],
+      "title": "同原生声学底座宽化的ARPAbet与IPA标签实际对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "同96宽ARPA底座SHA 027d7e7977ccf1ffaf87a7ddd90f7dba254d8f3eedded88eed38e0a4772dd896，精确函数宽化192，43类原头和127类IPA映射暖头，同比同样624普通训练、640步16样本、同20ms原生mel，1280更新20480呈现。Torch与NumPy各16实际输入最大差1.53e-5。arpa-wide SHA 0e2073a4fe68697f0d0fee98d2744f3e43ecb450d1d8fb4c9af79138868db985 640步/10240呈现；ipa-wide SHA c2258728d606323c1027bda2e6fd096cab7c65865ffdd7ec84c21a0d04dacdbc 640步/10240呈现。历史ARPA初1048/1768→802/1768、IPA初1369/2068→891/2068；新留ARPA238/646完整0/72，IPA250/752完整1/72，两个单位不能直接比较百分比。",
+        "arpa-wide 正19/24 负2/96 相对22/24；ipa-wide 正19/24 负4/96 相对24/24。ARPA19/24正2/96负，相比旧14/24正3/96负提升；IPA19/24正4/96负，相对24/24。普通绝对事件进步非目标验收。报告SHA 43907bbcfcb298dd62ad231f36fae78419a8fe158ad61d377203a620b34733c5 / 60b571c8a3a101ca943aa2400c61c166c294165e1216cbd64a2d1fa510f336c7。"
+      ],
+      "next_step": "冻结普通阈值并仅用隔离历史目标诊断真假近音，继续研究错误拒绝。"
+    },
+    {
+      "id": "V1162",
+      "versions": [
+        1162
+      ],
+      "title": "真实原幅度CUPE原生弱对齐支持审查",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "实际624开发、6406普通意图音素实例，原幅度真实native score中有条件的单调路径top-relative支持1161/6406，全部支持0/624，SIL仅123帧；典型n支配42845/约5万步。明确非CTC原生SIL及多对一广义音素映射只是弱监督，不证明实际发音。单调可选silence对齐3项穷举/重复/非法输入测试三模式通过。报告SHA f7f2e4e1d4f5bad27287a7f328a1c3b021b1a1dc69e5c02d70c24a3e6840448a。"
+      ],
+      "next_step": "发布者预处理核对，纠正幅度合同后重做同PCM，不用旧错误数据晋升。"
+    },
+    {
+      "id": "V1163",
+      "versions": [
+        1163
+      ],
+      "title": "发布者RMS合同纠错与有界整窗归一真实重提取",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "发布者训练collator固定Git blob b90506def64e39a9e21e995a3486a522e52dd455：切段mono后除段RMS再padding，非原PCM幅度。整段未来归一化仅作研究上限，整窗归一在120ms实际到达才执行，零窗保持0。64固定开发同PCM，719普通音素实例，原/整段/整窗匹配支持113/530/523，全部支持0/5/3，非因果整段不用于产品。序列化首次失败修复后真重跑有完整回执。报告SHA ab7fd2ee7da073146036fcdd41441df2dfdbf2e88119c1fcc794a44cbd4aba01。",
+        "同924输入、同19462实际窗332批真实重提取，整窗RMS110.89秒；开发同6406意图实例支持4624/6406、全部21/624与SIL504帧。原幅度1161→4624，证实模型输入合同决定大部分退化，非降门槛。3项单位RMS、零、独立窗口和异常测试三模式通过。报告SHA d785609f2806a68ad8f7f45d62e438587e5e6d4ab3ac0a88a91a8061a41b8dcd / 442637aa98923d108a17de2096702e813856a93fb79f20a4e22a492c720b61d9。"
+      ],
+      "next_step": "用纠正表示和实际弱锚点做同预算新头训练，对照无锚点和无预训练纯mel。"
+    },
+    {
+      "id": "V1164",
+      "versions": [
+        1164
+      ],
+      "title": "暖ARPA与IPA普通校准迁移至隔离目标诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "72历史隔离目标原始PCM实际前向3模型，普通冻结阈值，无目标训练/校准。prior-arpa {'A_positive_n': 12, 'A_positive_hit': 8, 'A_positive_raw': 0, 'cross_n': 72, 'cross_hit': 2, 'A_negative_n': 24, 'A_negative_hit': 14, 'A_negative_raw': 0, 'B_positive_n': 12, 'B_positive_hit': 11, 'B_positive_raw': 0, 'B_negative_n': 24, 'B_negative_hit': 16, 'B_negative_raw': 0}；arpa-wide {'A_positive_n': 12, 'A_positive_hit': 9, 'A_positive_raw': 0, 'cross_n': 72, 'cross_hit': 0, 'A_negative_n': 24, 'A_negative_hit': 13, 'A_negative_raw': 0, 'B_positive_n': 12, 'B_positive_hit': 12, 'B_positive_raw': 0, 'B_negative_n': 24, 'B_negative_hit': 11, 'B_negative_raw': 0}；ipa-wide {'A_positive_n': 12, 'A_positive_hit': 11, 'A_positive_raw': 0, 'cross_n': 72, 'cross_hit': 1, 'A_negative_n': 24, 'A_negative_hit': 15, 'A_negative_raw': 0, 'B_positive_n': 12, 'B_positive_hit': 12, 'B_positive_raw': 0, 'B_negative_n': 24, 'B_negative_hit': 16, 'B_negative_raw': 0}。旧A8/B11，ARPA新A9/B12但目标近音13+11/48、cross0/72；IPA A11/B12但近音15+16/48。原0.5正均0；不能把相对、低阈值召回或共享研究编码器称为正式双模型。报告SHA 07808297359df4fd673ab979fc5a5bbb01bee555e10ab0e8f257c86f8cf4df63。"
+      ],
+      "next_step": "在更强ARPAbet底座试普通真实近音事件margin对照，绝不使用目标近音训练。"
+    },
+    {
+      "id": "V1165",
+      "versions": [
+        1165
+      ],
+      "title": "更强ARPA底座的普通近音同预算精确事件对数margin",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "历史V1144公开已暴露普通开发12组7角色与普通624重放，等192步×8两实际权重共384更新3072呈现，384真实事件对，绝对hinge39、相对hinge3（预登记2nat和负上限.001）。ctc-control SHA 1d221a1bb6ff3b62801571431bcf9ea1b9813cc5edabc41787b152fd27a555df 192步/1536呈现；ctc-event-margin SHA 81e3086172167a93ea82eb05b46eba6d3c6d9b7c3f7781cadd64b9dc410daeaf 192步/1536呈现。3项精确事件pair margin梯度测试三模式通过，保留为可复用实现。",
+        "base 正19/24 负2/96 相对22/24；ctc-control 正18/24 负3/96 相对22/24；ctc-event-margin 正19/24 负2/96 相对22/24；历史独立7角色留出基/CTC/事件正12/11/11每12，匹配负38/36/36每72，相对7/8/9。旧目标相同冻结新普通阈值 ctc-control {'A_positive_n': 12, 'A_positive_hit': 10, 'A_positive_raw': 0, 'cross_n': 72, 'cross_hit': 0, 'A_negative_n': 24, 'A_negative_hit': 13, 'A_negative_raw': 0, 'B_positive_n': 12, 'B_positive_hit': 12, 'B_positive_raw': 0, 'B_negative_n': 24, 'B_negative_hit': 11, 'B_negative_raw': 0}；ctc-event-margin {'A_positive_n': 12, 'A_positive_hit': 10, 'A_positive_raw': 0, 'cross_n': 72, 'cross_hit': 0, 'A_negative_n': 24, 'A_negative_hit': 12, 'A_negative_raw': 0, 'B_positive_n': 12, 'B_positive_hit': 12, 'B_positive_raw': 0, 'B_negative_n': 24, 'B_negative_hit': 12, 'B_negative_raw': 0}。近音仍24/48，未改进绝对拒绝，两个候选淘汰。报告SHA b2dd5c299635f7fc75b3515b5a4c4045b25c8f150ccfce9df84dbb76281b12df / 253ddd455c783b8906793b877f26f3e3f8c538c2cecad628f24145162cc687c9 / b5647fa54dc2f19cb7a69d04b080455960de156c8ac82d26ed3b7025a588e88c。"
+      ],
+      "next_step": "拒绝继续相同事件margin；重点检查正确有界预训练表示和锚点能否形成独立严格拒绝。"
+    },
+    {
+      "id": "V1166",
+      "versions": [
+        1166
+      ],
+      "title": "正确完整窗RMS与真实音素弱锚点因果学生三臂",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同624普通开发、同640×16、同72136参数小头，纠正CUPE embedding纯CTC/锚点联合/纯mel全窗锚点三臂1920更新30720呈现。后两臂各75867真实资格音素锚点呈现、8355 SIL锚点呈现，权重 rms-embedding-ctc SHA f03536a6c39cd742caf87d6fda5ed3e27321b9f858cfaaef52c931ce1cd73e3d 640步/10240呈现；rms-embedding-anchor SHA 42c39b4d4d16c747f9d713e2503ede6609e295d3603b7d2e9a8507402ebe2779 640步/10240呈现；full-context-anchor SHA 86ad58352931d8dcf15adb643b0bc4569ca2f9b59d04e29a3d6b356801fdb394 640步/10240呈现。历史192普通误差分别 {'rms-embedding-ctc': {'errors': 1628, 'phones': 1768, 'exact': 0, 'empty': 0, 'rows': 192}, 'rms-embedding-anchor': {'errors': 915, 'phones': 1768, 'exact': 0, 'empty': 0, 'rows': 192}, 'full-context-anchor': {'errors': 1294, 'phones': 1768, 'exact': 0, 'empty': 0, 'rows': 192}}。新72留出误差 {'rms-embedding-ctc': {'errors': 604, 'phones': 646, 'exact': 0, 'empty': 0, 'rows': 72}, 'rms-embedding-anchor': {'errors': 345, 'phones': 646, 'exact': 0, 'empty': 0, 'rows': 72}, 'full-context-anchor': {'errors': 453, 'phones': 646, 'exact': 0, 'empty': 2, 'rows': 72}}。",
+        "rms-embedding-ctc 正2/24 负4/96 相对10/24；rms-embedding-anchor 正9/24 负0/96 相对24/24；full-context-anchor 正1/24 负0/96 相对21/24；纠正embedding锚点9/24正、0/96负、24/24相对，独立Pocket4/12正0/48负，较纯CTC绝对正2/24负4/96有实质改善。完整仍0/72，不晋升。纯mel锚点未达到预训练表示能力。报告SHA c2aa2f2479e3f6a743d584f222ec714c12a970d491a1915abf2fd1b3faa9c294 / 0a9c2a0449020071412596a17c2e19869c998bcf10053391480763f216e7a405。",
+        "72历史隔离目标实际1385个教师窗，仅普通冻结阈值诊断：rms-embedding-ctc {'A_positive_n': 12, 'A_positive_hit': 12, 'cross_n': 72, 'cross_hit': 72, 'A_negative_n': 24, 'A_negative_hit': 24, 'B_positive_n': 12, 'B_positive_hit': 12, 'B_negative_n': 24, 'B_negative_hit': 24}；rms-embedding-anchor {'A_positive_n': 12, 'A_positive_hit': 6, 'cross_n': 72, 'cross_hit': 0, 'A_negative_n': 24, 'A_negative_hit': 1, 'B_positive_n': 12, 'B_positive_hit': 9, 'B_negative_n': 24, 'B_negative_hit': 7}；full-context-anchor {'A_positive_n': 12, 'A_positive_hit': 12, 'cross_n': 72, 'cross_hit': 19, 'A_negative_n': 24, 'A_negative_hit': 18, 'B_positive_n': 12, 'B_positive_hit': 10, 'B_negative_n': 24, 'B_negative_hit': 18}。纠正embedding锚点目标A6/B9每12，近音1/7每24、cross0/72；对照强ARPA A9/B12但近音13/11，说明表示确有更强拒绝潜力，尚未同时满足召回和拒绝，更不能把13.54M外部观察器作为低算力部署。报告SHA e78f41cc371a992219c7f9bc9e00c2a3127e0ffce4bb8cca2ece83696458086d。",
+        "本轮108新原音/127.713秒0削波，实际两次924音频19462窗提取及64训练同PCM RMS对照，12实际新权重6784优化更新105472训练呈现，15新增focused tests正常/-O/-OO通过，固定SHA、C11现有事件核验和独立校准。外部教师含真人语音预训练，所有新增训练输入为普通合成，目标诊断隔离。SSC305和正式双模型未完成。"
+      ],
+      "next_step": "保留正确RMS和有界预训练锚点作为新一代科研方向。优先用正确CUPE表示提高完整一般音素识别、将其限定窗口证据蒸馏至可部署声学底座或联合强ARPA的可信拒绝；禁止用降低接收阈值替代近音拒绝，不把13.54M教师直接晋升。"
     }
   ]
 }

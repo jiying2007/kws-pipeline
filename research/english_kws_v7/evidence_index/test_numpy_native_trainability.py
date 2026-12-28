@@ -642,6 +642,12 @@ from test_ordered_occurrence import OrderedOccurrenceTests
 from test_causal_widen import TestCausalWiden
 from test_sequence_supervision import TestSequenceSupervision
 
+from test_complete_window_clock import CompleteWindowClockTests
+from test_frozen_projection import FrozenProjectionTests
+from test_monotone_anchor import MonotoneAnchorTests
+from test_window_rms import WindowRmsTests
+from test_occurrence_pair_margin import PairMarginTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

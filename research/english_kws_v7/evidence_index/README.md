@@ -1211,3 +1211,15 @@ done
 ```
 实际训练采用 20ms 因果栈、旧普通合成数据重放、独立新普通两词短语、固定开发筛选和等步数日程。最初 384 步（每步 4 旧/4 新）；第二阶段 512 步（2 旧/2 第一组/4 第二组），Adam 学习率 0.0005/0.00035，权重衰减 0.0001。模型、源模型、字典、计划、原始 PCM、独立观察器后验、实际训练脚本和固定随机日程均由私有证据档案保留；精确权重 SHA 和聚合表现见索引。校准使用未参与训练的历史普通双词开发，留出不拟合；事件绝对概率使用完整输入，不报告自然 FAR 或产品验收。Pocket 为独立合成根源留出，Little/Piper 不同声线不是独立模型家族。外部教师预训练来源含真人语音，本项目新训练输入纯合成。
 参考：[Streaming phoneme alignment MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)、[Causal temporal relation distillation](https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.html)、[Unrestricted Vocabulary Keyword Spotting Using LSTM-CTC](https://www.isca-archive.org/interspeech_2016/zhuang16_interspeech.html)。这些论文支持序列识别与因果一致性研究方向，本实验不是复现其论文指标。
+
+### CUPE-3 预训练研究观察器、完整窗口归一化和音素单位对照（V1156–V1166）
+[CUPE-3-en-base](https://huggingface.co/Tabahi/CUPE-3-en-base/tree/5ca02b224e41884c4533021105e7bd50c846a320)（AGPL-3.0，独立研究观察器、含真人语音预训练）及[发布者源代码](https://github.com/tabahi/bfa_models/tree/027022a75af02cb338d05782a8e90346b3dab3cb)仅用于隔离的非商业研究评估；不把其源代码、权重或依赖作为本仓库产品资产。真实测试发现卷积名义623样本之外的意义：全窗通道门依赖完整输入，不能按中心帧提前输出。发布者训练 collator 用整段单位 RMS；完整窗口单位 RMS 是本研究单独实测的有界因果替代，不等同发布者标准全段参考。`complete_window_clock.py` 明确窗口完成时标；`window_rms.py` 保持零输入、仅在已到的窗口上归一化；`frozen_projection.py` 为开发集独立冻结投影；`monotone_anchor.py` 是通用给定序列条件最大分数对齐，不将弱标签当物理真值。`occurrence_pair_margin.py` 基于精确CTC事件概率给出正事件与配对/绝对负事件对数hinge，固定margin/cap，禁止根据目标阈值拟合。
+复现 focused tests（正常/-O/-OO）：
+```sh
+for mode in '' -O -OO; do
+  for test in complete_window_clock frozen_projection monotone_anchor window_rms occurrence_pair_margin; do
+    python3 $mode research/english_kws_v7/evidence_index/test_"${test}".py
+  done
+done
+```
+实际流程：624 条普通合成开发、192 已暴露历史留出、独立新36校准和72留出；固定20ms组（120ms 完整窗、80ms步距，中心16个5ms帧每四帧平均），同训练日程640×16；输入维度统一128、同种子初始化和小GRU，另一对暖启动原生43类ARPAbet和127码点IPA使用同原ARPA底座、同20ms mel及日程。全窗通道门和RMS均须等窗口完成，最早输出组中心延迟92.5ms，不代表整链路延迟。单独已有普通七角色开发组用于192步同预算CTC及事件margin对照。独立目标隔离数据只作诊断，绝不训练或调目标阈值。私有科研档案保留版本锁定资产、所有实际前向和后验、固定数据日程、实际权重、训练与失败日志、源代码许可；公开仅本项目通用算法、测试、聚合证据及可复现参数。

@@ -1,24 +1,18 @@
-"""Train-only source-balanced standardization and PCA for frozen representations."""
+"""Fit a frozen train-only orthogonal feature projection; no held or target fitting."""
 import numpy as np
-
-def fit_frozen_projection(sequences, rank=None):
-    seq=[np.asarray(a,dtype=np.float64)for a in sequences]
-    if not seq or any(x.ndim!=2 or len(x)==0 or not np.isfinite(x).all() for x in seq):raise ValueError('invalid sequences')
-    d=seq[0].shape[1]
-    if d<1 or any(x.shape[1]!=d for x in seq):raise ValueError('inconsistent dimensions')
-    if rank is not None and (type(rank)!=int or not 1<=rank<=d):raise ValueError('bad rank')
-    # Equal utterance weight; source quota in experiment is equal.
-    mu=np.mean([x.mean(0)for x in seq],axis=0)
-    var=np.mean([((x-mu)**2).mean(0)for x in seq],axis=0);sd=np.sqrt(np.maximum(var,1e-8))
-    if rank is None:return dict(mu=mu,sd=sd,basis=np.empty((d,0)),scale=np.empty(0))
-    cov=np.zeros((d,d))
-    for x in seq:
-        z=(x-mu)/sd;cov+=z.T@z/len(z)/len(seq)
-    e,v=np.linalg.eigh(cov);order=np.argsort(e)[::-1][:rank];basis=v[:,order];scale=np.sqrt(np.maximum(e[order],1e-8))
-    # Eigenvector sign convention for reproducibility, not uniqueness on repeated eigenvalues.
-    j=np.argmax(np.abs(basis),axis=0);basis*=np.where(basis[j,np.arange(rank)]<0,-1.,1.)
-    return dict(mu=mu,sd=sd,basis=basis,scale=scale)
-
-def transform(x, p):
-    a=(np.asarray(x,dtype=np.float64)-p['mu'])/p['sd']
-    return a if not p['basis'].shape[1] else (a@p['basis'])/p['scale']
+def fit_projection(train,width=128,variance_floor=.01):
+    x=np.asarray(train,dtype=np.float64)
+    if x.ndim!=2 or x.shape[0]<2 or not np.isfinite(x).all() or type(width) is not int or width<=0 or variance_floor<=0:raise ValueError('bad train features')
+    mean=x.mean(0);z=x-mean
+    cov=z.T@z/(len(z)-1);val,vec=np.linalg.eigh(cov);n=min(width,x.shape[1]);idx=np.argsort(val)[::-1][:n];val=np.maximum(val[idx],0);vec=vec[:,idx]
+    # Sign-canonicalise eigenvectors for reproduction on one implementation.
+    for i in range(n):
+        if vec[np.argmax(abs(vec[:,i])),i]<0:vec[:,i]*=-1
+    floor=max(float(val[0])*variance_floor,1e-10)
+    W=vec/np.sqrt(np.maximum(val,floor))
+    return mean,W,width
+def apply_projection(x,mean,W,width):
+    x=np.asarray(x,dtype=np.float64)
+    if x.ndim!=2 or x.shape[1]!=len(mean) or W.shape[0]!=len(mean) or W.shape[1]>width or not np.isfinite(x).all():raise ValueError('bad features')
+    y=(x-mean)@W
+    return np.pad(y,((0,0),(0,width-y.shape[1]))).astype(np.float32)
