@@ -1,0 +1,695 @@
+{
+  "confidence": 0.95,
+  "grid": [
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.92,
+    0.94,
+    0.945,
+    0.95,
+    0.955,
+    0.96,
+    0.965,
+    0.97,
+    0.98,
+    1.0
+  ],
+  "models": {
+    "joint1212": {
+      "joint_viable_thresholds": [],
+      "negative_max_score": 0.966210663318634,
+      "points": [
+        {
+          "degenerate": false,
+          "false_accepts": 530,
+          "far_per_hour": 15.515652526522546,
+          "far_upper_per_hour": 16.670925295947512,
+          "joint_viable": false,
+          "threshold": 0.7,
+          "worst_keyword_frr": 0.9
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 147,
+          "far_per_hour": 4.303397964903423,
+          "far_upper_per_hour": 4.9346418403242325,
+          "joint_viable": false,
+          "threshold": 0.8,
+          "worst_keyword_frr": 0.95
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 57,
+          "far_per_hour": 1.668664517003368,
+          "far_upper_per_hour": 2.080534247098856,
+          "joint_viable": false,
+          "threshold": 0.85,
+          "worst_keyword_frr": 0.97
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 15,
+          "far_per_hour": 0.4391222413166758,
+          "far_upper_per_hour": 0.676164225883629,
+          "joint_viable": false,
+          "threshold": 0.9,
+          "worst_keyword_frr": 0.99
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 11,
+          "far_per_hour": 0.32202297696556226,
+          "far_upper_per_hour": 0.5330216311108088,
+          "joint_viable": false,
+          "threshold": 0.92,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 6,
+          "far_per_hour": 0.17564889652667032,
+          "far_upper_per_hour": 0.3466839547633102,
+          "joint_viable": false,
+          "threshold": 0.94,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.945,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.95,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.955,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.96,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.965,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.97,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.98,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 1.0,
+          "worst_keyword_frr": 1.0
+        }
+      ],
+      "positive_max_threshold": 0.936155086211608,
+      "status": "NO_OPERATING_POINT"
+    },
+    "joint2346": {
+      "joint_viable_thresholds": [],
+      "negative_max_score": 0.9668548703193665,
+      "points": [
+        {
+          "degenerate": false,
+          "false_accepts": 541,
+          "far_per_hour": 15.837675503488107,
+          "far_upper_per_hour": 17.00438502727962,
+          "joint_viable": false,
+          "threshold": 0.7,
+          "worst_keyword_frr": 0.9
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 148,
+          "far_per_hour": 4.332672780991201,
+          "far_upper_per_hour": 4.965894017896807,
+          "joint_viable": false,
+          "threshold": 0.8,
+          "worst_keyword_frr": 0.95
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 60,
+          "far_per_hour": 1.7564889652667033,
+          "far_upper_per_hour": 2.1777427708183965,
+          "joint_viable": false,
+          "threshold": 0.85,
+          "worst_keyword_frr": 0.97
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 15,
+          "far_per_hour": 0.4391222413166758,
+          "far_upper_per_hour": 0.676164225883629,
+          "joint_viable": false,
+          "threshold": 0.9,
+          "worst_keyword_frr": 0.99
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 11,
+          "far_per_hour": 0.32202297696556226,
+          "far_upper_per_hour": 0.5330216311108088,
+          "joint_viable": false,
+          "threshold": 0.92,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 6,
+          "far_per_hour": 0.17564889652667032,
+          "far_upper_per_hour": 0.3466839547633102,
+          "joint_viable": false,
+          "threshold": 0.94,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.945,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.95,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.955,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.96,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.965,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.97,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.98,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 1.0,
+          "worst_keyword_frr": 1.0
+        }
+      ],
+      "positive_max_threshold": 0.936155086211608,
+      "status": "NO_OPERATING_POINT"
+    },
+    "margin1212": {
+      "joint_viable_thresholds": [],
+      "negative_max_score": 0.9660507440567017,
+      "points": [
+        {
+          "degenerate": false,
+          "false_accepts": 502,
+          "far_per_hour": 14.69595767606475,
+          "far_upper_per_hour": 15.821572190800449,
+          "joint_viable": false,
+          "threshold": 0.7,
+          "worst_keyword_frr": 0.9
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 145,
+          "far_per_hour": 4.244848332727866,
+          "far_upper_per_hour": 4.872117308081456,
+          "joint_viable": false,
+          "threshold": 0.8,
+          "worst_keyword_frr": 0.95
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 56,
+          "far_per_hour": 1.6393897009155898,
+          "far_upper_per_hour": 2.0480774613684574,
+          "joint_viable": false,
+          "threshold": 0.85,
+          "worst_keyword_frr": 0.97
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 16,
+          "far_per_hour": 0.4683970574044542,
+          "far_upper_per_hour": 0.7114126830540898,
+          "joint_viable": false,
+          "threshold": 0.9,
+          "worst_keyword_frr": 0.99
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 12,
+          "far_per_hour": 0.35129779305334063,
+          "far_upper_per_hour": 0.5691776414071427,
+          "joint_viable": false,
+          "threshold": 0.92,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 6,
+          "far_per_hour": 0.17564889652667032,
+          "far_upper_per_hour": 0.3466839547633102,
+          "joint_viable": false,
+          "threshold": 0.94,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.945,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.95,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.955,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.96,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.965,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.97,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.98,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 1.0,
+          "worst_keyword_frr": 1.0
+        }
+      ],
+      "positive_max_threshold": 0.936155086211608,
+      "status": "NO_OPERATING_POINT"
+    },
+    "margin2346": {
+      "joint_viable_thresholds": [],
+      "negative_max_score": 0.9673218131065369,
+      "points": [
+        {
+          "degenerate": false,
+          "false_accepts": 524,
+          "far_per_hour": 15.340003629995875,
+          "far_upper_per_hour": 16.48898819156381,
+          "joint_viable": false,
+          "threshold": 0.7,
+          "worst_keyword_frr": 0.9
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 152,
+          "far_per_hour": 4.449772045342315,
+          "far_upper_per_hour": 5.0908370328174675,
+          "joint_viable": false,
+          "threshold": 0.8,
+          "worst_keyword_frr": 0.95
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 60,
+          "far_per_hour": 1.7564889652667033,
+          "far_upper_per_hour": 2.1777427708183965,
+          "joint_viable": false,
+          "threshold": 0.85,
+          "worst_keyword_frr": 0.97
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 17,
+          "far_per_hour": 0.4976718734922326,
+          "far_upper_per_hour": 0.7464852710555355,
+          "joint_viable": false,
+          "threshold": 0.9,
+          "worst_keyword_frr": 0.99
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 12,
+          "far_per_hour": 0.35129779305334063,
+          "far_upper_per_hour": 0.5691776414071427,
+          "joint_viable": false,
+          "threshold": 0.92,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 6,
+          "far_per_hour": 0.17564889652667032,
+          "far_upper_per_hour": 0.3466839547633102,
+          "joint_viable": false,
+          "threshold": 0.94,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.945,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.95,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 2,
+          "far_per_hour": 0.058549632175556775,
+          "far_upper_per_hour": 0.18430820040691068,
+          "joint_viable": false,
+          "threshold": 0.955,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.96,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.965,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.97,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.98,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 1.0,
+          "worst_keyword_frr": 1.0
+        }
+      ],
+      "positive_max_threshold": 0.936155086211608,
+      "status": "NO_OPERATING_POINT"
+    },
+    "old": {
+      "joint_viable_thresholds": [],
+      "negative_max_score": 0.965515673160553,
+      "points": [
+        {
+          "degenerate": false,
+          "false_accepts": 575,
+          "far_per_hour": 16.833019250472574,
+          "far_upper_per_hour": 18.034363247086862,
+          "joint_viable": false,
+          "threshold": 0.7,
+          "worst_keyword_frr": 0.9
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 155,
+          "far_per_hour": 4.53759649360565,
+          "far_upper_per_hour": 5.184477111581068,
+          "joint_viable": false,
+          "threshold": 0.8,
+          "worst_keyword_frr": 0.95
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 66,
+          "far_per_hour": 1.9321378617933735,
+          "far_upper_per_hour": 2.371488855290211,
+          "joint_viable": false,
+          "threshold": 0.85,
+          "worst_keyword_frr": 0.97
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 16,
+          "far_per_hour": 0.4683970574044542,
+          "far_upper_per_hour": 0.7114126830540898,
+          "joint_viable": false,
+          "threshold": 0.9,
+          "worst_keyword_frr": 0.99
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 11,
+          "far_per_hour": 0.32202297696556226,
+          "far_upper_per_hour": 0.5330216311108088,
+          "joint_viable": false,
+          "threshold": 0.92,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 6,
+          "far_per_hour": 0.17564889652667032,
+          "far_upper_per_hour": 0.3466839547633102,
+          "joint_viable": false,
+          "threshold": 0.94,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.945,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 3,
+          "far_per_hour": 0.08782444826333516,
+          "far_upper_per_hour": 0.2269868688630329,
+          "joint_viable": false,
+          "threshold": 0.95,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.955,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.96,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": false,
+          "false_accepts": 1,
+          "far_per_hour": 0.029274816087778387,
+          "far_upper_per_hour": 0.13887576132122156,
+          "joint_viable": false,
+          "threshold": 0.965,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.97,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 0.98,
+          "worst_keyword_frr": 1.0
+        },
+        {
+          "degenerate": true,
+          "false_accepts": 0,
+          "far_per_hour": 0.0,
+          "far_upper_per_hour": 0.08769951135651528,
+          "joint_viable": false,
+          "threshold": 1.0,
+          "worst_keyword_frr": 1.0
+        }
+      ],
+      "positive_max_threshold": 0.936155086211608,
+      "status": "NO_OPERATING_POINT"
+    }
+  },
+  "negative_hours": 34.159053194444446,
+  "schema": "kws-joint-frr-far-v1",
+  "target_far_per_hour": 0.1,
+  "target_frr": 0.05
+}
