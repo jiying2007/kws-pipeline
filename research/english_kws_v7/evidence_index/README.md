@@ -1308,3 +1308,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 [cascade_budget.py](cascade_budget.py)、[cascade_gate.c](cascade_gate.c)、[cascade_gate.h](cascade_gate.h) 是整数采样时钟/因果上升候选预算的Python/C11契约，在真实轨迹上逐位一致。条件实际前向/独立oracle/紧凑全模型反证保存在私有可复现包。参考 [Google mobile cascade](https://research.google/pubs/a-cascade-architecture-for-keyword-spotting-on-mobile-devices/) 与 [Monophone-based two-stage wake word](https://ieeexplore.ieee.org/abstract/document/8462227/)。
 
 兼容性修复：同名历史模块中的两个原始API与三个原始测试完整保留，新CausalCascadeBudgetTests独立聚合；历史和新增测试合计8项×三模式24项通过。
+
+### V1221：候选窗专用残差与失败归因
+
+[conditional_emission_refiner.py](conditional_emission_refiner.py) 保留原冻结CTC头，添加同参数双前向/可见窗双向残差；[candidate_ceiling.py](candidate_ceiling.py) 将固定候选、复核和服务截止失败分别统计。真实两臂训练未晋升；大教师原生截取图精确复核保留在私有包。参考 [Dual Data Scaling for Robust Two-Stage KWS](https://arxiv.org/abs/2510.10740)。

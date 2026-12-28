@@ -731,3 +731,6 @@ from test_ctc_pair_distillation import PairDistillationTests
 
 from test_cascade_budget import CausalCascadeBudgetTests
 from test_cascade_gate_native import CascadeNativeTests
+
+from test_conditional_emission_refiner import ConditionalRefinerTests
+from test_candidate_ceiling import CandidateCeilingTests
