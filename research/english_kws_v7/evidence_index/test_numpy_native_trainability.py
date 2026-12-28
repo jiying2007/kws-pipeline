@@ -649,6 +649,10 @@ from test_occurrence_pair_margin import PairMarginTests
 
 from test_window_energy_guard import EnergyGuardTests
 
+from test_guarded_occurrence import GuardedOccurrenceTests
+from test_pcm_gain_balance import PcmGainBalanceTests
+from test_capped_window_rms import CappedWindowRmsTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
