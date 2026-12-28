@@ -1242,3 +1242,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 
 ### V1181–V1186 有界局部声学蒸馏、频带残差、预训练前端闭包
 `prefix_peak_alignment.py` 按真实可见前缀一致峰和单调匹配、明确采样支持生成训练带，不宣称教师物理时标。`spectral_residual.py` 在原4×40栈不变下增加当前帧频带差，暖扩卷积新列全零。`rowwise_int8.py` 逐时间行激活量化，完整局部支持必须独立真实前缀验证。三个focused tests正常/-O/-OO。完整图闭包、子图捕获失败和修正、原全张量量化的反证、逐行INT8图及实际原始后验和新权重在私有档；仅公开通用算法和聚合回执，不发布第三方权重。局部模型384×12五臂；新冻结局部表示132799参数头768×12三臂，普通合成训练。参考 [CARL](https://www.isca-archive.org/interspeech_2022/tian22_interspeech.html)、[Factorized KD](https://doi.org/10.1016/j.specom.2024.103071)。自然载句与历史隔离目标诊断不进入训练；无自然FAR和SSC305设备验收。
+
+### V1187：时钟对齐的局部表示蒸馏
+
+[feature_kd_clock.py](feature_kd_clock.py) / [test_feature_kd_clock.py](test_feature_kd_clock.py) 固定物理完成时间，防止把教师名义中心或未来音频误当已可用输入。教师2520+320k，学生2800+320k才安全。直接局部表示MSE+余弦联合实验未改善完整普通事件。实际训练、权重、缓存与复现清单保留于私有归档。学术动机：[DistilHuBERT](https://arxiv.org/abs/2110.01900) 和 [Interspeech 2023](https://www.isca-archive.org/interspeech_2023/shim23_interspeech.pdf)。不等同产品验收。
