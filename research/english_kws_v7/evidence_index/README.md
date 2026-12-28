@@ -1270,3 +1270,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1201–V1203：训练式查询存在、真实对齐和有界有序匹配
 
 [query_presence.py](query_presence.py) 含冻结GRU兼容实现及完整/前缀/词体查询特征；[aligned_acoustic_presence.py](aligned_acoustic_presence.py) 仅使用训练集教师对齐音素原型；[monotone_query_match.py](monotone_query_match.py) 为可训练有界单调匹配头（可选PyTorch），[monotone_path_numpy.py](monotone_path_numpy.py) 提供独立数值参考及穷举验证。四组测试在普通、-O、-OO执行，缺可选依赖时明确跳过对应可选测试。训练及新合成压力结果未通过晋升；权重和私有原始证据另存。研究依据：[Discriminative Keyword Spotting](https://research.google/pubs/discriminative-keyword-spotting/)、[Phoneme-Level Contrastive Learning](https://arxiv.org/abs/2412.20805)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.pdf)。
+
+### V1204–V1206：声学拒绝与流式完成时效解耦
+
+[acoustic_event_contract.py](acoustic_event_contract.py) 区分真正声学不存在与同查询仍重叠的晚窗；晚窗仍计时效失败。[ctc_recent_completion.py](ctc_recent_completion.py) 保持原始CTC/KMP状态，计算尾部完成事件，[recent_query_match.py](recent_query_match.py) 实验独立近期蒸馏头（未晋升）；[ctc_recent_completion.c](ctc_recent_completion.c) 和[ctc_recent_completion.h](ctc_recent_completion.h) 提供无堆原生实现，配套穷举及真实后验等价验证。固定开发协议两独立合成根真实强教师研究上界，区别产品验收。依据：[ZIPA INT8 teacher](https://huggingface.co/anyspeech/zipa-large-crctc-500k)、[U2-KWS](https://arxiv.org/abs/2312.09760)、[Pocket TTS no-clone](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning)。
