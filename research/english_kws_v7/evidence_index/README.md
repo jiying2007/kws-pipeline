@@ -1266,3 +1266,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1200：指定后验索引区的原始标签状态保持
 
 [ctc_zone_occurrence.py](ctc_zone_occurrence.py) 入区重置查询状态但保留上一原始CTC标签，包含重复标签边界与全路径穷举测试。固定阈值复核已经暴露的历史后验，不作自动定位、独立持出、声学真值或产品验收。原始交叉结果私有留存。
+
+### V1201–V1203：训练式查询存在、真实对齐和有界有序匹配
+
+[query_presence.py](query_presence.py) 含冻结GRU兼容实现及完整/前缀/词体查询特征；[aligned_acoustic_presence.py](aligned_acoustic_presence.py) 仅使用训练集教师对齐音素原型；[monotone_query_match.py](monotone_query_match.py) 为可训练有界单调匹配头（可选PyTorch），[monotone_path_numpy.py](monotone_path_numpy.py) 提供独立数值参考及穷举验证。四组测试在普通、-O、-OO执行，缺可选依赖时明确跳过对应可选测试。训练及新合成压力结果未通过晋升；权重和私有原始证据另存。研究依据：[Discriminative Keyword Spotting](https://research.google/pubs/discriminative-keyword-spotting/)、[Phoneme-Level Contrastive Learning](https://arxiv.org/abs/2412.20805)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.pdf)。

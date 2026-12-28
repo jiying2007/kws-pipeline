@@ -685,6 +685,11 @@ from test_batched_ctc_literal import BatchedCTCLiteralTests
 
 from test_ctc_zone_occurrence import CTCZoneOccurrenceTests
 
+from test_query_presence import QueryPresenceTests
+from test_aligned_acoustic_presence import AlignedAcousticPresenceTests
+from test_monotone_query_match import MonotoneQueryMatcherTests
+from test_monotone_path_numpy import MonotonePathNumpyTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
