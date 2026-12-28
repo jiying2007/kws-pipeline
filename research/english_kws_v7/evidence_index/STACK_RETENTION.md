@@ -14,3 +14,5 @@ python3 -B research/english_kws_v7/evidence_index/test_numpy_native_trainability
 ```
 
 CI 也以 `-O` 和 `-OO` 运行索引和数值测试。正式训练、独立真实语音和目标板指标仍由各自验收记录承载。
+
+本次主仓收敛同时包含 V7 数值保护（[#939](https://github.com/jiying2007/kws-pipeline/pull/939)、[#943](https://github.com/jiying2007/kws-pipeline/pull/943)）和 PCR02 紧凑 Mel 复用（[#979](https://github.com/jiying2007/kws-pipeline/pull/979)）。各 PR 保留原始候选及独立测试，集成树基线为 `fe214785113e5389c252c307892d1b4e5541b8e5`。
