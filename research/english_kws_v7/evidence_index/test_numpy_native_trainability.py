@@ -725,3 +725,6 @@ from test_registered_interval_verifier import RegisteredIntervalVerifierTest
 from test_phoneme_block_competition import PhonemeBlockCompetitionTest
 
 from test_ctc_pair_partition import PairPartitionTests
+
+from test_ctc_recent_pair_torch import RecentPairTests
+from test_ctc_pair_distillation import PairDistillationTests

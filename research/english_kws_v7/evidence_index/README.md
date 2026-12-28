@@ -1298,3 +1298,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1218：同可见窗互斥事件质量
 
 [ctc_pair_partition.py](ctc_pair_partition.py) 将两个完整CTC查询分解为互斥的均无、仅A、仅B和共存四事件，穷举测试与真实后验边缘校验。两独立观察器真实前向和已暴露错误/匹配正例审计保留在私有归档。不能将观察器证据替代声学真值或阈值校准。参考 [Whistle](https://arxiv.org/abs/2406.02166)、[Streaming Small-Footprint KWS](https://openreview.net/pdf?id=B1xI_CgtvS)。
+
+### V1219：近期联合事件蒸馏三臂对照
+
+[ctc_recent_pair_torch.py](ctc_recent_pair_torch.py) 与 [ctc_pair_distillation.py](ctc_pair_distillation.py) 提供可微的近期四桶，保持跨cutoff repeat和prefix状态，显式支持部分标签并集、单/双边缘及联合匹配损失；实际三臂对照和新普通词族冻结压力，原始后验和权重私有留存。参考 [Differentiable WFSTs](https://arxiv.org/abs/2010.01003)；数学正确不等于产品性能。
