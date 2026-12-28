@@ -1290,3 +1290,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1216：小型预训练声学图切分
 
 [onnx_intermediate.py](onnx_intermediate.py) 实现含控制流词法捕获的ONNX依赖闭包提取，[可选ONNX测试](test_onnx_intermediate.py) 针对真实拓扑错误的最小复现。实际小模型四切点、同普通训练数据三臂等预算训练、冻结普通回归和隔离诊断，未晋升。依据：[ZIPA source](https://huggingface.co/anyspeech/zipa-small-crctc-500k/tree/dfe87c97662606fa6db90ad06f627d4363314744)、[layer-wise analysis](https://arxiv.org/abs/2211.03929)、[on-device distillation](https://arxiv.org/abs/2307.02720)。复现：运行可选测试，按私有归档 reproduce.md 的固定阶段和已登记资产SHA执行提取、特征、训练、固定开发校准/回归与资源测量。
+
+### V1217：原生多速率残差融合
+
+[native_bypass_contract.py](native_bypass_contract.py) 复现可见窗口内ZIPA原生重复上采样与每通道学习残差融合；严格维数、长度、有限值、相位和边界测试。实际四切点/32组旁路复算、两组等预算训练、新普通跨根压力评估。修正旧冻结投影聚合器错误类名导入，保留正确测试。参考 [Zipformer](https://arxiv.org/abs/2310.11230) 与 [Icefall implementation](https://github.com/k2-fsa/icefall/blob/master/egs/librispeech/ASR/zipformer/zipformer.py)。目标隔离，未晋升；私有归档保留精确命令及全部真实推理材料。

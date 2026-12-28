@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1216
+    1217
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14612,6 +14612,23 @@
         "冻结SHA63a8a210df20132957c2cbb1b07e4ca0bc2cd98ccc20631a2b97fde9514f3b16、训练特征SHA5003ef650fcec632838814499bac48fdf4b18cf594c8eaf2d2799fb97d31238e、评估特征SHAa48000b301b2728210303c03d56154cc5a09656609ccf22946bad38846db5ec5、门槛SHAd4055470b695468b5c4b5740459627f4b6829aa066683bc37dba53a90efff81f、评估SHA76c9867beb7cc7a61215adc6d868dbf035cb8ea4e692c108f29b14680f903d00、隔离SHAb1fcbfd9a8fbacfc949a37923aaade216a687065056d67c0e82984c73d72f7f3、图SHA61408992bf1afda94b64932b01ebb3d1dcf3627273463bce2e321657061b6ed8。目标及近音均不训练、不校准；无真人训练。源权重、后验、模型、运行命令私有归档。"
       ],
       "next_step": "保留小stage1作研究候选，下一代验证原生上采样输出及更深stage2与严格原生40ms序列对齐；固定普通独立新词族验证完整序列和开放负例，减少大模型资源，不再做相同发射头小幅搜索。"
+    },
+    {
+      "id": "V1217",
+      "versions": [
+        1217
+      ],
+      "title": "原生多速率残差融合及独立普通词族声学压力",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "官方小ZIPA同模型四个新切点（stage1原生slice、stage1 residual combine、stage2原生80ms、stage2 residual combine），8普通真实PCM×4四图对照32/32最大差0。额外两根各4完整+4可见前缀共16实际窗×2级，32组真实旁路复算：原生上采样slice与2倍/4倍重复截断完全一致(max0)，原生每通道学习旁路 orig+(up-orig)*scale 复算max0；融合相比重复帧平均绝对变化0.1610/0.09458。确认纯上采样无新信息，残差融合是有意义的结构。可复用边界/时间网格合约3测试×普通/-O/-OO共9通过。",
+        "Stage1 combine图8,663,897B SHA2f0402a4d6b91e340e347ccb879d8e26139fc27041fba5cc5cf4d10dc1e43b18；Stage2 combine21,412,501B SHA93436aa50d5875fe084fc62959dc7060cd8d719fbb4f0e478cddadf113755196；两切点576完整普通+1694可见前缀4540真实前向，1267历史冻结评估2534真实前向。两个全新等预算512更新真实模型：stage1 combine108223参数SHAa13ed942633b92d0e89824ff64413a1fe143f3e0ed2c352e48c2e3c79be890f8，stage2 combine120511参数SHA6c2be61e4978167fe8f5f38d26aa0eb4ca89b62fb7a1887919343765cb844081。总1024更新32768呈现1623828帧16384近期软事件。Dev15/24及17/24正0误/缺/晚，预选stage2-combine-pair。原48跨根正合计30/48正3竞争负1晚及32/48正2竞争负2晚，旧stage1 24/48正2负2晚。V1214已暴露板41/48正0负及47/48正0负，均0/48缺0晚，旧stage1 38/48正1负。隔离目标stage1 9/12正0/84负（A5/6 B4/6），stage2 11/12正4/84负（A6/6 B5/6、B四负），严格0。不可因普通板成功晋升。",
+        "新普通12词族按49份恢复历史计划和词典去重，Piper 850与官方无克隆Pocket Eponine两个独立合成根/新预置，96真实原始合成PCM，145.59s、零削波，48正48缺连续流，固定每第三tick同可见窗。新板冻结普通开发门槛与模型SHA后评估，共1158输入、3289ticks，4632真实图前向（包括大型参考教师）、3474小发射头前向。新板按顺序旧stage1/native stage1/native stage2/大教师：small-stage1 29/48正5竞争负0/48缺流命中0晚；small-stage1-combine 27/48正3竞争负0/48缺流命中0晚；small-stage2-combine 39/48正11竞争负2/48缺流命中0晚；teacher 39/48正7竞争负0/48缺流命中0晚。完整片：small-stage1 32/48正7竞争负2/48缺流命中0晚；small-stage1-combine 26/48正4竞争负1/48缺流命中0晚；small-stage2-combine 36/48正5竞争负1/48缺流命中0晚；teacher 36/48正6竞争负0/48缺流命中0晚。完整音素严格正流源于原始后验贪心子串：small-stage1 0/48；small-stage1-combine 4/48；small-stage2-combine 5/48；teacher 34/48。此为合成意图压力，不是自然FAR/人工真值。",
+        "端侧主机2线程相同48普通开发完整片、独立进程仅图前向：旧 stage1/融合stage1/融合stage2中位14.710/12.069/15.398ms，p99 23.933/21.157/33.357ms，峰RSS113120/113564/150448KiB。融合stage1只增加9924B，stage2较原大截取图体积降低18.6%，不能推断SSC305性能。非流式同可见窗口，不宣称全序列因果。目标及近音从未进入训练与校准；无真人训练。",
+        "GitHub PR #970 V1166 CI run52258708187，gcc/clang均因失效的TestFrozenProjection导入失败；逐核159模块160导入，159存在、唯一失效旧类名且正确FrozenProjectionTests已另导入。修复一行删除不减少有效测试，9 focused测试正常/-O/-OO通过，PR修复commit26dcbb7494413edf7452df0790f34352c43858be，CI run52260166295 未完成。统一索引后续也同步去掉失效导入，保留实际测试，不改门禁。冻结与结果SHA：2001266377fefc03a480024d35ad33eb734d8852ad621e37db689ad9b35a5bd5 / bfecc39f9b8d9dd189a7433391a26c43f42b7d22bd1d1d73b061ed542523f51a，独立新板冻结/结果/严格SHA 4df6cbdc40b403cff2c5803d7898af9dc7034debff40c1843f60cdb924db5101 / cae34266e281399b0f69138e2246f281e259d15dfef40025b969c8e1e7a3fe4e / bc419ffeda3151aafdde52b6e1882d34a4af90e6a5d112eb055998ebd8b5d4d8。"
+      ],
+      "next_step": "保留Stage1融合为低成本候选、Stage2为更深表征候选；根据新板严格序列和隔离双词跨触发诊断分解瓶颈，特别检查Vosen/B竞争拒绝，而不盲目提高召回。进入新独立源与严格完整序列蒸馏前冻结门槛和样本。"
     }
   ]
 }

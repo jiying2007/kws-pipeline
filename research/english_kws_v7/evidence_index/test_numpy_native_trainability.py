@@ -438,7 +438,6 @@ from test_causal_width import TestCausalWidth
 
 from test_cross_renderer_allocation import TestCrossRendererAllocation
 
-from test_frozen_projection import TestFrozenProjection
 
 from test_supervised_readout import TestSupervisedReadout
 
@@ -702,6 +701,8 @@ from test_observer_qualification import ObserverQualificationTests
 
 from test_ctc_conditioned_occupancy import ConditionedOccupancyTests
 from test_causal_multiscale_emission import CausalMultiscaleTests
+
+from test_native_bypass_contract import NativeBypassTests
 
 if __name__=='__main__':unittest.main()
 
