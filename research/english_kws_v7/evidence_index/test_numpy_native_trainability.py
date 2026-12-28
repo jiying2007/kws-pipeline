@@ -748,3 +748,6 @@ from test_causal_peak_c import PeakCTests
 from test_query_cohort import QueryCohortTests
 from test_query_proposal_features import ProposalFeatureTests
 from test_query_proposal_head import ProposalHeadTests
+
+from test_query_path_audit import QueryPathAuditTests
+from test_ordinary_quality_gate import OrdinaryQualityGateTests

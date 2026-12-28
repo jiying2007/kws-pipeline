@@ -1329,3 +1329,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1225：查询背景校准与完整声学提议器
 
 [query_cohort.py](query_cohort.py) 固定独立参考流最大值、校准与近等竞争弃权；[query_proposal_features.py](query_proposal_features.py) 完整/部分CTC通用13维证据；[query_proposal_head.py](query_proposal_head.py) 无Torch固定权重推理及实际数值对照。真实训练与新连续板显示候选几何恢复不等于完整词支持，淘汰单纯阈值/浅头默认路线。参考 [Term-dependent confidence normalization](https://www.research.ed.ac.uk/en/publications/term-dependent-confidence-normalization-for-out-of-vocabulary-spo/)、[Adaptive instance normalization](https://arxiv.org/abs/2309.08561)、[Keyword-specific calibration](https://www.isca-archive.org/interspeech_2012/zhang12e_interspeech.pdf)。仅科研。
+
+### V1226：独立观察器与前缀/词体分离归因
+
+[query_path_audit.py](query_path_audit.py) 保留非blank路径跨度、精确与编辑距离、前缀/词体分解及有界前缀观察器替代（不改变词体）；[ordinary_quality_gate.py](ordinary_quality_gate.py) 训练普通词族完整配对质量准入、明确独立观察器及省略控制。真实多源同窗与同cut长前文对照、普通前缀再渲染、观察器约定检查，交集不足故不晋升。参考 [Whistle](https://arxiv.org/abs/2406.02166)、[HuBERT](https://arxiv.org/abs/2106.07447)、[TTS for KWS](https://arxiv.org/abs/2407.18879)。仅科研。
