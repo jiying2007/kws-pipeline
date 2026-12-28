@@ -26,6 +26,8 @@ rtk proxy python3 -B tools/codex_assets/pcr02_field_pair.py --root "$AUDIO" --ma
 
 每个目标的回调窗口左开右闭，右端取词尾加 4800 点、下一目标起点及文件长度的最小值。clipped 统计未得到完整 300 ms 宽限的目标。第一次同词命中后，同词再触发记 duplicate，异词记 wrong_word，窗口外记 outside。每次回调只计一次。overlap_callbacks 另计当前窗口内且仍落在前一目标宽限期的回调，按词号与前一、当前目标的关系分 previous_only、current_only、both、neither。该项与主计数有交集，不能相加。回调偏移相对标注终点，负值表示提前，不代表实际墙钟延迟。连续流不能从回调单独证明发音来源。
 
+双词正确单次召回使用 `single_hits`、`single_misses` 和 `single_pairs`。同一目标窗口只允许一个与标注词相同的回调。窗口内先错词后命中、命中后错词或同词重复均计为单次未达标。窗口外回调继续按 `outside` 单独统计。`hits`、`pairs` 与交付时钟字段沿用历史定义，用于回调延迟和既有报告对照。
+
 ## 双词开发集复测
 
 用[研究基准 R](R1-SILENT-FLOOR.md) 和原序 130 条开发片段生成两份独立本地包。下例把 0 换成 300 并指定新目录即可复现第二份。每条片段后均添加指定毫秒数的零，包括末条。回放用 D 下的 audio 和 manifest.jsonl。标注取正例片段范围，含片内静音，不是人工词尾。
