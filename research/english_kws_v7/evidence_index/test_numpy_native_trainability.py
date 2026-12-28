@@ -744,3 +744,7 @@ from test_causal_energy_endpoint import EnergyEndpointTests
 
 from test_causal_peak_scheduler import PeakSchedulerTests
 from test_causal_peak_c import PeakCTests
+
+from test_query_cohort import QueryCohortTests
+from test_query_proposal_features import ProposalFeatureTests
+from test_query_proposal_head import ProposalHeadTests

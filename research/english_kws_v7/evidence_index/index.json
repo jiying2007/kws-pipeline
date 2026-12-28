@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1224
+    1225
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14756,6 +14756,23 @@
         "C11零堆分配按query caller-owned状态、有限值、饱和整数预算；Python/C11真实全部路由逐位一致，Dev {'ticks': 11596, 'query_gate_bits': 278304, 'actual_scheduler_steps': 8482, 'calls': 269, 'elapsed_seconds': 0.17917186700287857, 'max_diff': 0, 'state_bytes': 872}；新 {'ticks': 10671, 'query_gate_bits': 256104, 'actual_scheduler_steps': 5976, 'calls': 119, 'elapsed_seconds': 0.2586319980000553, 'max_diff': 0, 'state_bytes': 872}；状态24 query 872B，非整个KWS内存。8项测试×普通/-O/-OO合计24通过，C11 -Wall -Wextra -Werror真实编译。新的冻结policy SHA a4de6548742cd1789144e6cac961b8a8b8fe8949e5ac03d7448e8bfcfc39cf16，新实际结果 SHA 601570a9fb016b74ad7f9279ca175d41a4125c95481c15be9401f9a5e37e13c2，oracle SHA 5d28c4a0bc9a99abebdfd1ea2a36882db55567b2df25dd0a84fc9b79ec640a31。保持公开算法/测试/结果精简索引与私有原始PCM和后验。未晋升，未真机。"
       ],
       "next_step": "停止盲目提高扫描频率或降低整体门限；固定480ms原门及rank8教师作为参考。下一步根据低分漏失的oracle可恢复集合，训练专门面向候选召回的低成本完整序列/部分序列声学提议器，显式区分完整词、缺尾、竞争负、无关语音；用普通训练词族的真实教师同窗证据监督，不把目标/近目标或已暴露板当训练标签。预先固定Dev、预算和新独立板。完整教师若亦不能恢复严格序列，必须额外攻克合成发音和教师完整声学支持，不误判为门调度问题。"
+    },
+    {
+      "id": "V1225",
+      "versions": [
+        1225
+      ],
+      "title": "查询条件背景校准、真实候选实训与声学支持瓶颈",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定原小Stage2图93436aa50d5875fe084fc62959dc7060cd8d719fbb4f0e478cddadf113755196、原头6c2be61e4978167fe8f5f38d26aa0eb4ca89b62fb7a1887919343765cb844081，大教师b1e0dd76507e8f851ad13f43f77d1f745f876b6e33c1527f2e2fed9de1f20704与rank8 c22fb0902d515d4110983d44253390632c4ee56e8f7e0ac433c267ab6d9e9a4d。脱离旧门选择偏差，仅V1172前两普通train块24词族×双根×4角色共192流，1119全480ms可见窗，1119真实教师、1119真实Stage2图/头，26856真实查询标注，55严格支持正、26253已知无关/竞争负、548弃权。96正流仅50严格支持（Little34/48、Piper16/48），质量问题显著；78/96真值意图+教师分数支持但不能声称真实发音。第三不重叠普通块48省略流269Stage2真实窗，作为独立固定参考，按完整意图路径排除碰撞，各查询48独立流最大值，不计重复tick；reference不用于教师训练标签。",
+        "真实13维无查询ID特征，完整/前后部分CTC、相对同组竞争、近期/全窗、每音素峰、长度及固定cohort比；训练实际3组等预算14参数logistic、241参数tanh MLP严格和241参数tanh MLP弱监督，384更新×96批每组，共1152优化更新110592呈现。弱监督仅47普通正确意图及时且原教师分数支持、但不严格的窗赋软目标0.65，非真值。权重/损失 {'logistic': {'weight_sha': 'd5682a408bda327efdf48295b7e6712a08b670da43a0a2d84e3044c085e66711', 'parameters': 14, 'updates': 384, 'presentations': 36864, 'first_loss': 0.9420966096222401, 'last_loss': 0.17487100418657064}, 'mlp': {'weight_sha': 'b0a2001a57b5ef483dc4cb9a74eadc78d87fa0610452f952c9b4618fa372811b', 'parameters': 241, 'updates': 384, 'presentations': 36864, 'first_loss': 0.5674743438139558, 'last_loss': 0.012496313385781832}, 'mlp-soft': {'weight_sha': 'b0af78384c666441455352f87d1dfd1fc13254b80a5cd598deba3ba59e21fb51', 'parameters': 241, 'updates': 384, 'presentations': 36864, 'first_loss': 0.5951889101415873, 'last_loss': 0.16135620325803757, 'weak': 47}}。训练独立参考的q95尺度下限1e-8：两块24/24及22/24查询触底，max23/24及19/24，Dev21/24及17/24，新23/24及21/24。证明无关语音cohort过于容易，不能可靠给所有查询建不同阈值；最大值/几何收缩及长度归一仍实测。固定训练负流/query最大值99%/99.5%两锚点，27个预登记策略含原门。每策略原480ms、固定全局0.5/s burst1，Dev真实283已缓存Stage2，47实际候选并集两图94真实前向。冻结每组代表。Dev baseline 八块 17/24正、7严格、19合法、0竞争负、0缺流、0晚、22调用、61.25图主机ms/s；baseline-q0 八块 10/24正、4严格、19合法、0竞争负、0缺流、0晚、32调用、65.46图主机ms/s；cohortmax-prepair-q1 八块 10/24正、4严格、19合法、0竞争负、0缺流、0晚、30调用、64.54图主机ms/s；mlp-prepair-q0 八块 14/24正、5严格、18合法、0竞争负、0缺流、0晚、27调用、62.61图主机ms/s；mlp-soft-prepair-q0 八块 9/24正、3严格、17合法、0竞争负、0缺流、0晚、29调用、63.84图主机ms/s。",
+        "新12普通词族核心R/M、V/B、S/Z各4，77恢复计划去重（非穷尽，字典意图非人工真值），Piper611与既有Pocket Azelma独立根96唯一PCM171.241s零削波，96连续流621.12s，1229实际Stage2图/head固定480ms扫描；冻结5策略仅67候选并集，两图134实际前向，不对未选窗做在线教师。结果 baseline 原 35/48正、27严格、38合法、1竞争负、0缺流、0晚、41调用、67.62图主机ms/s；八块 33/48正、22严格、38合法、1竞争负、0缺流、0晚、41调用、65.19图主机ms/s；baseline-q0 原 30/48正、19严格、42合法、1竞争负、0缺流、0晚、55调用、70.31图主机ms/s；八块 25/48正、16严格、42合法、1竞争负、0缺流、0晚、55调用、67.06图主机ms/s；cohortmax-prepair-q1 原 34/48正、23严格、45合法、1竞争负、0缺流、0晚、48调用、69.04图主机ms/s；八块 29/48正、20严格、45合法、1竞争负、0缺流、0晚、48调用、66.09图主机ms/s；mlp-prepair-q0 原 35/48正、24严格、43合法、2竞争负、0缺流、0晚、48调用、68.61图主机ms/s；八块 34/48正、21严格、43合法、1竞争负、0缺流、0晚、48调用、66.07图主机ms/s；mlp-soft-prepair-q0 原 32/48正、21严格、45合法、1竞争负、0缺流、0晚、49调用、69.23图主机ms/s；八块 27/48正、18严格、45合法、1竞争负、0缺流、0晚、49调用、66.14图主机ms/s。cohortmax及弱MLP合法45/48 vs原38/48，候选覆盖有真实改善，但严格完整序列22→20/18、正33→29/27，降低全局floor控制42合法正25严格16；严格MLP合法43正34严格21，无完整双向收益、不晋升。原门仍参考，仅保留新的提议机制研究。",
+        "已暴露诊断只用同窗实际条件后验、原教师floor .00167555固定无重校准。cohortmax新增8合法(两根5/3)、丢1；即使原复核floor，原/八块在新增8中各3正0严格。MLP严格新增7丢2，同样3正0严格。完整诊断 {'baseline': {'legal': 38, 'additional': 0, 'lost': 0, 'teacher': 0, 'rank8': 0}, 'baseline-q0': {'legal': 42, 'additional': 8, 'lost': 4, 'teacher': 0, 'rank8': 0}, 'cohortmax-prepair-q1': {'legal': 45, 'additional': 8, 'lost': 1, 'teacher': 0, 'rank8': 0}, 'mlp-prepair-q0': {'legal': 43, 'additional': 7, 'lost': 2, 'teacher': 0, 'rank8': 0}, 'mlp-soft-prepair-q0': {'legal': 45, 'additional': 8, 'lost': 1, 'teacher': 0, 'rank8': 0}}。对8新增合法流锚定第一次实际选择cut，离线标签选择在160/320/480ms后仍合法的窗口执行48额外真实两图前向，原窗3正0严格；后移teacher {'n': 8, 'original_positive': 3, 'original_strict': 0, 'later_any_positive': 6, 'later_any_strict': 1, 'new_strict': 1}、rank8 {'n': 8, 'original_positive': 3, 'original_strict': 0, 'later_any_positive': 5, 'later_any_strict': 2, 'new_strict': 2}。只有1/8、2/8严格可恢复，不能将候选几何合法误作完整词支持，也不能将未来oracle当在线。必须同窗完整词声学证据/真实音素终点，而不是继续放宽分数。",
+        "48实际新后验×2交错单线程特征benchmark，raw/cohortmax/MLP含13维特征+head host中位/p99 ms {'raw': {'n': 96, 'median_ms': 2.4021965018619085, 'p99_ms': 5.64047485204355}, 'cohortmax': {'n': 96, 'median_ms': 2.3723520007479237, 'p99_ms': 4.17161299974395}, 'mlp': {'n': 96, 'median_ms': 12.931012999615632, 'p99_ms': 20.34718249997234}}，图服务与额外特征成本分开，非SSC305。NumPy无Torch推理三个冻结权重跨训练/Dev/新共189432标量，最大相对差1.1560662735222456e-06。软MLP新板一近似相等竞争位差（相对间隔7.65e-8），数学数值小不等于门逐位一致，增加1e-4相对近等弃权契约后全部真实候选位相同；该guard仅移植验证未改变冻结评估。12新增测试×正常/-O/-OO=36通过。冻结policy SHA a64fa39d53957b097eda8a56c4d1077e0ce620b856b473486c6992cafb9ba1d2、新评估 SHA fdcc112e6730339f75aece091fe9da7a2ce14a5bc77b28ce020bd1ce8431f559、延后oracle SHA 9f75739a94544f14007aac300757f10f6f2bf0bb7f7a542e90b78f770f94a24a。公开通用算法、测试和精简失败记录；原始PCM、真实权重、后验私有。产品/SSC305未验收。"
+      ],
+      "next_step": "保留原480ms+rank8科研基线；cohort/弱监督候选可恢复合法几何但新增8流均无同窗严格支持，延后最多2/8，停止盲目阈值和局部head堆叠。优先从真实训练正流中查明Little/Piper 34/48 vs16/48严格差距，独立原始音素观察器复核同窗的实际发音/尾部完整与教师CTC能力；只在有可核验完整独立声学支持的普通多根训练样本上增加端点/缺失/竞争监督，参考cohort加入独立普通硬近音而非纯无关语音。固定新独立词族与预算，目标永久隔离；不能把全词身份失败归咎于门或阈值。"
     }
   ]
 }

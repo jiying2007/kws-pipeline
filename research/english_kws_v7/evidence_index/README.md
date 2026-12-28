@@ -1325,3 +1325,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 
 [causal_peak_scheduler.py](causal_peak_scheduler.py)、[causal_peak_scheduler.c](causal_peak_scheduler.c)、[causal_peak_scheduler.h](causal_peak_scheduler.h) 支持同窗近因果rise/峰确认/有界重试和全局整数信用；Python/C11真实轨迹对照与自动测试。密集候选未在独立板兑现综合收益，分开保留在线调用与已暴露oracle失败归因。参考 [Two-stage streaming KWS](https://pubmed.ncbi.nlm.nih.gov/35303660/)、[Streaming KWS](https://research.google/pubs/streaming-keyword-spotting-on-mobile-devices/)、[Speculation, detection and verification](https://cdn.amazon.science/1c/5a/b66b809645cbb2df174020fba966/unified-speculation-detection-and-verification-keyword-spotting.pdf)，仅科研。
 V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流中，教师支持7个（严格5）；按同根不同负流最大分数去重，6/7的真实支持窗分数高于全部47个同查询负流（另1个为0），但跨查询负流有4–16个超过其分数，且真实被调用竞争负流1–3个均超过其分数。三未受教师支持事件不计作可训练提议遗漏。此为原始证据回读的非因果排序上界，不用已暴露板校准或降低floor；应在独立普通Dev试验查询条件归一化与全局预算竞争修复，并保持真正完整词/缺失/竞争拒绝。原始审计结果SHA256 `0597df6a70b580bd14275ac58ebead55ebeb36218a33da649a945f8ab6c0a64c`，可复现证据私有归档。
+
+### V1225：查询背景校准与完整声学提议器
+
+[query_cohort.py](query_cohort.py) 固定独立参考流最大值、校准与近等竞争弃权；[query_proposal_features.py](query_proposal_features.py) 完整/部分CTC通用13维证据；[query_proposal_head.py](query_proposal_head.py) 无Torch固定权重推理及实际数值对照。真实训练与新连续板显示候选几何恢复不等于完整词支持，淘汰单纯阈值/浅头默认路线。参考 [Term-dependent confidence normalization](https://www.research.ed.ac.uk/en/publications/term-dependent-confidence-normalization-for-out-of-vocabulary-spo/)、[Adaptive instance normalization](https://arxiv.org/abs/2309.08561)、[Keyword-specific calibration](https://www.isca-archive.org/interspeech_2012/zhang12e_interspeech.pdf)。仅科研。
