@@ -681,6 +681,8 @@ from test_visible_window_contract import VisibleWindowContractTests
 from test_projected_occurrence_table import ProjectedOccurrenceTableTests
 from test_open_panel_competition import OpenPanelCompetitionTests
 
+from test_batched_ctc_literal import BatchedCTCLiteralTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
