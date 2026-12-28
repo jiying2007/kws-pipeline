@@ -700,6 +700,9 @@ from test_event_policy import EventPolicyTests
 
 from test_observer_qualification import ObserverQualificationTests
 
+from test_ctc_conditioned_occupancy import ConditionedOccupancyTests
+from test_causal_multiscale_emission import CausalMultiscaleTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

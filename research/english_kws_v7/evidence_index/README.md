@@ -1282,3 +1282,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1211–V1212：紧凑预训练对照、独立观察器量纲与联合准入审计
 
 同一冻结普通开发与已暴露双根连续PCM，比较[ZIPA-small](https://huggingface.co/anyspeech/zipa-small-crctc-500k)与[ZIPA-large](https://huggingface.co/anyspeech/zipa-large-crctc-500k)，重复/相邻事件按相同规则验证，私有隔离目标仅诊断。依据[ZIPA论文](https://arxiv.org/abs/2505.23170)、[Whistle原始模型](https://huggingface.co/THU-SPMI/whistle-small)、[Whistle量化派生](https://huggingface.co/khoben/whistle-small-int8)、[HuBERT音素导出](https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx)。[observer_qualification.py](observer_qualification.py) 与测试为复用后验、空白编号、普通开发门槛和严格路径检查；详细可重复命令、模型及数据逐件哈希留存于所有者私有归档。模型均未晋升，产品验收仍暂缓。
+
+### V1213–V1215：条件CTC序列训练、真实多尺度流状态、边界标签消融
+
+[ctc_conditioned_occupancy.py](ctc_conditioned_occupancy.py) 提供完整或开放前缀条件占用率、概率门控与穷举/梯度验证；[causal_multiscale_emission.py](causal_multiscale_emission.py) 提供低算力因果多尺度卷积GRU及同起点逐块状态实现。可选PyTorch，冻结普通开发与历史/新跨根词族实际训练和评估；权重与原始音频保留在所有者私有归档。研究依据：[序列蒸馏](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[CTC尖峰时序蒸馏](https://www.isca-archive.org/interspeech_2019/kurata19_interspeech.html)、[Delayed-KD](https://arxiv.org/abs/2505.22069)。继续目标隔离、未晋升、产品验收暂缓。
