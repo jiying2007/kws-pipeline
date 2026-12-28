@@ -1316,3 +1316,7 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1222：原生深度探针与保留分类器的残差剪枝
 
 [depth_projection.py](depth_projection.py)、[depth_linear_probe.py](depth_linear_probe.py) 为训练限定白化、等容量实训及全维度线性上界对照。[onnx_residual_prune.py](onnx_residual_prune.py) 显式验证残差结构并保留子图捕获依赖，原输出分类器不变。真实权重、裁剪图及同窗证据私有归档。参考 [Zipformer ICLR](https://proceedings.iclr.cc/paper_files/paper/2024/file/c1bb0e3b062f0a443f2cc8a4ec4bb30d-Paper-Conference.pdf)；不以层深或剪枝成功替代声学/端侧验收。
+
+### V1223：逐残差块真实敏感度和保真组合剪枝
+
+[onnx_residual_mask.py](onnx_residual_mask.py) 提供动态残差屏蔽诊断，动态图不减少计算；结合V1222静态剪枝验证输出等价。8块保真Pareto优于盲删，12块严格序列退化。[causal_energy_endpoint.py](causal_energy_endpoint.py) 的预算内候选补充在Dev淘汰，保留可复现负证据。参考 [Accurate and Structured Pruning for Efficient ASR](https://www.microsoft.com/en-us/research/publication/accurate-and-structured-pruning-for-efficient-automatic-speech-recognition/) 和 [Metric-driven pruning](https://www.isca-archive.org/interspeech_2023/bekal23_interspeech.html)。合成科研，未晋升。

@@ -738,3 +738,6 @@ from test_candidate_ceiling import CandidateCeilingTests
 from test_depth_projection import DepthProjectionTests
 from test_depth_linear_probe import DepthLinearProbeTests
 from test_onnx_residual_prune import ResidualPruneTests
+
+from test_onnx_residual_mask import ResidualMaskTests
+from test_causal_energy_endpoint import EnergyEndpointTests
