@@ -760,3 +760,5 @@ from test_evidence_weight import EvidenceWeightTests
 
 from test_ctc_path_contrast import CTCPathContrastTests
 from test_causal_teacher_tick import CausalTeacherTickTests
+
+from test_free_label_slots import FreeLabelSlotTests

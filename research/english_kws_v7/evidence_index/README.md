@@ -1345,3 +1345,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1229：真实同音频算子及音素位置归因
 
 [ctc_path_contrast.py](ctc_path_contrast.py) 精确CTC状态后验、显式前导marker并集与对称单差位诊断；[causal_teacher_tick.py](causal_teacher_tick.py) 有界可用样本和合并额外标签的质量守恒。实际同可见PCM、四次普通代理实训，因未改善新词根拒绝而淘汰。参考 [MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)、[Less Peaky CTC alignment](https://arxiv.org/abs/2406.02560)。仅科研。
+
+### V1230：自由全标签时间槽与独立音素身份
+
+[free_label_slots.py](free_label_slots.py) 明确同PCM时钟、无强制路径的完整自由greedy teacher门、分离槽与全标签竞争；两路四个真实候选未改善冻结新板，淘汰。参考 [Less Peaky CTC](https://arxiv.org/abs/2406.02560)、[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[CTC-aligned audio-text KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)。仅科研。

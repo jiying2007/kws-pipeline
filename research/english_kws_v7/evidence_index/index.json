@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1229
+    1230
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14848,6 +14848,24 @@
         "真实forward至少7948（840+4032+1108+1296+288+384，此外192训练后开发前向，训练更新不混计）；8 focused tests×3模式24通过；V1198 CI原armv7 apt安装timeout124，2依赖失败，failed-only重试后15/15通过，V1199下一exact head进入CI。所有数据、权重、原始试验和淘汰在owner-private ZIP；public通用算法与聚合。"
       ],
       "next_step": "强教师在新板相对有效但资源不合，轻模型单差位可区分却不形成完整词身份；停止反复阈值与单局部差位微调或稀疏endpoint KD。下一阶段以强教师真实完整路径为上界，分解学生非差异位置遗漏/插入与prefix/body联合时序，设计上下文和完整序列训练而非局部二分类；尤其BV/SZ独立根仍未完整支持。采用新的独立词根(注意形态簇隔离)和自然负例，冻结绝对拒绝；可以验证更广 phoneme acoustic pretrain 或资源约束的教师结构迁移，不能用真实目标/真机假验收。"
+    },
+    {
+      "id": "V1230",
+      "versions": [
+        1230
+      ],
+      "title": "自由全标签音素时序归因与槽内身份/发射等预算训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V1229已暴露同可见PCM原post SHA回读，不计新前向。native end+80ms，HuBERT自由greedy完整路径且逐phone峰>=.5才建立不重叠的名义物理时间槽，按400+320t/560+320t及cut验证；教师在cut内非因果，非音素边界真值。41类全标签(39 phone, blank, OTHER)在各槽独立竞争，平分保守rank。基础在新鲜暴露MR/BV/SZ各7/12可定位，phone分别41/44/42，非blank top1 30/24/22，blank胜40/43/42；整串非blank只1/21。前缀省略用自身词体，不能强制完整查询。6d3c759519cb08549629ce339b7c381763a2fa809341175736cb390eb7917af4",
+        "同V1228 base a25e1b8018f14ce2453c5f2e64ad128a716987cf594e4cc169fd2a5d477873ac，严格普通dev 32/96样本、185音素槽，四个等预算独立lane候选CTC+0.5 max槽内conditional非blank身份或absolute token含blank，96x16各，共384真实优化器更新6144呈现435982 ticks 6266槽呈现；原192合成重放、冻结同schedule。同权重106219参数，推理无额外模块/槽oracle。A-conditional SHA ced0b39bde90213259c9aea207594bf6bfa40356ae0197cda5499f8ff860bbae dev 14/16 false 0；A-absolute SHA 9d67469d9f583fb8d65aa80320ab6362c3af33b00a7c46835d9b2fb1165f4075 dev 13/16 false 0；B-conditional SHA 49b83d0f683a144b7c84af640399ace2bcc30292d3113dfd6034dfdf07f02c48 dev 13/32 false 0；B-absolute SHA 51e57adf1a856df555d74ae062c5bd5853663c9c09997d0371e94548f6b7bb46 dev 14/32 false 0。565cff23fbc666656a06715a8578aa530c7e8d9766153dc4792c203770a87382",
+        "六新字典主发音词族(含一个专名，非真人)，91余项历史计划回查并排除已见词/音素路径、简单词干；三个合成根72实际PCM 116.199875s 零clipping；四observer288实际graph forwards、九不同student648实际forward。Pocket held from continuation, not claim unseen in all historical research. 独立质量合格角色Little3/12 Piper4/12 Pocket6/12，同两根完整词族0/6。17a08a3fa1845bbebaf006c763cd2a92e32ea674614534e8d7c750aa3bd9990c",
+        "全新72冻结旧dev max：A|A-base exact 2/12 false 0, occurrence 2/12 false 0；A|A-intent exact 1/12 false 0, occurrence 1/12 false 0；A|A-qualified exact 1/12 false 0, occurrence 1/12 false 0；A|A-conditional exact 1/12 false 0, occurrence 1/12 false 0；A|A-absolute exact 2/12 false 0, occurrence 2/12 false 0；B|A-base exact 10/24 false 0, occurrence 10/24 false 1；B|B-intent exact 4/24 false 0, occurrence 2/24 false 0；B|B-qualified exact 4/24 false 0, occurrence 1/24 false 0；B|B-conditional exact 2/24 false 0, occurrence 1/24 false 0；B|B-absolute exact 1/24 false 0, occurrence 1/24 false 0。A最高2/12，B基础10/24但conditional2/24、absolute1/24；未晋升。强教师历史门A9/12、B14/24，二者均0 false；rank8相同、仍资源不可用。未验证连续自然FAR、目标、真机或产品。2304696075f64274c5234071d64daa04f7636d8500a6a03b08291f4bec84dfb5",
+        "新板同原PCM缓存的自由标签诊断：可定位A4/12=20phone，B12/24=72phone；A基础conditional top1 11/20、absolute12/20；B基线47/72、conditional59/72，整串conditional1/12→4/12，但blank胜60/72→65/72、独立全标签整串0/12，真实端到端检测反降10→2。72个实际缺前缀全查询尝试oracle全部拒绝。第一遍缺contrast元数据，纠正缓存重算无重复神经前向。局部条件识别改善不代表完整identity。40f21c235b4b633bbffbc2995f31261c819fd12a64112f7d293b9863708e618c",
+        "6 focused test normal/-O/-OO 18通过；本轮真实前向至少936(288+648)，另192训练后开发推理(两A臂各32、两B臂各64)，训练更新不混计。V1199旧CI 15/15成功；最新PR head已被另一执行者更新，CAS拒绝旧更新，未强推且不冒充本轮提交。"
+      ],
+      "next_step": "补充关键帧语义和完整词时序已显示局部改善却无法转移。停止局部条件头、再搜阈值以及当前微小代理续训。下一代优先把真正独立的多词根普通语音全标签语音表示预训练和完整事件建模结合，利用更广已登记合成素材验证较强teacher/student架构转移，独立声源和词族冻结。保持门禁、目标隔离、轻量资源边界，未有真正质量提升不能晋升。"
     }
   ]
 }
