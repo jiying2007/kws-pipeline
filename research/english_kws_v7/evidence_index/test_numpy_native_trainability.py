@@ -659,6 +659,9 @@ from test_mass_verifier import MassVerifierTests
 
 from test_event_scan_contract import EventScanContractTests
 
+from test_ctc_prefix_moments import PrefixMomentTests
+from test_ctc_projected_partition import ProjectedPartitionTests
+
 if __name__=='__main__':unittest.main()
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest

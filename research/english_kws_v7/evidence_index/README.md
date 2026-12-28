@@ -1236,3 +1236,6 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 
 ### V1176 固定采样时钟扫描与重叠证据
 `event_scan_contract.py` 区分严格不相交、关联时限内及截止后仍重叠的正确查询证据；仅严格无重叠与独立负查询参与扫描阈值校准。不是检测器或重触发策略。`test_event_scan_contract.py` 正常/-O/-OO。真实扫描使用160ms步长、1920ms历史窗、每次真实独立重编码，渲染时标只用于评分。私有证据含冻结开发及留出拼接PCM、逐窗后验、完整分数、原错误校准和修正结果；无目标训练、自然FAR或SSC305验收。
+
+### V1177–V1180 同可见前缀的CTC折叠计数与符号投影
+`ctc_prefix_moments.py` 以精确路径概率和折叠计数学习不同输出时钟下的同前缀分布；`ctc_projected_partition.py` 在原始路径折叠之后进行声明的标签投影，保留前一原始标签，忽略符号仍能打断重复；提供精确完整路径、剩余质量、出现概率和投影计数。穷举小路径验证，两个focused tests正常/-O/-OO。实际四臂384×12、同Base与日程、AdamW .0003/.0001，真实1694个普通训练可见前缀（ZIPA-large固定权重，无整段未来后验裁切）。冻结开发后测试既有普通留出、连续流及新12词族双源。私有归档保留真实原始后验、样本时标、训练权重、负结果、实际前向和聚合回执。原始符号语义修复改善教师研究结果，四臂均未晋升。参考 [Delayed-KD](https://arxiv.org/abs/2505.22069)、[Alignment-consistent CTC distillation](https://www.microsoft.com/en-us/research/publication/improving-knowledge-distillation-of-ctc-trained-acoustic-models-with-alignment-consistent-ensemble-and-target-delay/)。独立研究而非论文复现。
