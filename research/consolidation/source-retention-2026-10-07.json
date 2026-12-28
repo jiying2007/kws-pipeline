@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 94129,
-      "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
-      "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
+      "bytes": 94296,
+      "sha256": "3929be510c0c506265c9f933ce1ac0c24a34b8adf35ba3dd2371447a129fae22",
+      "git_blob_sha1": "f3bb004cceeb2e95ce2ec69cbcf1ce7ea9d2ea38"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -55747,6 +55747,35 @@
         }
       ],
       "execution_authority": "Existing host test environment only. No device, training or product approval."
+    },
+    {
+      "id": "english-kws-unified-evidence-index-integration-20261228",
+      "date": "2026-12-28",
+      "base_commit": "6b4759d25822af7cd09224b3e86c465b71a3a178",
+      "previous_manifest_sha256": "670372a841da98f861e0a02584b0e13150d42874b47eda29a59453a846ffe672",
+      "workflow_source_changed": true,
+      "scope": "Integrate the English evidence-index checks with the current main workflow.",
+      "rationale": "Retain both the current main checks and the offline English evidence-index checks while preserving the historical workflow receipt.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 93651,
+            "sha256": "8f09bf3ec1f400e101f8b228040e71af3fdd90dca224c7ee97f3d7fe0a12b734",
+            "git_blob_sha1": "6ae4be0ace3139821ddb4af5090d4f0972b7e74e"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94296,
+            "sha256": "3929be510c0c506265c9f933ce1ac0c24a34b8adf35ba3dd2371447a129fae22",
+            "git_blob_sha1": "f3bb004cceeb2e95ce2ec69cbcf1ce7ea9d2ea38"
+          }
+        }
+      ],
+      "execution_authority": "Existing host test environment only."
     }
   ],
   "current_added_active_workflows": [

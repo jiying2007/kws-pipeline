@@ -1,0 +1,2 @@
+﻿session_id,participant_id,date,operator,room_id,device_id,distance_m,azimuth,scenario,word,repeat_index,start_s,end_s,level_dbfs,clipping,notes
+S001,P001,2026-12-18,op1,R1,PCR02-A,1.0,front,quiet,你好小窝,1,,,,,
