@@ -1425,3 +1425,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1249：Qwen历史绑定及真实高频对照
 
 [结果](QWEN_BRIDGE_FINE_CLOCK.zh-CN.md)：4/4精确派生；高频未胜重复，20ms全blank，淘汰。
+
+### V1250：逐窗口Mel及局部表征
+
+[实际修复与实训](CAUSAL_MEL_AND_LOCAL_REPRESENTATION.zh-CN.md)：确认原批次泄漏、撤回普遍因果声称；局部与blank先验均未晋升。
