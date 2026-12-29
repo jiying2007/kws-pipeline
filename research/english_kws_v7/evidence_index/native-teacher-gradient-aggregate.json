@@ -1,0 +1,296 @@
+{
+  "scope": "Actual pretrained Small frozen evaluation/gradient only, no training, no target audio or SSC305. Original source commit and model release pinned. Small is a compatibility fixture not teacher promotion.",
+  "base_public": "3884cc7048297b7858a1ad721338eb51706a01fa",
+  "base_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "source": {
+    "repo": "lingjzhu/zipa",
+    "commit": "21e9e8aa4cc6c130cb05d836a1979886f9245302",
+    "files": [
+      {
+        "path": "zipformer_crctc/scaling.py",
+        "git_blob": "164cc7bfd0c9763adbdaf385bbad5e4a4f8a12b5",
+        "sha256": "eba9d271830fba8f4165731dad13cbeb0a4710e663a50219a2270271b4f40fa2"
+      },
+      {
+        "path": "zipformer_crctc/scaling_converter.py",
+        "git_blob": "1f95648a07b1e597bff1800ded9c6554c304ccb7",
+        "sha256": "59eb1f8dfb08fd836c297decf77550340a1ee82a8e6b7dd0d271b3f00ecabbcb"
+      },
+      {
+        "path": "zipformer_crctc/zipformer.py",
+        "git_blob": "2d4259319a4bd367af518009ae8ccf53508f6674",
+        "sha256": "6bdc88799668f54c068c96b97e38b40bb2ca8af2994ea1cf7f7e2b087c8e6c63"
+      },
+      {
+        "path": "zipformer_crctc/model.py",
+        "git_blob": "908673652f71cd7d3661231f3a1b9258fd92a149",
+        "sha256": "8d1b2a96abce1b030597b8c5d425921bf87f212893f9de6072f284e0ecedca46"
+      },
+      {
+        "path": "zipformer_crctc/train.py",
+        "git_blob": "79dc9d1afae999d319fc77286984d553d19b66d0",
+        "sha256": "04b05d6731bd0b839ddc9c79c6d06fe67de54a298c047b6d373871489aa9060e"
+      },
+      {
+        "path": "zipa_ctc_inference.py",
+        "git_blob": "baf30ee477ce6cfc772e73d87031adf00c22cd1f",
+        "sha256": "60a2c566ac2733d4c394d5050cbe917dc87035447463c882307914f396118a5e"
+      },
+      {
+        "path": "LICENSE",
+        "git_blob": "2e7758744c7834e4ff8971b42ef2e13bd960712f",
+        "sha256": "8a17e1829b1e8c410ecb6bb3941b87a4e2e0f0ce50bd2ebf19fbb1a71c35746a"
+      },
+      {
+        "path": "zipformer_crctc/subsampling.py",
+        "git_blob": "b2f769d3f6833d197562c9ccd04e3414f033aa35",
+        "sha256": "e04de281f136560e2d44b5f7df174d0364b5feb2c22608173b60de02630c2a66"
+      },
+      {
+        "path": "zipformer_crctc/encoder_interface.py",
+        "git_blob": "318a982fa3e2a55667e29370a58be70969416923",
+        "sha256": "350239f2b91d47680d4ebdf5ff8791318db9a00ad0c701be61c8cbb2bc0458a0"
+      }
+    ]
+  },
+  "model": {
+    "repo": "anyspeech/zipa-small-crctc-500k",
+    "revision": "dfe87c97662606fa6db90ad06f627d4363314744",
+    "license": "cc-by-4.0",
+    "assets": [
+      {
+        "rfilename": "model.onnx",
+        "blobId": "50b91b328fa513c929fe77d5346be3b2d8efb544",
+        "size": 260267872,
+        "lfs": {
+          "sha256": "ec62e6f583cc3658c6a28a8841c65a6343e8c4b8b350ce1fd5bd8c717c280d96",
+          "size": 260267872,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "tokens.txt",
+        "blobId": "9a2a315cdea10b01c59893ad42d211237813ea2e",
+        "size": 769
+      },
+      {
+        "rfilename": "zipa_small_crctc_500000_avg10.pth",
+        "blobId": "9957418b5fe4862dacc002de1362f83e504c21b4",
+        "size": 256671859,
+        "lfs": {
+          "sha256": "0dd243751a0601d70498f136c754b027cbf0d408ef423cdafcbb90de4a12ddc9",
+          "size": 256671859,
+          "pointerSize": 134
+        }
+      }
+    ]
+  },
+  "parity": {
+    "scope": "Actual frozen 64M Small official PTH, same pinned FP32 ONNX, exact token bytes, strict weights, native fbank actual singleton valid rows; no quantized comparison, no target training.",
+    "params": 64059253,
+    "pairs": 24,
+    "native_forward": 24,
+    "onnx_forward": 24,
+    "max_abs": 0.0001354217529296875,
+    "mean_abs": 2.6048697871298523e-06,
+    "argmax_disagreement": 0,
+    "all_rows": 1934,
+    "path_max_abs": 4.76837158203125e-06,
+    "path_winner_disagreement": 0
+  },
+  "gradient": {
+    "forwards": 104,
+    "paths": 416,
+    "C_exact_max_delta": 1.0195569162263496e-06,
+    "summary": {
+      "actual_path": {
+        "n": 24,
+        "max_abs": 0.031056702136993408,
+        "median_abs": 7.353723049163818e-05,
+        "pearson": 0.9998923069171031,
+        "above_noise": 24,
+        "sign_agree_above_noise": 24,
+        "finite_difference_stability_median": 0.00019421180089312928
+      },
+      "actual_vs_fixed_alternative": {
+        "n": 24,
+        "max_abs": 0.008568823337554932,
+        "median_abs": 5.373544991016388e-05,
+        "pearson": 0.999954230552888,
+        "above_noise": 19,
+        "sign_agree_above_noise": 19,
+        "finite_difference_stability_median": 0.00018477439880371094
+      }
+    }
+  },
+  "ceiling": {
+    "results": {
+      "cal": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 4,
+            "false": 0
+          }
+        }
+      },
+      "Bclean": {
+        "base|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 12,
+            "qual_hit": 6,
+            "finite_qual": 13,
+            "false": 1
+          }
+        },
+        "base|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 12,
+            "qual_hit": 6,
+            "finite_qual": 13,
+            "false": 1
+          }
+        }
+      },
+      "freshclean": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 10,
+            "qual_hit": 9,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 5,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 10,
+            "qual_hit": 9,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 5,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 0
+          }
+        }
+      },
+      "B10": {
+        "base|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 8,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 8,
+            "false": 0
+          }
+        }
+      },
+      "B20": {
+        "base|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 6,
+            "qual_hit": 5,
+            "finite_qual": 12,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 6,
+            "qual_hit": 5,
+            "finite_qual": 12,
+            "false": 0
+          }
+        }
+      }
+    },
+    "forwards": {
+      "graph": 608
+    },
+    "paths": 54656
+  },
+  "focused_tests": 12,
+  "successful_real_forwards": 760,
+  "first_gradient_attempt": "104 actual forward loop ran but result JSON serialization failed; not counted in successful validated total.",
+  "decision": "PASS native differentiable Small reference parity and actual gradients; NO_PROMOTION Small acoustic ceiling insufficient. Next exact Large FP32 parity with sequential public asset admission due local tmp/RAM constraints."
+}

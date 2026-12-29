@@ -1,0 +1,51 @@
+{
+  "repo": "lingjzhu/zipa",
+  "commit": "21e9e8aa4cc6c130cb05d836a1979886f9245302",
+  "files": [
+    {
+      "path": "zipformer_crctc/scaling.py",
+      "git_blob": "164cc7bfd0c9763adbdaf385bbad5e4a4f8a12b5",
+      "sha256": "eba9d271830fba8f4165731dad13cbeb0a4710e663a50219a2270271b4f40fa2"
+    },
+    {
+      "path": "zipformer_crctc/scaling_converter.py",
+      "git_blob": "1f95648a07b1e597bff1800ded9c6554c304ccb7",
+      "sha256": "59eb1f8dfb08fd836c297decf77550340a1ee82a8e6b7dd0d271b3f00ecabbcb"
+    },
+    {
+      "path": "zipformer_crctc/zipformer.py",
+      "git_blob": "2d4259319a4bd367af518009ae8ccf53508f6674",
+      "sha256": "6bdc88799668f54c068c96b97e38b40bb2ca8af2994ea1cf7f7e2b087c8e6c63"
+    },
+    {
+      "path": "zipformer_crctc/model.py",
+      "git_blob": "908673652f71cd7d3661231f3a1b9258fd92a149",
+      "sha256": "8d1b2a96abce1b030597b8c5d425921bf87f212893f9de6072f284e0ecedca46"
+    },
+    {
+      "path": "zipformer_crctc/train.py",
+      "git_blob": "79dc9d1afae999d319fc77286984d553d19b66d0",
+      "sha256": "04b05d6731bd0b839ddc9c79c6d06fe67de54a298c047b6d373871489aa9060e"
+    },
+    {
+      "path": "zipa_ctc_inference.py",
+      "git_blob": "baf30ee477ce6cfc772e73d87031adf00c22cd1f",
+      "sha256": "60a2c566ac2733d4c394d5050cbe917dc87035447463c882307914f396118a5e"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "2e7758744c7834e4ff8971b42ef2e13bd960712f",
+      "sha256": "8a17e1829b1e8c410ecb6bb3941b87a4e2e0f0ce50bd2ebf19fbb1a71c35746a"
+    },
+    {
+      "path": "zipformer_crctc/subsampling.py",
+      "git_blob": "b2f769d3f6833d197562c9ccd04e3414f033aa35",
+      "sha256": "e04de281f136560e2d44b5f7df174d0364b5feb2c22608173b60de02630c2a66"
+    },
+    {
+      "path": "zipformer_crctc/encoder_interface.py",
+      "git_blob": "318a982fa3e2a55667e29370a58be70969416923",
+      "sha256": "350239f2b91d47680d4ebdf5ff8791318db9a00ad0c701be61c8cbb2bc0458a0"
+    }
+  ]
+}

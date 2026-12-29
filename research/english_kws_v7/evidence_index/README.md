@@ -1505,3 +1505,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1269：强教师输入端因果特征增强
 
 [完整对照和代理能力审计](TEACHER_INPUT_ADAPTATION.zh-CN.md)：真实训练、原始教师冻结、历史预热诊断。
+
+### V1270：官方 ZIPA 可微教师准入
+
+[原生 PTH/FP32 ONNX 与真实梯度验证](NATIVE_TEACHER_GRADIENT.zh-CN.md)：工程路径通过，Small 声学上界不足。

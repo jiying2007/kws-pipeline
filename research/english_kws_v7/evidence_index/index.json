@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1269
+    1270
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15484,6 +15484,22 @@
         "Warm真实320ms历史分帧拼接，current PCM/fbank逐值相同320；B warm reconstruction 0=0/14, false 1 160=0/14, false 0; task 0=0/14, false 0 160=0/14, false 0；诊断非真正流式API。TRAIN内独立组的代理与真图方向导数 {'all': {'count': 144, 'sign_agreement': 92, 'pearson': 0.1541187118097323, 'teacher_positive': 95, 'surrogate_positive': 109}, 'reconstruction': {'count': 36, 'sign_agreement': 20, 'pearson': -0.0482134042540116, 'teacher_positive': 20, 'surrogate_positive': 28}, 'task': {'count': 36, 'sign_agreement': 25, 'pearson': -0.014240655085609615, 'teacher_positive': 26, 'surrogate_positive': 33}, 'clean_oracle': {'count': 36, 'sign_agreement': 24, 'pearson': 0.4027091753253273, 'teacher_positive': 28, 'surrogate_positive': 30}, 'random_band': {'count': 36, 'sign_agreement': 23, 'pearson': 0.18110736458017793, 'teacher_positive': 21, 'surrogate_positive': 18}}；官方ZIPA PTH元数据与原图同revision，1.20GB，尚未下载/加载；下一步先验证PyTorch与ONNX输出约定及直接完整CTC梯度。聚合SHA 9b72facad75d74461d3649dfce83fc1da4185e73e6677da6b0100c94db3a83b5"
       ],
       "next_step": "优先实际可微 ZIPA 教师（官方 PyTorch 小模型先建立可运行和 float/INT8输出基线，再挑战大模型），直接优化完整词 CTC 与近音竞争、clean锚；代理非空白不足，不继续伪梯度网格。不得从暴露板拟合，保留两词和V3门禁。"
+    },
+    {
+      "id": "V1270",
+      "versions": [
+        1270
+      ],
+      "title": "官方 ZIPA Small 真可微原生教师路径准入与声学上界",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "官方ZIPA源码21e9e8aa九文件git blob逐值验证，Small模型dfe87c9固定PTH256671859B、FP32 ONNX260267872B、token一致，CC BY4.0。冻结eval-only采用源代码trace分支的SwooshL/R和融合activation-linear，去掉k2依赖，不stub；official转换去训练专用模块，state key不变。strict64,059,253参数。12 focused tests；random smoke仅运行能力非声学验证。",
+        "实际24对PTH/FP32 ONNX同PCM同singleton fbank，有效1934行argmax全同、max logp 0.0001354217529296875，完整词/foil最大差4.76837158203125e-06，赢家差0。",
+        "真实Small CTC与C exact scorer差1.0195569162263496e-06，8 ordinary held×3方向×2步长，归一化真实路径及固定foil margin，104真实前向，416 torch paths；{'actual_path': {'n': 24, 'max_abs': 0.031056702136993408, 'median_abs': 7.353723049163818e-05, 'pearson': 0.9998923069171031, 'above_noise': 24, 'sign_agree_above_noise': 24, 'finite_difference_stability_median': 0.00019421180089312928}, 'actual_vs_fixed_alternative': {'n': 24, 'max_abs': 0.008568823337554932, 'median_abs': 5.373544991016388e-05, 'pearson': 0.999954230552888, 'above_noise': 19, 'sign_agree_above_noise': 19, 'finite_difference_stability_median': 0.00018477439880371094}}。一遍JSON序列化错误产生104次未入有效量的实际前向，已修复再跑。",
+        "既往暴露板608真实Small FP32前向，冻结旧CAL/候选不放松；Bclean Small6/14 false1 vs Large11/14 false1，B10 nominal1/14 false1、160ms0/14 false0，B20 5/14 false0。Small不足作为更强声学教师，只是可微工程夹具；不晋升、不训练目标。聚合SHA f818bd75be9893dfac2b6ac3b7d71af2ed2bd23ba404b7c16e66097f240f33dc"
+      ],
+      "next_step": "用Large同revision FP32 ONNX先固定真实singleton输出及完整词/foil，再加载严格核验1.20GB PTH；资源受限可顺序保存固定参考而不重复保留公开权重，验证真实输入梯度并确认clean上界，再做原生任务CTC适配。Small仅工程夹具，V3双词与目标隔离不变。"
     }
   ]
 }
