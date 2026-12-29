@@ -1353,3 +1353,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1231：宽词族声学表征、覆盖补齐与独立两路训练
 
 [representation_contract.py](representation_contract.py) 定义固定全可见窗Stage1栅格和音素权重质量守恒；17新训练权重、全39音素覆盖、源词族因子分解，未达冻结验收。参考 [ZIPA](https://arxiv.org/abs/2505.23170)、[S3RL](https://www.isca-archive.org/interspeech_2023/yang23y_interspeech.html)、[Synthetic heterogeneous KD](https://www.isca-archive.org/interspeech_2022/lee22_interspeech.html)。仅科研。
+
+### V1232：验收 V3 后历史路线复审
+
+[全面复审](HISTORICAL_ACCEPTANCE_REVIEW_V3.zh-CN.md)；[历代索引标记和剪辑门敏感性](historical_acceptance_review.py)。837条历史扫描、实际后验原门回算及 DEV-only counterfactual，保留所有旧结论，无新训练/晋升。

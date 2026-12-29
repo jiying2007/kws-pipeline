@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1231
+    1232
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -14887,6 +14887,24 @@
         "合计17个新权重、3648真实更新、95232呈现、真实非训练前向7032（576HU+192覆盖+96dev stage1+72held stage1+288hold observer+1008hold student+1728 broad fit回读+576lane dev+192覆盖dev+2304因子回读），5 focused tests×normal/-O/-OO=15通过、576 Stage1栅格长度核对。#970已独立合并到main 1c23c9c1a8d145f4dcabe4836fe29f013e52419e，证据跨度至V1199非模型晋升；持续staging索引。"
       ],
       "next_step": "较强Stage1明显改善音素错误但fit545/576到新板仅4/72全串为巨大泛化缺口，且B错误触发增加。停止同小语料续训及覆盖计数代替质量。下一代面向自然多词句、跨语音生成根的多样音素上下文覆盖与独立资格，先验证源/词族迁移；预注册分组数据和强教师独立路径，采用更大语料及多源一致监督，再压缩至端侧。保持目标隔离、冻结负例门和新词族，真实产品验收延期。"
+    },
+    {
+      "id": "V1232",
+      "versions": [
+        1232
+      ],
+      "title": "V3 验收口径下历史方案复审和固定工作点敏感性",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "根据用户2026-12-29正式V3验收修正，完整历史索引V008–V1231 837条逐条机械标记及内容摘要：797 EXPOSED_DEVELOPMENT，34 HOST_ENGINEERING，6 ARCHIVE_METADATA，214 REJECTED/306 DIAGNOSTIC/305 RESEARCH_ONLY/6 BASELINE/5 INVENTORY_ONLY/1 UNREVIEWED；重叠标记184零/严拒、394召回/完整序列、243阈值、90连续、185观察器、289资源、95目标、2显式同音。标记不证明淘汰原因，原记录不修改。V080–081/V1051已把天然同音单列，V1052实际不同音素开放错误仍存在。6171f7efdd0f95298e2e982c3e3e7a5d9a4fd575d9e0cb194602fb6c88c331b0",
+        "V1143/V1174原私包字节SHA复核，读取旧目标真实结果及V1174原阈值完整复算一致；前者大教师原cal A3/12 B9/12，后者whole A5/12 B8/12 0错；prefix-max未作同口径校准，A7/12 B11/12 B近音1/24。W11历史工程包存档但本次传输结果未确认，未冒充已读回或新实测。0a44b0600e7a12a74995d1f453d9d9d158e732b746e8cf889ce8b3066eb72dda",
+        "固定V1210 48原PCM逐SHA、原计划/独立三观察器posterior SHA，32历史模型/参考/重复决策组、3072 query-clip原门重算与原聚合一致，非额外独立样本且无新前向。真实意图A/B每6正，每6替换/删除/缺前缀，无意图同音角色。V1210大教师A6 B6 0错，baseKD A6 B5 2错(B替换2/6)；V1216 Stage1 A5 B4 0错；V1217 Stage2 A6 B5 4错(B替换1/6删除3/6)；V1219 single/dual/joint A6 B5 2错均B删除2/6；V1220 Stage2+大教师隔离交集A6 B5 0错非在线端侧；V1221/22候选窗baseline A6 B6 18错。较早B优但后期A优，不淘汰任意一词。独立ZIPA/HU自由路径事后支持正A3/6 B2/6，控制A替换1/6删除0/6缺前缀2/6、B2/6,1/6,2/6；V1219两个B删除误触均未获双路径支持，未知不能作干净负例或证明同音；V1222 baseline有双支持真不同角色误触。仅标签诊断不签发V3资格。d37cb4fc9dfda16f730da87a6df2ad0eca9c34bf6df9b5867a3a9bd0d929696b",
+        "普通代理连续窗口V1217/1219/1221/1222四真实板，4154切片原PCM SHA核对，19个arm 475224分数比较原门原聚合完全一致。V1217 Stage1融合27/48正3竞争错3错正流0无目标流，Stage2 39/48 11错9错正流2无目标流；V1219 single37/48 4错4错正流0无目标，baseline38/48 4错；大教师44/48 0错；V1221 baseline32/48 1错、bidir21/48 0错；V1222新层头最佳19/48 0错。原分数窗/流查询错数不是实际callback自然FA/h。81287ec5077b8573642213d3f99850d5085e41aeac3602fb05b62f643b4a3098",
+        "V1229原DEV32/64行固定pair winner，对十路两算子及原max、DEV pooled 5%按剪辑最大错误分数、按有目标/无目标分别5%三策略回溯，无目标阈值拟合/新推理。原留板已曝光。A-base|exact old_frozen 0/12 wrong clips0, dev_5pct_wrong_clip 8/12 wrong clips2, dev_5pct_by_presence 1/12 wrong clips0；A-qualified|exact old_frozen 0/12 wrong clips0, dev_5pct_wrong_clip 6/12 wrong clips2, dev_5pct_by_presence 4/12 wrong clips2；B-base|exact old_frozen 3/24 wrong clips0, dev_5pct_wrong_clip 22/24 wrong clips1, dev_5pct_by_presence 11/24 wrong clips1；B-intent|exact old_frozen 0/24 wrong clips0, dev_5pct_wrong_clip 20/24 wrong clips2, dev_5pct_by_presence 16/24 wrong clips1；B-qualified|exact old_frozen 1/24 wrong clips0, dev_5pct_wrong_clip 22/24 wrong clips1, dev_5pct_by_presence 14/24 wrong clips1；B-fullkd|exact old_frozen 1/24 wrong clips0, dev_5pct_wrong_clip 20/24 wrong clips2, dev_5pct_by_presence 13/24 wrong clips1；B-causalkd|exact old_frozen 0/24 wrong clips1, dev_5pct_wrong_clip 20/24 wrong clips3, dev_5pct_by_presence 12/24 wrong clips2；B-base|occurrence old_frozen 2/24 wrong clips0, dev_5pct_wrong_clip 16/24 wrong clips1, dev_5pct_by_presence 7/24 wrong clips1。B base pooled22/24及1错（0/48无目标错，1含目标错），原3/24，说明零最大负例门可能过度抑制召回；按presence两类分别5%只有11/24，绝不冒充V3真实逐族5%或自然FAR。原门未改，候选不晋升。496e3d6e468a9117c659a1c971030bf269d5cdf423bbe86b054b6e56755cf673",
+        "V3后优先恢复低算力W11真实工程基线（待原包核验）与V1228/V1229 106219参数因果GRU，固定CAL真实回调DET；V1219单臂Stage2声学参考/teacher KD、轻量Stage1作为对照，重型ZIPA仅离线上限。停止greedy全串硬门、同音硬负、最大负例阈值独占、重复局部微调。保留真正不同音素/完整事件/实际负流，非授权历史目标仍永久隔离，未来新的独立目标合成训练需独立资格与授权；纯合成科研延续，SSC305及真实验收延期。5 focused tests normal/-O/-OO=15通过，公共敏感性阈值实现与原重算完全同字节。完整复审报告与实际复现步骤见同索引新文件。"
+      ],
+      "next_step": "冻结足量全新合成CAL与LOCKED，建立独立真实声学标签及实际端侧事件DET。先用已确认低算力基线复测工作点，再按共同FA/h比较轻量phrase/filler与预训练蒸馏。真正同音非严格负例，实际无意唤醒回调仍计FA；无声学确认不冒充负类。不得以旧暴露敏感性作为新模型或真实验收通过，不训练封存目标/近目标。"
     }
   ]
 }
