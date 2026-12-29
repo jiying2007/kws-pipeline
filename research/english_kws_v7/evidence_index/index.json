@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1261
+    1262
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15358,6 +15358,21 @@
         "原noise CHECK保守共享/独立A9 B9误触4/1、clean A9 B10误触4/1，旧A8 B10误触7/1；原quiet旧14/14误触4/0，三CC A13 B15且误触增加。六候选否决；不把论文的held-noise分类probe当KWS，不能因此否定原论文机制。真实 9504 模型/观察器前向和 440832 CTC路径，聚合SHA 029a291fec853ec765c5872df974039889687cf6f030be1185edceb99d3720b6。"
       ],
       "next_step": "固定新fresh板为已暴露研究对照；当前后验CC且stage图冻结无法证明鲁棒声学表示改变。下一高价值路线是可训练中间层真实声学表示的噪声不变性、独立教师噪声源与同一音素对齐/置信锚定；以fresh B9/12噪声丢失为明确问题，不重复同后验CC权重网格，不降低门槛。"
+    },
+    {
+      "id": "V1262",
+      "versions": [
+        1262
+      ],
+      "title": "冻结识别头的中间声学残差适配与分级SNR对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "288实际独立噪声stage图前向，同V1260 TRAIN输入+V1261独立噪声教师；固定原stage1+原识别head，8独立残差adapter（共享CC、独立CC、cleanCC、clean MSE），宽32，21920参数、初始输出精确0差、原160维raw旁路逐元素保持，1536实际更新36864呈现。15 Python/2 C11构建测试。真实3912 feature rows C11最大1.3113e-6，状态256B，缓存feature前缀重读差7.15e-7（非upstream PCM因果证明）。旧base 12288分数精确回读。",
+        "96新普通PCM，Piper312/Pocket azelma，6 body家族与V1172/V1254/V1261不重复，训练外voice（不宣称全历史新），无clip，192实际双观察器前向，A12/10条件/8跨根 B12/9条件/6跨根；新24复合流206.32秒；中位实测SNR A4.434/B4.829dB。固定旧noise CAL同gate：大teacher A3/B0、旧stage A5/B1误触2/0、所有四adapter A5/B0误触0/0；clean同gate旧12/8、shared12/9、independent12/8、cleanCC12/8、MSE12/9。B条件支持9，所有adapter 6无正对负contrast、3有限但低阈值，无真实B命中；不降低门槛。旧暴露noise cleanMSE A11/B9误触4/0 vs旧8/10误触7/1，quiet13/15误触6/1 vs旧14/14误触4/0。全部八候选否决。",
+        "实际fresh配对中间特征：旧A/B MSE1.127/1.096，independentCC1.249/1.258，cleanMSE1.097/1.058；表示更近并未恢复B。三档固定SNR匹配cut 0dB teacher A1/12 B0/12 stage A0/12 B0/12; 10dB teacher A5/12 B5/12 stage A8/12 B3/12; 20dB teacher A11/12 B8/12 stage A12/12 B4/12；12624真实前向、591360精确CTC路径。公开聚合SHA b363ac773dc097dccca273dfbfe10a9535fd5f7120c0bca7063dc09ada902610。"
+      ],
+      "next_step": "停止冻结stage1/识别头残差微调与后验CC参数搜索；下一步转向真正噪声鲁棒预训练声学底座和低SNR域的音素可辨性审查，同级SNR按角色/来源及确字音资格分层，先证明教师和B完整身份/拒绝共同改善再压缩或训练。新板已暴露，仅研究对照。"
     }
   ]
 }
