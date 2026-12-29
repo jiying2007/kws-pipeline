@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import ssl
 import sys
+from time import sleep
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "tests/fixtures/eval_context/sources.json"
@@ -24,17 +25,21 @@ def verify(raw, row):
 
 def fetch(source, row):
     # Fixed HTTPS origin, ordinary public GET, no redirects or credentials.
-    connection = http.client.HTTPSConnection(
-        "raw.githubusercontent.com", timeout=30, context=ssl.create_default_context())
-    try:
-        path = "/" + source["repository"] + "/" + source["commit"] + "/" + row["path"]
-        connection.request("GET", path, headers={"Accept-Encoding": "identity"})
-        response = connection.getresponse()
-        if response.status != 200 or response.getheader("Content-Encoding") not in (None, "identity"):
-            raise ValueError(row["name"] + ": fixture GET failed (HTTP " + str(response.status) + ")")
-        return verify(response.read(row["bytes"] + 1), row)
-    finally:
-        connection.close()
+    path = "/" + source["repository"] + "/" + source["commit"] + "/" + row["path"]
+    context = ssl.create_default_context()
+    for delay in (1, 2, None):
+        connection = http.client.HTTPSConnection(
+            "raw.githubusercontent.com", timeout=30, context=context)
+        try:
+            connection.request("GET", path, headers={"Accept-Encoding": "identity"})
+            response = connection.getresponse()
+            if response.status == 200 and response.getheader("Content-Encoding") in (None, "identity"):
+                return verify(response.read(row["bytes"] + 1), row)
+            if delay is None or response.status not in (502, 503, 504):
+                raise ValueError(row["name"] + ": fixture GET failed (HTTP " + str(response.status) + ")")
+        finally:
+            connection.close()
+        sleep(delay)
 
 
 def prepare(output, source_dir=None):
