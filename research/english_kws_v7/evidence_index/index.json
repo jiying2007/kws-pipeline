@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1267
+    1268
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15452,6 +15452,22 @@
         "实际3456老师/观察器前向，174492RNNoise帧调用（另有4889 probe和6610 C/Python parity frames），205056精确CTC查询，0训练。聚合SHA c7e89bf22567f47c542700e2d6988c4a3fbd10d22cf9ce1870b2ff09641556e7。不以SNR晋升，无目标/SSC305验收。"
       ],
       "next_step": "停止通用SE参数网格；新一代直接优化教师对噪声条件下的目标无关音素身份及完整词对比监督，候选必须接近已证明的干净oracle，再训练学生。保留真实C11因果转换核与guard、WOLA和RN注入对照，不能用SNR提升替代KWS。"
+    },
+    {
+      "id": "V1268",
+      "versions": [
+        1268
+      ],
+      "title": "强 ZIPA 末层噪声身份残差适配与原生时长互补噪声定位",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "原large ZIPA 1024D真末层追加只读输出，4实际原图vs追加图逐值0；图SHA 0cdb4ae43eced43de5405a114112c426d4b8adb0ed781e5f0d3d958f9653951a。288既有普通TRAIN新生成同echo/gain clean与10/20dB paired noise；576+8前向，三臂(logit hard、hidden hard、hidden seq)双独立lane共6权重、36,832可训练参数/头，zero-init，完整序列CTC/foil margin、同一clean帧KL及clean teacher正确才做序列KD，不跨噪声行对齐。实际1152更新27648呈现、9 tests。保留所有SHA。",
+        "96新普通合成语料，A12/12 B6/12跨源支持，192独立观察器前向；原V1267 exposed96 PCM、1152 score逐值0。冻结原CAL且候选CAL只能更严。exposed10 base @0ms A/B qualified hit8/1 finite8/1 negatives0/1。 exposed10 logit|hard @0ms A/B qualified hit8/1 finite8/3 negatives0/2。 exposed10 hidden|hard @0ms A/B qualified hit8/2 finite8/4 negatives0/2。 exposed10 hidden|seq @0ms A/B qualified hit8/1 finite8/2 negatives0/1。 fresh10 base @0ms A/B qualified hit7/0 finite9/0 negatives0/0。 fresh10 base @160ms A/B qualified hit8/0 finite10/0 negatives0/0。 fresh10 logit|hard @0ms A/B qualified hit7/0 finite11/0 negatives0/1。 fresh10 logit|hard @160ms A/B qualified hit9/0 finite11/1 negatives0/2。 fresh10 hidden|hard @0ms A/B qualified hit7/0 finite11/2 negatives0/1。 fresh10 hidden|hard @160ms A/B qualified hit9/0 finite11/2 negatives0/2。 fresh10 hidden|seq @0ms A/B qualified hit7/0 finite11/0 negatives0/2。 fresh10 hidden|seq @160ms A/B qualified hit9/0 finite11/1 negatives0/1。 fresh20 base @0ms A/B qualified hit10/0 finite12/4 negatives0/0。 fresh20 logit|hard @0ms A/B qualified hit10/3 finite12/4 negatives0/0。 fresh20 hidden|hard @0ms A/B qualified hit10/3 finite12/5 negatives0/0。 fresh20 hidden|seq @0ms A/B qualified hit10/3 finite12/4 negatives0/0。 freshclean base @0ms A/B qualified hit10/3 finite11/6 negatives0/0。 freshclean logit|hard @0ms A/B qualified hit10/5 finite11/6 negatives0/0。 freshclean hidden|hard @0ms A/B qualified hit10/4 finite11/6 negatives0/0。 freshclean hidden|seq @0ms A/B qualified hit10/4 finite11/6 negatives0/0。 fresh10 B两cut所有候选0/6且增加误触；20dB base0→3/6所有候选，clean base3→5/6(logit hard)、4/6(hidden)，零误触但不推广；sequence KD无可靠超越hard，A双点仍7/12。",
+        "48新实际Little合成原始波形+同一次原生duration，非旧波形复现或独立声学边界，第一body phone ±10ms、48控制、47可用等宽最近能量sham；原始clean/noisy/inside/outside互补误差1.819e−12。B6/6 clean hit noisy miss，nominal只去对比区域噪声恢复1/6、只留对比区噪声恢复2/6、两者均未恢复3/6；160ms分别1/6、1/6、4/6；严格局部且能量匹配sham未恢复仅1/6。双clean观察器B3/3中三种结果各1，区域中位噪声能量5.6%，sham比1.002；不可用teacher自身边界资格化。A名义3个clean hit/noisy miss均保留对比区噪声但清除其他噪声后恢复。不是只保留局部音素就足够。",
+        "实际5558模型/图前向（另144 TTS）、259352精确CTC路径；聚合SHA 00ab5a8c821b5e41589213cf6335acdd02daa7c66d9d62709c11353866424650。不晋升，保留温和20dB/clean诊断改善和失败权重，10dB需广域完整身份保护或更强教师表示。"
+      ],
+      "next_step": "停止窄音素gate和单靠同一teacher末层残差的网格。优先在TRAIN-only预登记噪声位置×完整词条件对比下训练具有真实跨声源身份能力的更强教师（同时覆盖前缀和body/局部对比，不靠单一CTC alignment标签），再做学生。若只改善20dB而10dB和开放拒绝不改善，不晋升。"
     }
   ]
 }

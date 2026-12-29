@@ -1,0 +1,1372 @@
+{
+  "scope": "Pure synthetic ordinary TRAIN only. Frozen strong large ZIPA true final hidden, zero-init residual, independent A/B matched objectives. No target training, no physical noisy/clean row alignment. New ordinary phonetic controls with native timing only; not independent acoustic phone boundaries. No product acceptance.",
+  "base_public": "2bcc3650e0b98672cfedfa65bb810e439f814870",
+  "base_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "graph_sha": "0cdb4ae43eced43de5405a114112c426d4b8adb0ed781e5f0d3d958f9653951a",
+  "graph_parity": [
+    {
+      "key": "0|clean",
+      "pcm_sha": "869464f41233c5846490962aec29ee9b75a9c1c05dca1ff80f9de1c5099fa50f",
+      "rows": 52,
+      "max_abs": 0.0
+    },
+    {
+      "key": "1|noise",
+      "pcm_sha": "1daeb9a837039c6f411252aa5a1b5bed60370c1183b4f263793d349801204769",
+      "rows": 65,
+      "max_abs": 0.0
+    },
+    {
+      "key": "128|clean",
+      "pcm_sha": "fcbede212f27ab0fc78c8fe92c311f45607230008b8d5ffe11ee47d64d5550d7",
+      "rows": 71,
+      "max_abs": 0.0
+    },
+    {
+      "key": "129|noise",
+      "pcm_sha": "44d44397c12dfa3cc373d7914a34cd9476acfb943f548d47bb6148f12bc4e84d",
+      "rows": 71,
+      "max_abs": 0.0
+    }
+  ],
+  "training_receipt_sha": "ffc8e06f8e166d324e3b12c1d60a32c4784d750639d600c5a80a18d72469af04",
+  "train_freeze_sha": "fbf7fc211ed1f27623e0ba8d37bdf7bb808274fcba7f89ea0566c416c380a240",
+  "train": {
+    "A|logit|hard": {
+      "sha": "5726ab3c324888c537e2860a055501d7883fb7a78552463def77540d5dd11e01",
+      "params": 36832,
+      "updates": 192,
+      "presentations": 4608,
+      "kd_count": 0,
+      "first": [
+        0.90417505428195,
+        0.0035498948564054444,
+        0.0026296211674206593,
+        0.0
+      ],
+      "last": [
+        0.7445460446178913,
+        0.0007771791812274387,
+        0.016176309989532456,
+        0.0
+      ],
+      "seconds": 10.675828000996262
+    },
+    "B|logit|hard": {
+      "sha": "d29d9c871046ec9451921ee86d3b22f01e495b9b3e99a1962d533c7a0510dd64",
+      "params": 36832,
+      "updates": 192,
+      "presentations": 4608,
+      "kd_count": 0,
+      "first": [
+        0.9457918833941221,
+        0.004288566484319745,
+        0.0019973282189293187,
+        0.0
+      ],
+      "last": [
+        0.8789264261722565,
+        0.017982440909690922,
+        0.021137677947990596,
+        0.0
+      ],
+      "seconds": 11.163775223001721
+    },
+    "A|hidden|hard": {
+      "sha": "dee26a3e034cd90cc0f6a238833c2df4fd7f0e42d51a3e4dbc5ecb9994d30ac9",
+      "params": 36832,
+      "updates": 192,
+      "presentations": 4608,
+      "kd_count": 0,
+      "first": [
+        0.9151572752743959,
+        0.004237486635247478,
+        0.001711242205624075,
+        0.0
+      ],
+      "last": [
+        0.5894902180880308,
+        0.0007913812878541648,
+        0.021024500601924956,
+        0.0
+      ],
+      "seconds": 10.382619500000146
+    },
+    "B|hidden|hard": {
+      "sha": "a9c1820eeeaf081e3caa350a1b0fa87532f7b44504255b1dfe25dc120735e6ae",
+      "params": 36832,
+      "updates": 192,
+      "presentations": 4608,
+      "kd_count": 0,
+      "first": [
+        0.9584218990057707,
+        0.004273137747986766,
+        0.000988163887803907,
+        0.0
+      ],
+      "last": [
+        0.6689315941184759,
+        0.011870549415107234,
+        0.027710715105058625,
+        0.0
+      ],
+      "seconds": 7.579209603994968
+    },
+    "A|hidden|seq": {
+      "sha": "e9d8a146dfb8a5179f687751bcb5a449217d2a0856f2373f1135c0595b1d4080",
+      "params": 36832,
+      "updates": 192,
+      "presentations": 4608,
+      "kd_count": 734,
+      "first": [
+        0.9156651943922043,
+        0.004251222091625095,
+        0.0016413622419746976,
+        0.016455237680929713
+      ],
+      "last": [
+        0.5930392825976014,
+        0.00024189148098230362,
+        0.019570503704017028,
+        0.0231734707558644
+      ],
+      "seconds": 9.657879103993764
+    },
+    "B|hidden|seq": {
+      "sha": "9e7650a00c4c303aefb7e903206cef9851ace68e199e5891e7977084c8e78cf6",
+      "params": 36832,
+      "updates": 192,
+      "presentations": 4608,
+      "kd_count": 666,
+      "first": [
+        0.9608704131096601,
+        0.004158482682214526,
+        0.000827041597091828,
+        0.03205811339284992
+      ],
+      "last": [
+        0.6752886921167374,
+        0.008959838742157444,
+        0.026422086142702028,
+        0.0454264048312325
+      ],
+      "seconds": 13.075623587006703
+    }
+  },
+  "prior_parity": {
+    "pcm_exact": 96,
+    "score_total": 1152,
+    "finite_match": 1152,
+    "max_abs": 0.0
+  },
+  "qualification": {
+    "A": {
+      "intent": 12,
+      "individual": 12,
+      "cross": 12
+    },
+    "B": {
+      "intent": 12,
+      "individual": 7,
+      "cross": 6
+    }
+  },
+  "fresh": {
+    "clips": 96,
+    "seconds": 163.16062499999998,
+    "streams": 24,
+    "stream_seconds": 149.32,
+    "source_clipped": 0,
+    "design_sha": "d7f926f4ef5fcf2294a45421ec2d5efda169a5ef19c4cde5cdc3eee7bf79dfc2",
+    "qualification_sha": "fd598d43d5bd71596fa551eb71c35f48a4aa56439a0c012d088dae2620b9d40b",
+    "stream_sha": "b6bfa471181d4c37d073a626c7fcf3e6f6d6c0ac0531f37b1828791c5f346923"
+  },
+  "evaluation": {
+    "results": {
+      "cal": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "logit|hard|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 2
+          }
+        },
+        "logit|hard|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "hidden|hard|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 6,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 2
+          }
+        },
+        "hidden|hard|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 6,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "hidden|seq|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 1
+          }
+        },
+        "hidden|seq|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        }
+      },
+      "exposed10": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 2,
+            "qual_hit": 1,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 2,
+            "qual_hit": 1,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "logit|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 2
+          }
+        },
+        "logit|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 3,
+            "qual_hit": 1,
+            "finite_qual": 3,
+            "false": 2
+          }
+        },
+        "hidden|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 6,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 2
+          }
+        },
+        "hidden|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 5,
+            "qual_hit": 2,
+            "finite_qual": 4,
+            "false": 2
+          }
+        },
+        "hidden|seq|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 2,
+            "false": 1
+          }
+        },
+        "hidden|seq|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 3,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 1
+          }
+        }
+      },
+      "fresh10": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 8,
+            "qual_hit": 8,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 8,
+            "qual_hit": 8,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "logit|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 3
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 9,
+            "qual_hit": 9,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 3
+          }
+        },
+        "logit|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 9,
+            "qual_hit": 9,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 2
+          }
+        },
+        "hidden|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 6,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 2
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 9,
+            "qual_hit": 9,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 2
+          }
+        },
+        "hidden|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 9,
+            "qual_hit": 9,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 2
+          }
+        },
+        "hidden|seq|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 2
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 9,
+            "qual_hit": 9,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "hidden|seq|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 2
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 9,
+            "qual_hit": 9,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        }
+      },
+      "fresh20": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "logit|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "logit|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "hidden|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "hidden|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "hidden|seq|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "hidden|seq|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 12,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        }
+      },
+      "freshclean": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 6,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 8,
+            "qual_hit": 3,
+            "finite_qual": 6,
+            "false": 0
+          }
+        },
+        "logit|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 11,
+            "qual_hit": 5,
+            "finite_qual": 6,
+            "false": 0
+          }
+        },
+        "logit|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 11,
+            "qual_hit": 5,
+            "finite_qual": 6,
+            "false": 0
+          }
+        },
+        "hidden|hard|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 10,
+            "qual_hit": 5,
+            "finite_qual": 6,
+            "false": 0
+          }
+        },
+        "hidden|hard|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 9,
+            "qual_hit": 4,
+            "finite_qual": 6,
+            "false": 0
+          }
+        },
+        "hidden|seq|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 10,
+            "qual_hit": 5,
+            "finite_qual": 6,
+            "false": 0
+          }
+        },
+        "hidden|seq|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 10,
+            "qual_hit": 10,
+            "finite_qual": 11,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 9,
+            "qual_hit": 4,
+            "finite_qual": 6,
+            "false": 0
+          }
+        }
+      }
+    },
+    "forwards": {
+      "graph": 608,
+      "head": 3648
+    },
+    "paths": 218624
+  },
+  "two_cut": {
+    "base": {
+      "A": {
+        "intent": 12,
+        "qualified": 12,
+        "qualified_two": 7,
+        "qualified_two_open": 7
+      },
+      "B": {
+        "intent": 12,
+        "qualified": 6,
+        "qualified_two": 0,
+        "qualified_two_open": 0
+      }
+    },
+    "logit|hard": {
+      "A": {
+        "intent": 12,
+        "qualified": 12,
+        "qualified_two": 7,
+        "qualified_two_open": 7
+      },
+      "B": {
+        "intent": 12,
+        "qualified": 6,
+        "qualified_two": 0,
+        "qualified_two_open": 0
+      }
+    },
+    "hidden|hard": {
+      "A": {
+        "intent": 12,
+        "qualified": 12,
+        "qualified_two": 7,
+        "qualified_two_open": 7
+      },
+      "B": {
+        "intent": 12,
+        "qualified": 6,
+        "qualified_two": 0,
+        "qualified_two_open": 0
+      }
+    },
+    "hidden|seq": {
+      "A": {
+        "intent": 12,
+        "qualified": 12,
+        "qualified_two": 7,
+        "qualified_two_open": 7
+      },
+      "B": {
+        "intent": 12,
+        "qualified": 6,
+        "qualified_two": 0,
+        "qualified_two_open": 0
+      }
+    }
+  },
+  "location": {
+    "receipt": {
+      "forwards": 478,
+      "tts_forwards": 48,
+      "paths": 40152,
+      "rows": 48,
+      "sham_eligible": 47,
+      "max_complement_error": 1.8189894035458565e-12,
+      "scope": "New actual Little synthetic controls from previously exposed V1266 ordinary phone paths. Same forward supplies native duration and raw waveform SHA. Native model duration grid is NOT independently confirmed acoustic phone boundary; contrast region = first body token + fixed 10ms transition each side. No tested teacher timing. Compare clean/full/inside/outside/energy-nearest equal-width shifted sham; truth noise oracle, not deployable. Same fixed 10dB full noise on nominal crop, exact 0 and 160 ms physical endpoints, old gates.",
+      "pcm_sha": "9ad7cbe49e3e34af9af3f70afa9a63efc6ffb3bc9248792dec23c97eabbdb5a6",
+      "post_sha": "8d090a9003a2ae446ed55be55db8d79c0e8acc2e807fc4aca313884ccc576265",
+      "rows_sha": "bacdff4bc88aa23bceaa612419f1967660c24be31e17df86986567bd04abfca0"
+    },
+    "observer_receipt": "0951d7341de6f4298a2a6163172d753adc2143212b2c485471dfab7c8904cf2b",
+    "summary": {
+      "scope": "Native synthetic duration bounds only, conditional on current teacher clean hit vs noisy miss, not independent human/phoneme truth. In/out mask exact complementary conditional diagnosis; energy-nearest sham chosen without teacher. No threshold fit.",
+      "counts": {
+        "clean|A|0": {
+          "intent": 6,
+          "hit": 6,
+          "negative": 282,
+          "false": 1
+        },
+        "clean|B|0": {
+          "intent": 6,
+          "hit": 6,
+          "negative": 282,
+          "false": 0
+        },
+        "clean|A|160": {
+          "intent": 6,
+          "hit": 6,
+          "negative": 282,
+          "false": 1
+        },
+        "clean|B|160": {
+          "intent": 6,
+          "hit": 6,
+          "negative": 282,
+          "false": 0
+        },
+        "full|A|0": {
+          "intent": 6,
+          "hit": 3,
+          "negative": 282,
+          "false": 0
+        },
+        "full|B|0": {
+          "intent": 6,
+          "hit": 0,
+          "negative": 282,
+          "false": 0
+        },
+        "full|A|160": {
+          "intent": 6,
+          "hit": 5,
+          "negative": 282,
+          "false": 0
+        },
+        "full|B|160": {
+          "intent": 6,
+          "hit": 0,
+          "negative": 282,
+          "false": 0
+        },
+        "inside|A|0": {
+          "intent": 6,
+          "hit": 6,
+          "negative": 282,
+          "false": 2
+        },
+        "inside|B|0": {
+          "intent": 6,
+          "hit": 2,
+          "negative": 282,
+          "false": 0
+        },
+        "inside|A|160": {
+          "intent": 6,
+          "hit": 5,
+          "negative": 282,
+          "false": 1
+        },
+        "inside|B|160": {
+          "intent": 6,
+          "hit": 1,
+          "negative": 282,
+          "false": 0
+        },
+        "outside|A|0": {
+          "intent": 6,
+          "hit": 3,
+          "negative": 282,
+          "false": 0
+        },
+        "outside|B|0": {
+          "intent": 6,
+          "hit": 1,
+          "negative": 282,
+          "false": 0
+        },
+        "outside|A|160": {
+          "intent": 6,
+          "hit": 5,
+          "negative": 282,
+          "false": 0
+        },
+        "outside|B|160": {
+          "intent": 6,
+          "hit": 1,
+          "negative": 282,
+          "false": 0
+        },
+        "sham|A|0": {
+          "intent": 6,
+          "hit": 4,
+          "negative": 276,
+          "false": 0
+        },
+        "sham|B|0": {
+          "intent": 6,
+          "hit": 1,
+          "negative": 276,
+          "false": 0
+        },
+        "sham|A|160": {
+          "intent": 6,
+          "hit": 4,
+          "negative": 276,
+          "false": 0
+        },
+        "sham|B|160": {
+          "intent": 6,
+          "hit": 1,
+          "negative": 276,
+          "false": 0
+        }
+      },
+      "conditional": {
+        "A|0|intent": {
+          "intent": 6,
+          "clean_hit_noisy_miss": 3,
+          "inside_only_miss": 0,
+          "outside_only_recovers": 0,
+          "inside_only_recovers": 3,
+          "both_partial_recovers": 0,
+          "neither_partial_recovers": 0,
+          "sham_available": 3,
+          "sham_recovers": 1,
+          "localized_strict": 0,
+          "distributed_or_other": 0,
+          "sham_within_20pct": 3,
+          "localized_energy_matched": 0
+        },
+        "A|160|intent": {
+          "intent": 6,
+          "clean_hit_noisy_miss": 1,
+          "inside_only_miss": 1,
+          "outside_only_recovers": 0,
+          "inside_only_recovers": 0,
+          "both_partial_recovers": 0,
+          "neither_partial_recovers": 1,
+          "sham_available": 1,
+          "sham_recovers": 0,
+          "localized_strict": 0,
+          "distributed_or_other": 1,
+          "sham_within_20pct": 1,
+          "localized_energy_matched": 0
+        },
+        "A|0|dual_clean": {
+          "intent": 4,
+          "clean_hit_noisy_miss": 2,
+          "inside_only_miss": 0,
+          "outside_only_recovers": 0,
+          "inside_only_recovers": 2,
+          "both_partial_recovers": 0,
+          "neither_partial_recovers": 0,
+          "sham_available": 2,
+          "sham_recovers": 1,
+          "localized_strict": 0,
+          "distributed_or_other": 0,
+          "sham_within_20pct": 2,
+          "localized_energy_matched": 0
+        },
+        "A|160|dual_clean": {
+          "intent": 4
+        },
+        "B|0|intent": {
+          "intent": 6,
+          "clean_hit_noisy_miss": 6,
+          "inside_only_miss": 4,
+          "outside_only_recovers": 1,
+          "inside_only_recovers": 2,
+          "both_partial_recovers": 0,
+          "neither_partial_recovers": 3,
+          "sham_available": 6,
+          "sham_recovers": 1,
+          "localized_strict": 1,
+          "distributed_or_other": 3,
+          "sham_within_20pct": 6,
+          "localized_energy_matched": 1
+        },
+        "B|160|intent": {
+          "intent": 6,
+          "clean_hit_noisy_miss": 6,
+          "inside_only_miss": 5,
+          "outside_only_recovers": 1,
+          "inside_only_recovers": 1,
+          "both_partial_recovers": 0,
+          "neither_partial_recovers": 4,
+          "sham_available": 6,
+          "sham_recovers": 1,
+          "localized_strict": 1,
+          "distributed_or_other": 4,
+          "sham_within_20pct": 6,
+          "localized_energy_matched": 1
+        },
+        "B|0|dual_clean": {
+          "intent": 3,
+          "clean_hit_noisy_miss": 3,
+          "inside_only_miss": 2,
+          "outside_only_recovers": 1,
+          "inside_only_recovers": 1,
+          "both_partial_recovers": 0,
+          "neither_partial_recovers": 1,
+          "sham_available": 3,
+          "sham_recovers": 0,
+          "localized_strict": 1,
+          "distributed_or_other": 1,
+          "sham_within_20pct": 3,
+          "localized_energy_matched": 1
+        },
+        "B|160|dual_clean": {
+          "intent": 3,
+          "clean_hit_noisy_miss": 3,
+          "inside_only_miss": 2,
+          "outside_only_recovers": 1,
+          "inside_only_recovers": 1,
+          "both_partial_recovers": 0,
+          "neither_partial_recovers": 1,
+          "sham_available": 3,
+          "sham_recovers": 0,
+          "localized_strict": 1,
+          "distributed_or_other": 1,
+          "sham_within_20pct": 3,
+          "localized_energy_matched": 1
+        }
+      },
+      "median_energy": {
+        "A|mask_frac": 0.066198300507986,
+        "A|sham_ratio": 1.0004497349521648,
+        "B|mask_frac": 0.05605089658179466,
+        "B|sham_ratio": 1.0017613038150097
+      }
+    }
+  },
+  "valid_model_forwards": 5558,
+  "additional_synth_forwards": 144,
+  "exact_ctc_queries": 259352,
+  "focused_tests": 9,
+  "actual_updates": 1152,
+  "presentations": 27648,
+  "decision": "NO_PROMOTION; moderate 20dB/clean B adaptation evidence but fresh10 qualified zero and false increases. Sequential KD does not outperform hard; local-contrast-only recovery limited, broader context protection needed."
+}
