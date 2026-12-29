@@ -1,0 +1,1664 @@
+{
+  "scope": "Exposed ordinary synthetic matched cut and frozen automatic proposals. 288 TRAIN ordinary clips with same-length paired clean/noisy actual render. Two equal, independent A/B arms; no target, real product, natural FAR, or SSC305. Frozen stage1 graph is noncausal within actual available segment, not continuous frame-causal. Compare candidate against same stage1 baseline/no lower gate; teacher maintains earlier large/small floors. Old C96 scores are reference, not identical feature geometry.",
+  "base_public": "0f48501c954f59bc97dab2867e956a73ca6a783f",
+  "stage_graph": "2f0402a4d6b91e340e347ccb879d8e26139fc27041fba5cc5cf4d10dc1e43b18",
+  "teacher_large": "b1e0dd76507e8f851ad13f43f77d1f745f876b6e33c1527f2e2fed9de1f20704",
+  "stage_base": "a13ed942633b92d0e89824ff64413a1fe143f3e0ed2c352e48c2e3c79be890f8",
+  "stage_bytes": 8663897,
+  "stage_feature_sha": "75ab2efdbc9d7a841766f1355a032a27e10e0ba51e7e14b796e2d5ee6fdda957",
+  "teacher_post_sha": "d049c989eb138822efd8706e1359701a77b8d217a8bc2c04b5bf8a6b9fb97c7d",
+  "train_pcm_sha": "1e481a89fe01f05a40162cf1e1add1ad372792dbc5b8898eceaf48cdfc93437f",
+  "train_receipt_sha": "d2fb3508125d9547c9b5b9cc30e82eeb4cfd6a855df03247815c7a23f1f9bd64",
+  "train_freeze_sha": "931d7636e7cf06aff9b6541aa5f2da03a13b3264a5d49c19c8f9f7b994e0729f",
+  "train": {
+    "A|matched": {
+      "sha": "bed361f6be98fb336f7b4d330c46feefdca9eb759169c4cfb3180d677750f3bb",
+      "updates": 192,
+      "presentations": 4608,
+      "params": 108223,
+      "first": [
+        0.7982546389102936,
+        1.2420302629470825
+      ],
+      "last": [
+        0.6009842269122601,
+        1.0277651567012072
+      ],
+      "elapsed": 29.2798048669938
+    },
+    "A|clean-teacher": {
+      "sha": "8b6ba473905ec45a670eeffc244a5194a1015d5b3cce6581b6444852b688540e",
+      "updates": 192,
+      "presentations": 4608,
+      "params": 108223,
+      "first": [
+        0.8349786642938852,
+        1.2231110371649265
+      ],
+      "last": [
+        0.6112677091732621,
+        0.9320998378098011
+      ],
+      "elapsed": 8.674932870999328
+    },
+    "B|matched": {
+      "sha": "e5e001073cb243b09d5f41ba507b75c05dc8db22eebd8f3d678b4d2304e13370",
+      "updates": 192,
+      "presentations": 4608,
+      "params": 108223,
+      "first": [
+        0.8400218598544598,
+        1.36606615036726
+      ],
+      "last": [
+        0.5769857000559568,
+        1.0400277767330408
+      ],
+      "elapsed": 9.806204633001471
+    },
+    "B|clean-teacher": {
+      "sha": "d82b49d4ef9a7ffa6368034d84a25bf08281df42d3647bf201c7e8cd0b467c8d",
+      "updates": 192,
+      "presentations": 4608,
+      "params": 108223,
+      "first": [
+        0.8515013419091702,
+        1.332017708569765
+      ],
+      "last": [
+        0.5787293203175068,
+        0.9396041519939899
+      ],
+      "elapsed": 7.76683489199786
+    }
+  },
+  "teacher_pair_audit": {
+    "wide": {
+      "n": 128,
+      "median_tv": 0.08806597233768809,
+      "median_kl": 0.23633113522761806,
+      "median_normalized_path_change": -1.1787316814192004,
+      "worse": 105,
+      "better": 23
+    },
+    "A": {
+      "n": 80,
+      "median_tv": 0.09220070505319397,
+      "median_kl": 0.1829791408380174,
+      "median_normalized_path_change": -0.8583398829930489,
+      "worse": 66,
+      "better": 14
+    },
+    "B": {
+      "n": 80,
+      "median_tv": 0.09755723292749885,
+      "median_kl": 0.21574946794537753,
+      "median_normalized_path_change": -1.1686841997105804,
+      "worse": 73,
+      "better": 7
+    }
+  },
+  "teacher_pair_audit_paths": 1152,
+  "results": {
+    "auto-noise-stage-cal": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 13,
+          "conditional_hit": 9,
+          "false": 0
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 13,
+          "conditional_hit": 9,
+          "false": 0
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 9,
+          "conditional_hit": 2,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 9,
+          "conditional_hit": 2,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 13,
+          "conditional_hit": 6,
+          "false": 0
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 13,
+          "conditional_hit": 6,
+          "false": 0
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 9,
+          "conditional_hit": 4,
+          "false": 0
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 9,
+          "conditional_hit": 4,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "stage_graph": 104,
+        "base": 208,
+        "matched": 208,
+        "clean-teacher": 208
+      },
+      "paths": {
+        "base": 11648,
+        "matched": 11648,
+        "clean-teacher": 11648
+      },
+      "score_sha": {
+        "base": "178b9e94aad60671cb28909476947327acb503934a64e60c69e81ec3e4cc9dad",
+        "matched": "6cfc82e3eb90dd321d19806177a2036097aad5fdbd7c823b914aea601f8f3a94",
+        "clean-teacher": "a107b1a1aa401a9039194dc4145e6d4b85425fe6e92fd5001f63c37d46926b83"
+      },
+      "timing_ms": {
+        "stage_graph": 11.87895580719319,
+        "base": 1.1667230629917378,
+        "matched": 1.0153173123818795,
+        "clean-teacher": 1.0198674276230473
+      }
+    },
+    "auto-noise-stage-check": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 15,
+          "conditional_hit": 7,
+          "false": 4
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 15,
+          "conditional_hit": 7,
+          "false": 4
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 14,
+          "conditional_hit": 6,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 14,
+          "conditional_hit": 6,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 15,
+          "conditional_hit": 5,
+          "false": 2
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 15,
+          "conditional_hit": 5,
+          "false": 2
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 14,
+          "conditional_hit": 5,
+          "false": 0
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 14,
+          "conditional_hit": 5,
+          "false": 0
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 15,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 15,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 14,
+          "conditional_hit": 6,
+          "false": 0
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 14,
+          "conditional_hit": 6,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "stage_graph": 125,
+        "base": 250,
+        "matched": 250,
+        "clean-teacher": 250
+      },
+      "paths": {
+        "base": 14000,
+        "matched": 14000,
+        "clean-teacher": 14000
+      },
+      "score_sha": {
+        "base": "fff8c57eac060cd32adba8c50260c9f67cf23626a41ad95a7cb2e7a16bff9800",
+        "matched": "ea893f5d94b4017d764b265926de4003313d1813d78679bdb59bcdf12d6e2103",
+        "clean-teacher": "637fa0d0fe26630c584d1485fa016465b2ccdc38a2598e7d3b5a72575b31b4be"
+      },
+      "timing_ms": {
+        "stage_graph": 14.770399775821716,
+        "base": 1.6566407404025085,
+        "matched": 1.5533014883403666,
+        "clean-teacher": 1.506075955752749
+      }
+    },
+    "auto-quiet-stage-cal": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 9,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 9,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "d3b37517ea2ddaa7f43ab2bdc7157d4e4240458ab5ab27c1ef0ae117960ebec2",
+        "matched": "fcaf437317361c8b7a5b1b59b1184b323b8b19a3e439105a3f8aee0aa8f9bb33",
+        "clean-teacher": "06f97f47b9b7b54250e7f8af2abb0daaec95b0342432e9e93c59e1586e0da45c"
+      },
+      "timing_ms": {
+        "stage_graph": 12.71049312526884,
+        "base": 1.2830377467025755,
+        "matched": 1.178378062320462,
+        "clean-teacher": 1.1172095194069698
+      }
+    },
+    "auto-quiet-stage-check": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 15,
+          "conditional_hit": 11,
+          "false": 0
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 15,
+          "conditional_hit": 11,
+          "false": 0
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 14,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 14,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 1
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 4
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 4
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "72647134cb9c7f41df3e1f9ec5ebbb0f9dc7f8eb7ca8082f0ede50b9f490f6d2",
+        "matched": "c7cee59aa766f0600407cf8077a0dcdea41bd0f1bd8c72f67068daace6c3a90c",
+        "clean-teacher": "221dada24fd378380b8d07e5e26218739c2e8000a4779657a6f1aae21fde6aeb"
+      },
+      "timing_ms": {
+        "stage_graph": 19.144831859307487,
+        "base": 2.1087995275479443,
+        "matched": 1.7957462659978773,
+        "clean-teacher": 2.0649011872819756
+      }
+    },
+    "noise-stage-cal": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 13,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 13,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 13,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 13,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 9,
+          "conditional_hit": 4,
+          "false": 0
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 9,
+          "conditional_hit": 4,
+          "false": 0
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 13,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 13,
+          "conditional_hit": 10,
+          "false": 0
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 9,
+          "conditional_hit": 4,
+          "false": 0
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 9,
+          "conditional_hit": 4,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "30a7f4cf92d0edbf43f2cc5347bbbf21123ad7391597183a5b7e6526563d9fb4",
+        "matched": "df785290735c66e49494db7de1c4db3d2450b5d0bc5ee7201cbd9d1947ee40d9",
+        "clean-teacher": "344767b007b3de39b339837eebded7551793c7d9e40f731a283063acc9125b33"
+      },
+      "timing_ms": {
+        "stage_graph": 10.070225562685664,
+        "base": 0.8889519919534905,
+        "matched": 0.7890175190823356,
+        "clean-teacher": 0.7764246332726543
+      }
+    },
+    "noise-stage-check": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 7
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 7
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 14,
+          "conditional_hit": 8,
+          "false": 1
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 14,
+          "conditional_hit": 8,
+          "false": 1
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 4
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 4
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 9,
+          "conditional": 14,
+          "conditional_hit": 8,
+          "false": 1
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 9,
+          "conditional": 14,
+          "conditional_hit": 8,
+          "false": 1
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 4
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 4
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 14,
+          "conditional_hit": 8,
+          "false": 2
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 14,
+          "conditional_hit": 8,
+          "false": 2
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "ab723f76e55477a572e125e0aa85b9d8ac2c9d7ac26b032dec76f5fa21934587",
+        "matched": "7fe5548a1531aa2352639cd1eb187d74a267165c8c5d679ba18274e7b0e11ac2",
+        "clean-teacher": "44c9fca58f01888ae77277384b885b25e81136d341f8e72de22607dc0642a9f9"
+      },
+      "timing_ms": {
+        "stage_graph": 15.620672789737,
+        "base": 1.3887644686860767,
+        "matched": 1.340760046844025,
+        "clean-teacher": 1.2966458784831048
+      }
+    },
+    "noise-teacher-cal": {
+      "metrics": {
+        "large|cal|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 13,
+          "conditional_hit": 4,
+          "false": 0
+        },
+        "large|conservative|A": {
+          "intended": 16,
+          "hit": 2,
+          "conditional": 13,
+          "conditional_hit": 2,
+          "false": 0
+        },
+        "large|cal|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "large|conservative|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "small|cal|A": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 13,
+          "conditional_hit": 5,
+          "false": 0
+        },
+        "small|conservative|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 2,
+          "false": 0
+        },
+        "small|cal|B": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 9,
+          "conditional_hit": 4,
+          "false": 0
+        },
+        "small|conservative|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "large": 128,
+        "small": 128
+      },
+      "paths": {
+        "large": 14336,
+        "small": 14336
+      },
+      "score_sha": {
+        "large": "c0f4889fb5422c2186800ec85fc89f0884098c7c183d557338b162b87b8d5190",
+        "small": "c777904268623bc39d544300ed40e89015760ecc2dd2ff29acdaca012973cffc"
+      },
+      "timing_ms": {
+        "large": 95.58257923401925,
+        "small": 35.094396734621114
+      }
+    },
+    "noise-teacher-check": {
+      "metrics": {
+        "large|cal|A": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 15,
+          "conditional_hit": 11,
+          "false": 13
+        },
+        "large|conservative|A": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 15,
+          "conditional_hit": 11,
+          "false": 3
+        },
+        "large|cal|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 14,
+          "conditional_hit": 6,
+          "false": 1
+        },
+        "large|conservative|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 14,
+          "conditional_hit": 6,
+          "false": 0
+        },
+        "small|cal|A": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 15,
+          "conditional_hit": 9,
+          "false": 10
+        },
+        "small|conservative|A": {
+          "intended": 16,
+          "hit": 9,
+          "conditional": 15,
+          "conditional_hit": 9,
+          "false": 2
+        },
+        "small|cal|B": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 14,
+          "conditional_hit": 6,
+          "false": 0
+        },
+        "small|conservative|B": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 14,
+          "conditional_hit": 5,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "large": 128,
+        "small": 128
+      },
+      "paths": {
+        "large": 14336,
+        "small": 14336
+      },
+      "score_sha": {
+        "large": "2cb4d2fa12ede069b6b2b4fe1be8f6e3770af9e2dbd785275b69f02ec1709d95",
+        "small": "f0919c0f40f0cdc818af8ab19bfca381ba9db6f5b832089511c14bda4792cb3b"
+      },
+      "timing_ms": {
+        "large": 125.24391270301294,
+        "small": 63.396944616670226
+      }
+    },
+    "paired-stage-cal": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 13,
+          "conditional_hit": 11,
+          "false": 0
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 13,
+          "conditional_hit": 11,
+          "false": 0
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "e145781e96a4e49cc78df5bb9ea46ec0b2f1dc1fab2c3696dd7eac30e6a074ce",
+        "matched": "3a374eb35bdc55c10b20c025b58c507d8ee407a6e386da2dec61920cd4eceaa9",
+        "clean-teacher": "170725c0ccd3b1bbdd7108fe66a615913194dbf1c64e281c18448fa2c2aadc4c"
+      },
+      "timing_ms": {
+        "stage_graph": 11.92256905449085,
+        "base": 1.1694127194346038,
+        "matched": 1.108085320538521,
+        "clean-teacher": 1.0668283204608997
+      }
+    },
+    "paired-stage-check": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 15,
+          "conditional_hit": 13,
+          "false": 5
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 15,
+          "conditional_hit": 13,
+          "false": 5
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 14,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 14,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 4
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 4
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 1
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 1
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 14,
+          "conditional_hit": 12,
+          "false": 2
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 14,
+          "conditional_hit": 12,
+          "false": 2
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "d0eaf21e698610a158afaa1e4315a018aa32c8a35b590a9a99e21fb81b256cb8",
+        "matched": "d93c451c75528b542f1e28dda26f6f9cb2ba2f89779477e4862f8cc88e71f643",
+        "clean-teacher": "a7259244caa3bb4bc6f665ee035195a8d84fb1fca7509d8a3b0b3541722f0004"
+      },
+      "timing_ms": {
+        "stage_graph": 19.889337078438984,
+        "base": 2.0112407616466044,
+        "matched": 1.8785412889883446,
+        "clean-teacher": 1.9793242774994724
+      }
+    },
+    "paired-teacher-cal": {
+      "metrics": {
+        "large|cal|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "large|conservative|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 13,
+          "conditional_hit": 11,
+          "false": 0
+        },
+        "large|cal|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 9,
+          "conditional_hit": 9,
+          "false": 0
+        },
+        "large|conservative|B": {
+          "intended": 16,
+          "hit": 9,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "small|cal|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "small|conservative|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 13,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "small|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 9,
+          "false": 0
+        },
+        "small|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 9,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "large": 128,
+        "small": 128
+      },
+      "paths": {
+        "large": 14336,
+        "small": 14336
+      },
+      "score_sha": {
+        "large": "fe15396cdfcb158cb36d258c5d7a511806e2ac2ad36781d617fa3d1773bb2bda",
+        "small": "20e7142c787bac8dfa8d995e2973b79146cdeb36a8b82e3415aa5d3de6a1cfaa"
+      },
+      "timing_ms": {
+        "large": 118.5058274614903,
+        "small": 53.12591892186447
+      }
+    },
+    "paired-teacher-check": {
+      "metrics": {
+        "large|cal|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 15,
+          "conditional_hit": 15,
+          "false": 6
+        },
+        "large|conservative|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 15,
+          "conditional_hit": 15,
+          "false": 4
+        },
+        "large|cal|B": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        },
+        "large|conservative|B": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        },
+        "small|cal|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 15,
+          "conditional_hit": 14,
+          "false": 5
+        },
+        "small|conservative|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 15,
+          "conditional_hit": 14,
+          "false": 5
+        },
+        "small|cal|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        },
+        "small|conservative|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "large": 128,
+        "small": 128
+      },
+      "paths": {
+        "large": 14336,
+        "small": 14336
+      },
+      "score_sha": {
+        "large": "baa1c833011fef82c5c1b409d001248199151f75214bc16a4bcf0d5a5c73fcaf",
+        "small": "2b1b85e35b5d0564c8b8013588ee05f73534c0dbb232958f7baf3bf36f97b5ec"
+      },
+      "timing_ms": {
+        "large": 165.61073053082964,
+        "small": 65.14608257793952
+      }
+    },
+    "quiet-stage-cal": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 9,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 9,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 13,
+          "conditional_hit": 13,
+          "false": 0
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "9ca5fd18353b9543d931ae4fe6f34b0ae98a293c97c94e956a1ffc481d128285",
+        "matched": "49ece4269c2e4d7e2b03943ab9601920bbbca1ba1f95b7a1522f226949148d36",
+        "clean-teacher": "a7033269b464be2394f20f9b52d6d289b63790146743e2824ec1e2357a6e3b13"
+      },
+      "timing_ms": {
+        "stage_graph": 9.706400913842117,
+        "base": 0.8494867151966901,
+        "matched": 0.7269908243756618,
+        "clean-teacher": 0.7239202145683521
+      }
+    },
+    "quiet-stage-check": {
+      "metrics": {
+        "base|cal|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 15,
+          "conditional_hit": 13,
+          "false": 4
+        },
+        "base|conservative|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 15,
+          "conditional_hit": 13,
+          "false": 4
+        },
+        "base|cal|B": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 14,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "base|conservative|B": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 14,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "matched|cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "matched|conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "matched|cal|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 1
+        },
+        "matched|conservative|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 1
+        },
+        "clean-teacher|cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "clean-teacher|conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5
+        },
+        "clean-teacher|cal|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 1
+        },
+        "clean-teacher|conservative|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 13,
+          "false": 1
+        }
+      },
+      "forwards": {
+        "stage_graph": 128,
+        "base": 256,
+        "matched": 256,
+        "clean-teacher": 256
+      },
+      "paths": {
+        "base": 14336,
+        "matched": 14336,
+        "clean-teacher": 14336
+      },
+      "score_sha": {
+        "base": "469c2c7c1889f74be170b7e2773fb57197bf87d18948ad379d700fda247d8023",
+        "matched": "c4279a37533aa6de8a716925683657ea4d459b9086a9d62ee2d990e7264d95ff",
+        "clean-teacher": "434b77c2626b8da128807b7cae2daeffe26cd3da32c7244bad907bbb0ba22f84"
+      },
+      "timing_ms": {
+        "stage_graph": 15.601709054635648,
+        "base": 1.4274091212200801,
+        "matched": 1.3609564850298739,
+        "clean-teacher": 1.3165835540576154
+      }
+    },
+    "quiet-teacher-cal": {
+      "metrics": {
+        "large|cal|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 13,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "large|conservative|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 13,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "large|cal|B": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 9,
+          "conditional_hit": 9,
+          "false": 0
+        },
+        "large|conservative|B": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 9,
+          "conditional_hit": 9,
+          "false": 0
+        },
+        "small|cal|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "small|conservative|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 13,
+          "conditional_hit": 12,
+          "false": 0
+        },
+        "small|cal|B": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 9,
+          "conditional_hit": 9,
+          "false": 0
+        },
+        "small|conservative|B": {
+          "intended": 16,
+          "hit": 12,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "large": 128,
+        "small": 128
+      },
+      "paths": {
+        "large": 14336,
+        "small": 14336
+      },
+      "score_sha": {
+        "large": "f4414a13788449119390d22b8451987d009ef1620e98b5e7a9375f86479cc5de",
+        "small": "ca8b452c20d487be3509763285d250750d6b68b80e48ba1f3635f438b3632901"
+      },
+      "timing_ms": {
+        "large": 200.028916711517,
+        "small": 78.60846618768846
+      }
+    },
+    "quiet-teacher-check": {
+      "metrics": {
+        "large|cal|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 15,
+          "conditional_hit": 15,
+          "false": 4
+        },
+        "large|conservative|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 15,
+          "conditional_hit": 15,
+          "false": 4
+        },
+        "large|cal|B": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        },
+        "large|conservative|B": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        },
+        "small|cal|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 15,
+          "conditional_hit": 15,
+          "false": 5
+        },
+        "small|conservative|A": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 15,
+          "conditional_hit": 15,
+          "false": 5
+        },
+        "small|cal|B": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        },
+        "small|conservative|B": {
+          "intended": 16,
+          "hit": 16,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 0
+        }
+      },
+      "forwards": {
+        "large": 128,
+        "small": 128
+      },
+      "paths": {
+        "large": 14336,
+        "small": 14336
+      },
+      "score_sha": {
+        "large": "303d12d0ea430909532c9ac4b54b96372964d0f869c0098d091b5658a29c2501",
+        "small": "d01783c9af9aa2ebe9708f456e58c824a86adb488acba3ed3d04cb374512766d"
+      },
+      "timing_ms": {
+        "large": 122.8888936950625,
+        "small": 50.71012428038557
+      }
+    }
+  },
+  "evaluation_paths": 593040,
+  "forwards": 11459,
+  "focused_tests": 15,
+  "decision": "REJECT_FOUR_WEIGHTS; KEEP_PRETRAINED_STAGE1_RESEARCH_BASELINE_NO_PRODUCT_PROMOTION"
+}

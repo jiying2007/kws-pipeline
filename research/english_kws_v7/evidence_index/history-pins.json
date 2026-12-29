@@ -1728,6 +1728,15 @@
         1258
       ],
       "prefix_sha256": "5e61dd04793d450cf6aa5e905533bbdf8ccb563da1766a947f33f41b67fbabf5"
+    },
+    {
+      "source_commit": "0f48501c954f59bc97dab2867e956a73ca6a783f",
+      "record_count": 865,
+      "version_span": [
+        8,
+        1259
+      ],
+      "prefix_sha256": "7f193bbb46d1fdea5643f6ee78d218872058759d1d7da47e9ce10e3deaf93d92"
     }
   ]
 }

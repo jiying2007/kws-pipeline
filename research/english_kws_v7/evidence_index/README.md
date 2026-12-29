@@ -1465,3 +1465,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1259：跨仓NS-only冻结声学对照
 
 [延迟匹配与实际双路结果](CROSS_PIPELINE_NS_MATCHED_CUT.zh-CN.md)：50/50部分恢复A但仍损失干净命中，未晋升。
+
+### V1260：噪声预训练表示与配对教师蒸馏
+
+[等预算训练与自动端点实证](PRETRAINED_NOISE_DISTILL.zh-CN.md)：旧stage1噪声鲁棒性改善，四候选未晋升。
