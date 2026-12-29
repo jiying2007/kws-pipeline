@@ -1,14 +1,16 @@
 import unittest
-import numpy as np
-from causal_energy_endpoint import energy_endpoint
-class EnergyEndpointTests(unittest.TestCase):
-    def test_drop_and_silence(self):
-        s=np.zeros(8000,np.int16);self.assertFalse(energy_endpoint(s))
-        s[:6400]=2000;self.assertTrue(energy_endpoint(s))
-        s[-1600:]=2000;self.assertFalse(energy_endpoint(s))
-    def test_prefix_invariance(self):
-        x=np.r_[np.full(6400,2000,np.int16),np.zeros(1600,np.int16)]
-        self.assertEqual(energy_endpoint(x),energy_endpoint(np.r_[np.full(10000,32000,np.int16),x]))
-    def test_invalid(self):
-        with self.assertRaises(ValueError):energy_endpoint(np.zeros(8000))
-        with self.assertRaises(ValueError):energy_endpoint(np.zeros(8000,np.int16),drop_ratio=1)
+from causal_energy_endpoint import EnergyEndpoint
+class Tests(unittest.TestCase):
+ def test_no_future(self):
+  f=EnergyEndpoint();out=[]
+  for x in [-80]*10+[-20]*10+[-80]*9:out.append(f.step(x))
+  self.assertFalse(any(v is not None for v in out));r=f.step(-80);self.assertEqual(r,(1280,9600,6400,'silence'))
+ def test_rearm(self):
+  f=EnergyEndpoint();out=[]
+  for x in ([-80]*10+[-20]*10+[-80]*12)*2:
+   v=f.step(x)
+   if v:out.append(v)
+  self.assertEqual(len(out),2);self.assertLess(out[0][1],out[1][1])
+ def test_reject_short(self):
+  f=EnergyEndpoint();self.assertFalse(any(f.step(x) for x in [-80]*10+[-20]*3+[-80]*15))
+if __name__=='__main__':unittest.main()
