@@ -1381,3 +1381,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1238：代际复审与局部声学验证
 
 [研究路线](GENERATION_REVIEW.zh-CN.md)；[实训和新复验](LOCAL_ARTICULATION_REPLAY.zh-CN.md)：三小验证器384更新，A低秩跨族退化、B删音未解，保留原基线。
+
+### V1239：同可见发音属性蒸馏
+
+[属性教师复审](ATTRIBUTE_ROUTE_REVIEW.zh-CN.md)；[真实训练与淘汰](CAUSAL_ATTRIBUTE_DISTILLATION.zh-CN.md)：2300实际教师前缀、512更新；属性代理拟合改善而事件退化，不晋升。

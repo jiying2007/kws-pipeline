@@ -776,3 +776,6 @@ from test_endpoint_contract import EndpointContractTests
 from test_rank_output_fold import RankOutputFoldTests
 
 from test_local_evidence import LocalEvidenceTests
+
+from test_phonological_map import PhonologicalMapTests
+from test_dense_lag_contract import DenseLagTests
