@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1264
+    1265
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15403,6 +15403,21 @@
         "实际9088前向（另有资源测量）和346752精确路径；源RD平均61.85ms/crop对stage 15.87ms/crop，单线程head+投影约0.8–1.14ms/crop，非SSC305。原生投影无提升，不再遍历RD rank/阈值。stage fixed降低部分误触但损失召回，未晋升。聚合SHA 2c0c07252242b5d6eecf2bdc92e8abca349c631987bbe8e23063f44eb86fe1ff。"
       ],
       "next_step": "停止固定RD/PCA/低秩网格；下一代聚焦强teacher phone occupancy/完整词对比的显式物理时间对齐，自监督计划应先确认B类音素存在与目标上下文充分性，独立词族冻结对照后才投入小型声学模型；保留所有失败权重和可复现输入。"
+    },
+    {
+      "id": "V1265",
+      "versions": [
+        1265
+      ],
+      "title": "ZIPA 显式长度、混批失真、反射边缘及真实前缀完整词时效",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "官方CTC导出log_probs_len (n−7)//2，实际large/small两图99–104与199–204 fbank长度测试，完成64次前向及12次padded singleton实际失败；100/200真实46/96，示例n//2会多读4行。即使真实长度，mixed valid large最大2.605/2.655、small 6.479/5.718 log值偏差；等长批次亦偏。拒绝批次/填充复用。已核验最近8个loader源码均ZIPA单例明确长度或有界截断，不推定旧实验证据损坏。2560样本cut末raw帧15 120样本反射，实际完整前15帧精确0，末帧5.9598，large/small旧有效posterior前4行延伸偏差3.957/4.600。12测试。",
+        "同V1264普通已曝光96原始输入×10/20dB；192物理crop基线SHA与V1264完全一致。固定日程−160、−80、−40、0、40、80、160、320ms相对名义render end，真实可见PCM每次前向，禁止复用旧边缘。冻结原CAL绝对全路径且胜过真近音/删除foil。10dB A qualified12：teacher nominal10 expanded32010 stable≤80 10 open-stable≤80 8，stage nominal6 stable≤80 6 open-stable≤80 6，teacher及时而stage不及时4，320ms后继重叠6。 10dB B qualified8：teacher nominal2 expanded3200 stable≤80 0 open-stable≤80 0，stage nominal3 stable≤80 4 open-stable≤80 2，teacher及时而stage不及时0，320ms后继重叠4。 20dB A qualified12：teacher nominal12 expanded32010 stable≤80 10 open-stable≤80 8，stage nominal6 stable≤80 5 open-stable≤80 4，teacher及时而stage不及时5，320ms后继重叠6。 20dB B qualified8：teacher nominal6 expanded3206 stable≤80 6 open-stable≤80 6，stage nominal7 stable≤80 7 open-stable≤80 5，teacher及时而stage不及时0，320ms后继重叠4。 0ms原Stage1 2304分数与V1264逐值完全一致（有限集合和最大差0）；B 10dB老师0/8 timely，20dB teacher6与stage7及时且teacher独有及时0，不能支持B继续单老师蒸馏。A teacher相较stage独有及时4/5，可进一步限定A的训练。时效和拒绝统计不能替代物理音素边界，名义render end非phoneme end，320后继可能重叠，另保留无后继子集。",
+        "实际6208有效模型前向（另有首轮中断不计）、258048精确路径、0训练；聚合SHA 1be0deaae92db78dc0b6c0726cff3db9e7a0bcc33a7eb5f632997824b6061211。不晋升。不由条件CTC占用 self-validate，保留单例与右边缘防护和完整物理cut证据。"
+      ],
+      "next_step": "按teacher timely/open-stable分层仅在老师已证明完整词身份且可及时拒绝的普通词族上做时钟对齐的监督；若老师本身无稳定证据，优先解决声学老师/独立发音验证或实际连续候选边界，禁止直接堆叠学生蒸馏和阈值。"
     }
   ]
 }

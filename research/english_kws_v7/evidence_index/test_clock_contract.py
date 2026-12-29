@@ -1,12 +1,17 @@
-import unittest,numpy as np
-from clock_contract import repeat_latest
-class T(unittest.TestCase):
- def test_exact(self):
-  c,x=repeat_latest(np.array([[1.],[2.]]),1280,320,2600,np.array([0.]));self.assertEqual(c.tolist(),[320,640,960,1280,1600,1920,2240,2560]);self.assertEqual(x[:,0].tolist(),[0,0,0,1,1,1,1,2])
- def test_prefix(self):
-  a=np.arange(4)[:,None];t,x=repeat_latest(a,1280,640,5120,np.array([-1]))
-  for n in t:
-   _,q=repeat_latest(a[:n//1280],1280,640,int(n),np.array([-1]));np.testing.assert_array_equal(q,x[:len(q)])
- def test_invalid(self):
-  with self.assertRaises(ValueError):repeat_latest(np.zeros((1,2)),1280,400,1280,np.zeros(2))
+import unittest
+from clock_contract import *
+class Test(unittest.TestCase):
+ def test_lengths(self):
+  self.assertEqual(expected_length(100),46); self.assertEqual(expected_length(200),96)
+  for n in range(9,201):self.assertEqual(validated_length(n,(n-7)//2,1000),(n-7)//2)
+  with self.assertRaises(ValueError):validated_length(100,50,96)
+ def test_reflect(self):
+  self.assertEqual(raw_support(15),(2280,2680));self.assertEqual(right_reflection(15,2560),120);self.assertEqual(right_reflection(15,3200),0)
+ def test_singleton(self):
+  self.assertEqual(checked_singleton_shape(100,(1,46,127),[46]),46)
+  for shape,lengths in [((2,96,127),[46,96]),((1,96,127),[46]),((1,46,126),[46]),((1,46,127),[50])]:
+   with self.assertRaises(ValueError):checked_singleton_shape(100,shape,lengths)
+ def test_stable(self):
+  self.assertEqual(stable_hits([True,False,True,True],[True]*4),2)
+  self.assertIsNone(stable_hits([False,False,True],[True]*3));self.assertIsNone(stable_hits([True,True],[True,False]))
 if __name__=='__main__':unittest.main()

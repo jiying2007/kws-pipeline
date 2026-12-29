@@ -1,0 +1,1213 @@
+{
+  "scope": "Exact V1264 ordinary exposed physical crops, fixed 10/20 dB augmentation from nominal interval, actual prefix rereads with fixed scale, no cross-cut reuse. Bound is nominal render end, not independently validated phoneme end; after-bound may include next utterance, recorded. Frozen existing noise CAL, threshold + complete-path contrast. Sampled stable from 0 ms through 320ms requires at least two consecutive hits and no later misses.",
+  "base_public": "9f8fc1f59a760cd1f794a03bdef2bd701c32d8f2",
+  "teacher_clock": {
+    "large": {
+      "pin": "b1e0dd76507e8f851ad13f43f77d1f745f876b6e33c1527f2e2fed9de1f20704",
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            "N",
+            "T",
+            80
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "x_lens",
+          "shape": [
+            "N"
+          ],
+          "type": "tensor(int64)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "log_probs",
+          "shape": [
+            "N",
+            "T",
+            127
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "log_probs_len",
+          "shape": [
+            "N"
+          ],
+          "type": "tensor(int64)"
+        }
+      ],
+      "reflect": {
+        "visible": 2560,
+        "row": 15,
+        "reflected": 120,
+        "raw_rows": 16,
+        "same_prefix_fbank_max": 5.959833145141602,
+        "complete_raw_max": 0.0,
+        "last_raw_max": 5.959833145141602,
+        "encoder_valid_rows": 4,
+        "encoder_prefix_delta": 3.9569859504699707
+      },
+      "cases": [
+        {
+          "short": 99,
+          "long": 199,
+          "valid": 46,
+          "legacy_hypothetical": 49,
+          "mixed_short_delta": 1.9065494537353516,
+          "mixed_long_delta": 2.3592987060546875,
+          "same_length_long_delta": 0.8930606842041016,
+          "padded_single_error": true
+        },
+        {
+          "short": 100,
+          "long": 200,
+          "valid": 46,
+          "legacy_hypothetical": 50,
+          "mixed_short_delta": 1.6618423461914062,
+          "mixed_long_delta": 1.7383995056152344,
+          "same_length_long_delta": 0.8930606842041016,
+          "padded_single_error": true
+        },
+        {
+          "short": 101,
+          "long": 201,
+          "valid": 47,
+          "legacy_hypothetical": 50,
+          "mixed_short_delta": 2.1482696533203125,
+          "mixed_long_delta": 1.7555809020996094,
+          "same_length_long_delta": 1.0166091918945312,
+          "padded_single_error": true
+        },
+        {
+          "short": 102,
+          "long": 202,
+          "valid": 47,
+          "legacy_hypothetical": 51,
+          "mixed_short_delta": 2.605470657348633,
+          "mixed_long_delta": 1.9269332885742188,
+          "same_length_long_delta": 1.0166091918945312,
+          "padded_single_error": true
+        },
+        {
+          "short": 103,
+          "long": 203,
+          "valid": 48,
+          "legacy_hypothetical": 51,
+          "mixed_short_delta": 2.1978111267089844,
+          "mixed_long_delta": 2.654878616333008,
+          "same_length_long_delta": 0.9400043487548828,
+          "padded_single_error": true
+        },
+        {
+          "short": 104,
+          "long": 204,
+          "valid": 48,
+          "legacy_hypothetical": 52,
+          "mixed_short_delta": 1.8816471099853516,
+          "mixed_long_delta": 2.03387451171875,
+          "same_length_long_delta": 0.9400043487548828,
+          "padded_single_error": true
+        }
+      ]
+    },
+    "small": {
+      "pin": "d0e28b68164e8b1fbd6105100c01798828aa0855000ce9bbbd1a2cec233adf13",
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            "N",
+            "T",
+            80
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "x_lens",
+          "shape": [
+            "N"
+          ],
+          "type": "tensor(int64)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "log_probs",
+          "shape": [
+            "N",
+            "T",
+            127
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "log_probs_len",
+          "shape": [
+            "N"
+          ],
+          "type": "tensor(int64)"
+        }
+      ],
+      "reflect": {
+        "visible": 2560,
+        "row": 15,
+        "reflected": 120,
+        "raw_rows": 16,
+        "same_prefix_fbank_max": 5.959833145141602,
+        "complete_raw_max": 0.0,
+        "last_raw_max": 5.959833145141602,
+        "encoder_valid_rows": 4,
+        "encoder_prefix_delta": 4.600031852722168
+      },
+      "cases": [
+        {
+          "short": 99,
+          "long": 199,
+          "valid": 46,
+          "legacy_hypothetical": 49,
+          "mixed_short_delta": 5.827329635620117,
+          "mixed_long_delta": 5.655492305755615,
+          "same_length_long_delta": 0.46245670318603516,
+          "padded_single_error": true
+        },
+        {
+          "short": 100,
+          "long": 200,
+          "valid": 46,
+          "legacy_hypothetical": 50,
+          "mixed_short_delta": 6.015403747558594,
+          "mixed_long_delta": 5.717573165893555,
+          "same_length_long_delta": 0.46245670318603516,
+          "padded_single_error": true
+        },
+        {
+          "short": 101,
+          "long": 201,
+          "valid": 47,
+          "legacy_hypothetical": 50,
+          "mixed_short_delta": 6.478763580322266,
+          "mixed_long_delta": 5.449686050415039,
+          "same_length_long_delta": 0.3799781799316406,
+          "padded_single_error": true
+        },
+        {
+          "short": 102,
+          "long": 202,
+          "valid": 47,
+          "legacy_hypothetical": 51,
+          "mixed_short_delta": 6.333792686462402,
+          "mixed_long_delta": 5.57172966003418,
+          "same_length_long_delta": 0.3799781799316406,
+          "padded_single_error": true
+        },
+        {
+          "short": 103,
+          "long": 203,
+          "valid": 48,
+          "legacy_hypothetical": 51,
+          "mixed_short_delta": 6.148160457611084,
+          "mixed_long_delta": 5.287825107574463,
+          "same_length_long_delta": 0.39485931396484375,
+          "padded_single_error": true
+        },
+        {
+          "short": 104,
+          "long": 204,
+          "valid": 48,
+          "legacy_hypothetical": 52,
+          "mixed_short_delta": 5.94254732131958,
+          "mixed_long_delta": 5.499394416809082,
+          "same_length_long_delta": 0.39485931396484375,
+          "padded_single_error": true
+        }
+      ]
+    }
+  },
+  "clock_success": 64,
+  "clock_attempts": 76,
+  "initial_aborted_probe_run_counts": "not credited to completed registered probe; padded singleton error observed",
+  "loader_audit_sha": "152ecf05033f5927e5480ace57c2c9756168377b4ee2cf90c7e88845fcfb37ef",
+  "prefix": {
+    "scope": "Exact V1264 ordinary exposed physical crops, fixed 10/20 dB augmentation from nominal interval, actual prefix rereads with fixed scale, no cross-cut reuse. Bound is nominal render end, not independently validated phoneme end; after-bound may include next utterance, recorded. Frozen existing noise CAL, threshold + complete-path contrast. Sampled stable from 0 ms through 320ms requires at least two consecutive hits and no later misses.",
+    "forwards": {
+      "teacher": 1536,
+      "stage_graph": 1536,
+      "stage_head": 3072
+    },
+    "path_queries": 258048,
+    "seconds": 209.24368872400373,
+    "rows": 192,
+    "rows_sha": "24fa4c56a6da6fbb22ab63077c5fa1d2f1ba5428eb448a45be13659cbd902c15",
+    "oracle_post_sha": "50afca04b5407f0cd85dbc18352bba084a57efc73efad97669104a9d0e41c729"
+  },
+  "freeze_sha": "bda528b95a1ac75977ead06c63825121770d4d579127f14167726ed1016e7a41",
+  "thresholds": {
+    "teacher|A|short": -2.1635542728763264,
+    "teacher|A|long": -1.347547536099271,
+    "teacher|B|short": -2.65977322031777,
+    "teacher|B|long": -0.855902349963208,
+    "stage|A|short": -1.8507301694528728,
+    "stage|A|long": -2.175168191363708,
+    "stage|B|short": -2.9156119345219538,
+    "stage|B|long": -2.252018533908471
+  },
+  "per_cut": {
+    "10|teacher|A|-160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 9,
+      "qualified_hit": 9,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|-160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 3,
+      "qualified_hit": 2,
+      "finite_qualified": 2,
+      "negative": 564,
+      "false": 0
+    },
+    "10|teacher|A|-80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 9,
+      "qualified_hit": 9,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|-80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 3,
+      "qualified_hit": 2,
+      "finite_qualified": 2,
+      "negative": 564,
+      "false": 0
+    },
+    "10|teacher|A|-40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 9,
+      "qualified_hit": 9,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|-40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 4,
+      "qualified_hit": 2,
+      "finite_qualified": 2,
+      "negative": 564,
+      "false": 0
+    },
+    "10|teacher|A|0": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 10,
+      "qualified_hit": 10,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|0": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 4,
+      "qualified_hit": 2,
+      "finite_qualified": 2,
+      "negative": 564,
+      "false": 0
+    },
+    "10|teacher|A|40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 10,
+      "qualified_hit": 10,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 3,
+      "qualified_hit": 1,
+      "finite_qualified": 1,
+      "negative": 564,
+      "false": 0
+    },
+    "10|teacher|A|80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 10,
+      "qualified_hit": 10,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 3,
+      "qualified_hit": 1,
+      "finite_qualified": 1,
+      "negative": 564,
+      "false": 0
+    },
+    "10|teacher|A|160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 10,
+      "qualified_hit": 10,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 2,
+      "qualified_hit": 0,
+      "finite_qualified": 0,
+      "negative": 564,
+      "false": 0
+    },
+    "10|teacher|A|320": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 10,
+      "qualified_hit": 10,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 1
+    },
+    "10|teacher|B|320": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 2,
+      "qualified_hit": 0,
+      "finite_qualified": 0,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|A|-160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 4,
+      "qualified_hit": 4,
+      "finite_qualified": 10,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|B|-160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 5,
+      "qualified_hit": 3,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 1
+    },
+    "10|stage|A|-80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 4,
+      "qualified_hit": 4,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "10|stage|B|-80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 5,
+      "qualified_hit": 3,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 2
+    },
+    "10|stage|A|-40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 5,
+      "qualified_hit": 5,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|B|-40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 5,
+      "qualified_hit": 3,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 2
+    },
+    "10|stage|A|0": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|B|0": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 5,
+      "qualified_hit": 3,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 2
+    },
+    "10|stage|A|40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 7,
+      "qualified_hit": 7,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|B|40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 5,
+      "qualified_hit": 3,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 2
+    },
+    "10|stage|A|80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|B|80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 6,
+      "qualified_hit": 4,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 2
+    },
+    "10|stage|A|160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|B|160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 6,
+      "qualified_hit": 4,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 2
+    },
+    "10|stage|A|320": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 0
+    },
+    "10|stage|B|320": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 6,
+      "qualified_hit": 4,
+      "finite_qualified": 4,
+      "negative": 564,
+      "false": 2
+    },
+    "20|teacher|A|-160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 11,
+      "qualified_hit": 11,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 2
+    },
+    "20|teacher|B|-160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 8,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 0
+    },
+    "20|teacher|A|-80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 12,
+      "qualified_hit": 12,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 3
+    },
+    "20|teacher|B|-80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 7,
+      "qualified_hit": 6,
+      "finite_qualified": 6,
+      "negative": 564,
+      "false": 0
+    },
+    "20|teacher|A|-40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 12,
+      "qualified_hit": 12,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 3
+    },
+    "20|teacher|B|-40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 7,
+      "qualified_hit": 6,
+      "finite_qualified": 6,
+      "negative": 564,
+      "false": 0
+    },
+    "20|teacher|A|0": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 12,
+      "qualified_hit": 12,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 3
+    },
+    "20|teacher|B|0": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 7,
+      "qualified_hit": 6,
+      "finite_qualified": 6,
+      "negative": 564,
+      "false": 0
+    },
+    "20|teacher|A|40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 12,
+      "qualified_hit": 12,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 3
+    },
+    "20|teacher|B|40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 8,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 0
+    },
+    "20|teacher|A|80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 12,
+      "qualified_hit": 12,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 3
+    },
+    "20|teacher|B|80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 8,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 0
+    },
+    "20|teacher|A|160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 12,
+      "qualified_hit": 12,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 3
+    },
+    "20|teacher|B|160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 8,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 0
+    },
+    "20|teacher|A|320": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 10,
+      "qualified_hit": 10,
+      "finite_qualified": 12,
+      "negative": 564,
+      "false": 3
+    },
+    "20|teacher|B|320": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 7,
+      "qualified_hit": 6,
+      "finite_qualified": 6,
+      "negative": 564,
+      "false": 0
+    },
+    "20|stage|A|-160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 5,
+      "qualified_hit": 5,
+      "finite_qualified": 10,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|B|-160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 7,
+      "qualified_hit": 5,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 0
+    },
+    "20|stage|A|-80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 7,
+      "qualified_hit": 7,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|B|-80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 9,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|A|-40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 8,
+      "qualified_hit": 8,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|B|-40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 9,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|A|0": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|B|0": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 9,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 2
+    },
+    "20|stage|A|40": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|B|40": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 9,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|A|80": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|B|80": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 9,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|A|160": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 6,
+      "qualified_hit": 6,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|B|160": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 9,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 1
+    },
+    "20|stage|A|320": {
+      "positive": 12,
+      "qualified": 12,
+      "hit": 5,
+      "qualified_hit": 5,
+      "finite_qualified": 11,
+      "negative": 564,
+      "false": 2
+    },
+    "20|stage|B|320": {
+      "positive": 12,
+      "qualified": 8,
+      "hit": 9,
+      "qualified_hit": 7,
+      "finite_qualified": 7,
+      "negative": 564,
+      "false": 1
+    }
+  },
+  "positive_joint": {
+    "10|B|intent": {
+      "total": 12,
+      "teacher_nominal_hit": 4,
+      "teacher_expanded_hit": 2,
+      "teacher_nominal_or_expanded_miss": 8,
+      "teacher_stable_by80": 2,
+      "teacher_stable_by80_through160": 2,
+      "teacher_stable_by160": 2,
+      "teacher_stable_open_by80": 2,
+      "teacher_stable_open_by160": 2,
+      "teacher_reversal": 2,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 8,
+      "stage_nominal_hit": 5,
+      "stage_expanded_hit": 6,
+      "stage_nominal_or_expanded_miss": 6,
+      "stage_stable_by80": 6,
+      "stage_stable_by80_through160": 6,
+      "stage_stable_by160": 6,
+      "stage_stable_open_by80": 4,
+      "stage_stable_open_by160": 4,
+      "stage_reversal": 0,
+      "stage_late_stable": 1,
+      "stage_expanded_only": 1,
+      "stage_no_measured_hit": 6,
+      "teacher_timely_stage_not_timely": 0,
+      "both_timely": 2,
+      "overlap_320": 5
+    },
+    "10|B|qualified": {
+      "total": 8,
+      "teacher_nominal_hit": 2,
+      "teacher_expanded_hit": 0,
+      "teacher_nominal_or_expanded_miss": 6,
+      "teacher_stable_by80": 0,
+      "teacher_stable_by80_through160": 0,
+      "teacher_stable_by160": 0,
+      "teacher_stable_open_by80": 0,
+      "teacher_stable_open_by160": 0,
+      "teacher_reversal": 2,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 6,
+      "stage_nominal_hit": 3,
+      "stage_expanded_hit": 4,
+      "stage_nominal_or_expanded_miss": 4,
+      "stage_stable_by80": 4,
+      "stage_stable_by80_through160": 4,
+      "stage_stable_by160": 4,
+      "stage_stable_open_by80": 2,
+      "stage_stable_open_by160": 2,
+      "stage_reversal": 0,
+      "stage_late_stable": 1,
+      "stage_expanded_only": 1,
+      "stage_no_measured_hit": 4,
+      "teacher_timely_stage_not_timely": 0,
+      "both_timely": 0,
+      "overlap_320": 4
+    },
+    "10|B|qualified_no_successor_320": {
+      "total": 4,
+      "teacher_nominal_hit": 1,
+      "teacher_expanded_hit": 0,
+      "teacher_nominal_or_expanded_miss": 3,
+      "teacher_stable_by80": 0,
+      "teacher_stable_by80_through160": 0,
+      "teacher_stable_by160": 0,
+      "teacher_stable_open_by80": 0,
+      "teacher_stable_open_by160": 0,
+      "teacher_reversal": 1,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 3,
+      "stage_nominal_hit": 3,
+      "stage_expanded_hit": 3,
+      "stage_nominal_or_expanded_miss": 1,
+      "stage_stable_by80": 3,
+      "stage_stable_by80_through160": 3,
+      "stage_stable_by160": 3,
+      "stage_stable_open_by80": 1,
+      "stage_stable_open_by160": 1,
+      "stage_reversal": 0,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 1,
+      "teacher_timely_stage_not_timely": 0,
+      "both_timely": 0,
+      "overlap_320": 0
+    },
+    "10|A|intent": {
+      "total": 12,
+      "teacher_nominal_hit": 10,
+      "teacher_expanded_hit": 10,
+      "teacher_nominal_or_expanded_miss": 2,
+      "teacher_stable_by80": 10,
+      "teacher_stable_by80_through160": 10,
+      "teacher_stable_by160": 10,
+      "teacher_stable_open_by80": 8,
+      "teacher_stable_open_by160": 8,
+      "teacher_reversal": 0,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 2,
+      "stage_nominal_hit": 6,
+      "stage_expanded_hit": 6,
+      "stage_nominal_or_expanded_miss": 6,
+      "stage_stable_by80": 6,
+      "stage_stable_by80_through160": 6,
+      "stage_stable_by160": 6,
+      "stage_stable_open_by80": 6,
+      "stage_stable_open_by160": 6,
+      "stage_reversal": 1,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 5,
+      "teacher_timely_stage_not_timely": 4,
+      "both_timely": 6,
+      "overlap_320": 6
+    },
+    "10|A|qualified": {
+      "total": 12,
+      "teacher_nominal_hit": 10,
+      "teacher_expanded_hit": 10,
+      "teacher_nominal_or_expanded_miss": 2,
+      "teacher_stable_by80": 10,
+      "teacher_stable_by80_through160": 10,
+      "teacher_stable_by160": 10,
+      "teacher_stable_open_by80": 8,
+      "teacher_stable_open_by160": 8,
+      "teacher_reversal": 0,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 2,
+      "stage_nominal_hit": 6,
+      "stage_expanded_hit": 6,
+      "stage_nominal_or_expanded_miss": 6,
+      "stage_stable_by80": 6,
+      "stage_stable_by80_through160": 6,
+      "stage_stable_by160": 6,
+      "stage_stable_open_by80": 6,
+      "stage_stable_open_by160": 6,
+      "stage_reversal": 1,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 5,
+      "teacher_timely_stage_not_timely": 4,
+      "both_timely": 6,
+      "overlap_320": 6
+    },
+    "10|A|qualified_no_successor_320": {
+      "total": 6,
+      "teacher_nominal_hit": 6,
+      "teacher_expanded_hit": 6,
+      "teacher_nominal_or_expanded_miss": 0,
+      "teacher_stable_by80": 6,
+      "teacher_stable_by80_through160": 6,
+      "teacher_stable_by160": 6,
+      "teacher_stable_open_by80": 5,
+      "teacher_stable_open_by160": 5,
+      "teacher_reversal": 0,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 0,
+      "stage_nominal_hit": 4,
+      "stage_expanded_hit": 4,
+      "stage_nominal_or_expanded_miss": 2,
+      "stage_stable_by80": 4,
+      "stage_stable_by80_through160": 4,
+      "stage_stable_by160": 4,
+      "stage_stable_open_by80": 4,
+      "stage_stable_open_by160": 4,
+      "stage_reversal": 0,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 2,
+      "teacher_timely_stage_not_timely": 2,
+      "both_timely": 4,
+      "overlap_320": 0
+    },
+    "20|B|intent": {
+      "total": 12,
+      "teacher_nominal_hit": 7,
+      "teacher_expanded_hit": 7,
+      "teacher_nominal_or_expanded_miss": 4,
+      "teacher_stable_by80": 7,
+      "teacher_stable_by80_through160": 8,
+      "teacher_stable_by160": 7,
+      "teacher_stable_open_by80": 7,
+      "teacher_stable_open_by160": 7,
+      "teacher_reversal": 1,
+      "teacher_late_stable": 1,
+      "teacher_expanded_only": 1,
+      "teacher_no_measured_hit": 4,
+      "stage_nominal_hit": 9,
+      "stage_expanded_hit": 9,
+      "stage_nominal_or_expanded_miss": 3,
+      "stage_stable_by80": 9,
+      "stage_stable_by80_through160": 9,
+      "stage_stable_by160": 9,
+      "stage_stable_open_by80": 7,
+      "stage_stable_open_by160": 7,
+      "stage_reversal": 0,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 3,
+      "teacher_timely_stage_not_timely": 0,
+      "both_timely": 7,
+      "overlap_320": 5
+    },
+    "20|B|qualified": {
+      "total": 8,
+      "teacher_nominal_hit": 6,
+      "teacher_expanded_hit": 6,
+      "teacher_nominal_or_expanded_miss": 1,
+      "teacher_stable_by80": 6,
+      "teacher_stable_by80_through160": 7,
+      "teacher_stable_by160": 6,
+      "teacher_stable_open_by80": 6,
+      "teacher_stable_open_by160": 6,
+      "teacher_reversal": 1,
+      "teacher_late_stable": 1,
+      "teacher_expanded_only": 1,
+      "teacher_no_measured_hit": 1,
+      "stage_nominal_hit": 7,
+      "stage_expanded_hit": 7,
+      "stage_nominal_or_expanded_miss": 1,
+      "stage_stable_by80": 7,
+      "stage_stable_by80_through160": 7,
+      "stage_stable_by160": 7,
+      "stage_stable_open_by80": 5,
+      "stage_stable_open_by160": 5,
+      "stage_reversal": 0,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 1,
+      "teacher_timely_stage_not_timely": 0,
+      "both_timely": 6,
+      "overlap_320": 4
+    },
+    "20|B|qualified_no_successor_320": {
+      "total": 4,
+      "teacher_nominal_hit": 4,
+      "teacher_expanded_hit": 3,
+      "teacher_nominal_or_expanded_miss": 0,
+      "teacher_stable_by80": 3,
+      "teacher_stable_by80_through160": 4,
+      "teacher_stable_by160": 3,
+      "teacher_stable_open_by80": 3,
+      "teacher_stable_open_by160": 3,
+      "teacher_reversal": 1,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 0,
+      "stage_nominal_hit": 4,
+      "stage_expanded_hit": 4,
+      "stage_nominal_or_expanded_miss": 0,
+      "stage_stable_by80": 4,
+      "stage_stable_by80_through160": 4,
+      "stage_stable_by160": 4,
+      "stage_stable_open_by80": 3,
+      "stage_stable_open_by160": 3,
+      "stage_reversal": 0,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 0,
+      "teacher_timely_stage_not_timely": 0,
+      "both_timely": 3,
+      "overlap_320": 0
+    },
+    "20|A|intent": {
+      "total": 12,
+      "teacher_nominal_hit": 12,
+      "teacher_expanded_hit": 10,
+      "teacher_nominal_or_expanded_miss": 0,
+      "teacher_stable_by80": 10,
+      "teacher_stable_by80_through160": 12,
+      "teacher_stable_by160": 10,
+      "teacher_stable_open_by80": 8,
+      "teacher_stable_open_by160": 8,
+      "teacher_reversal": 2,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 0,
+      "stage_nominal_hit": 6,
+      "stage_expanded_hit": 5,
+      "stage_nominal_or_expanded_miss": 6,
+      "stage_stable_by80": 5,
+      "stage_stable_by80_through160": 6,
+      "stage_stable_by160": 5,
+      "stage_stable_open_by80": 4,
+      "stage_stable_open_by160": 4,
+      "stage_reversal": 1,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 6,
+      "teacher_timely_stage_not_timely": 5,
+      "both_timely": 5,
+      "overlap_320": 6
+    },
+    "20|A|qualified": {
+      "total": 12,
+      "teacher_nominal_hit": 12,
+      "teacher_expanded_hit": 10,
+      "teacher_nominal_or_expanded_miss": 0,
+      "teacher_stable_by80": 10,
+      "teacher_stable_by80_through160": 12,
+      "teacher_stable_by160": 10,
+      "teacher_stable_open_by80": 8,
+      "teacher_stable_open_by160": 8,
+      "teacher_reversal": 2,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 0,
+      "stage_nominal_hit": 6,
+      "stage_expanded_hit": 5,
+      "stage_nominal_or_expanded_miss": 6,
+      "stage_stable_by80": 5,
+      "stage_stable_by80_through160": 6,
+      "stage_stable_by160": 5,
+      "stage_stable_open_by80": 4,
+      "stage_stable_open_by160": 4,
+      "stage_reversal": 1,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 6,
+      "teacher_timely_stage_not_timely": 5,
+      "both_timely": 5,
+      "overlap_320": 6
+    },
+    "20|A|qualified_no_successor_320": {
+      "total": 6,
+      "teacher_nominal_hit": 6,
+      "teacher_expanded_hit": 6,
+      "teacher_nominal_or_expanded_miss": 0,
+      "teacher_stable_by80": 6,
+      "teacher_stable_by80_through160": 6,
+      "teacher_stable_by160": 6,
+      "teacher_stable_open_by80": 5,
+      "teacher_stable_open_by160": 5,
+      "teacher_reversal": 0,
+      "teacher_late_stable": 0,
+      "teacher_expanded_only": 0,
+      "teacher_no_measured_hit": 0,
+      "stage_nominal_hit": 3,
+      "stage_expanded_hit": 3,
+      "stage_nominal_or_expanded_miss": 3,
+      "stage_stable_by80": 3,
+      "stage_stable_by80_through160": 3,
+      "stage_stable_by160": 3,
+      "stage_stable_open_by80": 3,
+      "stage_stable_open_by160": 3,
+      "stage_reversal": 0,
+      "stage_late_stable": 0,
+      "stage_expanded_only": 0,
+      "stage_no_measured_hit": 3,
+      "teacher_timely_stage_not_timely": 3,
+      "both_timely": 3,
+      "overlap_320": 0
+    }
+  },
+  "nominal_stage_parity": {
+    "10": {
+      "compared": 1152,
+      "finite_match": 1152,
+      "max_abs": 0.0
+    },
+    "20": {
+      "compared": 1152,
+      "finite_match": 1152,
+      "max_abs": 0.0
+    }
+  },
+  "focused_tests": 12,
+  "training_updates": 0,
+  "decision": "RESEARCH_ONLY; true length necessary not sufficient; no batch/padded reuse; evaluate timely open-negative identity before training"
+}
