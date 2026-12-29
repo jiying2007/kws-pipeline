@@ -82,3 +82,47 @@ def calibrate(dev, group_budgets):
     if retained:
         cutoff = min(retained)
     return {'status':'FINITE','threshold':cutoff,'positive_hits':len(retained),'bounds':bounds}
+
+
+def calibrate_matched(dev, group_budgets, ends, low_frames, cooldown_samples,
+                      early_samples=1600, late_samples=12000):
+    """Select by actual callbacks matching nominal end, not by isolated score.
+
+    'ends' maps each positive trace to its predeclared word end. The negative
+    budgets still constrain affected traces. Extra positive-trace callbacks
+    are counted separately, and fewer extras breaks matched-count ties.
+    This is a CAL policy, not proof of an independently annotated word end.
+    """
+    dev=list(dev)
+    peak=calibrate(dev,group_budgets)
+    positives=[(k,s,c) for k,g,s,c in dev if g=='positive']
+    _need(set(ends)=={k for k,_,_ in positives},'end coverage mismatch')
+    _need(all(type(x) is int and x>=0 for x in ends.values()),'invalid end')
+    _need(type(early_samples) is int and early_samples>=0 and
+          type(late_samples) is int and late_samples>=0,'invalid match window')
+    if peak['threshold'] is None:
+        return dict(peak,matched=0,extra=0)
+    finite=[r['critical_peak'] for r in peak['bounds'].values() if r['critical_peak'] is not None]
+    floor=math.nextafter(max(finite),math.inf) if finite else -math.inf
+    # Raising threshold just above a score changes the crossing state even
+    # when there is no positive score exactly at that new threshold.
+    vals={float(floor)} if math.isfinite(floor) else set()
+    for _,s,_ in positives:
+        for v in s:
+            if math.isfinite(v) and v>=floor:
+                vals.add(v)
+                up=math.nextafter(v,math.inf)
+                if math.isfinite(up): vals.add(up)
+    _need(bool(vals),'no finite candidate')
+    best=None
+    for t in sorted(vals):
+        matched=extra=0
+        for k,s,c in positives:
+            hits=replay(s,c,t,low_frames,cooldown_samples)
+            found=any(ends[k]-early_samples<=v<=ends[k]+late_samples for v in hits)
+            matched+=found;extra+=len(hits)-int(found)
+        rank=(matched,-extra,t)
+        if best is None or rank>best[0]:best=(rank,t)
+    rank,t=best
+    return dict(peak,threshold=t,positive_hits=sum(max(s)>=t for _,s,_ in positives),
+                matched=rank[0],extra=-rank[1],candidates=len(vals))
