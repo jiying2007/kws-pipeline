@@ -251,7 +251,8 @@ def check_active_run_queries(source: str) -> None:
         duplicate = pages(history[:101])
         duplicate[-1]['workflow_runs'][0]['id'] = 0
         invalid = (
-            '', 'not-json', 'null', '[]', '{}',
+            '', '   ', 'not-json', 'null', '[]', '{}',
+            json.dumps(pages([])) + '\n' + json.dumps(pages([])),
             [dict(total_count=None, workflow_runs=[])],
             [dict(total_count=True, workflow_runs=[])],
             [dict(total_count='0', workflow_runs=[])],
