@@ -1469,3 +1469,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1260：噪声预训练表示与配对教师蒸馏
 
 [等预算训练与自动端点实证](PRETRAINED_NOISE_DISTILL.zh-CN.md)：旧stage1噪声鲁棒性改善，四候选未晋升。
+
+### V1261：独立噪声相关性蒸馏
+
+[新普通词与同gate成对实验](PAIRED_CROSSCORR_NOISE.zh-CN.md)：共享与独立教师等表现，六权重否决。
