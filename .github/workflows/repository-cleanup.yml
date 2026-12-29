@@ -250,7 +250,12 @@ jobs:
             response="$(gh api --paginate --slurp -X GET \
               "repos/${GITHUB_REPOSITORY}/actions/runs" \
               -f branch="${candidate}" -f per_page=100)" || return 1
-            jq -er --arg branch "$candidate" '
+            # Slurp makes empty input explicit on jq versions that exit zero
+            # without evaluating a filter when there is no JSON value.
+            jq -ser --arg branch "$candidate" '
+              if length != 1 then
+                error("expected exactly one workflow-runs response")
+              else .[0] end |
               if type != "array" or length == 0 then
                 error("missing workflow-runs pages")
               elif any(.[]; type != "object" or (.total_count | type) != "number" or
