@@ -1421,3 +1421,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1248：Qwen历史原件与新语音嵌入
 
 [六臂真实实训](QWEN_RECOVERY_SPEECH_EMBEDDINGS.zh-CN.md)：原件恢复，预训练80ms优于同钟随机头但不及原宽域，均不晋升。
+
+### V1249：Qwen历史绑定及真实高频对照
+
+[结果](QWEN_BRIDGE_FINE_CLOCK.zh-CN.md)：4/4精确派生；高频未胜重复，20ms全blank，淘汰。

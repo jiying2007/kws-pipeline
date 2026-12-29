@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1248
+    1249
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15164,6 +15164,21 @@
         "仅独立普通CAL V1244设分带门槛，曝光普通CHECK V1247冻结；1152学生前向504720 C11窗72前缀最大2.385e-6，12 focused tests通过。A条件0/11→7/11→7/11，替代删音缺前缀交叉0/0/0/0→0/0/0/10→1/1/0/12；B条件0/9→1/9→1/9，错0→0/1/0/2→1/0/0/0；自由0/48，编辑344→233→229/344及344→219→227/344。不及V1244强20ms基线，均不晋升。f09b49b12f62a52bcdff7bc31a13bbca0d121363eb2bf98bf3d6c50c475c8bf8"
       ],
       "next_step": "研究同表征20/40ms高频读取或中间空间层，与原20ms强基线同协议和资源量比较，避免再增加无收益窄域整词CTC。Qwen历史中文原始音频隔离保留，后续新英文高质量语料须合法独立生成及真实资格验证。"
+    },
+    {
+      "id": "V1249",
+      "versions": [
+        1249
+      ],
+      "title": "Qwen历史四条派生音频精确恢复及真正高频与因果重复对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "历史映射Git blob 28b29631996804f7eb46eadb92acebe1a4979628绑定4原float与派生WAV/PCM及opaque。真实恢复原始字节，24→16kHz SciPy2/3 Kaiser5 constant，float32重采样后float64 floor量化，4/4 PCM及WAV SHA完全一致，12/12历史ASR绑定精确；非新生成/ASR、未训练准入、仅4中文pilot。初始float64输入0/4核验失败已纠正。08e748809c638dae2e6877d2917b3ed786e2e0f6db4868b3ff8b42d4235d041f",
+        "同V1248普通384 PCM，真正20ms物理窗28452，原80ms缓存重放差最大1.526e-5，24物理前缀；真40从真20取偶数，重复20/40只用最近可见80ms缓存。先前零历史实际前向。8同尺寸独立lane头69355参数，2048实际更新49152呈现，9 focused tests通过。A|true20 2f9dc8bc109f4f2149a4c85352c609e7b80d310ef590b02724f0bcccb021dcc5; A|repeat20 cebd86c12c68f16b24259f4b7253680ac11c7da70cc31850a74c1353241adb89; A|true40 9273e834483db2280b1b1cef1d24eb488b75c2ba8ec18f0ad5e4dc814b94ca2a; A|repeat40 4152db64b30a7a9066d0d49954ccf3941d3766c87f6903e4a8c1ca52bb640f21; B|true20 2ff5352742b7b4159508e677f8e2afc74dd1e5ec8ffde17fecec87016e8aa7c7; B|repeat20 95dd16fb4b5b8a576241aef1e8cb3f03135aee6b98c8f75c9d6c6d6dfe1aad9c; B|true40 9337ee37dfd32aa060096b3e2d1ed51718e99bbfd69be9fd2ad75041c9d322d0; B|repeat40 714cb6ba5d4cc11e4643bb50b445652c2e2f1c9e1c7cb89e5aa130a0465a2ad2；60718fcc79076ab6e84ce7f133a1d402b1503f0957318a145e1114444a4e15ab",
+        "旧普通CAL逐臂分带冻结，曝光CHECK同80ms扫描1.6s历史。1536学生前向672960 C11查询窗96头因果前缀偏差0。A条件真20/重复20/真40/重复40=3/3/5/6 of11，误报2/2/0/0,2/1/0/4,1/0/0/3,1/0/0/4；B条件均0/9，原80为1/9；真正高频不优。另480学生前向，真20 A3614/3614 B3830/3830 argmax blank全帧，真40全blank A43/48 B24/48，原80全blank0/48。e6fb1024072f9b541127c4ceaf8bf22bfdf8470bbcd580091f08ddfdfb93336f；1e9efc4bcd8bf6bee26301c002edb3f439183edc94405568b750681ca11a3f53"
+      ],
+      "next_step": "停止步进加密/简单重复；较早层的局部声学信息和CTC blank-aware训练独立对照，避免以790ms重叠语音嵌入冒充细粒度音素。V1244强基线保留，目标隔离，V3正式产品未验收。"
     }
   ]
 }
