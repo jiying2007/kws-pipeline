@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1253
+    1254
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15239,6 +15239,22 @@
         "额外90新普通词汇语料（3源×5真实最小三元组×孤立/载体×3角色），包括Pocket文本自然生成；Piper/Little孤立V 0/5各、B1/5各；Pocket V3/5 B5/5。载体V Piper4/5 Little3/5 Pocket3/5，至少两根支持4/5 vs孤立0/5；载体B至少两根5/5 vs2/5。原B载体意图15/15但跨家族21/180、删除1/15，不是产品；拒绝V1252 local。总660观察器、852学生前向及920074 C11查询，28物理前缀max0，9项测试。聚合SHA 0479a9c89ee04aa988c61bf64440a8b81770ad6c159c5e36a8fb26dbf77cc38f；原始收据 0bd7efec68937f96f6ecf911c044d686763084603ffea3e81df960027adfa7af；6a6ab99bd0589fa0a8c03d93090f951c685227a27838f55a5371ed8db8a1b598"
       ],
       "next_step": "放弃未核验孤立V/B硬标签扩量，使用多自然词族、多载体和多独立声根，先固定独立真值/未决分层，再构建独立校准和资格训练集；校准不得丢弃未经证实的负例，保持原门禁，不晋升模型。"
+    },
+    {
+      "id": "V1254",
+      "versions": [
+        1254
+      ],
+      "title": "多载体词族与声根隔离资格训练、保守校准及双教师端点上界",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "416实际普通合成PCM 749.529秒、零削波，TRAIN160/CAL128/CHECK128、832两独立观察器前向；独立新词族/前置载体分割，CHECK新增Pocket自然文本根。CHECK原生哈希125/128，不把3重复native当独立语料。B TRAIN双根正例14/20，CHECK双根12/16，条件14/16；A TRAIN18/20、CHECK14/16条件15/16。显著改善语料证据，非声学真值认证。",
+        "V1244独立基线，意图/双根资格/资格加完整路径对比三臂，1152更新27648呈现，8634有效对比对，六权重 A|intent 12c83ef2880cfca8ad5f2d57e58a11e5835eaa84958cdcbb2757c135e77cc05a; A|qualified 6e04233f075cbced9aed5469855a4a305a05615214696f81b6d1214d7e84c98a; A|margin 4c16ab3282bec01cf43f7219a42d34ad23e46e98b66daaef6d4e49df76db0251; B|intent 0404ecbce8c2e145e5a5ada129c88217c2760dfd642edce50cf87a5125cdb7cd; B|qualified a54ecf6198de35ebbfa6b9f3f8f2d534ad9c3ff24333dc760ac25a929898d31f; B|margin 3fe2873318ccfd67bcb57782a3929789d229e101482b96a5a82d36e589851222；运行中A三臂保存后B恢复，冻结schedule SHA逐字节一致。原阈值CHECK A10/15→7/15且跨族6→12/13，B2/14→1/14；六臂均不晋升。两板2048模型前向1514752 C11查询，128物理前缀max1.526e-5。12 tests。",
+        "新CAL含全部新负例，保守max(old,new)不降低；新CAL-only截点冻结后诊断B基线8/14、候选9/14，但各候选替换1/16与删除1/16，跨族4/896，原CAL基线short两个已支持误触、long一个未决误触保留。不是产品阈值。READ词典第一变体EH与自然命令IY不一致，96缓存路径对照：显式Piper双观察器12/12 EH，Pocket HuBERT12/12 IY、ZIPA4/12 IY，保持原登记，不用CHECK后改标签。",
+        "两真实观察器已有物理已知端点输出重新计算跨查询、跨lane完整CTC上界，全部新CAL负例校准 CHECK：hubert|A 15/15，替/删/缺/跨载体/跨族/跨lane=0/0/0/0/0/3，hubert|B 14/14，替/删/缺/跨载体/跨族/跨lane=0/0/0/0/1/0，zipa|A 15/15，替/删/缺/跨载体/跨族/跨lane=0/0/0/0/0/6，zipa|B 14/14，替/删/缺/跨载体/跨族/跨lane=0/0/0/0/0/0；32768路径分数，非流式教师上界、不作晋升依据。公开聚合SHA 0641a980f379b603572f6a56949db788e2a1d124da670d594e9900b674ebc0b0；原始CHECK 9e1c627aa09e7ca7d305b16c39781c7b8ec5b1e60d72f932b90d42da798ba0a8；教师 ef87d53b4530f4f83fbd14ae629fd21ce853cbbf32e85427c50b2b40c4009f69"
+      ],
+      "next_step": "保留V1244；停止宽域头微调、资格只解决语料问题。用新资格语料比较真实教师物理前缀/流式端点定位与小型预训练声学编码器迁移；校准旧可疑负例继续保留；自然词典多变体需先做上下文解析再硬标，严禁利用CHECK重标和降低门禁。"
     }
   ]
 }
