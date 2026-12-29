@@ -1,0 +1,906 @@
+{
+  "scope": "Pure synthetic research. Two ordinary panels, exposed V1264 vs fresh V1266 word families disjoint from specified prior TRAIN and board inventories. Known past synthetic noise-only prelude, no autonomous detection proof; no target, true clean oracle not deployable. Actual 10dB physical crop +160ms, fixed output availability 160\u2013319 samples, original frozen gates. No parameter fit.",
+  "base_public": "91beb6d3b2fdae386c603ec5817c989df5e7807d",
+  "base_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "qualification": {
+    "A": {
+      "intent": 12,
+      "individual": 12,
+      "cross": 12
+    },
+    "B": {
+      "intent": 12,
+      "individual": 9,
+      "cross": 8
+    }
+  },
+  "fresh": {
+    "clips": 96,
+    "seconds": 169.5295625,
+    "streams": 24,
+    "stream_seconds": 156.04,
+    "source_clipped": 0,
+    "qualification_sha": "f2ee56c82b60bbd988d98fa8babac1e03018c607a96f098cf11a92d7b7b90b84",
+    "design_sha": "ecf77fc0be3f329f330a52e03af003ff28a31f4fa3496a8f8395cc8633c5b78b",
+    "stream_sha": "42a90f1d8b3ee909900ffa6c239ff54c453dc2da97c550a06f50453b139143e8"
+  },
+  "receipts": {
+    "exposed": {
+      "receipt": {
+        "scope": "10dB same physical crop; per-slot fixed noise scale prescribed by synthetic setup, known earlier 0.8s noise-only prelude profile. Causal availability exact, no enhancement future beyond physical cut. Compare raw, WOLA, 50% injection, true clean oracle (not candidate). Original frozen ZIPA gate, independent HuBERT relative transcript winner separate. Two sampled offsets 0/160 do not establish continuous stability, no tuning. Fresh word families independent of specified prior boards. Research only.",
+        "forwards": {
+          "zipa": 768,
+          "hubert": 384
+        },
+        "path_queries": 69120,
+        "seconds": 196.6559755210037,
+        "host_frontend_ms_per_audio_s": 4.094809846762755,
+        "result": {
+          "0|raw|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 10,
+            "hit": 10,
+            "false": 1,
+            "finite_qualified": 11
+          },
+          "0|raw|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 2,
+            "hit": 4,
+            "false": 0,
+            "finite_qualified": 2
+          },
+          "0|wola|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 11,
+            "hit": 11,
+            "false": 1,
+            "finite_qualified": 12
+          },
+          "0|wola|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 2,
+            "hit": 3,
+            "false": 0,
+            "finite_qualified": 2
+          },
+          "0|inject|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 11,
+            "hit": 11,
+            "false": 1,
+            "finite_qualified": 11
+          },
+          "0|inject|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 2,
+            "hit": 4,
+            "false": 0,
+            "finite_qualified": 2
+          },
+          "0|clean_oracle|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 12,
+            "hit": 12,
+            "false": 0,
+            "finite_qualified": 12
+          },
+          "0|clean_oracle|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 8,
+            "hit": 9,
+            "false": 0,
+            "finite_qualified": 8
+          },
+          "160|raw|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 10,
+            "hit": 10,
+            "false": 1,
+            "finite_qualified": 12
+          },
+          "160|raw|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 0,
+            "hit": 2,
+            "false": 0,
+            "finite_qualified": 0
+          },
+          "160|wola|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 11,
+            "hit": 11,
+            "false": 1,
+            "finite_qualified": 12
+          },
+          "160|wola|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 2,
+            "hit": 3,
+            "false": 0,
+            "finite_qualified": 2
+          },
+          "160|inject|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 11,
+            "hit": 11,
+            "false": 1,
+            "finite_qualified": 12
+          },
+          "160|inject|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 2,
+            "hit": 4,
+            "false": 0,
+            "finite_qualified": 2
+          },
+          "160|clean_oracle|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 12,
+            "hit": 12,
+            "false": 1,
+            "finite_qualified": 12
+          },
+          "160|clean_oracle|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 8,
+            "hit": 9,
+            "false": 0,
+            "finite_qualified": 8
+          }
+        },
+        "rows_sha": "d51666ec6b7b33c2e01601c5dea13708c204ed4eb82661161fc8d15ebb128365",
+        "pcm_sha": "9b1446c495d7eeecab2c782f4bb60b9f858824a6f6f9fd908afbd9b3cd370af7",
+        "post_sha": "a17dabc0a2ddaded7bd8b476dde94d64a34cae02a54fecb90511b324b3dbfee6"
+      },
+      "summary": {
+        "raw|A": {
+          "total": 48,
+          "dual_match": 27,
+          "free_role": 3,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 5,
+          "qualified_independent": 5,
+          "qualified_hit0": 10,
+          "qualified_hit160": 10,
+          "qualified_two_hits": 10,
+          "qualified_two_open": 8,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 0,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 2,
+          "median_snr_db": 9.999998703807115,
+          "qualified_snr_db": 9.99999772578013,
+          "availability_min_max": [
+            160,
+            314
+          ],
+          "source_false0": 1,
+          "source_false160": 1
+        },
+        "raw|B": {
+          "total": 48,
+          "dual_match": 24,
+          "free_role": 0,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 1,
+          "qualified_independent": 0,
+          "qualified_hit0": 2,
+          "qualified_hit160": 0,
+          "qualified_two_hits": 0,
+          "qualified_two_open": 0,
+          "qualified_clean_recoverable": 8,
+          "qualified_gained": 0,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 6,
+          "median_snr_db": 10.000006531818256,
+          "qualified_snr_db": 10.000025515314967,
+          "availability_min_max": [
+            160,
+            313
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        },
+        "wola|A": {
+          "total": 48,
+          "dual_match": 32,
+          "free_role": 3,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 6,
+          "qualified_independent": 6,
+          "qualified_hit0": 11,
+          "qualified_hit160": 11,
+          "qualified_two_hits": 11,
+          "qualified_two_open": 9,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 1,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 2,
+          "median_snr_db": 12.543331704697742,
+          "qualified_snr_db": 12.44296500774637,
+          "availability_min_max": [
+            160,
+            314
+          ],
+          "source_false0": 1,
+          "source_false160": 1
+        },
+        "wola|B": {
+          "total": 48,
+          "dual_match": 25,
+          "free_role": 0,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 0,
+          "qualified_independent": 0,
+          "qualified_hit0": 2,
+          "qualified_hit160": 2,
+          "qualified_two_hits": 2,
+          "qualified_two_open": 2,
+          "qualified_clean_recoverable": 8,
+          "qualified_gained": 0,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 6,
+          "median_snr_db": 12.534723708872884,
+          "qualified_snr_db": 12.566263783878014,
+          "availability_min_max": [
+            160,
+            313
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        },
+        "inject|A": {
+          "total": 48,
+          "dual_match": 30,
+          "free_role": 2,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 6,
+          "qualified_independent": 6,
+          "qualified_hit0": 11,
+          "qualified_hit160": 11,
+          "qualified_two_hits": 11,
+          "qualified_two_open": 9,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 1,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 2,
+          "median_snr_db": 11.36552621126436,
+          "qualified_snr_db": 11.306158249669934,
+          "availability_min_max": [
+            160,
+            314
+          ],
+          "source_false0": 1,
+          "source_false160": 1
+        },
+        "inject|B": {
+          "total": 48,
+          "dual_match": 24,
+          "free_role": 0,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 1,
+          "qualified_independent": 0,
+          "qualified_hit0": 2,
+          "qualified_hit160": 2,
+          "qualified_two_hits": 2,
+          "qualified_two_open": 2,
+          "qualified_clean_recoverable": 8,
+          "qualified_gained": 0,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 6,
+          "median_snr_db": 11.325105927869284,
+          "qualified_snr_db": 11.316682342336426,
+          "availability_min_max": [
+            160,
+            313
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        },
+        "clean_oracle|A": {
+          "total": 48,
+          "dual_match": 47,
+          "free_role": 14,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 12,
+          "qualified_independent": 12,
+          "qualified_hit0": 12,
+          "qualified_hit160": 12,
+          "qualified_two_hits": 12,
+          "qualified_two_open": 10,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 2,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 2,
+          "median_snr_db": 224.43162116920053,
+          "qualified_snr_db": 223.86392607496447,
+          "availability_min_max": [
+            160,
+            314
+          ],
+          "source_false0": 0,
+          "source_false160": 1
+        },
+        "clean_oracle|B": {
+          "total": 48,
+          "dual_match": 40,
+          "free_role": 12,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 6,
+          "qualified_independent": 6,
+          "qualified_hit0": 8,
+          "qualified_hit160": 8,
+          "qualified_two_hits": 8,
+          "qualified_two_open": 8,
+          "qualified_clean_recoverable": 8,
+          "qualified_gained": 6,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 6,
+          "median_snr_db": 226.93629019470706,
+          "qualified_snr_db": 227.65259139866419,
+          "availability_min_max": [
+            160,
+            313
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        }
+      },
+      "raw_wola_diagnostic": {
+        "A|0": {
+          "qualified_union": 11,
+          "qualified_intersection": 10,
+          "false_union": 1,
+          "false_intersection": 1
+        },
+        "A|160": {
+          "qualified_union": 11,
+          "qualified_intersection": 10,
+          "false_union": 1,
+          "false_intersection": 1
+        },
+        "B|0": {
+          "qualified_union": 2,
+          "qualified_intersection": 2,
+          "false_union": 0,
+          "false_intersection": 0
+        },
+        "B|160": {
+          "qualified_union": 2,
+          "qualified_intersection": 0,
+          "false_union": 0,
+          "false_intersection": 0
+        }
+      },
+      "prior_teacher_parity": {
+        "total": 2304,
+        "finite_match": 2304,
+        "max_abs": 0.0
+      }
+    },
+    "fresh": {
+      "receipt": {
+        "scope": "10dB same physical crop; per-slot fixed noise scale prescribed by synthetic setup, known earlier 0.8s noise-only prelude profile. Causal availability exact, no enhancement future beyond physical cut. Compare raw, WOLA, 50% injection, true clean oracle (not candidate). Original frozen ZIPA gate, independent HuBERT relative transcript winner separate. Two sampled offsets 0/160 do not establish continuous stability, no tuning. Fresh word families independent of specified prior boards. Research only.",
+        "forwards": {
+          "zipa": 768,
+          "hubert": 384
+        },
+        "path_queries": 69120,
+        "seconds": 139.12997927599645,
+        "host_frontend_ms_per_audio_s": 3.846536985891896,
+        "result": {
+          "0|raw|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 9,
+            "hit": 9,
+            "false": 0,
+            "finite_qualified": 11
+          },
+          "0|raw|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 3,
+            "hit": 3,
+            "false": 1,
+            "finite_qualified": 4
+          },
+          "0|wola|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 8,
+            "hit": 8,
+            "false": 0,
+            "finite_qualified": 11
+          },
+          "0|wola|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 4,
+            "hit": 4,
+            "false": 1,
+            "finite_qualified": 6
+          },
+          "0|inject|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 9,
+            "hit": 9,
+            "false": 0,
+            "finite_qualified": 11
+          },
+          "0|inject|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 4,
+            "hit": 4,
+            "false": 1,
+            "finite_qualified": 5
+          },
+          "0|clean_oracle|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 12,
+            "hit": 12,
+            "false": 0,
+            "finite_qualified": 12
+          },
+          "0|clean_oracle|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 7,
+            "hit": 10,
+            "false": 0,
+            "finite_qualified": 8
+          },
+          "160|raw|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 8,
+            "hit": 8,
+            "false": 0,
+            "finite_qualified": 11
+          },
+          "160|raw|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 3,
+            "hit": 3,
+            "false": 0,
+            "finite_qualified": 4
+          },
+          "160|wola|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 8,
+            "hit": 8,
+            "false": 0,
+            "finite_qualified": 11
+          },
+          "160|wola|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 4,
+            "hit": 4,
+            "false": 0,
+            "finite_qualified": 5
+          },
+          "160|inject|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 8,
+            "hit": 8,
+            "false": 0,
+            "finite_qualified": 11
+          },
+          "160|inject|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 4,
+            "hit": 4,
+            "false": 0,
+            "finite_qualified": 5
+          },
+          "160|clean_oracle|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 12,
+            "hit": 12,
+            "false": 0,
+            "finite_qualified": 12
+          },
+          "160|clean_oracle|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 8,
+            "hit": 11,
+            "false": 0,
+            "finite_qualified": 8
+          }
+        },
+        "rows_sha": "116431c5ca895f9fd2f9b0c521e38d5c8f613903d186274eeae257a75222e35e",
+        "pcm_sha": "7294ca0e414a4219859510424ab3cd0f9f0f4b43cd7740ba0a1f6aa35f4b8ee6",
+        "post_sha": "bfd105c8ffe4927bc94fdfe703baeb3efd3b0bbf1fe6ee9f8c196856680ee649"
+      },
+      "summary": {
+        "raw|A": {
+          "total": 48,
+          "dual_match": 20,
+          "free_role": 0,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 3,
+          "qualified_independent": 3,
+          "qualified_hit0": 9,
+          "qualified_hit160": 8,
+          "qualified_two_hits": 8,
+          "qualified_two_open": 8,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 0,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 3,
+          "median_snr_db": 9.999997640358862,
+          "qualified_snr_db": 10.000024245704799,
+          "availability_min_max": [
+            160,
+            319
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        },
+        "raw|B": {
+          "total": 48,
+          "dual_match": 21,
+          "free_role": 0,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 0,
+          "qualified_independent": 0,
+          "qualified_hit0": 3,
+          "qualified_hit160": 3,
+          "qualified_two_hits": 3,
+          "qualified_two_open": 1,
+          "qualified_clean_recoverable": 7,
+          "qualified_gained": 0,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 4,
+          "median_snr_db": 9.999983263818647,
+          "qualified_snr_db": 9.99996304206811,
+          "availability_min_max": [
+            163,
+            319
+          ],
+          "source_false0": 1,
+          "source_false160": 0
+        },
+        "wola|A": {
+          "total": 48,
+          "dual_match": 33,
+          "free_role": 1,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 5,
+          "qualified_independent": 5,
+          "qualified_hit0": 8,
+          "qualified_hit160": 8,
+          "qualified_two_hits": 7,
+          "qualified_two_open": 7,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 0,
+          "qualified_lost": 1,
+          "qualified_raw_missing_clean_present": 3,
+          "median_snr_db": 12.434003627476265,
+          "qualified_snr_db": 12.302389463675677,
+          "availability_min_max": [
+            160,
+            319
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        },
+        "wola|B": {
+          "total": 48,
+          "dual_match": 23,
+          "free_role": 0,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 1,
+          "qualified_independent": 1,
+          "qualified_hit0": 4,
+          "qualified_hit160": 4,
+          "qualified_two_hits": 4,
+          "qualified_two_open": 2,
+          "qualified_clean_recoverable": 7,
+          "qualified_gained": 1,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 4,
+          "median_snr_db": 12.175347624535357,
+          "qualified_snr_db": 12.246241506296295,
+          "availability_min_max": [
+            163,
+            319
+          ],
+          "source_false0": 1,
+          "source_false160": 0
+        },
+        "inject|A": {
+          "total": 48,
+          "dual_match": 26,
+          "free_role": 1,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 5,
+          "qualified_independent": 5,
+          "qualified_hit0": 9,
+          "qualified_hit160": 8,
+          "qualified_two_hits": 8,
+          "qualified_two_open": 8,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 0,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 3,
+          "median_snr_db": 11.251227684320362,
+          "qualified_snr_db": 11.188244974550294,
+          "availability_min_max": [
+            160,
+            319
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        },
+        "inject|B": {
+          "total": 48,
+          "dual_match": 24,
+          "free_role": 0,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 1,
+          "qualified_independent": 1,
+          "qualified_hit0": 4,
+          "qualified_hit160": 4,
+          "qualified_two_hits": 4,
+          "qualified_two_open": 2,
+          "qualified_clean_recoverable": 7,
+          "qualified_gained": 1,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 4,
+          "median_snr_db": 11.1562871506154,
+          "qualified_snr_db": 11.210011033458041,
+          "availability_min_max": [
+            163,
+            319
+          ],
+          "source_false0": 1,
+          "source_false160": 0
+        },
+        "clean_oracle|A": {
+          "total": 48,
+          "dual_match": 42,
+          "free_role": 2,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 12,
+          "independent_pos": 10,
+          "qualified_independent": 10,
+          "qualified_hit0": 12,
+          "qualified_hit160": 12,
+          "qualified_two_hits": 12,
+          "qualified_two_open": 12,
+          "qualified_clean_recoverable": 12,
+          "qualified_gained": 3,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 3,
+          "median_snr_db": 222.50382735610944,
+          "qualified_snr_db": 227.3086104579709,
+          "availability_min_max": [
+            160,
+            319
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        },
+        "clean_oracle|B": {
+          "total": 48,
+          "dual_match": 42,
+          "free_role": 8,
+          "clipped": 0,
+          "intent": 12,
+          "in_cross": 8,
+          "independent_pos": 8,
+          "qualified_independent": 7,
+          "qualified_hit0": 7,
+          "qualified_hit160": 8,
+          "qualified_two_hits": 7,
+          "qualified_two_open": 7,
+          "qualified_clean_recoverable": 7,
+          "qualified_gained": 4,
+          "qualified_lost": 0,
+          "qualified_raw_missing_clean_present": 4,
+          "median_snr_db": 220.42310534761728,
+          "qualified_snr_db": 218.7134996634855,
+          "availability_min_max": [
+            163,
+            319
+          ],
+          "source_false0": 0,
+          "source_false160": 0
+        }
+      },
+      "raw_wola_diagnostic": {
+        "A|0": {
+          "qualified_union": 9,
+          "qualified_intersection": 8,
+          "false_union": 0,
+          "false_intersection": 0
+        },
+        "A|160": {
+          "qualified_union": 8,
+          "qualified_intersection": 8,
+          "false_union": 0,
+          "false_intersection": 0
+        },
+        "B|0": {
+          "qualified_union": 4,
+          "qualified_intersection": 3,
+          "false_union": 1,
+          "false_intersection": 1
+        },
+        "B|160": {
+          "qualified_union": 4,
+          "qualified_intersection": 3,
+          "false_union": 0,
+          "false_intersection": 0
+        }
+      }
+    }
+  },
+  "retention": {
+    "20": {
+      "receipt": {
+        "scope": "20dB / clean retention, nominal same physical crop; per-slot fixed noise scale prescribed by synthetic setup, known earlier 0.8s noise-only prelude profile. Causal availability exact, no enhancement future beyond physical cut. Compare raw, WOLA, 50% injection, true clean oracle (not candidate). Original frozen ZIPA gate, independent HuBERT relative transcript winner separate. Two sampled offsets 0/160 do not establish continuous stability, no tuning. Fresh word families independent of specified prior boards. Research only.",
+        "forwards": {
+          "zipa": 192
+        },
+        "path_queries": 16128,
+        "seconds": 28.117765202987357,
+        "host_frontend_ms_per_audio_s": 2.7819125505195634,
+        "result": {
+          "0|raw|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 11,
+            "hit": 11,
+            "false": 0,
+            "finite_qualified": 12
+          },
+          "0|raw|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 6,
+            "hit": 7,
+            "false": 0,
+            "finite_qualified": 8
+          },
+          "0|inject|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 11,
+            "hit": 11,
+            "false": 0,
+            "finite_qualified": 12
+          },
+          "0|inject|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 7,
+            "hit": 8,
+            "false": 0,
+            "finite_qualified": 8
+          }
+        },
+        "rows_sha": "f83d20b1ff212df18b9b4e57382f2e28e81f4e0af5a8c0c1612a40e615f1abd1",
+        "pcm_sha": "0236de14e394c99558aa225d8d2ec081e5ef33996610b97fd8258fe1ef54d7c9",
+        "post_sha": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+      },
+      "waveform_changed": 96,
+      "max_abs_int16": 1223
+    },
+    "clean": {
+      "receipt": {
+        "scope": "20dB / clean retention, nominal same physical crop; per-slot fixed noise scale prescribed by synthetic setup, known earlier 0.8s noise-only prelude profile. Causal availability exact, no enhancement future beyond physical cut. Compare raw, WOLA, 50% injection, true clean oracle (not candidate). Original frozen ZIPA gate, independent HuBERT relative transcript winner separate. Two sampled offsets 0/160 do not establish continuous stability, no tuning. Fresh word families independent of specified prior boards. Research only.",
+        "forwards": {
+          "zipa": 192
+        },
+        "path_queries": 16128,
+        "seconds": 18.402888640004676,
+        "host_frontend_ms_per_audio_s": 3.214488448355278,
+        "result": {
+          "0|raw|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 12,
+            "hit": 12,
+            "false": 0,
+            "finite_qualified": 12
+          },
+          "0|raw|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 7,
+            "hit": 10,
+            "false": 0,
+            "finite_qualified": 8
+          },
+          "0|inject|A": {
+            "intended": 12,
+            "qualified": 12,
+            "qualified_hit": 12,
+            "hit": 12,
+            "false": 0,
+            "finite_qualified": 12
+          },
+          "0|inject|B": {
+            "intended": 12,
+            "qualified": 8,
+            "qualified_hit": 7,
+            "hit": 10,
+            "false": 0,
+            "finite_qualified": 8
+          }
+        },
+        "rows_sha": "e24ceb0cc9a185bf0b163ea0f815c150fd12066cf09255227677bb9427f1ff28",
+        "pcm_sha": "22a455ebc8d85e6aa81d465fe7358e2000d83c79712a21b21e53c1c51e388fe1",
+        "post_sha": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+      },
+      "waveform_changed": 72,
+      "max_abs_int16": 298
+    }
+  },
+  "forwards": 2880,
+  "path_queries": 170496,
+  "focused_tests": 15,
+  "train_updates": 0,
+  "unity_pcm_crops": 576,
+  "prefix_parity_pairs": 192,
+  "decision": "RESEARCH_ONLY; KEEP_INJECTION_AS_TEACHER_SIDE_CONTROL; small repeatable qualified gain versus raw, no product gate; B recall still insufficient, stronger noise-robust teacher required",
+  "upstream_enhancement_download": "Official GitHub release metadata request failed HTTP403; no DeepFilterNet inference claimed. Local train-free baseline actual."
+}

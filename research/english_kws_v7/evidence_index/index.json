@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1265
+    1266
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15418,6 +15418,23 @@
         "实际6208有效模型前向（另有首轮中断不计）、258048精确路径、0训练；聚合SHA 1be0deaae92db78dc0b6c0726cff3db9e7a0bcc33a7eb5f632997824b6061211。不晋升。不由条件CTC占用 self-validate，保留单例与右边缘防护和完整物理cut证据。"
       ],
       "next_step": "按teacher timely/open-stable分层仅在老师已证明完整词身份且可及时拒绝的普通词族上做时钟对齐的监督；若老师本身无稳定证据，优先解决声学老师/独立发音验证或实际连续候选边界，禁止直接堆叠学生蒸馏和阈值。"
+    },
+    {
+      "id": "V1266",
+      "versions": [
+        1266
+      ],
+      "title": "可用噪声前导 WOLA 与强老师完整词证据的干净上界对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "根据V1265 B老师10dB稳定不足，实际做固定0.8s过去噪声前导估计，20ms/10ms FFT WOLA mild .35幅度floor，50%原音注入，真干净oracle仅诊断。每cut真实前缀，不读取决策之后；输出可用延迟160–319样本。576 PCM unity exact，192短长增强输出逐值相同，15 focused测试。官方DeepFilterNet release metadata HTTP403，未执行DeepFilterNet，不视为模型失败。",
+        "新普通词族96合成PCM、169.5295625秒、0 clip、192双观察器前向；A12/12、B8/12跨root支持；新24流 156.04s。V1264 exposed和V1266 fresh两板固定10dB、0/160ms，老师原门槛，独立HuBERT真实相对身份辅助。V1265原老师2304个score有限集合与数值完全一致。",
+        "exposed raw A qualified0/160 10/10，two-open 8，nominal同双观察器5，全query非目标误触0/160 1/1，SNR 10.00dB。 exposed raw B qualified0/160 2/0，two-open 0，nominal同双观察器0，全query非目标误触0/160 0/0，SNR 10.00dB。 exposed wola A qualified0/160 11/11，two-open 9，nominal同双观察器6，全query非目标误触0/160 1/1，SNR 12.54dB。 exposed wola B qualified0/160 2/2，two-open 2，nominal同双观察器0，全query非目标误触0/160 0/0，SNR 12.53dB。 exposed inject A qualified0/160 11/11，two-open 9，nominal同双观察器6，全query非目标误触0/160 1/1，SNR 11.37dB。 exposed inject B qualified0/160 2/2，two-open 2，nominal同双观察器0，全query非目标误触0/160 0/0，SNR 11.33dB。 exposed clean_oracle A qualified0/160 12/12，two-open 10，nominal同双观察器12，全query非目标误触0/160 0/1，SNR clean oracle。 exposed clean_oracle B qualified0/160 8/8，two-open 8，nominal同双观察器6，全query非目标误触0/160 0/0，SNR clean oracle。 fresh raw A qualified0/160 9/8，two-open 8，nominal同双观察器3，全query非目标误触0/160 0/0，SNR 10.00dB。 fresh raw B qualified0/160 3/3，two-open 1，nominal同双观察器0，全query非目标误触0/160 1/0，SNR 10.00dB。 fresh wola A qualified0/160 8/8，two-open 7，nominal同双观察器5，全query非目标误触0/160 0/0，SNR 12.43dB。 fresh wola B qualified0/160 4/4，two-open 2，nominal同双观察器1，全query非目标误触0/160 1/0，SNR 12.18dB。 fresh inject A qualified0/160 9/8，two-open 8，nominal同双观察器5，全query非目标误触0/160 0/0，SNR 11.25dB。 fresh inject B qualified0/160 4/4，two-open 2，nominal同双观察器1，全query非目标误触0/160 1/0，SNR 11.16dB。 fresh clean_oracle A qualified0/160 12/12，two-open 12，nominal同双观察器10，全query非目标误触0/160 0/0，SNR clean oracle。 fresh clean_oracle B qualified0/160 7/8，two-open 7，nominal同双观察器7，全query非目标误触0/160 0/0，SNR clean oracle。",
+        "fresh 20dB nominal, raw A11/12 B6/8 → injection A11/12 B7/8，错误0；clean raw/injection A12/12 B7/8 错误0，72/96波形有变化最大298 int16，不能宣称clean waveform unchanged。曝光10dB B two-open 0→2/8，fresh1→2/8，A exposed 8→9/12 fresh8→8/12，10dB错误数未增加；因此保留原音注入作为教师侧科研控制，但B召回远未达标。干净oracle B exposed8/8，fresh7/8 nominal、8/8 at160，表明噪声/信道是真实瓶颈而非仅阈值。",
+        "实际2880研究前向、170496精确路径、0训练，聚合SHA a0bbacc03d941a2ff2e9dab24e83535637a241efde93e3a49940b40ddf58e2df。增强SNR和双观察器相对支持不代替绝对整词门槛；两采样点不代表连续稳定，无产品晋升。"
+      ],
+      "next_step": "原音注入在两板B小幅可复现改善且20dB与clean guard不恶化，保留教师侧科研控制。B干净oracle远强于10dB，下一代优先更强非商业允许的增强/噪声鲁棒老师及真实独立音素证据。不要以大量弱学生蒸馏或阈值优化替代。"
     }
   ]
 }
