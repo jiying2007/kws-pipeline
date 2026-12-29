@@ -1385,3 +1385,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1239：同可见发音属性蒸馏
 
 [属性教师复审](ATTRIBUTE_ROUTE_REVIEW.zh-CN.md)；[真实训练与淘汰](CAUSAL_ATTRIBUTE_DISTILLATION.zh-CN.md)：2300实际教师前缀、512更新；属性代理拟合改善而事件退化，不晋升。
+
+### V1240：直接音系教师
+
+[PhonoQ 准入及对照](DIRECT_PHONOLOGICAL_TEACHER.zh-CN.md)：352 实际直接教师推理，176 同可见 HuBERT；局部互补但跨组误报未稳健改善，简单替换和组合不晋升。

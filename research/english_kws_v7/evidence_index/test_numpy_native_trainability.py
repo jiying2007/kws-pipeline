@@ -779,3 +779,5 @@ from test_local_evidence import LocalEvidenceTests
 
 from test_phonological_map import PhonologicalMapTests
 from test_dense_lag_contract import DenseLagTests
+
+from test_direct_feature_contract import DirectFeatureTests
