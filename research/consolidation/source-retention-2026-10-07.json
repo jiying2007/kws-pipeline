@@ -15393,9 +15393,9 @@
     {
       "path": ".github/workflows/repository-cleanup.yml",
       "mode": "100644",
-      "bytes": 18351,
-      "sha256": "f076967b173bde1af114d38bb37fed4c998d92f2240150fb4633838ff384ace5",
-      "git_blob_sha1": "3223397bc7db40e8f8c530283d74daeb7ac97584"
+      "bytes": 18633,
+      "sha256": "563f5c91385ff26f2da75df7e891d25c2795fe164f42b1a527f0441fa7262505",
+      "git_blob_sha1": "f1ebcc4cbefa9ed91edc18a650428c0e9a891506"
     },
     {
       "path": ".github/workflows/research-arm-runtime.yml",
@@ -55838,13 +55838,15 @@
       "execution_authority": "Constructed mathematical fixtures and existing offline host tests."
     },
     {
-      "id": "english-v7-industry-metrics-ci-retention-20261229",
-      "date": "2026-12-29",
-      "base_commit": "1c23c9c1a8d145f4dcabe4836fe29f013e52419e",
-      "workflow_source_commit": "d89f64c3f9c9cde1832dcadefe1085506c6252e6",
-      "previous_manifest_sha256": "85e86da534a43150e0c3207ff478828de589978daa27cb8a2d9b350af27ae910",
+      "id": "english-v7-common-word-evidence-readback-20261218",
+      "date": "2026-12-18",
+      "base_commit": "244b41d9f4ff971d34217c76fa1f55089513e698",
+      "workflow_source_commit": "1e9dbc2ccdd9d8c3c9daaeb901a81c332bc952c2",
+      "previous_manifest_sha256": "6578f80d7bf47c83cef81b6306260bcdfce29aaf17ab326bc302d54525a6bd71",
       "workflow_source_changed": true,
-      "scope": "Record the active workflow byte identity for the added prospective acoustic-acceptance metric tests.",
+      "registration_changes_workflow_source": false,
+      "scope": "Register the active English KWS V7 admission workflow after adding normal and stripped/optimized offline evidence-readback tests.",
+      "rationale": "PR 942 CI run 50246273987 rejected the stale active workflow byte pin. Preserve the historical sources and all existing checks; register only the exact active workflow bytes already exercised by the candidate admission run.",
       "files": [
         {
           "path": ".github/workflows/english-kws-v7-admission.yml",
@@ -55858,9 +55860,37 @@
           "after": {
             "path": ".github/workflows/english-kws-v7-admission.yml",
             "mode": "100644",
-            "bytes": 15143,
-            "sha256": "d8b791089baf3f24108b96a435eeee85264263bbfd0fe81a9a457ed35d0ac85f",
-            "git_blob_sha1": "2920a719320e827cfbd2e595779a4526ad94ecd6"
+            "bytes": 15020,
+            "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
+            "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
+          }
+        }
+      ],
+      "execution_authority": "Offline replay tests use constructed fixtures. This receipt does not authorize inference, training, promotion or device qualification."
+    },
+    {
+      "id": "repository-cleanup-empty-run-response-20261229",
+      "date": "2026-12-29",
+      "base_commit": "4957ae4c98fc5d4edf58ab6df24513fae3e76a93",
+      "previous_manifest_sha256": "4b3285e9a3cd5a021b5f718a73739985c4b268ce9366bf4189cd8ae0db6e3fd5",
+      "workflow_source_changed": true,
+      "scope": "Fail closed when the workflow-run query does not produce exactly one complete JSON response.",
+      "files": [
+        {
+          "path": ".github/workflows/repository-cleanup.yml",
+          "before": {
+            "path": ".github/workflows/repository-cleanup.yml",
+            "mode": "100644",
+            "bytes": 18351,
+            "sha256": "f076967b173bde1af114d38bb37fed4c998d92f2240150fb4633838ff384ace5",
+            "git_blob_sha1": "3223397bc7db40e8f8c530283d74daeb7ac97584"
+          },
+          "after": {
+            "path": ".github/workflows/repository-cleanup.yml",
+            "mode": "100644",
+            "bytes": 18633,
+            "sha256": "563f5c91385ff26f2da75df7e891d25c2795fe164f42b1a527f0441fa7262505",
+            "git_blob_sha1": "f1ebcc4cbefa9ed91edc18a650428c0e9a891506"
           }
         }
       ]
@@ -56038,9 +56068,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 15143,
-      "sha256": "d8b791089baf3f24108b96a435eeee85264263bbfd0fe81a9a457ed35d0ac85f",
-      "git_blob_sha1": "2920a719320e827cfbd2e595779a4526ad94ecd6"
+      "bytes": 15020,
+      "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
+      "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
     },
     {
       "path": ".github/workflows/powsm-controls-preparation.yml",
