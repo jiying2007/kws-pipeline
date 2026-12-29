@@ -1437,3 +1437,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1252：预训练局部特征残差与增量Mel
 
 [双lane实训与否决](CAUSAL_RESIDUAL_TRANSFER.zh-CN.md)：真实音素CTC下降但独立声学识别仍不足；原始Mel缓存验证通过。
+
+### V1253：声学词体、前缀及冻结CAL归因
+
+[实际合成语料与旧阈值复核](PAIRED_ACOUSTIC_ATTRIBUTION.zh-CN.md)：原始V/B词体证据不足、自然载体提高条件支持，保留原门槛与淘汰结论。

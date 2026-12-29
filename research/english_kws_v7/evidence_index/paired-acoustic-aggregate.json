@@ -1,0 +1,1202 @@
+{
+  "scope": "pure synthetic noncommercial ordinary diagnostic; no target; same body pair and natural vs explicit lexical test; no new model weights or threshold change",
+  "raw": {
+    "count": 84,
+    "unique": 84,
+    "seconds": 114.3520625,
+    "clips": 0
+  },
+  "composites": {
+    "count": 168,
+    "seconds": 334.548875,
+    "paired_bodies": 72
+  },
+  "attribution": {
+    "scope": "same physical body PCM, no acceptance, no threshold change",
+    "composite_pairs": {
+      "A": {
+        "n": 12,
+        "body_supported": 11,
+        "short_supported": 7,
+        "long_supported": 12,
+        "both_supported": 7,
+        "body_cross": 10,
+        "short_cross": 4,
+        "long_cross": 12
+      },
+      "B": {
+        "n": 12,
+        "body_supported": 2,
+        "short_supported": 1,
+        "long_supported": 2,
+        "both_supported": 1,
+        "body_cross": 0,
+        "short_cross": 0,
+        "long_cross": 0
+      }
+    },
+    "matched_model": {
+      "A|base": {
+        "n": 12,
+        "short_hits": 6,
+        "long_hits": 11,
+        "mean_body_delta": 0.05620726482307878,
+        "median_abs_body_delta": 0.03964852058195534,
+        "mean_body_tv_after100ms": 0.015220044258361062,
+        "median_full_delta": 0.292319271339171,
+        "median_short_margin": 1.5846285029155673,
+        "median_long_margin": 2.4529051443890273
+      },
+      "A|local": {
+        "n": 12,
+        "short_hits": 5,
+        "long_hits": 12,
+        "mean_body_delta": 0.06026037818700541,
+        "median_abs_body_delta": 0.06184968530337209,
+        "mean_body_tv_after100ms": 0.010412773524876684,
+        "median_full_delta": 0.7182680322708215,
+        "median_short_margin": 1.2466054231794466,
+        "median_long_margin": 2.1567067561373072
+      },
+      "B|base": {
+        "n": 12,
+        "short_hits": 1,
+        "long_hits": 0,
+        "mean_body_delta": -0.01602288513680254,
+        "median_abs_body_delta": 0.05681909803479057,
+        "mean_body_tv_after100ms": 0.006753145290228228,
+        "median_full_delta": 0.7429157251718074,
+        "median_short_margin": 0.4714453291816032,
+        "median_long_margin": -0.5648659021522267
+      },
+      "B|local": {
+        "n": 12,
+        "short_hits": 3,
+        "long_hits": 0,
+        "mean_body_delta": 0.047730471960780084,
+        "median_abs_body_delta": 0.04391039266611951,
+        "mean_body_tv_after100ms": 0.004820004551826666,
+        "median_full_delta": 0.2833751086908076,
+        "median_short_margin": 0.842680222250493,
+        "median_long_margin": -0.5901929243045758
+      }
+    },
+    "body": {
+      "A|0": {
+        "n": 12,
+        "conditional": 11,
+        "cross": 10,
+        "free": 3,
+        "hubert": 12,
+        "zipa": 11
+      },
+      "A|1": {
+        "n": 12,
+        "conditional": 7,
+        "cross": 2,
+        "free": 1,
+        "hubert": 7,
+        "zipa": 9
+      },
+      "A|2": {
+        "n": 12,
+        "conditional": 12,
+        "cross": 12,
+        "free": 1,
+        "hubert": 12,
+        "zipa": 12
+      },
+      "B|0": {
+        "n": 12,
+        "conditional": 2,
+        "cross": 0,
+        "free": 0,
+        "hubert": 2,
+        "zipa": 5
+      },
+      "B|1": {
+        "n": 12,
+        "conditional": 1,
+        "cross": 0,
+        "free": 0,
+        "hubert": 3,
+        "zipa": 3
+      },
+      "B|2": {
+        "n": 12,
+        "conditional": 12,
+        "cross": 12,
+        "free": 0,
+        "hubert": 12,
+        "zipa": 12
+      }
+    },
+    "observer": {
+      "A|0|0": {
+        "n": 12,
+        "conditional": 7,
+        "cross": 4,
+        "free": 1
+      },
+      "A|1|0": {
+        "n": 12,
+        "conditional": 12,
+        "cross": 12,
+        "free": 3
+      },
+      "A|0|3": {
+        "n": 12,
+        "conditional": 12,
+        "cross": 12,
+        "free": 4
+      },
+      "A|1|3": {
+        "n": 12,
+        "conditional": 12,
+        "cross": 12,
+        "free": 4
+      },
+      "A|0|1": {
+        "n": 12,
+        "conditional": 9,
+        "cross": 6,
+        "free": 1
+      },
+      "A|1|1": {
+        "n": 12,
+        "conditional": 9,
+        "cross": 6,
+        "free": 2
+      },
+      "A|0|2": {
+        "n": 12,
+        "conditional": 6,
+        "cross": 2,
+        "free": 0
+      },
+      "A|1|2": {
+        "n": 12,
+        "conditional": 10,
+        "cross": 8,
+        "free": 2
+      },
+      "B|0|0": {
+        "n": 12,
+        "conditional": 1,
+        "cross": 0,
+        "free": 0
+      },
+      "B|1|0": {
+        "n": 12,
+        "conditional": 2,
+        "cross": 0,
+        "free": 0
+      },
+      "B|0|3": {
+        "n": 12,
+        "conditional": 8,
+        "cross": 6,
+        "free": 0
+      },
+      "B|1|3": {
+        "n": 12,
+        "conditional": 12,
+        "cross": 12,
+        "free": 0
+      },
+      "B|0|1": {
+        "n": 12,
+        "conditional": 3,
+        "cross": 0,
+        "free": 0
+      },
+      "B|1|1": {
+        "n": 12,
+        "conditional": 6,
+        "cross": 2,
+        "free": 0
+      },
+      "B|0|2": {
+        "n": 12,
+        "conditional": 11,
+        "cross": 10,
+        "free": 1
+      },
+      "B|1|2": {
+        "n": 12,
+        "conditional": 12,
+        "cross": 12,
+        "free": 2
+      }
+    }
+  },
+  "student": {
+    "counts": {
+      "A|base|short|positive": {
+        "n": 12,
+        "affected": 6,
+        "events": 6
+      },
+      "A|base|long|opposite-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "A|base|short|cross-family": {
+        "n": 924,
+        "affected": 1,
+        "events": 1
+      },
+      "A|base|long|cross-family": {
+        "n": 924,
+        "affected": 28,
+        "events": 28
+      },
+      "A|local|short|positive": {
+        "n": 12,
+        "affected": 5,
+        "events": 5
+      },
+      "A|local|long|opposite-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "A|local|short|cross-family": {
+        "n": 924,
+        "affected": 3,
+        "events": 3
+      },
+      "A|local|long|cross-family": {
+        "n": 924,
+        "affected": 28,
+        "events": 28
+      },
+      "B|base|short|cross-family": {
+        "n": 924,
+        "affected": 1,
+        "events": 1
+      },
+      "B|base|long|cross-family": {
+        "n": 924,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|short|cross-family": {
+        "n": 924,
+        "affected": 2,
+        "events": 2
+      },
+      "B|local|long|cross-family": {
+        "n": 924,
+        "affected": 0,
+        "events": 0
+      },
+      "A|base|short|opposite-prefix": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "A|base|long|positive": {
+        "n": 12,
+        "affected": 11,
+        "events": 11
+      },
+      "A|local|short|opposite-prefix": {
+        "n": 12,
+        "affected": 2,
+        "events": 2
+      },
+      "A|local|long|positive": {
+        "n": 12,
+        "affected": 12,
+        "events": 12
+      },
+      "A|base|short|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "A|base|long|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "A|local|short|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "A|local|long|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "A|base|short|substitution": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "A|base|long|opposite-prefix-near": {
+        "n": 24,
+        "affected": 0,
+        "events": 0
+      },
+      "A|local|short|substitution": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "A|local|long|opposite-prefix-near": {
+        "n": 24,
+        "affected": 0,
+        "events": 0
+      },
+      "A|base|short|opposite-prefix-near": {
+        "n": 24,
+        "affected": 0,
+        "events": 0
+      },
+      "A|base|long|substitution": {
+        "n": 12,
+        "affected": 2,
+        "events": 2
+      },
+      "A|local|short|opposite-prefix-near": {
+        "n": 24,
+        "affected": 2,
+        "events": 2
+      },
+      "A|local|long|substitution": {
+        "n": 12,
+        "affected": 3,
+        "events": 3
+      },
+      "A|base|short|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "A|local|short|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "A|base|long|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "A|local|long|deletion": {
+        "n": 12,
+        "affected": 2,
+        "events": 2
+      },
+      "B|base|short|positive": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "B|base|long|opposite-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|short|positive": {
+        "n": 12,
+        "affected": 3,
+        "events": 3
+      },
+      "B|local|long|opposite-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|short|opposite-prefix": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "B|base|long|positive": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|short|opposite-prefix": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "B|local|long|positive": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|short|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|long|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|short|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|long|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|short|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|long|opposite-prefix-near": {
+        "n": 24,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|short|substitution": {
+        "n": 12,
+        "affected": 2,
+        "events": 2
+      },
+      "B|local|long|opposite-prefix-near": {
+        "n": 24,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|short|opposite-prefix-near": {
+        "n": 24,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|long|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|short|opposite-prefix-near": {
+        "n": 24,
+        "affected": 0,
+        "events": 0
+      },
+      "B|local|long|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      },
+      "B|base|short|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "B|local|short|deletion": {
+        "n": 12,
+        "affected": 4,
+        "events": 4
+      },
+      "B|base|long|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1
+      },
+      "B|local|long|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0
+      }
+    },
+    "forwards": 672,
+    "c11_windows": 783696,
+    "prefix_checks": 28,
+    "prefix_max": 0.0,
+    "post_sha": "819c1d80f889eee5e96fc8796620539cccfe19787b01e4e073705baefaef525e",
+    "composite_sha": "ada6a9279cd70c06d5e421e51bef899cdcc099a11ac349744d156b61d342f40c",
+    "base": {
+      "A": "f23e9c5b11741e7e8b353966eeb6eb95c956330827c89c26c0accf2ea71c50ae",
+      "B": "d9fc525ae915d2a4e12abfe8edabc55aef797d138289080e642b0b7337cafbc1"
+    },
+    "candidate": {
+      "A|local": "a2dd25d12216c4b9dd347c6a4262e4870c072927b9880e4a7c416e7bf451f54d",
+      "B|local": "719d5b8d7dae90b198d0a1559f501794676735009620765cdef11859b3b9aa09"
+    },
+    "threshold_sha": "4e440d9a224075d8d46b8eeb5db489173204773b230b6b784fd4edef8d7c6ce3",
+    "seconds": 68.42972678199294
+  },
+  "calibration": {
+    "summary": {
+      "A|short": {
+        "n": 282,
+        "cutoff": -3.601020429121054,
+        "top": [
+          {
+            "lane": "A",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -3.6010204291210544
+          },
+          {
+            "lane": "A",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.001017561509668
+          },
+          {
+            "lane": "A",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.184176561596188
+          },
+          {
+            "lane": "A",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.257407436142783
+          },
+          {
+            "lane": "A",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.262268532796228
+          }
+        ],
+        "top_supported": {
+          "lane": "A",
+          "band": "short",
+          "kind": "cross-query",
+          "supported": true,
+          "score": -3.6010204291210544
+        }
+      },
+      "A|long": {
+        "n": 282,
+        "cutoff": -4.143899543034562,
+        "top": [
+          {
+            "lane": "A",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.143899543034563
+          },
+          {
+            "lane": "A",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": false,
+            "score": -4.262295323983782
+          },
+          {
+            "lane": "A",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -5.086557213962047
+          },
+          {
+            "lane": "A",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -5.202951874935989
+          },
+          {
+            "lane": "A",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": false,
+            "score": -5.433860338124456
+          }
+        ],
+        "top_supported": {
+          "lane": "A",
+          "band": "long",
+          "kind": "cross-query",
+          "supported": true,
+          "score": -4.143899543034563
+        }
+      },
+      "B|short": {
+        "n": 282,
+        "cutoff": -2.61805019307546,
+        "top": [
+          {
+            "lane": "B",
+            "band": "short",
+            "kind": "substitution",
+            "supported": true,
+            "score": -2.6180501930754603
+          },
+          {
+            "lane": "B",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -3.2423516831719716
+          },
+          {
+            "lane": "B",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -3.8268280928807146
+          },
+          {
+            "lane": "B",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": false,
+            "score": -4.299895683968523
+          },
+          {
+            "lane": "B",
+            "band": "short",
+            "kind": "cross-query",
+            "supported": false,
+            "score": -4.323395057909323
+          }
+        ],
+        "top_supported": {
+          "lane": "B",
+          "band": "short",
+          "kind": "substitution",
+          "supported": true,
+          "score": -2.6180501930754603
+        }
+      },
+      "B|long": {
+        "n": 282,
+        "cutoff": -1.128053447930615,
+        "top": [
+          {
+            "lane": "B",
+            "band": "long",
+            "kind": "substitution",
+            "supported": false,
+            "score": -1.1280534479306152
+          },
+          {
+            "lane": "B",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.267952856898125
+          },
+          {
+            "lane": "B",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.468369615040951
+          },
+          {
+            "lane": "B",
+            "band": "long",
+            "kind": "deletion",
+            "supported": true,
+            "score": -4.568414987222222
+          },
+          {
+            "lane": "B",
+            "band": "long",
+            "kind": "cross-query",
+            "supported": true,
+            "score": -4.570507511107822
+          }
+        ],
+        "top_supported": {
+          "lane": "B",
+          "band": "long",
+          "kind": "cross-query",
+          "supported": true,
+          "score": -4.267952856898125
+        }
+      }
+    },
+    "windows": 77908
+  },
+  "lexical_audio": {
+    "count": 90,
+    "unique": 90,
+    "seconds": 160.689625,
+    "clips": 0
+  },
+  "lexical_observer": {
+    "piper-307|0|0": {
+      "n": 5,
+      "conditional": 0,
+      "free": 0,
+      "hubert": 0,
+      "zipa": 1
+    },
+    "piper-307|0|1": {
+      "n": 5,
+      "conditional": 1,
+      "free": 1,
+      "hubert": 1,
+      "zipa": 3
+    },
+    "piper-307|0|2": {
+      "n": 5,
+      "conditional": 5,
+      "free": 3,
+      "hubert": 5,
+      "zipa": 5
+    },
+    "piper-307|1|0": {
+      "n": 5,
+      "conditional": 4,
+      "free": 0,
+      "hubert": 4,
+      "zipa": 5
+    },
+    "piper-307|1|1": {
+      "n": 5,
+      "conditional": 5,
+      "free": 0,
+      "hubert": 5,
+      "zipa": 5
+    },
+    "piper-307|1|2": {
+      "n": 5,
+      "conditional": 5,
+      "free": 0,
+      "hubert": 5,
+      "zipa": 5
+    },
+    "little-6097|0|0": {
+      "n": 5,
+      "conditional": 0,
+      "free": 0,
+      "hubert": 0,
+      "zipa": 2
+    },
+    "little-6097|0|1": {
+      "n": 5,
+      "conditional": 1,
+      "free": 0,
+      "hubert": 1,
+      "zipa": 2
+    },
+    "little-6097|0|2": {
+      "n": 5,
+      "conditional": 4,
+      "free": 0,
+      "hubert": 4,
+      "zipa": 4
+    },
+    "little-6097|1|0": {
+      "n": 5,
+      "conditional": 3,
+      "free": 0,
+      "hubert": 3,
+      "zipa": 5
+    },
+    "little-6097|1|1": {
+      "n": 5,
+      "conditional": 4,
+      "free": 0,
+      "hubert": 4,
+      "zipa": 5
+    },
+    "little-6097|1|2": {
+      "n": 5,
+      "conditional": 5,
+      "free": 1,
+      "hubert": 5,
+      "zipa": 5
+    },
+    "pocket-azelma|0|0": {
+      "n": 5,
+      "conditional": 3,
+      "free": 1,
+      "hubert": 3,
+      "zipa": 4
+    },
+    "pocket-azelma|0|1": {
+      "n": 5,
+      "conditional": 5,
+      "free": 3,
+      "hubert": 5,
+      "zipa": 5
+    },
+    "pocket-azelma|0|2": {
+      "n": 5,
+      "conditional": 5,
+      "free": 2,
+      "hubert": 5,
+      "zipa": 5
+    },
+    "pocket-azelma|1|0": {
+      "n": 5,
+      "conditional": 3,
+      "free": 2,
+      "hubert": 3,
+      "zipa": 5
+    },
+    "pocket-azelma|1|1": {
+      "n": 5,
+      "conditional": 5,
+      "free": 4,
+      "hubert": 5,
+      "zipa": 5
+    },
+    "pocket-azelma|1|2": {
+      "n": 5,
+      "conditional": 5,
+      "free": 3,
+      "hubert": 5,
+      "zipa": 5
+    }
+  },
+  "lexical_cross": {
+    "0|0": {
+      "n": 5,
+      "all_sources": 0,
+      "two_or_more": 0,
+      "any_source": 3
+    },
+    "0|1": {
+      "n": 5,
+      "all_sources": 0,
+      "two_or_more": 2,
+      "any_source": 5
+    },
+    "0|2": {
+      "n": 5,
+      "all_sources": 4,
+      "two_or_more": 5,
+      "any_source": 5
+    },
+    "1|0": {
+      "n": 5,
+      "all_sources": 1,
+      "two_or_more": 4,
+      "any_source": 5
+    },
+    "1|1": {
+      "n": 5,
+      "all_sources": 4,
+      "two_or_more": 5,
+      "any_source": 5
+    },
+    "1|2": {
+      "n": 5,
+      "all_sources": 5,
+      "two_or_more": 5,
+      "any_source": 5
+    }
+  },
+  "lexical_model": {
+    "scope": "diagnostic matched 3 paths, old short cutoff retained; isolated/body and carrier not product wake tests; other-context body substring excluded from negative counts",
+    "counts": {
+      "B|base|piper-307|0|positive": {
+        "n": 5,
+        "hit": 0,
+        "supported": 0,
+        "supported_hit": 0
+      },
+      "B|base|piper-307|0|cross-family": {
+        "n": 60,
+        "hit": 1,
+        "supported": 24,
+        "supported_hit": 0
+      },
+      "B|local|piper-307|0|positive": {
+        "n": 5,
+        "hit": 0,
+        "supported": 0,
+        "supported_hit": 0
+      },
+      "B|local|piper-307|0|cross-family": {
+        "n": 60,
+        "hit": 3,
+        "supported": 24,
+        "supported_hit": 1
+      },
+      "B|base|piper-307|0|substitution": {
+        "n": 5,
+        "hit": 1,
+        "supported": 1,
+        "supported_hit": 0
+      },
+      "B|local|piper-307|0|substitution": {
+        "n": 5,
+        "hit": 1,
+        "supported": 1,
+        "supported_hit": 0
+      },
+      "B|base|piper-307|0|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|local|piper-307|0|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|base|piper-307|1|positive": {
+        "n": 5,
+        "hit": 5,
+        "supported": 4,
+        "supported_hit": 4
+      },
+      "B|base|piper-307|1|cross-family": {
+        "n": 60,
+        "hit": 8,
+        "supported": 56,
+        "supported_hit": 8
+      },
+      "B|local|piper-307|1|positive": {
+        "n": 5,
+        "hit": 5,
+        "supported": 4,
+        "supported_hit": 4
+      },
+      "B|local|piper-307|1|cross-family": {
+        "n": 60,
+        "hit": 8,
+        "supported": 56,
+        "supported_hit": 8
+      },
+      "B|base|piper-307|1|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|local|piper-307|1|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|base|piper-307|1|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|local|piper-307|1|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|base|little-6097|0|positive": {
+        "n": 5,
+        "hit": 0,
+        "supported": 0,
+        "supported_hit": 0
+      },
+      "B|base|little-6097|0|cross-family": {
+        "n": 60,
+        "hit": 4,
+        "supported": 20,
+        "supported_hit": 0
+      },
+      "B|local|little-6097|0|positive": {
+        "n": 5,
+        "hit": 3,
+        "supported": 0,
+        "supported_hit": 0
+      },
+      "B|local|little-6097|0|cross-family": {
+        "n": 60,
+        "hit": 3,
+        "supported": 20,
+        "supported_hit": 0
+      },
+      "B|base|little-6097|0|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 1,
+        "supported_hit": 0
+      },
+      "B|local|little-6097|0|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 1,
+        "supported_hit": 0
+      },
+      "B|base|little-6097|0|deletion": {
+        "n": 5,
+        "hit": 1,
+        "supported": 4,
+        "supported_hit": 1
+      },
+      "B|local|little-6097|0|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 4,
+        "supported_hit": 0
+      },
+      "B|base|little-6097|1|positive": {
+        "n": 5,
+        "hit": 5,
+        "supported": 3,
+        "supported_hit": 3
+      },
+      "B|base|little-6097|1|cross-family": {
+        "n": 60,
+        "hit": 8,
+        "supported": 48,
+        "supported_hit": 4
+      },
+      "B|local|little-6097|1|positive": {
+        "n": 5,
+        "hit": 5,
+        "supported": 3,
+        "supported_hit": 3
+      },
+      "B|local|little-6097|1|cross-family": {
+        "n": 60,
+        "hit": 11,
+        "supported": 48,
+        "supported_hit": 6
+      },
+      "B|base|little-6097|1|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 4,
+        "supported_hit": 0
+      },
+      "B|local|little-6097|1|substitution": {
+        "n": 5,
+        "hit": 1,
+        "supported": 4,
+        "supported_hit": 1
+      },
+      "B|base|little-6097|1|deletion": {
+        "n": 5,
+        "hit": 1,
+        "supported": 5,
+        "supported_hit": 1
+      },
+      "B|local|little-6097|1|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|base|pocket-azelma|0|positive": {
+        "n": 5,
+        "hit": 2,
+        "supported": 3,
+        "supported_hit": 1
+      },
+      "B|base|pocket-azelma|0|cross-family": {
+        "n": 60,
+        "hit": 1,
+        "supported": 52,
+        "supported_hit": 1
+      },
+      "B|local|pocket-azelma|0|positive": {
+        "n": 5,
+        "hit": 3,
+        "supported": 3,
+        "supported_hit": 1
+      },
+      "B|local|pocket-azelma|0|cross-family": {
+        "n": 60,
+        "hit": 2,
+        "supported": 52,
+        "supported_hit": 1
+      },
+      "B|base|pocket-azelma|0|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|local|pocket-azelma|0|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|base|pocket-azelma|0|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|local|pocket-azelma|0|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|base|pocket-azelma|1|positive": {
+        "n": 5,
+        "hit": 5,
+        "supported": 3,
+        "supported_hit": 3
+      },
+      "B|base|pocket-azelma|1|cross-family": {
+        "n": 60,
+        "hit": 5,
+        "supported": 52,
+        "supported_hit": 2
+      },
+      "B|local|pocket-azelma|1|positive": {
+        "n": 5,
+        "hit": 5,
+        "supported": 3,
+        "supported_hit": 3
+      },
+      "B|local|pocket-azelma|1|cross-family": {
+        "n": 60,
+        "hit": 5,
+        "supported": 52,
+        "supported_hit": 3
+      },
+      "B|base|pocket-azelma|1|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|local|pocket-azelma|1|substitution": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|base|pocket-azelma|1|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      },
+      "B|local|pocket-azelma|1|deletion": {
+        "n": 5,
+        "hit": 0,
+        "supported": 5,
+        "supported_hit": 0
+      }
+    },
+    "forwards": 180,
+    "windows": 58470,
+    "threshold_sha": "4e440d9a224075d8d46b8eeb5db489173204773b230b6b784fd4edef8d7c6ce3"
+  },
+  "observer_forwards": 660,
+  "student_forwards": 852,
+  "c11_windows": 920074,
+  "tests": 9
+}
