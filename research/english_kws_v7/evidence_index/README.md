@@ -1417,3 +1417,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1247：跨根条件资格真实训练
 
 [四权重及冻结检查](CROSS_ROOT_QUALIFIED_TRAINING.zh-CN.md)：A条件11/11仍有误报，B召回下降，保留原基线，不晋升。
+
+### V1248：Qwen历史原件与新语音嵌入
+
+[六臂真实实训](QWEN_RECOVERY_SPEECH_EMBEDDINGS.zh-CN.md)：原件恢复，预训练80ms优于同钟随机头但不及原宽域，均不晋升。
