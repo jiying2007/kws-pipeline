@@ -25,13 +25,24 @@ from score_target_dut_qualification import (
     require_text,
     sha256_file,
 )
+from v7_ctc_scored import DECODER, point_parameters
 from v7_device_binding import CANDIDATES, RECORD, SAMPLE_LIMIT
+from v7_device_binding_scored import RECORD as SCORED_RECORD
 
 WORDS = tuple(CANDIDATES)
 DISTANCES = (1, 3, 5)
 STATES = ("stationary", "walking", "turning", "docking")
 MS = 1_000_000
 LOW, HIGH = -100 * MS, 750 * MS
+SCHEMAS = {
+    "ssc305-v7-room-plan-v1": (
+        "ssc305-v7-callback-evidence-v1", "ssc305-v7-callback-readback-v1"
+    ),
+    "ssc305-v7-room-plan-v2": (
+        "ssc305-v7-callback-evidence-v2", "ssc305-v7-callback-readback-v2"
+    ),
+}
+SCORED_PLAN = "ssc305-v7-room-plan-v2"
 
 
 def require(test, message):
@@ -57,7 +68,7 @@ def json_lines(file):
 
 
 def validate_plan(plan):
-    require(plan["schema"] == "ssc305-v7-room-plan-v1", "invalid plan schema")
+    require(plan["schema"] in SCHEMAS, "invalid plan schema")
     setup = plan["setup"]
     require(setup["soc"] == "SSC305", "G6 physical target must be SSC305")
     for name in ("board_id", "board_revision", "product_load", "hardware_stratum"):
@@ -108,22 +119,43 @@ def validate_binding(root, entry, plan, word):
         "loaded G5 binding differs from plan",
     )
     data = checked_file(root, artifact).read_bytes()
-    require(len(data) == RECORD.size, "invalid G5 record length")
-    magic, ident, gap, cooldown, pack, frontend, firmware = RECORD.unpack(data)
-    require(
-        magic == b"KWV7BND1"
-        and ident == CANDIDATES[word][1]
-        and 0 < gap <= SAMPLE_LIMIT
-        and cooldown <= SAMPLE_LIMIT,
-        "invalid candidate or working point",
-    )
+    scored = plan["schema"] == SCORED_PLAN
+    point = None
+    if scored:
+        require(len(data) == SCORED_RECORD.size, "invalid scored G5 record length")
+        magic, ident, low, high, cooldown, threshold, margin, pack, frontend, firmware = (
+            SCORED_RECORD.unpack(data)
+        )
+        require(
+            magic == b"KWV7S001" and ident == CANDIDATES[word][1],
+            "invalid scored record magic or candidate",
+        )
+        point = {
+            "decoder": DECODER,
+            "min_window_frames": low,
+            "max_window_frames": high,
+            "cooldown_samples": cooldown,
+            "score_threshold": threshold,
+            "min_complete_margin": margin,
+        }
+        point_parameters(point)
+    else:
+        require(len(data) == RECORD.size, "invalid G5 record length")
+        magic, ident, gap, cooldown, pack, frontend, firmware = RECORD.unpack(data)
+        require(
+            magic == b"KWV7BND1"
+            and ident == CANDIDATES[word][1]
+            and 0 < gap <= SAMPLE_LIMIT
+            and cooldown <= SAMPLE_LIMIT,
+            "invalid candidate or working point",
+        )
     require(
         pack.decode() == require_sha256(entry["loaded_pack_sha256"], "loaded pack")
         and frontend.decode() == plan["setup"]["frontend_sha256"]
         and firmware.decode() == plan["setup"]["firmware_sha256"],
         "runtime tuple differs from frozen G5 binding",
     )
-    return pack.decode()
+    return pack.decode(), point
 
 
 def measure_trial(row, word, target):
@@ -212,7 +244,8 @@ def summarize(rows):
     }
 
 
-def resources(root, item, budget, setup):
+def resources(root, item, budget, setup, *, binding_sha256=None):
+    paced = binding_sha256 is not None
     require(
         item["setup"] == setup
         and item["runtime_soak"]["session_id"]
@@ -235,6 +268,62 @@ def resources(root, item, budget, setup):
     require(min(cpu, rss, hours) > 0, "positive G0 limits required")
     peak = dropped = resets = overdue = frames = blocks = 0
     rate = setup["sample_rate_hz"]
+    clock = require_text(item["blocks"]["clock_id"], "block clock") if paced else None
+    last_ready = previous_complete = -1
+    first_ready = first_frames = None
+    cadence_violations = 0
+    drain_ack = None
+    if paced:
+        ref = item.get("producer_seal")
+        require(isinstance(ref, dict), "missing independent producer seal")
+        producer = load_json(checked_file(root, ref))
+        require(
+            producer.get("schema") == "ssc305-v7-producer-seal-v1"
+            and producer.get("session_id") == item["session_id"]
+            and producer.get("clock_id") == clock,
+            "producer seal belongs to a different session or clock",
+        )
+        capture_epoch = json_int(producer.get("capture_epoch"), "producer capture epoch")
+        produced_blocks = json_int(producer.get("produced_blocks"), "produced blocks", 1)
+        produced_frames = json_int(producer.get("produced_frames"), "produced frames", 1)
+        require(type(producer.get("loss_seen")) is bool, "missing producer loss flag")
+        window = raw_soak.get("monotonic_window")
+        require(
+            isinstance(window, dict) and window.get("clock_id") == clock,
+            "CPU and audio journals need the same monotonic clock",
+        )
+        soak_start = json_int(window.get("start_ns"), "soak start timestamp")
+        soak_stop = json_int(window.get("stop_ns"), "soak stop timestamp")
+        require(
+            soak_stop > soak_start
+            and abs(soak_stop - soak_start - round(measured["wall_seconds"] * 1e9)) <= 1,
+            "CPU elapsed duration disagrees with the monotonic soak window",
+        )
+        if "drain" in raw_soak:
+            drain = raw_soak["drain"]
+            require(isinstance(drain, dict) and drain.get("protocol") == "linux-fd-dar-v2",
+                    "unsupported scored drain receipt")
+            require(json_int(drain.get("ack_pid"), "drain acknowledgement PID", 1)
+                    == json_int(raw_soak.get("pid"), "measured process PID", 1)
+                    and json_int(raw_soak.get("termination_returncode"), "measured process exit status") == 0,
+                    "drain acknowledgement is not bound to the cleanly exited measured process")
+            request_ns = json_int(drain.get("request_ns"), "drain request timestamp")
+            drain_ack = json_int(drain.get("ack_ns"), "drain acknowledgement timestamp")
+            release_ns = json_int(drain.get("release_ns"), "drain release timestamp")
+            require(soak_start <= request_ns <= drain_ack <= soak_stop <= release_ns,
+                    "drain order disagrees with the monotonic soak window")
+        jitter = json_int(limits.get("max_capture_cadence_error_ns"), "G0 cadence error")
+        drift = json_int(limits.get("max_capture_clock_drift_ppm"), "G0 capture drift")
+        edge = json_int(limits.get("max_soak_edge_ns"), "G0 soak edge")
+        require(drift < 1_000_000, "capture drift must be below one million ppm")
+
+    def cadence_ok(span, count):
+        nominal = count * 1_000_000_000
+        return abs(span * rate - nominal) * 1_000_000 <= (
+            jitter * rate * 1_000_000 + nominal * drift
+        )
+
+    max_wait = max_ready_to_complete = paced_overdue = 0
     for row in json_lines(checked_file(root, item["blocks"])):
         require(
             row.get("session_id") == item["session_id"], "different raw block session"
@@ -247,11 +336,41 @@ def resources(root, item, budget, setup):
         elapsed = json_int(row["processing_ns"], "actual block time")
         peak = max(peak, elapsed)
         overdue += elapsed * rate > samples * 1_000_000_000
+        if paced:
+            require(
+                json_int(row.get("capture_epoch"), "block capture epoch") == capture_epoch
+                and json_int(row.get("first_sample"), "producer block sample index") == frames,
+                "producer sample gap or different capture epoch",
+            )
+            ready = json_int(row["ready_ns"], "producer ready timestamp")
+            start = json_int(row["processing_start_ns"], "processing start timestamp")
+            complete = json_int(row["processing_complete_ns"], "processing complete timestamp")
+            require(
+                row.get("clock_id") == clock
+                and last_ready < ready <= start <= complete
+                and previous_complete <= start
+                and complete - start == elapsed,
+                "nonmonotone, overlapping or inconsistent paced block clock",
+            )
+            require(soak_start <= ready and complete <= soak_stop,
+                    "audio block lies outside the CPU sampling window")
+            require(row.get("loaded_binding_sha256") == binding_sha256,
+                    "resource block used a different loaded binding")
+            if first_ready is None:
+                first_ready, first_frames = ready, samples
+            else:
+                cadence_violations += not cadence_ok(ready - last_ready, samples)
+            wall = complete - ready
+            max_wait = max(max_wait, start - ready)
+            max_ready_to_complete = max(max_ready_to_complete, wall)
+            paced_overdue += wall * rate > samples * 1_000_000_000
+            last_ready, previous_complete = ready, complete
         dropped += json_int(row["dropped_samples"], "dropped samples")
         resets += json_int(row["resets"], "resets")
         frames += samples
         blocks += 1
     require(blocks > 0, "empty realtime block journal")
+    require(drain_ack is None or previous_complete <= drain_ack, "processing continued after drain acknowledgement")
     metrics = {
         "one_core_cpu_percent": measured["cpu_percent"],
         "peak_rss_kib": measured["rss_kib"],
@@ -270,6 +389,30 @@ def resources(root, item, budget, setup):
         "soak": measured["soak_hours"] >= hours and frames >= hours * rate * 3600,
         "continuity": dropped == resets == overdue == 0,
     }
+    if paced:
+        coverage_ns = last_ready - first_ready
+        metrics.update(
+            produced_blocks=produced_blocks,
+            produced_frames=produced_frames,
+            producer_loss_seen=producer["loss_seen"],
+            producer_ready_span_ns=coverage_ns,
+            producer_cadence_violations=cadence_violations,
+            cpu_leading_edge_ns=first_ready - soak_start,
+            cpu_trailing_edge_ns=soak_stop - previous_complete,
+            max_queue_wait_ns=max_wait,
+            max_ready_to_complete_ns=max_ready_to_complete,
+            paced_deadline_violations=paced_overdue,
+        )
+        checks["producer_continuity"] = (
+            not producer["loss_seen"] and produced_blocks == blocks and produced_frames == frames
+        )
+        checks["paced_deadline"] = paced_overdue == 0
+        checks["capture_cadence"] = (
+            blocks > 1 and cadence_violations == 0 and cadence_ok(coverage_ns, frames - first_frames)
+        )
+        checks["cpu_audio_window"] = (
+            first_ready - soak_start <= edge and soak_stop - previous_complete <= edge
+        )
     return {"metrics": metrics, "checks": checks, "passed": all(checks.values())}
 
 
@@ -280,6 +423,8 @@ def score(plan_path, plan_pin, root, index_pin):
     )
     plan = load_json(plan_path)
     cases = validate_plan(plan)
+    evidence_schema, report_schema = SCHEMAS[plan["schema"]]
+    scored = plan["schema"] == SCORED_PLAN
     evidence_path = require_bundle_file(root, "evidence.json")
     require(
         sha256_file(evidence_path) == require_sha256(index_pin, "sealed capture index"),
@@ -287,7 +432,7 @@ def score(plan_path, plan_pin, root, index_pin):
     )
     index = load_json(evidence_path)
     require(
-        index["schema"] == "ssc305-v7-callback-evidence-v1"
+        index["schema"] == evidence_schema
         and index["plan_sha256"] == plan_pin
         and index["setup"] == plan["setup"]
         and set(index["runs"]) == set(WORDS),
@@ -342,7 +487,8 @@ def score(plan_path, plan_pin, root, index_pin):
     resource_sessions = set()
     for word in WORDS:
         entry = index["runs"][word]
-        packs.add(validate_binding(root, entry, plan, word))
+        pack, point = validate_binding(root, entry, plan, word)
+        packs.add(pack)
         seen = set()
         by_distance = {d: [] for d in DISTANCES}
         raw_captures = set()
@@ -399,7 +545,10 @@ def score(plan_path, plan_pin, root, index_pin):
         metrics = {str(d): summarize(by_distance[d]) for d in DISTANCES}
         performance = all(metrics[str(d)]["target_metrics_pass"] for d in (3, 5))
         resource = (
-            resources(root, entry["resources"], budget, plan["setup"])
+            resources(
+                root, entry["resources"], budget, plan["setup"],
+                binding_sha256=entry["loaded_binding_sha256"] if scored else None,
+            )
             if budget and entry.get("resources")
             else None
         )
@@ -424,9 +573,12 @@ def score(plan_path, plan_pin, root, index_pin):
             and resource is not None
             and resource["passed"],
         }
+        if scored:
+            results[word]["binding_sha256"] = entry["loaded_binding_sha256"]
+            results[word]["working_point"] = point
     require(len(packs) == 2, "candidate-specific model packs must differ")
     return {
-        "schema": "ssc305-v7-callback-readback-v1",
+        "schema": report_schema,
         "origin": index["origin"],
         "hardware_stratum": plan["setup"]["hardware_stratum"],
         "plan_sha256": plan_pin,

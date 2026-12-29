@@ -3,6 +3,10 @@
 
 #include "v7_kws_scored.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Optional scored research-capture adapter, not an ALSA or product layer.
  * Exactly one caller owns the state; this is not a concurrent API. During
  * a callback, feed/gap/restart on this capture return BAD_STATE. Callers
@@ -55,5 +59,9 @@ int en_v7_capture_epoch_restart(en_v7_capture_epoch *capture, uint64_t new_epoch
 int en_v7_capture_epoch_feed(en_v7_capture_epoch *capture, uint64_t epoch,
                              const int16_t *pcm, size_t count, uint64_t first_sample,
                              en_v7_capture_epoch_callback callback, void *user);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
