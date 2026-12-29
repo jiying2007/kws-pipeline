@@ -1,0 +1,974 @@
+{
+  "scope": "Pinned RD WavLM exact artifacts, two named taps and physical prefix audit. Same 256-dimensional matched readout, TRAIN-only PCA for RD vs full 256 stage. Six independent lane/tap readouts, equal initial 256+second256 TRAIN-only loss-based continuation, compare existing exposed V1262 ordinary clean/10/20 dB matched cut exact PCM. No new independent hold or target/product promotion. PCA and limited readout budget restrict conclusions.",
+  "base_public": "5875b1c77747ecc845619d8e371428cf674ef394",
+  "model": {
+    "repo": "Hguimaraes/rd_wavlm",
+    "revision": "360b70d642b39632a7d31da1593a8bead06605e5",
+    "license": "cc-by-sa-4.0",
+    "weight_sha": "05a1158813651ad8205e8411358e6c9380b8ff004e2784185808d59d9f7dde65",
+    "weight_bytes": 108144824,
+    "source_pins": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+        "size": 1519
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "584e20b3289f1f7c75b845006a9b95fbe9ba44d8",
+        "size": 4547
+      },
+      {
+        "rfilename": "config.json",
+        "blobId": "ed4c11f2f165a0aaa0d7b343eee000724dcf9be5",
+        "size": 1169
+      },
+      {
+        "rfilename": "configuration_distiller.py",
+        "blobId": "94a40c302e59edaf0f6f41bb7f9d6fc17b3e20bb",
+        "size": 3231
+      },
+      {
+        "rfilename": "distiller_model.py",
+        "blobId": "afecd3919614329bac40b5ad89a202413516654d",
+        "size": 2112
+      },
+      {
+        "rfilename": "distiller_modules.py",
+        "blobId": "00e7ade42e5149e566c3728af17781222e8aae53",
+        "size": 10627
+      },
+      {
+        "rfilename": "distiller_w2v2_modules.py",
+        "blobId": "a713ccc4f5b33743bd843ffe9728be9a7c5b8517",
+        "size": 118698
+      },
+      {
+        "rfilename": "modeling_distiller.py",
+        "blobId": "c38fd0f3459a34127c17ef2e267affef369e1f6c",
+        "size": 8325
+      }
+    ],
+    "params": 27034752
+  },
+  "probe": {
+    "params": 27034752,
+    "time_seconds": 1.1819552759989165,
+    "results": {
+      "raw2": {
+        "rows": 49,
+        "dim": 768,
+        "repeat": 0.0,
+        "padded": 0.35493361949920654,
+        "mixed": 0.35493284463882446,
+        "longer_prefix": 1.0456690788269043
+      },
+      "teacher12": {
+        "rows": 49,
+        "dim": 768,
+        "repeat": 0.0,
+        "padded": 0.2068992257118225,
+        "mixed": 0.20689910650253296,
+        "longer_prefix": 1.0843151807785034
+      },
+      "frontend": {
+        "rows": 49,
+        "dim": 512,
+        "repeat": 0.0,
+        "padded": 1.1496661901474,
+        "mixed": 1.1496661901474,
+        "longer_prefix": 0.4356967806816101
+      },
+      "projected_frontend": {
+        "rows": 49,
+        "dim": 768,
+        "repeat": 0.0,
+        "padded": 1.1451889276504517,
+        "mixed": 1.1451889276504517,
+        "longer_prefix": 0.9626522064208984
+      }
+    },
+    "scope": "Actual same PCM prefix, isolated/pad mask/mixed length/long suffix/repeat; raw2 and teacher12 explicit, no causal caching."
+  },
+  "training_input": {
+    "raw2": {
+      "projection": "27a34e94236059e1c5c02ab3eab89b80291dbb85f3b5deb88f605e43c2715cd6",
+      "cache": "444e6bb350fa1f1f7b7d3fe723213f82440a903d05883a94f6133e90613a8ee8",
+      "dim": 256,
+      "full_dim": 768,
+      "rows": 43484
+    },
+    "teacher12": {
+      "projection": "b18021f956ea626d69232ee1bbe132d0efe3fc2f4d747ce25f9a952f93ee8f94",
+      "cache": "032ff6502ad17327a5549dd91c4c818f39e6cdcb884c5916cd6d3f64e24d7f35",
+      "dim": 256,
+      "full_dim": 768,
+      "rows": 43484
+    },
+    "stage1": {
+      "projection": "f61563dd1bcbf6bd07e4784cc10fd770c583ecd7e12aa16fd1779b2034e16e3f",
+      "cache": "54641fa6412c00fa5dfcc35467ce97ad2f1ed5cf826a7fae3c1c67e46e14b7bf",
+      "dim": 256,
+      "full_dim": 256,
+      "rows": 41756
+    }
+  },
+  "training_receipt_sha": "53eef717c392987d6f576c2fe721902b9c42e375ca9424783b720699f27ff405",
+  "eval_receipt": {
+    "conditions": {
+      "cal": {
+        "rows": 128,
+        "cache_sha": "9c832870c0aa0857e53ca42918bdd041b5791db2d33d4f4702ee8e61040ed553",
+        "rows_sha": "5723d4b4d2297adf096e0080540e57c5ec66e64672c0343de67b3d46e7b5fef0"
+      },
+      "clean": {
+        "rows": 96,
+        "cache_sha": "dfef1ceb8b3384202cd862dd43b3476f2a2febbfd1ea2a3860f757a434643ae7",
+        "rows_sha": "54dd3e47dc143dfd5dd23a64f2ad7ede568b2dcd17da1d2e3d8e3ec4a843b5f5"
+      },
+      "10": {
+        "rows": 96,
+        "cache_sha": "78cd8213ccdcdd377dda2b36b97cc6afa7eaadb524c13c39728a4c104e86c848",
+        "rows_sha": "2b7daec419de23b606dc627484cce250ec5724f76008d4de168f8626a4dbfa08"
+      },
+      "20": {
+        "rows": 96,
+        "cache_sha": "3c9556683efd9342f308434dc434e39ad5bb6f09501eccdff9373ad890af1396",
+        "rows_sha": "68bf400d3f59ecaca1a37800ee9f2b924702858ea043bb3c3caebdbc3bba89bc"
+      }
+    },
+    "rd_forwards": 416,
+    "stage_forwards": 416,
+    "mean_encoder_ms": {
+      "rd": 76.38254340424912,
+      "stage": 19.040673997796357
+    }
+  },
+  "snr_pcm_parity": {
+    "rows": 192,
+    "sha_match": true
+  },
+  "train_initial": {
+    "A|stage1": {
+      "sha": "d6d7caa25876ff7b2405a6b229a15418dc55bfc25aeb6f0d565be5284432a270",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5748,
+      "first": [
+        15.497568786144257,
+        2.7104699900373816
+      ],
+      "last": [
+        2.7459013611078262,
+        0.11525403626728803
+      ],
+      "seconds": 16.99562399899878
+    },
+    "B|stage1": {
+      "sha": "9d87472e0ea38f74aca816e0278e6a06701bd64f3132f7112da31728670adaa6",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5586,
+      "first": [
+        16.09820979833603,
+        2.6862112029921263
+      ],
+      "last": [
+        2.804322689771652,
+        0.12361340108327568
+      ],
+      "seconds": 18.043739938002545
+    },
+    "A|raw2": {
+      "sha": "5dfef0bca6802668c5b3c9605c175a5a8d267c9ea999782eb900e5296a9a89e8",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5748,
+      "first": [
+        18.19439149647951,
+        3.2934244715142995
+      ],
+      "last": [
+        2.878320589661598,
+        0.1229521157220006
+      ],
+      "seconds": 13.848873747003381
+    },
+    "B|raw2": {
+      "sha": "1204a6e49c59465e14307ded48c173cf2e4730c9e5ac1d7f06c8d42548b7c935",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5586,
+      "first": [
+        18.922197490930557,
+        3.315526015823707
+      ],
+      "last": [
+        2.9241738617420197,
+        0.10671304049901664
+      ],
+      "seconds": 9.667422632002854
+    },
+    "A|teacher12": {
+      "sha": "21e54695e562e182591b75ea2b97d93468ea85ca17da59eb943986a7aa5ef6ab",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5748,
+      "first": [
+        18.588503941893578,
+        3.377866877242923
+      ],
+      "last": [
+        2.901660777628422,
+        0.12892851023934782
+      ],
+      "seconds": 9.506665925000561
+    },
+    "B|teacher12": {
+      "sha": "4f61e449f717030178d4a5dc21e14c0e35a7c8d083658c3fcb3fda9b29f5f652",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5586,
+      "first": [
+        19.459397822618484,
+        3.4082353026606143
+      ],
+      "last": [
+        2.945737063884735,
+        0.11556902807205915
+      ],
+      "seconds": 10.067208691994892
+    }
+  },
+  "train_continued": {
+    "A|stage1": {
+      "base": "d6d7caa25876ff7b2405a6b229a15418dc55bfc25aeb6f0d565be5284432a270",
+      "sha": "ddb099c88ae7a9b29565e7919be3c3d8e5611ee86ef3831e8f08c148c01dd8fd",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5772,
+      "first": [
+        2.5941088050603867,
+        0.06608145678183064
+      ],
+      "last": [
+        0.586672748439014,
+        0.0034996157919522375
+      ],
+      "seconds": 8.587242157998844
+    },
+    "B|stage1": {
+      "base": "9d87472e0ea38f74aca816e0278e6a06701bd64f3132f7112da31728670adaa6",
+      "sha": "6b303b991f19a456049b54b8cb198c56ec673a93f325ed202358da7e42dd7804",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5508,
+      "first": [
+        2.6334485337138176,
+        0.0925754786003381
+      ],
+      "last": [
+        0.6020091837272048,
+        0.0024196578851842787
+      ],
+      "seconds": 10.319790252993698
+    },
+    "A|raw2": {
+      "base": "5dfef0bca6802668c5b3c9605c175a5a8d267c9ea999782eb900e5296a9a89e8",
+      "sha": "aa855d19563695fc1186ca66bc32f3755119025b9e59e5c9249ba5f10b528749",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5772,
+      "first": [
+        2.80022095143795,
+        0.11929318285547197
+      ],
+      "last": [
+        1.429915301501751,
+        0.007960896419717756
+      ],
+      "seconds": 8.408069596000132
+    },
+    "B|raw2": {
+      "base": "1204a6e49c59465e14307ded48c173cf2e4730c9e5ac1d7f06c8d42548b7c935",
+      "sha": "e2bbaec3d46b04d394b567d780335dede015a80254a25927f0f5b58f7d8906bc",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5508,
+      "first": [
+        2.7948470935225487,
+        0.09684200817719102
+      ],
+      "last": [
+        1.525291744619608,
+        0.01317238449701108
+      ],
+      "seconds": 8.782393891000538
+    },
+    "A|teacher12": {
+      "base": "21e54695e562e182591b75ea2b97d93468ea85ca17da59eb943986a7aa5ef6ab",
+      "sha": "ccb83bf7fca204df521e7b753b7f7579966be992aec9afc8885ab93bc785e99d",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5772,
+      "first": [
+        2.8448346108198166,
+        0.12612042110413313
+      ],
+      "last": [
+        1.1983561404049397,
+        0.008742296407945105
+      ],
+      "seconds": 8.722199870986515
+    },
+    "B|teacher12": {
+      "base": "4f61e449f717030178d4a5dc21e14c0e35a7c8d083658c3fcb3fda9b29f5f652",
+      "sha": "f16f49bb28f44a9c40c3b5f6ca3e51ec0bef4aa009dc7a842c7617b57de51897",
+      "params": 92863,
+      "updates": 256,
+      "presentations": 6144,
+      "margin_pairs": 5508,
+      "first": [
+        2.8355544805526733,
+        0.10789434285834432
+      ],
+      "last": [
+        1.4006112851202488,
+        0.007024092519714031
+      ],
+      "seconds": 9.500488624005811
+    }
+  },
+  "train_freeze_sha": "c2319956fa1e1fa8dae79951a835d35c6454ead3b4a9a5c93d60e269386936ab",
+  "continue_freeze_sha": "e038fc642f1ad0799aa31749d10a85e362fbe01824775c5c27324a50317897e0",
+  "feature_audit": {
+    "10|stage1": {
+      "A": {
+        "n": 12,
+        "median_mse": 0.7599336802959442,
+        "median_cos": 0.6531589925289154
+      },
+      "B": {
+        "n": 12,
+        "median_mse": 0.7729222774505615,
+        "median_cos": 0.6275691390037537
+      }
+    },
+    "10|raw2": {
+      "A": {
+        "n": 12,
+        "median_mse": 0.8522937297821045,
+        "median_cos": 0.7037109434604645
+      },
+      "B": {
+        "n": 12,
+        "median_mse": 0.9376862347126007,
+        "median_cos": 0.6945124268531799
+      }
+    },
+    "10|teacher12": {
+      "A": {
+        "n": 12,
+        "median_mse": 1.0451415181159973,
+        "median_cos": 0.7605719566345215
+      },
+      "B": {
+        "n": 12,
+        "median_mse": 0.9785552024841309,
+        "median_cos": 0.7897350490093231
+      }
+    },
+    "20|stage1": {
+      "A": {
+        "n": 12,
+        "median_mse": 0.3787801116704941,
+        "median_cos": 0.7791154682636261
+      },
+      "B": {
+        "n": 12,
+        "median_mse": 0.38972824811935425,
+        "median_cos": 0.796548068523407
+      }
+    },
+    "20|raw2": {
+      "A": {
+        "n": 12,
+        "median_mse": 0.6670865714550018,
+        "median_cos": 0.7623263001441956
+      },
+      "B": {
+        "n": 12,
+        "median_mse": 0.6720797121524811,
+        "median_cos": 0.7541240453720093
+      }
+    },
+    "20|teacher12": {
+      "A": {
+        "n": 12,
+        "median_mse": 0.591472327709198,
+        "median_cos": 0.8429661989212036
+      },
+      "B": {
+        "n": 12,
+        "median_mse": 0.6316600739955902,
+        "median_cos": 0.8522557020187378
+      }
+    }
+  },
+  "results": {
+    "cal": {
+      "stage1|cal": {
+        "A": {
+          "intended": 16,
+          "conditional": 13,
+          "cross": 10,
+          "finite_positive": 16,
+          "finite_conditional": 13,
+          "hit": 2,
+          "conditional_hit": 2,
+          "false": 0
+        },
+        "B": {
+          "intended": 16,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 8,
+          "finite_conditional": 4,
+          "hit": 7,
+          "conditional_hit": 4,
+          "false": 0
+        }
+      },
+      "stage1|conservative": {
+        "A": {
+          "intended": 16,
+          "conditional": 13,
+          "cross": 10,
+          "finite_positive": 16,
+          "finite_conditional": 13,
+          "hit": 2,
+          "conditional_hit": 2,
+          "false": 0
+        },
+        "B": {
+          "intended": 16,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 8,
+          "finite_conditional": 4,
+          "hit": 7,
+          "conditional_hit": 4,
+          "false": 0
+        }
+      },
+      "raw2|cal": {
+        "A": {
+          "intended": 16,
+          "conditional": 13,
+          "cross": 10,
+          "finite_positive": 5,
+          "finite_conditional": 5,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        },
+        "B": {
+          "intended": 16,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 1,
+          "finite_conditional": 0,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        }
+      },
+      "raw2|conservative": {
+        "A": {
+          "intended": 16,
+          "conditional": 13,
+          "cross": 10,
+          "finite_positive": 5,
+          "finite_conditional": 5,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        },
+        "B": {
+          "intended": 16,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 1,
+          "finite_conditional": 0,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        }
+      },
+      "teacher12|cal": {
+        "A": {
+          "intended": 16,
+          "conditional": 13,
+          "cross": 10,
+          "finite_positive": 14,
+          "finite_conditional": 12,
+          "hit": 2,
+          "conditional_hit": 2,
+          "false": 0
+        },
+        "B": {
+          "intended": 16,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 0,
+          "finite_conditional": 0,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        }
+      },
+      "teacher12|conservative": {
+        "A": {
+          "intended": 16,
+          "conditional": 13,
+          "cross": 10,
+          "finite_positive": 14,
+          "finite_conditional": 12,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        },
+        "B": {
+          "intended": 16,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 0,
+          "finite_conditional": 0,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        }
+      }
+    },
+    "clean": {
+      "stage1|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 12,
+          "finite_conditional": 10,
+          "hit": 8,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 12,
+          "finite_conditional": 9,
+          "hit": 9,
+          "conditional_hit": 7,
+          "false": 1
+        }
+      },
+      "stage1|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 12,
+          "finite_conditional": 10,
+          "hit": 8,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 12,
+          "finite_conditional": 9,
+          "hit": 9,
+          "conditional_hit": 7,
+          "false": 1
+        }
+      },
+      "raw2|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 8,
+          "finite_conditional": 8,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 8,
+          "finite_conditional": 6,
+          "hit": 3,
+          "conditional_hit": 3,
+          "false": 5
+        }
+      },
+      "raw2|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 8,
+          "finite_conditional": 8,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 8,
+          "finite_conditional": 6,
+          "hit": 2,
+          "conditional_hit": 2,
+          "false": 1
+        }
+      },
+      "teacher12|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 12,
+          "finite_conditional": 10,
+          "hit": 5,
+          "conditional_hit": 4,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 8,
+          "finite_conditional": 7,
+          "hit": 7,
+          "conditional_hit": 6,
+          "false": 3
+        }
+      },
+      "teacher12|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 12,
+          "finite_conditional": 10,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 8,
+          "finite_conditional": 7,
+          "hit": 3,
+          "conditional_hit": 3,
+          "false": 2
+        }
+      }
+    },
+    "10": {
+      "stage1|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 11,
+          "finite_conditional": 9,
+          "hit": 6,
+          "conditional_hit": 5,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 6,
+          "finite_conditional": 5,
+          "hit": 4,
+          "conditional_hit": 4,
+          "false": 2
+        }
+      },
+      "stage1|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 11,
+          "finite_conditional": 9,
+          "hit": 6,
+          "conditional_hit": 5,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 6,
+          "finite_conditional": 5,
+          "hit": 4,
+          "conditional_hit": 4,
+          "false": 2
+        }
+      },
+      "raw2|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 6,
+          "finite_conditional": 6,
+          "hit": 3,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 1,
+          "finite_conditional": 1,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        }
+      },
+      "raw2|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 6,
+          "finite_conditional": 6,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 1,
+          "finite_conditional": 1,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        }
+      },
+      "teacher12|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 9,
+          "finite_conditional": 8,
+          "hit": 3,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 2,
+          "finite_conditional": 2,
+          "hit": 2,
+          "conditional_hit": 2,
+          "false": 0
+        }
+      },
+      "teacher12|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 9,
+          "finite_conditional": 8,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 2,
+          "finite_conditional": 2,
+          "hit": 2,
+          "conditional_hit": 2,
+          "false": 0
+        }
+      }
+    },
+    "20": {
+      "stage1|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 12,
+          "finite_conditional": 10,
+          "hit": 8,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 9,
+          "finite_conditional": 7,
+          "hit": 8,
+          "conditional_hit": 6,
+          "false": 1
+        }
+      },
+      "stage1|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 12,
+          "finite_conditional": 10,
+          "hit": 8,
+          "conditional_hit": 7,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 9,
+          "finite_conditional": 7,
+          "hit": 8,
+          "conditional_hit": 6,
+          "false": 1
+        }
+      },
+      "raw2|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 7,
+          "finite_conditional": 7,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 4,
+          "finite_conditional": 4,
+          "hit": 3,
+          "conditional_hit": 3,
+          "false": 0
+        }
+      },
+      "raw2|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 7,
+          "finite_conditional": 7,
+          "hit": 0,
+          "conditional_hit": 0,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 4,
+          "finite_conditional": 4,
+          "hit": 2,
+          "conditional_hit": 2,
+          "false": 0
+        }
+      },
+      "teacher12|cal": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 10,
+          "finite_conditional": 9,
+          "hit": 3,
+          "conditional_hit": 3,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 4,
+          "finite_conditional": 4,
+          "hit": 4,
+          "conditional_hit": 4,
+          "false": 1
+        }
+      },
+      "teacher12|conservative": {
+        "A": {
+          "intended": 12,
+          "conditional": 10,
+          "cross": 8,
+          "finite_positive": 10,
+          "finite_conditional": 9,
+          "hit": 1,
+          "conditional_hit": 1,
+          "false": 0
+        },
+        "B": {
+          "intended": 12,
+          "conditional": 9,
+          "cross": 6,
+          "finite_positive": 4,
+          "finite_conditional": 4,
+          "hit": 3,
+          "conditional_hit": 3,
+          "false": 0
+        }
+      }
+    }
+  },
+  "counts": {
+    "head": 2496,
+    "paths": 115584
+  },
+  "total_forwards": 3909,
+  "focused_tests": 15,
+  "decision": "NO_PROMOTION; BOTH_RD_TAPS_WEAKER_AT_MATCHED_256D_READOUT;_RETAIN_PINNED_ARTIFACT_AND_UNSAFE_CACHE_EVIDENCE"
+}

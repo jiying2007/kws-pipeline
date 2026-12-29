@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1262
+    1263
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15373,6 +15373,21 @@
         "实际fresh配对中间特征：旧A/B MSE1.127/1.096，independentCC1.249/1.258，cleanMSE1.097/1.058；表示更近并未恢复B。三档固定SNR匹配cut 0dB teacher A1/12 B0/12 stage A0/12 B0/12; 10dB teacher A5/12 B5/12 stage A8/12 B3/12; 20dB teacher A11/12 B8/12 stage A12/12 B4/12；12624真实前向、591360精确CTC路径。公开聚合SHA b363ac773dc097dccca273dfbfe10a9535fd5f7120c0bca7063dc09ada902610。"
       ],
       "next_step": "停止冻结stage1/识别头残差微调与后验CC参数搜索；下一步转向真正噪声鲁棒预训练声学底座和低SNR域的音素可辨性审查，同级SNR按角色/来源及确字音资格分层，先证明教师和B完整身份/拒绝共同改善再压缩或训练。新板已暴露，仅研究对照。"
+    },
+    {
+      "id": "V1263",
+      "versions": [
+        1263
+      ],
+      "title": "RD WavLM固定新底座双tap真实筛查及前缀缓存审查",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "实际下载/核验作者RD WavLM 108144824B权重SHA 05a1158813651ad8205e8411358e6c9380b8ff004e2784185808d59d9f7dde65，revision360b70d642b39632a7d31da1593a8bead06605e5，CC BY-SA4.0；同源代码逐Git blob核验，采用本地纯tensor加载严格state，兼容旧transformers Config类大小写别名。27034752参数，raw student2 vs teacher12 projection明示，5真实前向：重复0，mask padding raw2 .3549/proj .2069、mixed同量级、真实长prefix1.0457/1.0843，conv raw前缀 .4357；名义400/320不代表真实因果，拒绝padding或跨suffix复用缓存。15测试。",
+        "实际576单例TRAIN RD前向缓存双tap；相同288普通TRAIN clean/noise物理PCM，训练专用RD 768→256 PCA、stage1原256，匹配GRU head容量/随机初始/日程/qualified CTC与margin。六路256步后TRAIN loss仍高，以TRAIN而非held结果统一续256步重启AdamW，共3072更新73728呈现，保存全部12 checkpoints。stage1末CTC .587/.602，raw2 1.430/1.525，teacher12 1.198/1.401。256维瓶颈与未充分RD专属训练限制结论。",
+        "416实际eval物理crop两encoder，V1260 noisy CAL仅冻结阈值，192个10/20dB crop与V1262原SHA完全重合；对照clean/10/20dB。20dB保守stage1 A8/B8误触0/1，RD raw2 A0/B2误触0/0，teacher12 A1/B3误触0/0，B条件9的有限contrast stage7、RD各4；10dB stage A6/B4误触0/2，raw2 A0/B1，teacher12 A1/B2且零误触但低召回。clean stage8/9、raw2 0/2、teacher12 1/3。原投影teacher12 10dB B cosine .790 vs stage .628但有限身份仍差，不能拿cosine当KWS。总3909真实前向、115584精确路径，聚合SHA 821f0e1537d706be14c126a5b9f400ae8a6db48da7b71683686241ae46e6e5ec。不晋升，暂缓更大Base+下载，保留原资产和确切前缀数据。"
+      ],
+      "next_step": "同容量PCA读出RD明显较弱，不能结论性否定未压缩RD或WavLM；若继续，应测试全维低秩可学习投影/对齐监督的真正中间表征，先在独立素材上证明B有限正确vs foil和绝对门槛同时改善，不使用不稳定跨prefix缓存，不能仅以teacher12 cosine晋升。"
     }
   ]
 }

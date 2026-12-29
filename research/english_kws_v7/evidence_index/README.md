@@ -1477,3 +1477,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1262：冻结识别头的因果中间适配
 
 [配对声学和SNR等级实证](CAUSAL_FEATURE_ADAPTER_NOISE.zh-CN.md)：八适配否决；保留C11和真实SNR分层。
+
+### V1263：RD WavLM双tap真实底座筛查
+
+[固定读出与前缀风险](RD_WAVLM_TAP_SCREEN.zh-CN.md)：真实获取新底座，256-D配对读出较弱，缓存不准入。
