@@ -1,0 +1,23 @@
+{
+  "schema": "f20-stage-delivery-verification-v1",
+  "fresh_checks": {
+    "ctc_cpu_smoke": {
+      "onnxruntime_version": "1.23.2",
+      "recurrent_blocks": 2,
+      "shape_and_finite_values": "pass"
+    },
+    "sdk_materialized_aarch64": {
+      "v477": {
+        "r1_f20_stage_head": "built",
+        "r1_sherpa_gate_test_cortex_a53_qemu": "pass"
+      },
+      "v479": {
+        "r1_f20_stage_head": "built",
+        "r1_sherpa_gate_test_cortex_a53_qemu": "pass"
+      }
+    }
+  },
+  "scope": "Stage sources and exact retained artifacts. Historical F20 evidence is independent from these rebuild checks.",
+  "v479_live_f20_verified": false,
+  "production_qualification": false
+}

@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "keywords": true,
+    "manifest": true,
+    "tokens": true,
+    "torch": true,
+    "trainer_import": true
+  },
+  "errors": [],
+  "info": {
+    "cuda_available": false,
+    "cuda_is_gating": false,
+    "manifests": [
+      "build/iteration-dev-syn/manifest.jsonl"
+    ],
+    "python": "3.8.10",
+    "torch_version": "2.4.1+cpu"
+  },
+  "schema": "kws-training-env-check-v1",
+  "valid": true
+}

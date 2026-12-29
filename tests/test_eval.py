@@ -58,7 +58,28 @@ def fixture_preparation_cases(root, fixtures):
         connection.close.assert_called_once()
         assert connection.request.call_args.args == (
             "GET", "/jiying2007/kws-data/" + source["commit"] + "/" + row["path"])
-    print("test_eval explicit fixture preparation: 8 cases ok (local bytes/mocked HTTP)")
+    for statuses, accepted in (((503, 200), True), ((502, 504, 503), False)):
+        connections = []
+        for status in statuses:
+            connection = mock.Mock()
+            response = connection.getresponse.return_value
+            response.status = status
+            response.getheader.return_value = None
+            response.read.return_value = good
+            connections.append(connection)
+        with mock.patch.object(preparation.http.client, "HTTPSConnection", side_effect=connections) as connect, \
+             mock.patch.object(preparation, "sleep") as sleep:
+            try:
+                result = preparation.fetch(source, row)
+            except ValueError as exc:
+                assert not accepted and "HTTP 503" in str(exc)
+            else:
+                assert accepted and result == good
+        assert connect.call_count == len(statuses)
+        assert sleep.call_args_list == [mock.call(i) for i in range(1, len(statuses))]
+        for connection in connections:
+            connection.close.assert_called_once()
+    print("test_eval explicit fixture preparation: ok (local bytes/mocked HTTP)")
 
 
 def context_cli_cases(root, fixtures):

@@ -322,9 +322,54 @@ static int run(unsigned id)
     return 0;
 }
 
+/* Finite weights can overflow inside a hidden block. ReLU must not
+ * silently turn NaN or negative infinity into an apparently valid frame. */
+static int hidden_overflow(unsigned id)
+{
+    const size_t bias = EN_V7_KWS_MELS * EN_V7_KWS_HIDDEN;
+    const size_t block = bias + EN_V7_KWS_HIDDEN;
+    const size_t memory_bias = block + EN_V7_KWS_HIDDEN *
+        (EN_V7_KWS_HIDDEN + 1u + EN_V7_KWS_LEFT + 1u);
+    const int16_t zeros[EN_V7_KWS_FFT] = {0};
+    trace t = {0};
+    for (unsigned mode = 0u; mode < 3u; ++mode) {
+        const uint64_t epoch = 100u + mode;
+        CHECK(fixture(id) == EN_V7_KWS_OK);
+        memset(pack + 16u, 0, EN_V7_KWS_PARAMS * sizeof(float));
+        if (mode == 2u) {
+            /* Negative residual overflow with a finite zero projection. */
+            writef(bias, -FLT_MAX);
+            writef(memory_bias, -FLT_MAX);
+        } else {
+            /* Largest finite projection is legal; twice that overflows,
+             * then the zero memory tap multiplies infinity by zero. */
+            writef(bias, 2.0f);
+            writef(block, mode == 0u ? FLT_MAX / 2.0f : FLT_MAX);
+        }
+        CHECK(en_v7_kws_model_load(&model, pack, sizeof(pack), id) == EN_V7_KWS_OK);
+        CHECK(en_v7_capture_epoch_init(&capture, &model, &parameters, epoch) == EN_V7_KWS_OK);
+        t.n = 0u;
+        int status = en_v7_capture_epoch_feed(&capture, epoch, zeros, EN_V7_KWS_FFT,
+                                               0u, record, &t);
+        if (mode == 0u) {
+            CHECK(status == EN_V7_KWS_OK && t.n == 1u);
+            CHECK(t.rows[0].clock == EN_V7_KWS_FFT && t.rows[0].epoch == epoch);
+            continue;
+        }
+        CHECK(status == EN_V7_KWS_BAD_NUMERIC && t.n == 0u);
+        CHECK(en_v7_capture_epoch_restart(&capture, epoch + 1u) == EN_V7_KWS_BAD_STATE);
+        CHECK(en_v7_capture_epoch_feed(&capture, epoch, zeros, EN_V7_KWS_FFT,
+                                        0u, record, &t) == EN_V7_KWS_BAD_STATE);
+        CHECK(t.n == 0u);
+    }
+    return 0;
+}
+
 int main(void)
 {
     CHECK(run(1u) == 0);
     CHECK(run(2u) == 0);
+    CHECK(hidden_overflow(1u) == 0);
+    CHECK(hidden_overflow(2u) == 0);
     return 0;
 }

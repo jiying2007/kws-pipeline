@@ -1,0 +1,169 @@
+--- a/sherpa-onnx/csrc/keyword-spotter-transducer-impl.h
++++ b/sherpa-onnx/csrc/keyword-spotter-transducer-impl.h
+@@ -274,32 +274,28 @@
+     }
+ 
+     if (shadow && span && n == 1) {
+-      TransducerKeywordDecoder narrow(model_.get(), 8, config_.num_trailing_blanks, unk_id_);
+       const auto offset = all_processed_frames[0] / model_->SubsamplingFactor();
+       if (!shadow->hyps.Size() || shadow->frame_offset != offset ||
+           shadow->num_trailing_blanks > 37) {
+-        *shadow = narrow.GetEmptyResult();
++        *shadow = decoder_->GetEmptyResult();
+         shadow->frame_offset = offset;
+         shadow->hyps.begin()->second.context_state = ss[0]->GetContextGraph()->Root();
+       }
+       shadow->keyword.clear();
+       shadow->tokens.clear();
+       shadow->timestamps.clear();
+-      std::vector<TransducerKeywordResult> narrow_results;
+-      narrow_results.emplace_back(std::move(*shadow));
+-      const auto shape = pair.first.GetTensorTypeAndShapeInfo().GetShape();
+-      auto view = Ort::Value::CreateTensor(memory_info, pair.first.GetTensorMutableData<float>(),
+-          pair.first.GetTensorTypeAndShapeInfo().GetElementCount(), shape.data(), shape.size());
+-      narrow.Decode(std::move(view), ss, &narrow_results);
+-      *shadow = std::move(narrow_results.front());
++      results.emplace_back(std::move(*shadow));
++      decoder_->DecodeShared(std::move(pair.first), ss[0], &results, 8);
++      *shadow = std::move(results.back());
++      results.pop_back();
+       if (shadow->keyword == "k2" && shadow->timestamps.size() == 8) {
+         const int64_t origin = ss[0]->GetNumFramesSinceStart() * INT64_C(160);
+         span[0] = origin + shadow->timestamps.front() * INT64_C(640);
+         span[1] = origin + shadow->timestamps.back() * INT64_C(640);
+       }
+-    }
+-
+-    decoder_->Decode(std::move(pair.first), ss, &results);
++    } else {
++      decoder_->Decode(std::move(pair.first), ss, &results);
++    }
+ 
+     std::vector<std::vector<Ort::Value>> next_states =
+         model_->UnStackStates(pair.second);
+--- a/sherpa-onnx/csrc/transducer-keyword-decoder.cc
++++ b/sherpa-onnx/csrc/transducer-keyword-decoder.cc
+@@ -31,10 +31,23 @@
+ void TransducerKeywordDecoder::Decode(
+     Ort::Value encoder_out, OnlineStream **ss,
+     std::vector<TransducerKeywordResult> *result) {
++  DecodeImpl(std::move(encoder_out), ss, result, 0);
++}
++
++void TransducerKeywordDecoder::DecodeShared(Ort::Value encoder_out, OnlineStream *stream,
++    std::vector<TransducerKeywordResult> *result, int32_t secondary_paths) {
++  OnlineStream *streams[] = {stream, stream};
++  DecodeImpl(std::move(encoder_out), streams, result, secondary_paths);
++}
++
++void TransducerKeywordDecoder::DecodeImpl(Ort::Value encoder_out, OnlineStream **ss,
++    std::vector<TransducerKeywordResult> *result, int32_t secondary_paths) {
++  const bool shared = secondary_paths > 0;
+   std::vector<int64_t> encoder_out_shape =
+       encoder_out.GetTensorTypeAndShapeInfo().GetShape();
+ 
+-  if (encoder_out_shape[0] != result->size()) {
++  if (shared ? encoder_out_shape[0] != 1 || result->size() != 2
++             : encoder_out_shape[0] != result->size()) {
+     SHERPA_ONNX_LOGE(
+         "Size mismatch! encoder_out.size(0) %d, result.size(0): %d\n",
+         static_cast<int32_t>(encoder_out_shape[0]),
+@@ -42,7 +55,7 @@
+     SHERPA_ONNX_EXIT(-1);
+   }
+ 
+-  int32_t batch_size = static_cast<int32_t>(encoder_out_shape[0]);
++  int32_t batch_size = static_cast<int32_t>(result->size());
+ 
+   int32_t num_frames = static_cast<int32_t>(encoder_out_shape[1]);
+   int32_t vocab_size = model_->VocabSize();
+@@ -55,6 +68,9 @@
+     cur.push_back(std::move(r.hyps));
+   }
+   std::vector<Hypothesis> prev;
++  std::vector<Hypothesis> acoustic_paths;
++  std::vector<int32_t> acoustic_row;
++  std::vector<float> expanded;
+ 
+   for (int32_t t = 0; t != num_frames; ++t) {
+     // Due to merging paths with identical token sequences,
+@@ -71,18 +87,45 @@
+     cur.clear();
+     cur.reserve(batch_size);
+ 
+-    Ort::Value decoder_input = model_->BuildDecoderInput(prev);
++    const bool reuse_contexts = shared && context_size == 2;
++    if (reuse_contexts) {
++      acoustic_paths.clear();
++      acoustic_row.clear();
++      for (const auto &hypothesis : prev) {
++        const auto a = hypothesis.ys[hypothesis.ys.size() - 2];
++        const auto b = hypothesis.ys.back();
++        int32_t i = 0;
++        for (const auto &path : acoustic_paths) {
++          if (path.ys[path.ys.size() - 2] == a && path.ys.back() == b) break;
++          ++i;
++        }
++        if (i == static_cast<int32_t>(acoustic_paths.size()))
++          acoustic_paths.push_back(hypothesis);
++        acoustic_row.push_back(i);
++      }
++    }
++    const auto &scores = reuse_contexts ? acoustic_paths : prev;
++    const auto acoustic_count = static_cast<int32_t>(scores.size());
++    Ort::Value decoder_input = model_->BuildDecoderInput(scores);
+     Ort::Value decoder_out = model_->RunDecoder(std::move(decoder_input));
+ 
+-    Ort::Value cur_encoder_out =
+-        GetEncoderOutFrame(model_->Allocator(), &encoder_out, t);
+-    cur_encoder_out =
+-        Repeat(model_->Allocator(), &cur_encoder_out, hyps_row_splits);
+-    Ort::Value logit =
+-        model_->RunJoiner(std::move(cur_encoder_out), View(&decoder_out));
++    Ort::Value cur_encoder_out = GetEncoderOutFrame(model_->Allocator(), &encoder_out, t);
++    if (shared) {
++      cur_encoder_out = Repeat(model_->Allocator(), &cur_encoder_out, {0, acoustic_count});
++    } else {
++      cur_encoder_out = Repeat(model_->Allocator(), &cur_encoder_out, hyps_row_splits);
++    }
++    Ort::Value logit = model_->RunJoiner(std::move(cur_encoder_out), View(&decoder_out));
+ 
+     float *p_logit = logit.GetTensorMutableData<float>();
+-    LogSoftmax(p_logit, vocab_size, num_hyps);
++    LogSoftmax(p_logit, vocab_size, acoustic_count);
++    if (reuse_contexts) {
++      expanded.resize(num_hyps * vocab_size);
++      for (int32_t i = 0; i < num_hyps; ++i)
++        std::memcpy(expanded.data() + i * vocab_size, p_logit + acoustic_row[i] * vocab_size,
++                    sizeof(float) * vocab_size);
++      p_logit = expanded.data();
++    }
+ 
+     // The acoustic logprobs for current frame
+     std::vector<float> logprobs(vocab_size * num_hyps);
+@@ -107,7 +150,8 @@
+       int32_t start = hyps_row_splits[b];
+       int32_t end = hyps_row_splits[b + 1];
+       auto topk =
+-          TopkIndex(p_logprob, vocab_size * (end - start), max_active_paths_);
++          TopkIndex(p_logprob, vocab_size * (end - start),
++                    shared && b == 1 ? secondary_paths : max_active_paths_);
+ 
+       Hypotheses hyps;
+       for (auto k : topk) {
+--- a/sherpa-onnx/csrc/transducer-keyword-decoder.h
++++ b/sherpa-onnx/csrc/transducer-keyword-decoder.h
+@@ -49,7 +49,13 @@
+   void Decode(Ort::Value encoder_out, OnlineStream **ss,
+               std::vector<TransducerKeywordResult> *result);
+ 
++  // Decode two searches with independent pruning on one encoder batch.
++  void DecodeShared(Ort::Value encoder_out, OnlineStream *stream,
++                    std::vector<TransducerKeywordResult> *result, int32_t secondary_paths);
++
+  private:
++  void DecodeImpl(Ort::Value encoder_out, OnlineStream **streams,
++                  std::vector<TransducerKeywordResult> *result, int32_t secondary_paths);
+   OnlineTransducerModel *model_;  // Not owned
+ 
+   int32_t max_active_paths_;

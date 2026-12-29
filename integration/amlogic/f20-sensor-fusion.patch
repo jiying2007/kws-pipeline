@@ -1,0 +1,301 @@
+--- a/audio/audio_wakeup.cpp
++++ b/audio/audio_wakeup.cpp
+@@ -5,6 +5,10 @@
+ #include <cstring>
+ #include <fstream>
+ #include <utility>
++#ifdef SENSOR_F20_WAKEUP_FUSION
++#include <filesystem>
++#include "r1_sherpa_delivery.h"
++#endif
+ 
+ #include "absl/time/clock.h"
+ #include "absl/time/time.h"
+@@ -27,6 +31,9 @@
+     uint64_t         capture_ms = 0;
+     float            margin     = 0;
+     bool             has_margin = false;
++#ifdef SENSOR_F20_WAKEUP_FUSION
++    r1_sherpa_delivery_stats delivery{};
++#endif
+ };
+ 
+ int observeFrame(void *user, uint64_t, uint64_t, uint64_t, const double *, const double *logits) {
+@@ -38,15 +45,15 @@
+     return FSMN_OK;
+ }
+ 
+-int publishWake(void *user, const fsmn_event *event) {
+-    auto &observer = *static_cast<Observer *>(user);
++int publishWakeMessage(Observer &observer, unsigned word, uint64_t segment, uint64_t dependency,
++                       uint64_t delivery, bool native) {
+     try {
+         proto::sensor_info::AudioWakeEvent message;
+-        if (event->keyword_id == 1) {
++        if (word == 1) {
+             message.set_keyword(proto::sensor_info::AudioWakeEvent::NI_HAO_XIAO_WO);
+             message.set_wake_text("你好小窝");
+         }
+-        else if (event->keyword_id == 2) {
++        else if (word == 2) {
+             message.set_keyword(proto::sensor_info::AudioWakeEvent::XIAO_WO_XIAO_WO);
+             message.set_wake_text("小窝小窝");
+         }
+@@ -56,23 +63,23 @@
+         message.set_result(proto::sensor_info::AudioWakeEvent::DETECTED);
+         message.mutable_header()->set_sequence(++observer.sequence);
+         message.mutable_header()->set_timestamp(absl::ToUnixMicros(absl::Now()));
+-        message.set_segment(event->segment);
+-        message.set_dependency_end_sample(event->dependency_end_sample);
+-        message.set_delivery_end_sample(event->delivery_end_sample);
++        message.set_segment(segment);
++        message.set_dependency_end_sample(dependency);
++        message.set_delivery_end_sample(delivery);
+         message.set_capture_packet_ms(observer.capture_ms);
+         message.set_sample_rate_hz(kSampleRate);
+-        if (observer.has_margin) {
++        if (native && observer.has_margin) {
+             auto *confidence = message.mutable_confidence();
+             confidence->set_kind(proto::sensor_info::AudioWakeEvent::Confidence::FINAL_WO_NEAR_WORD_LOGIT_MARGIN);
+             confidence->set_score(observer.margin);
+         }
+         SENSOR_LOG_INFO("audio wake detected: keyword={} text={} sequence={} segment={} raw_margin={} margin_valid={}",
+-                        event->keyword_id,
++                        word,
+                         message.wake_text(),
+                         observer.sequence,
+-                        event->segment,
+-                        observer.margin,
+-                        observer.has_margin);
++                        segment,
++                        native ? observer.margin : 0.0f,
++                        native && observer.has_margin);
+         if (!observer.publisher.tryPublish(message.SerializeAsString())) {
+             SENSOR_LOG_WARN("audio wake event dropped by transport: sequence={}", observer.sequence);
+         }
+@@ -82,6 +89,33 @@
+         return FSMN_CALLBACK_ERROR;
+     }
+ }
++
++int publishWake(void *user, const fsmn_event *event) {
++    return publishWakeMessage(*static_cast<Observer *>(user), event->keyword_id, event->segment,
++                              event->dependency_end_sample, event->delivery_end_sample, true);
++}
++
++#ifdef SENSOR_F20_WAKEUP_FUSION
++int publishFused(void *user, const r1_candidate_event *event) {
++    auto &observer = *static_cast<Observer *>(user);
++    const bool native = event->source == R1_CANDIDATE_NATIVE;
++    return publishWakeMessage(observer, event->word, event->segment,
++                              native ? event->end_sample : observer.delivery.callback_ready_sample,
++                              event->delivery_sample, native);
++}
++
++const SherpaOnnxKeywordSpotter *openAuxiliaryModel(const std::string &model) {
++    const auto directory = std::filesystem::path(model).parent_path() / "zipformer";
++    const std::array<std::filesystem::path, 4> files{
++        directory / "encoder.onnx", directory / "decoder.onnx", directory / "joiner.onnx", directory / "tokens.txt"};
++    for (const auto &file : files) {
++        std::error_code error;
++        if (!std::filesystem::is_regular_file(file, error))
++            return nullptr;
++    }
++    return r1_sherpa_pcm_create_spotter(files[0].c_str(), files[1].c_str(), files[2].c_str(), files[3].c_str());
++}
++#endif
+ }  // namespace
+ 
+ AudioWakeup::AudioWakeup(std::shared_ptr<common::Transport> transport,
+@@ -177,14 +211,50 @@
+     Observer                                                    observer{ControlPublisher(*transport_,
+                                        common::ChannelList::channel_sensor_,
+                                        common::ChannelList::topic_sensor_audio_wakeup_)};
++    fsmn_event_fn native_callback = publishWake;
++#ifdef SENSOR_F20_WAKEUP_FUSION
++    constexpr uint64_t kAuxiliaryWaitSamples = 1920;
++    std::unique_ptr<const SherpaOnnxKeywordSpotter, decltype(&SherpaOnnxDestroyKeywordSpotter)>
++        spotter(openAuxiliaryModel(model_), SherpaOnnxDestroyKeywordSpotter);
++    auto notify_auxiliary = [](void *user) {
++        auto &self = *static_cast<AudioWakeup *>(user);
++        {
++            std::lock_guard<std::mutex> lock(self.mutex_);
++            self.auxiliary_ready_ = true;
++        }
++        self.pending_.notify_one();
++    };
++    std::unique_ptr<r1_sherpa_worker, decltype(&r1_sherpa_worker_destroy)> auxiliary(
++        spotter ? r1_sherpa_worker_create(spotter.get(), notify_auxiliary, this) : nullptr,
++        r1_sherpa_worker_destroy);
++    bool auxiliary_active = auxiliary != nullptr;
++    if (auxiliary_active)
++        native_callback = nullptr;
++    else
++        SENSOR_LOG_WARN("audio wake auxiliary unavailable");
++#endif
+     std::unique_ptr<r1_adla_stream, decltype(&r1_adla_destroy)> stream(
+-        r1_adla_create(model_.c_str(), table.data(), table.size(), 0, publishWake, observeFrame, &observer, nullptr),
++        r1_adla_create(model_.c_str(), table.data(), table.size(), 0, native_callback, observeFrame, &observer, nullptr),
+         r1_adla_destroy);
+     r1_adla_capture capture{};
+     if (!stream || r1_adla_capture_start(&capture, stream.get(), 0) != FSMN_OK) {
+         SENSOR_LOG_ERROR("audio wake ADLA model unavailable or invalid: {}", model_);
+         return;
+     }
++#ifdef SENSOR_F20_WAKEUP_FUSION
++#ifdef SENSOR_F20_WAKEUP_SEPARATED_WORDS
++    const auto enable_repeat_policy = r1_adla_enable_separated_words;
++#else
++    const auto enable_repeat_policy = r1_adla_enable_separated_first_word;
++#endif
++    if (r1_adla_enable_forward_terminal_cache(stream.get()) != FSMN_OK ||
++        (auxiliary_active &&
++         (r1_adla_enable_candidate_merge(stream.get(), publishFused, &observer) != FSMN_OK ||
++          enable_repeat_policy(stream.get()) != FSMN_OK))) {
++        SENSOR_LOG_ERROR("audio wake fusion setup failed");
++        return;
++    }
++#endif
+     {
+         std::lock_guard<std::mutex> lock(mutex_);
+         if (stopping_) {
+@@ -209,29 +279,74 @@
+     SENSOR_LOG_INFO("audio wake worker ready");
+     for (;;) {
+         Packet packet;
++        bool have_packet;
+         {
+             std::unique_lock<std::mutex> lock(mutex_);
+             pending_.wait(lock, [this] {
+-                return stopping_ || count_;
++                return stopping_ || count_ || auxiliary_ready_;
+             });
+             if (stopping_) {
+                 return;
+             }
+-            packet = queue_[head_];
+-            head_  = (head_ + 1) % queue_.size();
+-            --count_;
++            have_packet = count_ != 0;
++            if (have_packet) {
++                packet = queue_[head_];
++                head_  = (head_ + 1) % queue_.size();
++                --count_;
++            }
++            auxiliary_ready_ = false;
+         }
+         MediaFlowLease lease;
+         if (!lease) {
+             continue;
+         }
+-        observer.capture_ms = packet.capture_ms;
+-        const r1_adla_capture_meta meta{packet.sequence, packet.capture_ms, kSampleRate, 1, R1_ADLA_CAPTURE_PCM_S16LE};
+-        const int                  result = r1_adla_capture_push(&capture, &meta, packet.pcm.data(), packet.bytes);
+-        if (result != FSMN_OK && result != R1_ADLA_CAPTURE_STALE) {
+-            SENSOR_LOG_ERROR("audio wake processing stopped: {}", result);
+-            return;
++        if (have_packet) {
++            const uint64_t previous_capture_ms = observer.capture_ms;
++            observer.capture_ms = packet.capture_ms;
++            const r1_adla_capture_meta meta{packet.sequence, packet.capture_ms, kSampleRate, 1,
++                                             R1_ADLA_CAPTURE_PCM_S16LE};
++#ifdef SENSOR_F20_WAKEUP_FUSION
++            r1_adla_capture_span span{};
++            auto *const committed = &span;
++#else
++            r1_adla_capture_span *const committed = nullptr;
++#endif
++#ifdef SENSOR_F20_WAKEUP_SCHEDULED_FEED
++            constexpr r1_adla_capture_schedule schedule{4160, 2560};
++            const int result = r1_adla_capture_push_scheduled(&capture, &meta, packet.pcm.data(), packet.bytes,
++                                                             &schedule, committed);
++#else
++            const int result =
++                r1_adla_capture_push_with_span(&capture, &meta, packet.pcm.data(), packet.bytes, committed);
++#endif
++            if (result != FSMN_OK && result != R1_ADLA_CAPTURE_STALE) {
++                SENSOR_LOG_ERROR("audio wake processing stopped: {}", result);
++                return;
++            }
++            if (result == R1_ADLA_CAPTURE_STALE)
++                observer.capture_ms = previous_capture_ms;
++#ifdef SENSOR_F20_WAKEUP_FUSION
++            if (auxiliary_active && result == FSMN_OK &&
++                r1_sherpa_worker_offer(auxiliary.get(), &span, packet.pcm.data(), packet.bytes) < 0) {
++                SENSOR_LOG_WARN("audio wake auxiliary stopped accepting PCM");
++                auxiliary_active = false;
++            }
++#endif
++        }
++#ifdef SENSOR_F20_WAKEUP_FUSION
++        if (auxiliary_active) {
++            const int rc = r1_sherpa_deliver_pending(auxiliary.get(), stream.get(), kAuxiliaryWaitSamples,
++                                                     &observer.delivery);
++            if (rc == FSMN_CALLBACK_ERROR) {
++                SENSOR_LOG_ERROR("audio wake fused publish failed: {}", rc);
++                return;
++            }
++            if (rc != FSMN_OK) {
++                SENSOR_LOG_WARN("audio wake auxiliary delivery stopped: {}", rc);
++                auxiliary_active = false;
++            }
+         }
++#endif
+     }
+ }
+ 
+--- a/audio/audio_wakeup.h
++++ b/audio/audio_wakeup.h
+@@ -65,6 +65,7 @@
+     std::atomic_bool                   finished_{false};
+     bool                               acquired_ = false;
+     bool                               stopping_ = false;
++    bool                               auxiliary_ready_ = false;
+ };
+ 
+ }  // namespace sensor
+--- a/cmake/SensorWakeup.cmake
++++ b/cmake/SensorWakeup.cmake
+@@ -1,4 +1,16 @@
+ option(SENSOR_F20_WAKEUP "Enable F20 Sensor Mandarin wake word publishing" OFF)
++option(SENSOR_F20_WAKEUP_FUSION "Enable the asynchronous F20 dual-word trial" OFF)
++option(SENSOR_F20_WAKEUP_SEPARATED_WORDS "Enable the separated-second-word fusion trial" OFF)
++option(SENSOR_F20_WAKEUP_SCHEDULED_FEED "Enable the segment-aligned native F20 PCM feed trial" OFF)
++if(SENSOR_F20_WAKEUP_SCHEDULED_FEED AND NOT SENSOR_F20_WAKEUP)
++    message(FATAL_ERROR "SENSOR_F20_WAKEUP_SCHEDULED_FEED requires SENSOR_F20_WAKEUP")
++endif()
++if(SENSOR_F20_WAKEUP_SEPARATED_WORDS AND NOT SENSOR_F20_WAKEUP_FUSION)
++    message(FATAL_ERROR "SENSOR_F20_WAKEUP_SEPARATED_WORDS requires SENSOR_F20_WAKEUP_FUSION")
++endif()
++if(SENSOR_F20_WAKEUP_FUSION AND NOT SENSOR_F20_WAKEUP)
++    message(FATAL_ERROR "SENSOR_F20_WAKEUP_FUSION requires SENSOR_F20_WAKEUP")
++endif()
+ if(SENSOR_F20_WAKEUP)
+     if(NOT GROS_MODEL STREQUAL "f20" OR NOT GROS_PLATFORM STREQUAL "a123x"
+        OR NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64" OR NOT SENSOR_PROCESS_MODE)
+@@ -17,6 +29,25 @@
+     add_compile_definitions(SENSOR_F20_WAKEUP=1)
+     target_include_directories(sensor_static PRIVATE "${wake_sdk}/include")
+     target_link_libraries(sensor_static PRIVATE "${wake_sdk}/lib/libr1_adla_sdk.a" "${wake_nnsdk}")
++    if(SENSOR_F20_WAKEUP_SCHEDULED_FEED)
++        target_compile_definitions(sensor_static PRIVATE SENSOR_F20_WAKEUP_SCHEDULED_FEED=1)
++    endif()
++    if(SENSOR_F20_WAKEUP_FUSION)
++        set(fusion_libraries)
++        foreach(lib IN ITEMS libr1_sherpa_delivery.a libr1_sherpa_review.a libr1_transducer_review.a
++                              libsherpa-onnx-c-api.so libonnxruntime.so.1)
++            if(NOT EXISTS "${wake_sdk}/lib/${lib}")
++                message(FATAL_ERROR "Missing F20 wakeup fusion SDK library: ${lib}")
++            endif()
++            list(APPEND fusion_libraries "${wake_sdk}/lib/${lib}")
++        endforeach()
++        target_compile_definitions(sensor_static PRIVATE SENSOR_F20_WAKEUP_FUSION=1
++            R1_ADLA_RESEARCH_CANDIDATE_MERGE R1_ADLA_RESEARCH_K1_FORWARD R1_ADLA_RESEARCH_TERMINAL_PCM)
++        if(SENSOR_F20_WAKEUP_SEPARATED_WORDS)
++            target_compile_definitions(sensor_static PRIVATE SENSOR_F20_WAKEUP_SEPARATED_WORDS=1)
++        endif()
++        target_link_libraries(sensor_static PRIVATE ${fusion_libraries} "${wake_sdk}/lib/libr1_adla_sdk.a" pthread)
++    endif()
+ endif()
+ 
+ # The F20 release manifest requires the model and frontend in either build mode.

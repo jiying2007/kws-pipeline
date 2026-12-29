@@ -1,5 +1,7 @@
 # V7 synthetic G5 statistical readback
 
+> **2026-12-29 prospective successor:** [Acoustic/operational acceptance V3](../../docs/KWS_ACOUSTIC_ACCEPTANCE_V3.zh-CN.md) and `industry_metrics.py` introduce reviewed acoustic equivalence and separate operational FA/h. This page and historical G5 implementation remain unchanged in interpretation.
+
 The versioned `ctc-sequence-score-v1` path is documented in
 [scored_decoder.md](scored_decoder.md). It uses a distinct v2 working-point,
 native-request and binding path; historical greedy requests and records keep
