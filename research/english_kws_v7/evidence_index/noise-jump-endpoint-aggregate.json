@@ -1,0 +1,842 @@
+{
+  "scope": "Exposed ordinary synthetic diagnostic, different seeds and disjoint first/last 16 ordinary intent slots per partition, six 12-second conditions per slot. No target, no model inference, no natural FAR, no production claim. Noise-only records are endpoint proposals not wake false triggers.",
+  "source": "26da27a932db11d6725fb6a5cf48e379a8bcf759",
+  "scalar": {
+    "jump": {
+      "blocks": 700,
+      "segments": [
+        [
+          30080,
+          89600,
+          89600,
+          "max"
+        ],
+        [
+          87680,
+          147200,
+          147200,
+          "max"
+        ],
+        [
+          145280,
+          204800,
+          204800,
+          "max"
+        ]
+      ],
+      "cut_ms": [
+        5600.0,
+        9200.0,
+        12800.0
+      ],
+      "last_floor": -60
+    },
+    "jump_speech": {
+      "blocks": 700,
+      "segments": [
+        [
+          30080,
+          89600,
+          89600,
+          "max"
+        ],
+        [
+          87680,
+          147200,
+          147200,
+          "max"
+        ],
+        [
+          145280,
+          204800,
+          204800,
+          "max"
+        ]
+      ],
+      "cut_ms": [
+        5600.0,
+        9200.0,
+        12800.0
+      ],
+      "last_floor": -60
+    },
+    "steady": {
+      "blocks": 700,
+      "segments": [
+        [
+          126080,
+          137600,
+          134400,
+          "silence"
+        ]
+      ],
+      "cut_ms": [
+        8600.0
+      ],
+      "last_floor": -45
+    },
+    "cold": {
+      "blocks": 45,
+      "segments": [],
+      "cut_ms": [],
+      "last_floor": -60
+    },
+    "warm": {
+      "blocks": 141,
+      "segments": [
+        [
+          30080,
+          41920,
+          38720,
+          "silence"
+        ]
+      ],
+      "cut_ms": [
+        2620.0
+      ],
+      "last_floor": -60
+    }
+  },
+  "first": {
+    "cal": {
+      "jump_noise|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|spectral": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_speech|spectral": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "cold_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "cold_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 16,
+        "reset": 0
+      },
+      "cold_speech|spectral": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 16,
+        "reset": 0
+      },
+      "sustain_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|spectral": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "stepdown_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 16,
+        "reset": 0
+      },
+      "stepdown_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 16,
+        "reset": 0
+      },
+      "stepdown_speech|spectral": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 16,
+        "reset": 0
+      },
+      "stationary_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 14,
+        "reset": 0
+      },
+      "stationary_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 14,
+        "reset": 0
+      },
+      "stationary_speech|spectral": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 14,
+        "reset": 0
+      }
+    },
+    "check": {
+      "jump_noise|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|spectral": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 6,
+        "full_covered": 4,
+        "reset": 0
+      },
+      "jump_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 6,
+        "full_covered": 4,
+        "reset": 0
+      },
+      "jump_speech|spectral": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 6,
+        "full_covered": 4,
+        "reset": 0
+      },
+      "cold_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "cold_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 16,
+        "reset": 0
+      },
+      "cold_speech|spectral": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 16,
+        "reset": 0
+      },
+      "sustain_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|spectral": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "stepdown_speech|baseline": {
+        "streams": 16,
+        "segments": 19,
+        "max_cuts": 5,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 12,
+        "reset": 0
+      },
+      "stepdown_speech|early": {
+        "streams": 16,
+        "segments": 19,
+        "max_cuts": 5,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 12,
+        "reset": 0
+      },
+      "stepdown_speech|spectral": {
+        "streams": 16,
+        "segments": 19,
+        "max_cuts": 5,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 12,
+        "reset": 0
+      },
+      "stationary_speech|baseline": {
+        "streams": 16,
+        "segments": 24,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 10,
+        "reset": 0
+      },
+      "stationary_speech|early": {
+        "streams": 16,
+        "segments": 24,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 10,
+        "reset": 0
+      },
+      "stationary_speech|spectral": {
+        "streams": 16,
+        "segments": 24,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 10,
+        "reset": 0
+      }
+    }
+  },
+  "second": {
+    "cal": {
+      "jump_noise|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|averaged": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 16,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 16
+      },
+      "jump_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 8,
+        "full_covered": 8,
+        "reset": 0
+      },
+      "jump_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 8,
+        "full_covered": 8,
+        "reset": 0
+      },
+      "jump_speech|averaged": {
+        "streams": 16,
+        "segments": 34,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 3,
+        "reset": 16
+      },
+      "cold_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "cold_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 12,
+        "reset": 0
+      },
+      "cold_speech|averaged": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 12,
+        "reset": 0
+      },
+      "sustain_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|averaged": {
+        "streams": 16,
+        "segments": 88,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 14,
+        "full_covered": 0,
+        "reset": 16
+      },
+      "stepdown_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 12,
+        "reset": 0
+      },
+      "stepdown_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 12,
+        "reset": 0
+      },
+      "stepdown_speech|averaged": {
+        "streams": 16,
+        "segments": 34,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 2,
+        "reset": 16
+      },
+      "stationary_speech|baseline": {
+        "streams": 16,
+        "segments": 18,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 4,
+        "reset": 0
+      },
+      "stationary_speech|early": {
+        "streams": 16,
+        "segments": 18,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 4,
+        "reset": 0
+      },
+      "stationary_speech|averaged": {
+        "streams": 16,
+        "segments": 18,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 4,
+        "reset": 0
+      }
+    },
+    "check": {
+      "jump_noise|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 32,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_noise|averaged": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 16,
+        "positive": 0,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 16
+      },
+      "jump_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 2,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 2,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "jump_speech|averaged": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 9,
+        "full_covered": 0,
+        "reset": 16
+      },
+      "cold_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "cold_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "cold_speech|averaged": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 32,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 0,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "sustain_speech|averaged": {
+        "streams": 16,
+        "segments": 48,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 12,
+        "full_covered": 0,
+        "reset": 16
+      },
+      "stepdown_speech|baseline": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "stepdown_speech|early": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "stepdown_speech|averaged": {
+        "streams": 16,
+        "segments": 32,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 16,
+        "full_covered": 0,
+        "reset": 16
+      },
+      "stationary_speech|baseline": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 9,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "stationary_speech|early": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 9,
+        "full_covered": 0,
+        "reset": 0
+      },
+      "stationary_speech|averaged": {
+        "streams": 16,
+        "segments": 16,
+        "max_cuts": 0,
+        "noise_only_false": 0,
+        "positive": 16,
+        "end_covered": 9,
+        "full_covered": 0,
+        "reset": 0
+      }
+    }
+  },
+  "board_sha": "0c43dffc5748d9f6af4fced3396f92660b51ffc0e956abd008d26ba1567f7bcd",
+  "second_board_sha": "40e569ea0f59da768c754099651b1b4533b70a40eb5b396bbd105879ada1e4ac",
+  "streams": 384,
+  "seconds": 4608,
+  "blocks_per_case": 600,
+  "detector_passes": 1152,
+  "detector_blocks": 691200,
+  "focused_python": 12,
+  "c11_builds": 2,
+  "decision": "NO_PROMOTION; preserve startup and level-jump counterexamples; averaged shape partial mitigation only"
+}
