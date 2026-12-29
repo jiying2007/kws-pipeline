@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1271
+    1272
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15517,6 +15517,35 @@
         "双时点同查询开放拒绝：int8|exposed10 base B 2/14; int8|exposed10 reconstruction B 1/14; int8|exposed10 direct B 1/14; int8|exposed10 directmix B 2/14; int8|fresh10 base B 1/20 / A 6/8; int8|fresh10 reconstruction B 0/20 / A 5/8; int8|fresh10 direct B 0/20 / A 3/8; int8|fresh10 directmix B 1/20 / A 6/8; native|fresh10 base B 1/20 / A 6/8; native|fresh10 reconstruction B 0/20 / A 5/8; native|fresh10 direct B 0/20 / A 3/8; native|fresh10 directmix B 1/20 / A 6/8；6072真教师前向，619296精确路径，12 focused tests。TRAIN内held组渲染边界裁切诊断，首遍结果序列化失败后完整重跑仅计成功288次；B noisy direct相对正确率有局部改善但clean/开放完整路径退化，诊断非门禁。{'A|clean|padded|base': {'n': 8, 'correct': 8}, 'A|clean|padded|direct': {'n': 8, 'correct': 8}, 'A|clean|padded|reconstruction': {'n': 8, 'correct': 8}, 'A|clean|render|base': {'n': 8, 'correct': 8}, 'A|clean|render|direct': {'n': 8, 'correct': 8}, 'A|clean|render|reconstruction': {'n': 8, 'correct': 8}, 'A|clean|render+160|base': {'n': 8, 'correct': 8}, 'A|clean|render+160|direct': {'n': 8, 'correct': 8}, 'A|clean|render+160|reconstruction': {'n': 8, 'correct': 8}, 'A|noise|padded|base': {'n': 8, 'correct': 8}, 'A|noise|padded|direct': {'n': 8, 'correct': 8}, 'A|noise|padded|reconstruction': {'n': 8, 'correct': 8}, 'A|noise|render|base': {'n': 8, 'correct': 8}, 'A|noise|render|direct': {'n': 8, 'correct': 7}, 'A|noise|render|reconstruction': {'n': 8, 'correct': 7}, 'A|noise|render+160|base': {'n': 8, 'correct': 8}, 'A|noise|render+160|direct': {'n': 8, 'correct': 6}, 'A|noise|render+160|reconstruction': {'n': 8, 'correct': 8}, 'B|clean|padded|base': {'n': 8, 'correct': 8}, 'B|clean|padded|direct': {'n': 8, 'correct': 8}, 'B|clean|padded|reconstruction': {'n': 8, 'correct': 8}, 'B|clean|render|base': {'n': 8, 'correct': 8}, 'B|clean|render|direct': {'n': 8, 'correct': 7}, 'B|clean|render|reconstruction': {'n': 8, 'correct': 8}, 'B|clean|render+160|base': {'n': 8, 'correct': 8}, 'B|clean|render+160|direct': {'n': 8, 'correct': 6}, 'B|clean|render+160|reconstruction': {'n': 8, 'correct': 8}, 'B|noise|padded|base': {'n': 8, 'correct': 7}, 'B|noise|padded|direct': {'n': 8, 'correct': 8}, 'B|noise|padded|reconstruction': {'n': 8, 'correct': 6}, 'B|noise|render|base': {'n': 8, 'correct': 7}, 'B|noise|render|direct': {'n': 8, 'correct': 8}, 'B|noise|render|reconstruction': {'n': 8, 'correct': 4}, 'B|noise|render+160|base': {'n': 8, 'correct': 7}, 'B|noise|render+160|direct': {'n': 8, 'correct': 7}, 'B|noise|render+160|reconstruction': {'n': 8, 'correct': 4}}；聚合SHA d9657fe46cc8bc2c051007c865117e44085faa464efed290dacd9168d142be2a"
       ],
       "next_step": "直接输入增强未晋升；保留真实可微Large，优先在真实完整CTC与竞争负例下适配内部编码器表征（冻结主体、保留clean锚，真实匹配TRAIN裁切），而非重复输入增强、代理残差或阈值优化。目标隔离与V3验收不变。"
+    },
+    {
+      "id": "V1272",
+      "versions": [
+        1272
+      ],
+      "title": "冻结真实Large编码器内低秩完整路径与配对一致性适配",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "云电脑工作区重置后恢复10个精确历史ZIP、571140698 B；全档hash/CRC及1160既有分成员SHA验证通过，2307成员CRC；重新安装CPU Torch 2.16与kaldi-fbank 1.22.3，官方Large PTH同SHA。24对原始FP32参考最大logp差0.00012969970703125；重复第三臂的同参考准入实际执行。",
+        "3臂各64实际优化更新、各128样本呈现，rank8真实编码器stack4/5的12个Linear投影，每臂172032参数；原始299970501参数冻结，零初始化等价；物理TRAIN裁切0/+160ms（wide全段）。同一冻结seed和历史TRAIN split，第三臂匹配clean/noisy KL支持{'n': 53, 'eligible': 50}，无目标训练；候选SHA [('unanchored', '4f32a77e3fdc6f17dc00fcd2f70c5c5401ed6b5feaba021ad3c51b246dba26e8'), ('anchored', '473c98b99373fc7b511f9ed5d04f34bd6b5c04dd1c857f345f51007988dada71'), ('paired', '0081d09d81653b6dc22e3f5c6297ea2d8192fe89cc94bbfafc727e2ba5265169')]。",
+        "旧冻结普通词回放选择context0，2声源+9 family+4 role，全部18查询；固定原base CAL阈值不重校准，10dB两裁切、clean nominal。24个基线实际重播和120个历史score复用，分数最大差6.989171907889613e-08，finite mask不一致0；第三臂PCM逐条一致。",
+        "fresh10 base: A 1/2, B 0/10, false-query 1",
+        "fresh10 unanchored: A 1/2, B 0/10, false-query 1",
+        "fresh10 anchored: A 1/2, B 0/10, false-query 1",
+        "fresh10 paired: A 1/2, B 0/10, false-query 1",
+        "clean base: A 2/2, B 7/10, false-query 1",
+        "clean unanchored: A 2/2, B 7/10, false-query 1",
+        "clean anchored: A 2/2, B 7/10, false-query 1",
+        "clean paired: A 2/2, B 7/10, false-query 1",
+        "base: B qualified 10，两裁切完整路径竞争赢家 1，过固定阈值 0。",
+        "unanchored: B qualified 10，两裁切完整路径竞争赢家 1，过固定阈值 0。",
+        "anchored: B qualified 10，两裁切完整路径竞争赢家 1，过固定阈值 0。",
+        "paired: B qualified 10，两裁切完整路径竞争赢家 1，过固定阈值 0。",
+        "B clean完整路径竞争 9/10；10dB降为1/10，且过固定阈值0/10，因此9/10主要在阈值前失败。三臂并未修复竞争；B删除负例原基线两个裁切均误触0/12，三臂均1/12（同物理slot），不能晋升；这个普通词小样本不是产品近音或自然FAR验收。",
+        "1344次真实原生教师前向，96580精确CTC路径，24 focused tests；权重折叠原生回读 {'base': {'forwards': 8, 'seconds': 2.670228848000079, 'audio_seconds': 14.1}, 'unanchored': {'forwards': 16, 'max_logp_delta': 6.103515625e-05, 'argmax_disagree': 0, 'hook_seconds': 2.5799526539999533, 'fold_seconds': 2.4881612290000703, 'passes': True}, 'anchored': {'forwards': 16, 'max_logp_delta': 4.1961669921875e-05, 'argmax_disagree': 0, 'hook_seconds': 2.5090822409999873, 'fold_seconds': 2.357818051000095, 'passes': True}, 'paired': {'forwards': 16, 'max_logp_delta': 3.814697265625e-05, 'argmax_disagree': 0, 'hook_seconds': 2.951349847000074, 'fold_seconds': 2.7327401059999374, 'passes': True}}。不晋升；旧暴露普通子集不是正式V3。聚合SHA 314ace1096ad301c979c42101325c324315127d57b6d5d6e5d26cd0e30af5dc1"
+      ],
+      "next_step": "按照完整路径竞争失败与固定阈值失败分别归因，避免继续无收益同配置微调；若完整路径受噪声破坏，优先考虑更大规模普通语料真实内部表征抗噪预训练或与独立物理发音证据结合的新路线。保持V3与目标隔离。"
     }
   ]
 }
