@@ -55894,6 +55894,36 @@
           }
         }
       ]
+    },
+    {
+      "id": "english-v7-industry-metrics-ci-retention-20261229",
+      "date": "2026-12-29",
+      "base_commit": "4c8f3127b7218af4fe8e60d6671acaf81fad9071",
+      "workflow_source_commit": "d0625cc9dc36b90454a52c30a0a73a1bddaeb63a",
+      "previous_manifest_sha256": "0bccbacff40e1c76d90919851be46453287a04c515c969f9489c14c080ce11d3",
+      "workflow_source_changed": true,
+      "registration_changes_workflow_source": false,
+      "scope": "Record the combined active workflow after adding prospective acoustic-acceptance metric tests.",
+      "rationale": "The original metrics workflow proposal d89f64c3f9c9cde1832dcadefe1085506c6252e6 was updated on PR 942. The combined workflow retains both the common-word evidence readback and the acoustic-acceptance metric tests.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15020,
+            "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
+            "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15309,
+            "sha256": "bd1a2849bfc5ad01f941e704f532f0d1889f6131c32d78ffcdf9a771e764aaf9",
+            "git_blob_sha1": "96c50db97f2aa1b1ff03974448286a7ac4ff671d"
+          }
+        }
+      ]
     }
   ],
   "current_added_active_workflows": [
@@ -56068,9 +56098,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 15020,
-      "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
-      "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
+      "bytes": 15309,
+      "sha256": "bd1a2849bfc5ad01f941e704f532f0d1889f6131c32d78ffcdf9a771e764aaf9",
+      "git_blob_sha1": "96c50db97f2aa1b1ff03974448286a7ac4ff671d"
     },
     {
       "path": ".github/workflows/powsm-controls-preparation.yml",
