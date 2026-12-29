@@ -26,6 +26,18 @@ def old_formula(x,lengths):
     return torch.stack(vals).mean()
 
 class TestPairedLoss(unittest.TestCase):
+    def test_finite_logits_with_overflowing_log_probabilities_are_rejected(self):
+        logits = torch.full((1, 4, 3, 4), -1.7e308, dtype=torch.float64)
+        for frame, token in enumerate((1, 2, 3)):
+            logits[:, :, frame, 0] = 1.7e308
+            logits[:, :, frame, token] = 1.7e308
+        logits.requires_grad_()
+        lengths = torch.full((1, 4), 3)
+        for arm, weight in (("baseline", 0), ("auxiliary", 0.25)):
+            with self.subTest(arm=arm):
+                with self.assertRaisesRegex(ValueError, "nonfinite CTC log probabilities"):
+                    paired_loss(logits, lengths, arm=arm, auxiliary_weight=weight, margin=0.5)
+
     def test_primary_matches_original_formula_and_gradient(self):
         torch.manual_seed(74)
         x=torch.randn(2,4,9,4,dtype=torch.float64,requires_grad=True)

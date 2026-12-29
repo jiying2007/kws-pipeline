@@ -95,6 +95,8 @@ def ctc_scores(logits: torch.Tensor, lengths: torch.Tensor,
         raise ValueError("nonfinite logits")
     flat=logits.reshape(q*4,t,v)
     lp=F.log_softmax(flat,dim=-1).transpose(0,1).contiguous()
+    if not bool(torch.isfinite(lp).all()):
+        raise ValueError("nonfinite CTC log probabilities; no score or gradient admitted")
     # Each input evaluates the SAME detector target. Do not pass the spoken
     # transcript for negatives, or mask impossible alignments as loss zero.
     targets=torch.tensor(seq,dtype=torch.long,device=logits.device).repeat(q*4)
