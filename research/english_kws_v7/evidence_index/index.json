@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1266
+    1267
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15435,6 +15435,23 @@
         "实际2880研究前向、170496精确路径、0训练，聚合SHA a0bbacc03d941a2ff2e9dab24e83535637a241efde93e3a49940b40ddf58e2df。增强SNR和双观察器相对支持不代替绝对整词门槛；两采样点不代表连续稳定，无产品晋升。"
       ],
       "next_step": "原音注入在两板B小幅可复现改善且20dB与clean guard不恶化，保留教师侧科研控制。B干净oracle远强于10dB，下一代优先更强非商业允许的增强/噪声鲁棒老师及真实独立音素证据。不要以大量弱学生蒸馏或阈值优化替代。"
+    },
+    {
+      "id": "V1267",
+      "versions": [
+        1267
+      ],
+      "title": "官方 RNNoise 0.2 神经增强与 C11 物理时钟对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Xiph官方发布v0.2实际2294308B且SHA 90fce4b00b9ff24c08dbfe31b82ffd43bae383d85c5535676d28b0a2b11c0d37与Buildroot独立校验一致，内置模型C/H及COPYING单独hash留存，实际generic C构建库SHA 95935ffe77310cce8e7d84dc12794e41b8969b70df88191b7e5158d9453ebe10。无额外模型下载；仅科研不推定商业授权。因果61tap FIR 16/48+RN 2frame，nominal340样本、可用340–499；24实际普通信号均对齐lag0。15 Python测试，C11 O0/O2 guard，24实际普通噪声clips 共6610 C blocks，最大1.819e−11、int16最大0 LSB，state33376B，host neural22.58ms/audio-second，非SSC305。",
+        "96新普通合成音频 225.98143749999997s，0clip，24 streams 212.24s，192双观察器前向，A10/12 B8/12跨root支持。192个真实短长前缀逐值一致，六臂固定10dB，同340–499实际可用延迟，冻结teacher门槛，原音/因果FIR bypass/RN全量/50%原音注入/上一轮WOLA注入/真干净oracle分别评估。旧V1266暴露板raw/WOLA/clean物理SHA与score逐值一致。独立HuBERT条件winner非验收。",
+        "exposed raw A qualified0/160 9/8 two-open 8 双观察器3 false0/160 0/0 SNR 10.00dB。 exposed raw B qualified0/160 3/3 two-open 1 双观察器0 false0/160 1/0 SNR 10.00dB。 exposed fir A qualified0/160 9/8 two-open 8 双观察器NA false0/160 0/0 SNR 10.05dB。 exposed fir B qualified0/160 3/3 two-open 1 双观察器NA false0/160 1/0 SNR 10.05dB。 exposed rn_full A qualified0/160 8/9 two-open 5 双观察器6 false0/160 2/0 SNR 12.46dB。 exposed rn_full B qualified0/160 2/2 two-open 2 双观察器1 false0/160 0/0 SNR 12.76dB。 exposed rn_inject A qualified0/160 9/9 two-open 8 双观察器5 false0/160 0/0 SNR 12.63dB。 exposed rn_inject B qualified0/160 3/3 two-open 3 双观察器1 false0/160 0/0 SNR 12.58dB。 exposed wola_inject A qualified0/160 9/8 two-open 8 双观察器5 false0/160 0/0 SNR 11.25dB。 exposed wola_inject B qualified0/160 4/4 two-open 2 双观察器1 false0/160 1/0 SNR 11.16dB。 exposed clean_oracle A qualified0/160 12/12 two-open 12 双观察器10 false0/160 0/0 SNR clean oracle。 exposed clean_oracle B qualified0/160 7/8 two-open 7 双观察器7 false0/160 0/0 SNR clean oracle。 fresh raw A qualified0/160 8/8 two-open 8 双观察器5 false0/160 0/0 SNR 10.00dB。 fresh raw B qualified0/160 1/1 two-open 1 双观察器0 false0/160 1/1 SNR 10.00dB。 fresh fir A qualified0/160 8/8 two-open 8 双观察器NA false0/160 0/0 SNR 10.01dB。 fresh fir B qualified0/160 1/1 two-open 1 双观察器NA false0/160 1/1 SNR 10.04dB。 fresh rn_full A qualified0/160 9/8 two-open 8 双观察器7 false0/160 0/0 SNR 14.12dB。 fresh rn_full B qualified0/160 2/2 two-open 2 双观察器0 false0/160 0/0 SNR 14.09dB。 fresh rn_inject A qualified0/160 8/8 two-open 8 双观察器5 false0/160 0/0 SNR 13.55dB。 fresh rn_inject B qualified0/160 2/1 two-open 1 双观察器2 false0/160 0/1 SNR 13.51dB。 fresh wola_inject A qualified0/160 8/8 two-open 8 双观察器5 false0/160 0/0 SNR 11.45dB。 fresh wola_inject B qualified0/160 1/1 two-open 1 双观察器0 false0/160 1/1 SNR 11.44dB。 fresh clean_oracle A qualified0/160 10/10 two-open 10 双观察器10 false0/160 0/0 SNR clean oracle。 fresh clean_oracle B qualified0/160 7/7 two-open 7 双观察器7 false0/160 0/0 SNR clean oracle。",
+        "旧V1266板RN full A two-open5/12 vs raw/WOLA8，误触2；RN注入A8/12，B two-open3/8 vs WOLA2/8且未增加误触；新板RN full A8/10 B2/8，RN注入A8/10 B1/8与WOLA同样，B 0ms条件1→2、160ms未保持。新板RN SNR约14.1dB vs原10dB，干净oracle B7/8稳定但RN最多2/8。全增强淘汰为通用替换，RN注入仅保留互补科研控制。不能将SNR提高视为识别充分性。",
+        "实际3456老师/观察器前向，174492RNNoise帧调用（另有4889 probe和6610 C/Python parity frames），205056精确CTC查询，0训练。聚合SHA c7e89bf22567f47c542700e2d6988c4a3fbd10d22cf9ce1870b2ff09641556e7。不以SNR晋升，无目标/SSC305验收。"
+      ],
+      "next_step": "停止通用SE参数网格；新一代直接优化教师对噪声条件下的目标无关音素身份及完整词对比监督，候选必须接近已证明的干净oracle，再训练学生。保留真实C11因果转换核与guard、WOLA和RN注入对照，不能用SNR提升替代KWS。"
     }
   ]
 }
