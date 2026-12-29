@@ -55924,6 +55924,138 @@
           }
         }
       ]
+    },
+    {
+      "id": "active-workflow-actions-maintenance-20261229",
+      "date": "2026-12-29",
+      "base_commit": "a2e12f2020c00c6679020b11d2b817bf9130169e",
+      "workflow_source_commit": "a19972491bfe71009b17022ee23bded8b7814944",
+      "previous_manifest_sha256": "b2f9f42d2126e79d7998e4507726b0c9bed9b8eeed6bafb13c0f50b89db20c0b",
+      "workflow_source_changed": true,
+      "registration_changes_workflow_source": false,
+      "scope": "Update setup-python and upload-artifact pins on the seven workflows in PR 879.",
+      "rationale": "Refresh the exact current workflow identities while retaining the previous workflow bytes and their published execution receipts through their original source commits.",
+      "files": [
+        {
+          "path": ".github/workflows/authorized-voice-clone-contracts.yml",
+          "before": {
+            "path": ".github/workflows/authorized-voice-clone-contracts.yml",
+            "mode": "100644",
+            "bytes": 2408,
+            "sha256": "7c2f2c413093646cdc9909be77a2e7b7ffed3e7cce808b4ed2cb0b230abe102f",
+            "git_blob_sha1": "6d9b39394973f3f2702bf8960b1ba190105b8453"
+          },
+          "after": {
+            "path": ".github/workflows/authorized-voice-clone-contracts.yml",
+            "mode": "100644",
+            "bytes": 2408,
+            "sha256": "5c7266413523de5738b9240274f86b3e759254d3c2457cfb2c8c581c958ca86f",
+            "git_blob_sha1": "451d3dcbf6c6995078bfa3ed8e33d84a5267e3ab"
+          }
+        },
+        {
+          "path": ".github/workflows/public-zh64-asr-once.yml",
+          "before": {
+            "path": ".github/workflows/public-zh64-asr-once.yml",
+            "mode": "100644",
+            "bytes": 24346,
+            "git_blob_sha1": "e5b5c6775cff99bfa3a6f80dee9ff777c5aef313",
+            "sha256": "68efe17d2bda047c4b86811ca1ec46e7e4e776480a13146d35bc8c0b7ffe4048"
+          },
+          "after": {
+            "path": ".github/workflows/public-zh64-asr-once.yml",
+            "mode": "100644",
+            "bytes": 24346,
+            "sha256": "a7fdca397704663ebe1f76432c3fb11f3257d5cb30e6418cb21e478b4008dbb0",
+            "git_blob_sha1": "0fcfaf9fbfb3168ffdc25fa0ea521dad354356ad"
+          }
+        },
+        {
+          "path": ".github/workflows/english-embedding-backbone-assets-once.yml",
+          "before": {
+            "path": ".github/workflows/english-embedding-backbone-assets-once.yml",
+            "mode": "100644",
+            "bytes": 7985,
+            "sha256": "a752d0cfeb706f5d191eeb81781dfc28716601f076ebc18caa58ca555cb2df8c",
+            "git_blob_sha1": "bce6c7c3743ac65c9e02406edd06f4ad6057812c"
+          },
+          "after": {
+            "path": ".github/workflows/english-embedding-backbone-assets-once.yml",
+            "mode": "100644",
+            "bytes": 7985,
+            "sha256": "ae029503f60c94f1391312cc92686f8ba34d263a4f170dbbd65bb96f97f6eb26",
+            "git_blob_sha1": "020cf677bf574f773637da671f72bf9ef232a53d"
+          }
+        },
+        {
+          "path": ".github/workflows/english-backbone-parity-once.yml",
+          "before": {
+            "path": ".github/workflows/english-backbone-parity-once.yml",
+            "mode": "100644",
+            "bytes": 12158,
+            "sha256": "8bc672a1183a570b90e9826f877c81f17abc58e0a74f08700bd2dfb844f694e2",
+            "git_blob_sha1": "2281041685ebd024ab6b0ca29909320d18983517"
+          },
+          "after": {
+            "path": ".github/workflows/english-backbone-parity-once.yml",
+            "mode": "100644",
+            "bytes": 12158,
+            "sha256": "cde334a73dbd8e2f5731e8cc8f39a57c18525ab96b68b7359bf8ab91ae2f0eda",
+            "git_blob_sha1": "def1b4859c4d1edcd559d44cb43e1d7be898b072"
+          }
+        },
+        {
+          "path": ".github/workflows/english-mel-specialization-once.yml",
+          "before": {
+            "path": ".github/workflows/english-mel-specialization-once.yml",
+            "mode": "100644",
+            "bytes": 11531,
+            "sha256": "60df84c116932dac7f181e4a1a0757cda45a826b9b2fa03e1d8f4c6dc6d884c6",
+            "git_blob_sha1": "191a454f248dd6546022f4731ec18bf33aa8a8e9"
+          },
+          "after": {
+            "path": ".github/workflows/english-mel-specialization-once.yml",
+            "mode": "100644",
+            "bytes": 11531,
+            "sha256": "0e167d1c5df5e30f2e050fc796b12af2db9e5ffa4d06e06e5f39315878d57cfe",
+            "git_blob_sha1": "d8f1d403d060be56b41c2275e9c18dac3807a54a"
+          }
+        },
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15309,
+            "sha256": "bd1a2849bfc5ad01f941e704f532f0d1889f6131c32d78ffcdf9a771e764aaf9",
+            "git_blob_sha1": "96c50db97f2aa1b1ff03974448286a7ac4ff671d"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15309,
+            "sha256": "5204069d015cd67f852831448c3257fd753bc187b070c36f01db9c6220f6d100",
+            "git_blob_sha1": "c06eecaf2789c68e9a542b6aa8a84ca0bd77e9bd"
+          }
+        },
+        {
+          "path": ".github/workflows/powsm-controls-preparation.yml",
+          "before": {
+            "path": ".github/workflows/powsm-controls-preparation.yml",
+            "mode": "100644",
+            "bytes": 4790,
+            "sha256": "2bcad160a45ef15ccbbe4fa1595a6e4f796ed7266ccc14cf2f24d88416fe9e63",
+            "git_blob_sha1": "f7c52a9795b2ee77a846730e9102c41c0449fa6a"
+          },
+          "after": {
+            "path": ".github/workflows/powsm-controls-preparation.yml",
+            "mode": "100644",
+            "bytes": 4790,
+            "sha256": "08a723dbe57109c737a2bd65040cb81118aae48c57b7d7286030bb4cd8ceccc0",
+            "git_blob_sha1": "09dfe1ce5296ce5aee53ada75c0c2bb36533b601"
+          }
+        }
+      ]
     }
   ],
   "current_added_active_workflows": [
@@ -56022,36 +56154,36 @@
       "path": ".github/workflows/authorized-voice-clone-contracts.yml",
       "mode": "100644",
       "bytes": 2408,
-      "sha256": "7c2f2c413093646cdc9909be77a2e7b7ffed3e7cce808b4ed2cb0b230abe102f",
-      "git_blob_sha1": "6d9b39394973f3f2702bf8960b1ba190105b8453"
+      "sha256": "5c7266413523de5738b9240274f86b3e759254d3c2457cfb2c8c581c958ca86f",
+      "git_blob_sha1": "451d3dcbf6c6995078bfa3ed8e33d84a5267e3ab"
     },
     {
       "path": ".github/workflows/public-zh64-asr-once.yml",
       "mode": "100644",
       "bytes": 24346,
-      "git_blob_sha1": "e5b5c6775cff99bfa3a6f80dee9ff777c5aef313",
-      "sha256": "68efe17d2bda047c4b86811ca1ec46e7e4e776480a13146d35bc8c0b7ffe4048"
+      "git_blob_sha1": "0fcfaf9fbfb3168ffdc25fa0ea521dad354356ad",
+      "sha256": "a7fdca397704663ebe1f76432c3fb11f3257d5cb30e6418cb21e478b4008dbb0"
     },
     {
       "path": ".github/workflows/english-embedding-backbone-assets-once.yml",
       "mode": "100644",
       "bytes": 7985,
-      "sha256": "a752d0cfeb706f5d191eeb81781dfc28716601f076ebc18caa58ca555cb2df8c",
-      "git_blob_sha1": "bce6c7c3743ac65c9e02406edd06f4ad6057812c"
+      "sha256": "ae029503f60c94f1391312cc92686f8ba34d263a4f170dbbd65bb96f97f6eb26",
+      "git_blob_sha1": "020cf677bf574f773637da671f72bf9ef232a53d"
     },
     {
       "path": ".github/workflows/english-backbone-parity-once.yml",
       "mode": "100644",
       "bytes": 12158,
-      "sha256": "8bc672a1183a570b90e9826f877c81f17abc58e0a74f08700bd2dfb844f694e2",
-      "git_blob_sha1": "2281041685ebd024ab6b0ca29909320d18983517"
+      "sha256": "cde334a73dbd8e2f5731e8cc8f39a57c18525ab96b68b7359bf8ab91ae2f0eda",
+      "git_blob_sha1": "def1b4859c4d1edcd559d44cb43e1d7be898b072"
     },
     {
       "path": ".github/workflows/english-mel-specialization-once.yml",
       "mode": "100644",
       "bytes": 11531,
-      "sha256": "60df84c116932dac7f181e4a1a0757cda45a826b9b2fa03e1d8f4c6dc6d884c6",
-      "git_blob_sha1": "191a454f248dd6546022f4731ec18bf33aa8a8e9"
+      "sha256": "0e167d1c5df5e30f2e050fc796b12af2db9e5ffa4d06e06e5f39315878d57cfe",
+      "git_blob_sha1": "d8f1d403d060be56b41c2275e9c18dac3807a54a"
     },
     {
       "path": ".github/workflows/english-research-stream-contract.yml",
@@ -56099,15 +56231,15 @@
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
       "bytes": 15309,
-      "sha256": "bd1a2849bfc5ad01f941e704f532f0d1889f6131c32d78ffcdf9a771e764aaf9",
-      "git_blob_sha1": "96c50db97f2aa1b1ff03974448286a7ac4ff671d"
+      "sha256": "5204069d015cd67f852831448c3257fd753bc187b070c36f01db9c6220f6d100",
+      "git_blob_sha1": "c06eecaf2789c68e9a542b6aa8a84ca0bd77e9bd"
     },
     {
       "path": ".github/workflows/powsm-controls-preparation.yml",
       "mode": "100644",
       "bytes": 4790,
-      "sha256": "2bcad160a45ef15ccbbe4fa1595a6e4f796ed7266ccc14cf2f24d88416fe9e63",
-      "git_blob_sha1": "f7c52a9795b2ee77a846730e9102c41c0449fa6a"
+      "sha256": "08a723dbe57109c737a2bd65040cb81118aae48c57b7d7286030bb4cd8ceccc0",
+      "git_blob_sha1": "09dfe1ce5296ce5aee53ada75c0c2bb36533b601"
     }
   ],
   "current_source_revision": {
