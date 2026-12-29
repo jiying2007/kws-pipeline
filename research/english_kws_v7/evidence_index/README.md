@@ -1429,3 +1429,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1250：逐窗口Mel及局部表征
 
 [实际修复与实训](CAUSAL_MEL_AND_LOCAL_REPRESENTATION.zh-CN.md)：确认原批次泄漏、撤回普遍因果声称；局部与blank先验均未晋升。
+
+### V1251：历史归一与真实STFT相位
+
+[独立对照与聚合](CAUSAL_FLOOR_PHASE.zh-CN.md)：历史参考与相位均有实质影响，双预处理保留为独立变量。

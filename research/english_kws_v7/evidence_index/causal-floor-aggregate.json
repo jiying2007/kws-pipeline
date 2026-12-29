@@ -1,0 +1,56 @@
+{
+  "scope": "historical ordinary TRAIN only, no target/CAL/CHECK; paired exact PCM tails at same cut, compare 782ms vs 262ms top-dB only; original 790ms separate phase control; history-before-tail zero control separate from batch",
+  "windows": 384,
+  "elapsed": 1.490747702002409,
+  "raw": {
+    "max": 0.00021076202392578125,
+    "mean": 1.2056381493152912e-06,
+    "affected": 7058,
+    "total": 294912
+  },
+  "phase_raw": {
+    "max": 155.129150390625,
+    "mean": 2.8932129815220833,
+    "affected": 147040,
+    "total": 294912
+  },
+  "phase_feature": {
+    "max": 8.967657089233398,
+    "mean": 0.15804419456981122,
+    "affected": 67906,
+    "total": 110592
+  },
+  "combined_feature": {
+    "max": 8.967657089233398,
+    "mean": 0.2649047141894698,
+    "affected": 87081,
+    "total": 110592
+  },
+  "mel": {
+    "max": 119.19580841064453,
+    "mean": 21.86462152004242,
+    "affected": 78100,
+    "total": 294912
+  },
+  "feature": {
+    "max": 5.513779163360596,
+    "mean": 0.1362957232631743,
+    "affected": 45332,
+    "total": 110592
+  },
+  "history": {
+    "max": 5.513779163360596,
+    "mean": 0.13503804011270404,
+    "affected": 45333,
+    "total": 110592
+  },
+  "batch": {
+    "max": 1.52587890625e-05,
+    "mean": 1.4745940718485784e-09,
+    "affected": 3,
+    "total": 933888
+  },
+  "mel_affected_windows": 170,
+  "feature_affected_windows": 168,
+  "history_affected_windows": 168
+}
