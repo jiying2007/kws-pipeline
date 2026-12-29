@@ -682,7 +682,27 @@ from test_open_panel_competition import OpenPanelCompetitionTests
 
 from test_batched_ctc_literal import BatchedCTCLiteralTests
 
-if __name__=='__main__':unittest.main()
+from test_ctc_zone_occurrence import CTCZoneOccurrenceTests
+
+from test_query_presence import QueryPresenceTests
+from test_aligned_acoustic_presence import AlignedAcousticPresenceTests
+from test_monotone_query_match import MonotoneQueryMatcherTests
+from test_monotone_path_numpy import MonotonePathNumpyTests
+
+from test_ctc_recent_completion import CTCRecentCompletionTests
+from test_recent_query_match import RecentQueryMatcherTests
+from test_ctc_recent_completion_native import NativeRecentCompletionTests
+
+from test_ctc_recent_torch import RecentTorchTests
+from test_ctc_emission_distill import EmissionDistillTests
+from test_event_policy import EventPolicyTests
+
+from test_observer_qualification import ObserverQualificationTests
+
+from test_ctc_conditioned_occupancy import ConditionedOccupancyTests
+from test_causal_multiscale_emission import CausalMultiscaleTests
+
+from test_native_bypass_contract import NativeBypassTests
 
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
 
@@ -701,3 +721,48 @@ from test_aligned_audio_encoder_gradient import AlignedAudioEncoderGradientTest
 from test_registered_interval_verifier import RegisteredIntervalVerifierTest
 
 from test_phoneme_block_competition import PhonemeBlockCompetitionTest
+
+from test_ctc_pair_partition import PairPartitionTests
+
+from test_ctc_recent_pair_torch import RecentPairTests
+from test_ctc_pair_distillation import PairDistillationTests
+
+from test_cascade_budget import CausalCascadeBudgetTests
+from test_cascade_gate_native import CascadeNativeTests
+
+from test_conditional_emission_refiner import ConditionalRefinerTests
+from test_candidate_ceiling import CandidateCeilingTests
+
+from test_depth_projection import DepthProjectionTests
+from test_depth_linear_probe import DepthLinearProbeTests
+from test_onnx_intermediate import OnnxIntermediateTests
+from test_onnx_residual_prune import ResidualPruneTests
+
+from test_onnx_residual_mask import ResidualMaskTests
+from test_causal_energy_endpoint import EnergyEndpointTests
+
+from test_causal_peak_scheduler import PeakSchedulerTests
+from test_causal_peak_c import PeakCTests
+
+from test_query_cohort import QueryCohortTests
+from test_query_proposal_features import ProposalFeatureTests
+from test_query_proposal_head import ProposalHeadTests
+
+from test_query_path_audit import QueryPathAuditTests
+from test_ordinary_quality_gate import OrdinaryQualityGateTests
+
+from test_boundary_receipt import BoundaryReceiptTests
+from test_recipe_selection import RecipeSelectionTests
+
+from test_root_pair_summary import RootPairSummaryTests
+from test_evidence_weight import EvidenceWeightTests
+
+from test_ctc_path_contrast import CTCPathContrastTests
+from test_causal_teacher_tick import CausalTeacherTickTests
+
+from test_free_label_slots import FreeLabelSlotTests
+
+from test_representation_contract import RepresentationContractTests
+
+if __name__ == "__main__":
+    unittest.main()
