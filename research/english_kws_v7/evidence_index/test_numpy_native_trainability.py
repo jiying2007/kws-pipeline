@@ -772,3 +772,5 @@ from test_event_calibration import EventCalibrationTests
 from test_event_matched import T as EventMatchedCalibrationTests
 
 from test_endpoint_contract import EndpointContractTests
+
+from test_rank_output_fold import RankOutputFoldTests
