@@ -1377,3 +1377,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1237：正文删音与低秩适配
 
 [正文V删音对照与实训](INTERNAL_DELETION_ADAPTER.zh-CN.md)：四低秩独立头，A普通代理恢复3例、B真实删音增加；不晋升。
+
+### V1238：代际复审与局部声学验证
+
+[研究路线](GENERATION_REVIEW.zh-CN.md)；[实训和新复验](LOCAL_ARTICULATION_REPLAY.zh-CN.md)：三小验证器384更新，A低秩跨族退化、B删音未解，保留原基线。
