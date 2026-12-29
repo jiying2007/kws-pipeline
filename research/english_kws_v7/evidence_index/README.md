@@ -1262,3 +1262,94 @@ V1167：完整窗RMS的近零信号反证要求保留原始能量与增益回执
 ### V1199：原始后验批量精确反算与面板基数诊断
 
 [batched_ctc_literal.py](batched_ctc_literal.py) 精确合并查询外的重置类、用确定空白填充批次，配套参考数值与长间隔反例测试。固定阈值复核历史原始后验；24查询竞争不得等价于独立两查询。实验原始身份关联和逐窗证据保留在私有档案。
+
+### V1200：指定后验索引区的原始标签状态保持
+
+[ctc_zone_occurrence.py](ctc_zone_occurrence.py) 入区重置查询状态但保留上一原始CTC标签，包含重复标签边界与全路径穷举测试。固定阈值复核已经暴露的历史后验，不作自动定位、独立持出、声学真值或产品验收。原始交叉结果私有留存。
+
+### V1201–V1203：训练式查询存在、真实对齐和有界有序匹配
+
+[query_presence.py](query_presence.py) 含冻结GRU兼容实现及完整/前缀/词体查询特征；[aligned_acoustic_presence.py](aligned_acoustic_presence.py) 仅使用训练集教师对齐音素原型；[monotone_query_match.py](monotone_query_match.py) 为可训练有界单调匹配头（可选PyTorch），[monotone_path_numpy.py](monotone_path_numpy.py) 提供独立数值参考及穷举验证。四组测试在普通、-O、-OO执行，缺可选依赖时明确跳过对应可选测试。训练及新合成压力结果未通过晋升；权重和私有原始证据另存。研究依据：[Discriminative Keyword Spotting](https://research.google/pubs/discriminative-keyword-spotting/)、[Phoneme-Level Contrastive Learning](https://arxiv.org/abs/2412.20805)、[MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.pdf)。
+
+### V1204–V1206：声学拒绝与流式完成时效解耦
+
+[acoustic_event_contract.py](acoustic_event_contract.py) 区分真正声学不存在与同查询仍重叠的晚窗；晚窗仍计时效失败。[ctc_recent_completion.py](ctc_recent_completion.py) 保持原始CTC/KMP状态，计算尾部完成事件，[recent_query_match.py](recent_query_match.py) 实验独立近期蒸馏头（未晋升）；[ctc_recent_completion.c](ctc_recent_completion.c) 和[ctc_recent_completion.h](ctc_recent_completion.h) 提供无堆原生实现，配套穷举及真实后验等价验证。固定开发协议两独立合成根真实强教师研究上界，区别产品验收。依据：[ZIPA INT8 teacher](https://huggingface.co/anyspeech/zipa-large-crctc-500k)、[U2-KWS](https://arxiv.org/abs/2312.09760)、[Pocket TTS no-clone](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning)。
+
+### V1207–V1210：可微CTC完成蒸馏、真实重复时序及隔离目标诊断
+
+[ctc_recent_torch.py](ctc_recent_torch.py) 为精确任一近期完成后验可微实现，[ctc_emission_distill.py](ctc_emission_distill.py) 为复用音素发射头和空白/非空白因子化KD（可选PyTorch）；[event_policy.py](event_policy.py) 分开实际可用时间、逐lane冷却和离线一对一事件配对。全部含测试。强教师/选中候选在新词族跨根和重复/相邻控制评测；三独立观察器隔离目标结果不准入训、不晋升。参见[Knowledge Distillation for Sequence Model](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[CTC-aligned Audio-Text Embedding](https://arxiv.org/abs/2406.07923)、[Whistle](https://arxiv.org/abs/2406.02166)。
+
+### V1211–V1212：紧凑预训练对照、独立观察器量纲与联合准入审计
+
+同一冻结普通开发与已暴露双根连续PCM，比较[ZIPA-small](https://huggingface.co/anyspeech/zipa-small-crctc-500k)与[ZIPA-large](https://huggingface.co/anyspeech/zipa-large-crctc-500k)，重复/相邻事件按相同规则验证，私有隔离目标仅诊断。依据[ZIPA论文](https://arxiv.org/abs/2505.23170)、[Whistle原始模型](https://huggingface.co/THU-SPMI/whistle-small)、[Whistle量化派生](https://huggingface.co/khoben/whistle-small-int8)、[HuBERT音素导出](https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx)。[observer_qualification.py](observer_qualification.py) 与测试为复用后验、空白编号、普通开发门槛和严格路径检查；详细可重复命令、模型及数据逐件哈希留存于所有者私有归档。模型均未晋升，产品验收仍暂缓。
+
+### V1213–V1215：条件CTC序列训练、真实多尺度流状态、边界标签消融
+
+[ctc_conditioned_occupancy.py](ctc_conditioned_occupancy.py) 提供完整或开放前缀条件占用率、概率门控与穷举/梯度验证；[causal_multiscale_emission.py](causal_multiscale_emission.py) 提供低算力因果多尺度卷积GRU及同起点逐块状态实现。可选PyTorch，冻结普通开发与历史/新跨根词族实际训练和评估；权重与原始音频保留在所有者私有归档。研究依据：[序列蒸馏](https://www.isca-archive.org/interspeech_2018/huang18d_interspeech.html)、[CTC尖峰时序蒸馏](https://www.isca-archive.org/interspeech_2019/kurata19_interspeech.html)、[Delayed-KD](https://arxiv.org/abs/2505.22069)。继续目标隔离、未晋升、产品验收暂缓。
+
+### V1216：小型预训练声学图切分
+
+[onnx_intermediate.py](onnx_intermediate.py) 实现含控制流词法捕获的ONNX依赖闭包提取，[可选ONNX测试](test_onnx_intermediate.py) 针对真实拓扑错误的最小复现。实际小模型四切点、同普通训练数据三臂等预算训练、冻结普通回归和隔离诊断，未晋升。依据：[ZIPA source](https://huggingface.co/anyspeech/zipa-small-crctc-500k/tree/dfe87c97662606fa6db90ad06f627d4363314744)、[layer-wise analysis](https://arxiv.org/abs/2211.03929)、[on-device distillation](https://arxiv.org/abs/2307.02720)。复现：运行可选测试，按私有归档 reproduce.md 的固定阶段和已登记资产SHA执行提取、特征、训练、固定开发校准/回归与资源测量。
+
+### V1217：原生多速率残差融合
+
+[native_bypass_contract.py](native_bypass_contract.py) 复现可见窗口内ZIPA原生重复上采样与每通道学习残差融合；严格维数、长度、有限值、相位和边界测试。实际四切点/32组旁路复算、两组等预算训练、新普通跨根压力评估。修正旧冻结投影聚合器错误类名导入，保留正确测试。参考 [Zipformer](https://arxiv.org/abs/2310.11230) 与 [Icefall implementation](https://github.com/k2-fsa/icefall/blob/master/egs/librispeech/ASR/zipformer/zipformer.py)。目标隔离，未晋升；私有归档保留精确命令及全部真实推理材料。
+
+### V1218：同可见窗互斥事件质量
+
+[ctc_pair_partition.py](ctc_pair_partition.py) 将两个完整CTC查询分解为互斥的均无、仅A、仅B和共存四事件，穷举测试与真实后验边缘校验。两独立观察器真实前向和已暴露错误/匹配正例审计保留在私有归档。不能将观察器证据替代声学真值或阈值校准。参考 [Whistle](https://arxiv.org/abs/2406.02166)、[Streaming Small-Footprint KWS](https://openreview.net/pdf?id=B1xI_CgtvS)。
+
+### V1219：近期联合事件蒸馏三臂对照
+
+[ctc_recent_pair_torch.py](ctc_recent_pair_torch.py) 与 [ctc_pair_distillation.py](ctc_pair_distillation.py) 提供可微的近期四桶，保持跨cutoff repeat和prefix状态，显式支持部分标签并集、单/双边缘及联合匹配损失；实际三臂对照和新普通词族冻结压力，原始后验和权重私有留存。参考 [Differentiable WFSTs](https://arxiv.org/abs/2010.01003)；数学正确不等于产品性能。
+
+### V1220：实际两级召回、预算与教师复核
+
+[cascade_budget.py](cascade_budget.py)、[cascade_gate.c](cascade_gate.c)、[cascade_gate.h](cascade_gate.h) 是整数采样时钟/因果上升候选预算的Python/C11契约，在真实轨迹上逐位一致。条件实际前向/独立oracle/紧凑全模型反证保存在私有可复现包。参考 [Google mobile cascade](https://research.google/pubs/a-cascade-architecture-for-keyword-spotting-on-mobile-devices/) 与 [Monophone-based two-stage wake word](https://ieeexplore.ieee.org/abstract/document/8462227/)。
+
+兼容性修复：同名历史模块中的两个原始API与三个原始测试完整保留，新CausalCascadeBudgetTests独立聚合；历史和新增测试合计8项×三模式24项通过。
+
+### V1221：候选窗专用残差与失败归因
+
+[conditional_emission_refiner.py](conditional_emission_refiner.py) 保留原冻结CTC头，添加同参数双前向/可见窗双向残差；[candidate_ceiling.py](candidate_ceiling.py) 将固定候选、复核和服务截止失败分别统计。真实两臂训练未晋升；大教师原生截取图精确复核保留在私有包。参考 [Dual Data Scaling for Robust Two-Stage KWS](https://arxiv.org/abs/2510.10740)。
+
+### V1222：原生深度探针与保留分类器的残差剪枝
+
+[depth_projection.py](depth_projection.py)、[depth_linear_probe.py](depth_linear_probe.py) 为训练限定白化、等容量实训及全维度线性上界对照。[onnx_residual_prune.py](onnx_residual_prune.py) 显式验证残差结构并保留子图捕获依赖，原输出分类器不变。真实权重、裁剪图及同窗证据私有归档。参考 [Zipformer ICLR](https://proceedings.iclr.cc/paper_files/paper/2024/file/c1bb0e3b062f0a443f2cc8a4ec4bb30d-Paper-Conference.pdf)；不以层深或剪枝成功替代声学/端侧验收。
+
+### V1223：逐残差块真实敏感度和保真组合剪枝
+
+[onnx_residual_mask.py](onnx_residual_mask.py) 提供动态残差屏蔽诊断，动态图不减少计算；结合V1222静态剪枝验证输出等价。8块保真Pareto优于盲删，12块严格序列退化。[causal_energy_endpoint.py](causal_energy_endpoint.py) 的预算内候选补充在Dev淘汰，保留可复现负证据。参考 [Accurate and Structured Pruning for Efficient ASR](https://www.microsoft.com/en-us/research/publication/accurate-and-structured-pruning-for-efficient-automatic-speech-recognition/) 和 [Metric-driven pruning](https://www.isca-archive.org/interspeech_2023/bekal23_interspeech.html)。合成科研，未晋升。
+
+### V1224：固定预算候选采样与因果峰确认
+
+[causal_peak_scheduler.py](causal_peak_scheduler.py)、[causal_peak_scheduler.c](causal_peak_scheduler.c)、[causal_peak_scheduler.h](causal_peak_scheduler.h) 支持同窗近因果rise/峰确认/有界重试和全局整数信用；Python/C11真实轨迹对照与自动测试。密集候选未在独立板兑现综合收益，分开保留在线调用与已暴露oracle失败归因。参考 [Two-stage streaming KWS](https://pubmed.ncbi.nlm.nih.gov/35303660/)、[Streaming KWS](https://research.google/pubs/streaming-keyword-spotting-on-mobile-devices/)、[Speculation, detection and verification](https://cdn.amazon.science/1c/5a/b66b809645cbb2df174020fba966/unified-speculation-detection-and-verification-keyword-spotting.pdf)，仅科研。
+V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流中，教师支持7个（严格5）；按同根不同负流最大分数去重，6/7的真实支持窗分数高于全部47个同查询负流（另1个为0），但跨查询负流有4–16个超过其分数，且真实被调用竞争负流1–3个均超过其分数。三未受教师支持事件不计作可训练提议遗漏。此为原始证据回读的非因果排序上界，不用已暴露板校准或降低floor；应在独立普通Dev试验查询条件归一化与全局预算竞争修复，并保持真正完整词/缺失/竞争拒绝。原始审计结果SHA256 `0597df6a70b580bd14275ac58ebead55ebeb36218a33da649a945f8ab6c0a64c`，可复现证据私有归档。
+
+### V1225：查询背景校准与完整声学提议器
+
+[query_cohort.py](query_cohort.py) 固定独立参考流最大值、校准与近等竞争弃权；[query_proposal_features.py](query_proposal_features.py) 完整/部分CTC通用13维证据；[query_proposal_head.py](query_proposal_head.py) 无Torch固定权重推理及实际数值对照。真实训练与新连续板显示候选几何恢复不等于完整词支持，淘汰单纯阈值/浅头默认路线。参考 [Term-dependent confidence normalization](https://www.research.ed.ac.uk/en/publications/term-dependent-confidence-normalization-for-out-of-vocabulary-spo/)、[Adaptive instance normalization](https://arxiv.org/abs/2309.08561)、[Keyword-specific calibration](https://www.isca-archive.org/interspeech_2012/zhang12e_interspeech.pdf)。仅科研。
+
+### V1226：独立观察器与前缀/词体分离归因
+
+[query_path_audit.py](query_path_audit.py) 保留非blank路径跨度、精确与编辑距离、前缀/词体分解及有界前缀观察器替代（不改变词体）；[ordinary_quality_gate.py](ordinary_quality_gate.py) 训练普通词族完整配对质量准入、明确独立观察器及省略控制。真实多源同窗与同cut长前文对照、普通前缀再渲染、观察器约定检查，交集不足故不晋升。参考 [Whistle](https://arxiv.org/abs/2406.02166)、[HuBERT](https://arxiv.org/abs/2106.07447)、[TTS for KWS](https://arxiv.org/abs/2407.18879)。仅科研。
+
+### V1227：跨独立根词界/声线控制
+
+[boundary_receipt.py](boundary_receipt.py) 核验离线拼接和有效低能量区间（不等于词界）；[recipe_selection.py](recipe_selection.py) 仅按开发集选择原生配方，对独立根与完整词族共同支持进行排序。真实三根冻结held/fresh验证未达到足量训练准入。参考 [Synth4KWS](https://arxiv.org/abs/2407.16840)、[LLM-Synth4KWS](https://www.isca-archive.org/interspeech_2025/zhu25b_interspeech.pdf)、[TTS punctuation](https://arxiv.org/abs/2407.18879)、[Pocket TTS](https://kyutai-labs.github.io/pocket-tts/)。仅科研。
+
+### V1228：命名根对证据及等预算两路训练
+
+[root_pair_summary.py](root_pair_summary.py) 统计同一命名根对与音素对的双角色完整词族覆盖；[evidence_weight.py](evidence_weight.py) 明确普通正例严格/弱/弃权与省略体独立证据权重。真实两路普通代理继续训练未改善独立根绝对拒绝，均淘汰。参考 [Synth4KWS](https://arxiv.org/abs/2407.16840)、[LLM-Synth4KWS](https://arxiv.org/abs/2505.22995)、[GraphemeAug](https://arxiv.org/abs/2505.14814)。仅科研。
+
+### V1229：真实同音频算子及音素位置归因
+
+[ctc_path_contrast.py](ctc_path_contrast.py) 精确CTC状态后验、显式前导marker并集与对称单差位诊断；[causal_teacher_tick.py](causal_teacher_tick.py) 有界可用样本和合并额外标签的质量守恒。实际同可见PCM、四次普通代理实训，因未改善新词根拒绝而淘汰。参考 [MPA-KWS](https://www.isca-archive.org/interspeech_2026/zhang26fa_interspeech.html)、[KFC-KWS](https://www.isca-archive.org/interspeech_2026/li26y_interspeech.html)、[Less Peaky CTC alignment](https://arxiv.org/abs/2406.02560)。仅科研。
+
+### V1230：自由全标签时间槽与独立音素身份
+
+[free_label_slots.py](free_label_slots.py) 明确同PCM时钟、无强制路径的完整自由greedy teacher门、分离槽与全标签竞争；两路四个真实候选未改善冻结新板，淘汰。参考 [Less Peaky CTC](https://arxiv.org/abs/2406.02560)、[Delayed-KD](https://www.isca-archive.org/interspeech_2025/li25u_interspeech.html)、[CTC-aligned audio-text KWS](https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html)。仅科研。
+
+### V1231：宽词族声学表征、覆盖补齐与独立两路训练
+
+[representation_contract.py](representation_contract.py) 定义固定全可见窗Stage1栅格和音素权重质量守恒；17新训练权重、全39音素覆盖、源词族因子分解，未达冻结验收。参考 [ZIPA](https://arxiv.org/abs/2505.23170)、[S3RL](https://www.isca-archive.org/interspeech_2023/yang23y_interspeech.html)、[Synthetic heterogeneous KD](https://www.isca-archive.org/interspeech_2022/lee22_interspeech.html)。仅科研。
