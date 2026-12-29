@@ -1,0 +1,3119 @@
+{
+  "scope": "ordinary synthetic research only, fresh families not previously used in designated boards; no target, no product acceptance",
+  "train": {
+    "A|continue": {
+      "sha": "cd9cc114ccd3a227de10791f5ad28fdf85217f1fbd4325bfd2baef85332b906b",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4294,
+      "params": 106219,
+      "first": [
+        0.8355292994529009,
+        0.014120935725449568
+      ],
+      "last": [
+        0.41619247291237116,
+        0.037787739653140306
+      ],
+      "seconds": 8.793671082006767
+    },
+    "A|mel": {
+      "sha": "70904462b797b9f198cf15d465a819a0f146679863d916199aa74e6576dc6849",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4294,
+      "params": 133867,
+      "first": [
+        0.8503372725099325,
+        0.017314566058493554
+      ],
+      "last": [
+        0.39507156796753407,
+        0.042593961174134165
+      ],
+      "seconds": 8.188555628992617
+    },
+    "A|local": {
+      "sha": "a2dd25d12216c4b9dd347c6a4262e4870c072927b9880e4a7c416e7bf451f54d",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4294,
+      "params": 133867,
+      "first": [
+        0.7461178749799728,
+        0.024749116567554054
+      ],
+      "last": [
+        0.1922280308790505,
+        0.07518316223286092
+      ],
+      "seconds": 8.427626734002843
+    },
+    "A|history": {
+      "sha": "376549c6c4fcac7982423e60a363d71a5fb681ca57467cedbbcfd13634eb83fa",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4294,
+      "params": 133867,
+      "first": [
+        0.7456856342032552,
+        0.024827060663673663
+      ],
+      "last": [
+        0.19130284897983074,
+        0.07552009413484484
+      ],
+      "seconds": 9.044790723986807
+    },
+    "B|continue": {
+      "sha": "79612bbdf666b57f82c1366aa9ba3eaaf64b5729199eb10dcf76482c67492f8c",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4460,
+      "params": 106219,
+      "first": [
+        0.8326409719884396,
+        0.00816251307381247
+      ],
+      "last": [
+        0.44391010608524084,
+        0.03488101874245331
+      ],
+      "seconds": 7.962576841004193
+    },
+    "B|mel": {
+      "sha": "e0466ddbc78b7a6d6c7249a3168925b094464450c6ca08849ea443752d5875ed",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4460,
+      "params": 133867,
+      "first": [
+        0.8442267682403326,
+        0.013496236526889725
+      ],
+      "last": [
+        0.42057649698108435,
+        0.04066646844148636
+      ],
+      "seconds": 8.745836711008451
+    },
+    "B|local": {
+      "sha": "719d5b8d7dae90b198d0a1559f501794676735009620765cdef11859b3b9aa09",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4460,
+      "params": 133867,
+      "first": [
+        0.7392628593370318,
+        0.016890120831276754
+      ],
+      "last": [
+        0.22827699687331915,
+        0.0706810790579766
+      ],
+      "seconds": 13.332486476007034
+    },
+    "B|history": {
+      "sha": "3fa35e3353570b077456df1be3a4dce85587a0467251411c6e02d6b90a8f3346",
+      "updates": 192,
+      "presentations": 4608,
+      "hard": 4460,
+      "params": 133867,
+      "first": [
+        0.7385897748172283,
+        0.016882889573508173
+      ],
+      "last": [
+        0.22706030867993832,
+        0.07083918352145702
+      ],
+      "seconds": 9.013678211005754
+    }
+  },
+  "baseline": {
+    "A": "f23e9c5b11741e7e8b353966eeb6eb95c956330827c89c26c0accf2ea71c50ae",
+    "B": "d9fc525ae915d2a4e12abfe8edabc55aef797d138289080e642b0b7337cafbc1"
+  },
+  "threshold_sha": "4e440d9a224075d8d46b8eeb5db489173204773b230b6b784fd4edef8d7c6ce3",
+  "exposed": {
+    "counts": {
+      "A|base|free": {
+        "n": 96,
+        "exact": 0,
+        "blank": 0
+      },
+      "A|base|positive": {
+        "n": 12,
+        "affected": 10,
+        "events": 10,
+        "supported": 11,
+        "supported_affected": 10,
+        "cross_supported": 10,
+        "cross_supported_affected": 9
+      },
+      "A|base|piper-304|positive": {
+        "n": 6,
+        "affected": 4,
+        "events": 4,
+        "supported": 5,
+        "supported_affected": 4,
+        "cross_supported": 5,
+        "cross_supported_affected": 4
+      },
+      "A|base|cross-query": {
+        "n": 528,
+        "affected": 2,
+        "events": 2,
+        "supported": 462,
+        "supported_affected": 2,
+        "cross_supported": 416,
+        "cross_supported_affected": 2
+      },
+      "A|base|piper-304|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 220,
+        "supported_affected": 0,
+        "cross_supported": 208,
+        "cross_supported_affected": 0
+      },
+      "B|base|free": {
+        "n": 96,
+        "exact": 0,
+        "blank": 1
+      },
+      "B|base|cross-query": {
+        "n": 528,
+        "affected": 1,
+        "events": 1,
+        "supported": 462,
+        "supported_affected": 1,
+        "cross_supported": 420,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-304|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 220,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "A|continue|free": {
+        "n": 96,
+        "exact": 1,
+        "blank": 0
+      },
+      "A|continue|positive": {
+        "n": 12,
+        "affected": 8,
+        "events": 8,
+        "supported": 11,
+        "supported_affected": 8,
+        "cross_supported": 10,
+        "cross_supported_affected": 7
+      },
+      "A|continue|piper-304|positive": {
+        "n": 6,
+        "affected": 3,
+        "events": 3,
+        "supported": 5,
+        "supported_affected": 3,
+        "cross_supported": 5,
+        "cross_supported_affected": 3
+      },
+      "A|continue|cross-query": {
+        "n": 528,
+        "affected": 8,
+        "events": 8,
+        "supported": 462,
+        "supported_affected": 7,
+        "cross_supported": 416,
+        "cross_supported_affected": 6
+      },
+      "A|continue|piper-304|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 220,
+        "supported_affected": 1,
+        "cross_supported": 208,
+        "cross_supported_affected": 1
+      },
+      "A|mel|free": {
+        "n": 96,
+        "exact": 1,
+        "blank": 0
+      },
+      "A|mel|positive": {
+        "n": 12,
+        "affected": 8,
+        "events": 8,
+        "supported": 11,
+        "supported_affected": 8,
+        "cross_supported": 10,
+        "cross_supported_affected": 7
+      },
+      "A|mel|piper-304|positive": {
+        "n": 6,
+        "affected": 3,
+        "events": 3,
+        "supported": 5,
+        "supported_affected": 3,
+        "cross_supported": 5,
+        "cross_supported_affected": 3
+      },
+      "A|mel|cross-query": {
+        "n": 528,
+        "affected": 5,
+        "events": 5,
+        "supported": 462,
+        "supported_affected": 4,
+        "cross_supported": 416,
+        "cross_supported_affected": 3
+      },
+      "A|mel|piper-304|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 220,
+        "supported_affected": 1,
+        "cross_supported": 208,
+        "cross_supported_affected": 1
+      },
+      "A|local|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 0
+      },
+      "A|local|positive": {
+        "n": 12,
+        "affected": 10,
+        "events": 10,
+        "supported": 11,
+        "supported_affected": 10,
+        "cross_supported": 10,
+        "cross_supported_affected": 9
+      },
+      "A|local|piper-304|positive": {
+        "n": 6,
+        "affected": 4,
+        "events": 4,
+        "supported": 5,
+        "supported_affected": 4,
+        "cross_supported": 5,
+        "cross_supported_affected": 4
+      },
+      "A|local|cross-query": {
+        "n": 528,
+        "affected": 5,
+        "events": 5,
+        "supported": 462,
+        "supported_affected": 4,
+        "cross_supported": 416,
+        "cross_supported_affected": 4
+      },
+      "A|local|piper-304|cross-query": {
+        "n": 264,
+        "affected": 2,
+        "events": 2,
+        "supported": 220,
+        "supported_affected": 1,
+        "cross_supported": 208,
+        "cross_supported_affected": 1
+      },
+      "A|history|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 0
+      },
+      "A|history|positive": {
+        "n": 12,
+        "affected": 10,
+        "events": 10,
+        "supported": 11,
+        "supported_affected": 10,
+        "cross_supported": 10,
+        "cross_supported_affected": 9
+      },
+      "A|history|piper-304|positive": {
+        "n": 6,
+        "affected": 4,
+        "events": 4,
+        "supported": 5,
+        "supported_affected": 4,
+        "cross_supported": 5,
+        "cross_supported_affected": 4
+      },
+      "A|history|cross-query": {
+        "n": 528,
+        "affected": 5,
+        "events": 5,
+        "supported": 462,
+        "supported_affected": 4,
+        "cross_supported": 416,
+        "cross_supported_affected": 4
+      },
+      "A|history|piper-304|cross-query": {
+        "n": 264,
+        "affected": 2,
+        "events": 2,
+        "supported": 220,
+        "supported_affected": 1,
+        "cross_supported": 208,
+        "cross_supported_affected": 1
+      },
+      "B|continue|free": {
+        "n": 96,
+        "exact": 1,
+        "blank": 1
+      },
+      "B|continue|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 462,
+        "supported_affected": 0,
+        "cross_supported": 420,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-304|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 220,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "B|mel|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 1
+      },
+      "B|mel|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 462,
+        "supported_affected": 0,
+        "cross_supported": 420,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-304|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 220,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "B|local|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 1
+      },
+      "B|local|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 462,
+        "supported_affected": 0,
+        "cross_supported": 420,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-304|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 220,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "B|history|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 1
+      },
+      "B|history|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 462,
+        "supported_affected": 0,
+        "cross_supported": 420,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-304|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 220,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "A|base|substitution": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 10,
+        "supported_affected": 0,
+        "cross_supported": 10,
+        "cross_supported_affected": 0
+      },
+      "A|base|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|continue|substitution": {
+        "n": 12,
+        "affected": 2,
+        "events": 2,
+        "supported": 10,
+        "supported_affected": 0,
+        "cross_supported": 10,
+        "cross_supported_affected": 0
+      },
+      "A|continue|piper-304|substitution": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|mel|substitution": {
+        "n": 12,
+        "affected": 2,
+        "events": 2,
+        "supported": 10,
+        "supported_affected": 0,
+        "cross_supported": 10,
+        "cross_supported_affected": 0
+      },
+      "A|mel|piper-304|substitution": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|local|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 10,
+        "supported_affected": 0,
+        "cross_supported": 10,
+        "cross_supported_affected": 0
+      },
+      "A|local|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|history|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 10,
+        "supported_affected": 0,
+        "cross_supported": 10,
+        "cross_supported_affected": 0
+      },
+      "A|history|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|base|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 9,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|base|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|continue|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 9,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|continue|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|mel|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 9,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|mel|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|local|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 9,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|local|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|history|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 9,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|history|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|base|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|base|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|continue|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|continue|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|mel|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|mel|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|local|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|local|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|history|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|history|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|base|positive": {
+        "n": 12,
+        "affected": 6,
+        "events": 6,
+        "supported": 9,
+        "supported_affected": 5,
+        "cross_supported": 6,
+        "cross_supported_affected": 4
+      },
+      "B|base|piper-304|positive": {
+        "n": 6,
+        "affected": 3,
+        "events": 3,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "B|continue|positive": {
+        "n": 12,
+        "affected": 5,
+        "events": 5,
+        "supported": 9,
+        "supported_affected": 4,
+        "cross_supported": 6,
+        "cross_supported_affected": 3
+      },
+      "B|continue|piper-304|positive": {
+        "n": 6,
+        "affected": 3,
+        "events": 3,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "B|mel|positive": {
+        "n": 12,
+        "affected": 5,
+        "events": 5,
+        "supported": 9,
+        "supported_affected": 4,
+        "cross_supported": 6,
+        "cross_supported_affected": 3
+      },
+      "B|mel|piper-304|positive": {
+        "n": 6,
+        "affected": 3,
+        "events": 3,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "B|local|positive": {
+        "n": 12,
+        "affected": 4,
+        "events": 4,
+        "supported": 9,
+        "supported_affected": 4,
+        "cross_supported": 6,
+        "cross_supported_affected": 3
+      },
+      "B|local|piper-304|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "B|history|positive": {
+        "n": 12,
+        "affected": 4,
+        "events": 4,
+        "supported": 9,
+        "supported_affected": 4,
+        "cross_supported": 6,
+        "cross_supported_affected": 3
+      },
+      "B|history|piper-304|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "B|base|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|continue|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|mel|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|local|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|history|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-304|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|base|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-304|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|deletion": {
+        "n": 12,
+        "affected": 3,
+        "events": 3,
+        "supported": 12,
+        "supported_affected": 3,
+        "cross_supported": 12,
+        "cross_supported_affected": 3
+      },
+      "B|local|piper-304|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 6,
+        "supported_affected": 1,
+        "cross_supported": 6,
+        "cross_supported_affected": 1
+      },
+      "B|history|deletion": {
+        "n": 12,
+        "affected": 3,
+        "events": 3,
+        "supported": 12,
+        "supported_affected": 3,
+        "cross_supported": 12,
+        "cross_supported_affected": 3
+      },
+      "B|history|piper-304|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 6,
+        "supported_affected": 1,
+        "cross_supported": 6,
+        "cross_supported_affected": 1
+      },
+      "B|base|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|history|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-304|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|base|little-6097|positive": {
+        "n": 6,
+        "affected": 6,
+        "events": 6,
+        "supported": 6,
+        "supported_affected": 6,
+        "cross_supported": 5,
+        "cross_supported_affected": 5
+      },
+      "A|base|little-6097|cross-query": {
+        "n": 264,
+        "affected": 2,
+        "events": 2,
+        "supported": 242,
+        "supported_affected": 2,
+        "cross_supported": 208,
+        "cross_supported_affected": 2
+      },
+      "B|base|little-6097|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 242,
+        "supported_affected": 1,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "A|continue|little-6097|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 6,
+        "supported_affected": 5,
+        "cross_supported": 5,
+        "cross_supported_affected": 4
+      },
+      "A|continue|little-6097|cross-query": {
+        "n": 264,
+        "affected": 7,
+        "events": 7,
+        "supported": 242,
+        "supported_affected": 6,
+        "cross_supported": 208,
+        "cross_supported_affected": 5
+      },
+      "A|mel|little-6097|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 6,
+        "supported_affected": 5,
+        "cross_supported": 5,
+        "cross_supported_affected": 4
+      },
+      "A|mel|little-6097|cross-query": {
+        "n": 264,
+        "affected": 4,
+        "events": 4,
+        "supported": 242,
+        "supported_affected": 3,
+        "cross_supported": 208,
+        "cross_supported_affected": 2
+      },
+      "A|local|little-6097|positive": {
+        "n": 6,
+        "affected": 6,
+        "events": 6,
+        "supported": 6,
+        "supported_affected": 6,
+        "cross_supported": 5,
+        "cross_supported_affected": 5
+      },
+      "A|local|little-6097|cross-query": {
+        "n": 264,
+        "affected": 3,
+        "events": 3,
+        "supported": 242,
+        "supported_affected": 3,
+        "cross_supported": 208,
+        "cross_supported_affected": 3
+      },
+      "A|history|little-6097|positive": {
+        "n": 6,
+        "affected": 6,
+        "events": 6,
+        "supported": 6,
+        "supported_affected": 6,
+        "cross_supported": 5,
+        "cross_supported_affected": 5
+      },
+      "A|history|little-6097|cross-query": {
+        "n": 264,
+        "affected": 3,
+        "events": 3,
+        "supported": 242,
+        "supported_affected": 3,
+        "cross_supported": 208,
+        "cross_supported_affected": 3
+      },
+      "B|continue|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 242,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 242,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 242,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 242,
+        "supported_affected": 0,
+        "cross_supported": 210,
+        "cross_supported_affected": 0
+      },
+      "A|base|little-6097|substitution": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|continue|little-6097|substitution": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|mel|little-6097|substitution": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|local|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|history|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 5,
+        "cross_supported_affected": 0
+      },
+      "A|base|little-6097|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|continue|little-6097|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|mel|little-6097|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|local|little-6097|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|history|little-6097|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 5,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|base|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|continue|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|mel|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|local|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|history|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|base|little-6097|positive": {
+        "n": 6,
+        "affected": 3,
+        "events": 3,
+        "supported": 6,
+        "supported_affected": 3,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "B|continue|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 6,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 1
+      },
+      "B|mel|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 6,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 1
+      },
+      "B|local|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 6,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 1
+      },
+      "B|history|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 6,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 1
+      },
+      "B|base|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|base|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|deletion": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 6,
+        "supported_affected": 2,
+        "cross_supported": 6,
+        "cross_supported_affected": 2
+      },
+      "B|history|little-6097|deletion": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 6,
+        "supported_affected": 2,
+        "cross_supported": 6,
+        "cross_supported_affected": 2
+      },
+      "B|base|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      }
+    },
+    "forwards": 960,
+    "c11_windows": 432480,
+    "prefix_checks": 60,
+    "prefix_max": 0.0,
+    "feature_prefix_checks": 12,
+    "feature_prefix_max": 1.9073486328125e-06,
+    "zero_branch_checks": 96,
+    "zero_branch_max": 0.0,
+    "feature_seconds": {
+      "local_mel": 5.832199162032339,
+      "history_mel": 13.457572180166608,
+      "early3": 13.76080160913989
+    },
+    "head_seconds": {
+      "A|base": 0.6183177760540275,
+      "B|base": 0.6734491159731988,
+      "A|continue": 0.6454080129915383,
+      "A|mel": 0.7418849800887983,
+      "A|local": 0.6749485950131202,
+      "A|history": 0.6587552099226741,
+      "B|continue": 0.8014697459730087,
+      "B|mel": 0.6688503739860607,
+      "B|local": 0.6531302790244808,
+      "B|history": 0.8796880260342732
+    },
+    "freeze_sha": "a27b0fde7e8acc72b4f5b612659319561eedc44acff252a82c7c1b70140c6279"
+  },
+  "fresh": {
+    "counts": {
+      "A|base|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 0
+      },
+      "A|base|positive": {
+        "n": 12,
+        "affected": 9,
+        "events": 9,
+        "supported": 9,
+        "supported_affected": 6,
+        "cross_supported": 6,
+        "cross_supported_affected": 5
+      },
+      "A|base|piper-305|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "A|base|cross-query": {
+        "n": 528,
+        "affected": 4,
+        "events": 4,
+        "supported": 437,
+        "supported_affected": 2,
+        "cross_supported": 358,
+        "cross_supported_affected": 2
+      },
+      "A|base|piper-305|cross-query": {
+        "n": 264,
+        "affected": 3,
+        "events": 3,
+        "supported": 203,
+        "supported_affected": 1,
+        "cross_supported": 179,
+        "cross_supported_affected": 1
+      },
+      "A|continue|free": {
+        "n": 96,
+        "exact": 1,
+        "blank": 0
+      },
+      "A|continue|positive": {
+        "n": 12,
+        "affected": 9,
+        "events": 9,
+        "supported": 9,
+        "supported_affected": 6,
+        "cross_supported": 6,
+        "cross_supported_affected": 5
+      },
+      "A|continue|piper-305|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "A|continue|cross-query": {
+        "n": 528,
+        "affected": 1,
+        "events": 1,
+        "supported": 437,
+        "supported_affected": 0,
+        "cross_supported": 358,
+        "cross_supported_affected": 0
+      },
+      "A|continue|piper-305|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 203,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "A|mel|free": {
+        "n": 96,
+        "exact": 1,
+        "blank": 0
+      },
+      "A|mel|positive": {
+        "n": 12,
+        "affected": 9,
+        "events": 9,
+        "supported": 9,
+        "supported_affected": 6,
+        "cross_supported": 6,
+        "cross_supported_affected": 5
+      },
+      "A|mel|piper-305|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "A|mel|cross-query": {
+        "n": 528,
+        "affected": 2,
+        "events": 2,
+        "supported": 437,
+        "supported_affected": 0,
+        "cross_supported": 358,
+        "cross_supported_affected": 0
+      },
+      "A|mel|piper-305|cross-query": {
+        "n": 264,
+        "affected": 2,
+        "events": 2,
+        "supported": 203,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "A|local|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 0
+      },
+      "A|local|positive": {
+        "n": 12,
+        "affected": 10,
+        "events": 10,
+        "supported": 9,
+        "supported_affected": 7,
+        "cross_supported": 6,
+        "cross_supported_affected": 5
+      },
+      "A|local|piper-305|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "A|local|cross-query": {
+        "n": 528,
+        "affected": 2,
+        "events": 2,
+        "supported": 437,
+        "supported_affected": 0,
+        "cross_supported": 358,
+        "cross_supported_affected": 0
+      },
+      "A|local|piper-305|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 203,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "A|history|free": {
+        "n": 96,
+        "exact": 2,
+        "blank": 0
+      },
+      "A|history|positive": {
+        "n": 12,
+        "affected": 10,
+        "events": 10,
+        "supported": 9,
+        "supported_affected": 7,
+        "cross_supported": 6,
+        "cross_supported_affected": 5
+      },
+      "A|history|piper-305|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 3,
+        "supported_affected": 2,
+        "cross_supported": 3,
+        "cross_supported_affected": 2
+      },
+      "A|history|cross-query": {
+        "n": 528,
+        "affected": 2,
+        "events": 2,
+        "supported": 437,
+        "supported_affected": 0,
+        "cross_supported": 358,
+        "cross_supported_affected": 0
+      },
+      "A|history|piper-305|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 203,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "B|base|free": {
+        "n": 96,
+        "exact": 0,
+        "blank": 0
+      },
+      "B|base|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 443,
+        "supported_affected": 0,
+        "cross_supported": 368,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-305|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 204,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|continue|free": {
+        "n": 96,
+        "exact": 0,
+        "blank": 0
+      },
+      "B|continue|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 443,
+        "supported_affected": 0,
+        "cross_supported": 368,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-305|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 204,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|mel|free": {
+        "n": 96,
+        "exact": 0,
+        "blank": 0
+      },
+      "B|mel|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 443,
+        "supported_affected": 0,
+        "cross_supported": 368,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-305|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 204,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|local|free": {
+        "n": 96,
+        "exact": 1,
+        "blank": 0
+      },
+      "B|local|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 443,
+        "supported_affected": 0,
+        "cross_supported": 368,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-305|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 204,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|history|free": {
+        "n": 96,
+        "exact": 1,
+        "blank": 0
+      },
+      "B|history|cross-query": {
+        "n": 528,
+        "affected": 0,
+        "events": 0,
+        "supported": 443,
+        "supported_affected": 0,
+        "cross_supported": 368,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-305|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 204,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "A|base|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|base|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|continue|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|continue|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|mel|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|mel|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|local|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|local|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|history|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|history|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|base|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 10,
+        "supported_affected": 0,
+        "cross_supported": 8,
+        "cross_supported_affected": 0
+      },
+      "A|base|piper-305|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|continue|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 10,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|continue|piper-305|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 4,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|mel|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 10,
+        "supported_affected": 0,
+        "cross_supported": 8,
+        "cross_supported_affected": 0
+      },
+      "A|mel|piper-305|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|local|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 10,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|local|piper-305|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 4,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|history|deletion": {
+        "n": 12,
+        "affected": 1,
+        "events": 1,
+        "supported": 10,
+        "supported_affected": 1,
+        "cross_supported": 8,
+        "cross_supported_affected": 1
+      },
+      "A|history|piper-305|deletion": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 4,
+        "supported_affected": 1,
+        "cross_supported": 4,
+        "cross_supported_affected": 1
+      },
+      "A|base|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|base|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|continue|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|continue|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|mel|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|mel|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|local|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|local|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|history|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "A|history|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|base|positive": {
+        "n": 12,
+        "affected": 3,
+        "events": 3,
+        "supported": 7,
+        "supported_affected": 2,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-305|positive": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 2,
+        "supported_affected": 0,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|continue|positive": {
+        "n": 12,
+        "affected": 3,
+        "events": 3,
+        "supported": 7,
+        "supported_affected": 2,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-305|positive": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 2,
+        "supported_affected": 0,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|mel|positive": {
+        "n": 12,
+        "affected": 3,
+        "events": 3,
+        "supported": 7,
+        "supported_affected": 2,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-305|positive": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 2,
+        "supported_affected": 0,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|local|positive": {
+        "n": 12,
+        "affected": 3,
+        "events": 3,
+        "supported": 7,
+        "supported_affected": 2,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-305|positive": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 2,
+        "supported_affected": 0,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|history|positive": {
+        "n": 12,
+        "affected": 3,
+        "events": 3,
+        "supported": 7,
+        "supported_affected": 2,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-305|positive": {
+        "n": 6,
+        "affected": 1,
+        "events": 1,
+        "supported": 2,
+        "supported_affected": 0,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|base|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|continue|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|mel|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|local|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|history|substitution": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-305|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|base|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-305|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|continue|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-305|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|mel|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-305|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|local|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-305|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|history|deletion": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 9,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-305|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 4,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|base|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|base|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|continue|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|mel|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|local|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|history|missing-prefix": {
+        "n": 12,
+        "affected": 0,
+        "events": 0,
+        "supported": 12,
+        "supported_affected": 0,
+        "cross_supported": 12,
+        "cross_supported_affected": 0
+      },
+      "B|history|piper-305|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|base|little-6097|positive": {
+        "n": 6,
+        "affected": 4,
+        "events": 4,
+        "supported": 6,
+        "supported_affected": 4,
+        "cross_supported": 3,
+        "cross_supported_affected": 3
+      },
+      "A|base|little-6097|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 234,
+        "supported_affected": 1,
+        "cross_supported": 179,
+        "cross_supported_affected": 1
+      },
+      "A|continue|little-6097|positive": {
+        "n": 6,
+        "affected": 4,
+        "events": 4,
+        "supported": 6,
+        "supported_affected": 4,
+        "cross_supported": 3,
+        "cross_supported_affected": 3
+      },
+      "A|continue|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 234,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "A|mel|little-6097|positive": {
+        "n": 6,
+        "affected": 4,
+        "events": 4,
+        "supported": 6,
+        "supported_affected": 4,
+        "cross_supported": 3,
+        "cross_supported_affected": 3
+      },
+      "A|mel|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 234,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "A|local|little-6097|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 6,
+        "supported_affected": 5,
+        "cross_supported": 3,
+        "cross_supported_affected": 3
+      },
+      "A|local|little-6097|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 234,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "A|history|little-6097|positive": {
+        "n": 6,
+        "affected": 5,
+        "events": 5,
+        "supported": 6,
+        "supported_affected": 5,
+        "cross_supported": 3,
+        "cross_supported_affected": 3
+      },
+      "A|history|little-6097|cross-query": {
+        "n": 264,
+        "affected": 1,
+        "events": 1,
+        "supported": 234,
+        "supported_affected": 0,
+        "cross_supported": 179,
+        "cross_supported_affected": 0
+      },
+      "B|base|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 239,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 239,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 239,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 239,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|cross-query": {
+        "n": 264,
+        "affected": 0,
+        "events": 0,
+        "supported": 239,
+        "supported_affected": 0,
+        "cross_supported": 184,
+        "cross_supported_affected": 0
+      },
+      "A|base|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|continue|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|mel|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|local|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|history|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|base|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|continue|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|mel|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|local|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|history|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 4,
+        "cross_supported_affected": 0
+      },
+      "A|base|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|continue|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|mel|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|local|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "A|history|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|base|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 5,
+        "supported_affected": 2,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 5,
+        "supported_affected": 2,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 5,
+        "supported_affected": 2,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 5,
+        "supported_affected": 2,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|positive": {
+        "n": 6,
+        "affected": 2,
+        "events": 2,
+        "supported": 5,
+        "supported_affected": 2,
+        "cross_supported": 2,
+        "cross_supported_affected": 0
+      },
+      "B|base|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 3,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 3,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 3,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 3,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|substitution": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 3,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|base|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|deletion": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 5,
+        "supported_affected": 0,
+        "cross_supported": 3,
+        "cross_supported_affected": 0
+      },
+      "B|base|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|continue|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|mel|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|local|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      },
+      "B|history|little-6097|missing-prefix": {
+        "n": 6,
+        "affected": 0,
+        "events": 0,
+        "supported": 6,
+        "supported_affected": 0,
+        "cross_supported": 6,
+        "cross_supported_affected": 0
+      }
+    },
+    "forwards": 960,
+    "c11_windows": 441840,
+    "prefix_checks": 60,
+    "prefix_max": 0.0,
+    "feature_prefix_checks": 6,
+    "feature_prefix_max": 1.9073486328125e-06,
+    "feature_seconds": {
+      "local_mel": 3.3914915370114613,
+      "history_mel": 7.289803748004488,
+      "early3": 5.210631366018788
+    },
+    "head_seconds": {
+      "A|base": 0.3447991419088794,
+      "A|continue": 0.32640005405119155,
+      "A|mel": 0.3422127649682807,
+      "A|local": 0.30535835203772876,
+      "A|history": 0.29537748092843685,
+      "B|base": 0.4650361390085891,
+      "B|continue": 0.34804756595985964,
+      "B|mel": 0.345235537039116,
+      "B|local": 0.3760089741117554,
+      "B|history": 0.3599092008807929
+    },
+    "freeze_sha": "a27b0fde7e8acc72b4f5b612659319561eedc44acff252a82c7c1b70140c6279"
+  },
+  "fresh_pcm": {
+    "count": 96,
+    "seconds": 152.802875,
+    "clipped": 0,
+    "observer_forwards": 192
+  },
+  "ring": {
+    "scope": "16 fixed historical ordinary TRAIN clips, actual sequential 20ms physical clock, host single-thread ORT; ring initialization full history and two new complete preclip rows per tick. Timing includes per-call window assembly and ORT, not SSC305.",
+    "frames": 1259,
+    "mel_max": 0.000148773193359375,
+    "feature_max": 2.09808349609375e-05,
+    "affected": 0,
+    "times_ms": {
+      "full_local": {
+        "mean": 0.614692027571188,
+        "p50": 0.5233920091995969,
+        "p95": 1.05123179819202,
+        "n": 1259
+      },
+      "full_history": {
+        "mean": 0.9266811039059655,
+        "p50": 0.8167240011971444,
+        "p95": 1.5936596973915582,
+        "n": 1259
+      },
+      "ring_raw": {
+        "mean": 0.19831163573390875,
+        "p50": 0.14901699614711106,
+        "p95": 0.3715400947839948,
+        "n": 1243
+      },
+      "ring_local": {
+        "mean": 0.3484298681148281,
+        "p50": 0.28969299455638975,
+        "p95": 0.6175781993078999,
+        "n": 1259
+      },
+      "ring_history": {
+        "mean": 0.32323618323580644,
+        "p50": 0.2586860064184293,
+        "p95": 0.6367248963215386,
+        "n": 1259
+      }
+    },
+    "seconds": 3.2102619649958797
+  },
+  "b_diagnosis": {
+    "summary": {
+      "base": {
+        "all": {
+          "no-absolute": 8,
+          "disjoint": 1,
+          "joint": 3
+        },
+        "conditional": {
+          "no-absolute": 5,
+          "joint": 2
+        },
+        "cross": {
+          "no-absolute": 4
+        }
+      },
+      "continue": {
+        "all": {
+          "no-absolute": 8,
+          "disjoint": 1,
+          "joint": 3
+        },
+        "conditional": {
+          "no-absolute": 5,
+          "joint": 2
+        },
+        "cross": {
+          "no-absolute": 4
+        }
+      },
+      "mel": {
+        "all": {
+          "no-absolute": 8,
+          "disjoint": 1,
+          "joint": 3
+        },
+        "conditional": {
+          "no-absolute": 5,
+          "joint": 2
+        },
+        "cross": {
+          "no-absolute": 4
+        }
+      },
+      "local": {
+        "all": {
+          "no-absolute": 8,
+          "disjoint": 1,
+          "joint": 3
+        },
+        "conditional": {
+          "no-absolute": 5,
+          "joint": 2
+        },
+        "cross": {
+          "no-absolute": 4
+        }
+      },
+      "history": {
+        "all": {
+          "no-absolute": 8,
+          "disjoint": 1,
+          "joint": 3
+        },
+        "conditional": {
+          "no-absolute": 5,
+          "joint": 2
+        },
+        "cross": {
+          "no-absolute": 4
+        }
+      }
+    },
+    "forwards": 60,
+    "c11_windows": 4900
+  },
+  "focused_tests": 21
+}

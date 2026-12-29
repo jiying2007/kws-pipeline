@@ -1433,3 +1433,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1251：历史归一与真实STFT相位
 
 [独立对照与聚合](CAUSAL_FLOOR_PHASE.zh-CN.md)：历史参考与相位均有实质影响，双预处理保留为独立变量。
+
+### V1252：预训练局部特征残差与增量Mel
+
+[双lane实训与否决](CAUSAL_RESIDUAL_TRANSFER.zh-CN.md)：真实音素CTC下降但独立声学识别仍不足；原始Mel缓存验证通过。

@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1251
+    1252
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15209,6 +15209,21 @@
         "相位单独改变Early3最大8.968，不能把原790ms与局部直接归因为感受野。12 focused tests通过；未新训练，保留V1244权重和V3门禁；原始行级私有收据SHA 6bd9be54757042ae6bc58826be30d7e1778118c5668c71457acdb7ae8da4b8ec；公开聚合SHA 818165c1cfe7efff5c86759c763f76dc441dda638868afee83919e58f737229d"
       ],
       "next_step": "固定物理cut与相位，保留local-floor和aligned-history-floor两种融合显式配置；V1244 branch-off逐样本一致，同容量Mel-only与Early3残差比较，独立lane与冻结阈值，不晋升未验收模型。"
+    },
+    {
+      "id": "V1252",
+      "versions": [
+        1252
+      ],
+      "title": "宽域骨干零初值残差融合与真实因果原始Mel缓存",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "保留V1244独立lane权重，物理cut=560+320t，4192/12512精确尾部，同容量288维Mel-only/early3 local/history及继续CTC对照。普通TRAIN 192条，八实际权重1536更新36864呈现，96零分支检查精确0；18实际前缀特征检查最大1.91e-6，120头前缀差0。A|continue cd9cc114ccd3a227de10791f5ad28fdf85217f1fbd4325bfd2baef85332b906b; A|mel 70904462b797b9f198cf15d465a819a0f146679863d916199aa74e6576dc6849; A|local a2dd25d12216c4b9dd347c6a4262e4870c072927b9880e4a7c416e7bf451f54d; A|history 376549c6c4fcac7982423e60a363d71a5fb681ca57467cedbbcfd13634eb83fa; B|continue 79612bbdf666b57f82c1366aa9ba3eaaf64b5729199eb10dcf76482c67492f8c; B|mel e0466ddbc78b7a6d6c7249a3168925b094464450c6ca08849ea443752d5875ed; B|local 719d5b8d7dae90b198d0a1559f501794676735009620765cdef11859b3b9aa09; B|history 3fa35e3353570b077456df1be3a4dce85587a0467251411c6e02d6b90a8f3346",
+        "新普通12组双声根96条152.80秒、无削波192观察器前向；曝光与新板各960前向，C11合874320。曝光A原10/11、local10/11但cross2→5；B原5/9→4/9且真实删除0→3。新A原6/9→7/9、删除0→1、cross4→2；B所有2/7且跨根支持0/4。训练CTC末段下降A .416→.192 B .444→.228仍未达绝对识别/拒绝。全部不晋升。",
+        "新B五arm正例60前向4900 C11额外诊断：各12意图正例3联合，8未过绝对门槛，1排名和绝对分离；四跨根支持均绝对不足。不能用调阈值解决。16既有普通TRAIN顺序流1259帧、1243双行增量，raw Mel ring差0.000149/early3 0.000021，0窗>1e-4；host单线程local全量0.615 ms→0.547，history0.927→0.522，非SSC305。21测试通过。聚合SHA 5f8e8b09c963570fd20ad5313cccc611342833213e702fd18163a70a6f012bed；原始结果 cebd95d3c184b394310155cb022930b91ea19c9676fc8c299698b8850ba1246b；0227a3d82ff46dc859f7f1ab105a569bc8019984df141824440964e12327dfc2"
+      ],
+      "next_step": "保留无新增模型；独立声根普通音素代表性及B全序列绝对支持不足优先，避免重复全局微调。保留因果raw Mel ring并在后续有收益架构中复用。目标隔离、V3产品门禁不变。"
     }
   ]
 }
