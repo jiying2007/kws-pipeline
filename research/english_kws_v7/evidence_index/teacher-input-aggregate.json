@@ -1,0 +1,1838 @@
+{
+  "scope": "pure synthetic research; original teacher fixed; TRAIN-only group hold; surrogate CTC not actual full teacher gradient. First new board low B qualification; new B-only supplemental board generated before candidate evaluation. Piper317 and Little6097; prior historical voice reuse disclosed. Fresh ordinary not target; no real FAR or SSC305.",
+  "base_public": "64e594b1a3341f75a1ce25c509c7cdc4a96996e9",
+  "base_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "teacher_sha": "b1e0dd76507e8f851ad13f43f77d1f745f876b6e33c1527f2e2fed9de1f20704",
+  "train_freeze_sha": "f48476a80432e45b95967badc07268f66ec5a1d802b7511c7da9c6537f42a7ba",
+  "training": {
+    "surrogate": {
+      "sha": "2df0db91b17b4d598bcf115361b4e478e1d84da0c3f770fb03cfad9224834c2b",
+      "updates": 384,
+      "presentations": 6144,
+      "params": 273151,
+      "initial_kl": 1.3719181474298239,
+      "final_kl": 0.2597428085282445,
+      "internal_val_mean": [
+        0.32319620972285507,
+        0.8805835090699743,
+        2.0245927415910314
+      ],
+      "internal_val_count": 122
+    },
+    "reconstruction": {
+      "sha": "79cfa1678879cdd19c0f55ea4c7ee6edb3ec859684aabdb4f8b05d14126b37d1",
+      "updates": 256,
+      "presentations": 4096,
+      "params": 126512,
+      "first": [
+        0.35186336701735854,
+        3.7149920472875237,
+        0.0
+      ],
+      "last": [
+        0.10578472283668816,
+        3.8773784935474396,
+        0.0
+      ],
+      "internal_val_mean": [
+        3.141330933961712,
+        1.1955865780349637,
+        2.661176518582907,
+        2.0761323761744577
+      ],
+      "seconds": 16.465792898001382
+    },
+    "task": {
+      "sha": "b5ee4c975d559666bef298049a53382b7b7f3a99596fb3780a11dfb22ee6686a",
+      "updates": 256,
+      "presentations": 4096,
+      "params": 126512,
+      "first": [
+        0.40634279139339924,
+        2.5317835896275938,
+        2.146351646631956
+      ],
+      "last": [
+        0.12281085643917322,
+        4.0248062536120415,
+        1.4471491314470768
+      ],
+      "internal_val_mean": [
+        3.141330933961712,
+        1.5020155633082155,
+        2.877377510070801,
+        1.869973435997963
+      ],
+      "seconds": 36.75678022799548
+    }
+  },
+  "qualification": {
+    "fresh": {
+      "clips": 96,
+      "forwards": 192,
+      "stream_count": 24,
+      "stream_seconds": 146.28,
+      "qual": {
+        "A": 10,
+        "B": 2
+      },
+      "design_sha": "e7c27c687e180455635972f65db6048b4a3e4c6d55746379b15c3f54b6bb10b3",
+      "qualification_sha": "a216d4db222f87692d3b325659a7e6acacd7003ad2890cfaedace4f0939cac83",
+      "stream_sha": "868484c5ad9dcfceef4ef15f0a226081efe490d5d3d5e725fa7372434582c967"
+    },
+    "B": {
+      "clips": 96,
+      "forwards": 192,
+      "stream_count": 24,
+      "stream_seconds": 151.06,
+      "qual": {
+        "A": 0,
+        "B": 14
+      },
+      "design_sha": "a63dfe673314be73166315568844d86a141bfeec583e2681d800cbf67f1332ba",
+      "qualification_sha": "4fac8a96353d915954643f4e0a84af5ebedf53a1a8015762051c519c63f90501",
+      "stream_sha": "84dd56229f86a0ee37b904e6975dc2ebee590db72587cb27ef05158ab7bb2a76"
+    }
+  },
+  "resource_and_surrogate": {
+    "surrogate_blank_total": 7289,
+    "surrogate_blank_correct": 7154,
+    "surrogate_nonblank_total": 1603,
+    "surrogate_nonblank_correct": 639,
+    "adapters": {
+      "reconstruction": {
+        "prefix_max": 4.76837158203125e-06,
+        "samples": 2991546,
+        "seconds": 0.1634890979185002,
+        "calls": 122,
+        "param_bytes": 506048,
+        "buffer_bytes": 640,
+        "host_ms_per_audio_sec": 0.8744059314802457
+      },
+      "task": {
+        "prefix_max": 4.291534423828125e-06,
+        "samples": 2991546,
+        "seconds": 0.14968794393644203,
+        "calls": 122,
+        "param_bytes": 506048,
+        "buffer_bytes": 640,
+        "host_ms_per_audio_sec": 0.8005917685982674
+      }
+    },
+    "scope": "TRAIN internal held, native fbank last two reflection-sensitive rows excluded. Actual CPU host time incl correction only, no ARM or full streaming implementation. Surrogate nonblank argmax separate from blank."
+  },
+  "prior_parity": {
+    "rows": 192,
+    "scores": 2304,
+    "max_abs": 0,
+    "warm_pcm_and_fbank_exact": 320
+  },
+  "evaluation": {
+    "results": {
+      "cal": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "task|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "taskmix|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 4,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "taskmix|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 4,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 5,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        }
+      },
+      "exposed10": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 8,
+            "qual_hit": 8,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 7,
+            "qual_hit": 7,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 8,
+            "qual_hit": 8,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 10,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 10,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "task|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 4,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 4,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "taskmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 6,
+            "qual_hit": 6,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "taskmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 5,
+            "qual_hit": 5,
+            "finite_qual": 9,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 0,
+            "finite_qual": 2,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 12,
+            "hit": 6,
+            "qual_hit": 6,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        }
+      },
+      "fresh10": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 4,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 4,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "task|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "taskmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "taskmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        }
+      },
+      "B10": {
+        "base|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "base|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "reconstruction|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "task|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "taskmix|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 6,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "taskmix|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 6,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        }
+      },
+      "fresh20": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 10,
+            "qual_hit": 9,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 10,
+            "qual_hit": 9,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 7,
+            "qual_hit": 6,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 7,
+            "qual_hit": 6,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "task|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 8,
+            "qual_hit": 7,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 8,
+            "qual_hit": 7,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 0,
+            "false": 0
+          }
+        },
+        "taskmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "taskmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 9,
+            "qual_hit": 8,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          }
+        }
+      },
+      "B20": {
+        "base|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 11,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 4
+          }
+        },
+        "base|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 11,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 4
+          }
+        },
+        "reconstruction|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 6,
+            "qual_hit": 4,
+            "finite_qual": 6,
+            "false": 2
+          }
+        },
+        "reconstruction|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 6,
+            "qual_hit": 4,
+            "finite_qual": 6,
+            "false": 2
+          }
+        },
+        "task|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "task|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "taskmix|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 10,
+            "qual_hit": 7,
+            "finite_qual": 7,
+            "false": 3
+          }
+        },
+        "taskmix|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 10,
+            "qual_hit": 7,
+            "finite_qual": 7,
+            "false": 3
+          }
+        }
+      },
+      "freshclean": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 7,
+            "qual_hit": 2,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 7,
+            "qual_hit": 2,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 7,
+            "qual_hit": 1,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 7,
+            "qual_hit": 1,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "task|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 4,
+            "qual_hit": 1,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 4,
+            "qual_hit": 1,
+            "finite_qual": 1,
+            "false": 0
+          }
+        },
+        "taskmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 7,
+            "qual_hit": 2,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "taskmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 10,
+            "hit": 11,
+            "qual_hit": 10,
+            "finite_qual": 10,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 12,
+            "qual": 2,
+            "hit": 7,
+            "qual_hit": 2,
+            "finite_qual": 2,
+            "false": 0
+          }
+        }
+      },
+      "Bclean": {
+        "base|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 19,
+            "qual_hit": 11,
+            "finite_qual": 13,
+            "false": 1
+          }
+        },
+        "base|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 19,
+            "qual_hit": 11,
+            "finite_qual": 13,
+            "false": 1
+          }
+        },
+        "reconstruction|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 16,
+            "qual_hit": 9,
+            "finite_qual": 13,
+            "false": 2
+          }
+        },
+        "reconstruction|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 16,
+            "qual_hit": 9,
+            "finite_qual": 13,
+            "false": 2
+          }
+        },
+        "task|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 15,
+            "qual_hit": 8,
+            "finite_qual": 13,
+            "false": 1
+          }
+        },
+        "task|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 15,
+            "qual_hit": 8,
+            "finite_qual": 13,
+            "false": 1
+          }
+        },
+        "taskmix|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 18,
+            "qual_hit": 11,
+            "finite_qual": 13,
+            "false": 2
+          }
+        },
+        "taskmix|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 18,
+            "qual_hit": 11,
+            "finite_qual": 13,
+            "false": 2
+          }
+        }
+      }
+    },
+    "forwards": {
+      "adapter": 2176,
+      "graph": 4352
+    },
+    "paths": 379904
+  },
+  "warm_diagnostic": {
+    "results": {
+      "cal": {
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 0
+          }
+        },
+        "task|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        }
+      },
+      "B10": {
+        "reconstruction|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "task|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 3,
+            "false": 0
+          }
+        },
+        "task|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 0,
+            "finite_qual": 3,
+            "false": 0
+          }
+        }
+      }
+    },
+    "forwards": {
+      "adapter": 640,
+      "graph": 640
+    },
+    "paths": 60928
+  },
+  "two_cut": {
+    "exposed10": {
+      "base": {
+        "A": {
+          "intent": 12,
+          "qualified": 12,
+          "qualified_two": 7,
+          "qualified_two_open": 7
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 6,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "reconstruction": {
+        "A": {
+          "intent": 12,
+          "qualified": 12,
+          "qualified_two": 3,
+          "qualified_two_open": 3
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 6,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "task": {
+        "A": {
+          "intent": 12,
+          "qualified": 12,
+          "qualified_two": 4,
+          "qualified_two_open": 4
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 6,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "taskmix": {
+        "A": {
+          "intent": 12,
+          "qualified": 12,
+          "qualified_two": 5,
+          "qualified_two_open": 5
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 6,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      }
+    },
+    "fresh10": {
+      "base": {
+        "A": {
+          "intent": 12,
+          "qualified": 10,
+          "qualified_two": 3,
+          "qualified_two_open": 3
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 2,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "reconstruction": {
+        "A": {
+          "intent": 12,
+          "qualified": 10,
+          "qualified_two": 3,
+          "qualified_two_open": 3
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 2,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "task": {
+        "A": {
+          "intent": 12,
+          "qualified": 10,
+          "qualified_two": 3,
+          "qualified_two_open": 2
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 2,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "taskmix": {
+        "A": {
+          "intent": 12,
+          "qualified": 10,
+          "qualified_two": 3,
+          "qualified_two_open": 3
+        },
+        "B": {
+          "intent": 12,
+          "qualified": 2,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      }
+    },
+    "B10": {
+      "base": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 2,
+          "qualified_two_open": 2
+        }
+      },
+      "reconstruction": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "task": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "taskmix": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 2,
+          "qualified_two_open": 2
+        }
+      }
+    },
+    "B10_warm": {
+      "reconstruction": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      },
+      "task": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        }
+      }
+    }
+  },
+  "direction_audit": {
+    "summary": {
+      "all": {
+        "count": 144,
+        "sign_agreement": 92,
+        "pearson": 0.1541187118097323,
+        "teacher_positive": 95,
+        "surrogate_positive": 109
+      },
+      "reconstruction": {
+        "count": 36,
+        "sign_agreement": 20,
+        "pearson": -0.0482134042540116,
+        "teacher_positive": 20,
+        "surrogate_positive": 28
+      },
+      "task": {
+        "count": 36,
+        "sign_agreement": 25,
+        "pearson": -0.014240655085609615,
+        "teacher_positive": 26,
+        "surrogate_positive": 33
+      },
+      "clean_oracle": {
+        "count": 36,
+        "sign_agreement": 24,
+        "pearson": 0.4027091753253273,
+        "teacher_positive": 28,
+        "surrogate_positive": 30
+      },
+      "random_band": {
+        "count": 36,
+        "sign_agreement": 23,
+        "pearson": 0.18110736458017793,
+        "teacher_positive": 21,
+        "surrogate_positive": 18
+      }
+    },
+    "forward_count": 288,
+    "surrogate_forward_count": 288,
+    "freeze_sha": "6bd0b961661d12f642a63d700d22495fd80fae19fd67b3b88c1a014b2069bbd2"
+  },
+  "next_checkpoint": {
+    "repo": "anyspeech/zipa-large-crctc-500k",
+    "revision": "62c7a6e31f5035045de2538448a46b037948a206",
+    "license": "cc-by-4.0",
+    "file": "zipa_large_crctc_500000_avg10.pth",
+    "bytes": 1200525608,
+    "sha256": "13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5",
+    "source": "https://github.com/lingjzhu/zipa/blob/main/README.md",
+    "small_candidate": "https://huggingface.co/anyspeech/zipa-small-crctc-500k/tree/main",
+    "status": "metadata verified against prior pinned original asset; no checkpoint downloaded or loaded this round. Official small checkpoint approximately 257 MB; large 1.20 GB. Need actual PyTorch forward/backward and quantized-vs-float reference parity before training. No GPU claim.",
+    "runtime_probe": {
+      "torch": "2.16.0+cpu",
+      "onnxruntime": true,
+      "k2": false,
+      "icefall": false,
+      "lhotse": false,
+      "kaldifeat": false,
+      "torchaudio": false,
+      "sentencepiece": false,
+      "onnx2torch": false,
+      "disk_free_workspace_bytes_approx": 46137344,
+      "tmp_free_approx_GiB": 2.3
+    },
+    "official_inference_entry": "https://github.com/lingjzhu/zipa/blob/main/zipa_ctc_inference.py",
+    "next": "Model construction from official get_model, native Fbank bypassing Lhotse feature wrapper, weights_only strict load, forward_encoder + ctc_output; confirm actual compatible dependencies rather than stub classes. Small checkpoint first; no direct gradient proven."
+  },
+  "valid_teacher_forwards": 5280,
+  "adapter_forwards": 3304,
+  "independent_observer_forwards": 384,
+  "exact_ctc_queries": 441984,
+  "focused_tests": 12,
+  "actual_updates": 896,
+  "presentations": 14336,
+  "decision": "RESEARCH_ONLY; no formal target promotion; actual teacher two-cut and negative performance must determine next direction, not surrogate loss."
+}
