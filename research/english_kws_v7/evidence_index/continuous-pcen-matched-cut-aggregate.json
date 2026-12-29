@@ -1,0 +1,1033 @@
+{
+  "scope": "Previously exposed ordinary synthetic quiet/noisy boards, identical known nominal endpoint cuts on physical common Mel grid; not automatic or new independent hold. Four independent equal-budget warm-start log-Mel and PCEN weights; original log-Mel initialization biases comparison, not fundamental PCEN refutation. Reset same weights diagnostic only.",
+  "baseline_public": "8f8f6a0cca197b328c20d110488d4b2805dd8298",
+  "legacy_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "legacy_blob_pins": {
+    "training/frontend.py": "7d9b3ad6ec5fd0b9be7ee522396928ba88de96f2",
+    "training/frontend_spec.py": "f14a06eb6785c86e649b0902c24a38881cd0e457",
+    "src/frontend.c": "da95828946f948f3927a156dc2ffbad64bc76ff9",
+    "tests/test_frontend_parity.py": "354a8f63843cb178ff5ef8c4d36ad19524a8a91d"
+  },
+  "base": {
+    "A": "f23e9c5b11741e7e8b353966eeb6eb95c956330827c89c26c0accf2ea71c50ae",
+    "B": "d9fc525ae915d2a4e12abfe8edabc55aef797d138289080e642b0b7337cafbc1"
+  },
+  "normalizers": {
+    "pcen": "cd70f9625ab87868a244b75f231ff32fe95711a716246913878dd49dc8ca4571",
+    "log": "40c383e0e458df93a7c9827f7342e478b14319006dc03d2433692f89b494aea6"
+  },
+  "training_freeze_sha": "73e5166454d91db487b467a93d4c0af492253593d6d91a12ae97b7a3c3718b4b",
+  "training": {
+    "A|logmel": {
+      "sha": "0f7fb7a7beb49374d31451cc1f8bbdfb09f4b9368a9d6eba6d923949698eb319",
+      "updates": 256,
+      "presentations": 6144,
+      "params": 106219,
+      "first": [
+        2.931417837738991,
+        0.3282105172984302
+      ],
+      "last": [
+        1.7657990232110023,
+        0.20914924843236804
+      ],
+      "seconds": 10.232944071001839
+    },
+    "A|pcen": {
+      "sha": "abcc93675e47a69db2f73ad6f9f95717d40fbf01219c80122696739077f186a6",
+      "updates": 256,
+      "presentations": 6144,
+      "params": 106219,
+      "first": [
+        5.86781644821167,
+        0.9403068702667952
+      ],
+      "last": [
+        3.0279628187417984,
+        0.6200871132314205
+      ],
+      "seconds": 9.798518043011427
+    },
+    "B|logmel": {
+      "sha": "b09085cd5e525196e09e73d37b83df7289d7b4440d3605bf48b82284051c94fa",
+      "updates": 256,
+      "presentations": 6144,
+      "params": 106219,
+      "first": [
+        2.6699945256114006,
+        0.31247498001903296
+      ],
+      "last": [
+        1.8037896640598774,
+        0.21273605432361364
+      ],
+      "seconds": 10.951092956995126
+    },
+    "B|pcen": {
+      "sha": "fd16905b7ce180f6ef1f4a09d35f773a0f5de34acbc3aced1441472a00732287",
+      "updates": 256,
+      "presentations": 6144,
+      "params": 106219,
+      "first": [
+        6.117520749568939,
+        1.0487457141280174
+      ],
+      "last": [
+        3.157980464398861,
+        0.638758035376668
+      ],
+      "seconds": 10.321558459007065
+    }
+  },
+  "original_mel_max": 0.0,
+  "paired_results": {
+    "oracle-noise-base-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 13,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 13,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 13,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "a1b5a1f6f4f02bb110e1362fd9f740055d9e83101888a4027dfd471cd3358166",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 176.48752096283715
+    },
+    "oracle-noise-base-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 15,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 15,
+          "conditional_hit": 3,
+          "false": 37,
+          "affected": 15
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 15,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 14,
+          "conditional_hit": 1,
+          "false": 6,
+          "affected": 5
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 2,
+          "conditional": 14,
+          "conditional_hit": 2,
+          "false": 18,
+          "affected": 11
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 14,
+          "conditional_hit": 1,
+          "false": 6,
+          "affected": 5
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "0487c1b1972b2cf3ac3d6a788bc09699e22913225b61351aef1c49bea4b358f3",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 216.51967396610416
+    },
+    "oracle-noise-logmel-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 13,
+          "conditional_hit": 5,
+          "false": 11,
+          "affected": 8
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 9,
+          "conditional_hit": 3,
+          "false": 3,
+          "affected": 3
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 2,
+          "conditional": 9,
+          "conditional_hit": 2,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 2,
+          "conditional": 9,
+          "conditional_hit": 2,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "e687f954f282e2eaab101dac4abeaef45df67092db80054f21ba8b85dbde3596",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 248.41032004042063
+    },
+    "oracle-noise-logmel-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 37,
+          "affected": 18
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 15,
+          "conditional_hit": 4,
+          "false": 29,
+          "affected": 14
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 15,
+          "conditional_hit": 4,
+          "false": 28,
+          "affected": 14
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 14,
+          "conditional_hit": 3,
+          "false": 18,
+          "affected": 12
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 14,
+          "conditional_hit": 1,
+          "false": 2,
+          "affected": 2
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 14,
+          "conditional_hit": 1,
+          "false": 2,
+          "affected": 2
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "122f30bd21db0b35bad1096e430fab20bf672e12d2aab567301731a1f3f21ec3",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 310.832600996946
+    },
+    "oracle-noise-pcen-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 4,
+          "affected": 4
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "9dc94e290d2c81fb925085c53b36d30003e1d673604fa5bec80783c86b3bf07c",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 477.06845101492945
+    },
+    "oracle-noise-pcen-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 15,
+          "conditional_hit": 2,
+          "false": 6,
+          "affected": 5
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 15,
+          "conditional_hit": 1,
+          "false": 1,
+          "affected": 1
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 15,
+          "conditional_hit": 1,
+          "false": 1,
+          "affected": 1
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 3,
+          "affected": 2
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 14,
+          "conditional_hit": 1,
+          "false": 20,
+          "affected": 13
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 3,
+          "affected": 2
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "eb2bd3d6858cf729e6f19c87df53120de79e8dee8cb7919c36caebc3f7f9d8b0",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 649.404842974036
+    },
+    "oracle-noise-reset-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 2,
+          "conditional": 13,
+          "conditional_hit": 2,
+          "false": 2,
+          "affected": 2
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 2,
+          "conditional": 13,
+          "conditional_hit": 2,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 1,
+          "affected": 1
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "e6ce3f29f64a468a77b41165b07d887b8ef033735c4be281b2fc123db85b733b",
+      "prefix_max": 0.0,
+      "reset_max": 4.4527997970581055,
+      "feature_ms": 434.09212096594274
+    },
+    "oracle-noise-reset-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 15,
+          "conditional_hit": 1,
+          "false": 4,
+          "affected": 4
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 2,
+          "conditional": 15,
+          "conditional_hit": 2,
+          "false": 9,
+          "affected": 9
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 15,
+          "conditional_hit": 1,
+          "false": 4,
+          "affected": 4
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 3,
+          "affected": 3
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 24,
+          "affected": 15
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "7d6e9ea99da7bd8c7faebe167301254de5b1ee00f3aae1ad1fbd80d17adee14f",
+      "prefix_max": 0.0,
+      "reset_max": 4.325804710388184,
+      "feature_ms": 570.6509539741091
+    },
+    "oracle-quiet-base-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 13,
+          "conditional_hit": 11,
+          "false": 3,
+          "affected": 3
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 13,
+          "conditional_hit": 11,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 13,
+          "conditional_hit": 11,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 9,
+          "conditional_hit": 5,
+          "false": 0,
+          "affected": 0
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 9,
+          "conditional_hit": 8,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 9,
+          "conditional_hit": 5,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "3d606ca97daf1cf77f8791afb19c7b41ec1ffd88afb6099d60800d7b57017bff",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 246.0779710818315
+    },
+    "oracle-quiet-base-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5,
+          "affected": 5
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5,
+          "affected": 5
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 15,
+          "conditional_hit": 12,
+          "false": 5,
+          "affected": 5
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 14,
+          "conditional_hit": 11,
+          "false": 3,
+          "affected": 3
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 14,
+          "conditional": 14,
+          "conditional_hit": 12,
+          "false": 3,
+          "affected": 3
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 14,
+          "conditional_hit": 11,
+          "false": 3,
+          "affected": 3
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "9befbbd036b05db5693b398705bad2d27ba475692bc74d201da6f253760e8582",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 302.5941219384549
+    },
+    "oracle-quiet-logmel-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 13,
+          "conditional": 13,
+          "conditional_hit": 11,
+          "false": 17,
+          "affected": 13
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 13,
+          "conditional_hit": 4,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 13,
+          "conditional_hit": 4,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 9,
+          "conditional_hit": 7,
+          "false": 1,
+          "affected": 1
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 9,
+          "conditional_hit": 6,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 7,
+          "conditional": 9,
+          "conditional_hit": 6,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "9e3adcd52224e87b85cf4edc9d6dea95b180b79c0b830d34874c71a050c326e6",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 229.99816299125087
+    },
+    "oracle-quiet-logmel-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 15,
+          "conditional_hit": 14,
+          "false": 11,
+          "affected": 8
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 2,
+          "affected": 2
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 8,
+          "conditional": 15,
+          "conditional_hit": 8,
+          "false": 2,
+          "affected": 2
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 11,
+          "conditional": 14,
+          "conditional_hit": 10,
+          "false": 3,
+          "affected": 3
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 15,
+          "conditional": 14,
+          "conditional_hit": 14,
+          "false": 2,
+          "affected": 1
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 10,
+          "conditional": 14,
+          "conditional_hit": 10,
+          "false": 1,
+          "affected": 1
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "346013be1a10c6804ed56c1a381a2aa0f3730e4cd2e271890de360f4f2a2ab40",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 278.1969749776181
+    },
+    "oracle-quiet-pcen-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 2,
+          "false": 6,
+          "affected": 5
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 2,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 13,
+          "conditional_hit": 2,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 3,
+          "affected": 2
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "da3e209493dd15875d40f655c09ddc040a52d9ae17f806bee30c876e33ed0f5b",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 640.8230470260605
+    },
+    "oracle-quiet-pcen-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 15,
+          "conditional_hit": 5,
+          "false": 7,
+          "affected": 6
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 15,
+          "conditional_hit": 3,
+          "false": 2,
+          "affected": 2
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 3,
+          "conditional": 15,
+          "conditional_hit": 3,
+          "false": 2,
+          "affected": 2
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 1,
+          "affected": 1
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "045b3ae2bb4971b3373ea0248f3120d14b0b52d17716254ebd86c1795784a1d4",
+      "prefix_max": 0.0,
+      "reset_max": 0.0,
+      "feature_ms": 885.6343590305187
+    },
+    "oracle-quiet-reset-cal": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 5,
+          "affected": 5
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 6,
+          "conditional": 13,
+          "conditional_hit": 4,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 13,
+          "conditional_hit": 3,
+          "false": 0,
+          "affected": 0
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 9,
+          "conditional_hit": 1,
+          "false": 3,
+          "affected": 2
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 9,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "34832cae345b36c1ad5540cbfe17d8bdb18ff13905660460d713a02ae77d3004",
+      "prefix_max": 0.0,
+      "reset_max": 4.601709365844727,
+      "feature_ms": 614.2776479828171
+    },
+    "oracle-quiet-reset-check": {
+      "metrics": {
+        "old|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 15,
+          "conditional_hit": 5,
+          "false": 11,
+          "affected": 8
+        },
+        "cal|A": {
+          "intended": 16,
+          "hit": 5,
+          "conditional": 15,
+          "conditional_hit": 5,
+          "false": 9,
+          "affected": 7
+        },
+        "conservative|A": {
+          "intended": 16,
+          "hit": 4,
+          "conditional": 15,
+          "conditional_hit": 4,
+          "false": 6,
+          "affected": 5
+        },
+        "old|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "cal|B": {
+          "intended": 16,
+          "hit": 1,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        },
+        "conservative|B": {
+          "intended": 16,
+          "hit": 0,
+          "conditional": 14,
+          "conditional_hit": 0,
+          "false": 0,
+          "affected": 0
+        }
+      },
+      "forwards": 256,
+      "path_queries": 7168,
+      "score_sha": "7cc1617cb4bb008de289061976bfcdaafed879e87455e84e4f21b84a61ec05d3",
+      "prefix_max": 0.0,
+      "reset_max": 4.545133590698242,
+      "feature_ms": 1020.5907530180411
+    }
+  },
+  "parity": {
+    "frames": 97306,
+    "band_values": 7784480,
+    "chunk_calls": 5789,
+    "max_abs": 0.0,
+    "state_bytes": 648,
+    "python_ms": 761.885055937455,
+    "c_ms": 189.3870310013881,
+    "scope": "Host only; actual synthetic full continuous Mel rows; excludes FFT and features; no runtime promotion."
+  },
+  "forwards": 4096,
+  "path_queries": 114688,
+  "prefix_max": 0.0,
+  "reset_max": 4.601709365844727,
+  "focused_tests": {
+    "python_cases": 5,
+    "modes": 3,
+    "c11_modes": 2
+  },
+  "decision": "REJECT_4_WEIGHTS_KEEP_REUSABLE_PCEN_STATE_CONTRACT"
+}

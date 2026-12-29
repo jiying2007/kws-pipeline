@@ -1710,6 +1710,15 @@
         1256
       ],
       "prefix_sha256": "59d76d538ace4b5dbe499c3d0cc922c75446059b60ceff1580935a507edfb1e2"
+    },
+    {
+      "source_commit": "8f8f6a0cca197b328c20d110488d4b2805dd8298",
+      "record_count": 863,
+      "version_span": [
+        8,
+        1257
+      ],
+      "prefix_sha256": "471ffe1a002a4b6005de584640e15cfee36316b1b078e5a6ac161b4f5fcfb7a7"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1257
+    1258
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15299,6 +15299,20 @@
         "两批各192个12秒普通既有合成PCM流，独立种子和各分区首/尾16意图片段，6条件；384流4608秒，3臂共691200实际能量块处理，无模型前向。第一批短预热修复16/16完整启动覆盖但谱形逐块门槛完全无恢复。第二批25块谱形平均阶跃噪声提议32→16且强制切割32→0，嵌入语音端点2→9/16但完整覆盖仍0，持续语音0→12/16端点仍完整0。首批谱形波动导致0次重置；第二批成功重置仅部分缓解，不晋升。公开聚合 SHA 145d8b799b01aa5f8971fd2bb8b99fe51c7544e1c86ac2de4f37095bf4c986fb。"
       ],
       "next_step": "能量门控不能作为产品唯一分段模块；保留缺陷测试和部分候选，优先语音专用VAD/噪声鲁棒声学表示的实际匹配端点比较，避免把噪声提议视为KWS误触或把已暴露合成材料视作新盲测。"
+    },
+    {
+      "id": "V1258",
+      "versions": [
+        1258
+      ],
+      "title": "连续状态PCEN与Log-Mel匹配端点等预算训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "复用固定main PCEN-lite递推并适配真实English Mel几何，非将原32维模型当成英文证明；共同precompression能量、同一完整物理frame grid。736 TRAIN普通PCM各quiet/noise并含1秒历史，原logmel回放最大误差0，PCEN连续prefix重读max0、端点重置max差4.6017。实际97306 rows/7784480 band values/5789 C11 chunk calls max0，状态648B，host变换189.4ms vs Python761.9ms，不含FFT。15 Python与2种C11编译模式测试。",
+        "四权重基于各自V1244 C96初始、等256步×24，1024更新24576呈现，旧logMel初始化对logmel有利，不是PCEN机制普遍否定；训练仅既有TRAIN且PCEN归一化只train。带噪名义正确端点CHECK保守旧baseline A0/B1命中误触0/6，新logMel A4/B1误触28/2，PCEN A1/B0误触1/3，端点reset A1/B0误触4/0。静音旧 A13/B13误触5/3，logMel A8/B10误触2/1，PCEN A3/B0误触2/0，reset A4/B0误触6/0。全部16意图/路。无跨板实际改善，四权重全部否决，不启动自动端点测试。4096实际前向/114688精确路径。聚合 SHA 016f0a5fc7f6574c335ecd70c5de240823857716390606598e9d78c4f64d5bb4。"
+      ],
+      "next_step": "保留PCEN连续状态及C11数值合同，不继续在旧logMel权重上盲目替换输入或迭代阈值。下一步优先强预训练语音表示的噪声鲁棒独立对照或原声学观测器特征蒸馏；如重试PCEN，应匹配随机初始化/足够预训练预算，或身份保留的零初始化特征融合，并先通过独立匹配端点和干净保留门槛。"
     }
   ]
 }
