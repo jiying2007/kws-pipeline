@@ -1357,3 +1357,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1232：验收 V3 后历史路线复审
 
 [全面复审](HISTORICAL_ACCEPTANCE_REVIEW_V3.zh-CN.md)；[历代索引标记和剪辑门敏感性](historical_acceptance_review.py)。837条历史扫描、实际后验原门回算及 DEV-only counterfactual，保留所有旧结论，无新训练/晋升。
+
+### V1233：W11真实恢复与新固定事件工作点
+
+[对照实验](ACCEPTANCE_REPLAY.zh-CN.md)、[通用分组校准和事件回放](event_calibration.py)：原W11真复验与400条全新合成音频，预训练Stage2高意图召回但近音删音及资源限制未通过。

@@ -766,3 +766,5 @@ from test_free_label_slots import FreeLabelSlotTests
 from test_representation_contract import RepresentationContractTests
 
 from test_historical_acceptance_review import HistoricalAcceptanceReviewTests
+
+from test_event_calibration import EventCalibrationTests
