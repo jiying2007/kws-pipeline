@@ -8,7 +8,8 @@ bytes". This tool enriches such a manifest in place of origin so the isolation
 gate performs a real byte-level check.
 
 Input rows: {"id", "speaker_id", "path", "expected", ...}
-Output rows: same + {"pcm_sha256": <sha256 of WAV file bytes>, ...}
+Output rows: same + {"pcm_sha256": <sha256 of PCM payload>,
+                     "wav_sha256": <sha256 of WAV file bytes>, ...}
 
 Usage:
     python3 plan/enrich_manifest_hashes.py \
@@ -19,17 +20,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import pathlib
+import sys
 
-
-def sha256_file(path: pathlib.Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from tools.corpus_identity import inspect_pcm16_wav
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -49,8 +45,10 @@ def main(argv: list[str] | None = None) -> int:
         wav = args.wav_dir / row["path"]
         if not wav.is_file():
             raise ValueError(f"missing wav: {wav}")
+        identity = inspect_pcm16_wav(wav)
         enriched = dict(row)
-        enriched["pcm_sha256"] = sha256_file(wav)
+        enriched["pcm_sha256"] = identity["pcm_sha256"]
+        enriched["wav_sha256"] = identity["file_sha256"]
         if args.source_id is not None:
             enriched["source_id"] = args.source_id
         if args.room_id is not None:

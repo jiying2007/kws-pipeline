@@ -9,6 +9,11 @@
 - F20 同 PCM 零间隔回放中，V477 双路确认的正确单次召回为「你好小窝」6/9、「小窝小窝」11/16，QIVW 1600 为 5/9、7/16。300 ms 组 V477 为 9/9、14/16，QIVW 为 9/9、16/16。V479 的真人业务链路与独立自然 FAR 仍待验证。
 - V480 局部末音加强在开发迁移组损失 2 条「你好小窝」，淘汰该规则。V481 整词对齐仍待验证。其他反例、数据限制和阶段决定见 [交付说明](../research/f20-stage-v479/README.md)。
 - 算法和自动测试见 [F20 集成](../integration/amlogic/)及 [V479 门禁测试](../integration/amlogic/stage_r1/v479/gate-contract.c)。在仓库根目录运行 `python3 -B -m tools.codex_assets.f20_stage_delivery --verify` 校验留存内容。隔离运行包校验、SDK 构建和目标架构测试步骤见 [交付说明](../research/f20-stage-v479/README.md)。
+- [V474–V476 前序诊断](../research/f20-r1-development-history/f20-causal-ablation.md)补齐截尾、编码器时钟和短帧 CTC 的实测结果、淘汰原因和复跑条件。
+
+## 中文 R1 V218–V220 历史开发诊断
+
+[历史诊断索引](../research/f20-r1-development-history/README.md)保留混音下的漏检反例、复核和重置归因、V220 四种工作点的回放结果，以及已核到的对照和执行程序指纹。历史候选源码快照和目标分母仍有缺口。开发诊断用于后续复测选题。
 
 ## 冻结模型夜间硬负例回归
 

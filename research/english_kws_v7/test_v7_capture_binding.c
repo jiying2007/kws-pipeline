@@ -110,7 +110,45 @@ static int run(unsigned id)
         REQUIRE(model.magic == 0u && r.count == 1u && r.wrong == 0u);
         if (i == 4u) pack[sizeof(pack) - 1u] ^= 1u;
     }
-    printf("ID %u: frozen parameters + PCM gap/reopen verified; 6/6 binding negatives fail closed\n", id);
+    /* Reusing model storage is supported, but the old capture must not
+     * consume replacement PCM or callbacks under its original binding. */
+    for (unsigned replacement = 0u; replacement < 4u; ++replacement) {
+        const uint64_t epoch = 30u + 3u * replacement;
+        REQUIRE(en_v7_scored_capture_device_start(&capture, &model, pack, sizeof(pack), record,
+                                                   sizeof(record), &good, epoch) == EN_V7_KWS_OK);
+        r = (receipt){0u, 0u, epoch, 512u};
+        REQUIRE(en_v7_capture_epoch_feed(&capture, epoch, pcm, 512u, 0u,
+                                         on_frame, &r) == EN_V7_KWS_OK);
+        REQUIRE(r.count == 1u && r.wrong == 0u);
+        if (replacement == 1u) little(pack + 16u, UINT32_C(0x3f800000), 4u);
+        REQUIRE(en_v7_kws_model_load(&model, pack, sizeof(pack), replacement == 0u ? 3u - id :
+                                     replacement == 3u ? 0u : id) ==
+                (replacement == 3u ? EN_V7_KWS_BAD_MODEL : EN_V7_KWS_OK));
+        if (replacement == 1u) little(pack + 16u, 0u, 4u);
+        switch (replacement) {
+            case 1:
+                REQUIRE(en_v7_capture_epoch_gap(&capture, epoch, 1024u) == EN_V7_KWS_BAD_STATE);
+                break;
+            case 2:
+                REQUIRE(en_v7_capture_epoch_restart(&capture, epoch + 1u) == EN_V7_KWS_BAD_STATE);
+                break;
+            default:
+                REQUIRE(en_v7_capture_epoch_feed(&capture, epoch, pcm, 160u, 512u,
+                                                 on_frame, &r) == EN_V7_KWS_BAD_STATE);
+                break;
+        }
+        REQUIRE(capture.stream.acoustic.next_sample == 512u && r.count == 1u && r.wrong == 0u);
+        REQUIRE(en_v7_capture_epoch_feed(&capture, epoch, pcm, 160u, 512u, on_frame,
+                                         &r) == EN_V7_KWS_BAD_STATE);
+        REQUIRE(en_v7_scored_capture_device_start(&capture, &model, pack, sizeof(pack), record,
+                                                   sizeof(record), &good, epoch + 2u) == EN_V7_KWS_OK);
+        r = (receipt){0u, 0u, epoch + 2u, 512u};
+        REQUIRE(en_v7_capture_epoch_feed(&capture, r.epoch, pcm, 512u, 0u,
+                                         on_frame, &r) == EN_V7_KWS_OK);
+        REQUIRE(r.count == 1u && r.wrong == 0u);
+    }
+
+    printf("ID %u: frozen parameters + PCM gap/reopen verified; 6/6 binding negatives and 4/4 model reload paths fail closed\n", id);
     return 0;
 }
 

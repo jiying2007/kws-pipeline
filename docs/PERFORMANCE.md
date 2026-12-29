@@ -19,6 +19,8 @@ Optimize only after freezing the exact code SHA, model/keyword pack, frontend/AF
 
 ## Acoustic evaluation and honest uncertainty
 
+For new English dual-keyword evaluations, use [prospective acoustic/operational acceptance V3](KWS_ACOUSTIC_ACCEPTANCE_V3.zh-CN.md): acoustic-equivalent pronunciations are not strict negatives; all actual unintended continuous callbacks remain operational false accepts. Preserve prior result versions.
+
 ```text
 source-verified WAV + references.jsonl
   -> eval/run_corpus.py + exact kws_wav

@@ -103,6 +103,48 @@ def validate_index(obj: dict) -> dict:
             "scope": "aggregate index structure only; no admission or qualification"}
 
 
+def prefix_digest(records):
+    payload=json.dumps(records,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def validate_history(index, pins):
+    """Bind the append-only public record prefix to explicit Git milestones."""
+    validate_index(index)
+    fail_if(type(pins) is not dict or set(pins)!={"schema","milestones"} or
+            pins["schema"]!="kws-public-research-history-v1", "invalid history pin format")
+    ms=pins["milestones"]
+    fail_if(type(ms) is not list or not ms, "missing history prefix pins")
+    last=0
+    for m in ms:
+        fail_if(type(m) is not dict or set(m)!={"source_commit","record_count","version_span","prefix_sha256"},
+                "invalid milestone fields")
+        n=m["record_count"];span=m["version_span"];commit=m["source_commit"];sha=m["prefix_sha256"]
+        fail_if(type(n) is not int or not last<n<=len(index["records"]), "history record count changed")
+        fail_if(type(span) is not list or len(span)!=2 or
+                span[0]!=index["version_span"][0] or span[1]!=index["records"][n-1]["versions"][-1],
+                "historical span changed")
+        fail_if(not isinstance(commit,str) or re.fullmatch(r"[0-9a-f]{40}",commit) is None or
+                not isinstance(sha,str) or re.fullmatch(r"[0-9a-f]{64}",sha) is None,
+                "invalid history identity")
+        fail_if(prefix_digest(index["records"][:n])!=sha, "historical record bytes/meaning changed")
+        last=n
+    return {"milestones":len(ms),"pinned_records":last}
+
+
+def verify_append(previous, current):
+    """Historical corrections require a new sourced record, never an in-place rewrite."""
+    validate_index(previous);validate_index(current)
+    old=previous["records"];new=current["records"]
+    fail_if(current["version_span"][0]!=previous["version_span"][0] or
+            current["version_span"][1]<previous["version_span"][1] or len(new)<len(old),
+            "historical coverage reduced")
+    fail_if(new[:len(old)]!=old, "historical record changed; append a sourced superseding result")
+    fail_if(current["historical_links"][:len(previous["historical_links"])]!=previous["historical_links"],
+            "historical public source links changed")
+    return {"previous_records":len(old),"new_records":len(new),"appended_records":len(new)-len(old)}
+
+
 def verify_archive(manifest: dict, key: str, path: Path, *, crc: bool = False) -> dict:
     """Verify a selected explicit private file. Never downloads or extracts members."""
     fail_if(type(manifest) is not dict or manifest.get("schema") != PRIVATE_SCHEMA,
@@ -148,6 +190,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("index")
     check.add_argument("--index", type=Path, default=Path(__file__).with_name("index.json"))
+    check.add_argument("--history", type=Path, default=Path(__file__).with_name("history-pins.json"))
+    check = sub.add_parser("append")
+    check.add_argument("--previous", type=Path, required=True)
+    check.add_argument("--index", type=Path, default=Path(__file__).with_name("index.json"))
     check = sub.add_parser("archive")
     check.add_argument("--manifest", type=Path, required=True)
     check.add_argument("--key", required=True)
@@ -156,7 +202,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "index":
-            result = validate_index(read_json(args.index))
+            index=read_json(args.index)
+            result = validate_index(index)
+            result.update(validate_history(index,read_json(args.history)))
+        elif args.command == "append":
+            result=verify_append(read_json(args.previous),read_json(args.index))
         else:
             result = verify_archive(read_json(args.manifest), args.key, args.file, crc=args.crc)
     except (ValueError, OSError, zipfile.BadZipFile) as exc:

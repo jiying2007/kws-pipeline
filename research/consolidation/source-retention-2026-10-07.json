@@ -15260,9 +15260,9 @@
     {
       "path": ".github/workflows/ci.yml",
       "mode": "100644",
-      "bytes": 94296,
-      "sha256": "3929be510c0c506265c9f933ce1ac0c24a34b8adf35ba3dd2371447a129fae22",
-      "git_blob_sha1": "f3bb004cceeb2e95ce2ec69cbcf1ce7ea9d2ea38"
+      "bytes": 94696,
+      "sha256": "66fe8107dd94fe854250491ac607146f7b4c05f896b2150ae610c450f26e3a24",
+      "git_blob_sha1": "fdf06fdbbbc02f395a9182d8fbb3d8b416c63fc9"
     },
     {
       "path": ".github/workflows/dataset-driven-iteration.yml",
@@ -15393,9 +15393,9 @@
     {
       "path": ".github/workflows/repository-cleanup.yml",
       "mode": "100644",
-      "bytes": 18351,
-      "sha256": "f076967b173bde1af114d38bb37fed4c998d92f2240150fb4633838ff384ace5",
-      "git_blob_sha1": "3223397bc7db40e8f8c530283d74daeb7ac97584"
+      "bytes": 18633,
+      "sha256": "563f5c91385ff26f2da75df7e891d25c2795fe164f42b1a527f0441fa7262505",
+      "git_blob_sha1": "f1ebcc4cbefa9ed91edc18a650428c0e9a891506"
     },
     {
       "path": ".github/workflows/research-arm-runtime.yml",
@@ -55749,6 +55749,36 @@
       "execution_authority": "Existing host test environment only. No device, training or product approval."
     },
     {
+      "id": "english-kws-numpy-student-ci-retention-20261225",
+      "date": "2026-12-25",
+      "base_commit": "071c69e928e957d21beea50873b1d3c489614e5c",
+      "source_commit": "4fc45870b147fac8a2867c505a7757739be1d565",
+      "previous_manifest_sha256": "86ee62099cd4514602cc9327c86839efcc54dc3a23d072045e5d24748bdcafd2",
+      "workflow_source_changed": true,
+      "scope": "Register exactly the three added NumPy student numerical contract test invocations in the existing acoustic environment.",
+      "rationale": "Repair current active workflow byte pin after the V342–V346 test integration. Preserve original retained workflow, historical maintenance entries, all required checks and qualification gates.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94129,
+            "sha256": "e89a52b8875746103eec83a6cdaf48f5cccdc97e5d8278fa538cbe34591d4e9d",
+            "git_blob_sha1": "1ed05bad978a7bd3b633ebd9f7ec32867a6e4653"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94529,
+            "sha256": "e70c3846390bbb0e0b4ff0fd3e490a8ef393504fa13de00a00ef28f6f9764c95",
+            "git_blob_sha1": "27e39e022ee58b6f86b735a399bf6b79eea79bde"
+          }
+        }
+      ],
+      "execution_authority": "Constructed mathematical fixtures only; no audio generation, private data, fit or device qualification."
+    },
+    {
       "id": "english-kws-unified-evidence-index-integration-20261228",
       "date": "2026-12-28",
       "base_commit": "6b4759d25822af7cd09224b3e86c465b71a3a178",
@@ -55776,6 +55806,124 @@
         }
       ],
       "execution_authority": "Existing host test environment only."
+    },
+    {
+      "id": "english-kws-evidence-stack-integration-20261228",
+      "date": "2026-12-28",
+      "base_commit": "8e8d4c9e5a5628eb2f189b2afd9e31d06065044a",
+      "source_commit": "674728406c2b5853477c08e133fb4efec4108bcd",
+      "previous_manifest_sha256": "2d545cb0c79a609f8704adccd94e645618aa28861911c366fc08810af9680ca5",
+      "workflow_source_changed": true,
+      "scope": "Retain the offline NumPy student tests together with the current main and English evidence-index checks.",
+      "rationale": "Bind the merged active workflow bytes while keeping the original branch receipts readable.",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "before": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94296,
+            "sha256": "3929be510c0c506265c9f933ce1ac0c24a34b8adf35ba3dd2371447a129fae22",
+            "git_blob_sha1": "f3bb004cceeb2e95ce2ec69cbcf1ce7ea9d2ea38"
+          },
+          "after": {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "bytes": 94696,
+            "sha256": "66fe8107dd94fe854250491ac607146f7b4c05f896b2150ae610c450f26e3a24",
+            "git_blob_sha1": "fdf06fdbbbc02f395a9182d8fbb3d8b416c63fc9"
+          }
+        }
+      ],
+      "execution_authority": "Constructed mathematical fixtures and existing offline host tests."
+    },
+    {
+      "id": "english-v7-common-word-evidence-readback-20261218",
+      "date": "2026-12-18",
+      "base_commit": "244b41d9f4ff971d34217c76fa1f55089513e698",
+      "workflow_source_commit": "1e9dbc2ccdd9d8c3c9daaeb901a81c332bc952c2",
+      "previous_manifest_sha256": "6578f80d7bf47c83cef81b6306260bcdfce29aaf17ab326bc302d54525a6bd71",
+      "workflow_source_changed": true,
+      "registration_changes_workflow_source": false,
+      "scope": "Register the active English KWS V7 admission workflow after adding normal and stripped/optimized offline evidence-readback tests.",
+      "rationale": "PR 942 CI run 50246273987 rejected the stale active workflow byte pin. Preserve the historical sources and all existing checks; register only the exact active workflow bytes already exercised by the candidate admission run.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 14854,
+            "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
+            "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15020,
+            "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
+            "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
+          }
+        }
+      ],
+      "execution_authority": "Offline replay tests use constructed fixtures. This receipt does not authorize inference, training, promotion or device qualification."
+    },
+    {
+      "id": "repository-cleanup-empty-run-response-20261229",
+      "date": "2026-12-29",
+      "base_commit": "4957ae4c98fc5d4edf58ab6df24513fae3e76a93",
+      "previous_manifest_sha256": "4b3285e9a3cd5a021b5f718a73739985c4b268ce9366bf4189cd8ae0db6e3fd5",
+      "workflow_source_changed": true,
+      "scope": "Fail closed when the workflow-run query does not produce exactly one complete JSON response.",
+      "files": [
+        {
+          "path": ".github/workflows/repository-cleanup.yml",
+          "before": {
+            "path": ".github/workflows/repository-cleanup.yml",
+            "mode": "100644",
+            "bytes": 18351,
+            "sha256": "f076967b173bde1af114d38bb37fed4c998d92f2240150fb4633838ff384ace5",
+            "git_blob_sha1": "3223397bc7db40e8f8c530283d74daeb7ac97584"
+          },
+          "after": {
+            "path": ".github/workflows/repository-cleanup.yml",
+            "mode": "100644",
+            "bytes": 18633,
+            "sha256": "563f5c91385ff26f2da75df7e891d25c2795fe164f42b1a527f0441fa7262505",
+            "git_blob_sha1": "f1ebcc4cbefa9ed91edc18a650428c0e9a891506"
+          }
+        }
+      ]
+    },
+    {
+      "id": "english-v7-industry-metrics-ci-retention-20261229",
+      "date": "2026-12-29",
+      "base_commit": "4c8f3127b7218af4fe8e60d6671acaf81fad9071",
+      "workflow_source_commit": "d0625cc9dc36b90454a52c30a0a73a1bddaeb63a",
+      "previous_manifest_sha256": "0bccbacff40e1c76d90919851be46453287a04c515c969f9489c14c080ce11d3",
+      "workflow_source_changed": true,
+      "registration_changes_workflow_source": false,
+      "scope": "Record the combined active workflow after adding prospective acoustic-acceptance metric tests.",
+      "rationale": "The original metrics workflow proposal d89f64c3f9c9cde1832dcadefe1085506c6252e6 was updated on PR 942. The combined workflow retains both the common-word evidence readback and the acoustic-acceptance metric tests.",
+      "files": [
+        {
+          "path": ".github/workflows/english-kws-v7-admission.yml",
+          "before": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15020,
+            "sha256": "cfeb9338d45a2a5a73f780eee8df8d31ae1dbc9e91b9354e481efc52cc20eace",
+            "git_blob_sha1": "7594990f36860facf103a4a68ed18af0024a479a"
+          },
+          "after": {
+            "path": ".github/workflows/english-kws-v7-admission.yml",
+            "mode": "100644",
+            "bytes": 15309,
+            "sha256": "bd1a2849bfc5ad01f941e704f532f0d1889f6131c32d78ffcdf9a771e764aaf9",
+            "git_blob_sha1": "96c50db97f2aa1b1ff03974448286a7ac4ff671d"
+          }
+        }
+      ]
     }
   ],
   "current_added_active_workflows": [
@@ -55950,9 +56098,9 @@
     {
       "path": ".github/workflows/english-kws-v7-admission.yml",
       "mode": "100644",
-      "bytes": 14854,
-      "sha256": "647e5cee3aec8ca0eeb0dda63f67b94d4c4a2bb0b52393f4667130735103fa9b",
-      "git_blob_sha1": "c8166fe1ca11c5db45de9ac3c9ad78a4a414bdbf"
+      "bytes": 15309,
+      "sha256": "bd1a2849bfc5ad01f941e704f532f0d1889f6131c32d78ffcdf9a771e764aaf9",
+      "git_blob_sha1": "96c50db97f2aa1b1ff03974448286a7ac4ff671d"
     },
     {
       "path": ".github/workflows/powsm-controls-preparation.yml",
