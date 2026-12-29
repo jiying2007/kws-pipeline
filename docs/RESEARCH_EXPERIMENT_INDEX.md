@@ -19,3 +19,7 @@
 
 - [归因报告](../plan/nightly-far-regression-20261226.md)记录 2 次误唤醒、8 小时暴露、FAR 0.25/h 和 95% 上界 0.786974/h。两个反例对应种子 1103、3301。按 [.github 工作流](../.github/workflows/far-nightly.yml)中的冻结模型校验和聚合步骤复现。
 - [#429](https://github.com/jiying2007/kws-pipeline/issues/429)跟踪修复。现有归因保留了可复用反例和门禁数据。重训候选入选后，在后续记录绑定其源码和模型 SHA。
+
+## Qwen 预设语音与原生观察器历史实验
+
+[离线留存](../research/qwen_nonclone_history/README.md)记录四条语音的三路观察、64 条预设语音生成、输出扫描失败和后续三模型零前向准备。条目保留原始提交、运行号、制品校验值和试验分母，并提供固定抽样顺序、输出扫描代码及本地复测命令。
