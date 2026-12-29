@@ -1509,3 +1509,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1270：官方 ZIPA 可微教师准入
 
 [原生 PTH/FP32 ONNX 与真实梯度验证](NATIVE_TEACHER_GRADIENT.zh-CN.md)：工程路径通过，Small 声学上界不足。
+
+### V1271：真实 Large 完整词梯度训练
+
+[真实梯度与候选双精度对照](LARGE_DIRECT_GRADIENT.zh-CN.md)：原生梯度准入通过，真实完整词直接训练与匹配重构。

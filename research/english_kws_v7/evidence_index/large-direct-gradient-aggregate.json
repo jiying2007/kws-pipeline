@@ -1,0 +1,1742 @@
+{
+  "scope": "Pure synthetic research; real frozen official Large PTH direct task gradient and matched reconstruction control, no target audio/selection, independent real dual observers on new ordinary families not product truth. Real Large FP32 native and pinned INT8 separate evaluations; no product promotion.",
+  "base_public": "7d35e3f1ee22c0362e043c436dbb8002ef43f13b",
+  "base_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "release": "anyspeech/zipa-large-crctc-500k@62c7a6e31f5035045de2538448a46b037948a206",
+  "PTH_sha": "13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5",
+  "FP32_ONNX_sha": "1ea7ea3d0fd85863f5121cd1b729fbb4c41cb804431e780776c48caba3fecdd3",
+  "reference_receipt_sha": "a2c9106342440ed6b25aeec36a89d576a706555b42f28d9379d984b2f37064fd",
+  "parity": {
+    "params": 299970501,
+    "pairs": 24,
+    "native_forward": 24,
+    "onnx_forward": 24,
+    "max_abs": 0.00012969970703125,
+    "mean_abs": 3.7150275507732053e-06,
+    "argmax_disagreement": 0,
+    "all_rows": 1934,
+    "path_max_abs": 9.5367431640625e-06,
+    "path_winner_disagreement": 0,
+    "scope": "Same Large checkpoint PTH and FP32 ONNX from pinned release, sequential public asset admission; exact input fbank and fixed reference posteriors; no INT8 float parity claim."
+  },
+  "gradient": {
+    "forwards": 104,
+    "paths": 416,
+    "C_exact_max_delta": 2.475583299244022e-06,
+    "summary": {
+      "actual_path": {
+        "n": 24,
+        "max_abs": 0.002209901809692383,
+        "median_abs": 6.647966802120209e-05,
+        "pearson": 0.9999998901287369,
+        "above_noise": 18,
+        "sign_agree_above_noise": 18,
+        "finite_difference_stability_median": 0.00011995434761047363
+      },
+      "actual_vs_fixed_alternative": {
+        "n": 24,
+        "max_abs": 0.003784477710723877,
+        "median_abs": 5.7153403759002686e-05,
+        "pearson": 0.9999927214727155,
+        "above_noise": 15,
+        "sign_agree_above_noise": 15,
+        "finite_difference_stability_median": 0.00016689300537109375
+      }
+    }
+  },
+  "training": {
+    "reconstruction": {
+      "sha": "c0197724ece02ee213b1f80537cccdd8fb1165dacd86629c1c32864accc33e1a",
+      "params": 126512,
+      "updates": 192,
+      "presentations": 384,
+      "teacher_forward": 0,
+      "exact_paths": 0,
+      "first": [
+        0.5030846366062178,
+        2.508984923362732,
+        0.0,
+        0.0
+      ],
+      "last": [
+        0.13933693758008303,
+        4.047261792235076,
+        0.0,
+        0.0
+      ],
+      "seconds": 3.571973017009441,
+      "peak_rss_kib": 370260
+    },
+    "direct": {
+      "sha": "2d0e4664b922e9add16446676f0b9a9b101b4375f6034aa73bef9d88138f169e",
+      "params": 126512,
+      "updates": 192,
+      "presentations": 384,
+      "teacher_forward": 384,
+      "exact_paths": 1920,
+      "first": [
+        0.6253610311323428,
+        0.43855292501393706,
+        1.0447016887483187,
+        0.002638055622810498
+      ],
+      "last": [
+        0.21913735195994377,
+        4.298861611634493,
+        0.8254238050431013,
+        0.0021280068904161453
+      ],
+      "seconds": 366.4064783509966,
+      "peak_rss_kib": 2710236
+    }
+  },
+  "resource_measure": {
+    "reconstruction": {
+      "actual_calls": 122,
+      "prefix_max_abs": 3.814697265625e-06,
+      "host_ms_per_audio_sec": 1.9115418877634525,
+      "parameter_bytes": 506048,
+      "buffer_bytes": 640,
+      "scope": "CPU host correction only; fbank reflection-sensitive last 2 rows excluded, no ARM or C streaming runtime"
+    },
+    "direct": {
+      "actual_calls": 122,
+      "prefix_max_abs": 3.814697265625e-06,
+      "host_ms_per_audio_sec": 1.480608075953193,
+      "parameter_bytes": 506048,
+      "buffer_bytes": 640,
+      "scope": "CPU host correction only; fbank reflection-sensitive last 2 rows excluded, no ARM or C streaming runtime"
+    }
+  },
+  "crop_diagnostic": {
+    "forwards": 288,
+    "paths": 2304,
+    "summary": {
+      "A|clean|padded|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|padded|direct": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|padded|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|render|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|render|direct": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|render|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|render+160|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|render+160|direct": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|clean|render+160|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|noise|padded|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|noise|padded|direct": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|noise|padded|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|noise|render|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|noise|render|direct": {
+        "n": 8,
+        "correct": 7
+      },
+      "A|noise|render|reconstruction": {
+        "n": 8,
+        "correct": 7
+      },
+      "A|noise|render+160|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "A|noise|render+160|direct": {
+        "n": 8,
+        "correct": 6
+      },
+      "A|noise|render+160|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|clean|padded|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|clean|padded|direct": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|clean|padded|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|clean|render|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|clean|render|direct": {
+        "n": 8,
+        "correct": 7
+      },
+      "B|clean|render|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|clean|render+160|base": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|clean|render+160|direct": {
+        "n": 8,
+        "correct": 6
+      },
+      "B|clean|render+160|reconstruction": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|noise|padded|base": {
+        "n": 8,
+        "correct": 7
+      },
+      "B|noise|padded|direct": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|noise|padded|reconstruction": {
+        "n": 8,
+        "correct": 6
+      },
+      "B|noise|render|base": {
+        "n": 8,
+        "correct": 7
+      },
+      "B|noise|render|direct": {
+        "n": 8,
+        "correct": 8
+      },
+      "B|noise|render|reconstruction": {
+        "n": 8,
+        "correct": 4
+      },
+      "B|noise|render+160|base": {
+        "n": 8,
+        "correct": 7
+      },
+      "B|noise|render+160|direct": {
+        "n": 8,
+        "correct": 7
+      },
+      "B|noise|render+160|reconstruction": {
+        "n": 8,
+        "correct": 4
+      }
+    }
+  },
+  "train_freeze_sha": "287e9f1d50194b8664c7e4eef5915184361448616d791598aa60c5261d61508e",
+  "qualification": {
+    "A": {
+      "intent": 12,
+      "qualified": 8
+    },
+    "B": {
+      "intent": 24,
+      "qualified": 20
+    }
+  },
+  "fresh": {
+    "clips": 144,
+    "streams": 36,
+    "seconds": 231.96,
+    "design_sha": "28376a53b050ab973a8f1473735c4310f4732b17bd327de6490093edb6d8d7a0",
+    "qualification_sha": "817d305d0711af569c7a102f37622dc78c0cbf1966af81eadaef142b6b4d8e25",
+    "streams_sha": "b298f10a236b41b0b1e4a6384e49f7c6fadd33a11ecd8666f790102bfcf2c626"
+  },
+  "prior_parity": {
+    "exposed_pcm": 192,
+    "prior_scores": 2304,
+    "max_abs": 0,
+    "cal_same_pcm": 128,
+    "fresh10_same_pcm": 288
+  },
+  "native": {
+    "results": {
+      "cal": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 1
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "direct|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 2
+          }
+        },
+        "direct|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 3,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "directmix|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 6,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "directmix|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 6,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        }
+      },
+      "fresh10": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 9,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 9,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 10,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 5,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 10,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 5,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "direct|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "direct|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "directmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 3,
+            "false": 0
+          }
+        },
+        "directmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 3,
+            "false": 0
+          }
+        }
+      }
+    },
+    "forwards": {
+      "adapter": 832,
+      "graph": 1664
+    },
+    "paths": 202496
+  },
+  "int8": {
+    "results": {
+      "cal": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "direct|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 2
+          }
+        },
+        "direct|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 4,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 0
+          }
+        },
+        "directmix|oldfloor": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 6,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "directmix|conservative": {
+          "A|0": {
+            "intent": 16,
+            "qual": 10,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 16,
+            "qual": 6,
+            "hit": 6,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        }
+      },
+      "exposed10": {
+        "base|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "base|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 3,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 1
+          }
+        },
+        "reconstruction|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 6,
+            "false": 1
+          }
+        },
+        "reconstruction|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 1
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 6,
+            "false": 1
+          }
+        },
+        "direct|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "direct|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 5,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "directmix|oldfloor": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 6,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 6,
+            "false": 1
+          }
+        },
+        "directmix|conservative": {
+          "B|0": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 6,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 14,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 6,
+            "false": 1
+          }
+        }
+      },
+      "fresh10": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 9,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 1
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 9,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 10,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 5,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 10,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 5,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 0,
+            "finite_qual": 1,
+            "false": 1
+          }
+        },
+        "direct|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 3,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "direct|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 7,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 0,
+            "qual_hit": 0,
+            "finite_qual": 3,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 5,
+            "qual_hit": 4,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 4,
+            "false": 0
+          }
+        },
+        "directmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 0
+          }
+        },
+        "directmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 1,
+            "qual_hit": 1,
+            "finite_qual": 2,
+            "false": 0
+          },
+          "A|160": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|160": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 2,
+            "qual_hit": 2,
+            "finite_qual": 3,
+            "false": 0
+          }
+        }
+      },
+      "fresh20": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 12,
+            "false": 0
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 12,
+            "false": 0
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 12,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 6,
+            "qual_hit": 4,
+            "finite_qual": 7,
+            "false": 1
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 12,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 6,
+            "qual_hit": 4,
+            "finite_qual": 7,
+            "false": 1
+          }
+        },
+        "direct|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 10,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "direct|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 10,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 4,
+            "qual_hit": 3,
+            "finite_qual": 5,
+            "false": 0
+          }
+        },
+        "directmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          }
+        },
+        "directmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 8,
+            "qual_hit": 6,
+            "finite_qual": 8,
+            "false": 0
+          }
+        }
+      },
+      "freshclean": {
+        "base|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 12,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 16,
+            "qual_hit": 13,
+            "finite_qual": 18,
+            "false": 1
+          }
+        },
+        "base|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 12,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 16,
+            "qual_hit": 13,
+            "finite_qual": 18,
+            "false": 1
+          }
+        },
+        "reconstruction|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 12,
+            "qual_hit": 10,
+            "finite_qual": 16,
+            "false": 2
+          }
+        },
+        "reconstruction|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 7,
+            "finite_qual": 8,
+            "false": 0
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 12,
+            "qual_hit": 10,
+            "finite_qual": 16,
+            "false": 2
+          }
+        },
+        "direct|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 8,
+            "qual_hit": 5,
+            "finite_qual": 11,
+            "false": 1
+          }
+        },
+        "direct|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 11,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 8,
+            "qual_hit": 5,
+            "finite_qual": 11,
+            "false": 1
+          }
+        },
+        "directmix|oldfloor": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 12,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 13,
+            "qual_hit": 10,
+            "finite_qual": 14,
+            "false": 0
+          }
+        },
+        "directmix|conservative": {
+          "A|0": {
+            "intent": 12,
+            "qual": 8,
+            "hit": 12,
+            "qual_hit": 8,
+            "finite_qual": 8,
+            "false": 1
+          },
+          "B|0": {
+            "intent": 24,
+            "qual": 20,
+            "hit": 13,
+            "qual_hit": 10,
+            "finite_qual": 14,
+            "false": 0
+          }
+        }
+      }
+    },
+    "forwards": {
+      "adapter": 1792,
+      "graph": 3584
+    },
+    "paths": 412160
+  },
+  "two_cut": {
+    "int8|exposed10": {
+      "base": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 2,
+          "qualified_two_open": 2
+        }
+      },
+      "reconstruction": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 1,
+          "qualified_two_open": 1
+        }
+      },
+      "direct": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 1,
+          "qualified_two_open": 1
+        }
+      },
+      "directmix": {
+        "B": {
+          "intent": 24,
+          "qualified": 14,
+          "qualified_two": 2,
+          "qualified_two_open": 2
+        }
+      }
+    },
+    "int8|fresh10": {
+      "base": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 1,
+          "qualified_two_open": 1
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 6,
+          "qualified_two_open": 6
+        }
+      },
+      "reconstruction": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 5,
+          "qualified_two_open": 5
+        }
+      },
+      "direct": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 3,
+          "qualified_two_open": 3
+        }
+      },
+      "directmix": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 1,
+          "qualified_two_open": 1
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 6,
+          "qualified_two_open": 6
+        }
+      }
+    },
+    "native|fresh10": {
+      "base": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 1,
+          "qualified_two_open": 1
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 6,
+          "qualified_two_open": 6
+        }
+      },
+      "reconstruction": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 5,
+          "qualified_two_open": 5
+        }
+      },
+      "direct": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 0,
+          "qualified_two_open": 0
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 3,
+          "qualified_two_open": 3
+        }
+      },
+      "directmix": {
+        "B": {
+          "intent": 24,
+          "qualified": 20,
+          "qualified_two": 1,
+          "qualified_two_open": 1
+        },
+        "A": {
+          "intent": 12,
+          "qualified": 8,
+          "qualified_two": 6,
+          "qualified_two_open": 6
+        }
+      }
+    }
+  },
+  "actual_updates": 384,
+  "presentations": 768,
+  "actual_teacher_forwards": 6072,
+  "actual_observer_forwards": 288,
+  "actual_exact_paths": 619296,
+  "focused_tests": 12,
+  "decision": "NO_PROMOTION: direct real input gradient is mathematically verified, but full correction degrades clean B and fresh/noisy complete path; fixed mix not robust. Small local relative B noise gain does not rescue complete open identity; do not continue generic input correction grid."
+}
