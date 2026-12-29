@@ -770,3 +770,5 @@ from test_historical_acceptance_review import HistoricalAcceptanceReviewTests
 from test_event_calibration import EventCalibrationTests
 
 from test_event_matched import T as EventMatchedCalibrationTests
+
+from test_endpoint_contract import EndpointContractTests
