@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1263
+    1264
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15388,6 +15388,21 @@
         "416实际eval物理crop两encoder，V1260 noisy CAL仅冻结阈值，192个10/20dB crop与V1262原SHA完全重合；对照clean/10/20dB。20dB保守stage1 A8/B8误触0/1，RD raw2 A0/B2误触0/0，teacher12 A1/B3误触0/0，B条件9的有限contrast stage7、RD各4；10dB stage A6/B4误触0/2，raw2 A0/B1，teacher12 A1/B2且零误触但低召回。clean stage8/9、raw2 0/2、teacher12 1/3。原投影teacher12 10dB B cosine .790 vs stage .628但有限身份仍差，不能拿cosine当KWS。总3909真实前向、115584精确路径，聚合SHA 821f0e1537d706be14c126a5b9f400ae8a6db48da7b71683686241ae46e6e5ec。不晋升，暂缓更大Base+下载，保留原资产和确切前缀数据。"
       ],
       "next_step": "同容量PCA读出RD明显较弱，不能结论性否定未压缩RD或WavLM；若继续，应测试全维低秩可学习投影/对齐监督的真正中间表征，先在独立素材上证明B有限正确vs foil和绝对门槛同时改善，不使用不稳定跨prefix缓存，不能仅以teacher12 cosine晋升。"
+    },
+    {
+      "id": "V1264",
+      "versions": [
+        1264
+      ],
+      "title": "RD WavLM 原生全维低秩残差与等预算固定投影对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "实际576次RD单例重新提取原始全维tap，逐原始hash和全部训练投影与V1263完全一致（max0）；128 CAL crop PCM hash一致。原V1263 512步权重冻结起点，分A/B，三编码tap各固定投影继续训练与原生低秩32残差（零初始，上游未变），共12头2304更新55296呈现；新增32768参数，stage256重复扩展匹配参数数目，不等同输入秩。RD raw2 B末CTC fixed .587/native .543，teacher12 B .573/.570，stage .192/.181。初次变量名冲突仅完成一个固定头后退出，按已验证SHA跳过恢复。9 focused测试。",
+        "96新普通合成音频两声源186.27秒、零clip、192观察器前向；A12/12及B8/12双观察器跨root条件支持，新词族不涉及目标且未参与训练；24 streams 171.94s。新物理crop clean/10/20dB，保守门槛仅由旧CAL/旧底线/新候选CAL确定。20dB stage原 A6/B9 误触1/2，fixed6/8误触0/0，native6/7误触0/1；RD teacher12 fixed/native A1/B2，raw2均A0/B1。10dB stage原6/5误触0/2，fixed5/5误触1/0，native4/5误触1/0；RD teacher12 fixed/native1/1，raw2均0/0。B条件8个，20dB stage7有限、teacher12 5、raw2 native3；没有可迁移全词优势。",
+        "实际9088前向（另有资源测量）和346752精确路径；源RD平均61.85ms/crop对stage 15.87ms/crop，单线程head+投影约0.8–1.14ms/crop，非SSC305。原生投影无提升，不再遍历RD rank/阈值。stage fixed降低部分误触但损失召回，未晋升。聚合SHA 2c0c07252242b5d6eecf2bdc92e8abca349c631987bbe8e23063f44eb86fe1ff。"
+      ],
+      "next_step": "停止固定RD/PCA/低秩网格；下一代聚焦强teacher phone occupancy/完整词对比的显式物理时间对齐，自监督计划应先确认B类音素存在与目标上下文充分性，独立词族冻结对照后才投入小型声学模型；保留所有失败权重和可复现输入。"
     }
   ]
 }

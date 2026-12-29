@@ -1,0 +1,1999 @@
+{
+  "scope": "Pure synthetic noncommercial ordinary words. New families disjoint from specified TRAIN inventories and V1261/V1262; historical exposure outside that scope not asserted. Physical oracle crop; clean independent observers, no target or product promotion. Native vs fixed continuation matched 192 additional steps; 3 encoder taps; stage repeat expands parameter count, not intrinsic rank.",
+  "base_public": "be4ec784366e76f7702c3707e113bab0a6a36cd9",
+  "base_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "train": {
+    "A|stage1|fixed": {
+      "base": "ddb099c88ae7a9b29565e7919be3c3d8e5611ee86ef3831e8f08c148c01dd8fd",
+      "sha": "b499a0b507b814f83abc009114bb25154eb50b7c66f851cd6fbb20f4058e82d4",
+      "params": 92863,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4320,
+      "first": [
+        0.48347402922809124,
+        0.002034755530530674
+      ],
+      "last": [
+        0.1979274246841669,
+        0.0009654774839873426
+      ],
+      "seconds": 9.34597756700532
+    },
+    "A|stage1|native": {
+      "base": "ddb099c88ae7a9b29565e7919be3c3d8e5611ee86ef3831e8f08c148c01dd8fd",
+      "sha": "83d68a384a2e52452d8c72a7633206311f5ed4242e8f6853179d5cfa040863a1",
+      "params": 125631,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4320,
+      "first": [
+        0.4834522157907486,
+        0.0020655017242461327
+      ],
+      "last": [
+        0.18813569261692464,
+        0.0009678428505139891
+      ],
+      "seconds": 9.195048719993792
+    },
+    "B|stage1|fixed": {
+      "base": "6b303b991f19a456049b54b8cb198c56ec673a93f325ed202358da7e42dd7804",
+      "sha": "01bc2f137436ebd7930e38bb83b918bfc55512882fe007c65f1738c99b938601",
+      "params": 92863,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4158,
+      "first": [
+        0.5054620029404759,
+        0.002288321144078509
+      ],
+      "last": [
+        0.19164385949261487,
+        0.0005998943258020972
+      ],
+      "seconds": 8.58908600299037
+    },
+    "B|stage1|native": {
+      "base": "6b303b991f19a456049b54b8cb198c56ec673a93f325ed202358da7e42dd7804",
+      "sha": "3832952d3562996bed3001b4abd36a1de20b60c5b2c062b8ceddb8c3573c4bea",
+      "params": 125631,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4158,
+      "first": [
+        0.5056144539266825,
+        0.002219197144768259
+      ],
+      "last": [
+        0.18106402270495892,
+        0.0005505867338797543
+      ],
+      "seconds": 10.474807547987439
+    },
+    "A|raw2|fixed": {
+      "base": "aa855d19563695fc1186ca66bc32f3755119025b9e59e5c9249ba5f10b528749",
+      "sha": "d5616c90996dfacb475cc0ff9e4b1261e98a0216382d88eb04217739a0d3880d",
+      "params": 92863,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4320,
+      "first": [
+        1.21693729236722,
+        0.004902742533658966
+      ],
+      "last": [
+        0.6167529197409749,
+        0.00301989731087815
+      ],
+      "seconds": 8.191737325003487
+    },
+    "A|raw2|native": {
+      "base": "aa855d19563695fc1186ca66bc32f3755119025b9e59e5c9249ba5f10b528749",
+      "sha": "7a4d20952acf4e0090a39e387fc64cc2bc22aa0a7c5abfb5dd3223c26b9f0ccf",
+      "params": 125631,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4320,
+      "first": [
+        1.2155151423066854,
+        0.005146128516344106
+      ],
+      "last": [
+        0.6011007446795702,
+        0.003641363149654353
+      ],
+      "seconds": 8.26118764700368
+    },
+    "B|raw2|fixed": {
+      "base": "e2bbaec3d46b04d394b567d780335dede015a80254a25927f0f5b58f7d8906bc",
+      "sha": "38cac4c5c7e900add114585178f8cdf4ba225473373f7f0a89b2b70b57c26efc",
+      "params": 92863,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4158,
+      "first": [
+        1.3115325048565865,
+        0.011151860410194558
+      ],
+      "last": [
+        0.5870303241536021,
+        0.002471590496497811
+      ],
+      "seconds": 8.755545363004785
+    },
+    "B|raw2|native": {
+      "base": "e2bbaec3d46b04d394b567d780335dede015a80254a25927f0f5b58f7d8906bc",
+      "sha": "1236aaba1173ffb65c8174279bb9dbba3455e039f36d4bcf1fe022e8b7e9c9ef",
+      "params": 125631,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4158,
+      "first": [
+        1.309383548796177,
+        0.011408739464968676
+      ],
+      "last": [
+        0.5433526886627078,
+        0.001258968007277872
+      ],
+      "seconds": 11.335075576993404
+    },
+    "A|teacher12|fixed": {
+      "base": "ccb83bf7fca204df521e7b753b7f7579966be992aec9afc8885ab93bc785e99d",
+      "sha": "b18bc3419178e062157c24535fbe0befd6a7275a7835d620eb17c3506ea92477",
+      "params": 92863,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4320,
+      "first": [
+        0.9702026825398207,
+        0.006384490403434029
+      ],
+      "last": [
+        0.5117175616323948,
+        0.0018511787875468144
+      ],
+      "seconds": 8.194697672006441
+    },
+    "A|teacher12|native": {
+      "base": "ccb83bf7fca204df521e7b753b7f7579966be992aec9afc8885ab93bc785e99d",
+      "sha": "0f84ea4d4a7dc3cad4ea0e5543d3a208cb1fa7e230e847ff8b545055f5e94f03",
+      "params": 125631,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4320,
+      "first": [
+        0.9723955690860748,
+        0.0060927476470169495
+      ],
+      "last": [
+        0.5090324664488435,
+        0.001184081188057462
+      ],
+      "seconds": 8.43447972300055
+    },
+    "B|teacher12|fixed": {
+      "base": "f16f49bb28f44a9c40c3b5f6ca3e51ec0bef4aa009dc7a842c7617b57de51897",
+      "sha": "cc69aa84b0eba62c3a1a739cd3800c3e2bfa3571c5b1b276a190a4f16d3c4be5",
+      "params": 92863,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4158,
+      "first": [
+        1.1992009319365025,
+        0.006240989974230615
+      ],
+      "last": [
+        0.573026841506362,
+        9.428965859115124e-05
+      ],
+      "seconds": 8.612899383995682
+    },
+    "B|teacher12|native": {
+      "base": "f16f49bb28f44a9c40c3b5f6ca3e51ec0bef4aa009dc7a842c7617b57de51897",
+      "sha": "c4de814cb194f6401e880ea076a04e350016bf32209aec22ce94eb0805afbf8c",
+      "params": 125631,
+      "updates": 192,
+      "presentations": 4608,
+      "margin_pairs": 4158,
+      "first": [
+        1.1987388208508492,
+        0.006667651439784095
+      ],
+      "last": [
+        0.5695275031030178,
+        9.098263763007708e-05
+      ],
+      "seconds": 8.416484642002615
+    }
+  },
+  "train_freeze_sha": "9cdb1ea5232d7fcafdf790ce4ab63d0a50b2175df6c720d8b6ff7c083a157fb1",
+  "input_parity": {
+    "train": {
+      "raw2": {
+        "cache_sha": "16c8e96e2a14e883a79a6e8cb6f6c79f62b817cd0c45603444ae96840d7f83e5",
+        "prior_cache_sha": "444e6bb350fa1f1f7b7d3fe723213f82440a903d05883a94f6133e90613a8ee8",
+        "frames": 43484,
+        "projection_max_abs": 0.0
+      },
+      "teacher12": {
+        "cache_sha": "0fa80e689cb89c16f43fef2906ac3cd5155b3460cc9eec998fe3d421a11f710b",
+        "prior_cache_sha": "032ff6502ad17327a5549dd91c4c818f39e6cdcb884c5916cd6d3f64e24d7f35",
+        "frames": 43484,
+        "projection_max_abs": 0.0
+      },
+      "stage1": {
+        "cache_sha": "e1f23dfc38dc65a6672492ed565d3e24e4378cbe488bde3fde23f49750b986b6",
+        "prior_cache_sha": "54641fa6412c00fa5dfcc35467ce97ad2f1ed5cf826a7fae3c1c67e46e14b7bf",
+        "frames": 41756,
+        "projection_max_abs": 0.0
+      }
+    },
+    "cal_pcm_identical": 128,
+    "scope": "V1263 original raw hashes verified 576 per tap during prepare, fixed projected reconstructed exact; physical CAL crops identical, fresh hold never used for training."
+  },
+  "eval_features": {
+    "conditions": {
+      "cal": {
+        "rows": 128,
+        "cache_sha": "19295eb4dad9bc95e2a1cbb5d38381bab7e950f98c783ba9afa369fc02eb095e",
+        "rows_sha": "5069f5ca6b941f5906044d31da9e4b6544d5abeb8b3ed4e260087ce27b4c7501"
+      },
+      "clean": {
+        "rows": 96,
+        "cache_sha": "8ccbd199db82379cf1a92c98e5d120fa30d05e78eb0ababd4a573b324e9cf42f",
+        "rows_sha": "d1084ba373ef8551fc9ad3040127eee8da5d2bbbd1403ef551183ea520f858ef"
+      },
+      "10": {
+        "rows": 96,
+        "cache_sha": "3c39188282b66b7897a71271bb6bdb85afb6c1ab32f752728300e353caadf5b1",
+        "rows_sha": "bd515ec15009f97d41d8791cbbb43317bed4ee155034b3db325dd0151e84e3fd"
+      },
+      "20": {
+        "rows": 96,
+        "cache_sha": "5c74fa398fa32d09a9492f5fedca030eb2f8ea72a32d7e8dae476018e216d953",
+        "rows_sha": "607bba5f5ab1118f0c55c04db745143e4ed6be97ea8df6e80d9e440e849302a0"
+      }
+    },
+    "rd_forwards": 416,
+    "stage_forwards": 416,
+    "mean_encoder_ms": {
+      "rd": 61.85252395177416,
+      "stage": 15.873542264251645
+    }
+  },
+  "qualification": {
+    "A": {
+      "intended": 12,
+      "conditional": 12,
+      "cross": 12
+    },
+    "B": {
+      "intended": 12,
+      "conditional": 8,
+      "cross": 8
+    }
+  },
+  "qualification_sha": "aa8a3710599233cada158155d02ee6ca9fc9a5858844d723f7e7eb77f2cb5153",
+  "fresh": {
+    "clips": 96,
+    "streams": 24,
+    "stream_seconds": 171.94,
+    "source_summary": [
+      {
+        "n": 48,
+        "seconds": 75.5716875,
+        "clipped": 0
+      },
+      {
+        "n": 48,
+        "seconds": 110.697,
+        "clipped": 0
+      }
+    ],
+    "design_sha": "c11ea8077d00931e4f2e078fd1e8165c440af301f82965df0f26024fd449a297",
+    "stream_sha": "25400139490143f30fb5e61b9542983e1d7d96d3d1b9644604453788157e6e16"
+  },
+  "eval": {
+    "results": {
+      "cal": {
+        "stage1|base|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 16,
+            "finite_conditional": 13,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 8,
+            "finite_conditional": 4,
+            "hit": 7,
+            "conditional_hit": 4,
+            "false": 0
+          }
+        },
+        "stage1|base|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 16,
+            "finite_conditional": 13,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 8,
+            "finite_conditional": 4,
+            "hit": 7,
+            "conditional_hit": 4,
+            "false": 0
+          }
+        },
+        "stage1|fixed|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 16,
+            "finite_conditional": 13,
+            "hit": 7,
+            "conditional_hit": 7,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 11,
+            "finite_conditional": 6,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "stage1|fixed|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 16,
+            "finite_conditional": 13,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 11,
+            "finite_conditional": 6,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "stage1|native|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 16,
+            "finite_conditional": 13,
+            "hit": 7,
+            "conditional_hit": 7,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 11,
+            "finite_conditional": 6,
+            "hit": 7,
+            "conditional_hit": 4,
+            "false": 0
+          }
+        },
+        "stage1|native|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 16,
+            "finite_conditional": 13,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 11,
+            "finite_conditional": 6,
+            "hit": 6,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "raw2|base|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 1,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|base|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 1,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|fixed|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 3,
+            "conditional_hit": 3,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 3,
+            "finite_conditional": 1,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|fixed|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 3,
+            "finite_conditional": 1,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|native|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 6,
+            "finite_conditional": 6,
+            "hit": 3,
+            "conditional_hit": 3,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 4,
+            "finite_conditional": 2,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "raw2|native|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 6,
+            "finite_conditional": 6,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 4,
+            "finite_conditional": 2,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|base|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 14,
+            "finite_conditional": 12,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 0,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|base|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 14,
+            "finite_conditional": 12,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 0,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|fixed|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 15,
+            "finite_conditional": 13,
+            "hit": 4,
+            "conditional_hit": 4,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 0,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|fixed|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 15,
+            "finite_conditional": 13,
+            "hit": 3,
+            "conditional_hit": 3,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 0,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|native|cal": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 15,
+            "finite_conditional": 13,
+            "hit": 4,
+            "conditional_hit": 4,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 0,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|native|conservative": {
+          "A": {
+            "intended": 16,
+            "conditional": 13,
+            "cross": 10,
+            "finite_positive": 15,
+            "finite_conditional": 13,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          },
+          "B": {
+            "intended": 16,
+            "conditional": 9,
+            "cross": 6,
+            "finite_positive": 0,
+            "finite_conditional": 0,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        }
+      },
+      "clean": {
+        "stage1|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 9,
+            "conditional_hit": 9,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 12,
+            "finite_conditional": 8,
+            "hit": 11,
+            "conditional_hit": 8,
+            "false": 2
+          }
+        },
+        "stage1|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 9,
+            "conditional_hit": 9,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 12,
+            "finite_conditional": 8,
+            "hit": 11,
+            "conditional_hit": 8,
+            "false": 2
+          }
+        },
+        "stage1|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 8,
+            "conditional_hit": 8,
+            "false": 2
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 12,
+            "finite_conditional": 8,
+            "hit": 10,
+            "conditional_hit": 7,
+            "false": 0
+          }
+        },
+        "stage1|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 5,
+            "conditional_hit": 5,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 12,
+            "finite_conditional": 8,
+            "hit": 10,
+            "conditional_hit": 7,
+            "false": 0
+          }
+        },
+        "stage1|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 9,
+            "conditional_hit": 9,
+            "false": 3
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 12,
+            "finite_conditional": 8,
+            "hit": 11,
+            "conditional_hit": 8,
+            "false": 3
+          }
+        },
+        "stage1|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 6,
+            "conditional_hit": 6,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 12,
+            "finite_conditional": 8,
+            "hit": 10,
+            "conditional_hit": 7,
+            "false": 2
+          }
+        },
+        "raw2|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 2
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 3,
+            "conditional_hit": 3,
+            "false": 2
+          }
+        },
+        "raw2|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 1
+          }
+        },
+        "raw2|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 8,
+            "finite_conditional": 8,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 2
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 1
+          }
+        },
+        "raw2|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 8,
+            "finite_conditional": 8,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 1
+          }
+        },
+        "raw2|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 4
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 1
+          }
+        },
+        "raw2|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 1
+          }
+        },
+        "teacher12|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 9,
+            "finite_conditional": 9,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 3
+          }
+        },
+        "teacher12|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 9,
+            "finite_conditional": 9,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "teacher12|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 4,
+            "conditional_hit": 4,
+            "false": 1
+          }
+        },
+        "teacher12|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 3,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "teacher12|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 4,
+            "conditional_hit": 4,
+            "false": 2
+          }
+        },
+        "teacher12|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          }
+        }
+      },
+      "10": {
+        "stage1|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 12,
+            "finite_conditional": 12,
+            "hit": 6,
+            "conditional_hit": 6,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 7,
+            "finite_conditional": 4,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 2
+          }
+        },
+        "stage1|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 12,
+            "finite_conditional": 12,
+            "hit": 6,
+            "conditional_hit": 6,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 7,
+            "finite_conditional": 4,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 2
+          }
+        },
+        "stage1|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 12,
+            "finite_conditional": 12,
+            "hit": 8,
+            "conditional_hit": 8,
+            "false": 1
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 7,
+            "finite_conditional": 4,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "stage1|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 12,
+            "finite_conditional": 12,
+            "hit": 5,
+            "conditional_hit": 5,
+            "false": 1
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 7,
+            "finite_conditional": 4,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "stage1|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 12,
+            "finite_conditional": 12,
+            "hit": 8,
+            "conditional_hit": 8,
+            "false": 2
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 7,
+            "finite_conditional": 4,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "stage1|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 12,
+            "finite_conditional": 12,
+            "hit": 4,
+            "conditional_hit": 4,
+            "false": 1
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 7,
+            "finite_conditional": 4,
+            "hit": 5,
+            "conditional_hit": 3,
+            "false": 0
+          }
+        },
+        "raw2|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 1
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 7,
+            "finite_conditional": 7,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 4
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 7,
+            "finite_conditional": 7,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 7,
+            "finite_conditional": 7,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 5
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 1,
+            "finite_conditional": 1,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "raw2|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 7,
+            "finite_conditional": 7,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 1,
+            "finite_conditional": 1,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 9,
+            "finite_conditional": 9,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 2
+          }
+        },
+        "teacher12|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 9,
+            "finite_conditional": 9,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          }
+        },
+        "teacher12|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 3
+          }
+        },
+        "teacher12|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "teacher12|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 3
+          }
+        },
+        "teacher12|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 2,
+            "finite_conditional": 2,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        }
+      },
+      "20": {
+        "stage1|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 6,
+            "conditional_hit": 6,
+            "false": 1
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 11,
+            "finite_conditional": 7,
+            "hit": 9,
+            "conditional_hit": 7,
+            "false": 2
+          }
+        },
+        "stage1|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 6,
+            "conditional_hit": 6,
+            "false": 1
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 11,
+            "finite_conditional": 7,
+            "hit": 9,
+            "conditional_hit": 7,
+            "false": 2
+          }
+        },
+        "stage1|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 9,
+            "conditional_hit": 9,
+            "false": 3
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 11,
+            "finite_conditional": 7,
+            "hit": 9,
+            "conditional_hit": 6,
+            "false": 0
+          }
+        },
+        "stage1|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 6,
+            "conditional_hit": 6,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 11,
+            "finite_conditional": 7,
+            "hit": 8,
+            "conditional_hit": 6,
+            "false": 0
+          }
+        },
+        "stage1|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 10,
+            "conditional_hit": 10,
+            "false": 3
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 11,
+            "finite_conditional": 7,
+            "hit": 10,
+            "conditional_hit": 7,
+            "false": 2
+          }
+        },
+        "stage1|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 6,
+            "conditional_hit": 6,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 11,
+            "finite_conditional": 7,
+            "hit": 7,
+            "conditional_hit": 5,
+            "false": 1
+          }
+        },
+        "raw2|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          }
+        },
+        "raw2|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 4,
+            "finite_conditional": 4,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "raw2|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 7,
+            "finite_conditional": 7,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 2
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 3,
+            "finite_conditional": 3,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "raw2|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 7,
+            "finite_conditional": 7,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 3,
+            "finite_conditional": 3,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "raw2|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 6,
+            "finite_conditional": 6,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 3
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 3,
+            "finite_conditional": 3,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "raw2|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 6,
+            "finite_conditional": 6,
+            "hit": 0,
+            "conditional_hit": 0,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 3,
+            "finite_conditional": 3,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          }
+        },
+        "teacher12|base|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 9,
+            "finite_conditional": 9,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 3,
+            "conditional_hit": 3,
+            "false": 2
+          }
+        },
+        "teacher12|base|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 9,
+            "finite_conditional": 9,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          }
+        },
+        "teacher12|fixed|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 4,
+            "conditional_hit": 4,
+            "false": 2
+          }
+        },
+        "teacher12|fixed|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 11,
+            "finite_conditional": 11,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          }
+        },
+        "teacher12|native|cal": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 4,
+            "conditional_hit": 4,
+            "false": 3
+          }
+        },
+        "teacher12|native|conservative": {
+          "A": {
+            "intended": 12,
+            "conditional": 12,
+            "cross": 12,
+            "finite_positive": 10,
+            "finite_conditional": 10,
+            "hit": 1,
+            "conditional_hit": 1,
+            "false": 0
+          },
+          "B": {
+            "intended": 12,
+            "conditional": 8,
+            "cross": 8,
+            "finite_positive": 5,
+            "finite_conditional": 5,
+            "hit": 2,
+            "conditional_hit": 2,
+            "false": 0
+          }
+        }
+      }
+    },
+    "counts": {
+      "head": 7488,
+      "paths": 346752
+    },
+    "mean_encoder_ms": {
+      "rd": 61.85252395177416,
+      "stage": 15.873542264251645
+    },
+    "rd_forwards": 416,
+    "stage_forwards": 416,
+    "scope": "Native adapter and fixed-projection continuation matched TRAIN budget, base frozen; calibration on exposed V1260 noise CAL only, apply frozen stage/old floor. fresh ordinary V1264 clips held from training, same known crop at 10/20dB or clean, finite correct-vs-foil full path evaluated before cutoff, no streaming/product acceptance."
+  },
+  "host": {
+    "scope": "CPU x86 single-thread head + projection real fixed physical feature crops; upstream not included; no SSC305 claim; concurrent system load not isolated.",
+    "rows": {
+      "A|stage1|fixed": {
+        "mean_ms": 0.8366214503136385,
+        "p95_ms": 1.3800655979139265,
+        "samples": 120,
+        "params": 92863,
+        "buffer_bytes": 264192
+      },
+      "B|stage1|fixed": {
+        "mean_ms": 0.8049405323011646,
+        "p95_ms": 1.2886335025541482,
+        "samples": 120,
+        "params": 92863,
+        "buffer_bytes": 264192
+      },
+      "A|stage1|native": {
+        "mean_ms": 0.9921645260571191,
+        "p95_ms": 1.6734239550714847,
+        "samples": 120,
+        "params": 125631,
+        "buffer_bytes": 264192
+      },
+      "B|stage1|native": {
+        "mean_ms": 0.993860467375877,
+        "p95_ms": 1.5917982935206965,
+        "samples": 120,
+        "params": 125631,
+        "buffer_bytes": 264192
+      },
+      "A|raw2|fixed": {
+        "mean_ms": 1.0903222745885917,
+        "p95_ms": 2.0240763973561102,
+        "samples": 120,
+        "params": 92863,
+        "buffer_bytes": 788480
+      },
+      "B|raw2|fixed": {
+        "mean_ms": 0.9665461921637567,
+        "p95_ms": 1.5944389102514833,
+        "samples": 120,
+        "params": 92863,
+        "buffer_bytes": 788480
+      },
+      "A|raw2|native": {
+        "mean_ms": 1.1067760414637935,
+        "p95_ms": 1.5825815498828886,
+        "samples": 120,
+        "params": 125631,
+        "buffer_bytes": 788480
+      },
+      "B|raw2|native": {
+        "mean_ms": 1.1440432913029024,
+        "p95_ms": 1.705935644713463,
+        "samples": 120,
+        "params": 125631,
+        "buffer_bytes": 788480
+      },
+      "A|teacher12|fixed": {
+        "mean_ms": 0.9456651829774879,
+        "p95_ms": 1.5315852062485644,
+        "samples": 120,
+        "params": 92863,
+        "buffer_bytes": 788480
+      },
+      "B|teacher12|fixed": {
+        "mean_ms": 0.962360199749431,
+        "p95_ms": 1.5362222482508514,
+        "samples": 120,
+        "params": 92863,
+        "buffer_bytes": 788480
+      },
+      "A|teacher12|native": {
+        "mean_ms": 1.0495681423587182,
+        "p95_ms": 1.557583351677749,
+        "samples": 120,
+        "params": 125631,
+        "buffer_bytes": 788480
+      },
+      "B|teacher12|native": {
+        "mean_ms": 1.003782791182554,
+        "p95_ms": 1.5854780402150934,
+        "samples": 120,
+        "params": 125631,
+        "buffer_bytes": 788480
+      }
+    }
+  },
+  "updates": 2304,
+  "presentations": 55296,
+  "research_forwards": 9088,
+  "focused_tests": 9,
+  "decision": "NO_PROMOTION; NATIVE_RESIDUAL_DOES_NOT_BEAT_FIXED_CONTINUATION; PAUSE_RD_GRID"
+}
