@@ -704,8 +704,6 @@ from test_causal_multiscale_emission import CausalMultiscaleTests
 
 from test_native_bypass_contract import NativeBypassTests
 
-if __name__=='__main__':unittest.main()
-
 from test_segment_boundary_supervision import SegmentBoundarySupervisionTest
 
 from test_enrollment_template_dtw import EnrollmentTemplateDtwTest
@@ -737,6 +735,7 @@ from test_candidate_ceiling import CandidateCeilingTests
 
 from test_depth_projection import DepthProjectionTests
 from test_depth_linear_probe import DepthLinearProbeTests
+from test_onnx_intermediate import OnnxIntermediateTests
 from test_onnx_residual_prune import ResidualPruneTests
 
 from test_onnx_residual_mask import ResidualMaskTests
@@ -764,3 +763,6 @@ from test_causal_teacher_tick import CausalTeacherTickTests
 from test_free_label_slots import FreeLabelSlotTests
 
 from test_representation_contract import RepresentationContractTests
+
+if __name__ == "__main__":
+    unittest.main()

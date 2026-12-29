@@ -2,10 +2,11 @@
 No carrier boundaries are read by the emission policy. Times are samples.
 """
 import math
-from collections import Counter
+from collections import Counter, deque
 
 def emit_events(windows,threshold,competition=True,cooldown=0,global_cooldown=False):
-    if threshold<0 or cooldown<0:raise ValueError("invalid policy")
+    if not math.isfinite(threshold) or threshold < 0 or not math.isfinite(cooldown) or cooldown < 0:
+        raise ValueError("invalid policy")
     last=[-10**18]*2;finish=0;emits=[];suppressed=[];all_cross=[]
     for w in windows:
         cut=w['cut'];lat=w['latency_ms'];score=w['score']
@@ -23,18 +24,76 @@ def emit_events(windows,threshold,competition=True,cooldown=0,global_cooldown=Fa
             emits.append(e);last[lane]=finish
     return dict(emissions=emits,suppressed=suppressed,crossings=all_cross)
 
-def associate(events,emissions,deadline_samples=8000):
-    # Offline one-to-one association; ambiguity reported, not assumed resolved.
-    used=set();counts=Counter();delays=[];matched=[]
-    for x in emissions:
-        span=[(i,e)for i,e in enumerate(events)if e['lane']==x['lane'] and x['lo']<e['end'] and x['cut']>e['start']]
-        good=[(i,e)for i,e in span if e['start']<x['available']<=e['end']+deadline_samples]
-        if len(good)>1:counts['ambiguous']+=1
-        avail=[(i,e)for i,e in good if i not in used]
-        if avail:
-            i,e=min(avail,key=lambda t:(abs(x['available']-t[1]['end']),t[0]));used.add(i);counts['matched']+=1;delays.append(x['available']-e['end']);matched.append(i)
-        elif good:counts['duplicate']+=1
-        elif any(x['available']>e['end']+deadline_samples for i,e in span):counts['late']+=1
-        else:counts['false']+=1
-    counts['events']=len(events);counts['miss']=len(events)-len(used);counts['emissions']=len(emissions)
-    return dict(counts=dict(counts),matched_events=matched,delays_samples=delays)
+def _associate_maximum(candidates):
+    """Prefer local end proximity while allowing reassignment to maximize matches."""
+    assigned_to_event = {}
+    assigned_to_emission = {}
+    for start in range(len(candidates)):
+        pending = deque([start])
+        predecessor = {}
+        while pending:
+            emission = pending.popleft()
+            for event in candidates[emission]:
+                if event in predecessor:
+                    continue
+                predecessor[event] = emission
+                owner = assigned_to_event.get(event)
+                if owner is not None:
+                    pending.append(owner)
+                    continue
+                # Flip the alternating path to keep earlier emissions matched.
+                while event is not None:
+                    emission = predecessor[event]
+                    previous_event = assigned_to_emission.get(emission)
+                    assigned_to_event[event] = emission
+                    assigned_to_emission[emission] = event
+                    event = previous_event
+                pending.clear()
+                break
+    return assigned_to_emission
+
+
+def associate(events, emissions, deadline_samples=8000):
+    # Offline assignment; ambiguity is reported independently of the assignment.
+    if not math.isfinite(deadline_samples) or deadline_samples < 0:
+        raise ValueError("invalid association deadline")
+    candidates = []
+    late = []
+    counts = Counter()
+    for emission in emissions:
+        available = emission["available"]
+        span = [
+            i for i, event in enumerate(events)
+            if event["lane"] == emission["lane"]
+            and emission["lo"] < event["end"]
+            and emission["cut"] > event["start"]
+        ]
+        good = [
+            i for i in span
+            if events[i]["start"] < available <= events[i]["end"] + deadline_samples
+        ]
+        good.sort(key=lambda i: (abs(available - events[i]["end"]), i))
+        candidates.append(good)
+        late.append(any(available > events[i]["end"] + deadline_samples for i in span))
+        if len(good) > 1:
+            counts["ambiguous"] += 1
+
+    assignment = _associate_maximum(candidates)
+    matches = []
+    delays = []
+    for index, emission in enumerate(emissions):
+        if index in assignment:
+            event = assignment[index]
+            counts["matched"] += 1
+            matches.append(event)
+            delays.append(emission["available"] - events[event]["end"])
+        elif candidates[index]:
+            counts["duplicate"] += 1
+        elif late[index]:
+            counts["late"] += 1
+        else:
+            counts["false"] += 1
+    counts["events"] = len(events)
+    counts["miss"] = len(events) - len(assignment)
+    counts["emissions"] = len(emissions)
+    return dict(counts=dict(counts), matched_events=matches, delays_samples=delays)
