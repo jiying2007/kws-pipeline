@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1258
+    1259
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15313,6 +15313,21 @@
         "四权重基于各自V1244 C96初始、等256步×24，1024更新24576呈现，旧logMel初始化对logmel有利，不是PCEN机制普遍否定；训练仅既有TRAIN且PCEN归一化只train。带噪名义正确端点CHECK保守旧baseline A0/B1命中误触0/6，新logMel A4/B1误触28/2，PCEN A1/B0误触1/3，端点reset A1/B0误触4/0。静音旧 A13/B13误触5/3，logMel A8/B10误触2/1，PCEN A3/B0误触2/0，reset A4/B0误触6/0。全部16意图/路。无跨板实际改善，四权重全部否决，不启动自动端点测试。4096实际前向/114688精确路径。聚合 SHA 016f0a5fc7f6574c335ecd70c5de240823857716390606598e9d78c4f64d5bb4。"
       ],
       "next_step": "保留PCEN连续状态及C11数值合同，不继续在旧logMel权重上盲目替换输入或迭代阈值。下一步优先强预训练语音表示的噪声鲁棒独立对照或原声学观测器特征蒸馏；如重试PCEN，应匹配随机初始化/足够预训练预算，或身份保留的零初始化特征融合，并先通过独立匹配端点和干净保留门槛。"
+    },
+    {
+      "id": "V1259",
+      "versions": [
+        1259
+      ],
+      "title": "跨仓NS-only波形干预与冻结KWS正确端点对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Audio Pipeline固定源码2d93c9ddf74355c7e5ac0bc18c9a6fe3ae53cbd3，已核验NS/module/FFT Git blobs，CMake缺失采用同源NS-only手工cc，ASSISTANT原0.18底限、EMA、Full、RES/回声/双讲关闭。真实unity marker延迟160样本，broadband最大绝对差2.98e-8，分块/未来suffix前缀完全0；状态6428B。延迟匹配旁路，实际可用160–319样本延迟；所有旧V1258分数精确回读。12测试通过。",
+        "64 V1256 noisy原始复合PCM逐条SHA复现并去除已知噪声得到同增益/反射/间隔clean twin；另V1255原quiet板。三组各64，连续处理192流、声学cut与查询固定，noisy CAL/quiet CAL原冻结保守门槛不变。6144实际前向/172032精确路径。noise bypass A0/16 B1/16误触0/6；NS A4 B1误触0/10；固定50/50 A3 B1误触0/4；固定CAL RMS gain A0 B1误触0/6。quiet bypass A13 B13误触5/3；NS A11 B8误触4/2；mix A12 B13误触5/2；matched clean twin bypass A11 B9误触4/6；NS A9 B4误触9/1；mix A11 B8误触2/4（B救1丢2）。所有16意图/路。保留部分收益但无联合干净保留，不晋升、不训练。",
+        "noise CHECK已知echo-clean参考的每段SDR中位数12.302→13.923(NS)与13.584(mix)，预热噪声衰减-2.915/-1.421dB，quiet twin原语音RMS变化-0.367/-0.192dB。无音素级对齐、无自然音质MOS或产品性能推论。公开聚合SHA 362524acb94097e6d7cfc760de5720f3cae0d2e7f681a9e48fd07c5b66c44ce6。"
+      ],
+      "next_step": "不要再穷举NS floor或混合比例。低强度波形降噪确实部分恢复A，但B仍不具备鲁棒声学识别；下一重点为强噪声鲁棒预训练声学前端或状态保留的声学蒸馏，先同cut独立验证，再自动端点。Audio Pipeline主线不修改。"
     }
   ]
 }

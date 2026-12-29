@@ -1461,3 +1461,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1258：连续状态PCEN匹配端点声学实验
 
 [匹配cut与等预算对照](CONTINUOUS_PCEN_MATCHED_CUT.zh-CN.md)：保留可复用C11状态，四候选均否决。
+
+### V1259：跨仓NS-only冻结声学对照
+
+[延迟匹配与实际双路结果](CROSS_PIPELINE_NS_MATCHED_CUT.zh-CN.md)：50/50部分恢复A但仍损失干净命中，未晋升。
