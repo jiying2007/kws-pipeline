@@ -1,0 +1,8 @@
+# V1299：固定物理可见窗口的发射概率与条件身份
+- 两板 V1295/V1298 20实际配对连续流，238.112s，已暴露用于研究；原生后验固定，零教师重推理、零训练。原 G24 lexical KMP 完成事件 N；新 D_M 精确计算相同 owned interval、同 G24、存在任意连续 M 次 collapsed 发射的事件。N 是其子集；D_M 不是固定完整窗口的恰好 M 计数，必须保持原生 raw 区分（OTHER 不能合并）。相同原生 variant 的 N/D_M 用 lexical length 归一，variant max 非联合概率。D≥0.05 或旧绝对 N 阈 guard，固定 V1295 CAL scalar 阈值、CHECK不拟合。不是独立 HMM likelihood ratio。
+- 34592 个实际 lexical N 路径、6896 个 D_M；原 G24 分数逐项完全一致；实际 max(N−D)=0。严守相对误差和非法无概率条件，5项自动测试 O0/O2 与 normal/-O/-OO，独立原生审查。全 native 类 scratch 实测 ZIPA 814832/764032 B、TIMIT314496/336896 B；仅主机研究，不能视为SSC305候选。
+- 同物理 clean/noise 后验逐帧拆为 blank/总 nonblank gate 与条件 nonblank identity，交换两部分得到两个**不可部署**反事实，未取得新 PCM 或强制替代真实模型输出。V1298 clean peak 旧阈原支持而 noise 失支持：ZIPA4例，gate/identity log归一损失中位 .196/1.034，恢复 clean gate 0/4、clean identity3/4；TIMIT5例 .039/1.826，gate0/5、identity5/5。Noise peak 同方向。V1295 TIMIT 两因子都重要，不能泛化为所有噪声仅身份。
+- 原阈、union1 实际 noisy 回调：V1295 ZIPA4/12→clean gate4、clean identity7（零误）；TIMIT2→1、4（gate误1，identity误0）。V1298 ZIPA0/8→0、1（误 1/3）；TIMIT2→2、5（误0/2）。反事实仅上限诊断，并非真实降噪。不同 variant 最大分变化是 score function attribution，不是固定真实音素对齐或训练模型因果证明。
+- 条件 ratio 的 V1295 CAL transfer：V1298 ZIPA raw clean/noise2/0、误3/2→ratio3/2、误3/3；TIMIT5/2、误4/1→ratio5/2、误5/2。D guard 不形成共同改善；旧绝对 guard 无恢复。新板自身 CAL-only 结果也不支配。淘汰该分母评分路线，保留归因方法。不要继续扩大 blank scale、ratio grid。
+- 结论：新板的语音身份条件分布损坏是更大的损失源，优先实际声学输入/表示改善，再比较完整路径及开放拒绝。V3不降，无自然FAR、正式目标或真机验收。
+- 参考 [CTC/RNN 基础](https://proceedings.mlr.press/v32/graves14.pdf), [Small-Footprint Open-Vocabulary KWS](https://arxiv.org/abs/2002.10851), [One-pass keyword verification](https://dihana.cps.unizar.es/proceedings/ICASSP/2001/MAIN/papers/pap2172.pdf)。本轮条件事件数学为独立实验，非论文复现。

@@ -1613,3 +1613,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1298：独立慢速交替与重臂
 
 [独立新词族验证](FRESH_REARM_VALIDATION.zh-CN.md)，[复现及证据](FRESH_REARM_VALIDATION_REPRODUCE.md)。
+
+### V1299：声学因子与条件完成
+
+[拆解及条件竞争](ACOUSTIC_FACTOR_COMPLETION.zh-CN.md)，[复现](ACOUSTIC_FACTOR_COMPLETION_REPRODUCE.md)。

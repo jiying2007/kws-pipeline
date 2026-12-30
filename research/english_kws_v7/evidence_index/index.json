@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1298
+    1299
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15997,6 +15997,21 @@
         "新增519实际路径归因，先前板恢复的3及新板恢复的1回调均为相邻异词切换而非同词重复；同当前可见后验保留前raw分布，分别切在前回调frame-local完成边际峰与末拥有中心后仍过旧阈；后回调峰落在各render内。峰不是真实词边界，不用真值裁剪或改原事件；构造两个同release候选只发一个说明调度上限。不能晋升。聚合SHA b6fda8615b4302e81f43b07901a24b958a1921d0018370ed0850327ff80fa138."
       ],
       "next_step": "保留有界完成与共享重臂研究机制，停止短时冷却与G继续扫参。优先重新审查声源噪声导致的可见序列绝对概率崩塌，强教师本身诊断，探索基于实际候选支持时段的跨源校准及区分方式，独立新板；V3正式目标不降低。"
+    },
+    {
+      "id": "V1299",
+      "versions": [
+        1299
+      ],
+      "title": "噪声条件身份与发射门拆解，精确连续发射条件完成竞争",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1295/V1298两板20实际连续流238.112s，固定320ms发布/160ms水位/ G24与原生后验，无教师重推理与训练。C11全原生raw类任意M连续collapsed发射完成事件D，和有界词序列N同窗同所有权同variant实际M，N是D子集；不是全窗exact count或独立语义似然。34592实际N、6896实际D，原raw score parity 0、max N-D 0。5自动测试C11 O0/O2与Python normal/-O/-OO，独立审查验证概率与守恒约束，收紧相对误差与scratch边界。全类scratch实际314496至814832B，不是端侧候选。",
+        "同物理帧拆blank/nonblank gate与条件native identity，交换clean/noisy两因子，仅反事实归因不是可部署。新板clean peak旧阈支持但噪声掉阈，ZIPA4例gate/identity log归一中位损失0.196/1.034，clean gate恢复0/4，clean identity3/4；TIMIT5例0.039/1.826，gate0/5 identity5/5。旧板TIMIT两个因子都有影响，不普适。V1298 noisy回调原ZIPA0/8到clean identity1/8（误2到3），TIMIT2/8到5/8（误1到2）；clean gate不增命中。无真实去噪声学能力宣称。",
+        "原V1295 CAL transfer，V1298 raw ZIPA2/0误3/2、条件ratio3/2误3/3；TIMIT5/2误4/1到5/2误5/2（每条件8）。条件D阈守门仍无共同优势，旧绝对N guard不恢复。独立新CAL敏感性仍不支配。淘汰进一步count/ratio/blank-scale迭代，归因方法保留。优先用可执行声学输入/表示改进验证条件身份，并跟踪干净损伤。聚合SHA 96ff09bd092f9643828ac02bf0eea11c04b992976b17e34e8517f5014a61972f."
+      ],
+      "next_step": "以真实因果波形处理和同物理支撑教师重跑测试语音身份恢复，含干净/噪声和已知噪声PSD仅诊断；若无共同收益转向噪声鲁棒teacher/student语音表示训练。V3不降低、双词保留、正式模型未落地。"
     }
   ]
 }
