@@ -1533,3 +1533,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1278：新语料空间与事件判定
 
 [普通词族离轴、混合与连续模型反证](JOINT_SPATIAL.zh-CN.md)，[通用核和复现](JOINT_SPATIAL_REPRODUCE.md)。
+
+### V1279：语音竞争分离上界与小模型反证
+
+[联合分离与独立教师](SEPARATION.zh-CN.md)，[通用数值核和复现](SEPARATION_REPRODUCE.md)。

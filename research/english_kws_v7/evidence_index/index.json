@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1278
+    1279
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15644,6 +15644,24 @@
         "小模型基线SHA {'A': 'f23e9c5b11741e7e8b353966eeb6eb95c956330827c89c26c0accf2ea71c50ae', 'B': 'd9fc525ae915d2a4e12abfe8edabc55aef797d138289080e642b0b7337cafbc1'}；固定混合核心候选SHA 688d579d3153c72d56343a0ed61da6192d24dc534910a7acdff9cab45c11d535；聚合SHA 5992d67c318de9e1e10d7a514a4f9e9d97023ae8e93ad57799ac6b215aeb9d15。两教师判定 {'zipa': {'conditions': [{'condition': 'quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'lateral_noise', 'qualified_open_non_degrade': False, 'all_open_non_degrade': False, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'offaxis_quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': True}, {'condition': 'offaxis_speech', 'qualified_open_non_degrade': False, 'all_open_non_degrade': False, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}], 'pass_frozen': False}, 'timit': {'conditions': [{'condition': 'quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'lateral_noise', 'qualified_open_non_degrade': False, 'all_open_non_degrade': False, 'new_negative': 4, 'removed_negative': 1, 'offaxis_gain': False}, {'condition': 'offaxis_quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'offaxis_speech', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 1, 'removed_negative': 0, 'offaxis_gain': False}], 'pass_frozen': False}}。"
       ],
       "next_step": "拒绝按单个降噪指标改DSP默认；先用高质量普通多词族清洁完整竞争作教师资格，若跨根噪声上界不足，切换更强音素表征；若上界足够，采用独立轻量端到端判决训练与连续负例，禁止再次仅调整阈值。保持双目标和V3冻结。"
+    },
+    {
+      "id": "V1279",
+      "versions": [
+        1279
+      ],
+      "title": "真值分离恢复完整身份上界、正交纠偏与九个因果小模型淘汰",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1278竞争语音下大教师B完整身份失效，本轮先做同物理声源分离上界。恢复80条历史TRAIN普通合成，新增80条不同声线的TRAIN渲染。目标声线与V1278暴露板分离；干扰词族不交集但一干扰声线与训练重叠。各480真实混合、702.24s、70704帧。固定20ms因果WOLA延迟，零前缀误差；原始和真值源同样延迟，不移位取巧。",
+        "原始音角和SIR绑定，只含3/18格；第一纠正仅角度×SIR交叉，9/18格，同/跨根仍混杂；第三次独立原生审查后完整随机18格每root/arm各4–5次。前两轮明确受限诊断，不用于证明全部分离方法不可能。第三轮相同超参，不用CHECK调参。三组同预算单麦、双麦、方向网络，共9真实模型、3456优化更新、27648呈现，16,608/16,608/15,651参数。",
+        "24连续流1368模式回放，288学习mask前向及120初始方向前向；相同固定墙钟裁切。离轴SIR5dB：原始4.99、mic1 2.15、理想IRM 15.15、全频PSM 15.9、32-band PSM 10.84、已知几何逆 10.7、初轮单/双4.84/4.49 dB。真值mask与已知方向仅oracle。",
+        "固定六偶数普通词族、双根、全四角色、12查询，两裁切，合格A4/B4。两个大教师2688真实前向、1478400完整CTC路径，原历史CAL不拟合。A/B合格开放和负例any-hit矩阵 [('zipa', 'mic0d', 1, 0, 0), ('zipa', 'mic1d', 1, 0, 0), ('zipa', 'stem', 4, 4, 0), ('zipa', 'interferer', 0, 0, 0), ('zipa', 'irm', 4, 4, 0), ('zipa', 'psm_bin', 2, 3, 1), ('zipa', 'psm_band', 4, 4, 0), ('zipa', 'geom', 4, 3, 0), ('zipa', 'mono', 1, 0, 0), ('zipa', 'dual', 1, 0, 0), ('zipa', 'best_view_oracle', 1, 0, 0), ('zipa', 'ideal_stem_union', 4, 4, 0), ('timit', 'mic0d', 0, 0, 1), ('timit', 'mic1d', 0, 0, 0), ('timit', 'stem', 4, 4, 0), ('timit', 'interferer', 0, 0, 0), ('timit', 'irm', 4, 4, 0), ('timit', 'psm_bin', 4, 4, 0), ('timit', 'psm_band', 4, 4, 0), ('timit', 'geom', 3, 1, 0), ('timit', 'mono', 0, 0, 1), ('timit', 'dual', 0, 0, 1), ('timit', 'best_view_oracle', 0, 0, 1), ('timit', 'ideal_stem_union', 4, 4, 0)]。IRM与32频带PSM两教师均8/8，最佳两麦视角OR仅1/8和0/8，两个干净源OR亦仅非部署诊断，不能替代整体FAR。已知几何ZIPA A4/B3、TIMIT A3/B1，未认证的真实mask失效说明源分离落差，不是目标词不可识别。",
+        "完整18格后实际单麦/双麦/方向离轴SI-SDR 4.69/4.52/4.29 dB，原始4.99。quiet P95绝对RMS偏差 6.02/4.81/0.00 dB；三个固化物理门禁全部失败；中间9格亦全失败。停止无关键词条件的低容量主导声掩码与方向估计路径，不调门禁。原始双麦真词识别不等于用户意图。",
+        "真实C11 GRU导出与PyTorch共144序列/101568帧，-O0原始/-O2三组权重，最大差异2.86e-06；分块状态误差0、状态128B，约1.64M/1.55M MAC/s，主机kernel-only不是SSC305。通用C11和因果数值测试保留。候选权重SHA {'confounded': {'mono': '2a582d630417eac3d9fdc17b82cd1aa39b8839ac38ee9d8662288ee709ecc8b6', 'dual': 'ffafdbcd7e2ea46b6dcbd76f32169e3a0634c6228256ac9f79f5721a83401c68', 'direction': '4dfa0f6552c24ee8a094ab8873eeee3d4d1d4af55ec2d2189c0ec2cf0b5eb666'}, 'angle_sir_only': {'mono': '3f723f14e2f143ce1b82fc48ce46e4716f3bd6878685eae00dea2f1d39cfce9f', 'dual': '65b1dbbc7c1cd3efd48d6c7da4d370dfab030f176ed9b7516d4171418c74b7ff', 'direction': '530ce63f5b2ec025ae6be1c288cb87b102167fb102dfcb137ba705dc29bcffff'}, 'full_factorial': {'mono': '54e6adeb4f86bb71c794774e13b15e1253a9a1eb8a4d02813ea355f9eb0152f7', 'dual': '22689a8472ca5b6acaa02c5ac98dab7a15529a3936c563c6acfd6b5002561daa', 'direction': '9a4d160abb14db87af68efccfd72e83b9c25f1c58f10f20470b6f67f76fbb628'}}。聚合摘要SHA 76beb30bfc4887547ab1ec3dc272410ffa35103f3e175dc1b22944fba077f740。"
+      ],
+      "next_step": "转为按文字/音素查询选择声源或多输出联合识别，训练覆盖广普通多根词族，负例与多说话人存在性联合建模；不把主导说话人当意图。固定源/词族/声线独立的新合成CHECK与真实全系统事件仲裁CAL，保持双目标/V3/纯合成和SSC305实际门禁，不再盲调上述小掩码。"
     }
   ]
 }
