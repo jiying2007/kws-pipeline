@@ -1629,3 +1629,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1302：约束式原生身份适配
 
 [约束与泛化](CONSTRAINED_NATIVE_IDENTITY.zh-CN.md)，[复现](CONSTRAINED_NATIVE_IDENTITY_REPRODUCE.md)。
+
+### V1303：冻结真实后缀干预
+
+[实验与复现](NATIVE_SUFFIX_INTERVENTION.zh-CN.md)。
