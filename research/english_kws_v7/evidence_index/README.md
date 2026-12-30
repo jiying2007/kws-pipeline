@@ -1653,3 +1653,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1310：Kitten Pico第三合成源
 
 [实验与复现](KITTEN_PICO_VB.zh-CN.md)。
+
+### V1311：第三源固定噪声观察器复验
+
+[实验与复现](KITTEN_NOISY_EVIDENCE.zh-CN.md)。

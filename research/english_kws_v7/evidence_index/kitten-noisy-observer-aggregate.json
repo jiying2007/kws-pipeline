@@ -1,0 +1,341 @@
+{
+  "base_commit": "bf94eb8715c099b90f7cf4f61d9582bbc143761f",
+  "examples": 64,
+  "actual_teacher_forwards": 128,
+  "noise_pcm_sha_parity": 64,
+  "physical_clock_parity": 64,
+  "source_sha": "08fddb180fe26639975503de1e514b260924e3b8f9c91bd4ccfc2fbf6052acea",
+  "clean_qualification_sha": "0840c6010dce2ac4e3b34b8856007528b93d32cc75d434f3dc52922995485f27",
+  "clean_feature_sha": "9402f5436edb03e51407b7a16cdc4dcd253ee89cfdf6346275b5e14e5c847f8e",
+  "original_logits_sha": "397c38350d81cdfff6a71e2db7051e288925134d8e7a5c1d46266cc3217bf904",
+  "summary": {
+    "all": {
+      "n": 64,
+      "clean": 42,
+      "noisy": 7,
+      "both": 7,
+      "lost": 35,
+      "gained": 0,
+      "zipa": 14,
+      "timit": 16,
+      "frozen_pair_ce": {
+        "clean_correct": 34,
+        "noise_correct": 30,
+        "noisy_qualified_correct": 1,
+        "noisy_qualified_wrong": 6,
+        "noisy_unqualified_correct": 29
+      },
+      "three_root_mix": {
+        "clean_correct": 54,
+        "noise_correct": 38,
+        "noisy_qualified_correct": 4,
+        "noisy_qualified_wrong": 3,
+        "noisy_unqualified_correct": 34
+      },
+      "old_root_balanced": {
+        "clean_correct": 35,
+        "noise_correct": 31,
+        "noisy_qualified_correct": 1,
+        "noisy_qualified_wrong": 6,
+        "noisy_unqualified_correct": 30
+      },
+      "pairs": {
+        "n": 32,
+        "clean": 19,
+        "noisy": 1,
+        "both": 1
+      },
+      "role0": {
+        "n": 32,
+        "clean": 19,
+        "noisy": 1,
+        "both": 1,
+        "lost": 18,
+        "gained": 0,
+        "zipa": 3,
+        "timit": 6,
+        "frozen_pair_ce": {
+          "clean_correct": 12,
+          "noise_correct": 13,
+          "noisy_qualified_correct": 1,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 12
+        },
+        "three_root_mix": {
+          "clean_correct": 28,
+          "noise_correct": 18,
+          "noisy_qualified_correct": 1,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 17
+        },
+        "old_root_balanced": {
+          "clean_correct": 11,
+          "noise_correct": 14,
+          "noisy_qualified_correct": 1,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 13
+        }
+      },
+      "role1": {
+        "n": 32,
+        "clean": 23,
+        "noisy": 6,
+        "both": 6,
+        "lost": 17,
+        "gained": 0,
+        "zipa": 11,
+        "timit": 10,
+        "frozen_pair_ce": {
+          "clean_correct": 22,
+          "noise_correct": 17,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 6,
+          "noisy_unqualified_correct": 17
+        },
+        "three_root_mix": {
+          "clean_correct": 26,
+          "noise_correct": 20,
+          "noisy_qualified_correct": 3,
+          "noisy_qualified_wrong": 3,
+          "noisy_unqualified_correct": 17
+        },
+        "old_root_balanced": {
+          "clean_correct": 24,
+          "noise_correct": 17,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 6,
+          "noisy_unqualified_correct": 17
+        }
+      }
+    },
+    "dev": {
+      "n": 32,
+      "clean": 21,
+      "noisy": 5,
+      "both": 5,
+      "lost": 16,
+      "gained": 0,
+      "zipa": 8,
+      "timit": 8,
+      "frozen_pair_ce": {
+        "clean_correct": 16,
+        "noise_correct": 15,
+        "noisy_qualified_correct": 1,
+        "noisy_qualified_wrong": 4,
+        "noisy_unqualified_correct": 14
+      },
+      "three_root_mix": {
+        "clean_correct": 30,
+        "noise_correct": 23,
+        "noisy_qualified_correct": 4,
+        "noisy_qualified_wrong": 1,
+        "noisy_unqualified_correct": 19
+      },
+      "old_root_balanced": {
+        "clean_correct": 17,
+        "noise_correct": 15,
+        "noisy_qualified_correct": 1,
+        "noisy_qualified_wrong": 4,
+        "noisy_unqualified_correct": 14
+      },
+      "pairs": {
+        "n": 16,
+        "clean": 9,
+        "noisy": 1,
+        "both": 1
+      },
+      "role0": {
+        "n": 16,
+        "clean": 9,
+        "noisy": 1,
+        "both": 1,
+        "lost": 8,
+        "gained": 0,
+        "zipa": 2,
+        "timit": 3,
+        "frozen_pair_ce": {
+          "clean_correct": 8,
+          "noise_correct": 9,
+          "noisy_qualified_correct": 1,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 8
+        },
+        "three_root_mix": {
+          "clean_correct": 16,
+          "noise_correct": 14,
+          "noisy_qualified_correct": 1,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 13
+        },
+        "old_root_balanced": {
+          "clean_correct": 7,
+          "noise_correct": 9,
+          "noisy_qualified_correct": 1,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 8
+        }
+      },
+      "role1": {
+        "n": 16,
+        "clean": 12,
+        "noisy": 4,
+        "both": 4,
+        "lost": 8,
+        "gained": 0,
+        "zipa": 6,
+        "timit": 5,
+        "frozen_pair_ce": {
+          "clean_correct": 8,
+          "noise_correct": 6,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 4,
+          "noisy_unqualified_correct": 6
+        },
+        "three_root_mix": {
+          "clean_correct": 14,
+          "noise_correct": 9,
+          "noisy_qualified_correct": 3,
+          "noisy_qualified_wrong": 1,
+          "noisy_unqualified_correct": 6
+        },
+        "old_root_balanced": {
+          "clean_correct": 10,
+          "noise_correct": 6,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 4,
+          "noisy_unqualified_correct": 6
+        }
+      }
+    },
+    "confirm": {
+      "n": 32,
+      "clean": 21,
+      "noisy": 2,
+      "both": 2,
+      "lost": 19,
+      "gained": 0,
+      "zipa": 6,
+      "timit": 8,
+      "frozen_pair_ce": {
+        "clean_correct": 18,
+        "noise_correct": 15,
+        "noisy_qualified_correct": 0,
+        "noisy_qualified_wrong": 2,
+        "noisy_unqualified_correct": 15
+      },
+      "three_root_mix": {
+        "clean_correct": 24,
+        "noise_correct": 15,
+        "noisy_qualified_correct": 0,
+        "noisy_qualified_wrong": 2,
+        "noisy_unqualified_correct": 15
+      },
+      "old_root_balanced": {
+        "clean_correct": 18,
+        "noise_correct": 16,
+        "noisy_qualified_correct": 0,
+        "noisy_qualified_wrong": 2,
+        "noisy_unqualified_correct": 16
+      },
+      "pairs": {
+        "n": 16,
+        "clean": 10,
+        "noisy": 0,
+        "both": 0
+      },
+      "role0": {
+        "n": 16,
+        "clean": 10,
+        "noisy": 0,
+        "both": 0,
+        "lost": 10,
+        "gained": 0,
+        "zipa": 1,
+        "timit": 3,
+        "frozen_pair_ce": {
+          "clean_correct": 4,
+          "noise_correct": 4,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 4
+        },
+        "three_root_mix": {
+          "clean_correct": 12,
+          "noise_correct": 4,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 4
+        },
+        "old_root_balanced": {
+          "clean_correct": 4,
+          "noise_correct": 5,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 0,
+          "noisy_unqualified_correct": 5
+        }
+      },
+      "role1": {
+        "n": 16,
+        "clean": 11,
+        "noisy": 2,
+        "both": 2,
+        "lost": 9,
+        "gained": 0,
+        "zipa": 5,
+        "timit": 5,
+        "frozen_pair_ce": {
+          "clean_correct": 14,
+          "noise_correct": 11,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 2,
+          "noisy_unqualified_correct": 11
+        },
+        "three_root_mix": {
+          "clean_correct": 12,
+          "noise_correct": 11,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 2,
+          "noisy_unqualified_correct": 11
+        },
+        "old_root_balanced": {
+          "clean_correct": 14,
+          "noise_correct": 11,
+          "noisy_qualified_correct": 0,
+          "noisy_qualified_wrong": 2,
+          "noisy_unqualified_correct": 11
+        }
+      }
+    }
+  },
+  "snr_by_noise_qualification": {
+    "True": {
+      "slot_snr": [
+        7.737005854682103,
+        8.861420305324447,
+        9.846489516151301
+      ],
+      "window_snr": [
+        8.145309597666376,
+        8.658658165176405,
+        9.259121435351133
+      ]
+    },
+    "False": {
+      "slot_snr": [
+        4.560465586411607,
+        10.185976259769822,
+        13.467650102365113
+      ],
+      "window_snr": [
+        4.867281012412784,
+        8.263837246733269,
+        10.81208865414401
+      ]
+    }
+  },
+  "tail_padding_count": 47,
+  "tail_padding_max": 4320,
+  "tail_trim_count": 17,
+  "tail_trim_max": 480,
+  "scope": "V1310 single preexisting 5dB rep0, same physical clocks, independent native teacher free-path local evidence; no new training and no re-selection. Qualification proxy not human truth and no stream acceptance."
+}
