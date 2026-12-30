@@ -1561,3 +1561,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1285：WavLM 噪声预训练表示
 
 [原生物理窗口及等预算对照](WAVLM_REPRESENTATION.zh-CN.md)，[复现方法](WAVLM_REPRESENTATION_REPRODUCE.md)。
+
+### V1286：历史长度与归一化隔离
+
+[同物理释放比较](VISIBLE_HISTORY_NORM.zh-CN.md)，[复现方法](VISIBLE_HISTORY_NORM_REPRODUCE.md)。
