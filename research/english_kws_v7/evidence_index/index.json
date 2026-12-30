@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1306
+    1307
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16119,6 +16119,21 @@
         "2网络测试normal/-O/-OO。保留权重/源/固定特征、三臂SHAs和明确淘汰理由。局部学到部分声学信息但V/B仍无可靠优势，不晋升双唤醒词。聚合SHA 3acedaa3e68716b5b94a8c37aaeeb1cbbfa009c1f646fe77fe92f841595d02a3."
       ],
       "next_step": "优先提高V/B跨上下文发音/声学信号，增加独立合法词中与词首并发音资格，之后用真实连续固定候选检测完成V3而非局部oracle分数。"
+    },
+    {
+      "id": "V1307",
+      "versions": [
+        1307
+      ],
+      "title": "等参数对数Mel能量坐标保留消融与真实局部SNR及声源混淆",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "精确重放V1306 144原始合成、1728独立噪声，PCM/noise SHA及原40D每帧去均值feature SHA全部一致。固定Householder正交39形状+1能量坐标，在同DEV63正常化后最后一维保留或置零，同一7075参数CNN、初始化、批次、256步；相邻能量训练同mark测试为控制，实际768更新，3测试normal/-O/-OO。",
+        "已暴露CONFIRM72 clean/20/10/5/0dB shape-zero45/72、142/216、150/216、140/216、126/216，shape-energy45、142、142、144、127；5dB错转对6、对转错2。V/B clean12/24→12/24、20dB37/72→38、10dB41→40、5dB35→37（相邻能量模型同mark测试37/72）、0dB39→35。无稳健能量单坐标收益，非新独立验证。",
+        "V/B 5dB实际量化slot SNR最小/中位/最大4.16/8.72/11.76dB（目标窗口4.67/7.17/10.18dB），非整体5dB直接可替代。Clean两模型均全部Piper16条预测V、全部Little8条预测B，准确性完全随声源而非标签；5dB能量新增2正确全在Piper V，Little V仍0/12、Little B12/12。优先源×role平衡及更多独立发音/上下文而非能量或容量扫参。聚合SHA b54835f74f1cd3e46b575b3a1d05f5106aea67f1dc08e4514cf08ad1201b8aea."
+      ],
+      "next_step": "构建真正分离的普通V/B词首与合法词中上下文、同family跨carrier、引擎/声线/角色完整双观察器资格，以强制配对的源平衡训练对比现有候选；保留干净和连续事件独立验收。"
     }
   ]
 }

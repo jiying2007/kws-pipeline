@@ -1,0 +1,1854 @@
+{
+  "base_commit": "2e61e38214157816e02356e179206d857967d10a",
+  "feature_parity": 144,
+  "noise_parity": 1728,
+  "actual_steps": 768,
+  "models": {
+    "shape_zero": {
+      "steps": 256,
+      "n_train": 63,
+      "groups": {
+        "(0, 0)": 12,
+        "(0, 1)": 12,
+        "(1, 0)": 7,
+        "(1, 1)": 11,
+        "(2, 0)": 12,
+        "(2, 1)": 9
+      },
+      "initial_loss": 0.6887869834899902,
+      "last_loss": 0.07344996929168701,
+      "weight_sha": "468c9807522ddb23458602f38ab81f4a4265c52eae01aa7f7213b3683a6f5b3a",
+      "params": 7075
+    },
+    "shape_energy": {
+      "steps": 256,
+      "n_train": 63,
+      "groups": {
+        "(0, 0)": 12,
+        "(0, 1)": 12,
+        "(1, 0)": 7,
+        "(1, 1)": 11,
+        "(2, 0)": 12,
+        "(2, 1)": 9
+      },
+      "initial_loss": 0.6884779930114746,
+      "last_loss": 0.05488751456141472,
+      "weight_sha": "234328894300a9f906bfebd63425218ff4b94d26c5a5ef2478dc7478db18fe58",
+      "params": 7075
+    },
+    "neighbor_energy": {
+      "steps": 256,
+      "n_train": 63,
+      "groups": {
+        "(0, 0)": 12,
+        "(0, 1)": 12,
+        "(1, 0)": 7,
+        "(1, 1)": 11,
+        "(2, 0)": 12,
+        "(2, 1)": 9
+      },
+      "initial_loss": 0.6899601817131042,
+      "last_loss": 0.2027742862701416,
+      "weight_sha": "416192d158cd0c54d39e0f90f7a332f638b9d220edbcf12a8da3cd02b1873cc8",
+      "params": 7075
+    }
+  },
+  "paired": {
+    "all|clean": {
+      "n": 72,
+      "views": 1,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 23,
+          "energy": 24,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 4,
+          "energy": 4,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 10,
+          "energy": 9,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 1,
+          "n": 24
+        },
+        "1|little": {
+          "base": 8,
+          "energy": 8,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 45,
+      "energy": 45,
+      "adjacent_energy_same_test": 42,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 1,
+      "families": {
+        "2": {
+          "base": 6,
+          "energy": 6,
+          "n": 12
+        },
+        "3": {
+          "base": 8,
+          "energy": 8,
+          "n": 12
+        },
+        "6": {
+          "base": 6,
+          "energy": 6,
+          "n": 12
+        },
+        "7": {
+          "base": 6,
+          "energy": 6,
+          "n": 12
+        },
+        "10": {
+          "base": 10,
+          "energy": 9,
+          "n": 12
+        },
+        "11": {
+          "base": 9,
+          "energy": 10,
+          "n": 12
+        }
+      }
+    },
+    "all|20": {
+      "n": 72,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 70,
+          "energy": 72,
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 0,
+          "n": 72
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 36
+        },
+        "1|piper": {
+          "base": 37,
+          "energy": 34,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 3,
+          "n": 72
+        },
+        "1|little": {
+          "base": 23,
+          "energy": 24,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 36
+        }
+      },
+      "base": 142,
+      "energy": 142,
+      "adjacent_energy_same_test": 125,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 3,
+      "families": {
+        "2": {
+          "base": 20,
+          "energy": 18,
+          "n": 36
+        },
+        "3": {
+          "base": 30,
+          "energy": 30,
+          "n": 36
+        },
+        "6": {
+          "base": 20,
+          "energy": 20,
+          "n": 36
+        },
+        "7": {
+          "base": 17,
+          "energy": 18,
+          "n": 36
+        },
+        "10": {
+          "base": 27,
+          "energy": 26,
+          "n": 36
+        },
+        "11": {
+          "base": 28,
+          "energy": 30,
+          "n": 36
+        }
+      }
+    },
+    "all|10": {
+      "n": 72,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 66,
+          "energy": 61,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 5,
+          "n": 72
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 36
+        },
+        "1|piper": {
+          "base": 47,
+          "energy": 45,
+          "wrong_to_correct": 4,
+          "correct_to_wrong": 6,
+          "n": 72
+        },
+        "1|little": {
+          "base": 25,
+          "energy": 24,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 1,
+          "n": 36
+        }
+      },
+      "base": 150,
+      "energy": 142,
+      "adjacent_energy_same_test": 119,
+      "wrong_to_correct": 4,
+      "correct_to_wrong": 12,
+      "families": {
+        "2": {
+          "base": 26,
+          "energy": 22,
+          "n": 36
+        },
+        "3": {
+          "base": 28,
+          "energy": 28,
+          "n": 36
+        },
+        "6": {
+          "base": 23,
+          "energy": 22,
+          "n": 36
+        },
+        "7": {
+          "base": 18,
+          "energy": 18,
+          "n": 36
+        },
+        "10": {
+          "base": 26,
+          "energy": 24,
+          "n": 36
+        },
+        "11": {
+          "base": 29,
+          "energy": 28,
+          "n": 36
+        }
+      }
+    },
+    "all|5": {
+      "n": 72,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 58,
+          "energy": 62,
+          "wrong_to_correct": 4,
+          "correct_to_wrong": 0,
+          "n": 72
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 36
+        },
+        "1|piper": {
+          "base": 46,
+          "energy": 46,
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 2,
+          "n": 72
+        },
+        "1|little": {
+          "base": 24,
+          "energy": 24,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 36
+        }
+      },
+      "base": 140,
+      "energy": 144,
+      "adjacent_energy_same_test": 118,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 2,
+      "families": {
+        "2": {
+          "base": 26,
+          "energy": 24,
+          "n": 36
+        },
+        "3": {
+          "base": 26,
+          "energy": 29,
+          "n": 36
+        },
+        "6": {
+          "base": 18,
+          "energy": 19,
+          "n": 36
+        },
+        "7": {
+          "base": 17,
+          "energy": 18,
+          "n": 36
+        },
+        "10": {
+          "base": 25,
+          "energy": 25,
+          "n": 36
+        },
+        "11": {
+          "base": 28,
+          "energy": 29,
+          "n": 36
+        }
+      }
+    },
+    "all|0": {
+      "n": 72,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 54,
+          "energy": 53,
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 3,
+          "n": 72
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 36
+        },
+        "1|piper": {
+          "base": 36,
+          "energy": 37,
+          "wrong_to_correct": 5,
+          "correct_to_wrong": 4,
+          "n": 72
+        },
+        "1|little": {
+          "base": 24,
+          "energy": 25,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 36
+        }
+      },
+      "base": 126,
+      "energy": 127,
+      "adjacent_energy_same_test": 106,
+      "wrong_to_correct": 8,
+      "correct_to_wrong": 7,
+      "families": {
+        "2": {
+          "base": 20,
+          "energy": 20,
+          "n": 36
+        },
+        "3": {
+          "base": 20,
+          "energy": 22,
+          "n": 36
+        },
+        "6": {
+          "base": 20,
+          "energy": 18,
+          "n": 36
+        },
+        "7": {
+          "base": 19,
+          "energy": 17,
+          "n": 36
+        },
+        "10": {
+          "base": 20,
+          "energy": 21,
+          "n": 36
+        },
+        "11": {
+          "base": 27,
+          "energy": 29,
+          "n": 36
+        }
+      }
+    },
+    "0|clean": {
+      "n": 24,
+      "views": 1,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 8,
+          "energy": 8,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 8
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 4
+        },
+        "1|piper": {
+          "base": 2,
+          "energy": 2,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 8
+        },
+        "1|little": {
+          "base": 4,
+          "energy": 4,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 4
+        }
+      },
+      "base": 14,
+      "energy": 14,
+      "adjacent_energy_same_test": 14,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "families": {
+        "2": {
+          "base": 6,
+          "energy": 6,
+          "n": 12
+        },
+        "3": {
+          "base": 8,
+          "energy": 8,
+          "n": 12
+        }
+      }
+    },
+    "0|20": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 24,
+          "energy": 24,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 14,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 2,
+          "n": 24
+        },
+        "1|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 50,
+      "energy": 48,
+      "adjacent_energy_same_test": 42,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 2,
+      "families": {
+        "2": {
+          "base": 20,
+          "energy": 18,
+          "n": 36
+        },
+        "3": {
+          "base": 30,
+          "energy": 30,
+          "n": 36
+        }
+      }
+    },
+    "0|10": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 23,
+          "energy": 22,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 1,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 19,
+          "energy": 16,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 4,
+          "n": 24
+        },
+        "1|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 54,
+      "energy": 50,
+      "adjacent_energy_same_test": 37,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 5,
+      "families": {
+        "2": {
+          "base": 26,
+          "energy": 22,
+          "n": 36
+        },
+        "3": {
+          "base": 28,
+          "energy": 28,
+          "n": 36
+        }
+      }
+    },
+    "0|5": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 22,
+          "energy": 23,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 18,
+          "energy": 18,
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 2,
+          "n": 24
+        },
+        "1|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 52,
+      "energy": 53,
+      "adjacent_energy_same_test": 36,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 2,
+      "families": {
+        "2": {
+          "base": 26,
+          "energy": 24,
+          "n": 36
+        },
+        "3": {
+          "base": 26,
+          "energy": 29,
+          "n": 36
+        }
+      }
+    },
+    "0|0": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 16,
+          "energy": 18,
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "1|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 40,
+      "energy": 42,
+      "adjacent_energy_same_test": 36,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 0,
+      "families": {
+        "2": {
+          "base": 20,
+          "energy": 20,
+          "n": 36
+        },
+        "3": {
+          "base": 20,
+          "energy": 22,
+          "n": 36
+        }
+      }
+    },
+    "1|clean": {
+      "n": 24,
+      "views": 1,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 8,
+          "energy": 8,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 8
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 4
+        },
+        "1|piper": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 8
+        },
+        "1|little": {
+          "base": 4,
+          "energy": 4,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 4
+        }
+      },
+      "base": 12,
+      "energy": 12,
+      "adjacent_energy_same_test": 12,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 0,
+      "families": {
+        "6": {
+          "base": 6,
+          "energy": 6,
+          "n": 12
+        },
+        "7": {
+          "base": 6,
+          "energy": 6,
+          "n": 12
+        }
+      }
+    },
+    "1|20": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 24,
+          "energy": 24,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 2,
+          "energy": 2,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "1|little": {
+          "base": 11,
+          "energy": 12,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 37,
+      "energy": 38,
+      "adjacent_energy_same_test": 36,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 0,
+      "families": {
+        "6": {
+          "base": 20,
+          "energy": 20,
+          "n": 36
+        },
+        "7": {
+          "base": 17,
+          "energy": 18,
+          "n": 36
+        }
+      }
+    },
+    "1|10": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 21,
+          "energy": 17,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 4,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 8,
+          "energy": 11,
+          "wrong_to_correct": 3,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "1|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 41,
+      "energy": 40,
+      "adjacent_energy_same_test": 37,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 4,
+      "families": {
+        "6": {
+          "base": 23,
+          "energy": 22,
+          "n": 36
+        },
+        "7": {
+          "base": 18,
+          "energy": 18,
+          "n": 36
+        }
+      }
+    },
+    "1|5": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 14,
+          "energy": 16,
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 9,
+          "energy": 9,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "1|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 35,
+      "energy": 37,
+      "adjacent_energy_same_test": 37,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 0,
+      "families": {
+        "6": {
+          "base": 18,
+          "energy": 19,
+          "n": 36
+        },
+        "7": {
+          "base": 17,
+          "energy": 18,
+          "n": 36
+        }
+      }
+    },
+    "1|0": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 15,
+          "energy": 15,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 12,
+          "energy": 8,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 4,
+          "n": 24
+        },
+        "1|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 39,
+      "energy": 35,
+      "adjacent_energy_same_test": 33,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 4,
+      "families": {
+        "6": {
+          "base": 20,
+          "energy": 18,
+          "n": 36
+        },
+        "7": {
+          "base": 19,
+          "energy": 17,
+          "n": 36
+        }
+      }
+    },
+    "2|clean": {
+      "n": 24,
+      "views": 1,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 7,
+          "energy": 8,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 8
+        },
+        "0|little": {
+          "base": 4,
+          "energy": 4,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 4
+        },
+        "1|piper": {
+          "base": 8,
+          "energy": 7,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 1,
+          "n": 8
+        },
+        "1|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 4
+        }
+      },
+      "base": 19,
+      "energy": 19,
+      "adjacent_energy_same_test": 16,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 1,
+      "families": {
+        "10": {
+          "base": 10,
+          "energy": 9,
+          "n": 12
+        },
+        "11": {
+          "base": 9,
+          "energy": 10,
+          "n": 12
+        }
+      }
+    },
+    "2|20": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 22,
+          "energy": 24,
+          "wrong_to_correct": 2,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 21,
+          "energy": 20,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 1,
+          "n": 24
+        },
+        "1|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 55,
+      "energy": 56,
+      "adjacent_energy_same_test": 47,
+      "wrong_to_correct": 2,
+      "correct_to_wrong": 1,
+      "families": {
+        "10": {
+          "base": 27,
+          "energy": 26,
+          "n": 36
+        },
+        "11": {
+          "base": 28,
+          "energy": 30,
+          "n": 36
+        }
+      }
+    },
+    "2|10": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 22,
+          "energy": 22,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 20,
+          "energy": 18,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 2,
+          "n": 24
+        },
+        "1|little": {
+          "base": 1,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 1,
+          "n": 12
+        }
+      },
+      "base": 55,
+      "energy": 52,
+      "adjacent_energy_same_test": 45,
+      "wrong_to_correct": 0,
+      "correct_to_wrong": 3,
+      "families": {
+        "10": {
+          "base": 26,
+          "energy": 24,
+          "n": 36
+        },
+        "11": {
+          "base": 29,
+          "energy": 28,
+          "n": 36
+        }
+      }
+    },
+    "2|5": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 22,
+          "energy": 23,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 19,
+          "energy": 19,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "1|little": {
+          "base": 0,
+          "energy": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 53,
+      "energy": 54,
+      "adjacent_energy_same_test": 45,
+      "wrong_to_correct": 1,
+      "correct_to_wrong": 0,
+      "families": {
+        "10": {
+          "base": 25,
+          "energy": 25,
+          "n": 36
+        },
+        "11": {
+          "base": 28,
+          "energy": 29,
+          "n": 36
+        }
+      }
+    },
+    "2|0": {
+      "n": 24,
+      "views": 3,
+      "by_role_engine": {
+        "0|piper": {
+          "base": 23,
+          "energy": 20,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 3,
+          "n": 24
+        },
+        "0|little": {
+          "base": 12,
+          "energy": 12,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "n": 12
+        },
+        "1|piper": {
+          "base": 12,
+          "energy": 17,
+          "wrong_to_correct": 5,
+          "correct_to_wrong": 0,
+          "n": 24
+        },
+        "1|little": {
+          "base": 0,
+          "energy": 1,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "n": 12
+        }
+      },
+      "base": 47,
+      "energy": 50,
+      "adjacent_energy_same_test": 37,
+      "wrong_to_correct": 6,
+      "correct_to_wrong": 3,
+      "families": {
+        "10": {
+          "base": 20,
+          "energy": 21,
+          "n": 36
+        },
+        "11": {
+          "base": 27,
+          "energy": 29,
+          "n": 36
+        }
+      }
+    }
+  },
+  "snr": {
+    "all|all|20": {
+      "n": 216,
+      "supported": 216,
+      "slot_min_median_max": [
+        8.20044080399806,
+        23.307452962728856,
+        27.965185344033454
+      ],
+      "window_min_median_max": [
+        12.093876224874695,
+        22.140057332806922,
+        25.772015113774344
+      ]
+    },
+    "all|all|10": {
+      "n": 216,
+      "supported": 216,
+      "slot_min_median_max": [
+        -2.8147228567812976,
+        13.128750818239103,
+        18.73799069296906
+      ],
+      "window_min_median_max": [
+        2.172950812824544,
+        11.964134706034423,
+        16.119587263474482
+      ]
+    },
+    "all|all|5": {
+      "n": 216,
+      "supported": 216,
+      "slot_min_median_max": [
+        -7.655055632533543,
+        8.147565880829092,
+        13.069157902311183
+      ],
+      "window_min_median_max": [
+        -2.8642768050070035,
+        7.076918514245963,
+        11.057095454766355
+      ]
+    },
+    "all|all|0": {
+      "n": 216,
+      "supported": 216,
+      "slot_min_median_max": [
+        -12.074029961898002,
+        3.247882204310622,
+        8.832740324813441
+      ],
+      "window_min_median_max": [
+        -7.604498051951154,
+        2.043180864881022,
+        5.675008014950632
+      ]
+    },
+    "all|0|20": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        13.157490226947095,
+        23.295026535137055,
+        26.359975986007193
+      ],
+      "window_min_median_max": [
+        12.093876224874695,
+        22.203795811900456,
+        25.220471830360175
+      ]
+    },
+    "all|0|10": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        1.9568896353005591,
+        13.307412495325195,
+        16.451293784998125
+      ],
+      "window_min_median_max": [
+        2.172950812824544,
+        12.18717053404304,
+        15.216070120632432
+      ]
+    },
+    "all|0|5": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        -1.507610963644689,
+        8.048134540804162,
+        11.961751148897346
+      ],
+      "window_min_median_max": [
+        -2.8642768050070035,
+        7.1583393460990195,
+        10.06171220900846
+      ]
+    },
+    "all|0|0": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        -6.732144752915444,
+        3.246790795832575,
+        6.198780052721343
+      ],
+      "window_min_median_max": [
+        -7.604498051951154,
+        2.1703666104359467,
+        4.975634376523628
+      ]
+    },
+    "all|1|20": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        8.20044080399806,
+        23.39963169047102,
+        27.965185344033454
+      ],
+      "window_min_median_max": [
+        14.199827336418014,
+        21.81994136000887,
+        25.772015113774344
+      ]
+    },
+    "all|1|10": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        -2.8147228567812976,
+        13.119164884794854,
+        18.73799069296906
+      ],
+      "window_min_median_max": [
+        3.9428900463677667,
+        11.763604125958443,
+        16.119587263474482
+      ]
+    },
+    "all|1|5": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        -7.655055632533543,
+        8.252990198445895,
+        13.069157902311183
+      ],
+      "window_min_median_max": [
+        -0.8974178847465921,
+        6.963111131782432,
+        11.057095454766355
+      ]
+    },
+    "all|1|0": {
+      "n": 108,
+      "supported": 108,
+      "slot_min_median_max": [
+        -12.074029961898002,
+        3.269646019370853,
+        8.832740324813441
+      ],
+      "window_min_median_max": [
+        -6.29758882767468,
+        1.7454889882003792,
+        5.675008014950632
+      ]
+    },
+    "0|all|20": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        21.761491331216526,
+        24.478782302217,
+        27.965185344033454
+      ],
+      "window_min_median_max": [
+        21.806094115108273,
+        23.674149686218414,
+        25.772015113774344
+      ]
+    },
+    "0|all|10": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        12.007529682303398,
+        14.684710916859707,
+        18.73799069296906
+      ],
+      "window_min_median_max": [
+        11.552216483819063,
+        13.792457753025777,
+        16.119587263474482
+      ]
+    },
+    "0|all|5": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        7.3324227950431204,
+        9.647335128909255,
+        13.069157902311183
+      ],
+      "window_min_median_max": [
+        6.641142044125504,
+        8.810848025095193,
+        11.057095454766355
+      ]
+    },
+    "0|all|0": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        1.5551811888404208,
+        4.5182613522673645,
+        8.832740324813441
+      ],
+      "window_min_median_max": [
+        1.521523913386558,
+        3.7193998457852686,
+        5.675008014950632
+      ]
+    },
+    "0|0|20": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        22.46099538878564,
+        24.573669125239398,
+        26.284603122762277
+      ],
+      "window_min_median_max": [
+        22.201884121955597,
+        23.5090005377291,
+        24.79957353776988
+      ]
+    },
+    "0|0|10": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        12.54079799654421,
+        14.533368268478178,
+        16.451293784998125
+      ],
+      "window_min_median_max": [
+        11.552216483819063,
+        13.553049312389724,
+        15.216070120632432
+      ]
+    },
+    "0|0|5": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        7.3324227950431204,
+        9.698743126208694,
+        11.961751148897346
+      ],
+      "window_min_median_max": [
+        6.641142044125504,
+        8.564925253513184,
+        10.06171220900846
+      ]
+    },
+    "0|0|0": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        1.5551811888404208,
+        4.551399132994914,
+        6.140766954379347
+      ],
+      "window_min_median_max": [
+        1.8904900707072583,
+        3.4399069135793745,
+        4.975634376523628
+      ]
+    },
+    "0|1|20": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        21.761491331216526,
+        24.472747773339954,
+        27.965185344033454
+      ],
+      "window_min_median_max": [
+        21.806094115108273,
+        23.95045353761175,
+        25.772015113774344
+      ]
+    },
+    "0|1|10": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        12.007529682303398,
+        14.707162440959394,
+        18.73799069296906
+      ],
+      "window_min_median_max": [
+        11.728218234070852,
+        14.05843348269214,
+        16.119587263474482
+      ]
+    },
+    "0|1|5": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        7.4766215242179035,
+        9.580758460283025,
+        13.069157902311183
+      ],
+      "window_min_median_max": [
+        6.718993109460599,
+        9.16194153272956,
+        11.057095454766355
+      ]
+    },
+    "0|1|0": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        2.427242435537859,
+        4.485491228197498,
+        8.832740324813441
+      ],
+      "window_min_median_max": [
+        1.521523913386558,
+        4.158417021612753,
+        5.675008014950632
+      ]
+    },
+    "1|all|20": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        18.14315165476105,
+        23.751362498714947,
+        26.359975986007193
+      ],
+      "window_min_median_max": [
+        19.63947870744952,
+        22.309936736914384,
+        25.220471830360175
+      ]
+    },
+    "1|all|10": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        8.943060365364646,
+        13.775723849298345,
+        16.63456072335398
+      ],
+      "window_min_median_max": [
+        9.759422383377533,
+        12.341702536751033,
+        14.804240043462384
+      ]
+    },
+    "1|all|5": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        4.161671370605347,
+        8.720928882857038,
+        11.763538774430097
+      ],
+      "window_min_median_max": [
+        4.665428660359585,
+        7.174805690297876,
+        10.181625292304684
+      ]
+    },
+    "1|all|0": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        -1.4356792632660653,
+        3.6612740437210727,
+        6.5235998681669916
+      ],
+      "window_min_median_max": [
+        -0.5168667685435835,
+        2.2413841974417315,
+        5.02683118514733
+      ]
+    },
+    "1|0|20": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        18.14315165476105,
+        23.664753386073453,
+        26.359975986007193
+      ],
+      "window_min_median_max": [
+        20.00174585219016,
+        22.320597077484976,
+        25.220471830360175
+      ]
+    },
+    "1|0|10": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        8.943060365364646,
+        13.775723849298345,
+        16.374357362407686
+      ],
+      "window_min_median_max": [
+        10.102072112136153,
+        12.553625061248756,
+        14.804240043462384
+      ]
+    },
+    "1|0|5": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        4.161671370605347,
+        8.589838107260423,
+        11.076890768327424
+      ],
+      "window_min_median_max": [
+        5.537889391854396,
+        7.350381429804638,
+        9.731898682813728
+      ]
+    },
+    "1|0|0": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        -1.4356792632660653,
+        3.7953534371183753,
+        6.198780052721343
+      ],
+      "window_min_median_max": [
+        0.21296525957624102,
+        2.317365894364686,
+        4.61895353262613
+      ]
+    },
+    "1|1|20": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        20.78135730286114,
+        23.833306106456433,
+        26.06055433974288
+      ],
+      "window_min_median_max": [
+        19.63947870744952,
+        22.309936736914384,
+        24.928507657590643
+      ]
+    },
+    "1|1|10": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        10.627692999238697,
+        13.737532584178705,
+        16.63456072335398
+      ],
+      "window_min_median_max": [
+        9.759422383377533,
+        12.00144036459712,
+        14.746516969111653
+      ]
+    },
+    "1|1|5": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        5.837306591759148,
+        8.75940818071112,
+        11.763538774430097
+      ],
+      "window_min_median_max": [
+        4.665428660359585,
+        7.072318074660681,
+        10.181625292304684
+      ]
+    },
+    "1|1|0": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        1.023179235489092,
+        3.5089080691166323,
+        6.5235998681669916
+      ],
+      "window_min_median_max": [
+        -0.5168667685435835,
+        2.086418862813282,
+        5.02683118514733
+      ]
+    },
+    "2|all|20": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        8.20044080399806,
+        14.472595802019594,
+        19.371328124337104
+      ],
+      "window_min_median_max": [
+        12.093876224874695,
+        16.500562343429664,
+        20.183240615424562
+      ]
+    },
+    "2|all|10": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        -2.8147228567812976,
+        4.696852804495052,
+        8.872153518068282
+      ],
+      "window_min_median_max": [
+        2.172950812824544,
+        6.316304306960724,
+        10.670540384287765
+      ]
+    },
+    "2|all|5": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        -7.655055632533543,
+        -0.20996966227184138,
+        4.3436358412323415
+      ],
+      "window_min_median_max": [
+        -2.8642768050070035,
+        1.3621149822815597,
+        5.5031179402433485
+      ]
+    },
+    "2|all|0": {
+      "n": 72,
+      "supported": 72,
+      "slot_min_median_max": [
+        -12.074029961898002,
+        -5.111617989934959,
+        -0.9287471120037554
+      ],
+      "window_min_median_max": [
+        -7.604498051951154,
+        -3.6093108718753006,
+        0.7617560688018172
+      ]
+    },
+    "2|0|20": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        13.157490226947095,
+        15.355119715150327,
+        19.371328124337104
+      ],
+      "window_min_median_max": [
+        12.093876224874695,
+        16.311468594658198,
+        19.701155902597623
+      ]
+    },
+    "2|0|10": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        1.9568896353005591,
+        5.627969474707321,
+        8.872153518068282
+      ],
+      "window_min_median_max": [
+        2.172950812824544,
+        6.046864820755243,
+        9.227503518555439
+      ]
+    },
+    "2|0|5": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        -1.507610963644689,
+        0.3574178750560927,
+        4.3436358412323415
+      ],
+      "window_min_median_max": [
+        -2.8642768050070035,
+        1.1019188577872843,
+        4.557960728733705
+      ]
+    },
+    "2|0|0": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        -6.732144752915444,
+        -4.761207264142524,
+        -0.9287471120037554
+      ],
+      "window_min_median_max": [
+        -7.604498051951154,
+        -3.8582944891160644,
+        -0.5390658946752047
+      ]
+    },
+    "2|1|20": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        8.20044080399806,
+        13.307866933495758,
+        18.151678573065965
+      ],
+      "window_min_median_max": [
+        14.199827336418014,
+        16.500562343429664,
+        20.183240615424562
+      ]
+    },
+    "2|1|10": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        -2.8147228567812976,
+        3.5468004549383294,
+        8.626521846705149
+      ],
+      "window_min_median_max": [
+        3.9428900463677667,
+        6.3957469497372275,
+        10.670540384287765
+      ]
+    },
+    "2|1|5": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        -7.655055632533543,
+        -1.6369349241839521,
+        3.5119691545196936
+      ],
+      "window_min_median_max": [
+        -0.8974178847465921,
+        1.429489495527151,
+        5.5031179402433485
+      ]
+    },
+    "2|1|0": {
+      "n": 36,
+      "supported": 36,
+      "slot_min_median_max": [
+        -12.074029961898002,
+        -6.674838197852333,
+        -1.9198216598815354
+      ],
+      "window_min_median_max": [
+        -6.29758882767468,
+        -3.519768565391976,
+        0.7617560688018172
+      ]
+    }
+  },
+  "scope": "Same exposed V1306 confirmation, no new audio or fresh confirmation; capacity-matched 39 log-Mel shape coordinates plus zero or energy coordinate. Retention tested on fixed local oracle window, no event acceptance.",
+  "decision": "REJECTED_AS_IMMEDIATE_FIX"
+}

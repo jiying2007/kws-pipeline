@@ -1641,3 +1641,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1305–V1306：原生生成时标与监督辨别
 
 [实验与复现](NATIVE_DURATION_LOCAL_SUPERVISION.zh-CN.md)。
+
+### V1307：保留能量坐标消融
+
+[实验与复现](ENERGY_RETENTION.zh-CN.md)。
