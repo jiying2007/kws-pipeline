@@ -1581,3 +1581,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1290：完整音素链与独立音素循环竞争
 
 [实训及同跨度C11回放](PHONE_LOOP.zh-CN.md)，[通用核和复现](PHONE_LOOP_REPRODUCE.md)。
+
+### V1291：加权 CTC 结构化背景同跨度归因
+
+[冻结重评分的真实证据](WEIGHTED_CTC_ATTRIBUTION.zh-CN.md)，[通用稀疏拓扑核及复现](WEIGHTED_CTC_ATTRIBUTION_REPRODUCE.md)。

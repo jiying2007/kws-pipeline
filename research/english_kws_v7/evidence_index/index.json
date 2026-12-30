@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1290
+    1291
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15864,6 +15864,23 @@
         "结论REJECTED；不盲调时长/先验。聚合SHA 9d3f84395004ec7d88a2814b5b4b8796340d8f459b2e1c2765ade9730c0608d5。无权重晋升。"
       ],
       "next_step": "保持双词V3，下一代保留CTC稀疏blank语义、显式非语音类以及独立学习的音素语言图权重（CTC-CRF式精确同跨度分母，不是全后验和log1），先确认数学范畴/真实声学师模上界，再用固定全事件评测判断是否迁移。禁止继续同稠密占用调参。"
+    },
+    {
+      "id": "V1291",
+      "versions": [
+        1291
+      ],
+      "title": "稀疏CTC加权独立分母同跨度数学与真实事件归因",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "两套既有冻结稀疏头V1285 ctx6及V1282 pure预算，独立TRAIN canonical音素平滑unigram，不用目标/真人或CAL/CHECK，权重仅新collapsed音素消耗，blank及raw重复不消耗，blank后同音素新发射。无EOS，精确有限时域路径partition。logN+logW−logZ为加权路径posterior；logN−logZ仅contrast；同跨度无权重分母必抵消。",
+        "6个物理过去窗口24/40/56/72/96/112帧、80ms释放，完整span原raw、weighted、contrast、加V1289独立speech窗口因子一次复合分数四臂，每头一次共享native计算。真实256头前向、231464独立分母、5866096关键词跨度、128实际speech流复用；4测试穷举/重复/同跨度/C11 -O0/-O2及prefix/inventory不变；48实际跨度原生误差2.84e-14。历史recent基线精确cache独立指标。",
+        "1416同跨度归因行，两头各222同长度正/近组：ctx6 raw/contrast174/222、weighted161/222（23翻转）；pure raw/contrast183/222、weighted178/222（19翻转）；同跨度margin误差≤7.11e-15。两头各520244可用tick/query，weighted与contrast恒定logW/L偏移误差≤1.06e-6，宽度极近tie差5；raw至weighted改变333662及173352物理span。不能把语言权重或窗口切换误认声学收益。",
+        "固定旧TRAIN→旧HOLD及已暴露V1283 CAL→CHECK的同一政策，8个候选分数所有旧HOLD 0/48每条件、CHECK0/64每条件且无误；CTC recent基线CHECK同样0/64。pure原及contrast CHECK相对54/64每条件，weighted52/64；独立speech因子不恢复事件。不降低V3。无训练更新/候选权重。",
+        "结论REJECTED，聚合SHA b80c018daba47f5e9f3de29301dddfa19c1d63961982a03da42d5ef7837f67d8。"
+      ],
+      "next_step": "拒绝冻结语言先验和独立背景分母重评分扩张。若进行真正CTC-CRF实训，需显式非语音类别与CTC null分离、独立加权图完整可微partition、同预算正负监督对照及固定新词族根噪声事件验收。否则优先更强因果声学师模上界，禁止靠阈值制造收益。双词V3不变。"
     }
   ]
 }
