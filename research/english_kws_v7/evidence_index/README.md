@@ -1617,3 +1617,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1299：声学因子与条件完成
 
 [拆解及条件竞争](ACOUSTIC_FACTOR_COMPLETION.zh-CN.md)，[复现](ACOUSTIC_FACTOR_COMPLETION_REPRODUCE.md)。
+
+### V1300：因果波形处理与身份
+
+[真实教师波形重推理](CAUSAL_WIENER_IDENTITY.zh-CN.md)，[复现](CAUSAL_WIENER_IDENTITY_REPRODUCE.md)。

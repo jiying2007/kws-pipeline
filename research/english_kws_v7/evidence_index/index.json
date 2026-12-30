@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1299
+    1300
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16012,6 +16012,22 @@
         "原V1295 CAL transfer，V1298 raw ZIPA2/0误3/2、条件ratio3/2误3/3；TIMIT5/2误4/1到5/2误5/2（每条件8）。条件D阈守门仍无共同优势，旧绝对N guard不恢复。独立新CAL敏感性仍不支配。淘汰进一步count/ratio/blank-scale迭代，归因方法保留。优先用可执行声学输入/表示改进验证条件身份，并跟踪干净损伤。聚合SHA 96ff09bd092f9643828ac02bf0eea11c04b992976b17e34e8517f5014a61972f."
       ],
       "next_step": "以真实因果波形处理和同物理支撑教师重跑测试语音身份恢复，含干净/噪声和已知噪声PSD仅诊断；若无共同收益转向噪声鲁棒teacher/student语音表示训练。V3不降低、双词保留、正式模型未落地。"
+    },
+    {
+      "id": "V1300",
+      "versions": [
+        1300
+      ],
+      "title": "因果波形Wiener候选及已知噪声PSD上界，实际教师重推理",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1299条件身份损失后，固定一项因果WOLA 20ms/10ms hop、past/current 100帧minimum、decision-directed gain，另同增益律已知噪声PSD oracle仅诊断。复用V1298八实际流96.545s，共12波形。原始/候选均额外10ms标称release时钟，bypass bit exact无右pad；5自动测试normal/-O/-OO通过；复算12波形完全一致，独立审查通过，888缓存行当前PCM及posterior/model SHA核对。Python研究原型非audio-pipeline和SSC305产品代码。",
+        "两教师各444真实物理窗口（296候选148oracle），ZIPA444/TIMIT180模型调用，后者12批/单窗对照最大差0。8808实际G24新路径。候选噪声槽误差信噪比改善1.17至5.40dB，但干净误差SNR仅10.68至13.71dB，有语音损伤。离线批计算不等于端侧实时。",
+        "CHECK每条件8，旧阈同10ms延后raw：ZIPA raw2/0误3/2，候选2/1误4/3，oracle noise3误3。TIMIT raw5/3误4/0，候选4/3误3/2，oracle noise3误3。独立CAL敏感性仍不支配，无新正式模型。标称延迟导致旧V1298 collar个别差异，不算声学收益。",
+        "同物理帧clean参考weighted conditional L1，ZIPA noise0.900到candidate0.726到oracle0.547，TIMIT0.985到0.676到0.463；干净处理增加0.233与0.149。音素条件分布代理改善未变成可靠全词回调，oracle亦不足。淘汰简单Wiener候选及无收益增益搜索，保留可执行验证原型和归因。聚合SHA 76738a6dda79a25a96e7ac264fcafea9f0b9173b978004e6401ef94b2800a064."
+      ],
+      "next_step": "转向完整序列身份与开放拒绝一致的噪声鲁棒大teacher原生表示适配，再迁移小型端侧；双词V3不降低，正式模型未落地。"
     }
   ]
 }
