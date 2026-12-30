@@ -1577,3 +1577,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1289：连续窗音频–音频辨别与显式背景竞争
 
 [等预算实训与实际事件](CONTINUOUS_WINDOW.zh-CN.md)，[通用池化/模型及复现](CONTINUOUS_WINDOW_REPRODUCE.md)。
+
+### V1290：完整音素链与独立音素循环竞争
+
+[实训及同跨度C11回放](PHONE_LOOP.zh-CN.md)，[通用核和复现](PHONE_LOOP_REPRODUCE.md)。

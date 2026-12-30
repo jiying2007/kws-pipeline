@@ -1980,6 +1980,15 @@
         1288
       ],
       "prefix_sha256": "97091c4b8561c454dc2b38d5d67546b9e2fe06f91640905b3105e7e5f31aa0dc"
+    },
+    {
+      "source_commit": "04d4a395f1bd308d243f622110d0f390ffc95fdf",
+      "record_count": 895,
+      "version_span": [
+        8,
+        1289
+      ],
+      "prefix_sha256": "70c53870417415a5d219b37effaa90794253f5283dddbe22c9b7e93fb89c5878"
     }
   ]
 }
