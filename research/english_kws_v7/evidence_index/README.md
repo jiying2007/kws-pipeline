@@ -1573,3 +1573,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1288：新词族严格匹配自由解码困难负例
 
 [实际双向回放及淘汰结论](FRESH_BEAM_RECIPROCAL.zh-CN.md)，[通用契约与复现](FRESH_BEAM_RECIPROCAL_REPRODUCE.md)。
+
+### V1289：连续窗音频–音频辨别与显式背景竞争
+
+[等预算实训与实际事件](CONTINUOUS_WINDOW.zh-CN.md)，[通用池化/模型及复现](CONTINUOUS_WINDOW_REPRODUCE.md)。
