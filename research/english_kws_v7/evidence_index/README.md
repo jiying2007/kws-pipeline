@@ -1597,3 +1597,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1294：物理帧所有权与新完成
 
 [实际教师回放和持久状态对照](OWNED_COMPLETION.zh-CN.md)，[原生核、测试和复现](OWNED_COMPLETION_REPRODUCE.md)。
+
+### V1295：独立短释放与重复事件
+
+[独立词族与长间隔分裂归因](FRESH_OWNED_COMPLETION.zh-CN.md)，[一对一事件和复现](FRESH_OWNED_COMPLETION_REPRODUCE.md)。
