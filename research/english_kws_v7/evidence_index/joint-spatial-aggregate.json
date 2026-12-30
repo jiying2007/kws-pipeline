@@ -1,0 +1,2890 @@
+{
+  "scope": "Ordinary synthetic research only. New render in two acoustic roots, one voice per root; restored design disjoint bounded. All physical clips and paired conditions held. No pure target evaluation, no new training, no natural or SSC305 acceptance.",
+  "renders": 96,
+  "render_seconds": 98.24725,
+  "streams": 24,
+  "valid_DSP_runs": 576,
+  "DSP": {
+    "quiet|mic0": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 235.08435236629225,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "quiet|bf": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 235.08435236629225,
+      "clipped": 0.0,
+      "average_max_lsb": 0.0
+    },
+    "quiet|blend": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 235.08435236629225,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "lateral_noise|mic0": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 10.000004097128,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "lateral_noise|bf": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 14.0391231707879,
+      "clipped": 0.0,
+      "average_max_lsb": 1.0
+    },
+    "lateral_noise|blend": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 12.629019923022007,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "offaxis_quiet|mic0": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 235.08435236629225,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "offaxis_quiet|bf": {
+      "sisdr": 12.985759960466416,
+      "paired_error": 234.79122182357938,
+      "clipped": 0.0,
+      "average_max_lsb": 1.0
+    },
+    "offaxis_quiet|blend": {
+      "sisdr": 19.222518423676735,
+      "paired_error": 234.85981512929098,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "offaxis_speech|mic0": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 5.000000062969654,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "offaxis_speech|bf": {
+      "sisdr": 12.985759960466416,
+      "paired_error": 4.932166061587008,
+      "clipped": 0.0,
+      "average_max_lsb": 1.0
+    },
+    "offaxis_speech|blend": {
+      "sisdr": 19.222518423676735,
+      "paired_error": 4.94989625725867,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "coincident_speech|mic0": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 5.000000062969654,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "coincident_speech|bf": {
+      "sisdr": 12.985759960466416,
+      "paired_error": 5.067012219092035,
+      "clipped": 0.0,
+      "average_max_lsb": 1.0
+    },
+    "coincident_speech|blend": {
+      "sisdr": 19.222518423676735,
+      "paired_error": 5.049688103398669,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "swapped_offaxis_speech|mic0": {
+      "sisdr": 6.516654007808207,
+      "paired_error": 4.999911799615689,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "swapped_offaxis_speech|bf": {
+      "sisdr": 12.985759960466416,
+      "paired_error": 4.932166061587008,
+      "clipped": 0.0,
+      "average_max_lsb": 1.0
+    },
+    "swapped_offaxis_speech|blend": {
+      "sisdr": 9.24248387006601,
+      "paired_error": 4.949820628659958,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "diffuse_noise|mic0": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 10.000004097128,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    },
+    "diffuse_noise|bf": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 13.013134102966445,
+      "clipped": 0.0,
+      "average_max_lsb": 1.0
+    },
+    "diffuse_noise|blend": {
+      "sisdr": 235.08408084913356,
+      "paired_error": 12.043190516253487,
+      "clipped": 0.0,
+      "average_max_lsb": null
+    }
+  },
+  "blend_core_sha": "688d579d3153c72d56343a0ed61da6192d24dc534910a7acdff9cab45c11d535",
+  "hardened_replay_checks": 336,
+  "hardened_replay_max_lsb": 0,
+  "teacher_qualification": {
+    "A|0|all": 12,
+    "A|1|all": 12,
+    "A|2|all": 12,
+    "A|3|all": 12,
+    "B|0|all": 12,
+    "B|1|all": 12,
+    "B|2|all": 12,
+    "B|3|all": 12,
+    "A|0|two_teachers": 11,
+    "A|1|two_teachers": 10,
+    "A|1|two_roots": 10,
+    "A|2|two_teachers": 12,
+    "A|2|two_roots": 12,
+    "A|3|two_teachers": 12,
+    "A|3|two_roots": 12,
+    "A|0|two_roots": 10,
+    "B|0|two_teachers": 10,
+    "B|0|two_roots": 8,
+    "B|1|two_teachers": 12,
+    "B|1|two_roots": 12,
+    "B|2|two_teachers": 12,
+    "B|2|two_roots": 12,
+    "B|3|two_teachers": 11,
+    "B|3|two_roots": 10
+  },
+  "clean_exact_ties": {
+    "zipa": 0,
+    "timit": 0
+  },
+  "teachers": {
+    "zipa": {
+      "receipt": {
+        "actual_encoder_forwards": 1728,
+        "actual_exact_variant_paths": 165888,
+        "cal_forward": 0,
+        "seconds": 740.5737401349998,
+        "peak_rss_kib": 1956664,
+        "scores_sha": "683461377a126627f5d7d15e4de5092e435635ab2be0a94428904be89009a23f"
+      },
+      "model_sha": "13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5",
+      "results": {
+        "quiet|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 12,
+              "hit_both": 12,
+              "qualified": 10,
+              "qualified_hit_both": 10
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 200,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 104,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 10
+          },
+          "qualified_open_both": {
+            "A": 8,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "quiet|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 12,
+              "hit_both": 12,
+              "qualified": 10,
+              "qualified_hit_both": 10
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 200,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 104,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 10
+          },
+          "qualified_open_both": {
+            "A": 8,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "quiet|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 12,
+              "hit_both": 12,
+              "qualified": 10,
+              "qualified_hit_both": 10
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 200,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 104,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 10
+          },
+          "qualified_open_both": {
+            "A": 8,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "lateral_noise|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 10,
+              "hit_both": 9,
+              "qualified": 10,
+              "qualified_hit_both": 7
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 212,
+              "hit_any": 5,
+              "hit_both": 4,
+              "qualified": 472,
+              "qualified_hit_both": 3
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 92,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 9,
+              "hit_any": 8,
+              "hit_both": 6,
+              "qualified": 8,
+              "qualified_hit_both": 5
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 3,
+            "B": 6
+          },
+          "qualified_open_both": {
+            "A": 3,
+            "B": 5
+          },
+          "false_query_count": 3,
+          "negative_count": 5
+        },
+        "lateral_noise|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 12,
+              "hit_both": 12,
+              "qualified": 10,
+              "qualified_hit_both": 10
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 206,
+              "hit_any": 4,
+              "hit_both": 4,
+              "qualified": 472,
+              "qualified_hit_both": 2
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 101,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 8,
+              "hit_both": 7,
+              "qualified": 8,
+              "qualified_hit_both": 6
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 6,
+            "B": 7
+          },
+          "qualified_open_both": {
+            "A": 6,
+            "B": 6
+          },
+          "false_query_count": 3,
+          "negative_count": 4
+        },
+        "lateral_noise|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 11,
+              "hit_both": 11,
+              "qualified": 10,
+              "qualified_hit_both": 9
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 212,
+              "hit_any": 4,
+              "hit_both": 4,
+              "qualified": 472,
+              "qualified_hit_both": 2
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 95,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 9,
+              "hit_both": 7,
+              "qualified": 8,
+              "qualified_hit_both": 6
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 5,
+            "B": 7
+          },
+          "qualified_open_both": {
+            "A": 5,
+            "B": 6
+          },
+          "false_query_count": 3,
+          "negative_count": 4
+        },
+        "offaxis_quiet|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 12,
+              "hit_both": 12,
+              "qualified": 10,
+              "qualified_hit_both": 10
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 200,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 104,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 10
+          },
+          "qualified_open_both": {
+            "A": 8,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "offaxis_quiet|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 12,
+              "hit_both": 12,
+              "qualified": 10,
+              "qualified_hit_both": 10
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 201,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 104,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 10,
+              "hit_both": 9,
+              "qualified": 8,
+              "qualified_hit_both": 6
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 9
+          },
+          "qualified_open_both": {
+            "A": 8,
+            "B": 6
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "offaxis_quiet|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 12,
+              "hit_both": 12,
+              "qualified": 10,
+              "qualified_hit_both": 10
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 198,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 102,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 10
+          },
+          "qualified_open_both": {
+            "A": 8,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "offaxis_speech|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 9,
+              "hit_any": 5,
+              "hit_both": 2,
+              "qualified": 10,
+              "qualified_hit_both": 1
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 146,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 68,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 6,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 8,
+              "qualified_hit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 2
+          },
+          "qualified_open_both": {
+            "A": 1
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "offaxis_speech|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 4,
+              "hit_both": 3,
+              "qualified": 10,
+              "qualified_hit_both": 2
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 141,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 61,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 5,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 8,
+              "qualified_hit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 3
+          },
+          "qualified_open_both": {
+            "A": 2
+          },
+          "false_query_count": 0,
+          "negative_count": 0
+        },
+        "offaxis_speech|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 9,
+              "hit_any": 4,
+              "hit_both": 2,
+              "qualified": 10,
+              "qualified_hit_both": 1
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 134,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 63,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 8,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 8,
+              "qualified_hit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 2
+          },
+          "qualified_open_both": {
+            "A": 1
+          },
+          "false_query_count": 0,
+          "negative_count": 0
+        }
+      }
+    },
+    "timit": {
+      "receipt": {
+        "actual_encoder_forwards": 1728,
+        "actual_exact_variant_paths": 1734912,
+        "cal_forward": 0,
+        "seconds": 918.994418022,
+        "peak_rss_kib": 1823532,
+        "scores_sha": "9188171497d7f30e06fddd63860dd03baa67d71b1be57a307ed96b8639371255"
+      },
+      "model_sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8",
+      "results": {
+        "quiet|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 10,
+              "qualified_hit_both": 9
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 211,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 155,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 10,
+              "hit_both": 9,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 8
+          },
+          "qualified_open_both": {
+            "A": 9,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "quiet|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 10,
+              "qualified_hit_both": 9
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 211,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 155,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 10,
+              "hit_both": 9,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 8
+          },
+          "qualified_open_both": {
+            "A": 9,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "quiet|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 10,
+              "qualified_hit_both": 9
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 211,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 155,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 10,
+              "hit_both": 9,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 8
+          },
+          "qualified_open_both": {
+            "A": 9,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "lateral_noise|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 9,
+              "hit_any": 5,
+              "hit_both": 3,
+              "qualified": 10,
+              "qualified_hit_both": 3
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 192,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 183,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 9,
+              "hit_any": 7,
+              "hit_both": 7,
+              "qualified": 8,
+              "qualified_hit_both": 5
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 4,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 3,
+            "B": 7
+          },
+          "qualified_open_both": {
+            "A": 3,
+            "B": 5
+          },
+          "false_query_count": 0,
+          "negative_count": 0
+        },
+        "lateral_noise|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 7,
+              "hit_both": 7,
+              "qualified": 10,
+              "qualified_hit_both": 7
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 185,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 180,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 8,
+              "hit_both": 6,
+              "qualified": 8,
+              "qualified_hit_both": 6
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 3,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 12,
+              "qualified_hit_both": 1
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 7,
+            "B": 4
+          },
+          "qualified_open_both": {
+            "A": 7,
+            "B": 4
+          },
+          "false_query_count": 2,
+          "negative_count": 2
+        },
+        "lateral_noise|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 7,
+              "hit_both": 6,
+              "qualified": 10,
+              "qualified_hit_both": 6
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 195,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 177,
+              "hit_any": 2,
+              "hit_both": 1,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 8,
+              "hit_both": 7,
+              "qualified": 8,
+              "qualified_hit_both": 5
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 3,
+              "hit_any": 3,
+              "hit_both": 3,
+              "qualified": 12,
+              "qualified_hit_both": 3
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 6,
+            "B": 1
+          },
+          "qualified_open_both": {
+            "A": 6,
+            "B": 0
+          },
+          "false_query_count": 5,
+          "negative_count": 5
+        },
+        "offaxis_quiet|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 10,
+              "qualified_hit_both": 9
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 211,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 155,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 10,
+              "hit_both": 9,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 8
+          },
+          "qualified_open_both": {
+            "A": 9,
+            "B": 7
+          },
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "offaxis_quiet|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 10,
+              "qualified_hit_both": 9
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 216,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 154,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 10,
+              "hit_both": 9,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 9
+          },
+          "qualified_open_both": {
+            "A": 9,
+            "B": 7
+          },
+          "false_query_count": 0,
+          "negative_count": 0
+        },
+        "offaxis_quiet|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 10,
+              "hit_both": 10,
+              "qualified": 10,
+              "qualified_hit_both": 9
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 212,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 153,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 12,
+              "hit_any": 11,
+              "hit_both": 11,
+              "qualified": 8,
+              "qualified_hit_both": 7
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {
+            "A": 10,
+            "B": 11
+          },
+          "qualified_open_both": {
+            "A": 9,
+            "B": 7
+          },
+          "false_query_count": 0,
+          "negative_count": 0
+        },
+        "offaxis_speech|mic0": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 8,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 169,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 197,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 3,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 8,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 8,
+              "qualified_hit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 3,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 12,
+              "qualified_hit_both": 1
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {},
+          "qualified_open_both": {},
+          "false_query_count": 1,
+          "negative_count": 1
+        },
+        "offaxis_speech|bf": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 11,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 179,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 206,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 6,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 8,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 8,
+              "qualified_hit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 2,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 4,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {},
+          "qualified_open_both": {},
+          "false_query_count": 0,
+          "negative_count": 0
+        },
+        "offaxis_speech|blend": {
+          "strata": {
+            "A|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 1,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|unrelated": {
+              "n": 528,
+              "win_both": 175,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 472,
+              "qualified_hit_both": 0
+            },
+            "B|unrelated": {
+              "n": 528,
+              "win_both": 208,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 474,
+              "qualified_hit_both": 0
+            },
+            "A|sub": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            },
+            "A|del": {
+              "n": 12,
+              "win_both": 3,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "A|body": {
+              "n": 12,
+              "win_both": 0,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "win_both": 10,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 8,
+              "qualified_hit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "win_both": 2,
+              "hit_any": 1,
+              "hit_both": 1,
+              "qualified": 12,
+              "qualified_hit_both": 1
+            },
+            "B|del": {
+              "n": 12,
+              "win_both": 3,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 12,
+              "qualified_hit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "win_both": 1,
+              "hit_any": 0,
+              "hit_both": 0,
+              "qualified": 10,
+              "qualified_hit_both": 0
+            }
+          },
+          "open_both": {},
+          "qualified_open_both": {},
+          "false_query_count": 1,
+          "negative_count": 1
+        }
+      }
+    }
+  },
+  "teacher_gates": {
+    "zipa": {
+      "conditions": [
+        {
+          "condition": "quiet",
+          "qualified_open_non_degrade": true,
+          "all_open_non_degrade": true,
+          "new_negative": 0,
+          "removed_negative": 0,
+          "offaxis_gain": false
+        },
+        {
+          "condition": "lateral_noise",
+          "qualified_open_non_degrade": false,
+          "all_open_non_degrade": false,
+          "new_negative": 0,
+          "removed_negative": 0,
+          "offaxis_gain": false
+        },
+        {
+          "condition": "offaxis_quiet",
+          "qualified_open_non_degrade": true,
+          "all_open_non_degrade": true,
+          "new_negative": 0,
+          "removed_negative": 0,
+          "offaxis_gain": true
+        },
+        {
+          "condition": "offaxis_speech",
+          "qualified_open_non_degrade": false,
+          "all_open_non_degrade": false,
+          "new_negative": 0,
+          "removed_negative": 0,
+          "offaxis_gain": false
+        }
+      ],
+      "pass_frozen": false
+    },
+    "timit": {
+      "conditions": [
+        {
+          "condition": "quiet",
+          "qualified_open_non_degrade": true,
+          "all_open_non_degrade": true,
+          "new_negative": 0,
+          "removed_negative": 0,
+          "offaxis_gain": false
+        },
+        {
+          "condition": "lateral_noise",
+          "qualified_open_non_degrade": false,
+          "all_open_non_degrade": false,
+          "new_negative": 4,
+          "removed_negative": 1,
+          "offaxis_gain": false
+        },
+        {
+          "condition": "offaxis_quiet",
+          "qualified_open_non_degrade": true,
+          "all_open_non_degrade": true,
+          "new_negative": 0,
+          "removed_negative": 0,
+          "offaxis_gain": false
+        },
+        {
+          "condition": "offaxis_speech",
+          "qualified_open_non_degrade": true,
+          "all_open_non_degrade": true,
+          "new_negative": 1,
+          "removed_negative": 0,
+          "offaxis_gain": false
+        }
+      ],
+      "pass_frozen": false
+    }
+  },
+  "student": {
+    "models": {
+      "A": "f23e9c5b11741e7e8b353966eeb6eb95c956330827c89c26c0accf2ea71c50ae",
+      "B": "d9fc525ae915d2a4e12abfe8edabc55aef797d138289080e642b0b7337cafbc1"
+    },
+    "metrics": {
+      "quiet|mic0": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 2,
+          "B": 2
+        },
+        "false": {
+          "A": 32,
+          "B": 9
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 4,
+          "min": -144.375,
+          "max": 143.625
+        }
+      },
+      "quiet|bf": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 2,
+          "B": 2
+        },
+        "false": {
+          "A": 32,
+          "B": 9
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 4,
+          "min": -144.375,
+          "max": 143.625
+        }
+      },
+      "quiet|blend": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 2,
+          "B": 2
+        },
+        "false": {
+          "A": 32,
+          "B": 9
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 4,
+          "min": -144.375,
+          "max": 143.625
+        }
+      },
+      "lateral_noise|mic0": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 0,
+          "B": 0
+        },
+        "false": {
+          "A": 13,
+          "B": 0
+        },
+        "seconds": 184.77,
+        "latency_ms": null
+      },
+      "lateral_noise|bf": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 2,
+          "B": 0
+        },
+        "false": {
+          "A": 11,
+          "B": 0
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 2,
+          "min": -91.0,
+          "max": 229.0
+        }
+      },
+      "lateral_noise|blend": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 1,
+          "B": 0
+        },
+        "false": {
+          "A": 5,
+          "B": 0
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 1,
+          "min": -91.0,
+          "max": -91.0
+        }
+      },
+      "offaxis_quiet|mic0": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 2,
+          "B": 2
+        },
+        "false": {
+          "A": 32,
+          "B": 9
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 4,
+          "min": -144.375,
+          "max": 143.625
+        }
+      },
+      "offaxis_quiet|bf": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 1,
+          "B": 0
+        },
+        "false": {
+          "A": 67,
+          "B": 1
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 1,
+          "min": 495.625,
+          "max": 495.625
+        }
+      },
+      "offaxis_quiet|blend": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 1,
+          "B": 3
+        },
+        "false": {
+          "A": 43,
+          "B": 6
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 4,
+          "min": -121.0,
+          "max": -91.25
+        }
+      },
+      "offaxis_speech|mic0": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 2,
+          "B": 0
+        },
+        "false": {
+          "A": 57,
+          "B": 8
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 2,
+          "min": 245.4375,
+          "max": 303.625
+        }
+      },
+      "offaxis_speech|bf": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 0,
+          "B": 0
+        },
+        "false": {
+          "A": 83,
+          "B": 2
+        },
+        "seconds": 184.77,
+        "latency_ms": null
+      },
+      "offaxis_speech|blend": {
+        "positive": {
+          "A": 12,
+          "B": 12
+        },
+        "hits": {
+          "A": 1,
+          "B": 0
+        },
+        "false": {
+          "A": 67,
+          "B": 6
+        },
+        "seconds": 184.77,
+        "latency_ms": {
+          "count": 1,
+          "min": 303.625,
+          "max": 303.625
+        }
+      }
+    },
+    "forwards": 600,
+    "cal_forwards": 66,
+    "paths": 656640,
+    "cal_paths": 63168,
+    "max_prefix_parity": 0.0,
+    "cal_metrics": {
+      "A|short": {
+        "near": {
+          "total": 24,
+          "hit": 0
+        },
+        "unrel": {
+          "total": 4374,
+          "hit": 0
+        },
+        "pos": {
+          "total": 8,
+          "hit": 0
+        }
+      },
+      "A|long": {
+        "near": {
+          "total": 24,
+          "hit": 0
+        },
+        "unrel": {
+          "total": 4372,
+          "hit": 0
+        },
+        "pos": {
+          "total": 8,
+          "hit": 0
+        }
+      },
+      "B|short": {
+        "near": {
+          "total": 24,
+          "hit": 0
+        },
+        "unrel": {
+          "total": 4373,
+          "hit": 0
+        },
+        "pos": {
+          "total": 8,
+          "hit": 0
+        }
+      },
+      "B|long": {
+        "near": {
+          "total": 24,
+          "hit": 0
+        },
+        "unrel": {
+          "total": 4374,
+          "hit": 0
+        },
+        "pos": {
+          "total": 8,
+          "hit": 0
+        }
+      }
+    },
+    "cal_sensitivity": {
+      "A|short": {
+        "positive_n": 8,
+        "positive_finite": 0,
+        "near_n": 24,
+        "unrelated_ticks": 4374,
+        "sensitivity": [
+          {
+            "target": 0.5,
+            "feasible": false
+          },
+          {
+            "target": 0.75,
+            "feasible": false
+          },
+          {
+            "target": 0.9,
+            "feasible": false
+          }
+        ]
+      },
+      "A|long": {
+        "positive_n": 8,
+        "positive_finite": 2,
+        "near_n": 24,
+        "unrelated_ticks": 4372,
+        "sensitivity": [
+          {
+            "target": 0.5,
+            "feasible": false
+          },
+          {
+            "target": 0.75,
+            "feasible": false
+          },
+          {
+            "target": 0.9,
+            "feasible": false
+          }
+        ]
+      },
+      "B|short": {
+        "positive_n": 8,
+        "positive_finite": 1,
+        "near_n": 24,
+        "unrelated_ticks": 4373,
+        "sensitivity": [
+          {
+            "target": 0.5,
+            "feasible": false
+          },
+          {
+            "target": 0.75,
+            "feasible": false
+          },
+          {
+            "target": 0.9,
+            "feasible": false
+          }
+        ]
+      },
+      "B|long": {
+        "positive_n": 8,
+        "positive_finite": 1,
+        "near_n": 24,
+        "unrelated_ticks": 4374,
+        "sensitivity": [
+          {
+            "target": 0.5,
+            "feasible": false
+          },
+          {
+            "target": 0.75,
+            "feasible": false
+          },
+          {
+            "target": 0.9,
+            "feasible": false
+          }
+        ]
+      }
+    }
+  },
+  "decision": "REJECTED: no product or model/Candidate promotion, existing continuous model CAL has no hits and only four finite positive slots of 32 before threshold."
+}

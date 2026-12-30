@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1277
+    1278
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15626,6 +15626,24 @@
         "独立 TIMIT 权重 SHA 1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8；ZIPA 13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5。无训练、无模型晋升；同一旧普通开发板，非目标 FRR、自然 FAR 或真机。私有实现和原始证据仅留授权私有档案。"
       ],
       "next_step": "独立新普通合成词族检验BF单路径，增加入射角、时钟偏差与非平稳噪声、连续事件，冻结阈值和独立声源。降噪收益不代表KWS，禁止直接替换默认链，维持双目标/V3/纯合成。"
+    },
+    {
+      "id": "V1278",
+      "versions": [
+        1278
+      ],
+      "title": "新普通多根语音真实空间失配、固定3:1混合和轻量连续事件再现",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "实际两根普通合成新渲染96条/98.25秒、12个对立词族；已恢复可查设计的body paths不交集，不宣称全历史未暴露。24连续流、7物理条件，576次有效DSP运行。初次延迟核超出支持范围导致异常SIR，明确作废，修复整数量移位+分数核并固定SNR/SIR，测试正常及优化模式均通过。",
+        "原生低算力BF与等权平均所有缓冲最大偏差1 LSB。固定3:1为预冻结候选，干净离轴+同号0.5样点偏移SI-SDR原生BF 12.99→3:1 19.22 dB；侧向10dB噪声配对误差比 14.04→12.63 dB；换麦时干净参考质量 12.99→9.24 dB。系数不能凭信号指标晋升。C11固定混合720896边界对照/65536恒等，修复LE短尾后336个缓冲精确0 LSB、6畸形尾拒绝。",
+        "双独立教师真实3456前向、1900800精确变体路径，固定历史CAL无重拟合，双物理裁切；干净双教师双根唯一胜负合格{'A|0|all': 12, 'A|1|all': 12, 'A|2|all': 12, 'A|3|all': 12, 'B|0|all': 12, 'B|1|all': 12, 'B|2|all': 12, 'B|3|all': 12, 'A|0|two_teachers': 11, 'A|1|two_teachers': 10, 'A|1|two_roots': 10, 'A|2|two_teachers': 12, 'A|2|two_roots': 12, 'A|3|two_teachers': 12, 'A|3|two_roots': 12, 'A|0|two_roots': 10, 'B|0|two_teachers': 10, 'B|0|two_roots': 8, 'B|1|two_teachers': 12, 'B|1|two_roots': 12, 'B|2|two_teachers': 12, 'B|2|two_roots': 12, 'B|3|two_teachers': 11, 'B|3|two_roots': 10}，tie {'zipa': 0, 'timit': 0}。同位/换麦/扩散仅DSP；四主条件教师真实比较。各teacher/condition/mode的A/B合格开放、A/B所有开放、负例 any-hit 数 [('zipa', 'quiet|mic0', 8, 7, 10, 10, 1), ('zipa', 'quiet|bf', 8, 7, 10, 10, 1), ('zipa', 'quiet|blend', 8, 7, 10, 10, 1), ('zipa', 'lateral_noise|mic0', 3, 5, 3, 6, 5), ('zipa', 'lateral_noise|bf', 6, 6, 6, 7, 4), ('zipa', 'lateral_noise|blend', 5, 6, 5, 7, 4), ('zipa', 'offaxis_quiet|mic0', 8, 7, 10, 10, 1), ('zipa', 'offaxis_quiet|bf', 8, 6, 10, 9, 1), ('zipa', 'offaxis_quiet|blend', 8, 7, 10, 10, 1), ('zipa', 'offaxis_speech|mic0', 1, 0, 2, 0, 1), ('zipa', 'offaxis_speech|bf', 2, 0, 3, 0, 0), ('zipa', 'offaxis_speech|blend', 1, 0, 2, 0, 0), ('timit', 'quiet|mic0', 9, 7, 10, 8, 1), ('timit', 'quiet|bf', 9, 7, 10, 8, 1), ('timit', 'quiet|blend', 9, 7, 10, 8, 1), ('timit', 'lateral_noise|mic0', 3, 5, 3, 7, 0), ('timit', 'lateral_noise|bf', 7, 4, 7, 4, 2), ('timit', 'lateral_noise|blend', 6, 0, 6, 1, 5), ('timit', 'offaxis_quiet|mic0', 9, 7, 10, 8, 1), ('timit', 'offaxis_quiet|bf', 9, 7, 10, 9, 0), ('timit', 'offaxis_quiet|blend', 9, 7, 10, 11, 0), ('timit', 'offaxis_speech|mic0', 0, 0, 0, 0, 1), ('timit', 'offaxis_speech|bf', 0, 0, 0, 0, 0), ('timit', 'offaxis_speech|blend', 0, 0, 0, 0, 1)]。",
+        "恢复独立V1244两轻量模型，真实600 held前向+66 CAL前向，656640 + 63168 C11路径；全PCM连续状态、160ms固定扫描、1.6s回看、统一1s扣留仲裁。前缀最大差异0.0，每臂184.77s。A/B命中与误触 [('quiet|mic0', 2, 2, 32, 9), ('quiet|bf', 2, 2, 32, 9), ('quiet|blend', 2, 2, 32, 9), ('lateral_noise|mic0', 0, 0, 13, 0), ('lateral_noise|bf', 2, 0, 11, 0), ('lateral_noise|blend', 1, 0, 5, 0), ('offaxis_quiet|mic0', 2, 2, 32, 9), ('offaxis_quiet|bf', 1, 0, 67, 1), ('offaxis_quiet|blend', 1, 3, 43, 6), ('offaxis_speech|mic0', 2, 0, 57, 8), ('offaxis_speech|bf', 0, 0, 83, 2), ('offaxis_speech|blend', 1, 0, 67, 6)]。",
+        "CAL各lane/band正例8条中竞争胜出有限值只有0/2/1/1，所有四路固定阈值0/8；半数召回也无有限解，问题发生在完整路径竞争和泛化而不单是阈值。3:1候选不能将DSP结果转为模型落地。无模型晋升、无目标/真机验收。原始资料、私有实现身份与实际分发修复仅保留授权私有证据。",
+        "小模型基线SHA {'A': 'f23e9c5b11741e7e8b353966eeb6eb95c956330827c89c26c0accf2ea71c50ae', 'B': 'd9fc525ae915d2a4e12abfe8edabc55aef797d138289080e642b0b7337cafbc1'}；固定混合核心候选SHA 688d579d3153c72d56343a0ed61da6192d24dc534910a7acdff9cab45c11d535；聚合SHA 5992d67c318de9e1e10d7a514a4f9e9d97023ae8e93ad57799ac6b215aeb9d15。两教师判定 {'zipa': {'conditions': [{'condition': 'quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'lateral_noise', 'qualified_open_non_degrade': False, 'all_open_non_degrade': False, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'offaxis_quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': True}, {'condition': 'offaxis_speech', 'qualified_open_non_degrade': False, 'all_open_non_degrade': False, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}], 'pass_frozen': False}, 'timit': {'conditions': [{'condition': 'quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'lateral_noise', 'qualified_open_non_degrade': False, 'all_open_non_degrade': False, 'new_negative': 4, 'removed_negative': 1, 'offaxis_gain': False}, {'condition': 'offaxis_quiet', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 0, 'removed_negative': 0, 'offaxis_gain': False}, {'condition': 'offaxis_speech', 'qualified_open_non_degrade': True, 'all_open_non_degrade': True, 'new_negative': 1, 'removed_negative': 0, 'offaxis_gain': False}], 'pass_frozen': False}}。"
+      ],
+      "next_step": "拒绝按单个降噪指标改DSP默认；先用高质量普通多词族清洁完整竞争作教师资格，若跨根噪声上界不足，切换更强音素表征；若上界足够，采用独立轻量端到端判决训练与连续负例，禁止再次仅调整阈值。保持双目标和V3冻结。"
     }
   ]
 }
