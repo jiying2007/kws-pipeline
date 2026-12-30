@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1283
+    1284
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15742,6 +15742,27 @@
         "关键反证：锁定CAL门限后CHECK clean最佳score仅3/64、noise10最佳global仅1/64；pure 2/64→0/64。纯CTC已知物理slot full角色54/64 clean/noise10不变但贪婪编辑486/912→705/912；warm角色56→46且编辑559→728。CAL配对正例分数普遍跌、无关最高分也跌；不是噪声尾部上升才导致。CAL90%峰值敏感性ordered在CHECK clean26/64、noise19/64却出现50/73次无关误事件。双最终音素锚时间代理可比50条，重评峰值只使warm多1条，非词尾计时主因。既要恢复噪声绝对身份，又要在真实连续普通TRAIN上显式训练开集拒绝。"
       ],
       "next_step": "停止继续扩大仅隔离晚窗口查询验证器；真实连续CHECK所有臂清洁≤3/64、噪声≤1/64。在旧TRAIN构建完整连续语音/无关负窗与物理配对清洁/独立噪声（多色噪声和独立SNR），使用已有冻结ctx6一致窗口表征做清洁保持的残差潜变量适配与匹配直接噪声训练对照，并在同一实际连续训练流挖掘高分开集负事件。绝对音素/完整身份和事件共同改善方才进入新独立根及词族。不能仅按SNR/能量放宽门限；噪声窗口RMS重叠，最后音素锚计时不解释漏检。双词V3不降级。"
+    },
+    {
+      "id": "V1284",
+      "versions": [
+        1284
+      ],
+      "title": "实际物理配对噪声、分层连续负事件及精确可微近期CTC风险",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1283已知slot clean/noise角色边际相同不等稳定：{'pure_budget': {'retained': 49, 'lost': 5, 'gained': 5, 'neither': 5, 'n': 64, 'positive_phone_errors_clean': 367, 'positive_phone_errors_noisy': 539}, 'warm': {'retained': 45, 'lost': 11, 'gained': 1, 'neither': 7, 'n': 64, 'positive_phone_errors_clean': 435, 'positive_phone_errors_noisy': 564}}。纯CTC49保留、5失去、5新增、5均失，暖启动45保留/11失去/1新增/7均失。新的OLD TRAIN/HOLD物理配对源{'train': {'n': 192, 'root_counts': {'piper': 72, 'matcha': 57, 'little': 63}, 'length_band_counts': {'long': 98, 'short': 94}, 'source_count': 11, 'family_count': 123, 'actual_slot_snr_range': [-9.75208162709045, 26.16149690940109]}, 'oldhold': {'n': 48, 'root_counts': {'piper': 22, 'little': 11, 'matcha': 15}, 'length_band_counts': {'short': 19, 'long': 29}, 'source_count': 10, 'family_count': 35, 'actual_slot_snr_range': [-6.6737116320189465, 23.818158999046126]}}；40流、40唯一噪声哈希，整数精确求和，共同增益、0/10/20dB nominal三类独立噪声；实际slot SNR单列。新工况非全新词族或真实产品。",
+        "原生ctx6固定5200输入样本可见窗、80ms实际释放，同一物理配对10184块/40736帧，主/次实际批前向145/33，未来后缀改变同形精确零差0.0。同V1282训练PCA，非端侧重模型。缓存SHA 731aa7320f8d2ff4c7fdc3451f83fd68e9b4ad2e0eaf7d5e04ce717b7d8c6d8c。",
+        "冻结旧纯CTC基线，全历史及相邻拼接同音保护；实际TRAIN候选5448，固定事件聚类分层表1647，{'subthreshold|clean': 525, 'uniform|clean': 288, 'emitted|clean': 1, 'suppressed|clean': 7, 'subthreshold|noise': 531, 'uniform|noise': 295}。达到旧冻结门限不等实际事件，保护后实际负事件{'clean': 1, 'noise': 0}；次阈值高分与均匀负窗分别保留，配对同一物理tick/80帧历史。矿工实际C11147364、Viterbi5460；匹配反向基线3294。两次JSON numpy整数序列化失败诚实保留，重新仅未保存的首个流，未造证据。",
+        "精确可微CTC近期完成概率：KMP前缀/上次collapsed类状态；重复类不重复发射，blank、近帧吸收与C11同定义。真实64物理视图对照最大概率误差1.1926224e-18、归一log分差1.7763568e-15，穷举、C11、变长和梯度检验加adapter零初始/前缀共6项通过。不是普通全窗口CTC负损失。",
+        "同一320×四候选2x2 latent on/off与hard/uniform，完全同初始残差与冻结纯CTC head起点（训练head），同一正例调度及同policy负例时钟调度。实际1600更新、9600正对/6400负对（每对两视图）。两臂均清洁保持，latent额外active/锚加权clean目标；负例归一log近期真实概率基线相对目标，未调V3门禁。另硬负例direct同初始化/同调度增加对称正近期概率损失的探索性第5候选（在旧hold不改善后、暴露CHECK未读前），真实基线TRAIN选择正event bag 1922路径，不改变CAL门禁。五权重SHA保留。",
+        "旧词族HOLD(模型,clean/noise相对全角色,clean/noise编辑误差,clean/noise先前固定门限事件,noise latent active MSE): [('base', 42, 35, 168, 290, Counter({'hit': 8}), Counter({'hit': 3, 'unrelated': 1}), 1.0705148946077976), ('hard_direct', 41, 34, 186, 266, Counter({'hit': 4, 'unrelated': 2}), Counter({'hit': 3, 'unrelated': 1}), 1.0749556733989942), ('hard_latent', 40, 33, 187, 268, Counter({'hit': 3, 'unrelated': 2}), Counter({'hit': 3, 'unrelated': 1}), 0.8838404422134798), ('uniform_direct', 42, 34, 185, 267, Counter({'hit': 3, 'unrelated': 2, 'near': 1}), Counter({'hit': 2, 'unrelated': 1, 'near': 1}), 1.1057788296153597), ('uniform_latent', 42, 35, 192, 264, Counter({'hit': 3, 'unrelated': 2, 'near': 1}), Counter({'hit': 2, 'unrelated': 1, 'near': 1}), 0.8922276512744025), ('hard_symmetric', 41, 33, 183, 254, Counter({'hit': 4, 'unrelated': 2}), Counter({'hit': 3, 'unrelated': 1}), 1.0596453378999036)]。已知slot不是开放识别，配对 retained/lost/gained及nominal SNR单列。真实前向96、C11192480。",
+        "V1283已暴露全流比较（非独立晋升）；原基线确切缓存复用48，实际候选前向240、C11路径1777600。每模型已暴露CAL同政策阈值与原基线CAL阈值双份记录，CHECK仅回放。CHECK候选自身CAL锁定(模型,条件,系统/独立query召回,实际误触,近负影响/机会) [('base', 'clean', 2, 2, {}, 0, 128), ('base', 'noise10', 0, 0, {}, 0, 128), ('hard_direct', 'clean', 0, 0, {}, 0, 128), ('hard_direct', 'noise10', 0, 0, {}, 0, 128), ('hard_latent', 'clean', 0, 0, {}, 0, 128), ('hard_latent', 'noise10', 0, 0, {}, 0, 128), ('uniform_direct', 'clean', 0, 0, {}, 0, 128), ('uniform_direct', 'noise10', 0, 0, {}, 0, 128), ('uniform_latent', 'clean', 0, 0, {}, 0, 128), ('uniform_latent', 'noise10', 0, 0, {}, 0, 128), ('hard_symmetric', 'clean', 0, 0, {}, 0, 128), ('hard_symmetric', 'noise10', 0, 0, {}, 0, 128)]。无自然FAR、目标、SSC305验收。",
+        "聚合SHA 0e54b9cc0e38fcb2c149ee3be11dc4df747cedc26b7e0e831c69d044e1ae3304；结论REJECTED。没有真实目标或产品晋升。",
+        "硬负例抽样中仅1条clean实际负事件、noise0；1056条高分次阈值、7条仲裁前抑制、583条均匀负窗，确实避免仅按阈值筛至无噪声负例。旧HOLD纯基线清洁/噪声角色42/35、编辑168/290；hard latent使active MSE 1.071→0.884但事件clean8→3、noise3不变；对称精确正负近期风险使噪声编辑290→254、清洁168→183，事件clean8→4、noise3不变且出现无关事件。暴露CHECK所有5候选自身同政策CAL锁定均清洁0/64、噪声0/64；原门限最多清洁3/64、噪声0/64。绝对事件不改善，五候选淘汰。"
+      ],
+      "next_step": "停止当前96维PCA/小残差读出上的直接噪声、潜变量MSE、挖掘风险及对称正负近期概率微调。下一代应先比较具备噪声/混合预训练的更强冻结声学表示（例如WavLM官方可研究权重，先核实许可与费用），在相同物理5200采样/80ms、全新普通词族与根/声线、清洁/噪声严格配对下与现ctx6相同预算读出对照。要求完整身份、原门限诊断及锁定CAL事件共同改善，再逐层迁移到轻量因果学生；不足则淘汰，不重新调门限。真实目标与SSC305仍按V3。"
     }
   ]
 }

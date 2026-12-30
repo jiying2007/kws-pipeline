@@ -1553,3 +1553,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1283：同长完整路径对齐与序列验证
 
 [连续流序列验证](SEQUENCE_VERIFY.zh-CN.md)，[复现及通用核](SEQUENCE_VERIFY_REPRODUCE.md)。
+
+### V1284：精确可微近期CTC事件风险及配对噪声
+
+[四组声学配对实训与事件挖掘](MATCHED_NOISE_RISK.zh-CN.md)，[通用核与复现](MATCHED_NOISE_RISK_REPRODUCE.md)。
