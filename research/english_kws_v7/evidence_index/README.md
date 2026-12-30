@@ -1557,3 +1557,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1284：精确可微近期CTC事件风险及配对噪声
 
 [四组声学配对实训与事件挖掘](MATCHED_NOISE_RISK.zh-CN.md)，[通用核与复现](MATCHED_NOISE_RISK_REPRODUCE.md)。
+
+### V1285：WavLM 噪声预训练表示
+
+[原生物理窗口及等预算对照](WAVLM_REPRESENTATION.zh-CN.md)，[复现方法](WAVLM_REPRESENTATION_REPRODUCE.md)。
