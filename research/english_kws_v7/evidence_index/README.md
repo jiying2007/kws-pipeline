@@ -1601,3 +1601,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1295：独立短释放与重复事件
 
 [独立词族与长间隔分裂归因](FRESH_OWNED_COMPLETION.zh-CN.md)，[一对一事件和复现](FRESH_OWNED_COMPLETION_REPRODUCE.md)。
+
+### V1296：有界内部间隔
+
+[有界CTC完成概率](BOUNDED_COMPLETION.zh-CN.md)，[复现](BOUNDED_COMPLETION_REPRODUCE.md)。
