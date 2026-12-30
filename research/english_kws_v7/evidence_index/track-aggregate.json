@@ -1,0 +1,1625 @@
+{
+  "scope": "Exposed ordinary synthetic comparative study only; target training and human training prohibited. Whole-clip PIT on known synthetic source labels; only exact native free decode agreement supports phone anchors; no claimed human pronunciation truth. Neither stable physical speaker identity nor product acceptance follows from PIT.",
+  "teacher": {
+    "zipa_forwards": 465,
+    "timit_forwards": 465,
+    "zipa_exact": 202,
+    "timit_relaxed_exact": 79,
+    "timit_strict_exact": 72,
+    "dual_exact_anchors": 51,
+    "agreed_anchor_count": 312,
+    "roots": {
+      "little": {
+        "sources": 124,
+        "zipa_exact": 45,
+        "timit_strict_exact": 23
+      },
+      "matcha": {
+        "sources": 90,
+        "zipa_exact": 40,
+        "timit_strict_exact": 13
+      },
+      "piper": {
+        "sources": 251,
+        "zipa_exact": 117,
+        "timit_strict_exact": 36
+      }
+    },
+    "local_unique_sources": 463,
+    "local_unique_anchors": 2691,
+    "local_phone_coverage": 38,
+    "zipa_sha": "13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5",
+    "timit_sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8"
+  },
+  "anchor_collision_audit": {
+    "exact": {
+      "counts": {},
+      "anchor_frame_labels": 1202
+    },
+    "local": {
+      "counts": {},
+      "anchor_frame_labels": 11329
+    }
+  },
+  "weights": {
+    "pit": {
+      "sha": "cf05570ae0dff97b21ee86b1f796eabfee807ecaf1f47112cce6675cda516787",
+      "params": 132626,
+      "updates": 768,
+      "mixture_presentations": 4608,
+      "first32": [
+        67.88136160373688,
+        71.75286209583282,
+        0.63064881041646,
+        0.0,
+        0.494791672565043
+      ],
+      "last32": [
+        3.4135183095932007,
+        3.5789622962474823,
+        0.3342982931062579,
+        0.0,
+        0.4427083367481828
+      ],
+      "elapsed": 167.553741351001
+    },
+    "anchor": {
+      "sha": "8617a718911429504f25ec9dc7d71450f4e629eb4ffce8d7e12f2520725816ab",
+      "params": 132626,
+      "updates": 768,
+      "mixture_presentations": 4608,
+      "first32": [
+        68.09648382663727,
+        71.7551726102829,
+        0.6305176485329866,
+        0.28928757924586535,
+        0.494791672565043
+      ],
+      "last32": [
+        3.9580830708146095,
+        3.5881543159484863,
+        0.33780758921056986,
+        0.700077491812408,
+        0.4062500069849193
+      ],
+      "elapsed": 234.7221779270003
+    },
+    "local": {
+      "sha": "7389d9fbc4c59454af27be8fc279d47e3c384ebc923d30afd5540e2b6b3ba827",
+      "params": 132626,
+      "updates": 768,
+      "mixture_presentations": 4608,
+      "first32": [
+        69.97601997852325,
+        71.68981540203094,
+        0.6255686460062861,
+        3.0423454344272614,
+        0.5260416744276881
+      ],
+      "last32": [
+        7.053445905447006,
+        3.82940986007452,
+        0.3445709254592657,
+        4.508264467120171,
+        0.4531250004656613
+      ],
+      "elapsed": 278.832506752
+    }
+  },
+  "evaluation": {
+    "pit": {
+      "cal": {
+        "events": {
+          "quiet": {
+            "seconds": 161.48000000000002,
+            "positive": 64,
+            "global_hits": 1,
+            "global_false": {},
+            "query_hits": 1,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {
+              "-6": 1
+            },
+            "query_hit_by_sir": {
+              "-6": 1
+            },
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "overlap": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 1,
+            "global_false": {},
+            "query_hits": 1,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {
+              "-6": 1
+            },
+            "query_hit_by_sir": {
+              "-6": 1
+            },
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "coincident": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 1,
+            "global_false": {},
+            "query_hits": 1,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {
+              "-6": 1
+            },
+            "query_hit_by_sir": {
+              "-6": 1
+            },
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "swapped": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 1,
+            "global_false": {},
+            "query_hits": 1,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {
+              "-6": 1
+            },
+            "query_hit_by_sir": {
+              "-6": 1
+            },
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "split": {
+            "seconds": 37.31,
+            "positive": 0,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {},
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 16,
+            "near_affected": 0,
+            "margin_wins": 0,
+            "margin_count": 0
+          }
+        },
+        "attribution": {
+          "quiet": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "overlap": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "coincident": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "swapped": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          }
+        },
+        "receipt": {
+          "forwards": 53,
+          "paths": 211136,
+          "prefix_error": 0.0,
+          "model_host_seconds": 4.2899598330004665,
+          "elapsed": 38.52545705199918
+        },
+        "resources": {
+          "audio_seconds": 532.0899999999999,
+          "host_model_ms_per_audio_sec": 8.062470320811267,
+          "fp32_parameter_bytes": 530504,
+          "fp32_recurrent_state_bytes": 896,
+          "host_only": true
+        },
+        "split50_count": 0,
+        "split50_hits": 0,
+        "score_sha": "6df542229add681ee5ad7b69efed50298b15e1d6c17fbb0e1a080a090f89a37c"
+      },
+      "thresholds": {
+        "short": {
+          "threshold": -3.096974060681917,
+          "positive_slots": 64,
+          "positive_peak_hit": 0,
+          "near_slots": 132,
+          "near_peak_hit": 0,
+          "unrelated_stream_query_peaks": 416,
+          "unrelated_peak_hit": 0,
+          "sensitivity": [
+            {
+              "target": 0.5,
+              "threshold": -3.9987634805081598,
+              "near_peak_hit": 53,
+              "unrelated_stream_query_peak_hit": 288
+            },
+            {
+              "target": 0.75,
+              "threshold": -4.345191194769693,
+              "near_peak_hit": 92,
+              "unrelated_stream_query_peak_hit": 375
+            },
+            {
+              "target": 0.9,
+              "threshold": -5.055137347792513,
+              "near_peak_hit": 126,
+              "unrelated_stream_query_peak_hit": 416
+            }
+          ]
+        },
+        "long": {
+          "threshold": -3.4729498791860194,
+          "positive_slots": 192,
+          "positive_peak_hit": 4,
+          "near_slots": 396,
+          "near_peak_hit": 0,
+          "unrelated_stream_query_peaks": 1248,
+          "unrelated_peak_hit": 0,
+          "sensitivity": [
+            {
+              "target": 0.5,
+              "threshold": -4.365462444533649,
+              "near_peak_hit": 196,
+              "unrelated_stream_query_peak_hit": 1075
+            },
+            {
+              "target": 0.75,
+              "threshold": -4.714926212828646,
+              "near_peak_hit": 296,
+              "unrelated_stream_query_peak_hit": 1203
+            },
+            {
+              "target": 0.9,
+              "threshold": -4.964989814329143,
+              "near_peak_hit": 352,
+              "unrelated_stream_query_peak_hit": 1220
+            }
+          ]
+        }
+      },
+      "check": {
+        "events": {
+          "quiet": {
+            "seconds": 166.34000000000003,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "overlap": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {
+              "unrelated": 2
+            },
+            "query_hits": 0,
+            "query_false": {
+              "unrelated": 3
+            },
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "coincident": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {
+              "unrelated": 2
+            },
+            "query_hits": 0,
+            "query_false": {
+              "unrelated": 2
+            },
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "swapped": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {
+              "unrelated": 2
+            },
+            "query_hits": 0,
+            "query_false": {
+              "unrelated": 3
+            },
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "split": {
+            "seconds": 39.21,
+            "positive": 0,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {},
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 16,
+            "near_affected": 0,
+            "margin_wins": 0,
+            "margin_count": 0
+          }
+        },
+        "attribution": {
+          "quiet": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "overlap": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "coincident": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "swapped": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          }
+        },
+        "receipt": {
+          "forwards": 53,
+          "paths": 216448,
+          "prefix_error": 0.0,
+          "model_host_seconds": 3.293261745995551,
+          "elapsed": 29.51636887299901
+        },
+        "resources": {
+          "audio_seconds": 544.4300000000001,
+          "host_model_ms_per_audio_sec": 6.049008588791122,
+          "fp32_parameter_bytes": 530504,
+          "fp32_recurrent_state_bytes": 896,
+          "host_only": true
+        },
+        "split50_count": 16,
+        "split50_hits": 1,
+        "score_sha": "8b1fef3bd9328596cdd2374f100edffb95e64e806c29c1b9b27b1f53ff2593e0"
+      }
+    },
+    "anchor": {
+      "cal": {
+        "events": {
+          "quiet": {
+            "seconds": 161.48000000000002,
+            "positive": 64,
+            "global_hits": 1,
+            "global_false": {},
+            "query_hits": 1,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {
+              "-6": 1
+            },
+            "query_hit_by_sir": {
+              "-6": 1
+            },
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "overlap": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "coincident": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 1,
+            "global_false": {},
+            "query_hits": 1,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {
+              "-6": 1
+            },
+            "query_hit_by_sir": {
+              "-6": 1
+            },
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "swapped": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "split": {
+            "seconds": 37.31,
+            "positive": 0,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {},
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 16,
+            "near_affected": 0,
+            "margin_wins": 0,
+            "margin_count": 0
+          }
+        },
+        "attribution": {
+          "quiet": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "overlap": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "coincident": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "swapped": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          }
+        },
+        "receipt": {
+          "forwards": 53,
+          "paths": 211136,
+          "prefix_error": 0.0,
+          "model_host_seconds": 3.719226189001347,
+          "elapsed": 33.23660668600132
+        },
+        "resources": {
+          "audio_seconds": 532.0899999999999,
+          "host_model_ms_per_audio_sec": 6.989844178618932,
+          "fp32_parameter_bytes": 530504,
+          "fp32_recurrent_state_bytes": 896,
+          "host_only": true
+        },
+        "split50_count": 0,
+        "split50_hits": 0,
+        "score_sha": "f2963f5b007e0e81c0c445efd39a49613903a3f21802a67f77f2ccc42c6c32ac"
+      },
+      "thresholds": {
+        "short": {
+          "threshold": -3.0244733725695396,
+          "positive_slots": 64,
+          "positive_peak_hit": 0,
+          "near_slots": 132,
+          "near_peak_hit": 0,
+          "unrelated_stream_query_peaks": 416,
+          "unrelated_peak_hit": 0,
+          "sensitivity": [
+            {
+              "target": 0.5,
+              "threshold": -3.71984227626652,
+              "near_peak_hit": 50,
+              "unrelated_stream_query_peak_hit": 254
+            },
+            {
+              "target": 0.75,
+              "threshold": -3.89863454961272,
+              "near_peak_hit": 80,
+              "unrelated_stream_query_peak_hit": 332
+            },
+            {
+              "target": 0.9,
+              "threshold": -4.388703894373429,
+              "near_peak_hit": 125,
+              "unrelated_stream_query_peak_hit": 415
+            }
+          ]
+        },
+        "long": {
+          "threshold": -3.3279526833617386,
+          "positive_slots": 192,
+          "positive_peak_hit": 2,
+          "near_slots": 396,
+          "near_peak_hit": 0,
+          "unrelated_stream_query_peaks": 1248,
+          "unrelated_peak_hit": 0,
+          "sensitivity": [
+            {
+              "target": 0.5,
+              "threshold": -3.9775786272753884,
+              "near_peak_hit": 170,
+              "unrelated_stream_query_peak_hit": 965
+            },
+            {
+              "target": 0.75,
+              "threshold": -4.1161951031692645,
+              "near_peak_hit": 232,
+              "unrelated_stream_query_peak_hit": 1156
+            },
+            {
+              "target": 0.9,
+              "threshold": -4.246680728078432,
+              "near_peak_hit": 305,
+              "unrelated_stream_query_peak_hit": 1209
+            }
+          ]
+        }
+      },
+      "check": {
+        "events": {
+          "quiet": {
+            "seconds": 166.34000000000003,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {
+              "unrelated": 4
+            },
+            "query_hits": 0,
+            "query_false": {
+              "unrelated": 4
+            },
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "overlap": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {
+              "unrelated": 6
+            },
+            "query_hits": 0,
+            "query_false": {
+              "unrelated": 6
+            },
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "coincident": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {
+              "unrelated": 6
+            },
+            "query_hits": 0,
+            "query_false": {
+              "unrelated": 6
+            },
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "swapped": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {
+              "unrelated": 6
+            },
+            "query_hits": 0,
+            "query_false": {
+              "unrelated": 6
+            },
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "split": {
+            "seconds": 39.21,
+            "positive": 0,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {},
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 16,
+            "near_affected": 0,
+            "margin_wins": 0,
+            "margin_count": 0
+          }
+        },
+        "attribution": {
+          "quiet": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "overlap": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "coincident": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "swapped": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          }
+        },
+        "receipt": {
+          "forwards": 53,
+          "paths": 216448,
+          "prefix_error": 0.0,
+          "model_host_seconds": 3.6391426799964393,
+          "elapsed": 32.32552319299975
+        },
+        "resources": {
+          "audio_seconds": 544.4300000000001,
+          "host_model_ms_per_audio_sec": 6.684316955341254,
+          "fp32_parameter_bytes": 530504,
+          "fp32_recurrent_state_bytes": 896,
+          "host_only": true
+        },
+        "split50_count": 16,
+        "split50_hits": 3,
+        "score_sha": "ccdb57ff1c780c644de8dc2dea38e4dec8cacd956d79df6390663b852f4a0730"
+      }
+    },
+    "local": {
+      "cal": {
+        "events": {
+          "quiet": {
+            "seconds": 161.48000000000002,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 30,
+            "margin_count": 64
+          },
+          "overlap": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "coincident": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "swapped": {
+            "seconds": 111.09999999999998,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "split": {
+            "seconds": 37.31,
+            "positive": 0,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {},
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 16,
+            "near_affected": 0,
+            "margin_wins": 0,
+            "margin_count": 0
+          }
+        },
+        "attribution": {
+          "quiet": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "overlap": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "coincident": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "swapped": {
+            "blocks": 48,
+            "phones": 912,
+            "pit_errors": 912,
+            "independent_errors": 912,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          }
+        },
+        "receipt": {
+          "forwards": 53,
+          "paths": 211136,
+          "prefix_error": 0.0,
+          "model_host_seconds": 2.891475418002301,
+          "elapsed": 25.6520537969991
+        },
+        "resources": {
+          "audio_seconds": 532.0899999999999,
+          "host_model_ms_per_audio_sec": 5.4341848521909855,
+          "fp32_parameter_bytes": 530504,
+          "fp32_recurrent_state_bytes": 896,
+          "host_only": true
+        },
+        "split50_count": 0,
+        "split50_hits": 0,
+        "score_sha": "f4e0d57ada1e190296616e673cd0a8f07080a8da05f3f2c08c51ab5e819fea37"
+      },
+      "thresholds": {
+        "short": {
+          "threshold": -2.8762146226737246,
+          "positive_slots": 64,
+          "positive_peak_hit": 0,
+          "near_slots": 132,
+          "near_peak_hit": 0,
+          "unrelated_stream_query_peaks": 416,
+          "unrelated_peak_hit": 0,
+          "sensitivity": [
+            {
+              "target": 0.5,
+              "threshold": -3.5184111357684746,
+              "near_peak_hit": 57,
+              "unrelated_stream_query_peak_hit": 229
+            },
+            {
+              "target": 0.75,
+              "threshold": -3.731084470463226,
+              "near_peak_hit": 86,
+              "unrelated_stream_query_peak_hit": 311
+            },
+            {
+              "target": 0.9,
+              "threshold": -4.171689108077409,
+              "near_peak_hit": 129,
+              "unrelated_stream_query_peak_hit": 413
+            }
+          ]
+        },
+        "long": {
+          "threshold": -3.0467792693819225,
+          "positive_slots": 192,
+          "positive_peak_hit": 0,
+          "near_slots": 396,
+          "near_peak_hit": 0,
+          "unrelated_stream_query_peaks": 1248,
+          "unrelated_peak_hit": 0,
+          "sensitivity": [
+            {
+              "target": 0.5,
+              "threshold": -3.6894281680671557,
+              "near_peak_hit": 183,
+              "unrelated_stream_query_peak_hit": 771
+            },
+            {
+              "target": 0.75,
+              "threshold": -3.7976605657381333,
+              "near_peak_hit": 258,
+              "unrelated_stream_query_peak_hit": 1062
+            },
+            {
+              "target": 0.9,
+              "threshold": -3.9050612831162295,
+              "near_peak_hit": 328,
+              "unrelated_stream_query_peak_hit": 1215
+            }
+          ]
+        }
+      },
+      "check": {
+        "events": {
+          "quiet": {
+            "seconds": 166.34000000000003,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "overlap": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 32,
+            "margin_count": 64
+          },
+          "coincident": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 33,
+            "margin_count": 64
+          },
+          "swapped": {
+            "seconds": 112.96,
+            "positive": 64,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {
+              "-6": 21,
+              "6": 21,
+              "0": 22
+            },
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 128,
+            "near_affected": 0,
+            "margin_wins": 31,
+            "margin_count": 64
+          },
+          "split": {
+            "seconds": 39.21,
+            "positive": 0,
+            "global_hits": 0,
+            "global_false": {},
+            "query_hits": 0,
+            "query_false": {},
+            "positive_by_sir": {},
+            "global_hit_by_sir": {},
+            "query_hit_by_sir": {},
+            "split_direct_false": 0,
+            "near_opportunities": 16,
+            "near_affected": 0,
+            "margin_wins": 0,
+            "margin_count": 0
+          }
+        },
+        "attribution": {
+          "quiet": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "overlap": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "coincident": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          },
+          "swapped": {
+            "blocks": 48,
+            "phones": 906,
+            "pit_errors": 906,
+            "independent_errors": 906,
+            "same_track": 0,
+            "assignment_tie": 48,
+            "exact": 0
+          }
+        },
+        "receipt": {
+          "forwards": 53,
+          "paths": 216448,
+          "prefix_error": 0.0,
+          "model_host_seconds": 2.896797975005029,
+          "elapsed": 23.771036868998635
+        },
+        "resources": {
+          "audio_seconds": 544.4300000000001,
+          "host_model_ms_per_audio_sec": 5.320790505675713,
+          "fp32_parameter_bytes": 530504,
+          "fp32_recurrent_state_bytes": 896,
+          "host_only": true
+        },
+        "split50_count": 16,
+        "split50_hits": 6,
+        "score_sha": "770023b301dd81bd1c57aff6402a7bb181efa3993b17b19c8c26d9e9a6526fd3"
+      }
+    }
+  },
+  "stem_diagnostic": {
+    "pit": {
+      "forwards": 96,
+      "best_errors": 858,
+      "phones": 906,
+      "exact": 0
+    },
+    "anchor": {
+      "forwards": 96,
+      "best_errors": 870,
+      "phones": 906,
+      "exact": 0
+    },
+    "local": {
+      "forwards": 96,
+      "best_errors": 906,
+      "phones": 906,
+      "exact": 0
+    }
+  },
+  "train_diagnostic": {
+    "pit": {
+      "forwards": 96,
+      "actually_sampled": 94,
+      "sampled_errors": 1277,
+      "sampled_phones": 1360,
+      "errors": 1319,
+      "phones": 1405,
+      "emitted": 192,
+      "exact": 0
+    },
+    "anchor": {
+      "forwards": 96,
+      "actually_sampled": 94,
+      "sampled_errors": 1304,
+      "sampled_phones": 1360,
+      "errors": 1347,
+      "phones": 1405,
+      "emitted": 96,
+      "exact": 0
+    },
+    "local": {
+      "forwards": 96,
+      "actually_sampled": 94,
+      "sampled_errors": 1360,
+      "sampled_phones": 1360,
+      "errors": 1405,
+      "phones": 1405,
+      "emitted": 0,
+      "exact": 0
+    }
+  },
+  "voice_consistency": {
+    "scope": "Known distinct synthetic voice IDs, ignore same-voice and tied blocks, exact best global assignment vs local across >=2 informative blocks; diagnostic only, no independent physical tracking claim.",
+    "results": {
+      "pit": {
+        "cal": {
+          "quiet": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "overlap": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "coincident": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "swapped": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          }
+        },
+        "check": {
+          "quiet": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "overlap": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "coincident": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "swapped": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          }
+        }
+      },
+      "anchor": {
+        "cal": {
+          "quiet": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "overlap": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "coincident": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "swapped": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          }
+        },
+        "check": {
+          "quiet": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "overlap": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "coincident": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "swapped": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          }
+        }
+      },
+      "local": {
+        "cal": {
+          "quiet": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "overlap": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "coincident": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "swapped": {
+            "informative": 0,
+            "same_voice_blocks": 28,
+            "ties": 20,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          }
+        },
+        "check": {
+          "quiet": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "overlap": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "coincident": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          },
+          "swapped": {
+            "informative": 0,
+            "same_voice_blocks": 26,
+            "ties": 22,
+            "phones": 0,
+            "fixed_errors": 0,
+            "blockwise_errors": 0,
+            "assignment_switches": 0,
+            "eligible_streams": 0
+          }
+        }
+      }
+    }
+  },
+  "anchor_probe": {
+    "pit": {
+      "forwards": 96,
+      "anchors": 1038,
+      "full_top": 0,
+      "nonblank_top": 45,
+      "mean_phone_p": 0.0012751745423407478,
+      "mean_blank_p": 0.9664806642628818
+    },
+    "anchor": {
+      "forwards": 96,
+      "anchors": 1038,
+      "full_top": 0,
+      "nonblank_top": 49,
+      "mean_phone_p": 0.0022533699393324047,
+      "mean_blank_p": 0.9410199287539502
+    },
+    "local": {
+      "forwards": 96,
+      "anchors": 1038,
+      "full_top": 0,
+      "nonblank_top": 96,
+      "mean_phone_p": 0.005618277821165078,
+      "mean_blank_p": 0.868359414828306
+    }
+  },
+  "base": "a2ea8900ce9a98456024d05fa097e24fe846dd79",
+  "main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "eval_freeze_sha": "a4ea586a5455327a36f61fafaf2844fcbf098f295feea83aa896bde496d7ae52",
+  "train_freeze_sha": "cbb13f33e6c45eb749faa0b4c65cd5b7074ade0a5db6be04fb216f5fed5d026b",
+  "decision": "REJECTED"
+}

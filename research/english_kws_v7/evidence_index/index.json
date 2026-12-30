@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1280
+    1281
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15681,6 +15681,25 @@
         "五个权重SHA {'blind': 'b27a87905702a8d5c6b9fa01eaa51e237caf7266f3387737c072cdf3dfd0997c', 'direct': '8979860b4d1f707d29897d35d245a49cf40746eabb90fb2bd64e45e2073bcbee', 'joint': '2d9763d154a8b28ee1ec4d6dbd1388503104793c3db3ffe9db37b64d7434f913', 'continue': '64a844242dc669b5e24593e32db43164596269af3daa543c2c047830fbd77daa', 'position': '015bdb65e44a62ef7d1ffec8332555d243e7b986e72a71d76de94343e8e8294d'}。字典边界、前缀、分块状态和顺序排列、C11随机路径穷举测试通过；原始blind CAL复核52次误差0。聚合SHA 2a9e92a1bc49a99dee13b85d3990058e9790f1bac1307975ceee6523cea0cf4e。没有正式模型晋升或SSC305/目标验收。"
       ],
       "next_step": "不再依赖通用查询条件化网络凭词尾概率学习身份。优先构建稳定分轨、源专属的真实音素监督：冻结强教师对独立普通TRAIN清洁源的可靠逐帧对齐，把已知混合源标签分轨训练，并对同一物理轨的完整查询进行竞争与全局事件仲裁。以匹配长度的跨人拼接与同人大段作为负对照，新独立声源词族确认。保持双目标与V3。"
+    },
+    {
+      "id": "V1281",
+      "versions": [
+        1281
+      ],
+      "title": "整段排列不变双源音素轨道、真实教师锚与独立完整路径",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "冻结既有465条普通合成TRAIN源（三根）实际ZIPA/TIMIT原生前向465/465。整路径自由解码ZIPA精确202，TIMIT宽约定79、严闭塞/边界约定72；两原生音素锚可用源51，≤60ms一致锚312。分根{'little': {'sources': 124, 'zipa_exact': 45, 'timit_strict_exact': 23}, 'matcha': {'sources': 90, 'zipa_exact': 40, 'timit_strict_exact': 13}, 'piper': {'sources': 251, 'zipa_exact': 117, 'timit_strict_exact': 36}}。新增严唯一局部匹配源463、锚2691（38/39音素，ZH缺失；非完整身份）。无新目标或真人训练。",
+        "相同种子与混合训练调度：基线整段双轨统一排列CTC+源活动监督；候选在同一全段排列下分别加双教师完整路径精确锚和严局部唯一锚CE。三个权重{'pit': {'sha': 'cf05570ae0dff97b21ee86b1f796eabfee807ecaf1f47112cce6675cda516787', 'params': 132626, 'updates': 768, 'mixture_presentations': 4608, 'first32': [67.88136160373688, 71.75286209583282, 0.63064881041646, 0.0, 0.494791672565043], 'last32': [3.4135183095932007, 3.5789622962474823, 0.3342982931062579, 0.0, 0.4427083367481828], 'elapsed': 167.553741351001}, 'anchor': {'sha': '8617a718911429504f25ec9dc7d71450f4e629eb4ffce8d7e12f2520725816ab', 'params': 132626, 'updates': 768, 'mixture_presentations': 4608, 'first32': [68.09648382663727, 71.7551726102829, 0.6305176485329866, 0.28928757924586535, 0.494791672565043], 'last32': [3.9580830708146095, 3.5881543159484863, 0.33780758921056986, 0.700077491812408, 0.4062500069849193], 'elapsed': 234.7221779270003}, 'local': {'sha': '7389d9fbc4c59454af27be8fc279d47e3c384ebc923d30afd5540e2b6b3ba827', 'params': 132626, 'updates': 768, 'mixture_presentations': 4608, 'first32': [69.97601997852325, 71.68981540203094, 0.6255686460062861, 3.0423454344272614, 0.5260416744276881], 'last32': [7.053445905447006, 3.82940986007452, 0.3445709254592657, 4.508264467120171, 0.4531250004656613], 'elapsed': 278.832506752}}；日志仅第一列为选定全段PIT损失，其他列是四种配对代价平均。训练2304更新、13824混合呈现。空源CTC按帧长归一，非空按音素数；未使用CAL/CHECK。音素锚是离线教师发射峰，非人工边界真值。",
+        "原V1280已暴露CAL/CHECK固定对照：每轨独立计算C11真实近期完整CTC路径、再最大与全系统事件仲裁、不进行跨轨帧级拼接。实际路径1282752，学生前向318，另TRAIN分区诊断288，单独物理源复播288。9个通用模型及唯一锚测试通过（含225个小序列穷举对照）。独立审查指出块内最佳排列PER不代表连续说话人稳定性；同轨仍可能跨人，未实现跨段跟踪/重置；训练末帧含尾部填充，评估严格排除超物理结束帧。实际全TRAIN混合精确锚1202、局部锚11329，无帧冲突。未建立跨段物理轨道稳定性。",
+        "CHECK系统实际事件及近词margin各条件[('pit', 'quiet', 0, 0, {}, 32, 64), ('pit', 'overlap', 0, 0, {'unrelated': 2}, 32, 64), ('pit', 'coincident', 0, 0, {'unrelated': 2}, 32, 64), ('pit', 'swapped', 0, 0, {'unrelated': 2}, 32, 64), ('pit', 'split', 0, 0, {}, 0, 0), ('anchor', 'quiet', 0, 0, {'unrelated': 4}, 31, 64), ('anchor', 'overlap', 0, 0, {'unrelated': 6}, 31, 64), ('anchor', 'coincident', 0, 0, {'unrelated': 6}, 31, 64), ('anchor', 'swapped', 0, 0, {'unrelated': 6}, 31, 64), ('anchor', 'split', 0, 0, {}, 0, 0), ('local', 'quiet', 0, 0, {}, 32, 64), ('local', 'overlap', 0, 0, {}, 32, 64), ('local', 'coincident', 0, 0, {}, 33, 64), ('local', 'swapped', 0, 0, {}, 31, 64), ('local', 'split', 0, 0, {}, 0, 0)]。CAL 50%峰值敏感性跨人拼接[('pit', 1, 16), ('anchor', 3, 16), ('local', 6, 16)]，不作上线门限。",
+        "CHECK物理块全局排列与独立最小音素编辑距离诊断[('pit', 'quiet', 906, 906, 906, 0), ('pit', 'overlap', 906, 906, 906, 0), ('pit', 'coincident', 906, 906, 906, 0), ('pit', 'swapped', 906, 906, 906, 0), ('anchor', 'quiet', 906, 906, 906, 0), ('anchor', 'overlap', 906, 906, 906, 0), ('anchor', 'coincident', 906, 906, 906, 0), ('anchor', 'swapped', 906, 906, 906, 0), ('local', 'quiet', 906, 906, 906, 0), ('local', 'overlap', 906, 906, 906, 0), ('local', 'coincident', 906, 906, 906, 0), ('local', 'swapped', 906, 906, 906, 0)]，已知源单独复播{'pit': {'forwards': 96, 'best_errors': 858, 'phones': 906, 'exact': 0}, 'anchor': {'forwards': 96, 'best_errors': 870, 'phones': 906, 'exact': 0}, 'local': {'forwards': 96, 'best_errors': 906, 'phones': 906, 'exact': 0}}；TRAIN分区混合诊断（实际调度呈现数单列）{'pit': {'forwards': 96, 'actually_sampled': 94, 'sampled_errors': 1277, 'sampled_phones': 1360, 'errors': 1319, 'phones': 1405, 'emitted': 192, 'exact': 0}, 'anchor': {'forwards': 96, 'actually_sampled': 94, 'sampled_errors': 1304, 'sampled_phones': 1360, 'errors': 1347, 'phones': 1405, 'emitted': 96, 'exact': 0}, 'local': {'forwards': 96, 'actually_sampled': 94, 'sampled_errors': 1360, 'sampled_phones': 1360, 'errors': 1405, 'phones': 1405, 'emitted': 0, 'exact': 0}}；与识别能力/源交换因素区分。另实际TRAIN局部锚诊断{'pit': {'forwards': 96, 'anchors': 1038, 'full_top': 0, 'nonblank_top': 45, 'mean_phone_p': 0.0012751745423407478, 'mean_blank_p': 0.9664806642628818}, 'anchor': {'forwards': 96, 'anchors': 1038, 'full_top': 0, 'nonblank_top': 49, 'mean_phone_p': 0.0022533699393324047, 'mean_blank_p': 0.9410199287539502}, 'local': {'forwards': 96, 'anchors': 1038, 'full_top': 0, 'nonblank_top': 96, 'mean_phone_p': 0.005618277821165078, 'mean_blank_p': 0.868359414828306}}，区分空白塌缩与条件音素辨识。仅不同声线且排除平局的全流固定排列与块内排列差距（聚合voice_consistency）。不是独立产品检验，也没有认证语音FAR。",
+        "聚合SHA 2b7c548ce390c5d28ab9716a7cc34b88b7973e2137fef5fa608c73298784372f。结论REJECTED，不晋升。下一阶段只在声源语音身份与稳定轨道有可信改善后进入新独立冻结板；保留双词、V3真实事件标准，禁止降低门禁。",
+        "重要反证：三臂CHECK各4种条件256个正例全0，全部块内PER 906/906；孤立已知真实合成stem的诊断仍858/906、870/906、906/906且完整词0/96各。TRAIN分区1038个局部锚，非空条件正确45/49/96，完整含blank分类0/0/0，均为空白主导；不得声称局部锚恢复完整身份。不同声线且排除平局后无可用跨块归因，不能判断跟踪能力。"
+      ],
+      "next_step": "停止随机初始化双轨CTC及继续调查询阈值；三臂独立源/混合已见诊断均接近全空白，未可归因于分轨或仲裁。下一代先在隔离普通源上用冻结预训练声学表示及可靠局部锚进行显式非空音素辨识预训练（不把离线发射峰当真值边界），证明完整路径与开集拒绝后才迁移双轨。下一次新盲板必须同一完整查询/长度的单源正例与双源拼接负例匹配，独立根/词族、V3不降级。"
     }
   ]
 }
