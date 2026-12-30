@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1301
+    1302
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16044,6 +16044,21 @@
         "CHECK每条件8，旧锁阈base5/2命中误4/1；identity5/2误4/2，无限制与其basegate控制5/2误4/1。新CAL敏感性base6/3误2/1，三候选6/2误2/1；noise相对排名6到7/8仍无绝对回调新增。淘汰两训练候选，不继续相同低秩微调格点。聚合SHA a6883d1cbfc6e9aea9454023b520dd332c6d62a015590e1a251762ffb26c7370."
       ],
       "next_step": "在真实原生多层可见表示中定位噪声是否不可分；针对绝对序列正与近/无关负样本冲突做受约束优化或保留语音不变的深层适配，独立新板验证。双词V3不降低，无正式端侧模型落地。"
+    },
+    {
+      "id": "V1302",
+      "versions": [
+        1302
+      ],
+      "title": "全秩原生身份头显式负样本风险约束及仿射求解纠正",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "复用V1301旧TRAIN36实际native对和已暴露CHECK隐藏缓存，35个direct完整跨度、70个选定正/near/unrelated双视图。全秩55非blank residual 56320参数，固定base blank，真词CTC+identity+clean KL，分别near/unrelated logmeanexp风险非增（数值容差2e-5）与clean KL cap .005。原仅正损失对照48尝试中6实际更新，42重复确定性拒绝；near/unrelated aggregate +.634/+ .628。齐次切向投影首步接受第二步阻塞，不等于问题不可行。",
+        "纠正为含真实slack/inward reserve的三约束仿射active-set与逐步实际非线性可行验证，原条件不降低。48/48实际接受，正目标4.432到3.651、均值真词log -2.556到-2.239、条件KL1.479到1.048；near/unrelated风险最终-.02391/-.07594且全训练不超门，clean KL .004569。最终每样本最大风险仍+.480/+.746，聚合不能代表全部负例。7自动测试normal/-O/-OO和独立审查；求解器真实有效。",
+        "同native缓存四臂1184投影18752 lexical和6488 D_M路径，零新native教师前向，base score parity 1.96e-7、blank log差1.91e-6。已暴露CHECK每条件8，旧锁阈base5/2误4/1，unconstrained4/2误6/1，tangent5/2误4/1，slack4/2误5/2；各自CAL敏感base6/3误2/1，slack6/2误2/1。选定TRAIN真实目标改善并符合聚合约束但泛化失败，三候选淘汰，不继续输出头容量与约束网格。聚合SHA 1d53d05ff43b8e50f3ad3f3281b059e539a6b9ddccbbeef629df0f0f68156ae3."
+      ],
+      "next_step": "优先在实际原生中间层定位跨合成声根及噪声可分性，扩展训练词族与关注tail风险/跨源泛化；不是通过降低V3或过拟合已暴露板解决，双词尚未落地。"
     }
   ]
 }

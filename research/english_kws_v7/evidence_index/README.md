@@ -1625,3 +1625,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1301：原生身份适配
 
 [强teacher固定身份与无约束对照](NATIVE_IDENTITY_ADAPTER.zh-CN.md)，[复现](NATIVE_IDENTITY_ADAPTER_REPRODUCE.md)。
+
+### V1302：约束式原生身份适配
+
+[约束与泛化](CONSTRAINED_NATIVE_IDENTITY.zh-CN.md)，[复现](CONSTRAINED_NATIVE_IDENTITY_REPRODUCE.md)。
