@@ -1549,3 +1549,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1282：因果预训练表示与非空音素监督
 
 [五路表示对照、因子化与CTC](CAUSAL_REPR.zh-CN.md)，[复现](CAUSAL_REPR_REPRODUCE.md)。
+
+### V1283：同长完整路径对齐与序列验证
+
+[连续流序列验证](SEQUENCE_VERIFY.zh-CN.md)，[复现及通用核](SEQUENCE_VERIFY_REPRODUCE.md)。
