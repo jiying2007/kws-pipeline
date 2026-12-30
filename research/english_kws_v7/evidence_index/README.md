@@ -1605,3 +1605,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1296：有界内部间隔
 
 [有界CTC完成概率](BOUNDED_COMPLETION.zh-CN.md)，[复现](BOUNDED_COMPLETION_REPRODUCE.md)。
+
+### V1297：重复事件重臂与消费
+
+[因果重臂及消费](EVENT_REARM_CONSUME.zh-CN.md)，[复现](EVENT_REARM_CONSUME_REPRODUCE.md)。
