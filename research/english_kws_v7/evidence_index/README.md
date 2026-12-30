@@ -1661,3 +1661,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1312：实际前处理固定时钟对照
 
 [实验与复现](KITTEN_AP_NS.zh-CN.md)。
+
+### V1313：双麦冻结 ANC 与高频保护
+
+[实验与复现](KITTEN_DEFERRED_SPATIAL.zh-CN.md)。
