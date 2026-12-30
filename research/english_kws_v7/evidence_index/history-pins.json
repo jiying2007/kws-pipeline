@@ -1845,6 +1845,15 @@
         1271
       ],
       "prefix_sha256": "b215a8810dc21b95336b2fb8f3ac55629a1b54ff912957738d78ba26c87b2639"
+    },
+    {
+      "source_commit": "6fe202ccd0304686694939ea8a8c5e41e7fa0a7c",
+      "record_count": 878,
+      "version_span": [
+        8,
+        1272
+      ],
+      "prefix_sha256": "04813ee65ce4741e2a96a85d833035a5ba545489963a30da0c0632db8ab922b3"
     }
   ]
 }
