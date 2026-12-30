@@ -1,0 +1,2252 @@
+{
+  "scope": "V1298 exposed, same fixed teacher/visible physical 320ms released window, old V1295 CAL locked primary; own new CAL sensitivity no CHECK adaptation. Trained identity-only and unrestricted same param budget; unrestricted basegate posthoc mechanism control. No target and no deployment.",
+  "base_commit": "800c884530f606aae941bb4823366edab9d901ab",
+  "native_model_sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8",
+  "source_verification": {
+    "old_train_pcm_rows": 72,
+    "native_alias_overlaps": 0,
+    "scope": "All selected source pairs within old TRAIN and no native contrast alias with true variant set. Exact query path disjoint from exposed V1295/V1298.",
+    "full_family_history_not_claimed": true
+  },
+  "train": {
+    "source_count": 36,
+    "direct_count": 35,
+    "schedule_sha": "dfe3e64936aae9720d47fe43c4e7eae7e25b56e7a7d46d76c7a4351132bee49c",
+    "feature_sha": "064580230b3b8251e2a3f03910bff606c7f9da623911ec406819461e9295282a",
+    "head_sha": "7decc31903c4bf1530b7e0138ca17c84ad8ba002a8b57835a63429571221d682",
+    "extract": {
+      "count": 72,
+      "calls": 41,
+      "batch_parity_max": 0.0,
+      "feature_sha": "064580230b3b8251e2a3f03910bff606c7f9da623911ec406819461e9295282a",
+      "head_sha": "7decc31903c4bf1530b7e0138ca17c84ad8ba002a8b57835a63429571221d682",
+      "elapsed": 46.42231116200128
+    },
+    "arms": {
+      "identity": {
+        "sha": "5cc07c8379e4b76af272eba3d889307ee986e89f4de17f297fe31e7cf289e006",
+        "params": 8632,
+        "updates": 192,
+        "paired_presentations": 1152,
+        "first24": [
+          4.1592478723161745,
+          3.786340622054703e-07,
+          0.7029601697706517,
+          1.3393305908992061,
+          2.181482657790184,
+          0.426866145287123,
+          0.7352123219105932
+        ],
+        "last24": [
+          5.066465377807618,
+          0.0001352386745515509,
+          0.8592008247764573,
+          1.603652422161152,
+          2.7254487990867347,
+          0.46528863306674695,
+          0.7505182027816771
+        ],
+        "elapsed": 7.077223797001352
+      },
+      "unrestricted": {
+        "sha": "5bf470afeb1fea52c86396b5eab46dc14d9c13f74aa107555492ac217978591d",
+        "params": 8632,
+        "updates": 192,
+        "paired_presentations": 1152,
+        "first24": [
+          4.158706380675236,
+          9.198273814115286e-07,
+          0.7029043478477331,
+          1.3395355754635403,
+          2.1807678425943275,
+          0.426860123562316,
+          0.7352027673688198
+        ],
+        "last24": [
+          5.0519861781762705,
+          0.0003890404303648312,
+          0.855841349086,
+          1.6070987604325637,
+          2.7084400713857675,
+          0.4655500087473127,
+          0.7555717565119265
+        ],
+        "elapsed": 9.09783780399448
+      }
+    }
+  },
+  "train_fixed": {
+    "base": {
+      "mean_true_score_clean_noise": [
+        -0.9945240422551122,
+        -4.1170386305877145
+      ],
+      "conditional_identity_kl": 1.47895010571099,
+      "clean_retention_kl": 0.0,
+      "noisy_full_kl": 0.7948854573898845
+    },
+    "identity": {
+      "mean_true_score_clean_noise": [
+        -0.9571972856564182,
+        -3.9938860994364536
+      ],
+      "conditional_identity_kl": 1.411727177341365,
+      "clean_retention_kl": 0.0001584011189758409,
+      "noisy_full_kl": 0.783822132481469
+    },
+    "unrestricted": {
+      "mean_true_score_clean_noise": [
+        -0.9242416226970298,
+        -3.9780638854418484
+      ],
+      "conditional_identity_kl": 1.4140873899321176,
+      "clean_retention_kl": 0.00046662106332304474,
+      "noisy_full_kl": 0.779299376739396
+    },
+    "unrestricted_basegate": {
+      "mean_true_score_clean_noise": [
+        -0.9500340218522719,
+        -3.9905003317764827
+      ],
+      "conditional_identity_kl": 1.4140873799462699,
+      "clean_retention_kl": 0.00021615801940950204,
+      "noisy_full_kl": 0.7842440861794684
+    }
+  },
+  "eval_extract": {
+    "count": 296,
+    "calls": 112,
+    "base_posterior_max": 0.0,
+    "model_sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8",
+    "elapsed": 220.62278767700627
+  },
+  "eval": {
+    "counts": {
+      "base_lexical": 4688,
+      "base_any": 1622,
+      "identity_lexical": 4688,
+      "identity_any": 1622,
+      "unrestricted_lexical": 4688,
+      "unrestricted_any": 1622,
+      "unrestricted_basegate_lexical": 4688,
+      "unrestricted_basegate_any": 1622
+    },
+    "raw_score_parity_max": 1.9564938646965402e-07,
+    "blank_logparity_max": 1.9073486328125e-06,
+    "conditional_parity_unrestricted_vs_basegate": 3.5762786865234375e-07,
+    "elapsed": 130.94369005499902,
+    "native_time": {
+      "base": 0.5918162492671399,
+      "identity": 0.5874953420207021,
+      "unrestricted": 0.5723268875735812,
+      "unrestricted_basegate": 0.5961005098288297
+    },
+    "score_sha": "9b32238fcf68cc699107832ca768df5f6d19d76eda1e30f4a93af9f020c991ec",
+    "stats": {
+      "cal|clean|base": {
+        "frames": 1120,
+        "mean_identity_l1": 0.0,
+        "mean_blank_error": 0.0
+      },
+      "cal|clean|identity": {
+        "frames": 1120,
+        "mean_identity_l1": 0.15372433725297904,
+        "mean_blank_error": 2.048691775209071e-07
+      },
+      "cal|clean|unrestricted": {
+        "frames": 1120,
+        "mean_identity_l1": 0.1577305321789626,
+        "mean_blank_error": 0.003103616162869522
+      },
+      "cal|clean|unrestricted_basegate": {
+        "frames": 1120,
+        "mean_identity_l1": 0.15773053370434334,
+        "mean_blank_error": 2.048691775209071e-07
+      },
+      "cal|noise|base": {
+        "frames": 1120,
+        "mean_identity_l1": 0.0,
+        "mean_blank_error": 0.0
+      },
+      "cal|noise|identity": {
+        "frames": 1120,
+        "mean_identity_l1": 0.17011113735921377,
+        "mean_blank_error": 2.0733058201065952e-07
+      },
+      "cal|noise|unrestricted": {
+        "frames": 1120,
+        "mean_identity_l1": 0.16865189702285874,
+        "mean_blank_error": 0.0042942101505559545
+      },
+      "cal|noise|unrestricted_basegate": {
+        "frames": 1120,
+        "mean_identity_l1": 0.16865189694284355,
+        "mean_blank_error": 2.0733058201065952e-07
+      },
+      "check|clean|base": {
+        "frames": 1216,
+        "mean_identity_l1": 0.0,
+        "mean_blank_error": 0.0
+      },
+      "check|clean|identity": {
+        "frames": 1216,
+        "mean_identity_l1": 0.16611946754770884,
+        "mean_blank_error": 2.0391949443652074e-07
+      },
+      "check|clean|unrestricted": {
+        "frames": 1216,
+        "mean_identity_l1": 0.16859973066034614,
+        "mean_blank_error": 0.0022299714702704045
+      },
+      "check|clean|unrestricted_basegate": {
+        "frames": 1216,
+        "mean_identity_l1": 0.16859972501633094,
+        "mean_blank_error": 2.0391949443652074e-07
+      },
+      "check|noise|base": {
+        "frames": 1216,
+        "mean_identity_l1": 0.0,
+        "mean_blank_error": 0.0
+      },
+      "check|noise|identity": {
+        "frames": 1216,
+        "mean_identity_l1": 0.17336898370384682,
+        "mean_blank_error": 2.0850644719566367e-07
+      },
+      "check|noise|unrestricted": {
+        "frames": 1216,
+        "mean_identity_l1": 0.170661121736153,
+        "mean_blank_error": 0.003446186027710945
+      },
+      "check|noise|unrestricted_basegate": {
+        "frames": 1216,
+        "mean_identity_l1": 0.17066112288240903,
+        "mean_blank_error": 2.0850644719566367e-07
+      }
+    }
+  },
+  "events": {
+    "base_old_locked": {
+      "thresholds": {
+        "short": -2.679931936951924,
+        "long": -1.4114985830263296
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "split": 1
+          },
+          "proposal_count": 18,
+          "suppressed_cooldown": 7,
+          "suppressed_arbiter": 4,
+          "callbacks": 7,
+          "proposal_supported": 6,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 1,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 5,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 0,
+          "false": {},
+          "proposal_count": 0,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 0,
+          "proposal_supported": 0,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {}
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 5,
+          "false": {
+            "unrelated": 2,
+            "near": 2
+          },
+          "proposal_count": 21,
+          "suppressed_cooldown": 6,
+          "suppressed_arbiter": 6,
+          "callbacks": 9,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 2,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 2,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 2,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 6,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 3,
+          "callbacks": 3,
+          "proposal_supported": 2,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2
+          }
+        }
+      }
+    },
+    "base_own_cal": {
+      "thresholds": {
+        "short": -1.3923953059513425,
+        "long": -1.7284272717522828
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 7,
+          "false": {},
+          "proposal_count": 9,
+          "suppressed_cooldown": 1,
+          "suppressed_arbiter": 1,
+          "callbacks": 7,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 6,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 1,
+          "false": {},
+          "proposal_count": 1,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 1,
+          "proposal_supported": 1,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 1
+          }
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "near": 1,
+            "unrelated": 1
+          },
+          "proposal_count": 20,
+          "suppressed_cooldown": 6,
+          "suppressed_arbiter": 6,
+          "callbacks": 8,
+          "proposal_supported": 8,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 1,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 4
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 3,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 3,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 5,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 1,
+          "callbacks": 4,
+          "proposal_supported": 3,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "definitely_before_activity_tail": 1
+          }
+        }
+      }
+    },
+    "identity_old_locked": {
+      "thresholds": {
+        "short": -2.679931936951924,
+        "long": -1.4114985830263296
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "split": 1
+          },
+          "proposal_count": 18,
+          "suppressed_cooldown": 7,
+          "suppressed_arbiter": 4,
+          "callbacks": 7,
+          "proposal_supported": 6,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 1,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 5,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 0,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 1,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 1,
+          "proposal_supported": 0,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {}
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 5,
+          "false": {
+            "unrelated": 2,
+            "near": 2
+          },
+          "proposal_count": 21,
+          "suppressed_cooldown": 6,
+          "suppressed_arbiter": 6,
+          "callbacks": 9,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 2,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 2,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 2,
+          "false": {
+            "near": 1,
+            "unrelated": 1
+          },
+          "proposal_count": 7,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 3,
+          "callbacks": 4,
+          "proposal_supported": 2,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 1,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 7,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2
+          }
+        }
+      }
+    },
+    "identity_own_cal": {
+      "thresholds": {
+        "short": -1.2934391909539635,
+        "long": -1.6811413952085719
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 7,
+          "false": {},
+          "proposal_count": 9,
+          "suppressed_cooldown": 1,
+          "suppressed_arbiter": 1,
+          "callbacks": 7,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 6,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 1,
+          "false": {},
+          "proposal_count": 1,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 1,
+          "proposal_supported": 1,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 1
+          }
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "near": 1,
+            "unrelated": 1
+          },
+          "proposal_count": 20,
+          "suppressed_cooldown": 6,
+          "suppressed_arbiter": 6,
+          "callbacks": 8,
+          "proposal_supported": 8,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 1,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 4
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 3,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 2,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 4,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 1,
+          "callbacks": 3,
+          "proposal_supported": 2,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 7,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2
+          }
+        }
+      }
+    },
+    "unrestricted_old_locked": {
+      "thresholds": {
+        "short": -2.679931936951924,
+        "long": -1.4114985830263296
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "split": 1
+          },
+          "proposal_count": 18,
+          "suppressed_cooldown": 7,
+          "suppressed_arbiter": 4,
+          "callbacks": 7,
+          "proposal_supported": 6,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 1,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 5,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 0,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 1,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 1,
+          "proposal_supported": 0,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {}
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 5,
+          "false": {
+            "unrelated": 2,
+            "near": 2
+          },
+          "proposal_count": 21,
+          "suppressed_cooldown": 6,
+          "suppressed_arbiter": 6,
+          "callbacks": 9,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 2,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 2,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 2,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 6,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 3,
+          "callbacks": 3,
+          "proposal_supported": 2,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 7,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2
+          }
+        }
+      }
+    },
+    "unrestricted_own_cal": {
+      "thresholds": {
+        "short": -1.3108571742031894,
+        "long": -1.6923366422225499
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 7,
+          "false": {},
+          "proposal_count": 9,
+          "suppressed_cooldown": 1,
+          "suppressed_arbiter": 1,
+          "callbacks": 7,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 6,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 1,
+          "false": {},
+          "proposal_count": 1,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 1,
+          "proposal_supported": 1,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 1
+          }
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "near": 1,
+            "unrelated": 1
+          },
+          "proposal_count": 21,
+          "suppressed_cooldown": 7,
+          "suppressed_arbiter": 6,
+          "callbacks": 8,
+          "proposal_supported": 8,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 1,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 4
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 3,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 2,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 4,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 1,
+          "callbacks": 3,
+          "proposal_supported": 2,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 7,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2
+          }
+        }
+      }
+    },
+    "unrestricted_basegate_old_locked": {
+      "thresholds": {
+        "short": -2.679931936951924,
+        "long": -1.4114985830263296
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "split": 1
+          },
+          "proposal_count": 18,
+          "suppressed_cooldown": 7,
+          "suppressed_arbiter": 4,
+          "callbacks": 7,
+          "proposal_supported": 6,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 1,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 5,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 0,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 1,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 1,
+          "proposal_supported": 0,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {}
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 5,
+          "false": {
+            "unrelated": 2,
+            "near": 2
+          },
+          "proposal_count": 21,
+          "suppressed_cooldown": 6,
+          "suppressed_arbiter": 6,
+          "callbacks": 9,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 2,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 2,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 2,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 6,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 3,
+          "callbacks": 3,
+          "proposal_supported": 2,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 7,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2
+          }
+        }
+      }
+    },
+    "unrestricted_basegate_own_cal": {
+      "thresholds": {
+        "short": -1.2870012669369353,
+        "long": -1.6748410308243191
+      },
+      "cal": {
+        "clean": {
+          "positive": 8,
+          "hits": 7,
+          "false": {},
+          "proposal_count": 9,
+          "suppressed_cooldown": 1,
+          "suppressed_arbiter": 1,
+          "callbacks": 7,
+          "proposal_supported": 7,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 3
+            }
+          },
+          "relative_wins": 8,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 6,
+            "overlap_uncertain": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 1,
+          "false": {},
+          "proposal_count": 1,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 0,
+          "callbacks": 1,
+          "proposal_supported": 1,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "long": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 1
+          }
+        }
+      },
+      "check": {
+        "clean": {
+          "positive": 8,
+          "hits": 6,
+          "false": {
+            "near": 1,
+            "unrelated": 1
+          },
+          "proposal_count": 20,
+          "suppressed_cooldown": 6,
+          "suppressed_arbiter": 6,
+          "callbacks": 8,
+          "proposal_supported": 8,
+          "proposal_supported_missed": 2,
+          "near_opportunities": 18,
+          "near_affected": 1,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 4,
+              "proposal": 4
+            },
+            "long": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 4
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "little": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 3,
+              "proposal": 4
+            }
+          },
+          "relative_wins": 6,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2,
+            "overlap_uncertain": 3,
+            "definitely_before_activity_tail": 1
+          }
+        },
+        "noise": {
+          "positive": 8,
+          "hits": 2,
+          "false": {
+            "unrelated": 1
+          },
+          "proposal_count": 4,
+          "suppressed_cooldown": 0,
+          "suppressed_arbiter": 1,
+          "callbacks": 3,
+          "proposal_supported": 2,
+          "proposal_supported_missed": 0,
+          "near_opportunities": 18,
+          "near_affected": 0,
+          "split_opportunities": 2,
+          "split_affected": 0,
+          "by_band": {
+            "short": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "long": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_root": {
+            "piper": {
+              "positive": 4,
+              "hit": 2,
+              "proposal": 2
+            },
+            "little": {
+              "positive": 4,
+              "hit": 0,
+              "proposal": 0
+            }
+          },
+          "by_speed": {
+            "normal": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            },
+            "slow": {
+              "positive": 4,
+              "hit": 1,
+              "proposal": 1
+            }
+          },
+          "relative_wins": 7,
+          "relative_total": 8,
+          "tail_proxy": {
+            "within_0_500_proxy": 2
+          }
+        }
+      }
+    }
+  },
+  "denominator_diagnostic": {
+    "clean": {
+      "base": {
+        "base_peak_score": -0.8006616160826903,
+        "base_peak_D": -0.0007389607429045821,
+        "own_peak_score": -0.8006616160826903,
+        "own_peak_D": -0.0007389607429045821
+      },
+      "identity": {
+        "base_peak_score": -0.7788541033259999,
+        "base_peak_D": -0.0007430057335468036,
+        "own_peak_score": -0.7788541033259999,
+        "own_peak_D": -0.0007430057335468036
+      },
+      "unrestricted": {
+        "base_peak_score": -0.7635395836627433,
+        "base_peak_D": -0.0009736134291473983,
+        "own_peak_score": -0.7635395836627433,
+        "own_peak_D": -0.0009736134291473983
+      },
+      "unrestricted_basegate": {
+        "base_peak_score": -0.7765266595001374,
+        "base_peak_D": -0.0007414446854237386,
+        "own_peak_score": -0.7765266595001374,
+        "own_peak_D": -0.0007414446854237386
+      }
+    },
+    "noise": {
+      "base": {
+        "base_peak_score": -2.2456824025358406,
+        "base_peak_D": -0.2416683187890944,
+        "own_peak_score": -2.2456824025358406,
+        "own_peak_D": -0.2416683187890944
+      },
+      "identity": {
+        "base_peak_score": -2.1985981259617002,
+        "base_peak_D": -0.24160829615357385,
+        "own_peak_score": -2.1985981259617002,
+        "own_peak_D": -0.24160829615357385
+      },
+      "unrestricted": {
+        "base_peak_score": -2.1983291266570166,
+        "base_peak_D": -0.24216938774426158,
+        "own_peak_score": -2.1983291266570166,
+        "own_peak_D": -0.24216938774426158
+      },
+      "unrestricted_basegate": {
+        "base_peak_score": -2.1990594071017755,
+        "base_peak_D": -0.24151767749696304,
+        "own_peak_score": -2.1990594071017755,
+        "own_peak_D": -0.24151767749696304
+      }
+    }
+  },
+  "tests": {
+    "count": 3,
+    "variants": [
+      "normal",
+      "-O",
+      "-OO"
+    ],
+    "review": "Native independent review of same budget, exact blank and stress/alias risks; 72 old TRAIN PCM rows verified; no native variant alias."
+  },
+  "sha": {
+    "adapter.py": "82cef2c96273e204e4a0431e4dbc79927434eb4c8eda1ee09cd5403114348bfe",
+    "test_adapter.py": "cc1ba7a44b83f6df83b64fc0befe38b9f24dc83589b10e5f76da4e3a2eb47d29",
+    "train-freeze.json": "dfe3e64936aae9720d47fe43c4e7eae7e25b56e7a7d46d76c7a4351132bee49c",
+    "train-fixed-diagnostic.json": "a4fc74e13a10a3c91aa0815c30d05b64a840e95d23c169bd70ed5d4bbe76b164",
+    "train-result.json": "1882f52f9dad55f624943a372e765ed2df3c0b54471887301cb45c2de9eea4da",
+    "identity.npz": "5cc07c8379e4b76af272eba3d889307ee986e89f4de17f297fe31e7cf289e006",
+    "unrestricted.npz": "5bf470afeb1fea52c86396b5eab46dc14d9c13f74aa107555492ac217978591d",
+    "result.json": "f09382b1a62b86378b97b88f7a4cd41dbe3d19810f722a895c959934a741dc27",
+    "scores.npz": "9b32238fcf68cc699107832ca768df5f6d19d76eda1e30f4a93af9f020c991ec",
+    "source-verification.json": "e6ea2f9cfe0eb115ec9cf8c29deb734607f538bbe07d5209000b4903ac9b57de",
+    "tests.log": "d9a01171f7ed421b01cbe0cac2453f1eff3d78772c8d898962ca84344884bbef",
+    "eval-receipt.json": "45729e0db3760ade844c0c9a4f5d5c40d688e3a7fa7d29beef222792094748e8",
+    "eval-extract-receipt.json": "6956b21538411b8894fb1070fe3cf7d346ad9e38a6fdfdf9dc94eaa7d97ae61b"
+  }
+}

@@ -1621,3 +1621,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1300：因果波形处理与身份
 
 [真实教师波形重推理](CAUSAL_WIENER_IDENTITY.zh-CN.md)，[复现](CAUSAL_WIENER_IDENTITY_REPRODUCE.md)。
+
+### V1301：原生身份适配
+
+[强teacher固定身份与无约束对照](NATIVE_IDENTITY_ADAPTER.zh-CN.md)，[复现](NATIVE_IDENTITY_ADAPTER_REPRODUCE.md)。

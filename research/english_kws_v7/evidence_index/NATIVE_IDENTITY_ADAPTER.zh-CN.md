@@ -1,0 +1,7 @@
+# V1301：原生 TIMIT 头的等预算条件身份适配
+- V1300后从原生强教师（315M级，非端侧）开始。旧TRAIN 36个普通合成连续可见窗口配对，3声源根×3噪声SNR×4，72原生模型窗口（41次调用含5次singleton parity，误差0）。核对所有PCM SHA、实际TRAIN身份，原生正/负变体集合无交集；旧39-phone AH重音丢失显式允许 AH/AX，保留stop closures与边界合法变体，仅旧TRAIN基线选择真路径及hardest negatives。35个达到冻结clean直接CTC支持门，36个全部用于identity KD及clean保留。无真实用户目标或真人训练。
+- 固定原生teacher encoder/原head，rank8残差只修改55非blank logits（每候选8632参数），identity-only保持base blank概率（稳定logsumexp），unrestricted归一允许变化。相同初始化、192步、batch6、1152配对呈现各，384实际更新；同full-span CTC正/近音/无关竞争、clean/native-noisy KL和absolute negative辅目标。第三臂unrestricted训练权重+base gate，无额外训练。3自动测试 normal/-O/-OO，原生子智能体独立审查。
+- 固定整个旧TRAIN诊断（非泛化）：noisy full-span真词log均值/phone -4.117→-3.994(identity)/-3.978(unrestricted)，但近音也-4.544→-4.424/-4.409，无共同负样本收益；identity KL1.479→1.412/1.414，clean retention KL 0.000158/0.000467。不得将随机batch首末loss当固定样本收敛比较。
+- V1298已暴露8实际流，每个原生296可见窗口/112次模型调用，base posterior完全一致。四臂1184实际adapted/base投影，18752 lexical +6488 any-M CTC路径；原G24 score最大差1.96e-7，identity与unrestricted-basegate blank log最大差1.91e-6、后者非blank conditional与不限制臂差3.58e-7。D_M仅诊断，不重新启用比率：noise同base peak lexical log/phone -2.246→-2.199，而D log/phone -.24167→-.24161(identity)，身份变化未变成完整词改善。
+- CHECK每条件8，固定旧V1295 CAL、G24+union1：base clean/noise5/2、误4/1；identity5/2误4/2；unrestricted与unrestricted-basegate均5/2误4/1。新板各臂独立CAL敏感性base6/3误2/1，三候选6/2误2/1；相对排名6/8→7/8（noise）不构成开放集收益。两训练候选淘汰，不拟合CHECK或补数据制造成功。
+- 结论：强教师最终输出头的有限低秩身份矫正仅提高TRAIN局部条件/真词分数，近音同步上升且实际回调无新增命中；不再简单加相同KD/低秩步数。下一阶段应检查真实原生较深层特征在不同噪声环境是否仍可分，采用约束式身份/绝对负样本竞争或独立跨源音素监督，避免旧的frame一致性单指标。原生强教师不是SSC305学生，无正式双词声学落地。

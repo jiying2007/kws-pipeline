@@ -1,0 +1,8 @@
+# Reproduce native nonblank low-rank adapter
+Run with Python and PyTorch:
+    python test_adapter.py
+    python -O test_adapter.py
+    python -OO test_adapter.py
+Same hidden width 1024, original native vocab 56, blank 53 (raw token 0 is a phone). Rank8 residual U and V over 55 nonblank logits; identical shape, initialization, fixed schedule and optimizer in both arms. Identity-only output log probabilities preserve base blank exactly to floating-point tolerance using base logsumexp and re-normalized nonblank conditional distribution. Unrestricted keeps base blank logit but normalization can change blank probability; a third control applies same unrestricted-trained conditional to original gate, with no extra training.
+Training private source is 36 old synthetic TRAIN continuous window pairs only, 4 per root×noise SNR stratum. Variant selection on TRAIN only and native ambiguity explicitly handled (AH/AX because stress was lost in old labels, optional stop closure and boundary variants); no canonical alias between positives and negatives. Fixed same source spans, true/near/unrelated full-span CTC and clean/native noise distillation, equal budget. Adapted posterior inference on frozen exposed V1298 native physical windows, exact G24 completion/union1, original CAL locked first and own-CAL sensitivity without CHECK fitting. Base extraction parity and variant-matched any-M completion D diagnostics retained; not using ratio as a score. No formal target, human audio or deployment.
+Private evidence: exact adapter weights, training schedules, selected variant hash and fixed training diagnostic, native feature/posterior receipts and scripts. Original TIMIT native teacher SHA unchanged. Generic code only public.

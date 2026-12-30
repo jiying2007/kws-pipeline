@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1300
+    1301
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16028,6 +16028,22 @@
         "同物理帧clean参考weighted conditional L1，ZIPA noise0.900到candidate0.726到oracle0.547，TIMIT0.985到0.676到0.463；干净处理增加0.233与0.149。音素条件分布代理改善未变成可靠全词回调，oracle亦不足。淘汰简单Wiener候选及无收益增益搜索，保留可执行验证原型和归因。聚合SHA 76738a6dda79a25a96e7ac264fcafea9f0b9173b978004e6401ef94b2800a064."
       ],
       "next_step": "转向完整序列身份与开放拒绝一致的噪声鲁棒大teacher原生表示适配，再迁移小型端侧；双词V3不降低，正式模型未落地。"
+    },
+    {
+      "id": "V1301",
+      "versions": [
+        1301
+      ],
+      "title": "强原生TIMIT输出头等预算身份限制与无约束适配",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "旧TRAIN 36普通合成实际可见窗口对，3声根×3噪声SNR×4，72实际native窗口41次调用含5次单窗parity max0；逐PCM SHA核对TRAIN，native正/负variant无交集，旧stress损失显式AH/AX，35clean支持直接CTC，其余参与KD/clean保留。冻结原生强teacher的encoder和头，仅rank8 55 nonblank residual每臂8632参数；相同预算192步1152配对呈现各，384更新。identity保base gate，unrestricted归一变化，第三臂同unrestricted权重恢复base gate不增加训练。",
+        "固定全旧TRAIN诊断真词noisy log/phone -4.117到-3.994/-3.978，但近音同上升-4.544到-4.424/-4.409；身份KL1.479到1.412/1.414，clean retention小。没有靠随机不同batch首尾loss宣称训练成功。3自动测试normal/-O/-OO和独立native审查通过。",
+        "V1298已暴露实际native296窗口112次调用，base posterior完全相等，四臂1184投影、18752 lexical和6488 any-M路径；原raw G24 score parity最大1.96e-7，identity及basegate控制blank log差1.91e-6，unrestricted条件分布与basegate控制差3.58e-7；同base峰noise真词均值-2.246到约-2.199，D_M仅诊断不用于重新评分，身份固定gate无完整事件收益。",
+        "CHECK每条件8，旧锁阈base5/2命中误4/1；identity5/2误4/2，无限制与其basegate控制5/2误4/1。新CAL敏感性base6/3误2/1，三候选6/2误2/1；noise相对排名6到7/8仍无绝对回调新增。淘汰两训练候选，不继续相同低秩微调格点。聚合SHA a6883d1cbfc6e9aea9454023b520dd332c6d62a015590e1a251762ffb26c7370."
+      ],
+      "next_step": "在真实原生多层可见表示中定位噪声是否不可分；针对绝对序列正与近/无关负样本冲突做受约束优化或保留语音不变的深层适配，独立新板验证。双词V3不降低，无正式端侧模型落地。"
     }
   ]
 }
