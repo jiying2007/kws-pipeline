@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1276
+    1277
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15610,6 +15610,22 @@
         "预冻结判别与负例结果 {'base': {'noisy_B_sum': 3, 'positive_sum_improved': False, 'no_per_board_positive_degrade': True, 'distinct_events': {'sub': 4, 'del': 1, 'body': 0}, 'distinct_nonincrease': True, 'unrelated_events': 0, 'unrelated_nonincrease': True, 'false_queries': 5, 'false_query_nonincrease': True, 'no_new_persistent_deletion': True}, 'control': {'noisy_B_sum': 5, 'positive_sum_improved': True, 'no_per_board_positive_degrade': False, 'distinct_events': {'sub': 6, 'del': 1, 'body': 0}, 'distinct_nonincrease': False, 'unrelated_events': 3, 'unrelated_nonincrease': False, 'false_queries': 7, 'false_query_nonincrease': False, 'no_new_persistent_deletion': False, 'historical_signal': False}, 'risk': {'noisy_B_sum': 6, 'positive_sum_improved': True, 'no_per_board_positive_degrade': True, 'distinct_events': {'sub': 6, 'del': 2, 'body': 0}, 'distinct_nonincrease': False, 'unrelated_events': 1, 'unrelated_nonincrease': False, 'false_queries': 8, 'false_query_nonincrease': False, 'no_new_persistent_deletion': False, 'historical_signal': False}}；risk相对control联合优势 False；REJECTED: no joint predeclared positive+negative gain; no promotion.。聚合SHA 344afd02d4459af60b7341117bc79eaf8a5b2554e63de3dd67b7923d7a503b17"
       ],
       "next_step": "判别收益若仅是误触减少或训练改善而非开放召回，停止末栈微调与风险系数网格；优先更大覆盖的多根普通语音抗噪表征及不同教师真实音素路径上界对照。若有信号仍需新冻结独立词族与声源。保持双目标/V3/纯合成隔离。"
+    },
+    {
+      "id": "V1277",
+      "versions": [
+        1277
+      ],
+      "title": "双麦捕获前端与独立 TIMIT 教师真实配对诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "36 既有普通合成连续流的 clean/侧向/扩散/同位，864 次实际 DSP 运行；288 次独立 HPF/AGC 因子对照。侧向及扩散配对误差比分别 raw 10/10、BF 14.03/13.01、BF+NS 16.32/15.16、完整捕获 14.0/12.81 dB。clean SI-SDR BF+NS 19.07，另加 HPF 8.10、另加 AGC 9.91，完整捕获 6.07。",
+        "固定历史72物理槽、18查询、0/+160ms双裁切。ZIPA 1440、TIMIT 720 新实际前向，另 TIMIT CAL 128 和 clean 能力检查32条31/32，路径评估181440+792000+110080；两教师各自冻结CAL。TIMIT blank53、ax/ah区分、可选原生闭塞，不合并logits。",
+        "ZIPA B类合格完整开放双裁切侧向原始0/10、BF3/10、BF+NS1/10、完整捕获0/10；扩散0/10、1/10、0/10、0/10。TIMIT B由原始侧向2/10降至BF+NS1/10、扩散2/10降至0/10。清洁TIMIT B 2/10→5/10但不能代替噪声验收。A仅2合格槽，不作强推断。",
+        "独立 TIMIT 权重 SHA 1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8；ZIPA 13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5。无训练、无模型晋升；同一旧普通开发板，非目标 FRR、自然 FAR 或真机。私有实现和原始证据仅留授权私有档案。"
+      ],
+      "next_step": "独立新普通合成词族检验BF单路径，增加入射角、时钟偏差与非平稳噪声、连续事件，冻结阈值和独立声源。降噪收益不代表KWS，禁止直接替换默认链，维持双目标/V3/纯合成。"
     }
   ]
 }
