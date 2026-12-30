@@ -1,0 +1,7677 @@
+{
+  "scope": "Synthetic-only clean ordinary source causal representation research. Five feature kinds rank96 train-fitted PCA, two sparse emission policies, selection by OLD family hold only, same pretrained TIMIT family as observer; separate ZIPA teacher. New fresh isolated replay, declared 200ms tail, render endpoint not independently timed actual word end. No target data/model promotion or SSC305.",
+  "labels": {
+    "train": {
+      "sources": 389,
+      "anchors": 2214,
+      "silence_negative": 6331,
+      "neighbor_negative": 8618,
+      "conflicts": 0
+    },
+    "oldhold": {
+      "sources": 76,
+      "anchors": 477,
+      "silence_negative": 1238,
+      "neighbor_negative": 1712,
+      "conflicts": 0
+    },
+    "cal": {
+      "sources": 48,
+      "anchors": 285,
+      "silence_negative": 789,
+      "neighbor_negative": 1043,
+      "conflicts": 0
+    },
+    "check": {
+      "sources": 48,
+      "anchors": 311,
+      "silence_negative": 782,
+      "neighbor_negative": 1099,
+      "conflicts": 0
+    }
+  },
+  "teacher": {
+    "zipa_forwards": 96,
+    "timit_forwards": 96,
+    "zipa_free_exact": 22,
+    "timit_relaxed_free_exact": 2,
+    "dual_local_sources": 96,
+    "dual_local_anchors": 596,
+    "relative_support": {
+      "cal_full": {
+        "n": 32,
+        "zipa": 29,
+        "timit": 30,
+        "dual": 27
+      },
+      "cal_body": {
+        "n": 16,
+        "zipa": 16,
+        "timit": 16,
+        "dual": 16
+      },
+      "check_full": {
+        "n": 32,
+        "zipa": 32,
+        "timit": 32,
+        "dual": 32
+      },
+      "check_body": {
+        "n": 16,
+        "zipa": 16,
+        "timit": 16,
+        "dual": 16
+      }
+    },
+    "zipa_model_sha": "13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5",
+    "timit_model_sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8"
+  },
+  "matched_splice": {
+    "carrier_support": {
+      "cal": 16,
+      "check": 15
+    },
+    "carrier_teacher_forwards": 64,
+    "feature_blocks": 1408,
+    "feature_batches": 22,
+    "pairs": 32,
+    "qualified_check_pairs": 14,
+    "max_abs_carrier_energy_db": 2.329986370041498e-05,
+    "arms": {
+      "raw-silence": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 0,
+        "cross_hits": 0,
+        "same50": 6,
+        "cross50": 6,
+        "relative_same_wins": 8,
+        "qualified_same_hits": 0,
+        "qualified_cross_hits": 0
+      },
+      "raw-neighbor": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 2,
+        "cross_hits": 2,
+        "same50": 3,
+        "cross50": 2,
+        "relative_same_wins": 10,
+        "qualified_same_hits": 2,
+        "qualified_cross_hits": 2
+      },
+      "raw16-silence": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 0,
+        "cross_hits": 0,
+        "same50": 3,
+        "cross50": 4,
+        "relative_same_wins": 5,
+        "qualified_same_hits": 0,
+        "qualified_cross_hits": 0
+      },
+      "raw16-neighbor": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 0,
+        "cross_hits": 0,
+        "same50": 3,
+        "cross50": 2,
+        "relative_same_wins": 9,
+        "qualified_same_hits": 0,
+        "qualified_cross_hits": 0
+      },
+      "conv-silence": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 0,
+        "cross_hits": 0,
+        "same50": 8,
+        "cross50": 8,
+        "relative_same_wins": 6,
+        "qualified_same_hits": 0,
+        "qualified_cross_hits": 0
+      },
+      "conv-neighbor": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 1,
+        "cross_hits": 0,
+        "same50": 5,
+        "cross50": 5,
+        "relative_same_wins": 8,
+        "qualified_same_hits": 1,
+        "qualified_cross_hits": 0
+      },
+      "ctx6-silence": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 0,
+        "cross_hits": 1,
+        "same50": 10,
+        "cross50": 10,
+        "relative_same_wins": 5,
+        "qualified_same_hits": 0,
+        "qualified_cross_hits": 1
+      },
+      "ctx6-neighbor": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 1,
+        "cross_hits": 2,
+        "same50": 7,
+        "cross50": 6,
+        "relative_same_wins": 7,
+        "qualified_same_hits": 1,
+        "qualified_cross_hits": 2
+      },
+      "ctx12-silence": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 0,
+        "cross_hits": 0,
+        "same50": 8,
+        "cross50": 6,
+        "relative_same_wins": 9,
+        "qualified_same_hits": 0,
+        "qualified_cross_hits": 0
+      },
+      "ctx12-neighbor": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 4,
+        "cross_hits": 2,
+        "same50": 6,
+        "cross50": 5,
+        "relative_same_wins": 11,
+        "qualified_same_hits": 4,
+        "qualified_cross_hits": 2
+      },
+      "warm": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 1,
+        "cross_hits": 0,
+        "same50": 4,
+        "cross50": 3,
+        "relative_same_wins": 8,
+        "qualified_same_hits": 1,
+        "qualified_cross_hits": 0
+      },
+      "scratch": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 1,
+        "cross_hits": 0,
+        "same50": 5,
+        "cross50": 5,
+        "relative_same_wins": 9,
+        "qualified_same_hits": 1,
+        "qualified_cross_hits": 0
+      },
+      "pure_budget": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 1,
+        "cross_hits": 0,
+        "same50": 1,
+        "cross50": 0,
+        "relative_same_wins": 7,
+        "qualified_same_hits": 1,
+        "qualified_cross_hits": 0
+      },
+      "student_direct": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 1,
+        "cross_hits": 0,
+        "same50": 4,
+        "cross50": 2,
+        "relative_same_wins": 8,
+        "qualified_same_hits": 1,
+        "qualified_cross_hits": 0
+      },
+      "student_kd": {
+        "actual_forwards": 32,
+        "paths": 704,
+        "paired": 16,
+        "qualified_pairs": 14,
+        "same_hits": 1,
+        "cross_hits": 0,
+        "same50": 4,
+        "cross50": 3,
+        "relative_same_wins": 7,
+        "qualified_same_hits": 1,
+        "qualified_cross_hits": 0
+      }
+    }
+  },
+  "features": {
+    "scope": "Actual frozen W2V2 conv, 6/12 native first transformer layers on visible 16-frame windows, last 4 released at shared physical end. No future or full waveform normalization. Heavy research representation only.",
+    "model_sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8",
+    "blocks": 8618,
+    "frames": 34472,
+    "model_batch_forwards": 139,
+    "failed_first_batch_forwards": 274,
+    "causal_suffix_error": 0.0,
+    "batch_error": 0.0003662109375,
+    "batch_normalized_error": 2.2545769366379515e-06,
+    "batch_size": 64,
+    "threads": 6,
+    "first_attempt": "Discarded unsaved cache after batch absolute parity 2e-4 assertion; separate numerical probe measured ramp ctx12 5.95e-4 max, scale263.69, RMS1.52e-5 and real clip max7.92e-5. Normalized error gate 1e-5, causal same-shape suffix still exact zero.",
+    "features_sha": "4916b76da1261ce511016c60502a5d24f5cc843a168c8b3d18ceb9beb4bb550d",
+    "elapsed": 325.7174456779976
+  },
+  "raw16": {
+    "scope": "Same full visible window raw control (16 relative frames, clamped at visible edge), rank96 projection and same readout budget.",
+    "features_sha": "2ed81fcee47fde6aaeed596cb9765bbb7a60927b7056aee776bcd726c3be380a",
+    "elapsed": 5.918671046998497
+  },
+  "active_parameters": {
+    "conv": 4210176,
+    "projection": 526336,
+    "position": 8389760,
+    "layers6": 75577344,
+    "layers12": 151154688,
+    "total": 315496120,
+    "active6": 88703616,
+    "active12": 164280960
+  },
+  "selection": {
+    "name": "ctx6-neighbor",
+    "reason": "Max old family hold conditional anchor correct; tie lower full greedy edit, then larger absolute anchor correct, stable name. No CAL/CHECK.",
+    "selected": {
+      "sha": "b589f5308e64ca85bfb75e4205eaed9736225b14e34a8c45ee4ba28fb0936b9b",
+      "projection_sha": "f074507a3246c098877f6564788748620262f34127ddd5171b9a29d63624e37a",
+      "kind": "ctx6",
+      "policy": "neighbor",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        2.856849368661642,
+        0.938910037279129
+      ],
+      "last32": [
+        0.09159202943556011,
+        0.13516708952374756
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 353,
+        "absolute": 324,
+        "emit_positive": 432,
+        "neg_n": 1712,
+        "emit_negative": 1611,
+        "false_nonblank": 90,
+        "errors": 729,
+        "phones": 639,
+        "emitted": 1207,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "pretrain_sha": "6e95edf2d0a91bb2e73a153b70a61b897a3b992569fd8ded4456e84184d7bc89"
+  },
+  "pretrain": {
+    "raw-silence": {
+      "sha": "03706201d16816f2233f8c59061f6594e99264ec2d3c798b454c0e4892e1d938",
+      "projection_sha": "a208884bdd91a3a431b5d6a5d39c11ef506950b72ad1f3cfab9ec31cba4e4af4",
+      "kind": "raw",
+      "policy": "silence",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        3.282661557197571,
+        1.0012674815952778
+      ],
+      "last32": [
+        0.29133036313578486,
+        0.0016602338328084443
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 238,
+        "absolute": 238,
+        "emit_positive": 477,
+        "neg_n": 1712,
+        "emit_negative": 1238,
+        "false_nonblank": 473,
+        "errors": 1802,
+        "phones": 639,
+        "emitted": 2227,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "raw-neighbor": {
+      "sha": "128f52284a35dea9b71903eabda1933b6532e15be8454f282cbdfa548ba554c7",
+      "projection_sha": "a208884bdd91a3a431b5d6a5d39c11ef506950b72ad1f3cfab9ec31cba4e4af4",
+      "kind": "raw",
+      "policy": "neighbor",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        3.282661557197571,
+        1.125837156549096
+      ],
+      "last32": [
+        0.29133036313578486,
+        0.318343423306942
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 238,
+        "absolute": 208,
+        "emit_positive": 422,
+        "neg_n": 1712,
+        "emit_negative": 1502,
+        "false_nonblank": 166,
+        "errors": 931,
+        "phones": 639,
+        "emitted": 1291,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "raw16-silence": {
+      "sha": "e8c675c45a8c532b53949283c8ec8ad89fb43cdccb1c55d0cad73535eb202e41",
+      "projection_sha": "3d34e683d6ea910684c70009f26806f9d95ad5059c672b9edf3c69c21cbfd941",
+      "kind": "raw16",
+      "policy": "silence",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        3.254000686109066,
+        0.9324924647808075
+      ],
+      "last32": [
+        0.26118690706789494,
+        0.001409449199854862
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 239,
+        "absolute": 239,
+        "emit_positive": 477,
+        "neg_n": 1712,
+        "emit_negative": 1238,
+        "false_nonblank": 474,
+        "errors": 1739,
+        "phones": 639,
+        "emitted": 2156,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "raw16-neighbor": {
+      "sha": "6d3d907955e10def944f62349ca485a6a2b553f67409d3de7f2ebd8d34804da0",
+      "projection_sha": "3d34e683d6ea910684c70009f26806f9d95ad5059c672b9edf3c69c21cbfd941",
+      "kind": "raw16",
+      "policy": "neighbor",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        3.254000686109066,
+        1.0782702527940273
+      ],
+      "last32": [
+        0.26118690706789494,
+        0.26096940878778696
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 239,
+        "absolute": 203,
+        "emit_positive": 409,
+        "neg_n": 1712,
+        "emit_negative": 1532,
+        "false_nonblank": 143,
+        "errors": 876,
+        "phones": 639,
+        "emitted": 1206,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "conv-silence": {
+      "sha": "4125ab83377f0948e0b686cdbb49f4d524c5c70fc498fa82d632b2b5af3ad928",
+      "projection_sha": "9ee96a62418180116f93e521355df8b99e301d8b1c3de76519bb5ff8e898a1ea",
+      "kind": "conv",
+      "policy": "silence",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        2.9297507107257843,
+        0.9164150655269623
+      ],
+      "last32": [
+        0.17316682264208794,
+        0.0014403051027329639
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 299,
+        "absolute": 299,
+        "emit_positive": 477,
+        "neg_n": 1712,
+        "emit_negative": 1247,
+        "false_nonblank": 459,
+        "errors": 1505,
+        "phones": 639,
+        "emitted": 1983,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "conv-neighbor": {
+      "sha": "0d81d38768449e5708e532ec449cf5e24eea3576593e9720b0bd52d5e0a434d6",
+      "projection_sha": "9ee96a62418180116f93e521355df8b99e301d8b1c3de76519bb5ff8e898a1ea",
+      "kind": "conv",
+      "policy": "neighbor",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        2.9297507107257843,
+        1.0485505610704422
+      ],
+      "last32": [
+        0.17316682264208794,
+        0.30650199111551046
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 299,
+        "absolute": 261,
+        "emit_positive": 420,
+        "neg_n": 1712,
+        "emit_negative": 1470,
+        "false_nonblank": 209,
+        "errors": 801,
+        "phones": 639,
+        "emitted": 1195,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "ctx6-silence": {
+      "sha": "df013c8910fc14e97b9e31d2df924d6db603bf18fdd0b8b1f2c74de5831ed195",
+      "projection_sha": "f074507a3246c098877f6564788748620262f34127ddd5171b9a29d63624e37a",
+      "kind": "ctx6",
+      "policy": "silence",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        2.856849368661642,
+        0.8426462821662426
+      ],
+      "last32": [
+        0.09159202943556011,
+        0.0012991807234357111
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 353,
+        "absolute": 353,
+        "emit_positive": 476,
+        "neg_n": 1712,
+        "emit_negative": 1271,
+        "false_nonblank": 440,
+        "errors": 1227,
+        "phones": 639,
+        "emitted": 1754,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "ctx6-neighbor": {
+      "sha": "b589f5308e64ca85bfb75e4205eaed9736225b14e34a8c45ee4ba28fb0936b9b",
+      "projection_sha": "f074507a3246c098877f6564788748620262f34127ddd5171b9a29d63624e37a",
+      "kind": "ctx6",
+      "policy": "neighbor",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        2.856849368661642,
+        0.938910037279129
+      ],
+      "last32": [
+        0.09159202943556011,
+        0.13516708952374756
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 353,
+        "absolute": 324,
+        "emit_positive": 432,
+        "neg_n": 1712,
+        "emit_negative": 1611,
+        "false_nonblank": 90,
+        "errors": 729,
+        "phones": 639,
+        "emitted": 1207,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "ctx12-silence": {
+      "sha": "9d122d90284f87ccf51ec1f8be901867702c0f82c3e3ea1608c0c93240b4b0fd",
+      "projection_sha": "a3672bcca8dc6421be177f2090232d0208a2233ef3bbdd06e3993bab5caf722b",
+      "kind": "ctx12",
+      "policy": "silence",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        3.024032212793827,
+        0.8500817390158772
+      ],
+      "last32": [
+        0.13287967164069414,
+        0.0013954081587144174
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 327,
+        "absolute": 327,
+        "emit_positive": 477,
+        "neg_n": 1712,
+        "emit_negative": 1257,
+        "false_nonblank": 449,
+        "errors": 1349,
+        "phones": 639,
+        "emitted": 1841,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "ctx12-neighbor": {
+      "sha": "ed56d81b1ccd5d53bf00b1e0ee89418cb2fa0f605297aaa5382e625f71902210",
+      "projection_sha": "a3672bcca8dc6421be177f2090232d0208a2233ef3bbdd06e3993bab5caf722b",
+      "kind": "ctx12",
+      "policy": "neighbor",
+      "updates": 384,
+      "params": 15016,
+      "first32": [
+        3.024032212793827,
+        0.9725618623197079
+      ],
+      "last32": [
+        0.13287967164069414,
+        0.18248969153501093
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 327,
+        "absolute": 293,
+        "emit_positive": 428,
+        "neg_n": 1712,
+        "emit_negative": 1605,
+        "false_nonblank": 94,
+        "errors": 801,
+        "phones": 639,
+        "emitted": 1250,
+        "exact": 0,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    }
+  },
+  "ctc": {
+    "warm": {
+      "sha": "6c5a9ce9fb3c04e7d8285c9e3515f8e438ee3b44e7ca9fb4a9ce5e050ee2b9c5",
+      "projection_sha": "f074507a3246c098877f6564788748620262f34127ddd5171b9a29d63624e37a",
+      "kind": "ctx6",
+      "policy": "neighbor",
+      "updates": 512,
+      "params": 15016,
+      "first32": [
+        3.2940029092133045,
+        3.0167739018797874,
+        0.12139107671100646,
+        0.09276976331602782,
+        0.06306816515279934
+      ],
+      "last32": [
+        1.2486645448952913,
+        0.8610100671648979,
+        0.1319734010612592,
+        0.2128459201194346,
+        0.042835165542783216
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 358,
+        "absolute": 286,
+        "emit_positive": 371,
+        "neg_n": 1712,
+        "emit_negative": 1651,
+        "false_nonblank": 54,
+        "errors": 317,
+        "phones": 639,
+        "emitted": 678,
+        "exact": 1,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "scratch": {
+      "sha": "e464f57b6dd70d3a008e512a5b1d3226a4485696ca0723eda47bb700fbb1e563",
+      "projection_sha": "f074507a3246c098877f6564788748620262f34127ddd5171b9a29d63624e37a",
+      "kind": "ctx6",
+      "policy": "neighbor",
+      "updates": 512,
+      "params": 15016,
+      "first32": [
+        11.180166989564896,
+        6.303219959139824,
+        3.508951023221016,
+        0.742968974635005,
+        0.6250270921736956
+      ],
+      "last32": [
+        2.261009033769369,
+        1.231931459158659,
+        0.5251879850402474,
+        0.4051431566476822,
+        0.09874643059447408
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 366,
+        "absolute": 277,
+        "emit_positive": 376,
+        "neg_n": 1712,
+        "emit_negative": 1641,
+        "false_nonblank": 57,
+        "errors": 287,
+        "phones": 639,
+        "emitted": 579,
+        "exact": 2,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    },
+    "pure_budget": {
+      "sha": "3bc3061636863b2f60b23f3777a9d31252a45b79c749910743e44afe11e9c343",
+      "projection_sha": "f074507a3246c098877f6564788748620262f34127ddd5171b9a29d63624e37a",
+      "kind": "ctx6",
+      "policy": "neighbor",
+      "updates": 896,
+      "params": 15016,
+      "first32": [
+        6.270467832684517,
+        6.270467832684517,
+        3.6079397201538086,
+        0.7850514855235815,
+        0.6362325921654701
+      ],
+      "last32": [
+        0.7063818592578173,
+        0.7063818592578173,
+        1.4394720941781998,
+        2.5688183456659317,
+        0.32355798594653606
+      ],
+      "oldhold": {
+        "anchor_n": 477,
+        "conditional": 285,
+        "absolute": 97,
+        "emit_positive": 155,
+        "neg_n": 1712,
+        "emit_negative": 1509,
+        "false_nonblank": 192,
+        "errors": 268,
+        "phones": 639,
+        "emitted": 555,
+        "exact": 4,
+        "clips": 76,
+        "actual_forwards": 76
+      }
+    }
+  },
+  "student": {
+    "student_direct": {
+      "sha": "b6ee55f8e25eb88c35d11fe2e9c796697db1ede3382872d96537ab8a09a50682",
+      "projection_sha": "3d34e683d6ea910684c70009f26806f9d95ad5059c672b9edf3c69c21cbfd941",
+      "kind": "raw16",
+      "policy": "neighbor",
+      "updates": 512,
+      "params": 39816,
+      "teacher": "pure_budget",
+      "student": true,
+      "first32": [
+        8.218469649553299,
+        3.768602065742016,
+        2.998382829129696,
+        1.2972174137830734,
+        0.15426724962890148,
+        1.0256122089922428,
+        0.8026958052068949
+      ],
+      "last32": [
+        2.58968261256814,
+        1.3917911108583212,
+        0.6075789975002408,
+        0.4690001751296222,
+        0.12131235492415726,
+        1.1373455226421356,
+        0.8603396769613028
+      ]
+    },
+    "student_kd": {
+      "sha": "88a1a5a6b711d842bbe536b7c7ca12dfbdb9cf3165fcb2b880c354d7dc1bfbeb",
+      "projection_sha": "3d34e683d6ea910684c70009f26806f9d95ad5059c672b9edf3c69c21cbfd941",
+      "kind": "raw16",
+      "policy": "neighbor",
+      "updates": 512,
+      "params": 39816,
+      "teacher": "pure_budget",
+      "student": true,
+      "first32": [
+        9.620708227157593,
+        3.760030835866928,
+        2.993804767727852,
+        1.2959744594991207,
+        0.15458535542711616,
+        1.0235660579055548,
+        0.7854934632778168
+      ],
+      "last32": [
+        3.999608501791954,
+        1.3979471363127232,
+        0.6279698894359171,
+        0.5084415944293141,
+        0.11584761179983616,
+        1.0333669148385525,
+        0.6320707127451897
+      ]
+    }
+  },
+  "student_freeze": {
+    "scope": "Conditional execution pre-registered before new results: if pretrained selected OLD family hold representation conditional anchor accuracy exceeds full raw16 by >=10 percentage points, perform matched raw16 direct and representation+posterior KD students using same initial readout, schedule and CTC+sparse losses. Select teacher among same selected representation pretrain/warm/scratch/pure by OLD hold PER then absolute anchor; no new CAL/CHECK fitting. If not, no actual student training, explicit skip.",
+    "gain": 0.2389937106918239,
+    "min_gain": 0.1,
+    "selected": "ctx6-neighbor",
+    "seed": 128202,
+    "steps": 512,
+    "executed": true,
+    "teacher": "pure_budget",
+    "teacher_sha": "3bc3061636863b2f60b23f3777a9d31252a45b79c749910743e44afe11e9c343",
+    "teacher_projection_sha": "f074507a3246c098877f6564788748620262f34127ddd5171b9a29d63624e37a",
+    "raw16_projection_sha": "3d34e683d6ea910684c70009f26806f9d95ad5059c672b9edf3c69c21cbfd941",
+    "schedule": [
+      [
+        386,
+        4,
+        411,
+        254,
+        93,
+        119,
+        412,
+        213
+      ],
+      [
+        249,
+        364,
+        298,
+        362,
+        347,
+        321,
+        418,
+        127
+      ],
+      [
+        259,
+        172,
+        221,
+        21,
+        446,
+        423,
+        432,
+        447
+      ],
+      [
+        419,
+        147,
+        358,
+        251,
+        135,
+        68,
+        130,
+        359
+      ],
+      [
+        48,
+        201,
+        408,
+        137,
+        393,
+        198,
+        171,
+        106
+      ],
+      [
+        18,
+        204,
+        94,
+        261,
+        184,
+        388,
+        446,
+        157
+      ],
+      [
+        16,
+        77,
+        194,
+        438,
+        297,
+        355,
+        6,
+        196
+      ],
+      [
+        86,
+        232,
+        284,
+        133,
+        229,
+        48,
+        269,
+        321
+      ],
+      [
+        203,
+        21,
+        330,
+        424,
+        147,
+        190,
+        390,
+        331
+      ],
+      [
+        415,
+        119,
+        445,
+        443,
+        205,
+        202,
+        161,
+        301
+      ],
+      [
+        454,
+        420,
+        456,
+        447,
+        123,
+        232,
+        54,
+        171
+      ],
+      [
+        142,
+        229,
+        372,
+        143,
+        393,
+        156,
+        237,
+        227
+      ],
+      [
+        123,
+        356,
+        294,
+        431,
+        111,
+        252,
+        362,
+        342
+      ],
+      [
+        303,
+        373,
+        88,
+        181,
+        165,
+        20,
+        458,
+        210
+      ],
+      [
+        329,
+        351,
+        135,
+        413,
+        406,
+        442,
+        321,
+        122
+      ],
+      [
+        78,
+        396,
+        62,
+        250,
+        380,
+        261,
+        241,
+        73
+      ],
+      [
+        438,
+        248,
+        9,
+        198,
+        330,
+        93,
+        16,
+        65
+      ],
+      [
+        135,
+        438,
+        185,
+        240,
+        362,
+        181,
+        458,
+        303
+      ],
+      [
+        392,
+        177,
+        76,
+        424,
+        13,
+        116,
+        374,
+        18
+      ],
+      [
+        439,
+        343,
+        84,
+        75,
+        221,
+        201,
+        372,
+        408
+      ],
+      [
+        373,
+        33,
+        175,
+        342,
+        141,
+        326,
+        291,
+        290
+      ],
+      [
+        214,
+        337,
+        438,
+        0,
+        383,
+        388,
+        197,
+        409
+      ],
+      [
+        405,
+        202,
+        195,
+        227,
+        363,
+        26,
+        54,
+        46
+      ],
+      [
+        95,
+        290,
+        53,
+        424,
+        162,
+        375,
+        59,
+        233
+      ],
+      [
+        5,
+        382,
+        163,
+        186,
+        332,
+        205,
+        76,
+        417
+      ],
+      [
+        442,
+        270,
+        279,
+        421,
+        249,
+        63,
+        6,
+        365
+      ],
+      [
+        459,
+        283,
+        464,
+        353,
+        303,
+        16,
+        220,
+        171
+      ],
+      [
+        118,
+        181,
+        322,
+        304,
+        292,
+        256,
+        106,
+        343
+      ],
+      [
+        248,
+        417,
+        93,
+        346,
+        392,
+        226,
+        111,
+        171
+      ],
+      [
+        82,
+        403,
+        35,
+        0,
+        104,
+        373,
+        16,
+        352
+      ],
+      [
+        95,
+        297,
+        81,
+        383,
+        72,
+        3,
+        205,
+        437
+      ],
+      [
+        135,
+        384,
+        273,
+        208,
+        363,
+        186,
+        60,
+        52
+      ],
+      [
+        171,
+        11,
+        377,
+        203,
+        351,
+        261,
+        168,
+        62
+      ],
+      [
+        254,
+        31,
+        224,
+        112,
+        161,
+        110,
+        261,
+        101
+      ],
+      [
+        298,
+        328,
+        324,
+        427,
+        269,
+        129,
+        120,
+        457
+      ],
+      [
+        442,
+        464,
+        385,
+        188,
+        135,
+        341,
+        81,
+        273
+      ],
+      [
+        409,
+        123,
+        250,
+        294,
+        330,
+        60,
+        165,
+        229
+      ],
+      [
+        341,
+        123,
+        453,
+        393,
+        153,
+        427,
+        229,
+        185
+      ],
+      [
+        117,
+        120,
+        115,
+        443,
+        268,
+        57,
+        375,
+        444
+      ],
+      [
+        332,
+        355,
+        394,
+        33,
+        38,
+        131,
+        206,
+        434
+      ],
+      [
+        275,
+        4,
+        408,
+        352,
+        252,
+        290,
+        401,
+        92
+      ],
+      [
+        172,
+        227,
+        236,
+        105,
+        144,
+        417,
+        362,
+        248
+      ],
+      [
+        155,
+        343,
+        81,
+        462,
+        391,
+        192,
+        156,
+        457
+      ],
+      [
+        351,
+        261,
+        158,
+        464,
+        43,
+        294,
+        85,
+        437
+      ],
+      [
+        281,
+        349,
+        139,
+        170,
+        38,
+        279,
+        390,
+        257
+      ],
+      [
+        347,
+        155,
+        433,
+        331,
+        351,
+        237,
+        269,
+        160
+      ],
+      [
+        321,
+        382,
+        3,
+        18,
+        259,
+        326,
+        147,
+        153
+      ],
+      [
+        5,
+        337,
+        363,
+        140,
+        78,
+        228,
+        338,
+        279
+      ],
+      [
+        321,
+        170,
+        141,
+        196,
+        83,
+        459,
+        110,
+        342
+      ],
+      [
+        140,
+        292,
+        364,
+        259,
+        327,
+        75,
+        229,
+        400
+      ],
+      [
+        63,
+        54,
+        373,
+        425,
+        183,
+        85,
+        441,
+        210
+      ],
+      [
+        419,
+        270,
+        131,
+        302,
+        409,
+        263,
+        121,
+        69
+      ],
+      [
+        270,
+        449,
+        213,
+        42,
+        388,
+        9,
+        200,
+        220
+      ],
+      [
+        410,
+        232,
+        267,
+        379,
+        54,
+        82,
+        190,
+        349
+      ],
+      [
+        380,
+        12,
+        86,
+        441,
+        395,
+        257,
+        391,
+        125
+      ],
+      [
+        183,
+        329,
+        257,
+        447,
+        281,
+        424,
+        356,
+        268
+      ],
+      [
+        70,
+        456,
+        431,
+        326,
+        121,
+        20,
+        57,
+        446
+      ],
+      [
+        371,
+        129,
+        237,
+        426,
+        46,
+        81,
+        227,
+        284
+      ],
+      [
+        448,
+        376,
+        446,
+        449,
+        240,
+        188,
+        184,
+        357
+      ],
+      [
+        256,
+        455,
+        436,
+        270,
+        442,
+        198,
+        123,
+        250
+      ],
+      [
+        41,
+        258,
+        247,
+        60,
+        198,
+        212,
+        221,
+        440
+      ],
+      [
+        346,
+        375,
+        446,
+        156,
+        240,
+        334,
+        28,
+        454
+      ],
+      [
+        258,
+        168,
+        369,
+        429,
+        460,
+        283,
+        63,
+        452
+      ],
+      [
+        436,
+        22,
+        425,
+        149,
+        281,
+        38,
+        127,
+        211
+      ],
+      [
+        402,
+        368,
+        114,
+        393,
+        21,
+        150,
+        422,
+        437
+      ],
+      [
+        190,
+        339,
+        114,
+        86,
+        267,
+        415,
+        369,
+        5
+      ],
+      [
+        275,
+        321,
+        331,
+        235,
+        232,
+        444,
+        432,
+        446
+      ],
+      [
+        376,
+        99,
+        359,
+        260,
+        1,
+        328,
+        215,
+        70
+      ],
+      [
+        386,
+        202,
+        158,
+        339,
+        31,
+        225,
+        167,
+        366
+      ],
+      [
+        12,
+        422,
+        275,
+        418,
+        65,
+        303,
+        118,
+        285
+      ],
+      [
+        156,
+        415,
+        287,
+        412,
+        251,
+        212,
+        377,
+        68
+      ],
+      [
+        262,
+        5,
+        77,
+        28,
+        35,
+        380,
+        345,
+        72
+      ],
+      [
+        442,
+        175,
+        412,
+        354,
+        216,
+        112,
+        252,
+        53
+      ],
+      [
+        43,
+        332,
+        65,
+        78,
+        409,
+        398,
+        406,
+        352
+      ],
+      [
+        301,
+        254,
+        350,
+        445,
+        321,
+        341,
+        17,
+        258
+      ],
+      [
+        411,
+        388,
+        291,
+        26,
+        59,
+        205,
+        192,
+        81
+      ],
+      [
+        375,
+        122,
+        252,
+        161,
+        78,
+        423,
+        462,
+        332
+      ],
+      [
+        345,
+        437,
+        365,
+        49,
+        17,
+        92,
+        180,
+        362
+      ],
+      [
+        463,
+        355,
+        279,
+        450,
+        43,
+        268,
+        444,
+        324
+      ],
+      [
+        219,
+        131,
+        101,
+        438,
+        135,
+        139,
+        370,
+        413
+      ],
+      [
+        108,
+        152,
+        373,
+        43,
+        129,
+        410,
+        411,
+        196
+      ],
+      [
+        399,
+        112,
+        6,
+        273,
+        422,
+        352,
+        82,
+        214
+      ],
+      [
+        16,
+        192,
+        63,
+        262,
+        443,
+        322,
+        197,
+        394
+      ],
+      [
+        323,
+        206,
+        45,
+        122,
+        233,
+        157,
+        327,
+        89
+      ],
+      [
+        90,
+        421,
+        117,
+        276,
+        335,
+        186,
+        108,
+        411
+      ],
+      [
+        331,
+        125,
+        444,
+        13,
+        183,
+        326,
+        344,
+        259
+      ],
+      [
+        235,
+        149,
+        356,
+        271,
+        453,
+        373,
+        108,
+        204
+      ],
+      [
+        247,
+        65,
+        340,
+        226,
+        276,
+        297,
+        417,
+        421
+      ],
+      [
+        349,
+        268,
+        45,
+        429,
+        115,
+        408,
+        63,
+        171
+      ],
+      [
+        352,
+        175,
+        122,
+        247,
+        95,
+        428,
+        322,
+        371
+      ],
+      [
+        304,
+        136,
+        32,
+        286,
+        95,
+        88,
+        461,
+        334
+      ],
+      [
+        20,
+        53,
+        454,
+        300,
+        347,
+        90,
+        24,
+        93
+      ],
+      [
+        328,
+        80,
+        160,
+        335,
+        354,
+        450,
+        116,
+        368
+      ],
+      [
+        62,
+        459,
+        6,
+        28,
+        341,
+        436,
+        138,
+        140
+      ],
+      [
+        269,
+        15,
+        401,
+        121,
+        276,
+        67,
+        105,
+        304
+      ],
+      [
+        339,
+        261,
+        399,
+        139,
+        241,
+        22,
+        120,
+        161
+      ],
+      [
+        391,
+        172,
+        46,
+        364,
+        349,
+        334,
+        87,
+        68
+      ],
+      [
+        258,
+        459,
+        182,
+        165,
+        347,
+        260,
+        379,
+        268
+      ],
+      [
+        116,
+        437,
+        148,
+        233,
+        15,
+        413,
+        298,
+        376
+      ],
+      [
+        327,
+        457,
+        107,
+        242,
+        202,
+        45,
+        120,
+        387
+      ],
+      [
+        256,
+        464,
+        44,
+        393,
+        356,
+        171,
+        449,
+        202
+      ],
+      [
+        183,
+        383,
+        294,
+        117,
+        21,
+        280,
+        43,
+        206
+      ],
+      [
+        204,
+        106,
+        430,
+        67,
+        347,
+        353,
+        248,
+        169
+      ],
+      [
+        450,
+        180,
+        232,
+        163,
+        406,
+        461,
+        190,
+        390
+      ],
+      [
+        338,
+        378,
+        243,
+        137,
+        72,
+        195,
+        120,
+        122
+      ],
+      [
+        323,
+        338,
+        415,
+        375,
+        263,
+        75,
+        438,
+        139
+      ],
+      [
+        75,
+        379,
+        119,
+        404,
+        225,
+        280,
+        268,
+        212
+      ],
+      [
+        331,
+        225,
+        28,
+        12,
+        446,
+        425,
+        227,
+        351
+      ],
+      [
+        94,
+        256,
+        130,
+        369,
+        391,
+        7,
+        261,
+        357
+      ],
+      [
+        200,
+        80,
+        371,
+        330,
+        401,
+        413,
+        243,
+        444
+      ],
+      [
+        370,
+        387,
+        208,
+        448,
+        33,
+        1,
+        437,
+        127
+      ],
+      [
+        357,
+        383,
+        353,
+        388,
+        167,
+        137,
+        54,
+        427
+      ],
+      [
+        45,
+        267,
+        423,
+        454,
+        376,
+        181,
+        201,
+        403
+      ],
+      [
+        80,
+        340,
+        65,
+        383,
+        359,
+        210,
+        125,
+        86
+      ],
+      [
+        346,
+        390,
+        152,
+        431,
+        188,
+        325,
+        452,
+        338
+      ],
+      [
+        20,
+        340,
+        64,
+        463,
+        359,
+        352,
+        404,
+        92
+      ],
+      [
+        139,
+        136,
+        331,
+        376,
+        195,
+        42,
+        35,
+        392
+      ],
+      [
+        149,
+        332,
+        140,
+        170,
+        416,
+        261,
+        385,
+        85
+      ],
+      [
+        430,
+        164,
+        175,
+        332,
+        201,
+        403,
+        63,
+        449
+      ],
+      [
+        344,
+        336,
+        368,
+        63,
+        329,
+        399,
+        175,
+        321
+      ],
+      [
+        337,
+        163,
+        210,
+        3,
+        80,
+        1,
+        362,
+        123
+      ],
+      [
+        345,
+        254,
+        32,
+        221,
+        266,
+        117,
+        442,
+        67
+      ],
+      [
+        459,
+        434,
+        374,
+        390,
+        3,
+        44,
+        340,
+        302
+      ],
+      [
+        385,
+        245,
+        195,
+        73,
+        398,
+        336,
+        416,
+        451
+      ],
+      [
+        77,
+        242,
+        423,
+        436,
+        377,
+        447,
+        21,
+        284
+      ],
+      [
+        0,
+        400,
+        276,
+        440,
+        405,
+        17,
+        344,
+        272
+      ],
+      [
+        3,
+        247,
+        325,
+        147,
+        302,
+        155,
+        45,
+        112
+      ],
+      [
+        237,
+        200,
+        417,
+        279,
+        144,
+        24,
+        360,
+        383
+      ],
+      [
+        70,
+        251,
+        172,
+        446,
+        383,
+        368,
+        93,
+        429
+      ],
+      [
+        54,
+        155,
+        95,
+        363,
+        334,
+        290,
+        59,
+        16
+      ],
+      [
+        440,
+        111,
+        393,
+        353,
+        287,
+        240,
+        175,
+        155
+      ],
+      [
+        454,
+        235,
+        325,
+        93,
+        237,
+        167,
+        243,
+        236
+      ],
+      [
+        116,
+        279,
+        211,
+        57,
+        357,
+        415,
+        324,
+        288
+      ],
+      [
+        81,
+        141,
+        283,
+        459,
+        249,
+        398,
+        285,
+        77
+      ],
+      [
+        226,
+        144,
+        142,
+        146,
+        243,
+        343,
+        247,
+        399
+      ],
+      [
+        153,
+        38,
+        458,
+        350,
+        147,
+        137,
+        122,
+        15
+      ],
+      [
+        52,
+        445,
+        3,
+        140,
+        184,
+        110,
+        374,
+        86
+      ],
+      [
+        334,
+        401,
+        386,
+        42,
+        351,
+        149,
+        57,
+        123
+      ],
+      [
+        112,
+        172,
+        122,
+        20,
+        11,
+        163,
+        219,
+        62
+      ],
+      [
+        402,
+        208,
+        463,
+        235,
+        350,
+        85,
+        220,
+        230
+      ],
+      [
+        214,
+        243,
+        150,
+        286,
+        135,
+        140,
+        343,
+        329
+      ],
+      [
+        377,
+        261,
+        205,
+        117,
+        415,
+        54,
+        118,
+        327
+      ],
+      [
+        412,
+        40,
+        357,
+        120,
+        460,
+        180,
+        388,
+        425
+      ],
+      [
+        157,
+        303,
+        197,
+        199,
+        291,
+        108,
+        3,
+        390
+      ],
+      [
+        176,
+        177,
+        358,
+        59,
+        346,
+        236,
+        333,
+        45
+      ],
+      [
+        393,
+        56,
+        323,
+        132,
+        264,
+        368,
+        322,
+        142
+      ],
+      [
+        143,
+        243,
+        415,
+        15,
+        360,
+        200,
+        250,
+        20
+      ],
+      [
+        183,
+        224,
+        371,
+        162,
+        286,
+        147,
+        130,
+        192
+      ],
+      [
+        329,
+        351,
+        32,
+        324,
+        75,
+        366,
+        185,
+        463
+      ],
+      [
+        399,
+        53,
+        253,
+        301,
+        334,
+        220,
+        404,
+        143
+      ],
+      [
+        322,
+        219,
+        121,
+        303,
+        119,
+        72,
+        12,
+        79
+      ],
+      [
+        105,
+        418,
+        194,
+        150,
+        339,
+        303,
+        304,
+        388
+      ],
+      [
+        114,
+        262,
+        370,
+        422,
+        236,
+        81,
+        200,
+        230
+      ],
+      [
+        186,
+        73,
+        344,
+        120,
+        347,
+        26,
+        212,
+        194
+      ],
+      [
+        181,
+        9,
+        283,
+        297,
+        398,
+        389,
+        99,
+        146
+      ],
+      [
+        369,
+        42,
+        85,
+        446,
+        413,
+        324,
+        399,
+        326
+      ],
+      [
+        13,
+        423,
+        130,
+        271,
+        343,
+        229,
+        59,
+        300
+      ],
+      [
+        99,
+        416,
+        20,
+        336,
+        401,
+        271,
+        284,
+        398
+      ],
+      [
+        129,
+        375,
+        108,
+        72,
+        407,
+        3,
+        237,
+        341
+      ],
+      [
+        148,
+        433,
+        227,
+        356,
+        254,
+        75,
+        32,
+        451
+      ],
+      [
+        85,
+        16,
+        301,
+        229,
+        374,
+        241,
+        460,
+        414
+      ],
+      [
+        108,
+        110,
+        284,
+        133,
+        298,
+        422,
+        129,
+        279
+      ],
+      [
+        86,
+        120,
+        184,
+        9,
+        384,
+        288,
+        72,
+        417
+      ],
+      [
+        82,
+        65,
+        152,
+        228,
+        17,
+        347,
+        286,
+        73
+      ],
+      [
+        165,
+        444,
+        288,
+        457,
+        194,
+        279,
+        326,
+        147
+      ],
+      [
+        125,
+        366,
+        3,
+        87,
+        262,
+        269,
+        200,
+        438
+      ],
+      [
+        451,
+        262,
+        120,
+        253,
+        155,
+        259,
+        333,
+        284
+      ],
+      [
+        449,
+        54,
+        337,
+        123,
+        12,
+        68,
+        232,
+        426
+      ],
+      [
+        78,
+        139,
+        283,
+        287,
+        204,
+        52,
+        240,
+        328
+      ],
+      [
+        360,
+        377,
+        256,
+        72,
+        363,
+        421,
+        302,
+        220
+      ],
+      [
+        6,
+        233,
+        249,
+        28,
+        392,
+        272,
+        204,
+        139
+      ],
+      [
+        182,
+        374,
+        194,
+        61,
+        12,
+        121,
+        73,
+        89
+      ],
+      [
+        61,
+        183,
+        49,
+        391,
+        155,
+        207,
+        180,
+        3
+      ],
+      [
+        247,
+        177,
+        140,
+        428,
+        288,
+        408,
+        105,
+        242
+      ],
+      [
+        327,
+        356,
+        57,
+        32,
+        379,
+        93,
+        68,
+        387
+      ],
+      [
+        204,
+        138,
+        186,
+        188,
+        45,
+        76,
+        94,
+        43
+      ],
+      [
+        301,
+        75,
+        140,
+        116,
+        203,
+        390,
+        21,
+        22
+      ],
+      [
+        129,
+        448,
+        225,
+        184,
+        257,
+        73,
+        271,
+        321
+      ],
+      [
+        436,
+        369,
+        139,
+        451,
+        167,
+        358,
+        80,
+        326
+      ],
+      [
+        181,
+        160,
+        271,
+        157,
+        144,
+        129,
+        70,
+        149
+      ],
+      [
+        360,
+        410,
+        44,
+        294,
+        201,
+        19,
+        395,
+        414
+      ],
+      [
+        177,
+        79,
+        385,
+        459,
+        455,
+        253,
+        13,
+        138
+      ],
+      [
+        288,
+        117,
+        440,
+        142,
+        215,
+        248,
+        164,
+        160
+      ],
+      [
+        122,
+        335,
+        329,
+        462,
+        363,
+        248,
+        68,
+        321
+      ],
+      [
+        168,
+        327,
+        368,
+        99,
+        354,
+        216,
+        42,
+        384
+      ],
+      [
+        331,
+        233,
+        458,
+        224,
+        450,
+        303,
+        371,
+        262
+      ],
+      [
+        360,
+        194,
+        161,
+        171,
+        395,
+        464,
+        219,
+        204
+      ],
+      [
+        250,
+        240,
+        256,
+        162,
+        419,
+        463,
+        78,
+        184
+      ],
+      [
+        196,
+        298,
+        333,
+        82,
+        365,
+        208,
+        361,
+        230
+      ],
+      [
+        399,
+        175,
+        303,
+        40,
+        211,
+        395,
+        207,
+        24
+      ],
+      [
+        333,
+        377,
+        345,
+        188,
+        103,
+        170,
+        15,
+        398
+      ],
+      [
+        137,
+        70,
+        181,
+        149,
+        1,
+        22,
+        19,
+        186
+      ],
+      [
+        56,
+        31,
+        253,
+        364,
+        259,
+        438,
+        451,
+        250
+      ],
+      [
+        270,
+        426,
+        86,
+        419,
+        103,
+        264,
+        158,
+        256
+      ],
+      [
+        257,
+        262,
+        115,
+        59,
+        322,
+        349,
+        175,
+        249
+      ],
+      [
+        56,
+        11,
+        13,
+        407,
+        0,
+        435,
+        275,
+        379
+      ],
+      [
+        62,
+        357,
+        462,
+        296,
+        9,
+        237,
+        184,
+        329
+      ],
+      [
+        416,
+        44,
+        242,
+        117,
+        56,
+        433,
+        461,
+        349
+      ],
+      [
+        86,
+        112,
+        267,
+        249,
+        302,
+        344,
+        59,
+        216
+      ],
+      [
+        298,
+        302,
+        20,
+        411,
+        456,
+        447,
+        414,
+        165
+      ],
+      [
+        117,
+        161,
+        347,
+        298,
+        48,
+        3,
+        376,
+        208
+      ],
+      [
+        448,
+        96,
+        45,
+        69,
+        156,
+        67,
+        106,
+        153
+      ],
+      [
+        99,
+        333,
+        164,
+        427,
+        453,
+        424,
+        271,
+        259
+      ],
+      [
+        165,
+        387,
+        122,
+        354,
+        453,
+        60,
+        252,
+        275
+      ],
+      [
+        104,
+        169,
+        15,
+        103,
+        266,
+        224,
+        249,
+        195
+      ],
+      [
+        180,
+        275,
+        273,
+        236,
+        302,
+        349,
+        459,
+        397
+      ],
+      [
+        98,
+        382,
+        388,
+        206,
+        170,
+        242,
+        198,
+        192
+      ],
+      [
+        437,
+        275,
+        271,
+        172,
+        40,
+        90,
+        439,
+        343
+      ],
+      [
+        116,
+        447,
+        440,
+        249,
+        56,
+        395,
+        215,
+        203
+      ],
+      [
+        28,
+        410,
+        46,
+        130,
+        287,
+        123,
+        214,
+        398
+      ],
+      [
+        343,
+        262,
+        89,
+        122,
+        22,
+        432,
+        261,
+        355
+      ],
+      [
+        95,
+        348,
+        281,
+        93,
+        121,
+        266,
+        60,
+        304
+      ],
+      [
+        350,
+        355,
+        204,
+        20,
+        125,
+        387,
+        342,
+        183
+      ],
+      [
+        146,
+        361,
+        111,
+        147,
+        337,
+        11,
+        271,
+        370
+      ],
+      [
+        114,
+        361,
+        407,
+        12,
+        181,
+        386,
+        28,
+        435
+      ],
+      [
+        330,
+        127,
+        1,
+        453,
+        325,
+        392,
+        121,
+        336
+      ],
+      [
+        390,
+        162,
+        208,
+        175,
+        355,
+        287,
+        269,
+        353
+      ],
+      [
+        140,
+        264,
+        418,
+        98,
+        12,
+        110,
+        439,
+        56
+      ],
+      [
+        114,
+        243,
+        62,
+        78,
+        377,
+        106,
+        331,
+        56
+      ],
+      [
+        7,
+        87,
+        206,
+        114,
+        68,
+        213,
+        80,
+        20
+      ],
+      [
+        164,
+        454,
+        257,
+        399,
+        395,
+        403,
+        435,
+        281
+      ],
+      [
+        31,
+        343,
+        33,
+        62,
+        356,
+        56,
+        441,
+        199
+      ],
+      [
+        344,
+        356,
+        268,
+        59,
+        380,
+        161,
+        241,
+        188
+      ],
+      [
+        260,
+        49,
+        4,
+        368,
+        337,
+        462,
+        146,
+        94
+      ],
+      [
+        35,
+        40,
+        227,
+        451,
+        349,
+        326,
+        22,
+        388
+      ],
+      [
+        149,
+        136,
+        451,
+        168,
+        379,
+        347,
+        447,
+        269
+      ],
+      [
+        56,
+        435,
+        34,
+        451,
+        262,
+        156,
+        140,
+        139
+      ],
+      [
+        82,
+        79,
+        342,
+        349,
+        31,
+        6,
+        146,
+        91
+      ],
+      [
+        104,
+        334,
+        83,
+        416,
+        358,
+        208,
+        432,
+        408
+      ],
+      [
+        449,
+        180,
+        204,
+        215,
+        292,
+        294,
+        94,
+        133
+      ],
+      [
+        123,
+        463,
+        20,
+        184,
+        303,
+        49,
+        372,
+        204
+      ],
+      [
+        63,
+        135,
+        301,
+        388,
+        192,
+        118,
+        413,
+        285
+      ],
+      [
+        41,
+        440,
+        132,
+        351,
+        431,
+        363,
+        230,
+        410
+      ],
+      [
+        56,
+        169,
+        358,
+        370,
+        133,
+        43,
+        131,
+        35
+      ],
+      [
+        98,
+        40,
+        260,
+        351,
+        369,
+        137,
+        458,
+        279
+      ],
+      [
+        21,
+        369,
+        351,
+        110,
+        148,
+        389,
+        232,
+        325
+      ],
+      [
+        450,
+        407,
+        206,
+        395,
+        401,
+        383,
+        82,
+        241
+      ],
+      [
+        259,
+        220,
+        91,
+        340,
+        67,
+        371,
+        53,
+        57
+      ],
+      [
+        368,
+        148,
+        370,
+        57,
+        236,
+        371,
+        105,
+        85
+      ],
+      [
+        414,
+        13,
+        7,
+        99,
+        112,
+        355,
+        263,
+        162
+      ],
+      [
+        331,
+        69,
+        98,
+        264,
+        46,
+        87,
+        196,
+        153
+      ],
+      [
+        208,
+        158,
+        349,
+        190,
+        90,
+        367,
+        114,
+        333
+      ],
+      [
+        181,
+        164,
+        243,
+        396,
+        406,
+        347,
+        405,
+        261
+      ],
+      [
+        21,
+        264,
+        120,
+        104,
+        419,
+        301,
+        129,
+        101
+      ],
+      [
+        436,
+        69,
+        220,
+        444,
+        199,
+        445,
+        28,
+        459
+      ],
+      [
+        185,
+        345,
+        297,
+        103,
+        156,
+        361,
+        38,
+        195
+      ],
+      [
+        75,
+        112,
+        283,
+        16,
+        376,
+        452,
+        48,
+        111
+      ],
+      [
+        365,
+        60,
+        264,
+        421,
+        349,
+        226,
+        442,
+        17
+      ],
+      [
+        408,
+        48,
+        110,
+        260,
+        33,
+        243,
+        85,
+        367
+      ],
+      [
+        389,
+        96,
+        121,
+        433,
+        296,
+        221,
+        119,
+        229
+      ],
+      [
+        98,
+        219,
+        183,
+        147,
+        331,
+        354,
+        286,
+        12
+      ],
+      [
+        275,
+        383,
+        302,
+        417,
+        324,
+        421,
+        449,
+        358
+      ],
+      [
+        95,
+        423,
+        221,
+        260,
+        82,
+        172,
+        93,
+        133
+      ],
+      [
+        270,
+        383,
+        120,
+        355,
+        91,
+        160,
+        464,
+        456
+      ],
+      [
+        153,
+        337,
+        324,
+        357,
+        230,
+        149,
+        374,
+        453
+      ],
+      [
+        406,
+        7,
+        397,
+        351,
+        91,
+        5,
+        448,
+        458
+      ],
+      [
+        330,
+        64,
+        390,
+        266,
+        107,
+        424,
+        103,
+        68
+      ],
+      [
+        383,
+        252,
+        420,
+        415,
+        172,
+        44,
+        452,
+        298
+      ],
+      [
+        394,
+        337,
+        367,
+        354,
+        401,
+        212,
+        82,
+        138
+      ],
+      [
+        185,
+        418,
+        146,
+        357,
+        161,
+        450,
+        228,
+        344
+      ],
+      [
+        183,
+        395,
+        458,
+        247,
+        367,
+        445,
+        329,
+        20
+      ],
+      [
+        125,
+        62,
+        19,
+        171,
+        0,
+        437,
+        219,
+        434
+      ],
+      [
+        48,
+        366,
+        450,
+        199,
+        203,
+        184,
+        79,
+        92
+      ],
+      [
+        160,
+        132,
+        22,
+        226,
+        267,
+        31,
+        442,
+        139
+      ],
+      [
+        442,
+        398,
+        404,
+        388,
+        380,
+        7,
+        355,
+        20
+      ],
+      [
+        402,
+        359,
+        461,
+        331,
+        391,
+        381,
+        9,
+        186
+      ],
+      [
+        391,
+        141,
+        400,
+        348,
+        176,
+        65,
+        98,
+        273
+      ],
+      [
+        83,
+        227,
+        337,
+        49,
+        281,
+        72,
+        403,
+        459
+      ],
+      [
+        53,
+        171,
+        38,
+        419,
+        112,
+        252,
+        64,
+        455
+      ],
+      [
+        127,
+        107,
+        141,
+        431,
+        405,
+        356,
+        445,
+        258
+      ],
+      [
+        268,
+        276,
+        157,
+        19,
+        371,
+        457,
+        11,
+        412
+      ],
+      [
+        261,
+        442,
+        68,
+        229,
+        171,
+        118,
+        329,
+        281
+      ],
+      [
+        12,
+        93,
+        339,
+        88,
+        343,
+        116,
+        107,
+        175
+      ],
+      [
+        125,
+        263,
+        404,
+        212,
+        250,
+        117,
+        86,
+        115
+      ],
+      [
+        0,
+        73,
+        431,
+        135,
+        48,
+        198,
+        383,
+        263
+      ],
+      [
+        136,
+        260,
+        406,
+        117,
+        452,
+        375,
+        210,
+        105
+      ],
+      [
+        164,
+        451,
+        395,
+        358,
+        67,
+        344,
+        170,
+        429
+      ],
+      [
+        449,
+        132,
+        146,
+        198,
+        208,
+        415,
+        284,
+        121
+      ],
+      [
+        439,
+        406,
+        259,
+        328,
+        99,
+        399,
+        198,
+        407
+      ],
+      [
+        232,
+        167,
+        44,
+        115,
+        22,
+        79,
+        389,
+        342
+      ],
+      [
+        426,
+        394,
+        414,
+        12,
+        420,
+        393,
+        161,
+        462
+      ],
+      [
+        38,
+        61,
+        257,
+        65,
+        45,
+        452,
+        148,
+        123
+      ],
+      [
+        160,
+        91,
+        96,
+        362,
+        116,
+        303,
+        104,
+        388
+      ],
+      [
+        367,
+        31,
+        230,
+        259,
+        131,
+        459,
+        70,
+        251
+      ],
+      [
+        126,
+        59,
+        291,
+        268,
+        414,
+        171,
+        216,
+        298
+      ],
+      [
+        301,
+        366,
+        374,
+        423,
+        243,
+        343,
+        106,
+        162
+      ],
+      [
+        110,
+        207,
+        250,
+        40,
+        429,
+        446,
+        395,
+        132
+      ],
+      [
+        137,
+        388,
+        351,
+        200,
+        135,
+        376,
+        389,
+        457
+      ],
+      [
+        406,
+        296,
+        259,
+        90,
+        359,
+        374,
+        57,
+        16
+      ],
+      [
+        65,
+        384,
+        259,
+        358,
+        354,
+        204,
+        374,
+        197
+      ],
+      [
+        70,
+        103,
+        157,
+        334,
+        132,
+        440,
+        228,
+        117
+      ],
+      [
+        303,
+        186,
+        364,
+        60,
+        0,
+        85,
+        94,
+        444
+      ],
+      [
+        375,
+        61,
+        177,
+        369,
+        384,
+        133,
+        93,
+        22
+      ],
+      [
+        163,
+        428,
+        46,
+        375,
+        362,
+        241,
+        331,
+        382
+      ],
+      [
+        343,
+        140,
+        93,
+        412,
+        69,
+        112,
+        434,
+        256
+      ],
+      [
+        103,
+        158,
+        123,
+        410,
+        261,
+        435,
+        172,
+        342
+      ],
+      [
+        456,
+        445,
+        326,
+        460,
+        121,
+        283,
+        431,
+        449
+      ],
+      [
+        65,
+        391,
+        356,
+        146,
+        321,
+        192,
+        235,
+        77
+      ],
+      [
+        268,
+        358,
+        408,
+        355,
+        65,
+        350,
+        60,
+        425
+      ],
+      [
+        448,
+        26,
+        292,
+        345,
+        237,
+        390,
+        366,
+        400
+      ],
+      [
+        11,
+        261,
+        403,
+        398,
+        120,
+        414,
+        82,
+        391
+      ],
+      [
+        402,
+        90,
+        1,
+        389,
+        280,
+        357,
+        447,
+        73
+      ],
+      [
+        431,
+        286,
+        167,
+        24,
+        249,
+        321,
+        337,
+        441
+      ],
+      [
+        370,
+        450,
+        192,
+        302,
+        259,
+        200,
+        4,
+        224
+      ],
+      [
+        170,
+        185,
+        40,
+        24,
+        344,
+        161,
+        291,
+        135
+      ],
+      [
+        249,
+        330,
+        243,
+        202,
+        336,
+        266,
+        450,
+        40
+      ],
+      [
+        450,
+        177,
+        294,
+        325,
+        123,
+        78,
+        322,
+        162
+      ],
+      [
+        247,
+        127,
+        266,
+        200,
+        267,
+        297,
+        53,
+        227
+      ],
+      [
+        204,
+        65,
+        56,
+        457,
+        126,
+        419,
+        398,
+        351
+      ],
+      [
+        168,
+        458,
+        96,
+        345,
+        395,
+        398,
+        208,
+        415
+      ],
+      [
+        433,
+        96,
+        38,
+        459,
+        243,
+        195,
+        423,
+        133
+      ],
+      [
+        257,
+        395,
+        98,
+        297,
+        230,
+        59,
+        15,
+        271
+      ],
+      [
+        333,
+        21,
+        32,
+        459,
+        303,
+        366,
+        416,
+        230
+      ],
+      [
+        460,
+        248,
+        412,
+        149,
+        147,
+        415,
+        380,
+        271
+      ],
+      [
+        72,
+        114,
+        16,
+        95,
+        409,
+        129,
+        61,
+        453
+      ],
+      [
+        85,
+        127,
+        132,
+        93,
+        340,
+        18,
+        460,
+        362
+      ],
+      [
+        280,
+        216,
+        110,
+        377,
+        153,
+        451,
+        225,
+        240
+      ],
+      [
+        98,
+        356,
+        34,
+        67,
+        199,
+        86,
+        387,
+        424
+      ],
+      [
+        177,
+        69,
+        192,
+        91,
+        290,
+        463,
+        127,
+        43
+      ],
+      [
+        192,
+        262,
+        450,
+        188,
+        65,
+        116,
+        404,
+        325
+      ],
+      [
+        62,
+        374,
+        11,
+        40,
+        270,
+        208,
+        214,
+        397
+      ],
+      [
+        395,
+        330,
+        350,
+        28,
+        40,
+        236,
+        241,
+        349
+      ],
+      [
+        245,
+        80,
+        395,
+        9,
+        139,
+        294,
+        386,
+        149
+      ],
+      [
+        301,
+        340,
+        381,
+        326,
+        343,
+        455,
+        257,
+        391
+      ],
+      [
+        68,
+        59,
+        258,
+        330,
+        202,
+        257,
+        214,
+        352
+      ],
+      [
+        127,
+        436,
+        433,
+        81,
+        262,
+        272,
+        123,
+        366
+      ],
+      [
+        261,
+        457,
+        415,
+        212,
+        46,
+        300,
+        20,
+        122
+      ],
+      [
+        426,
+        96,
+        347,
+        428,
+        251,
+        121,
+        12,
+        229
+      ],
+      [
+        172,
+        106,
+        164,
+        418,
+        152,
+        361,
+        118,
+        194
+      ],
+      [
+        221,
+        284,
+        194,
+        298,
+        303,
+        176,
+        300,
+        267
+      ],
+      [
+        35,
+        343,
+        252,
+        204,
+        428,
+        353,
+        16,
+        48
+      ],
+      [
+        391,
+        417,
+        232,
+        431,
+        341,
+        378,
+        373,
+        385
+      ],
+      [
+        253,
+        129,
+        345,
+        87,
+        72,
+        117,
+        177,
+        455
+      ],
+      [
+        445,
+        192,
+        188,
+        9,
+        18,
+        270,
+        302,
+        449
+      ],
+      [
+        245,
+        342,
+        250,
+        129,
+        7,
+        400,
+        6,
+        56
+      ],
+      [
+        373,
+        96,
+        353,
+        43,
+        276,
+        302,
+        287,
+        67
+      ],
+      [
+        338,
+        267,
+        296,
+        186,
+        245,
+        260,
+        106,
+        253
+      ],
+      [
+        86,
+        87,
+        290,
+        447,
+        206,
+        78,
+        423,
+        263
+      ],
+      [
+        88,
+        256,
+        105,
+        457,
+        104,
+        117,
+        131,
+        380
+      ],
+      [
+        248,
+        138,
+        404,
+        211,
+        256,
+        163,
+        94,
+        90
+      ],
+      [
+        219,
+        459,
+        443,
+        263,
+        45,
+        172,
+        99,
+        405
+      ],
+      [
+        364,
+        433,
+        356,
+        370,
+        11,
+        208,
+        442,
+        392
+      ],
+      [
+        172,
+        370,
+        435,
+        83,
+        236,
+        403,
+        203,
+        378
+      ],
+      [
+        186,
+        61,
+        156,
+        225,
+        374,
+        16,
+        41,
+        397
+      ],
+      [
+        329,
+        216,
+        433,
+        376,
+        116,
+        391,
+        332,
+        224
+      ],
+      [
+        70,
+        168,
+        176,
+        52,
+        98,
+        181,
+        363,
+        387
+      ],
+      [
+        20,
+        190,
+        24,
+        330,
+        85,
+        325,
+        408,
+        259
+      ],
+      [
+        85,
+        163,
+        374,
+        120,
+        35,
+        170,
+        296,
+        99
+      ],
+      [
+        415,
+        81,
+        253,
+        397,
+        450,
+        370,
+        117,
+        353
+      ],
+      [
+        419,
+        61,
+        121,
+        84,
+        205,
+        242,
+        94,
+        143
+      ],
+      [
+        429,
+        350,
+        46,
+        332,
+        323,
+        12,
+        324,
+        402
+      ],
+      [
+        250,
+        132,
+        78,
+        83,
+        292,
+        98,
+        80,
+        188
+      ],
+      [
+        117,
+        420,
+        90,
+        119,
+        105,
+        279,
+        394,
+        259
+      ],
+      [
+        82,
+        171,
+        334,
+        462,
+        22,
+        92,
+        366,
+        130
+      ],
+      [
+        249,
+        195,
+        150,
+        224,
+        398,
+        216,
+        338,
+        419
+      ],
+      [
+        294,
+        345,
+        118,
+        35,
+        298,
+        114,
+        112,
+        456
+      ],
+      [
+        172,
+        252,
+        35,
+        206,
+        417,
+        353,
+        256,
+        226
+      ],
+      [
+        57,
+        453,
+        352,
+        445,
+        241,
+        213,
+        282,
+        90
+      ],
+      [
+        233,
+        248,
+        16,
+        81,
+        211,
+        225,
+        199,
+        374
+      ],
+      [
+        127,
+        34,
+        376,
+        337,
+        60,
+        424,
+        225,
+        228
+      ],
+      [
+        135,
+        180,
+        328,
+        121,
+        16,
+        103,
+        201,
+        434
+      ],
+      [
+        377,
+        147,
+        463,
+        45,
+        78,
+        367,
+        401,
+        464
+      ],
+      [
+        207,
+        88,
+        195,
+        213,
+        18,
+        118,
+        171,
+        362
+      ],
+      [
+        161,
+        462,
+        54,
+        59,
+        333,
+        225,
+        28,
+        207
+      ],
+      [
+        440,
+        287,
+        322,
+        233,
+        0,
+        464,
+        253,
+        286
+      ],
+      [
+        4,
+        123,
+        131,
+        79,
+        78,
+        450,
+        87,
+        121
+      ],
+      [
+        366,
+        143,
+        354,
+        88,
+        438,
+        304,
+        291,
+        355
+      ],
+      [
+        407,
+        85,
+        114,
+        324,
+        22,
+        303,
+        327,
+        112
+      ],
+      [
+        298,
+        254,
+        439,
+        86,
+        26,
+        5,
+        347,
+        63
+      ],
+      [
+        432,
+        304,
+        101,
+        41,
+        112,
+        414,
+        72,
+        24
+      ],
+      [
+        163,
+        437,
+        394,
+        428,
+        334,
+        443,
+        63,
+        391
+      ],
+      [
+        395,
+        93,
+        228,
+        160,
+        206,
+        451,
+        132,
+        22
+      ],
+      [
+        272,
+        261,
+        82,
+        414,
+        206,
+        449,
+        453,
+        343
+      ],
+      [
+        184,
+        346,
+        130,
+        371,
+        177,
+        194,
+        390,
+        190
+      ],
+      [
+        397,
+        226,
+        123,
+        188,
+        346,
+        169,
+        214,
+        199
+      ],
+      [
+        420,
+        401,
+        382,
+        292,
+        212,
+        9,
+        343,
+        211
+      ],
+      [
+        167,
+        184,
+        375,
+        275,
+        1,
+        304,
+        382,
+        6
+      ],
+      [
+        82,
+        123,
+        84,
+        70,
+        367,
+        146,
+        277,
+        220
+      ],
+      [
+        328,
+        423,
+        384,
+        54,
+        446,
+        46,
+        44,
+        5
+      ],
+      [
+        9,
+        78,
+        227,
+        331,
+        360,
+        292,
+        6,
+        420
+      ],
+      [
+        277,
+        354,
+        410,
+        402,
+        80,
+        60,
+        411,
+        251
+      ],
+      [
+        284,
+        200,
+        430,
+        324,
+        264,
+        64,
+        438,
+        369
+      ],
+      [
+        386,
+        175,
+        76,
+        454,
+        99,
+        126,
+        428,
+        266
+      ],
+      [
+        119,
+        459,
+        425,
+        20,
+        190,
+        235,
+        405,
+        294
+      ],
+      [
+        170,
+        435,
+        95,
+        447,
+        72,
+        294,
+        168,
+        1
+      ],
+      [
+        81,
+        232,
+        241,
+        20,
+        16,
+        206,
+        329,
+        428
+      ],
+      [
+        375,
+        268,
+        60,
+        150,
+        260,
+        98,
+        221,
+        75
+      ],
+      [
+        340,
+        359,
+        225,
+        356,
+        381,
+        204,
+        214,
+        150
+      ],
+      [
+        334,
+        105,
+        167,
+        451,
+        181,
+        169,
+        204,
+        205
+      ],
+      [
+        301,
+        269,
+        282,
+        348,
+        123,
+        127,
+        126,
+        135
+      ],
+      [
+        396,
+        156,
+        326,
+        135,
+        176,
+        251,
+        459,
+        259
+      ],
+      [
+        141,
+        277,
+        204,
+        1,
+        425,
+        245,
+        172,
+        416
+      ],
+      [
+        160,
+        9,
+        13,
+        141,
+        0,
+        225,
+        171,
+        190
+      ],
+      [
+        130,
+        345,
+        321,
+        157,
+        103,
+        15,
+        52,
+        156
+      ],
+      [
+        446,
+        414,
+        458,
+        300,
+        149,
+        442,
+        43,
+        352
+      ],
+      [
+        35,
+        182,
+        198,
+        343,
+        150,
+        442,
+        321,
+        34
+      ],
+      [
+        203,
+        338,
+        140,
+        432,
+        365,
+        186,
+        337,
+        397
+      ],
+      [
+        81,
+        443,
+        32,
+        46,
+        424,
+        386,
+        210,
+        454
+      ],
+      [
+        6,
+        90,
+        122,
+        433,
+        380,
+        421,
+        259,
+        327
+      ],
+      [
+        110,
+        338,
+        366,
+        287,
+        399,
+        87,
+        425,
+        161
+      ],
+      [
+        463,
+        12,
+        149,
+        34,
+        452,
+        17,
+        99,
+        384
+      ],
+      [
+        454,
+        65,
+        256,
+        279,
+        348,
+        367,
+        88,
+        152
+      ],
+      [
+        18,
+        462,
+        395,
+        84,
+        141,
+        80,
+        131,
+        170
+      ],
+      [
+        451,
+        262,
+        392,
+        383,
+        401,
+        394,
+        454,
+        436
+      ],
+      [
+        64,
+        303,
+        214,
+        372,
+        160,
+        257,
+        332,
+        1
+      ],
+      [
+        107,
+        152,
+        452,
+        366,
+        59,
+        357,
+        437,
+        292
+      ],
+      [
+        439,
+        252,
+        379,
+        19,
+        329,
+        247,
+        161,
+        216
+      ],
+      [
+        24,
+        226,
+        17,
+        224,
+        38,
+        409,
+        72,
+        413
+      ],
+      [
+        362,
+        228,
+        33,
+        123,
+        333,
+        438,
+        177,
+        226
+      ],
+      [
+        135,
+        205,
+        11,
+        17,
+        330,
+        441,
+        296,
+        7
+      ],
+      [
+        439,
+        167,
+        373,
+        68,
+        385,
+        463,
+        352,
+        418
+      ],
+      [
+        90,
+        155,
+        183,
+        68,
+        125,
+        225,
+        192,
+        303
+      ],
+      [
+        357,
+        33,
+        229,
+        226,
+        40,
+        332,
+        88,
+        438
+      ],
+      [
+        353,
+        42,
+        463,
+        259,
+        355,
+        423,
+        401,
+        53
+      ],
+      [
+        89,
+        201,
+        460,
+        275,
+        104,
+        272,
+        41,
+        248
+      ],
+      [
+        203,
+        362,
+        219,
+        221,
+        281,
+        277,
+        373,
+        325
+      ],
+      [
+        386,
+        57,
+        355,
+        130,
+        167,
+        253,
+        392,
+        297
+      ],
+      [
+        267,
+        86,
+        117,
+        119,
+        281,
+        288,
+        142,
+        256
+      ],
+      [
+        370,
+        84,
+        272,
+        334,
+        332,
+        78,
+        172,
+        221
+      ],
+      [
+        425,
+        391,
+        463,
+        407,
+        157,
+        423,
+        430,
+        290
+      ],
+      [
+        213,
+        219,
+        76,
+        366,
+        337,
+        0,
+        440,
+        461
+      ],
+      [
+        442,
+        211,
+        460,
+        43,
+        374,
+        352,
+        330,
+        245
+      ],
+      [
+        282,
+        388,
+        363,
+        103,
+        390,
+        298,
+        188,
+        131
+      ],
+      [
+        1,
+        208,
+        199,
+        339,
+        300,
+        116,
+        177,
+        52
+      ],
+      [
+        350,
+        114,
+        421,
+        182,
+        417,
+        407,
+        451,
+        198
+      ],
+      [
+        15,
+        454,
+        385,
+        456,
+        402,
+        49,
+        279,
+        190
+      ],
+      [
+        455,
+        77,
+        190,
+        428,
+        80,
+        197,
+        403,
+        276
+      ],
+      [
+        401,
+        62,
+        107,
+        106,
+        441,
+        448,
+        118,
+        373
+      ],
+      [
+        276,
+        258,
+        152,
+        6,
+        161,
+        421,
+        440,
+        73
+      ],
+      [
+        450,
+        225,
+        330,
+        280,
+        41,
+        57,
+        275,
+        251
+      ],
+      [
+        77,
+        408,
+        256,
+        406,
+        366,
+        457,
+        132,
+        444
+      ],
+      [
+        62,
+        1,
+        46,
+        176,
+        285,
+        409,
+        303,
+        324
+      ],
+      [
+        358,
+        153,
+        106,
+        161,
+        349,
+        338,
+        405,
+        368
+      ],
+      [
+        403,
+        390,
+        300,
+        91,
+        245,
+        202,
+        435,
+        458
+      ],
+      [
+        337,
+        165,
+        298,
+        264,
+        201,
+        389,
+        125,
+        272
+      ],
+      [
+        73,
+        215,
+        4,
+        206,
+        347,
+        270,
+        380,
+        259
+      ],
+      [
+        185,
+        263,
+        384,
+        153,
+        180,
+        379,
+        46,
+        182
+      ],
+      [
+        291,
+        190,
+        81,
+        393,
+        364,
+        367,
+        1,
+        220
+      ],
+      [
+        57,
+        114,
+        453,
+        176,
+        105,
+        458,
+        357,
+        70
+      ],
+      [
+        333,
+        148,
+        85,
+        458,
+        426,
+        175,
+        345,
+        19
+      ],
+      [
+        432,
+        248,
+        60,
+        119,
+        355,
+        329,
+        284,
+        423
+      ],
+      [
+        72,
+        56,
+        398,
+        349,
+        7,
+        131,
+        141,
+        455
+      ],
+      [
+        33,
+        129,
+        214,
+        243,
+        148,
+        269,
+        130,
+        147
+      ],
+      [
+        270,
+        402,
+        409,
+        116,
+        196,
+        301,
+        363,
+        379
+      ],
+      [
+        304,
+        389,
+        282,
+        141,
+        28,
+        42,
+        172,
+        182
+      ],
+      [
+        0,
+        390,
+        43,
+        26,
+        328,
+        250,
+        95,
+        378
+      ],
+      [
+        364,
+        390,
+        190,
+        41,
+        54,
+        350,
+        42,
+        86
+      ],
+      [
+        199,
+        249,
+        433,
+        377,
+        64,
+        268,
+        282,
+        407
+      ],
+      [
+        282,
+        237,
+        284,
+        19,
+        201,
+        176,
+        62,
+        297
+      ],
+      [
+        158,
+        351,
+        21,
+        26,
+        264,
+        52,
+        186,
+        357
+      ],
+      [
+        18,
+        291,
+        163,
+        417,
+        326,
+        404,
+        428,
+        386
+      ],
+      [
+        327,
+        365,
+        368,
+        228,
+        161,
+        144,
+        372,
+        83
+      ],
+      [
+        107,
+        335,
+        384,
+        322,
+        351,
+        321,
+        42,
+        135
+      ],
+      [
+        78,
+        398,
+        365,
+        384,
+        146,
+        6,
+        422,
+        130
+      ],
+      [
+        156,
+        127,
+        192,
+        447,
+        421,
+        443,
+        6,
+        259
+      ],
+      [
+        136,
+        57,
+        425,
+        455,
+        98,
+        168,
+        170,
+        395
+      ],
+      [
+        327,
+        135,
+        60,
+        13,
+        132,
+        26,
+        96,
+        352
+      ],
+      [
+        448,
+        395,
+        394,
+        428,
+        172,
+        167,
+        417,
+        390
+      ],
+      [
+        125,
+        267,
+        456,
+        463,
+        79,
+        361,
+        371,
+        123
+      ],
+      [
+        421,
+        376,
+        64,
+        251,
+        462,
+        77,
+        194,
+        283
+      ],
+      [
+        408,
+        162,
+        417,
+        446,
+        434,
+        146,
+        327,
+        304
+      ],
+      [
+        169,
+        266,
+        226,
+        456,
+        53,
+        323,
+        40,
+        434
+      ],
+      [
+        175,
+        426,
+        434,
+        296,
+        349,
+        82,
+        105,
+        344
+      ],
+      [
+        290,
+        263,
+        463,
+        248,
+        269,
+        88,
+        40,
+        176
+      ],
+      [
+        323,
+        210,
+        201,
+        422,
+        414,
+        290,
+        460,
+        266
+      ],
+      [
+        125,
+        208,
+        103,
+        463,
+        353,
+        92,
+        329,
+        256
+      ],
+      [
+        324,
+        257,
+        84,
+        411,
+        300,
+        20,
+        42,
+        103
+      ],
+      [
+        93,
+        197,
+        112,
+        161,
+        13,
+        323,
+        291,
+        233
+      ],
+      [
+        372,
+        90,
+        347,
+        9,
+        296,
+        337,
+        192,
+        323
+      ],
+      [
+        303,
+        65,
+        450,
+        388,
+        131,
+        229,
+        22,
+        210
+      ],
+      [
+        220,
+        245,
+        165,
+        266,
+        381,
+        59,
+        338,
+        236
+      ],
+      [
+        436,
+        328,
+        335,
+        52,
+        301,
+        424,
+        32,
+        463
+      ],
+      [
+        163,
+        224,
+        171,
+        407,
+        385,
+        408,
+        441,
+        381
+      ],
+      [
+        460,
+        139,
+        207,
+        150,
+        444,
+        155,
+        4,
+        131
+      ],
+      [
+        197,
+        7,
+        342,
+        448,
+        327,
+        248,
+        54,
+        445
+      ],
+      [
+        334,
+        221,
+        409,
+        304,
+        194,
+        89,
+        322,
+        454
+      ],
+      [
+        1,
+        19,
+        32,
+        323,
+        450,
+        409,
+        340,
+        119
+      ],
+      [
+        210,
+        202,
+        190,
+        258,
+        4,
+        328,
+        398,
+        229
+      ],
+      [
+        237,
+        361,
+        200,
+        201,
+        120,
+        177,
+        20,
+        297
+      ],
+      [
+        98,
+        298,
+        12,
+        156,
+        346,
+        126,
+        378,
+        347
+      ],
+      [
+        406,
+        394,
+        16,
+        353,
+        430,
+        277,
+        73,
+        94
+      ],
+      [
+        359,
+        219,
+        271,
+        107,
+        333,
+        402,
+        127,
+        276
+      ],
+      [
+        138,
+        184,
+        70,
+        205,
+        290,
+        141,
+        147,
+        76
+      ],
+      [
+        45,
+        184,
+        22,
+        450,
+        326,
+        167,
+        449,
+        398
+      ],
+      [
+        464,
+        286,
+        196,
+        250,
+        332,
+        251,
+        323,
+        396
+      ],
+      [
+        381,
+        390,
+        422,
+        340,
+        300,
+        46,
+        421,
+        345
+      ],
+      [
+        137,
+        35,
+        364,
+        400,
+        158,
+        450,
+        300,
+        75
+      ],
+      [
+        84,
+        61,
+        135,
+        194,
+        219,
+        450,
+        165,
+        32
+      ],
+      [
+        405,
+        229,
+        394,
+        147,
+        279,
+        276,
+        395,
+        250
+      ],
+      [
+        427,
+        42,
+        19,
+        60,
+        390,
+        326,
+        156,
+        287
+      ],
+      [
+        177,
+        441,
+        105,
+        281,
+        369,
+        385,
+        412,
+        444
+      ],
+      [
+        385,
+        414,
+        119,
+        6,
+        38,
+        453,
+        362,
+        375
+      ],
+      [
+        381,
+        400,
+        390,
+        374,
+        261,
+        463,
+        452,
+        192
+      ],
+      [
+        131,
+        162,
+        75,
+        133,
+        352,
+        286,
+        373,
+        409
+      ],
+      [
+        249,
+        338,
+        227,
+        230,
+        431,
+        437,
+        60,
+        141
+      ],
+      [
+        91,
+        323,
+        361,
+        197,
+        338,
+        52,
+        161,
+        269
+      ],
+      [
+        351,
+        212,
+        20,
+        3,
+        206,
+        200,
+        254,
+        401
+      ],
+      [
+        70,
+        353,
+        275,
+        208,
+        302,
+        136,
+        451,
+        277
+      ],
+      [
+        144,
+        346,
+        96,
+        362,
+        169,
+        404,
+        205,
+        371
+      ],
+      [
+        460,
+        361,
+        332,
+        225,
+        421,
+        383,
+        428,
+        374
+      ],
+      [
+        267,
+        283,
+        28,
+        446,
+        302,
+        224,
+        383,
+        227
+      ],
+      [
+        371,
+        115,
+        386,
+        413,
+        339,
+        152,
+        397,
+        268
+      ],
+      [
+        32,
+        62,
+        368,
+        258,
+        220,
+        397,
+        215,
+        87
+      ],
+      [
+        121,
+        253,
+        400,
+        226,
+        257,
+        87,
+        296,
+        96
+      ],
+      [
+        263,
+        264,
+        235,
+        409,
+        164,
+        247,
+        276,
+        428
+      ],
+      [
+        31,
+        454,
+        236,
+        431,
+        96,
+        251,
+        340,
+        3
+      ],
+      [
+        68,
+        167,
+        99,
+        344,
+        433,
+        341,
+        358,
+        258
+      ],
+      [
+        328,
+        35,
+        392,
+        114,
+        41,
+        396,
+        212,
+        136
+      ],
+      [
+        32,
+        426,
+        452,
+        458,
+        382,
+        229,
+        141,
+        277
+      ],
+      [
+        459,
+        242,
+        393,
+        417,
+        232,
+        216,
+        70,
+        272
+      ],
+      [
+        462,
+        250,
+        283,
+        22,
+        372,
+        341,
+        356,
+        355
+      ],
+      [
+        298,
+        197,
+        182,
+        287,
+        214,
+        325,
+        4,
+        377
+      ]
+    ]
+  },
+  "eval": {
+    "raw-silence": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 90,
+          "absolute": 90,
+          "emit_positive": 285,
+          "negative": 1043,
+          "emit_negative": 789,
+          "negative_nonblank": 253,
+          "errors": 1292,
+          "phones": 450,
+          "emitted": 1546,
+          "exact": 0,
+          "head_host_seconds": 0.015106111008208245,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.24366218063158376,
+          "fp32_pca_bytes": 156800,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.0018602472553842138,
+          "full_role_wins": 25,
+          "full_positive_role_wins": 25,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 0
+        },
+        "qualified": {
+          "positive": 27
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 16,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "c5b3b790f96ac71e8f9791a17a024d8dbfe9ae2512bcc390f0fb3884f90bb018"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 102,
+          "absolute": 101,
+          "emit_positive": 311,
+          "negative": 1099,
+          "emit_negative": 782,
+          "negative_nonblank": 317,
+          "errors": 1337,
+          "phones": 450,
+          "emitted": 1579,
+          "exact": 0,
+          "head_host_seconds": 0.013123318003636086,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.20204854218513424,
+          "fp32_pca_bytes": 156800,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.0027279177383547903,
+          "full_role_wins": 16,
+          "full_positive_role_wins": 16,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 0
+        },
+        "qualified": {
+          "positive": 32
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 18,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 9,
+              "unrelated": 52,
+              "near": 4,
+              "hit": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 1
+            },
+            "near_affected": 4,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 27,
+              "unrelated": 64,
+              "near": 1,
+              "hit": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 1
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "5f0f5b23242ff9aaa3051d9191ce3fc11e2cb3fda8c2d2c50a3cad553e461055"
+      }
+    },
+    "raw-neighbor": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 90,
+          "absolute": 80,
+          "emit_positive": 261,
+          "negative": 1043,
+          "emit_negative": 913,
+          "negative_nonblank": 110,
+          "errors": 684,
+          "phones": 450,
+          "emitted": 893,
+          "exact": 0,
+          "head_host_seconds": 0.016476828001032118,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.2657719010830454,
+          "fp32_pca_bytes": 156800,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.14772865993048376,
+          "full_role_wins": 28,
+          "full_positive_role_wins": 23,
+          "full_body_role_wins": 5
+        },
+        "counts": {
+          "independent_hit": 5,
+          "hit": 4,
+          "near": 1
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 1,
+        "margin_wins": 24,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "80178645ddef31cd7fc3e23f649a18d623d6c3a930515458cf5373f85c2d8c79"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 102,
+          "absolute": 93,
+          "emit_positive": 283,
+          "negative": 1099,
+          "emit_negative": 923,
+          "negative_nonblank": 156,
+          "errors": 850,
+          "phones": 450,
+          "emitted": 1055,
+          "exact": 0,
+          "head_host_seconds": 0.014972095006669406,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.23051258597229127,
+          "fp32_pca_bytes": 156800,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.14461297014107308,
+          "full_role_wins": 26,
+          "full_positive_role_wins": 21,
+          "full_body_role_wins": 5
+        },
+        "counts": {
+          "independent_hit": 2,
+          "near": 2,
+          "hit": 1,
+          "unrelated": 1
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 1
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 20,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 7,
+              "unrelated": 22,
+              "near": 4,
+              "hit": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 1
+            },
+            "near_affected": 4,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 18,
+              "hit": 2,
+              "unrelated": 47,
+              "near": 5
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 2
+            },
+            "near_affected": 5,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "ce26c52f91b87fc6158bcdcec66eaf4e5ef1b36e11551ad392f02e7364ed4021"
+      }
+    },
+    "raw16-silence": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 112,
+          "absolute": 112,
+          "emit_positive": 284,
+          "negative": 1043,
+          "emit_negative": 790,
+          "negative_nonblank": 252,
+          "errors": 1248,
+          "phones": 450,
+          "emitted": 1491,
+          "exact": 0,
+          "head_host_seconds": 0.021906667003349867,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.3533554234776749,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.0067346259308275576,
+          "full_role_wins": 18,
+          "full_positive_role_wins": 18,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 0
+        },
+        "qualified": {
+          "positive": 27
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 16,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "d22a43ef2156e2dfc2e14506fc2df6b677a5efd4ddc59bed5a0c47e90b958037"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 112,
+          "absolute": 112,
+          "emit_positive": 311,
+          "negative": 1099,
+          "emit_negative": 782,
+          "negative_nonblank": 317,
+          "errors": 1226,
+          "phones": 450,
+          "emitted": 1454,
+          "exact": 0,
+          "head_host_seconds": 0.015501293990382692,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.23866021168367754,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.0008104128331467564,
+          "full_role_wins": 20,
+          "full_positive_role_wins": 20,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 0
+        },
+        "qualified": {
+          "positive": 32
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 16,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 10,
+              "unrelated": 54,
+              "hit": 2,
+              "near": 3
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 2
+            },
+            "near_affected": 3,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 26,
+              "unrelated": 66,
+              "near": 1
+            },
+            "qualified": {
+              "positive": 32
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "e2a1dbaec8a201529632e7061ed37254c4b11b2a3d4404d15f7cd162012d583b"
+      }
+    },
+    "raw16-neighbor": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 112,
+          "absolute": 97,
+          "emit_positive": 251,
+          "negative": 1043,
+          "emit_negative": 942,
+          "negative_nonblank": 86,
+          "errors": 631,
+          "phones": 450,
+          "emitted": 824,
+          "exact": 0,
+          "head_host_seconds": 0.014518022991978796,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.23417629717952204,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.17292973348715654,
+          "full_role_wins": 27,
+          "full_positive_role_wins": 21,
+          "full_body_role_wins": 6
+        },
+        "counts": {
+          "independent_hit": 4,
+          "hit": 4,
+          "near": 2
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 21,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "797a58743a25189b7aa0a0d3c5dd6429117bea903578bd7e666ad80b7419fc66"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 112,
+          "absolute": 102,
+          "emit_positive": 287,
+          "negative": 1099,
+          "emit_negative": 903,
+          "negative_nonblank": 171,
+          "errors": 784,
+          "phones": 450,
+          "emitted": 978,
+          "exact": 0,
+          "head_host_seconds": 0.02093136199619039,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.32226234067541576,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.13200814292940777,
+          "full_role_wins": 24,
+          "full_positive_role_wins": 19,
+          "full_body_role_wins": 5
+        },
+        "counts": {
+          "independent_hit": 2,
+          "near": 2,
+          "hit": 1
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 1
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 19,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 8,
+              "hit": 4,
+              "near": 3,
+              "unrelated": 14
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 4
+            },
+            "near_affected": 3,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 14,
+              "unrelated": 52,
+              "near": 2
+            },
+            "qualified": {
+              "positive": 32
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "d6207b3a0236d22fdb1d4a7c93a4e5ad38648bfd6cd4df520b5c9542ccb6bdd9"
+      }
+    },
+    "conv-silence": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 147,
+          "absolute": 147,
+          "emit_positive": 285,
+          "negative": 1043,
+          "emit_negative": 795,
+          "negative_nonblank": 241,
+          "errors": 1038,
+          "phones": 450,
+          "emitted": 1364,
+          "exact": 0,
+          "head_host_seconds": 0.012690947005467024,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.204705487729548,
+          "fp32_pca_bytes": 200704,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.00227010806626519,
+          "full_role_wins": 29,
+          "full_positive_role_wins": 29,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 0
+        },
+        "qualified": {
+          "positive": 27
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 26,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "1648012ee3df5f4258164d7fc7cb2e31aff98c70e4035c8977afa4740617819d"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 158,
+          "absolute": 158,
+          "emit_positive": 311,
+          "negative": 1099,
+          "emit_negative": 785,
+          "negative_nonblank": 307,
+          "errors": 1130,
+          "phones": 450,
+          "emitted": 1433,
+          "exact": 0,
+          "head_host_seconds": 0.013097353014018154,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.20164878137017098,
+          "fp32_pca_bytes": 200704,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.0019269056757972673,
+          "full_role_wins": 25,
+          "full_positive_role_wins": 25,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 1,
+          "hit": 1
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 1
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 19,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 15,
+              "unrelated": 60,
+              "near": 1,
+              "hit": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 1
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 28,
+              "unrelated": 63,
+              "hit": 2,
+              "near": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 2
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "645648d47cfaf8af59ecd7586ec65c9c0f8cd1b5131369c2241852d5264116dd"
+      }
+    },
+    "conv-neighbor": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 147,
+          "absolute": 134,
+          "emit_positive": 260,
+          "negative": 1043,
+          "emit_negative": 907,
+          "negative_nonblank": 123,
+          "errors": 600,
+          "phones": 450,
+          "emitted": 879,
+          "exact": 0,
+          "head_host_seconds": 0.03979583300315426,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.6419083935190184,
+          "fp32_pca_bytes": 200704,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.15074041833092147,
+          "full_role_wins": 40,
+          "full_positive_role_wins": 29,
+          "full_body_role_wins": 11
+        },
+        "counts": {
+          "independent_hit": 5,
+          "hit": 5
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 5
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 28,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "0208250fbcc585eaceb6c40f4ba7073965ee1eab6ad4711505743961a8021a37"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 158,
+          "absolute": 137,
+          "emit_positive": 279,
+          "negative": 1099,
+          "emit_negative": 944,
+          "negative_nonblank": 136,
+          "errors": 703,
+          "phones": 450,
+          "emitted": 951,
+          "exact": 0,
+          "head_host_seconds": 0.019488159003230976,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.3000425742471482,
+          "fp32_pca_bytes": 200704,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.1793704415516307,
+          "full_role_wins": 33,
+          "full_positive_role_wins": 24,
+          "full_body_role_wins": 9
+        },
+        "counts": {
+          "independent_hit": 3,
+          "hit": 3
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 3
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 22,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 11,
+              "unrelated": 6,
+              "hit": 6
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 6
+            },
+            "near_affected": 0,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 20,
+              "unrelated": 35,
+              "near": 4,
+              "hit": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 1
+            },
+            "near_affected": 4,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "4f0c3fb328f5c236e16a6e85e64d57bb936abfdcd378883e4c0df69757d10434"
+      }
+    },
+    "ctx6-silence": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 219,
+          "absolute": 219,
+          "emit_positive": 285,
+          "negative": 1043,
+          "emit_negative": 806,
+          "negative_nonblank": 234,
+          "errors": 792,
+          "phones": 450,
+          "emitted": 1143,
+          "exact": 0,
+          "head_host_seconds": 0.018105762006598525,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.2920466723782902,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.0019409747999172093,
+          "full_role_wins": 30,
+          "full_positive_role_wins": 30,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 5,
+          "hit": 5
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 5
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 26,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "f3c1ad81a6b8f75aa536a56dfa7614e8d0d1e78ea4dd156dfeeb4a9abbeb0b43"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 230,
+          "absolute": 230,
+          "emit_positive": 311,
+          "negative": 1099,
+          "emit_negative": 816,
+          "negative_nonblank": 275,
+          "errors": 819,
+          "phones": 450,
+          "emitted": 1156,
+          "exact": 0,
+          "head_host_seconds": 0.02683610900930944,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.41317269776972465,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.005583605507022564,
+          "full_role_wins": 29,
+          "full_positive_role_wins": 26,
+          "full_body_role_wins": 3
+        },
+        "counts": {
+          "independent_hit": 4,
+          "hit": 4,
+          "unrelated": 1,
+          "near": 2
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 20,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 19,
+              "hit": 3,
+              "unrelated": 47,
+              "near": 2
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 3
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 26,
+              "unrelated": 60,
+              "near": 2,
+              "hit": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 1
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "225f0fd1b4f0826cba5a72d8180b236feb1381190bc407e88d31beb9864d4a08"
+      }
+    },
+    "ctx6-neighbor": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 219,
+          "absolute": 201,
+          "emit_positive": 260,
+          "negative": 1043,
+          "emit_negative": 1005,
+          "negative_nonblank": 34,
+          "errors": 496,
+          "phones": 450,
+          "emitted": 817,
+          "exact": 0,
+          "head_host_seconds": 0.019202087001758628,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.30973043882595286,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.098661997365222,
+          "full_role_wins": 42,
+          "full_positive_role_wins": 29,
+          "full_body_role_wins": 13
+        },
+        "counts": {
+          "independent_hit": 6,
+          "hit": 6,
+          "near": 2
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 6
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 29,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "238d08f851f089a7f96383230a33ac09d0d43c1481907af9b2d9a70dc3521807"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 230,
+          "absolute": 212,
+          "emit_positive": 285,
+          "negative": 1099,
+          "emit_negative": 1048,
+          "negative_nonblank": 48,
+          "errors": 480,
+          "phones": 450,
+          "emitted": 785,
+          "exact": 0,
+          "head_host_seconds": 0.021451696011354215,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.33027348002173496,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.11868518361370661,
+          "full_role_wins": 38,
+          "full_positive_role_wins": 25,
+          "full_body_role_wins": 13
+        },
+        "counts": {
+          "independent_hit": 5,
+          "hit": 4,
+          "unrelated": 3,
+          "near": 1
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 1,
+        "margin_wins": 21,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 13,
+              "hit": 7,
+              "unrelated": 14,
+              "near": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 7
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 19,
+              "unrelated": 27,
+              "hit": 3,
+              "near": 4
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 3
+            },
+            "near_affected": 4,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "716a696e6d73c3ad5e5eb2a93fcaab129f1d3f31b2480748fa9cd0d027607306"
+      }
+    },
+    "ctx12-silence": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 193,
+          "absolute": 193,
+          "emit_positive": 285,
+          "negative": 1043,
+          "emit_negative": 796,
+          "negative_nonblank": 241,
+          "errors": 935,
+          "phones": 450,
+          "emitted": 1269,
+          "exact": 0,
+          "head_host_seconds": 0.01883143100712914,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.30375174266341876,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.004734593361395885,
+          "full_role_wins": 28,
+          "full_positive_role_wins": 28,
+          "full_body_role_wins": 0
+        },
+        "counts": {
+          "independent_hit": 4,
+          "hit": 4
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 22,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "fa0035f70a168dc41aae4ad066c00861a8c9a7d893749e5461a80106c67d13d1"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 221,
+          "absolute": 221,
+          "emit_positive": 310,
+          "negative": 1099,
+          "emit_negative": 806,
+          "negative_nonblank": 284,
+          "errors": 923,
+          "phones": 450,
+          "emitted": 1246,
+          "exact": 0,
+          "head_host_seconds": 0.019435917980445083,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.299238263744787,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.0046783872809707345,
+          "full_role_wins": 30,
+          "full_positive_role_wins": 26,
+          "full_body_role_wins": 4
+        },
+        "counts": {
+          "independent_hit": 2,
+          "hit": 2,
+          "unrelated": 1
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 2
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 17,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 17,
+              "hit": 2,
+              "unrelated": 39,
+              "near": 2
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 2
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 28,
+              "unrelated": 59,
+              "near": 1
+            },
+            "qualified": {
+              "positive": 32
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "cd87169f0e5151ee3f5b13e970144be6ab5bd8bff3dfc5a05faaf96475e25273"
+      }
+    },
+    "ctx12-neighbor": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 193,
+          "absolute": 167,
+          "emit_positive": 254,
+          "negative": 1043,
+          "emit_negative": 982,
+          "negative_nonblank": 50,
+          "errors": 568,
+          "phones": 450,
+          "emitted": 856,
+          "exact": 0,
+          "head_host_seconds": 0.014136153004074004,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.22801671885257352,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.13531708764639916,
+          "full_role_wins": 37,
+          "full_positive_role_wins": 28,
+          "full_body_role_wins": 9
+        },
+        "counts": {
+          "independent_hit": 6,
+          "hit": 6,
+          "near": 2
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 6
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 27,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "d5245988aaaabe5e776d90e9535aa811e414615c7da9a4c14f9e2a8fdf47c267"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 221,
+          "absolute": 192,
+          "emit_positive": 278,
+          "negative": 1099,
+          "emit_negative": 1015,
+          "negative_nonblank": 72,
+          "errors": 531,
+          "phones": 450,
+          "emitted": 825,
+          "exact": 0,
+          "head_host_seconds": 0.022863220998260658,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.35200552719024203,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.1419580259534996,
+          "full_role_wins": 35,
+          "full_positive_role_wins": 25,
+          "full_body_role_wins": 10
+        },
+        "counts": {
+          "independent_hit": 5,
+          "hit": 4,
+          "near": 3,
+          "unrelated": 2
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 3,
+        "margin_wins": 22,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 11,
+              "hit": 4,
+              "unrelated": 16,
+              "near": 2
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 4
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 21,
+              "unrelated": 34,
+              "hit": 2,
+              "near": 5
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 2
+            },
+            "near_affected": 5,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "e5a0031bc3ee14136f7ad85e81b22e0b54a6d5ffdfb06e09ece35d4732a4b3cb"
+      }
+    },
+    "warm": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 212,
+          "absolute": 175,
+          "emit_positive": 233,
+          "negative": 1043,
+          "emit_negative": 1014,
+          "negative_nonblank": 25,
+          "errors": 221,
+          "phones": 450,
+          "emitted": 497,
+          "exact": 1,
+          "head_host_seconds": 0.02104440497350879,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.3394471021133787,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.22746431703368822,
+          "full_role_wins": 46,
+          "full_positive_role_wins": 30,
+          "full_body_role_wins": 16
+        },
+        "counts": {
+          "independent_hit": 10,
+          "hit": 8,
+          "near": 2
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 7
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 30,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "30b796b8a9baf161083ded08613bf5164704a4b884e1f44507f015f37860dd63"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 224,
+          "absolute": 187,
+          "emit_positive": 257,
+          "negative": 1099,
+          "emit_negative": 1065,
+          "negative_nonblank": 31,
+          "errors": 231,
+          "phones": 450,
+          "emitted": 473,
+          "exact": 0,
+          "head_host_seconds": 0.014501697976811556,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.2232702838270059,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.21718582534231246,
+          "full_role_wins": 42,
+          "full_positive_role_wins": 26,
+          "full_body_role_wins": 16
+        },
+        "counts": {
+          "independent_hit": 5,
+          "hit": 5,
+          "unrelated": 3
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 5
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 25,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 7,
+              "hit": 4,
+              "unrelated": 5
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 4
+            },
+            "near_affected": 0,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 20,
+              "unrelated": 16,
+              "hit": 8,
+              "near": 2
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 8
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "54de3119204934daa926faacfde2013cf066de795eb5b10e36b10538dafcf45a"
+      }
+    },
+    "scratch": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 201,
+          "absolute": 160,
+          "emit_positive": 229,
+          "negative": 1043,
+          "emit_negative": 987,
+          "negative_nonblank": 36,
+          "errors": 212,
+          "phones": 450,
+          "emitted": 437,
+          "exact": 0,
+          "head_host_seconds": 0.015651908983272733,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.25246592401174645,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.2573079177333663,
+          "full_role_wins": 45,
+          "full_positive_role_wins": 29,
+          "full_body_role_wins": 16
+        },
+        "counts": {
+          "independent_hit": 8,
+          "hit": 6,
+          "near": 2
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 6
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 29,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "92bfd5079a47b48d09155ee196db5b4e6a21ec0a46f1935b23e660b39243fbbc"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 217,
+          "absolute": 169,
+          "emit_positive": 261,
+          "negative": 1099,
+          "emit_negative": 1042,
+          "negative_nonblank": 44,
+          "errors": 233,
+          "phones": 450,
+          "emitted": 415,
+          "exact": 0,
+          "head_host_seconds": 0.018426302987791132,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.2836940822064394,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.242904228817982,
+          "full_role_wins": 43,
+          "full_positive_role_wins": 27,
+          "full_body_role_wins": 16
+        },
+        "counts": {
+          "independent_hit": 3,
+          "hit": 3,
+          "unrelated": 2
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 3
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 26,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 12,
+              "hit": 7,
+              "unrelated": 8,
+              "near": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 7
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 19,
+              "unrelated": 16,
+              "hit": 6,
+              "near": 3
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 6
+            },
+            "near_affected": 3,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "e0eda683076869bb031a5eaaf1a302fdf07f4c7b1a91f43ff7d75529e61ba869"
+      }
+    },
+    "pure_budget": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 173,
+          "absolute": 63,
+          "emit_positive": 99,
+          "negative": 1043,
+          "emit_negative": 914,
+          "negative_nonblank": 120,
+          "errors": 186,
+          "phones": 450,
+          "emitted": 402,
+          "exact": 1,
+          "head_host_seconds": 0.012526512990007177,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.20205316041941618,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.6549964702377716,
+          "full_role_wins": 48,
+          "full_positive_role_wins": 32,
+          "full_body_role_wins": 16
+        },
+        "counts": {
+          "independent_hit": 10,
+          "hit": 10
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 6
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 32,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "90de1abc150c150a2f1d274517733d9d47820502708ca4b33ced770e819ec650"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 166,
+          "absolute": 70,
+          "emit_positive": 121,
+          "negative": 1099,
+          "emit_negative": 950,
+          "negative_nonblank": 141,
+          "errors": 221,
+          "phones": 450,
+          "emitted": 382,
+          "exact": 0,
+          "head_host_seconds": 0.012268929993297206,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.18889425819219907,
+          "fp32_pca_bytes": 401408,
+          "fp32_head_bytes": 60064,
+          "mean_blank_anchor": 0.608793773688376,
+          "full_role_wins": 43,
+          "full_positive_role_wins": 27,
+          "full_body_role_wins": 16
+        },
+        "counts": {
+          "independent_hit": 2,
+          "hit": 2,
+          "unrelated": 1
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 2
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 0,
+        "margin_wins": 26,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 6,
+              "hit": 5,
+              "unrelated": 2,
+              "near": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 5
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 26,
+              "hit": 8,
+              "unrelated": 18,
+              "near": 1
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 8
+            },
+            "near_affected": 1,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "1d47183663c26c1ecb8d412f735979117d8d807a083bdf9c86761a3331eb688b"
+      }
+    },
+    "student_direct": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 105,
+          "absolute": 65,
+          "emit_positive": 159,
+          "negative": 1043,
+          "emit_negative": 988,
+          "negative_nonblank": 48,
+          "errors": 340,
+          "phones": 450,
+          "emitted": 389,
+          "exact": 0,
+          "head_host_seconds": 0.02564002799044829,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.41357468697355343,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 159264,
+          "mean_blank_anchor": 0.4530026111751795,
+          "full_role_wins": 40,
+          "full_positive_role_wins": 25,
+          "full_body_role_wins": 15
+        },
+        "counts": {
+          "independent_hit": 7,
+          "hit": 5,
+          "near": 2
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 25,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "83e7417309515262f039452fbf9f714589cbf4ae4fb33a096c3c55e625dcc720"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 112,
+          "absolute": 69,
+          "emit_positive": 176,
+          "negative": 1099,
+          "emit_negative": 1000,
+          "negative_nonblank": 86,
+          "errors": 382,
+          "phones": 450,
+          "emitted": 448,
+          "exact": 0,
+          "head_host_seconds": 0.025609161995816976,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.3942824403404777,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 159264,
+          "mean_blank_anchor": 0.40982861587932956,
+          "full_role_wins": 37,
+          "full_positive_role_wins": 22,
+          "full_body_role_wins": 15
+        },
+        "counts": {
+          "independent_hit": 4,
+          "near": 2,
+          "hit": 2
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 2
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 23,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 8,
+              "unrelated": 5,
+              "near": 2,
+              "hit": 5
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 5
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 15,
+              "hit": 3,
+              "unrelated": 17,
+              "near": 3
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 3
+            },
+            "near_affected": 3,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "a8291fc165e6a63735e721fcf46dd60be0dc4b1351556bdfd10093bfb1d92bf7"
+      }
+    },
+    "student_kd": {
+      "cal": {
+        "summary": {
+          "anchors": 285,
+          "conditional": 110,
+          "absolute": 61,
+          "emit_positive": 152,
+          "negative": 1043,
+          "emit_negative": 990,
+          "negative_nonblank": 42,
+          "errors": 329,
+          "phones": 450,
+          "emitted": 351,
+          "exact": 0,
+          "head_host_seconds": 0.01659454599939636,
+          "padded_audio_seconds": 61.996125,
+          "head_host_ms_per_audio_sec": 0.2676706971507713,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 159264,
+          "mean_blank_anchor": 0.4776879108200471,
+          "full_role_wins": 41,
+          "full_positive_role_wins": 26,
+          "full_body_role_wins": 15
+        },
+        "counts": {
+          "independent_hit": 6,
+          "hit": 5,
+          "near": 1
+        },
+        "qualified": {
+          "positive": 27,
+          "hit": 4
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 1,
+        "margin_wins": 26,
+        "margin_count": 32,
+        "sensitivity": {},
+        "actual_forwards": 48,
+        "paths": 12000,
+        "scores_sha": "b4ab51293eba09c12628de0112092f7b8ac3cffa9f05ba07b1c8159a85ca19bc"
+      },
+      "check": {
+        "summary": {
+          "anchors": 311,
+          "conditional": 111,
+          "absolute": 65,
+          "emit_positive": 167,
+          "negative": 1099,
+          "emit_negative": 1007,
+          "negative_nonblank": 76,
+          "errors": 363,
+          "phones": 450,
+          "emitted": 392,
+          "exact": 0,
+          "head_host_seconds": 0.017856211019534385,
+          "padded_audio_seconds": 64.9513125,
+          "head_host_ms_per_audio_sec": 0.27491686206547994,
+          "fp32_pca_bytes": 501760,
+          "fp32_head_bytes": 159264,
+          "mean_blank_anchor": 0.44144085166044533,
+          "full_role_wins": 37,
+          "full_positive_role_wins": 22,
+          "full_body_role_wins": 15
+        },
+        "counts": {
+          "independent_hit": 3,
+          "near": 2,
+          "hit": 2
+        },
+        "qualified": {
+          "positive": 32,
+          "hit": 2
+        },
+        "positive": 32,
+        "near_opportunities": 64,
+        "near_affected": 2,
+        "margin_wins": 23,
+        "margin_count": 32,
+        "sensitivity": {
+          "0.5": {
+            "counts": {
+              "independent_hit": 8,
+              "unrelated": 5,
+              "near": 2,
+              "hit": 5
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 5
+            },
+            "near_affected": 2,
+            "near_opportunities": 64
+          },
+          "0.9": {
+            "counts": {
+              "independent_hit": 18,
+              "hit": 3,
+              "unrelated": 19,
+              "near": 3
+            },
+            "qualified": {
+              "positive": 32,
+              "hit": 3
+            },
+            "near_affected": 3,
+            "near_opportunities": 64
+          }
+        },
+        "actual_forwards": 48,
+        "paths": 12560,
+        "scores_sha": "8d2eb5716bad58cbc6c9b2d914af593ae74d003d2c1bb5db9a1542a566927416"
+      }
+    }
+  },
+  "sparse_updates": 3840,
+  "sparse_frame_presentations": 1474560,
+  "ctc_updates": 1920,
+  "student_updates": 1024,
+  "student_clip_presentations": 8192,
+  "ctc_clip_presentations": 15360,
+  "actual_eval_forwards": 1440,
+  "actual_oldhold_forwards": 988,
+  "actual_c11_paths": 368400,
+  "eval_freeze_sha": "822adfc1cbce5a3785546c14e423003317a6f207b2d7b4aafd3f436f8143c3d7",
+  "train_freeze_sha": "f976f878be3d01b75a96549bf1cb755e3f5feea438d2eabb3dffa4be2511ef8a",
+  "decision": "REJECTED"
+}

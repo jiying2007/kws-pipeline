@@ -1908,6 +1908,15 @@
         1280
       ],
       "prefix_sha256": "dfe1352997b9d23c4d1059d72e8c75babc703eebb1e76b78ace07e1c49c89c69"
+    },
+    {
+      "source_commit": "7dec38a2582d5a257a73e2b9d2fad14a6bbfdb93",
+      "record_count": 887,
+      "version_span": [
+        8,
+        1281
+      ],
+      "prefix_sha256": "9d563597ed5c22938173d64ef549d992bdf9bc81f2a3115327719c81968c0ffe"
     }
   ]
 }

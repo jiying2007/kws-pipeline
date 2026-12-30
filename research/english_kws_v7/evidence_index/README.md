@@ -1545,3 +1545,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1281：整段排列不变双源音素轨道
 
 [双轨训练、教师锚及事件回放](STABLE_TRACK.zh-CN.md)，[复现说明](STABLE_TRACK_REPRODUCE.md)。
+
+### V1282：因果预训练表示与非空音素监督
+
+[五路表示对照、因子化与CTC](CAUSAL_REPR.zh-CN.md)，[复现](CAUSAL_REPR_REPRODUCE.md)。
