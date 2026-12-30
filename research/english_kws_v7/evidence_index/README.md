@@ -1565,3 +1565,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1286：历史长度与归一化隔离
 
 [同物理释放比较](VISIBLE_HISTORY_NORM.zh-CN.md)，[复现方法](VISIBLE_HISTORY_NORM_REPRODUCE.md)。
+
+### V1287：自由 CTC beam 混淆负例双向验证
+
+[有界机制诊断](FREE_BEAM_RECIPROCAL.zh-CN.md)，[通用核及复现](FREE_BEAM_RECIPROCAL_REPRODUCE.md)。

@@ -1,0 +1,240 @@
+{
+  "scope": "Bounded TRAIN mechanism probe; exact free beam isolated body then same new carrier across two roots, old fitted gate unchanged. Relative native teacher qualification not human truth. Small and selected family sample, no independent event FAR or target acceptance. Fixed edit control matched position, broad consonant/vowel, stress, not detailed manner.",
+  "baseline_sha": "5044c418b1d28823440a3e66149b036fd6689b5215916f78a4e80f56ba834946",
+  "training_updates": 0,
+  "source_pool": 18,
+  "beam_width": 32,
+  "actual_free_beam_forward_count": 18,
+  "exact_options": 38,
+  "choice_count": 40,
+  "selected_families": 7,
+  "exact_families": 6,
+  "projected_families": 1,
+  "render_count": 42,
+  "render_seconds": 32.8668125,
+  "clipped": 0,
+  "teachers": {
+    "train_0": {
+      "n": 14,
+      "zipa": 14,
+      "timit": 14,
+      "dual": 14
+    },
+    "train_1": {
+      "n": 14,
+      "zipa": 13,
+      "timit": 14,
+      "dual": 13
+    },
+    "train_2": {
+      "n": 14,
+      "zipa": 14,
+      "timit": 14,
+      "dual": 14
+    }
+  },
+  "teacher_forwards": 84,
+  "blocks": 1437,
+  "feature_batch_forwards": 42,
+  "head_forwards": 42,
+  "c11_paths": 4311,
+  "gate": {
+    "short": -0.6593110589990029,
+    "long": -0.5393730655710477
+  },
+  "paired": {
+    "all": {
+      "n": 14,
+      "families": 7,
+      "reverse_higher": 12,
+      "forward_higher": 13,
+      "reverse_mean": 0.39343846798060184,
+      "reverse_median": 0.44345809268407854,
+      "reverse_family_bootstrap_95": [
+        -0.23909106150358098,
+        0.878873591972105
+      ],
+      "forward_mean": 0.383058842698591,
+      "reverse_events": [
+        1,
+        0
+      ],
+      "forward_events": [
+        0,
+        0
+      ],
+      "own_events": [
+        8,
+        5,
+        2
+      ],
+      "arb_reverse": [
+        1,
+        0
+      ]
+    },
+    "qualified": {
+      "n": 13,
+      "families": 7,
+      "reverse_higher": 11,
+      "forward_higher": 12,
+      "reverse_mean": 0.40958741101234575,
+      "reverse_median": 0.5685311116508833,
+      "reverse_family_bootstrap_95": [
+        -0.2758335177331071,
+        0.9164599666201266
+      ],
+      "forward_mean": 0.383677346740896,
+      "reverse_events": [
+        1,
+        0
+      ],
+      "forward_events": [
+        0,
+        0
+      ],
+      "own_events": [
+        7,
+        4,
+        1
+      ],
+      "arb_reverse": [
+        1,
+        0
+      ]
+    },
+    "exact": {
+      "n": 12,
+      "families": 6,
+      "reverse_higher": 10,
+      "forward_higher": 11,
+      "reverse_mean": 0.3649566351491124,
+      "reverse_median": 0.44345809268407854,
+      "reverse_family_bootstrap_95": [
+        -0.3956934901030586,
+        0.9232670927559284
+      ],
+      "forward_mean": 0.3262956792030687,
+      "reverse_events": [
+        1,
+        0
+      ],
+      "forward_events": [
+        0,
+        0
+      ],
+      "own_events": [
+        8,
+        5,
+        2
+      ],
+      "arb_reverse": [
+        1,
+        0
+      ]
+    },
+    "exact_qualified": {
+      "n": 11,
+      "families": 6,
+      "reverse_higher": 9,
+      "forward_higher": 10,
+      "reverse_mean": 0.381452492111038,
+      "reverse_median": 0.5685311116508833,
+      "reverse_family_bootstrap_95": [
+        -0.4543270149731507,
+        0.9829489392188656
+      ],
+      "forward_mean": 0.32186635093529076,
+      "reverse_events": [
+        1,
+        0
+      ],
+      "forward_events": [
+        0,
+        0
+      ],
+      "own_events": [
+        7,
+        4,
+        1
+      ],
+      "arb_reverse": [
+        1,
+        0
+      ]
+    },
+    "piper": {
+      "n": 7,
+      "families": 7,
+      "reverse_higher": 6,
+      "forward_higher": 6,
+      "reverse_mean": 0.4694923277465676,
+      "reverse_median": 0.9829306299152203,
+      "reverse_family_bootstrap_95": [
+        -0.15888396595570375,
+        0.9236129476438983
+      ],
+      "forward_mean": 0.30046592992112603,
+      "reverse_events": [
+        1,
+        0
+      ],
+      "forward_events": [
+        0,
+        0
+      ],
+      "own_events": [
+        5,
+        5,
+        2
+      ],
+      "arb_reverse": [
+        1,
+        0
+      ]
+    },
+    "little": {
+      "n": 7,
+      "families": 7,
+      "reverse_higher": 6,
+      "forward_higher": 7,
+      "reverse_mean": 0.31738460821463604,
+      "reverse_median": 0.31838507371727376,
+      "reverse_family_bootstrap_95": [
+        -0.3745178097830476,
+        0.8912850130180248
+      ],
+      "forward_mean": 0.4656517554760558,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        0,
+        0
+      ],
+      "own_events": [
+        3,
+        0,
+        0
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    }
+  },
+  "tests": 4,
+  "decision": "DIAGNOSTIC_NO_EVENT_ENRICHMENT_ESTABLISHED",
+  "next": "Do not scale beam-generated negatives solely from score enrichment or one reciprocal false event. Confirm on newly frozen larger independent ordinary family board, with tightly matched manner/voicing controls, separate exact versus projected; otherwise stop. No training, target admission, V3 or device acceptance.",
+  "receipt_hashes": {
+    "mining-freeze.json": "405f50c9f4ce85cacf7c98deb8ab564799f797fbcac28a5637155197a2b30d96",
+    "mining-result.json": "f81b846e7c7d4ba0bbf683e99509d762364683396a125ca8783faaae2277adcb",
+    "donor-audit.json": "64953186445ac7cfec704cbd204131f5f06b3ce67b879bd2d5f815399fdedf91",
+    "fresh-design.json": "e95d82ac477d395ddd95e5391f4f0ef87aecc204314b6f95bb169b19dc9d2d5f",
+    "fresh-renders.json": "b0046f270999f6ecd9326dbc7bf39e39c3c665019b368fd55cf1a69512eb575b",
+    "fresh-qualification.json": "8b8618d5d4699e1ae98c8acc6ecc0939b4c1c8b8b04385881f7b1ce93a6b384a",
+    "reciprocal-result.json": "6620c7986a321e92a0b7c2d422d18dbfc73cbca58a4a50cf14c5a06e1cc2f6ab",
+    "reciprocal-scores.npz": "4b480fadeae03f4c33ddb6d32be95bd60fff293524e610d8939e29eae15f9c31"
+  }
+}
