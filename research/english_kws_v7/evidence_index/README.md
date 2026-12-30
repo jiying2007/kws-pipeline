@@ -1537,3 +1537,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1279：语音竞争分离上界与小模型反证
 
 [联合分离与独立教师](SEPARATION.zh-CN.md)，[通用数值核和复现](SEPARATION_REPRODUCE.md)。
+
+### V1280：查询条件化与跨人词拼接反证
+
+[全查询连续评分与有序位置](QUERY_CONDITION.zh-CN.md)，[通用核与复现](QUERY_REPRODUCE.md)。
