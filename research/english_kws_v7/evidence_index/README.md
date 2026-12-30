@@ -1593,3 +1593,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1293：双教师自主窗口与陈旧路径归因
 
 [真实上界实测](VISIBLE_TEACHER.zh-CN.md)，[原生核和复现](VISIBLE_TEACHER_REPRODUCE.md)。
+
+### V1294：物理帧所有权与新完成
+
+[实际教师回放和持久状态对照](OWNED_COMPLETION.zh-CN.md)，[原生核、测试和复现](OWNED_COMPLETION_REPRODUCE.md)。
