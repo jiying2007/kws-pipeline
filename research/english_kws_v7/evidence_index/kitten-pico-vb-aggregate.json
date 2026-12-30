@@ -1,0 +1,1707 @@
+{
+  "base_commit": "a4b9b3d0cb99dfb9db6e86fdfc692eab645d7826",
+  "official_revision": "a5632deac7d92f6178db814d933eba746a97f2dc",
+  "official_source_revision": "7dbd28f8d5183a2c1657675977813c91fb6d2c0c",
+  "license": "apache-2.0",
+  "pins": {
+    "config.json": "1600abd72549d49eca909e12778e3562a7999f2aa90686072952f48a427a63b2",
+    "vocab.json": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046",
+    "voices_en.npz": "48496124eef320b70ccf741d871e401889597d5e14e15e6b2116bdc6100f1a0c",
+    "kitten_tts_2_pico_en.onnx": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+    "README.md": "ebb56326d2bfd9dd89b9cf7e11e966fc39b4714d5c3a716c7512cba29c788a56"
+  },
+  "render_count": 64,
+  "duration_seconds": 95.5,
+  "noise_count": 768,
+  "qual_stats": {
+    "all": {
+      "n": 64,
+      "qualified": 42,
+      "ZIPA": 57,
+      "TIMIT": 54,
+      "dual": 49,
+      "strict_ZIPA": 6,
+      "strict_TIMIT": 12
+    },
+    "dev": {
+      "n": 32,
+      "qualified": 21,
+      "ZIPA": 30,
+      "TIMIT": 28,
+      "dual": 26,
+      "strict_ZIPA": 0,
+      "strict_TIMIT": 8
+    },
+    "confirm": {
+      "n": 32,
+      "qualified": 21,
+      "ZIPA": 27,
+      "TIMIT": 26,
+      "dual": 23,
+      "strict_ZIPA": 6,
+      "strict_TIMIT": 4
+    }
+  },
+  "qualified_pairs": 19,
+  "n_pairs": 32,
+  "old_cross": 5,
+  "new_cross": 10,
+  "all_three": 5,
+  "kitten_pairs": 12,
+  "family_carrier_denominator": 16,
+  "models": {
+    "old_replay": {
+      "steps": 256,
+      "params": 7009,
+      "weight_sha": "f07fca6afb9305fc6db729e8b76d148eb483077c6e16435a6e038f81fd9f2de4"
+    },
+    "three_root_mix": {
+      "steps": 256,
+      "params": 7009,
+      "weight_sha": "83522b03c5772542490066132a47463f94c81e49d95a193493078a59fb3b1dc8"
+    },
+    "old_root_balanced": {
+      "steps": 256,
+      "params": 7009,
+      "weight_sha": "656d434fc65049080ce1f63ea74eb36feb3ca446e134f5376b40e5c127f382b7"
+    }
+  },
+  "old_frozen_weight_sha": "f07fca6afb9305fc6db729e8b76d148eb483077c6e16435a6e038f81fd9f2de4",
+  "old_frozen_normalizer_sha": "ecb8383d7843b939a16ee3c28cf2653a5995b9586683a050aea398b6db5924ed",
+  "training_groups_by_root": {
+    "piper": [
+      3,
+      5
+    ],
+    "little": [
+      3
+    ],
+    "kitten": [
+      3,
+      6
+    ]
+  },
+  "summary": {
+    "frozen_pair_ce|piper|clean": {
+      "correct": 17,
+      "total": 32,
+      "role": {
+        "0": [
+          3,
+          16
+        ],
+        "1": [
+          14,
+          16
+        ]
+      },
+      "both": 1,
+      "rank": 11,
+      "pairs": 16
+    },
+    "frozen_pair_ce|piper|20": {
+      "correct": 50,
+      "total": 96,
+      "role": {
+        "0": [
+          11,
+          48
+        ],
+        "1": [
+          39,
+          48
+        ]
+      },
+      "both": 4,
+      "rank": 28,
+      "pairs": 48
+    },
+    "frozen_pair_ce|piper|10": {
+      "correct": 53,
+      "total": 96,
+      "role": {
+        "0": [
+          18,
+          48
+        ],
+        "1": [
+          35,
+          48
+        ]
+      },
+      "both": 7,
+      "rank": 22,
+      "pairs": 48
+    },
+    "frozen_pair_ce|piper|5": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          19,
+          48
+        ],
+        "1": [
+          28,
+          48
+        ]
+      },
+      "both": 2,
+      "rank": 22,
+      "pairs": 48
+    },
+    "frozen_pair_ce|piper|0": {
+      "correct": 49,
+      "total": 96,
+      "role": {
+        "0": [
+          28,
+          48
+        ],
+        "1": [
+          21,
+          48
+        ]
+      },
+      "both": 7,
+      "rank": 20,
+      "pairs": 48
+    },
+    "frozen_pair_ce|little|clean": {
+      "correct": 12,
+      "total": 16,
+      "role": {
+        "0": [
+          4,
+          8
+        ],
+        "1": [
+          8,
+          8
+        ]
+      },
+      "both": 4,
+      "rank": 7,
+      "pairs": 8
+    },
+    "frozen_pair_ce|little|20": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          9,
+          24
+        ],
+        "1": [
+          17,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 16,
+      "pairs": 24
+    },
+    "frozen_pair_ce|little|10": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          12,
+          24
+        ],
+        "1": [
+          14,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 17,
+      "pairs": 24
+    },
+    "frozen_pair_ce|little|5": {
+      "correct": 28,
+      "total": 48,
+      "role": {
+        "0": [
+          16,
+          24
+        ],
+        "1": [
+          12,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 19,
+      "pairs": 24
+    },
+    "frozen_pair_ce|little|0": {
+      "correct": 25,
+      "total": 48,
+      "role": {
+        "0": [
+          16,
+          24
+        ],
+        "1": [
+          9,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 16,
+      "pairs": 24
+    },
+    "frozen_pair_ce|kitten|clean": {
+      "correct": 18,
+      "total": 32,
+      "role": {
+        "0": [
+          4,
+          16
+        ],
+        "1": [
+          14,
+          16
+        ]
+      },
+      "both": 2,
+      "rank": 11,
+      "pairs": 16
+    },
+    "frozen_pair_ce|kitten|20": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          9,
+          48
+        ],
+        "1": [
+          38,
+          48
+        ]
+      },
+      "both": 2,
+      "rank": 27,
+      "pairs": 48
+    },
+    "frozen_pair_ce|kitten|10": {
+      "correct": 48,
+      "total": 96,
+      "role": {
+        "0": [
+          12,
+          48
+        ],
+        "1": [
+          36,
+          48
+        ]
+      },
+      "both": 3,
+      "rank": 24,
+      "pairs": 48
+    },
+    "frozen_pair_ce|kitten|5": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          14,
+          48
+        ],
+        "1": [
+          33,
+          48
+        ]
+      },
+      "both": 0,
+      "rank": 27,
+      "pairs": 48
+    },
+    "frozen_pair_ce|kitten|0": {
+      "correct": 45,
+      "total": 96,
+      "role": {
+        "0": [
+          19,
+          48
+        ],
+        "1": [
+          26,
+          48
+        ]
+      },
+      "both": 3,
+      "rank": 19,
+      "pairs": 48
+    },
+    "frozen_pair_ce|old|clean": {
+      "correct": 29,
+      "total": 48,
+      "role": {
+        "0": [
+          7,
+          24
+        ],
+        "1": [
+          22,
+          24
+        ]
+      },
+      "both": 5,
+      "rank": 18,
+      "pairs": 24
+    },
+    "frozen_pair_ce|old|20": {
+      "correct": 76,
+      "total": 144,
+      "role": {
+        "0": [
+          20,
+          72
+        ],
+        "1": [
+          56,
+          72
+        ]
+      },
+      "both": 8,
+      "rank": 44,
+      "pairs": 72
+    },
+    "frozen_pair_ce|old|10": {
+      "correct": 79,
+      "total": 144,
+      "role": {
+        "0": [
+          30,
+          72
+        ],
+        "1": [
+          49,
+          72
+        ]
+      },
+      "both": 11,
+      "rank": 39,
+      "pairs": 72
+    },
+    "frozen_pair_ce|old|5": {
+      "correct": 75,
+      "total": 144,
+      "role": {
+        "0": [
+          35,
+          72
+        ],
+        "1": [
+          40,
+          72
+        ]
+      },
+      "both": 6,
+      "rank": 41,
+      "pairs": 72
+    },
+    "frozen_pair_ce|old|0": {
+      "correct": 74,
+      "total": 144,
+      "role": {
+        "0": [
+          44,
+          72
+        ],
+        "1": [
+          30,
+          72
+        ]
+      },
+      "both": 11,
+      "rank": 36,
+      "pairs": 72
+    },
+    "old_replay|piper|clean": {
+      "correct": 17,
+      "total": 32,
+      "role": {
+        "0": [
+          3,
+          16
+        ],
+        "1": [
+          14,
+          16
+        ]
+      },
+      "both": 1,
+      "rank": 11,
+      "pairs": 16
+    },
+    "old_replay|piper|20": {
+      "correct": 50,
+      "total": 96,
+      "role": {
+        "0": [
+          11,
+          48
+        ],
+        "1": [
+          39,
+          48
+        ]
+      },
+      "both": 4,
+      "rank": 28,
+      "pairs": 48
+    },
+    "old_replay|piper|10": {
+      "correct": 53,
+      "total": 96,
+      "role": {
+        "0": [
+          18,
+          48
+        ],
+        "1": [
+          35,
+          48
+        ]
+      },
+      "both": 7,
+      "rank": 22,
+      "pairs": 48
+    },
+    "old_replay|piper|5": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          19,
+          48
+        ],
+        "1": [
+          28,
+          48
+        ]
+      },
+      "both": 2,
+      "rank": 22,
+      "pairs": 48
+    },
+    "old_replay|piper|0": {
+      "correct": 49,
+      "total": 96,
+      "role": {
+        "0": [
+          28,
+          48
+        ],
+        "1": [
+          21,
+          48
+        ]
+      },
+      "both": 7,
+      "rank": 20,
+      "pairs": 48
+    },
+    "old_replay|little|clean": {
+      "correct": 12,
+      "total": 16,
+      "role": {
+        "0": [
+          4,
+          8
+        ],
+        "1": [
+          8,
+          8
+        ]
+      },
+      "both": 4,
+      "rank": 7,
+      "pairs": 8
+    },
+    "old_replay|little|20": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          9,
+          24
+        ],
+        "1": [
+          17,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 16,
+      "pairs": 24
+    },
+    "old_replay|little|10": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          12,
+          24
+        ],
+        "1": [
+          14,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 17,
+      "pairs": 24
+    },
+    "old_replay|little|5": {
+      "correct": 28,
+      "total": 48,
+      "role": {
+        "0": [
+          16,
+          24
+        ],
+        "1": [
+          12,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 19,
+      "pairs": 24
+    },
+    "old_replay|little|0": {
+      "correct": 25,
+      "total": 48,
+      "role": {
+        "0": [
+          16,
+          24
+        ],
+        "1": [
+          9,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 16,
+      "pairs": 24
+    },
+    "old_replay|kitten|clean": {
+      "correct": 18,
+      "total": 32,
+      "role": {
+        "0": [
+          4,
+          16
+        ],
+        "1": [
+          14,
+          16
+        ]
+      },
+      "both": 2,
+      "rank": 11,
+      "pairs": 16
+    },
+    "old_replay|kitten|20": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          9,
+          48
+        ],
+        "1": [
+          38,
+          48
+        ]
+      },
+      "both": 2,
+      "rank": 27,
+      "pairs": 48
+    },
+    "old_replay|kitten|10": {
+      "correct": 48,
+      "total": 96,
+      "role": {
+        "0": [
+          12,
+          48
+        ],
+        "1": [
+          36,
+          48
+        ]
+      },
+      "both": 3,
+      "rank": 24,
+      "pairs": 48
+    },
+    "old_replay|kitten|5": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          14,
+          48
+        ],
+        "1": [
+          33,
+          48
+        ]
+      },
+      "both": 0,
+      "rank": 27,
+      "pairs": 48
+    },
+    "old_replay|kitten|0": {
+      "correct": 45,
+      "total": 96,
+      "role": {
+        "0": [
+          19,
+          48
+        ],
+        "1": [
+          26,
+          48
+        ]
+      },
+      "both": 3,
+      "rank": 19,
+      "pairs": 48
+    },
+    "old_replay|old|clean": {
+      "correct": 29,
+      "total": 48,
+      "role": {
+        "0": [
+          7,
+          24
+        ],
+        "1": [
+          22,
+          24
+        ]
+      },
+      "both": 5,
+      "rank": 18,
+      "pairs": 24
+    },
+    "old_replay|old|20": {
+      "correct": 76,
+      "total": 144,
+      "role": {
+        "0": [
+          20,
+          72
+        ],
+        "1": [
+          56,
+          72
+        ]
+      },
+      "both": 8,
+      "rank": 44,
+      "pairs": 72
+    },
+    "old_replay|old|10": {
+      "correct": 79,
+      "total": 144,
+      "role": {
+        "0": [
+          30,
+          72
+        ],
+        "1": [
+          49,
+          72
+        ]
+      },
+      "both": 11,
+      "rank": 39,
+      "pairs": 72
+    },
+    "old_replay|old|5": {
+      "correct": 75,
+      "total": 144,
+      "role": {
+        "0": [
+          35,
+          72
+        ],
+        "1": [
+          40,
+          72
+        ]
+      },
+      "both": 6,
+      "rank": 41,
+      "pairs": 72
+    },
+    "old_replay|old|0": {
+      "correct": 74,
+      "total": 144,
+      "role": {
+        "0": [
+          44,
+          72
+        ],
+        "1": [
+          30,
+          72
+        ]
+      },
+      "both": 11,
+      "rank": 36,
+      "pairs": 72
+    },
+    "three_root_mix|piper|clean": {
+      "correct": 20,
+      "total": 32,
+      "role": {
+        "0": [
+          7,
+          16
+        ],
+        "1": [
+          13,
+          16
+        ]
+      },
+      "both": 5,
+      "rank": 12,
+      "pairs": 16
+    },
+    "three_root_mix|piper|20": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          26,
+          48
+        ],
+        "1": [
+          21,
+          48
+        ]
+      },
+      "both": 2,
+      "rank": 18,
+      "pairs": 48
+    },
+    "three_root_mix|piper|10": {
+      "correct": 42,
+      "total": 96,
+      "role": {
+        "0": [
+          24,
+          48
+        ],
+        "1": [
+          18,
+          48
+        ]
+      },
+      "both": 3,
+      "rank": 20,
+      "pairs": 48
+    },
+    "three_root_mix|piper|5": {
+      "correct": 46,
+      "total": 96,
+      "role": {
+        "0": [
+          32,
+          48
+        ],
+        "1": [
+          14,
+          48
+        ]
+      },
+      "both": 6,
+      "rank": 20,
+      "pairs": 48
+    },
+    "three_root_mix|piper|0": {
+      "correct": 40,
+      "total": 96,
+      "role": {
+        "0": [
+          35,
+          48
+        ],
+        "1": [
+          5,
+          48
+        ]
+      },
+      "both": 3,
+      "rank": 15,
+      "pairs": 48
+    },
+    "three_root_mix|little|clean": {
+      "correct": 12,
+      "total": 16,
+      "role": {
+        "0": [
+          6,
+          8
+        ],
+        "1": [
+          6,
+          8
+        ]
+      },
+      "both": 4,
+      "rank": 8,
+      "pairs": 8
+    },
+    "three_root_mix|little|20": {
+      "correct": 27,
+      "total": 48,
+      "role": {
+        "0": [
+          16,
+          24
+        ],
+        "1": [
+          11,
+          24
+        ]
+      },
+      "both": 7,
+      "rank": 14,
+      "pairs": 24
+    },
+    "three_root_mix|little|10": {
+      "correct": 28,
+      "total": 48,
+      "role": {
+        "0": [
+          17,
+          24
+        ],
+        "1": [
+          11,
+          24
+        ]
+      },
+      "both": 8,
+      "rank": 13,
+      "pairs": 24
+    },
+    "three_root_mix|little|5": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          17,
+          24
+        ],
+        "1": [
+          9,
+          24
+        ]
+      },
+      "both": 4,
+      "rank": 14,
+      "pairs": 24
+    },
+    "three_root_mix|little|0": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          21,
+          24
+        ],
+        "1": [
+          5,
+          24
+        ]
+      },
+      "both": 3,
+      "rank": 17,
+      "pairs": 24
+    },
+    "three_root_mix|kitten|clean": {
+      "correct": 24,
+      "total": 32,
+      "role": {
+        "0": [
+          12,
+          16
+        ],
+        "1": [
+          12,
+          16
+        ]
+      },
+      "both": 8,
+      "rank": 16,
+      "pairs": 16
+    },
+    "three_root_mix|kitten|20": {
+      "correct": 59,
+      "total": 96,
+      "role": {
+        "0": [
+          26,
+          48
+        ],
+        "1": [
+          33,
+          48
+        ]
+      },
+      "both": 11,
+      "rank": 39,
+      "pairs": 48
+    },
+    "three_root_mix|kitten|10": {
+      "correct": 50,
+      "total": 96,
+      "role": {
+        "0": [
+          16,
+          48
+        ],
+        "1": [
+          34,
+          48
+        ]
+      },
+      "both": 2,
+      "rank": 31,
+      "pairs": 48
+    },
+    "three_root_mix|kitten|5": {
+      "correct": 50,
+      "total": 96,
+      "role": {
+        "0": [
+          16,
+          48
+        ],
+        "1": [
+          34,
+          48
+        ]
+      },
+      "both": 3,
+      "rank": 26,
+      "pairs": 48
+    },
+    "three_root_mix|kitten|0": {
+      "correct": 51,
+      "total": 96,
+      "role": {
+        "0": [
+          25,
+          48
+        ],
+        "1": [
+          26,
+          48
+        ]
+      },
+      "both": 9,
+      "rank": 21,
+      "pairs": 48
+    },
+    "three_root_mix|old|clean": {
+      "correct": 32,
+      "total": 48,
+      "role": {
+        "0": [
+          13,
+          24
+        ],
+        "1": [
+          19,
+          24
+        ]
+      },
+      "both": 9,
+      "rank": 20,
+      "pairs": 24
+    },
+    "three_root_mix|old|20": {
+      "correct": 74,
+      "total": 144,
+      "role": {
+        "0": [
+          42,
+          72
+        ],
+        "1": [
+          32,
+          72
+        ]
+      },
+      "both": 9,
+      "rank": 32,
+      "pairs": 72
+    },
+    "three_root_mix|old|10": {
+      "correct": 70,
+      "total": 144,
+      "role": {
+        "0": [
+          41,
+          72
+        ],
+        "1": [
+          29,
+          72
+        ]
+      },
+      "both": 11,
+      "rank": 33,
+      "pairs": 72
+    },
+    "three_root_mix|old|5": {
+      "correct": 72,
+      "total": 144,
+      "role": {
+        "0": [
+          49,
+          72
+        ],
+        "1": [
+          23,
+          72
+        ]
+      },
+      "both": 10,
+      "rank": 34,
+      "pairs": 72
+    },
+    "three_root_mix|old|0": {
+      "correct": 66,
+      "total": 144,
+      "role": {
+        "0": [
+          56,
+          72
+        ],
+        "1": [
+          10,
+          72
+        ]
+      },
+      "both": 6,
+      "rank": 32,
+      "pairs": 72
+    },
+    "old_root_balanced|piper|clean": {
+      "correct": 19,
+      "total": 32,
+      "role": {
+        "0": [
+          4,
+          16
+        ],
+        "1": [
+          15,
+          16
+        ]
+      },
+      "both": 3,
+      "rank": 15,
+      "pairs": 16
+    },
+    "old_root_balanced|piper|20": {
+      "correct": 52,
+      "total": 96,
+      "role": {
+        "0": [
+          13,
+          48
+        ],
+        "1": [
+          39,
+          48
+        ]
+      },
+      "both": 5,
+      "rank": 23,
+      "pairs": 48
+    },
+    "old_root_balanced|piper|10": {
+      "correct": 49,
+      "total": 96,
+      "role": {
+        "0": [
+          18,
+          48
+        ],
+        "1": [
+          31,
+          48
+        ]
+      },
+      "both": 4,
+      "rank": 17,
+      "pairs": 48
+    },
+    "old_root_balanced|piper|5": {
+      "correct": 44,
+      "total": 96,
+      "role": {
+        "0": [
+          20,
+          48
+        ],
+        "1": [
+          24,
+          48
+        ]
+      },
+      "both": 0,
+      "rank": 18,
+      "pairs": 48
+    },
+    "old_root_balanced|piper|0": {
+      "correct": 49,
+      "total": 96,
+      "role": {
+        "0": [
+          30,
+          48
+        ],
+        "1": [
+          19,
+          48
+        ]
+      },
+      "both": 7,
+      "rank": 23,
+      "pairs": 48
+    },
+    "old_root_balanced|little|clean": {
+      "correct": 13,
+      "total": 16,
+      "role": {
+        "0": [
+          6,
+          8
+        ],
+        "1": [
+          7,
+          8
+        ]
+      },
+      "both": 5,
+      "rank": 8,
+      "pairs": 8
+    },
+    "old_root_balanced|little|20": {
+      "correct": 25,
+      "total": 48,
+      "role": {
+        "0": [
+          13,
+          24
+        ],
+        "1": [
+          12,
+          24
+        ]
+      },
+      "both": 2,
+      "rank": 19,
+      "pairs": 24
+    },
+    "old_root_balanced|little|10": {
+      "correct": 25,
+      "total": 48,
+      "role": {
+        "0": [
+          15,
+          24
+        ],
+        "1": [
+          10,
+          24
+        ]
+      },
+      "both": 3,
+      "rank": 15,
+      "pairs": 24
+    },
+    "old_root_balanced|little|5": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          16,
+          24
+        ],
+        "1": [
+          10,
+          24
+        ]
+      },
+      "both": 3,
+      "rank": 20,
+      "pairs": 24
+    },
+    "old_root_balanced|little|0": {
+      "correct": 26,
+      "total": 48,
+      "role": {
+        "0": [
+          21,
+          24
+        ],
+        "1": [
+          5,
+          24
+        ]
+      },
+      "both": 3,
+      "rank": 16,
+      "pairs": 24
+    },
+    "old_root_balanced|kitten|clean": {
+      "correct": 18,
+      "total": 32,
+      "role": {
+        "0": [
+          4,
+          16
+        ],
+        "1": [
+          14,
+          16
+        ]
+      },
+      "both": 2,
+      "rank": 13,
+      "pairs": 16
+    },
+    "old_root_balanced|kitten|20": {
+      "correct": 46,
+      "total": 96,
+      "role": {
+        "0": [
+          7,
+          48
+        ],
+        "1": [
+          39,
+          48
+        ]
+      },
+      "both": 1,
+      "rank": 29,
+      "pairs": 48
+    },
+    "old_root_balanced|kitten|10": {
+      "correct": 43,
+      "total": 96,
+      "role": {
+        "0": [
+          9,
+          48
+        ],
+        "1": [
+          34,
+          48
+        ]
+      },
+      "both": 1,
+      "rank": 25,
+      "pairs": 48
+    },
+    "old_root_balanced|kitten|5": {
+      "correct": 47,
+      "total": 96,
+      "role": {
+        "0": [
+          15,
+          48
+        ],
+        "1": [
+          32,
+          48
+        ]
+      },
+      "both": 0,
+      "rank": 29,
+      "pairs": 48
+    },
+    "old_root_balanced|kitten|0": {
+      "correct": 49,
+      "total": 96,
+      "role": {
+        "0": [
+          24,
+          48
+        ],
+        "1": [
+          25,
+          48
+        ]
+      },
+      "both": 5,
+      "rank": 17,
+      "pairs": 48
+    },
+    "old_root_balanced|old|clean": {
+      "correct": 32,
+      "total": 48,
+      "role": {
+        "0": [
+          10,
+          24
+        ],
+        "1": [
+          22,
+          24
+        ]
+      },
+      "both": 8,
+      "rank": 23,
+      "pairs": 24
+    },
+    "old_root_balanced|old|20": {
+      "correct": 77,
+      "total": 144,
+      "role": {
+        "0": [
+          26,
+          72
+        ],
+        "1": [
+          51,
+          72
+        ]
+      },
+      "both": 7,
+      "rank": 42,
+      "pairs": 72
+    },
+    "old_root_balanced|old|10": {
+      "correct": 74,
+      "total": 144,
+      "role": {
+        "0": [
+          33,
+          72
+        ],
+        "1": [
+          41,
+          72
+        ]
+      },
+      "both": 7,
+      "rank": 32,
+      "pairs": 72
+    },
+    "old_root_balanced|old|5": {
+      "correct": 70,
+      "total": 144,
+      "role": {
+        "0": [
+          36,
+          72
+        ],
+        "1": [
+          34,
+          72
+        ]
+      },
+      "both": 3,
+      "rank": 38,
+      "pairs": 72
+    },
+    "old_root_balanced|old|0": {
+      "correct": 75,
+      "total": 144,
+      "role": {
+        "0": [
+          51,
+          72
+        ],
+        "1": [
+          24,
+          72
+        ]
+      },
+      "both": 10,
+      "rank": 39,
+      "pairs": 72
+    }
+  },
+  "strata": {
+    "frozen_pair_ce|clean|lexical": [
+      10,
+      16
+    ],
+    "frozen_pair_ce|clean|phone_control": [
+      8,
+      16
+    ],
+    "frozen_pair_ce|20|lexical": [
+      23,
+      48
+    ],
+    "frozen_pair_ce|20|phone_control": [
+      24,
+      48
+    ],
+    "frozen_pair_ce|10|lexical": [
+      24,
+      48
+    ],
+    "frozen_pair_ce|10|phone_control": [
+      24,
+      48
+    ],
+    "frozen_pair_ce|5|lexical": [
+      23,
+      48
+    ],
+    "frozen_pair_ce|5|phone_control": [
+      24,
+      48
+    ],
+    "frozen_pair_ce|0|lexical": [
+      22,
+      48
+    ],
+    "frozen_pair_ce|0|phone_control": [
+      23,
+      48
+    ],
+    "old_replay|clean|lexical": [
+      10,
+      16
+    ],
+    "old_replay|clean|phone_control": [
+      8,
+      16
+    ],
+    "old_replay|20|lexical": [
+      23,
+      48
+    ],
+    "old_replay|20|phone_control": [
+      24,
+      48
+    ],
+    "old_replay|10|lexical": [
+      24,
+      48
+    ],
+    "old_replay|10|phone_control": [
+      24,
+      48
+    ],
+    "old_replay|5|lexical": [
+      23,
+      48
+    ],
+    "old_replay|5|phone_control": [
+      24,
+      48
+    ],
+    "old_replay|0|lexical": [
+      22,
+      48
+    ],
+    "old_replay|0|phone_control": [
+      23,
+      48
+    ],
+    "three_root_mix|clean|lexical": [
+      12,
+      16
+    ],
+    "three_root_mix|clean|phone_control": [
+      12,
+      16
+    ],
+    "three_root_mix|20|lexical": [
+      28,
+      48
+    ],
+    "three_root_mix|20|phone_control": [
+      31,
+      48
+    ],
+    "three_root_mix|10|lexical": [
+      26,
+      48
+    ],
+    "three_root_mix|10|phone_control": [
+      24,
+      48
+    ],
+    "three_root_mix|5|lexical": [
+      24,
+      48
+    ],
+    "three_root_mix|5|phone_control": [
+      26,
+      48
+    ],
+    "three_root_mix|0|lexical": [
+      25,
+      48
+    ],
+    "three_root_mix|0|phone_control": [
+      26,
+      48
+    ],
+    "old_root_balanced|clean|lexical": [
+      10,
+      16
+    ],
+    "old_root_balanced|clean|phone_control": [
+      8,
+      16
+    ],
+    "old_root_balanced|20|lexical": [
+      22,
+      48
+    ],
+    "old_root_balanced|20|phone_control": [
+      24,
+      48
+    ],
+    "old_root_balanced|10|lexical": [
+      19,
+      48
+    ],
+    "old_root_balanced|10|phone_control": [
+      24,
+      48
+    ],
+    "old_root_balanced|5|lexical": [
+      23,
+      48
+    ],
+    "old_root_balanced|5|phone_control": [
+      24,
+      48
+    ],
+    "old_root_balanced|0|lexical": [
+      24,
+      48
+    ],
+    "old_root_balanced|0|phone_control": [
+      25,
+      48
+    ]
+  },
+  "actual_quantized_snr": {
+    "kitten|0|20": {
+      "window_snr": [
+        19.60078669026008,
+        22.64190791880302,
+        26.004987703702398
+      ],
+      "slot_snr": [
+        20.87705130488811,
+        24.51535321401634,
+        28.237004508049
+      ]
+    },
+    "kitten|0|10": {
+      "window_snr": [
+        9.404576018841931,
+        12.959641102524182,
+        15.40524529367244
+      ],
+      "slot_snr": [
+        11.396402985914902,
+        14.958328260316934,
+        17.979327206908366
+      ]
+    },
+    "kitten|0|5": {
+      "window_snr": [
+        4.405162702591332,
+        7.796688214000472,
+        10.538168144238824
+      ],
+      "slot_snr": [
+        5.750695461663055,
+        9.6437505041477,
+        14.346699733880763
+      ]
+    },
+    "kitten|0|0": {
+      "window_snr": [
+        -0.8027236829374501,
+        2.697755036526346,
+        5.432291339400753
+      ],
+      "slot_snr": [
+        0.9714386273326585,
+        4.774181888714056,
+        7.971596397801437
+      ]
+    },
+    "kitten|1|20": {
+      "window_snr": [
+        20.687345433924797,
+        22.99075312040364,
+        25.88928145343153
+      ],
+      "slot_snr": [
+        18.780965389681143,
+        24.331626670391348,
+        28.539667120270988
+      ]
+    },
+    "kitten|1|10": {
+      "window_snr": [
+        10.222816687728857,
+        12.87333491028788,
+        16.32252152232958
+      ],
+      "slot_snr": [
+        9.079085838191775,
+        14.42718029972026,
+        18.319690239240124
+      ]
+    },
+    "kitten|1|5": {
+      "window_snr": [
+        5.332289352745274,
+        7.85592684705523,
+        10.81208865414401
+      ],
+      "slot_snr": [
+        4.181737938713735,
+        9.643347363305548,
+        13.403559644443394
+      ]
+    },
+    "kitten|1|0": {
+      "window_snr": [
+        0.3350531132832454,
+        2.9077493114778035,
+        5.624929880747253
+      ],
+      "slot_snr": [
+        -1.5442690574446514,
+        4.571444499479776,
+        7.903326345860226
+      ]
+    }
+  },
+  "scope": "V1308 frozen baseline and replay vs matched budget three-engine complete-pair sampling, shared old normalization. Old confirm exposed, Kitten distinct hold voices within protocol but text exposed; no event acceptance. Additional same-budget old root balanced 6:6 control on exposed board (post result, no promotion)."
+}

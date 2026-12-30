@@ -1649,3 +1649,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1308–V1309：源平衡完整配对与前缀归一化
 
 [实验与复现](VB_PAIR_AND_PREFIX.zh-CN.md)。
+
+### V1310：Kitten Pico第三合成源
+
+[实验与复现](KITTEN_PICO_VB.zh-CN.md)。
