@@ -1,0 +1,322 @@
+{
+  "scope": "Prospective new lexical family mechanism probe; exact free beam isolated body then same new carrier across two roots, old fitted gate unchanged. Relative native teacher qualification not human truth. Small and selected family sample, no independent event FAR or target acceptance. Fixed edit control matched edit position, manner/voicing and stress (not place).",
+  "baseline_sha": "5044c418b1d28823440a3e66149b036fd6689b5215916f78a4e80f56ba834946",
+  "training_updates": 0,
+  "source_pool": 80,
+  "beam_width": 32,
+  "actual_free_beam_forward_count": 80,
+  "exact_options": 26,
+  "choice_count": 26,
+  "new_donor_families": 40,
+  "donor_render_count": 80,
+  "donor_render_seconds": 37.6344375,
+  "donor_exact_greedy": 12,
+  "eligible_exact_families": 16,
+  "donor_blocks": 830,
+  "donor_feature_batch_forwards": 80,
+  "selected_families": 16,
+  "exact_families": 16,
+  "projected_families": 0,
+  "render_count": 96,
+  "render_seconds": 64.18775,
+  "clipped": 0,
+  "teachers": {
+    "probe_0": {
+      "n": 32,
+      "zipa": 32,
+      "timit": 31,
+      "dual": 31
+    },
+    "probe_1": {
+      "n": 32,
+      "zipa": 32,
+      "timit": 31,
+      "dual": 31
+    },
+    "probe_2": {
+      "n": 32,
+      "zipa": 32,
+      "timit": 32,
+      "dual": 32
+    }
+  },
+  "donor_teacher_qualification": {
+    "probe_0": {
+      "n": 16,
+      "zipa": 15,
+      "timit": 14,
+      "dual": 14
+    },
+    "probe_1": {
+      "n": 0,
+      "zipa": 0,
+      "timit": 0,
+      "dual": 0
+    },
+    "probe_2": {
+      "n": 0,
+      "zipa": 0,
+      "timit": 0,
+      "dual": 0
+    }
+  },
+  "teacher_forwards": 224,
+  "blocks": 3152,
+  "feature_batch_forwards": 96,
+  "head_forwards": 96,
+  "c11_paths": 9456,
+  "gate": {
+    "short": -0.6593110589990029,
+    "long": -0.5393730655710477
+  },
+  "paired": {
+    "all": {
+      "n": 32,
+      "families": 16,
+      "reverse_higher": 17,
+      "forward_higher": 22,
+      "reverse_mean": -0.008261345357126006,
+      "reverse_median": 0.10888701432273484,
+      "reverse_family_bootstrap_95": [
+        -0.34020773232608514,
+        0.32506296470430646
+      ],
+      "forward_mean": 0.4081091175559852,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        1,
+        0
+      ],
+      "own_events": [
+        4,
+        4,
+        1
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    },
+    "qualified": {
+      "n": 30,
+      "families": 15,
+      "reverse_higher": 15,
+      "forward_higher": 21,
+      "reverse_mean": -0.026538773272593078,
+      "reverse_median": -0.03422063167409617,
+      "reverse_family_bootstrap_95": [
+        -0.38943807747265474,
+        0.3018941432769746
+      ],
+      "forward_mean": 0.4336217276945586,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        1,
+        0
+      ],
+      "own_events": [
+        4,
+        4,
+        1
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    },
+    "exact": {
+      "n": 32,
+      "families": 16,
+      "reverse_higher": 17,
+      "forward_higher": 22,
+      "reverse_mean": -0.008261345357126006,
+      "reverse_median": 0.10888701432273484,
+      "reverse_family_bootstrap_95": [
+        -0.34020773232608514,
+        0.32506296470430646
+      ],
+      "forward_mean": 0.4081091175559852,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        1,
+        0
+      ],
+      "own_events": [
+        4,
+        4,
+        1
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    },
+    "exact_qualified": {
+      "n": 30,
+      "families": 15,
+      "reverse_higher": 15,
+      "forward_higher": 21,
+      "reverse_mean": -0.026538773272593078,
+      "reverse_median": -0.03422063167409617,
+      "reverse_family_bootstrap_95": [
+        -0.38943807747265474,
+        0.3018941432769746
+      ],
+      "forward_mean": 0.4336217276945586,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        1,
+        0
+      ],
+      "own_events": [
+        4,
+        4,
+        1
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    },
+    "donor_and_replay_qualified": {
+      "n": 26,
+      "families": 13,
+      "reverse_higher": 12,
+      "forward_higher": 20,
+      "reverse_mean": -0.10161609843985696,
+      "reverse_median": -0.19319389578445656,
+      "reverse_family_bootstrap_95": [
+        -0.4871480544016264,
+        0.2998430618507678
+      ],
+      "forward_mean": 0.510072896991724,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        1,
+        0
+      ],
+      "own_events": [
+        4,
+        2,
+        1
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    },
+    "piper": {
+      "n": 16,
+      "families": 16,
+      "reverse_higher": 11,
+      "forward_higher": 10,
+      "reverse_mean": 0.2005649490146837,
+      "reverse_median": 0.1898138617572731,
+      "reverse_family_bootstrap_95": [
+        -0.2317745074332014,
+        0.6282591746693679
+      ],
+      "forward_mean": 0.42833219184103277,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        1,
+        0
+      ],
+      "own_events": [
+        4,
+        3,
+        1
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    },
+    "little": {
+      "n": 16,
+      "families": 16,
+      "reverse_higher": 6,
+      "forward_higher": 12,
+      "reverse_mean": -0.21708763972893563,
+      "reverse_median": -0.23223541458936925,
+      "reverse_family_bootstrap_95": [
+        -0.5349952061480667,
+        0.11952947032292714
+      ],
+      "forward_mean": 0.3878860432709377,
+      "reverse_events": [
+        0,
+        0
+      ],
+      "forward_events": [
+        0,
+        0
+      ],
+      "own_events": [
+        0,
+        1,
+        0
+      ],
+      "arb_reverse": [
+        0,
+        0
+      ]
+    }
+  },
+  "root_identity": {
+    "piper": {
+      "n": 48,
+      "relative_wins": 45,
+      "qualified_n": 47,
+      "qualified_relative_wins": 44,
+      "own_individual": 8,
+      "median_true_peak": -1.0255264609025712,
+      "own_arb": 8,
+      "wrong_arb": 1
+    },
+    "little": {
+      "n": 48,
+      "relative_wins": 43,
+      "qualified_n": 47,
+      "qualified_relative_wins": 42,
+      "own_individual": 1,
+      "median_true_peak": -1.3913422850112143,
+      "own_arb": 1,
+      "wrong_arb": 0
+    }
+  },
+  "tests": 9,
+  "decision": "REJECT_SCALE_BEAM_NEGATIVE_MINING_NO_RECIPROCAL_EVENT_ENRICHMENT",
+  "next": "Stop scaling beam-generated negative training in this frozen representation: 16 exact matched families, no reciprocal event enrichment, poor absolute positive recall. Focus next on actual continuous audio-audio discrimination across carrier/roots and explicit background/non-speech competition, equal-budget comparison with same frozen CAL/CHECK event contract. No training, target admission, V3 or device acceptance.",
+  "receipt_hashes": {
+    "mining-freeze.json": "f8ba6e1c8ce6c4b8a383f750dc4d1f8c182962819f19aba536ee790cfbb87223",
+    "mining-result.json": "b75d9915818bcf4cae968d2688dd57351df95d1df45a62469c8bd6909a3acac4",
+    "donor-audit.json": "697741da0c76f5dd8b7f6352c3f8a740e91f0c9f12bd0d53447696207ad43891",
+    "donor-qualification.json": "1cf89a52eca580598fbba86df9b16179bdda31c4181f9927137a4acb885c1295",
+    "donor-design.json": "df5641262ea34ff4bda07084b257c70dbb3039c1bfe763f5a9e2821dc21d9619",
+    "donor-renders.json": "90fbb85295a916a3e546245695e4f27e60da2dd839d8f74595369395b7c43d2c",
+    "fresh-design.json": "20a1f40a50bbc927ab2dbf25461f5e1d7b5e660b17fc851cf3638af13a76fcec",
+    "fresh-renders.json": "b040a31781bf26316690034043ca86309f207629f52c506703b2852670b26bc4",
+    "fresh-qualification.json": "f4d21854625a6f09484e524b125570e836e0a36dd6fbaf0f55b6a5753536e0c2",
+    "reciprocal-result.json": "949e7751ff613de5ab242612865bd53f62f5fe349bd5093141d8100c83eaab62",
+    "reciprocal-scores.npz": "220dde77a723bcd76ba4be6defc2f0a20cb5955452816239079a60a7cd2208aa"
+  }
+}

@@ -1569,3 +1569,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1287：自由 CTC beam 混淆负例双向验证
 
 [有界机制诊断](FREE_BEAM_RECIPROCAL.zh-CN.md)，[通用核及复现](FREE_BEAM_RECIPROCAL_REPRODUCE.md)。
+
+### V1288：新词族严格匹配自由解码困难负例
+
+[实际双向回放及淘汰结论](FRESH_BEAM_RECIPROCAL.zh-CN.md)，[通用契约与复现](FRESH_BEAM_RECIPROCAL_REPRODUCE.md)。
