@@ -1633,3 +1633,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1303：冻结真实后缀干预
 
 [实验与复现](NATIVE_SUFFIX_INTERVENTION.zh-CN.md)。
+
+### V1304：局部音素跨噪声 ABX
+
+[实验与复现](NATIVE_LOCAL_ABX.zh-CN.md)。

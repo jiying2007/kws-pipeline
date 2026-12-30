@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1303
+    1304
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16074,6 +16074,21 @@
         "3分析测试 normal/-O/-OO；局部信息存在但干预不是可部署适配器，绝对收益与负尾未通过，不扩大局部修复训练。聚合SHA 3c540f93152479d00f7d2389538effcc3633f73c696e6ebe791cac3b531b2c70."
       ],
       "next_step": "采用未暴露普通词族与声源的广覆盖层间辨别诊断，分组持出及真实事件验证；避免输出头同构和局部oracle假阳性。"
+    },
+    {
+      "id": "V1304",
+      "versions": [
+        1304
+      ],
+      "title": "新词对局部ABX跨声源与独立噪声诊断及V1303精确margin复算",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "36实际新字典非目标最小词对合成（6对，R/M、V/B、S/Z，dev/confirm各3；每对2 Piper speaker ID+1 Little ID，组内不同ID，跨组ID不重合但非全历史新声源；V/B两组近邻词族仍音系相似）。36 ZIPA原生独立free path、72 TIMIT原生可见clean/noise窗口，5dB每条独立noise stem，四种ref/probe噪声方向。严格整路径锚14/36；另明确局部唯一最优编辑匹配+两侧支持敏感性28/36。固定7帧角DTW关键/相邻、whole均值、Mel及长静音控制；缺失按0.5中性保留分母并报支持。",
+        "每种锚口径5760实际成对ABX评分记录，严格2928可评分（其余缺失中性），局部3936。局部跨engine confirm每噪声方向24请求、12支持，6层clean/clean16、clean/noisy15、noisy/noisy13、noisy/clean14（含缺失中性）；Mel18/12/12/14，12层17/15/12/13，18层17/13/13/13，24层14/12/9/10。6层独立噪声dev关键14/24等于相邻14/24且只比Mel高1；confirm同engine noisy/noisy 6/12/18层9/12亦等于相邻9/12。不形成可靠优势。",
+        "V1303固定绝对分数精确margin复算18/23层关键中位+.208/+.250，邻+.012/+.00014，全词+.739/+.769；原保守delta下界+.171/+.185保持正确独立含义。5测试 normal/-O/-OO。局部筛查不重复V89全词均值扫描，但无稳定跨噪声收益，不扩展适配器。聚合SHA ba85c1a338bb3f51fc631cb8779f95a6cb80c4dc4e72013f3c60398ca8545cd8."
+      ],
+      "next_step": "提高独立发音/锚覆盖与真实词族分离，尤其V/B、S/Z去除邻近上下文混淆。优先新语料的完整独立声源连续事件证据，不从弱ABX强行推模型落地。"
     }
   ]
 }
