@@ -1589,3 +1589,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1292：显式 SIL 与加权 CTC 图实际训练
 
 [同预算实训与失败归因](SIL_CTC_CRF.zh-CN.md)，[通用模型、C11 和复现](SIL_CTC_CRF_REPRODUCE.md)。
+
+### V1293：双教师自主窗口与陈旧路径归因
+
+[真实上界实测](VISIBLE_TEACHER.zh-CN.md)，[原生核和复现](VISIBLE_TEACHER_REPRODUCE.md)。
