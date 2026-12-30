@@ -1,0 +1,391 @@
+{
+  "scope": "Exposed V1308 confirm; prior-only initial carrier subtraction with native oracle cuts, no runtime claim; raw baseline bit-exact",
+  "models": {
+    "raw_replay": {
+      "steps": 256,
+      "params": 7009,
+      "weight_sha": "7d8656c85e32a496506ea35b5456bdaf1f5956ff1104278539c3c31e97baa2ec"
+    },
+    "prefix_shape": {
+      "steps": 256,
+      "params": 7009,
+      "weight_sha": "3dcf76f032da2fc36dcc18d038be8003363bf97c7bba71e44507f9bf77b7fd39"
+    },
+    "prefix_all": {
+      "steps": 256,
+      "params": 7009,
+      "weight_sha": "74b428f0ea2c147b143268db2277ff7870b63f1d1a8d5aac0c395eff4a9913ec"
+    }
+  },
+  "summary": {
+    "raw_replay|clean": {
+      "correct": 29,
+      "total": 48,
+      "root_role": {
+        "piper0": [
+          3,
+          16
+        ],
+        "piper1": [
+          14,
+          16
+        ],
+        "little0": [
+          4,
+          8
+        ],
+        "little1": [
+          8,
+          8
+        ]
+      },
+      "both": 5,
+      "pairs": 24
+    },
+    "raw_replay|20": {
+      "correct": 76,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          11,
+          48
+        ],
+        "piper1": [
+          39,
+          48
+        ],
+        "little0": [
+          9,
+          24
+        ],
+        "little1": [
+          17,
+          24
+        ]
+      },
+      "both": 8,
+      "pairs": 72
+    },
+    "raw_replay|10": {
+      "correct": 79,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          18,
+          48
+        ],
+        "piper1": [
+          35,
+          48
+        ],
+        "little0": [
+          12,
+          24
+        ],
+        "little1": [
+          14,
+          24
+        ]
+      },
+      "both": 11,
+      "pairs": 72
+    },
+    "raw_replay|5": {
+      "correct": 75,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          19,
+          48
+        ],
+        "piper1": [
+          28,
+          48
+        ],
+        "little0": [
+          16,
+          24
+        ],
+        "little1": [
+          12,
+          24
+        ]
+      },
+      "both": 6,
+      "pairs": 72
+    },
+    "raw_replay|0": {
+      "correct": 74,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          28,
+          48
+        ],
+        "piper1": [
+          21,
+          48
+        ],
+        "little0": [
+          16,
+          24
+        ],
+        "little1": [
+          9,
+          24
+        ]
+      },
+      "both": 11,
+      "pairs": 72
+    },
+    "prefix_shape|clean": {
+      "correct": 29,
+      "total": 48,
+      "root_role": {
+        "piper0": [
+          4,
+          16
+        ],
+        "piper1": [
+          14,
+          16
+        ],
+        "little0": [
+          7,
+          8
+        ],
+        "little1": [
+          4,
+          8
+        ]
+      },
+      "both": 6,
+      "pairs": 24
+    },
+    "prefix_shape|20": {
+      "correct": 71,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          20,
+          48
+        ],
+        "piper1": [
+          24,
+          48
+        ],
+        "little0": [
+          18,
+          24
+        ],
+        "little1": [
+          9,
+          24
+        ]
+      },
+      "both": 8,
+      "pairs": 72
+    },
+    "prefix_shape|10": {
+      "correct": 70,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          26,
+          48
+        ],
+        "piper1": [
+          15,
+          48
+        ],
+        "little0": [
+          17,
+          24
+        ],
+        "little1": [
+          12,
+          24
+        ]
+      },
+      "both": 13,
+      "pairs": 72
+    },
+    "prefix_shape|5": {
+      "correct": 67,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          28,
+          48
+        ],
+        "piper1": [
+          12,
+          48
+        ],
+        "little0": [
+          15,
+          24
+        ],
+        "little1": [
+          12,
+          24
+        ]
+      },
+      "both": 8,
+      "pairs": 72
+    },
+    "prefix_shape|0": {
+      "correct": 68,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          28,
+          48
+        ],
+        "piper1": [
+          11,
+          48
+        ],
+        "little0": [
+          20,
+          24
+        ],
+        "little1": [
+          9,
+          24
+        ]
+      },
+      "both": 14,
+      "pairs": 72
+    },
+    "prefix_all|clean": {
+      "correct": 31,
+      "total": 48,
+      "root_role": {
+        "piper0": [
+          6,
+          16
+        ],
+        "piper1": [
+          13,
+          16
+        ],
+        "little0": [
+          7,
+          8
+        ],
+        "little1": [
+          5,
+          8
+        ]
+      },
+      "both": 8,
+      "pairs": 24
+    },
+    "prefix_all|20": {
+      "correct": 74,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          22,
+          48
+        ],
+        "piper1": [
+          22,
+          48
+        ],
+        "little0": [
+          19,
+          24
+        ],
+        "little1": [
+          11,
+          24
+        ]
+      },
+      "both": 10,
+      "pairs": 72
+    },
+    "prefix_all|10": {
+      "correct": 70,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          26,
+          48
+        ],
+        "piper1": [
+          15,
+          48
+        ],
+        "little0": [
+          18,
+          24
+        ],
+        "little1": [
+          11,
+          24
+        ]
+      },
+      "both": 13,
+      "pairs": 72
+    },
+    "prefix_all|5": {
+      "correct": 62,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          28,
+          48
+        ],
+        "piper1": [
+          10,
+          48
+        ],
+        "little0": [
+          15,
+          24
+        ],
+        "little1": [
+          9,
+          24
+        ]
+      },
+      "both": 7,
+      "pairs": 72
+    },
+    "prefix_all|0": {
+      "correct": 66,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          28,
+          48
+        ],
+        "piper1": [
+          10,
+          48
+        ],
+        "little0": [
+          20,
+          24
+        ],
+        "little1": [
+          8,
+          24
+        ]
+      },
+      "both": 12,
+      "pairs": 72
+    }
+  },
+  "feature_parity": 96,
+  "noise_parity": 1152,
+  "prefix_frames": [
+    4,
+    17
+  ],
+  "base_commit": "c9738c6da4f7c893240ef512b2497c1819c0ea22",
+  "prior_pair_weight_sha": "f07fca6afb9305fc6db729e8b76d148eb483077c6e16435a6e038f81fd9f2de4",
+  "decision": "REJECTED_AS_IMMEDIATE_FIX"
+}

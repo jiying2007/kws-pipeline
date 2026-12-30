@@ -1,0 +1,1647 @@
+{
+  "base_commit": "c9738c6da4f7c893240ef512b2497c1819c0ea22",
+  "render_count": 96,
+  "duration_seconds": 96.5201875,
+  "noise_count": 1152,
+  "qualification": {
+    "all": {
+      "n": 96,
+      "mark_valid": 96,
+      "zipa_support": 76,
+      "timit_support": 70,
+      "dual_support": 60,
+      "qualified": 60,
+      "zipa_exact": 23,
+      "timit_exact": 2,
+      "zipa_mark_distance_ms": [
+        10.4375,
+        38.4375,
+        70.0625
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        14.5,
+        21.0
+      ],
+      "observer_distance_ms": [
+        10.0,
+        27.99999999999997,
+        47.5
+      ]
+    },
+    "dev": {
+      "n": 48,
+      "mark_valid": 48,
+      "zipa_support": 37,
+      "timit_support": 38,
+      "dual_support": 33,
+      "qualified": 33,
+      "zipa_exact": 10,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        6.5,
+        24.49999999999999,
+        33.0
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        15.174999999999994,
+        21.0
+      ],
+      "observer_distance_ms": [
+        7.5,
+        27.5,
+        47.5
+      ]
+    },
+    "confirm": {
+      "n": 48,
+      "mark_valid": 48,
+      "zipa_support": 39,
+      "timit_support": 32,
+      "dual_support": 27,
+      "qualified": 27,
+      "zipa_exact": 13,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        11.6875,
+        40.506250000000016,
+        70.0625
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        14.328125,
+        14.5
+      ],
+      "observer_distance_ms": [
+        12.5,
+        34.49999999999999,
+        47.5
+      ]
+    },
+    "piper": {
+      "n": 64,
+      "mark_valid": 64,
+      "zipa_support": 54,
+      "timit_support": 47,
+      "dual_support": 41,
+      "qualified": 41,
+      "zipa_exact": 14,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        11.84375,
+        39.009375,
+        70.0625
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        14.5,
+        21.0
+      ],
+      "observer_distance_ms": [
+        7.5,
+        27.5,
+        37.5
+      ]
+    },
+    "little": {
+      "n": 32,
+      "mark_valid": 32,
+      "zipa_support": 22,
+      "timit_support": 23,
+      "dual_support": 19,
+      "qualified": 19,
+      "zipa_exact": 9,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        5.6875,
+        33.653125,
+        38.3125
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "observer_distance_ms": [
+        17.5,
+        47.5,
+        47.5
+      ]
+    },
+    "carrier0": {
+      "n": 48,
+      "mark_valid": 48,
+      "zipa_support": 33,
+      "timit_support": 34,
+      "dual_support": 27,
+      "qualified": 27,
+      "zipa_exact": 12,
+      "timit_exact": 2,
+      "zipa_mark_distance_ms": [
+        11.6875,
+        35.5625,
+        38.8125
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        14.5,
+        21.0
+      ],
+      "observer_distance_ms": [
+        7.5,
+        44.49999999999999,
+        47.5
+      ]
+    },
+    "carrier1": {
+      "n": 48,
+      "mark_valid": 48,
+      "zipa_support": 43,
+      "timit_support": 36,
+      "dual_support": 33,
+      "qualified": 33,
+      "zipa_exact": 11,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        10.4375,
+        39.26875,
+        70.0625
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        14.265625,
+        19.0
+      ],
+      "observer_distance_ms": [
+        12.5,
+        27.5,
+        27.5
+      ]
+    }
+  },
+  "qualified_pairs": 20,
+  "pair_denominator": 48,
+  "cross_root_pair_groups": [
+    5,
+    16
+  ],
+  "models": {
+    "individual_ce": {
+      "steps": 256,
+      "first": 0.695685625076294,
+      "last": 0.0851743295788765,
+      "params": 7009,
+      "weight_sha": "5cca3034dadfbc60f9e8de9b71e26acab46ca90604e548abc1c181d897fa1837"
+    },
+    "pair_ce": {
+      "steps": 256,
+      "first": 0.6923989057540894,
+      "last": 0.014054719358682632,
+      "params": 7009,
+      "weight_sha": "f07fca6afb9305fc6db729e8b76d148eb483077c6e16435a6e038f81fd9f2de4"
+    },
+    "pair_rank": {
+      "steps": 256,
+      "first": 1.3477768898010254,
+      "last": 0.018514886498451233,
+      "params": 7009,
+      "weight_sha": "70a66e85ce9798eb226f9183e8990b88d84d152d3bc5c5ea7f4c2b0bf94891c1"
+    }
+  },
+  "qualified_dev": 33,
+  "pairs_training_total": 11,
+  "pairs_training_by_anonymous_source": [
+    3,
+    3,
+    5
+  ],
+  "confirm_pairs": 24,
+  "confirm_qualified_pairs": 9,
+  "summary": {
+    "individual_ce|confirm|clean": {
+      "correct": 28,
+      "total": 48,
+      "root_role": {
+        "piper0": [
+          1,
+          16
+        ],
+        "piper1": [
+          16,
+          16
+        ],
+        "little0": [
+          3,
+          8
+        ],
+        "little1": [
+          8,
+          8
+        ]
+      },
+      "family": {
+        "4": [
+          7,
+          12
+        ],
+        "5": [
+          7,
+          12
+        ],
+        "6": [
+          8,
+          12
+        ],
+        "7": [
+          6,
+          12
+        ]
+      }
+    },
+    "individual_ce|confirm|20": {
+      "correct": 71,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          1,
+          48
+        ],
+        "piper1": [
+          44,
+          48
+        ],
+        "little0": [
+          2,
+          24
+        ],
+        "little1": [
+          24,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          19,
+          36
+        ],
+        "5": [
+          15,
+          36
+        ],
+        "6": [
+          19,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "individual_ce|confirm|10": {
+      "correct": 72,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          1,
+          48
+        ],
+        "piper1": [
+          45,
+          48
+        ],
+        "little0": [
+          6,
+          24
+        ],
+        "little1": [
+          20,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          19,
+          36
+        ],
+        "5": [
+          17,
+          36
+        ],
+        "6": [
+          18,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "individual_ce|confirm|5": {
+      "correct": 72,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          2,
+          48
+        ],
+        "piper1": [
+          43,
+          48
+        ],
+        "little0": [
+          9,
+          24
+        ],
+        "little1": [
+          18,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          20,
+          36
+        ],
+        "5": [
+          15,
+          36
+        ],
+        "6": [
+          19,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "individual_ce|confirm|0": {
+      "correct": 70,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          8,
+          48
+        ],
+        "piper1": [
+          35,
+          48
+        ],
+        "little0": [
+          10,
+          24
+        ],
+        "little1": [
+          17,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          19,
+          36
+        ],
+        "5": [
+          14,
+          36
+        ],
+        "6": [
+          19,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "individual_ce|all_pair|clean": {
+      "both": 4,
+      "rank": 22,
+      "total": 24
+    },
+    "individual_ce|all_pair|20": {
+      "both": 2,
+      "rank": 54,
+      "total": 72
+    },
+    "individual_ce|all_pair|10": {
+      "both": 4,
+      "rank": 41,
+      "total": 72
+    },
+    "individual_ce|all_pair|5": {
+      "both": 4,
+      "rank": 39,
+      "total": 72
+    },
+    "individual_ce|all_pair|0": {
+      "both": 9,
+      "rank": 45,
+      "total": 72
+    },
+    "individual_ce|qualified_pair|clean": {
+      "both": 1,
+      "rank": 8,
+      "total": 9
+    },
+    "individual_ce|qualified_pair|20": {
+      "both": 0,
+      "rank": 17,
+      "total": 27
+    },
+    "individual_ce|qualified_pair|10": {
+      "both": 0,
+      "rank": 15,
+      "total": 27
+    },
+    "individual_ce|qualified_pair|5": {
+      "both": 0,
+      "rank": 14,
+      "total": 27
+    },
+    "individual_ce|qualified_pair|0": {
+      "both": 1,
+      "rank": 14,
+      "total": 27
+    },
+    "pair_ce|confirm|clean": {
+      "correct": 29,
+      "total": 48,
+      "root_role": {
+        "piper0": [
+          3,
+          16
+        ],
+        "piper1": [
+          14,
+          16
+        ],
+        "little0": [
+          4,
+          8
+        ],
+        "little1": [
+          8,
+          8
+        ]
+      },
+      "family": {
+        "4": [
+          8,
+          12
+        ],
+        "5": [
+          7,
+          12
+        ],
+        "6": [
+          8,
+          12
+        ],
+        "7": [
+          6,
+          12
+        ]
+      }
+    },
+    "pair_ce|confirm|20": {
+      "correct": 76,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          11,
+          48
+        ],
+        "piper1": [
+          39,
+          48
+        ],
+        "little0": [
+          9,
+          24
+        ],
+        "little1": [
+          17,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          22,
+          36
+        ],
+        "5": [
+          17,
+          36
+        ],
+        "6": [
+          19,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "pair_ce|confirm|10": {
+      "correct": 79,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          18,
+          48
+        ],
+        "piper1": [
+          35,
+          48
+        ],
+        "little0": [
+          12,
+          24
+        ],
+        "little1": [
+          14,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          24,
+          36
+        ],
+        "5": [
+          17,
+          36
+        ],
+        "6": [
+          20,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "pair_ce|confirm|5": {
+      "correct": 75,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          19,
+          48
+        ],
+        "piper1": [
+          28,
+          48
+        ],
+        "little0": [
+          16,
+          24
+        ],
+        "little1": [
+          12,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          19,
+          36
+        ],
+        "5": [
+          17,
+          36
+        ],
+        "6": [
+          18,
+          36
+        ],
+        "7": [
+          21,
+          36
+        ]
+      }
+    },
+    "pair_ce|confirm|0": {
+      "correct": 74,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          28,
+          48
+        ],
+        "piper1": [
+          21,
+          48
+        ],
+        "little0": [
+          16,
+          24
+        ],
+        "little1": [
+          9,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          19,
+          36
+        ],
+        "5": [
+          18,
+          36
+        ],
+        "6": [
+          18,
+          36
+        ],
+        "7": [
+          19,
+          36
+        ]
+      }
+    },
+    "pair_ce|all_pair|clean": {
+      "both": 5,
+      "rank": 18,
+      "total": 24
+    },
+    "pair_ce|all_pair|20": {
+      "both": 8,
+      "rank": 44,
+      "total": 72
+    },
+    "pair_ce|all_pair|10": {
+      "both": 11,
+      "rank": 39,
+      "total": 72
+    },
+    "pair_ce|all_pair|5": {
+      "both": 6,
+      "rank": 41,
+      "total": 72
+    },
+    "pair_ce|all_pair|0": {
+      "both": 11,
+      "rank": 36,
+      "total": 72
+    },
+    "pair_ce|qualified_pair|clean": {
+      "both": 1,
+      "rank": 7,
+      "total": 9
+    },
+    "pair_ce|qualified_pair|20": {
+      "both": 1,
+      "rank": 13,
+      "total": 27
+    },
+    "pair_ce|qualified_pair|10": {
+      "both": 2,
+      "rank": 13,
+      "total": 27
+    },
+    "pair_ce|qualified_pair|5": {
+      "both": 3,
+      "rank": 14,
+      "total": 27
+    },
+    "pair_ce|qualified_pair|0": {
+      "both": 5,
+      "rank": 13,
+      "total": 27
+    },
+    "pair_rank|confirm|clean": {
+      "correct": 28,
+      "total": 48,
+      "root_role": {
+        "piper0": [
+          3,
+          16
+        ],
+        "piper1": [
+          14,
+          16
+        ],
+        "little0": [
+          4,
+          8
+        ],
+        "little1": [
+          7,
+          8
+        ]
+      },
+      "family": {
+        "4": [
+          8,
+          12
+        ],
+        "5": [
+          6,
+          12
+        ],
+        "6": [
+          8,
+          12
+        ],
+        "7": [
+          6,
+          12
+        ]
+      }
+    },
+    "pair_rank|confirm|20": {
+      "correct": 75,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          10,
+          48
+        ],
+        "piper1": [
+          39,
+          48
+        ],
+        "little0": [
+          11,
+          24
+        ],
+        "little1": [
+          15,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          20,
+          36
+        ],
+        "5": [
+          18,
+          36
+        ],
+        "6": [
+          19,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "pair_rank|confirm|10": {
+      "correct": 78,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          17,
+          48
+        ],
+        "piper1": [
+          35,
+          48
+        ],
+        "little0": [
+          14,
+          24
+        ],
+        "little1": [
+          12,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          23,
+          36
+        ],
+        "5": [
+          17,
+          36
+        ],
+        "6": [
+          20,
+          36
+        ],
+        "7": [
+          18,
+          36
+        ]
+      }
+    },
+    "pair_rank|confirm|5": {
+      "correct": 74,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          19,
+          48
+        ],
+        "piper1": [
+          27,
+          48
+        ],
+        "little0": [
+          16,
+          24
+        ],
+        "little1": [
+          12,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          19,
+          36
+        ],
+        "5": [
+          16,
+          36
+        ],
+        "6": [
+          18,
+          36
+        ],
+        "7": [
+          21,
+          36
+        ]
+      }
+    },
+    "pair_rank|confirm|0": {
+      "correct": 75,
+      "total": 144,
+      "root_role": {
+        "piper0": [
+          27,
+          48
+        ],
+        "piper1": [
+          22,
+          48
+        ],
+        "little0": [
+          17,
+          24
+        ],
+        "little1": [
+          9,
+          24
+        ]
+      },
+      "family": {
+        "4": [
+          19,
+          36
+        ],
+        "5": [
+          17,
+          36
+        ],
+        "6": [
+          18,
+          36
+        ],
+        "7": [
+          21,
+          36
+        ]
+      }
+    },
+    "pair_rank|all_pair|clean": {
+      "both": 4,
+      "rank": 20,
+      "total": 24
+    },
+    "pair_rank|all_pair|20": {
+      "both": 6,
+      "rank": 43,
+      "total": 72
+    },
+    "pair_rank|all_pair|10": {
+      "both": 9,
+      "rank": 39,
+      "total": 72
+    },
+    "pair_rank|all_pair|5": {
+      "both": 6,
+      "rank": 39,
+      "total": 72
+    },
+    "pair_rank|all_pair|0": {
+      "both": 11,
+      "rank": 37,
+      "total": 72
+    },
+    "pair_rank|qualified_pair|clean": {
+      "both": 0,
+      "rank": 7,
+      "total": 9
+    },
+    "pair_rank|qualified_pair|20": {
+      "both": 1,
+      "rank": 11,
+      "total": 27
+    },
+    "pair_rank|qualified_pair|10": {
+      "both": 1,
+      "rank": 13,
+      "total": 27
+    },
+    "pair_rank|qualified_pair|5": {
+      "both": 3,
+      "rank": 14,
+      "total": 27
+    },
+    "pair_rank|qualified_pair|0": {
+      "both": 5,
+      "rank": 13,
+      "total": 27
+    }
+  },
+  "strata": {
+    "individual_ce|clean|lexical": [
+      14,
+      24
+    ],
+    "individual_ce|clean|phone_control": [
+      14,
+      24
+    ],
+    "individual_ce|clean|onset": [
+      14,
+      24
+    ],
+    "individual_ce|clean|medial": [
+      14,
+      24
+    ],
+    "individual_ce|clean|carrier0": [
+      14,
+      24
+    ],
+    "individual_ce|clean|carrier1": [
+      14,
+      24
+    ],
+    "individual_ce|20|lexical": [
+      34,
+      72
+    ],
+    "individual_ce|20|phone_control": [
+      37,
+      72
+    ],
+    "individual_ce|20|onset": [
+      34,
+      72
+    ],
+    "individual_ce|20|medial": [
+      37,
+      72
+    ],
+    "individual_ce|20|carrier0": [
+      36,
+      72
+    ],
+    "individual_ce|20|carrier1": [
+      35,
+      72
+    ],
+    "individual_ce|10|lexical": [
+      36,
+      72
+    ],
+    "individual_ce|10|phone_control": [
+      36,
+      72
+    ],
+    "individual_ce|10|onset": [
+      36,
+      72
+    ],
+    "individual_ce|10|medial": [
+      36,
+      72
+    ],
+    "individual_ce|10|carrier0": [
+      37,
+      72
+    ],
+    "individual_ce|10|carrier1": [
+      35,
+      72
+    ],
+    "individual_ce|5|lexical": [
+      35,
+      72
+    ],
+    "individual_ce|5|phone_control": [
+      37,
+      72
+    ],
+    "individual_ce|5|onset": [
+      35,
+      72
+    ],
+    "individual_ce|5|medial": [
+      37,
+      72
+    ],
+    "individual_ce|5|carrier0": [
+      37,
+      72
+    ],
+    "individual_ce|5|carrier1": [
+      35,
+      72
+    ],
+    "individual_ce|0|lexical": [
+      33,
+      72
+    ],
+    "individual_ce|0|phone_control": [
+      37,
+      72
+    ],
+    "individual_ce|0|onset": [
+      33,
+      72
+    ],
+    "individual_ce|0|medial": [
+      37,
+      72
+    ],
+    "individual_ce|0|carrier0": [
+      35,
+      72
+    ],
+    "individual_ce|0|carrier1": [
+      35,
+      72
+    ],
+    "pair_ce|clean|lexical": [
+      15,
+      24
+    ],
+    "pair_ce|clean|phone_control": [
+      14,
+      24
+    ],
+    "pair_ce|clean|onset": [
+      15,
+      24
+    ],
+    "pair_ce|clean|medial": [
+      14,
+      24
+    ],
+    "pair_ce|clean|carrier0": [
+      15,
+      24
+    ],
+    "pair_ce|clean|carrier1": [
+      14,
+      24
+    ],
+    "pair_ce|20|lexical": [
+      39,
+      72
+    ],
+    "pair_ce|20|phone_control": [
+      37,
+      72
+    ],
+    "pair_ce|20|onset": [
+      39,
+      72
+    ],
+    "pair_ce|20|medial": [
+      37,
+      72
+    ],
+    "pair_ce|20|carrier0": [
+      35,
+      72
+    ],
+    "pair_ce|20|carrier1": [
+      41,
+      72
+    ],
+    "pair_ce|10|lexical": [
+      41,
+      72
+    ],
+    "pair_ce|10|phone_control": [
+      38,
+      72
+    ],
+    "pair_ce|10|onset": [
+      41,
+      72
+    ],
+    "pair_ce|10|medial": [
+      38,
+      72
+    ],
+    "pair_ce|10|carrier0": [
+      43,
+      72
+    ],
+    "pair_ce|10|carrier1": [
+      36,
+      72
+    ],
+    "pair_ce|5|lexical": [
+      36,
+      72
+    ],
+    "pair_ce|5|phone_control": [
+      39,
+      72
+    ],
+    "pair_ce|5|onset": [
+      36,
+      72
+    ],
+    "pair_ce|5|medial": [
+      39,
+      72
+    ],
+    "pair_ce|5|carrier0": [
+      37,
+      72
+    ],
+    "pair_ce|5|carrier1": [
+      38,
+      72
+    ],
+    "pair_ce|0|lexical": [
+      37,
+      72
+    ],
+    "pair_ce|0|phone_control": [
+      37,
+      72
+    ],
+    "pair_ce|0|onset": [
+      37,
+      72
+    ],
+    "pair_ce|0|medial": [
+      37,
+      72
+    ],
+    "pair_ce|0|carrier0": [
+      35,
+      72
+    ],
+    "pair_ce|0|carrier1": [
+      39,
+      72
+    ],
+    "pair_rank|clean|lexical": [
+      14,
+      24
+    ],
+    "pair_rank|clean|phone_control": [
+      14,
+      24
+    ],
+    "pair_rank|clean|onset": [
+      14,
+      24
+    ],
+    "pair_rank|clean|medial": [
+      14,
+      24
+    ],
+    "pair_rank|clean|carrier0": [
+      15,
+      24
+    ],
+    "pair_rank|clean|carrier1": [
+      13,
+      24
+    ],
+    "pair_rank|20|lexical": [
+      38,
+      72
+    ],
+    "pair_rank|20|phone_control": [
+      37,
+      72
+    ],
+    "pair_rank|20|onset": [
+      38,
+      72
+    ],
+    "pair_rank|20|medial": [
+      37,
+      72
+    ],
+    "pair_rank|20|carrier0": [
+      35,
+      72
+    ],
+    "pair_rank|20|carrier1": [
+      40,
+      72
+    ],
+    "pair_rank|10|lexical": [
+      40,
+      72
+    ],
+    "pair_rank|10|phone_control": [
+      38,
+      72
+    ],
+    "pair_rank|10|onset": [
+      40,
+      72
+    ],
+    "pair_rank|10|medial": [
+      38,
+      72
+    ],
+    "pair_rank|10|carrier0": [
+      40,
+      72
+    ],
+    "pair_rank|10|carrier1": [
+      38,
+      72
+    ],
+    "pair_rank|5|lexical": [
+      35,
+      72
+    ],
+    "pair_rank|5|phone_control": [
+      39,
+      72
+    ],
+    "pair_rank|5|onset": [
+      35,
+      72
+    ],
+    "pair_rank|5|medial": [
+      39,
+      72
+    ],
+    "pair_rank|5|carrier0": [
+      36,
+      72
+    ],
+    "pair_rank|5|carrier1": [
+      38,
+      72
+    ],
+    "pair_rank|0|lexical": [
+      36,
+      72
+    ],
+    "pair_rank|0|phone_control": [
+      39,
+      72
+    ],
+    "pair_rank|0|onset": [
+      36,
+      72
+    ],
+    "pair_rank|0|medial": [
+      39,
+      72
+    ],
+    "pair_rank|0|carrier0": [
+      35,
+      72
+    ],
+    "pair_rank|0|carrier1": [
+      40,
+      72
+    ]
+  },
+  "actual_quantized_snr": {
+    "piper|0|20": {
+      "window_snr": [
+        19.83623170682398,
+        21.39723974014082,
+        24.875861593702663
+      ],
+      "slot_snr": [
+        18.909907344500468,
+        23.09742702793796,
+        25.853062368410203
+      ]
+    },
+    "piper|0|10": {
+      "window_snr": [
+        10.052771313846854,
+        11.597478178389299,
+        14.660823196843555
+      ],
+      "slot_snr": [
+        8.432780572307752,
+        12.854464876675301,
+        16.057263640989984
+      ]
+    },
+    "piper|0|5": {
+      "window_snr": [
+        5.248009584669111,
+        6.665925052042313,
+        10.226237039821498
+      ],
+      "slot_snr": [
+        3.2604263213795335,
+        7.675406691837832,
+        11.375175446535753
+      ]
+    },
+    "piper|0|0": {
+      "window_snr": [
+        0.3628724330159811,
+        1.509139945323119,
+        4.692935752256099
+      ],
+      "slot_snr": [
+        -1.667619783368829,
+        2.7578429105705893,
+        6.316994642321073
+      ]
+    },
+    "piper|1|20": {
+      "window_snr": [
+        19.552431375478264,
+        21.615238310916187,
+        23.849446826086286
+      ],
+      "slot_snr": [
+        17.938661090680057,
+        22.577556024417134,
+        25.33968984169909
+      ]
+    },
+    "piper|1|10": {
+      "window_snr": [
+        9.871671556580283,
+        11.596809143751514,
+        13.48396999341087
+      ],
+      "slot_snr": [
+        7.67522309571584,
+        12.550297725056172,
+        14.308642937268942
+      ]
+    },
+    "piper|1|5": {
+      "window_snr": [
+        5.1130692596999285,
+        6.658235808160344,
+        8.475871893470806
+      ],
+      "slot_snr": [
+        2.3745608082063456,
+        7.610219130371398,
+        10.014442807383709
+      ]
+    },
+    "piper|1|0": {
+      "window_snr": [
+        -0.17672129149466517,
+        1.6205597563365695,
+        3.660615035761161
+      ],
+      "slot_snr": [
+        -2.752859550483617,
+        2.527550290511427,
+        4.753980795947149
+      ]
+    },
+    "little|0|20": {
+      "window_snr": [
+        18.299005716625242,
+        21.2078156671907,
+        23.676525554098397
+      ],
+      "slot_snr": [
+        2.619389634073329,
+        16.301137735727508,
+        22.508532394192628
+      ]
+    },
+    "little|0|10": {
+      "window_snr": [
+        8.38509864647513,
+        11.218992833461371,
+        13.874985034394118
+      ],
+      "slot_snr": [
+        -7.7999615928777475,
+        6.681237615817591,
+        13.193004965315009
+      ]
+    },
+    "little|0|5": {
+      "window_snr": [
+        3.0791374801587015,
+        6.211886530304815,
+        8.482823460965971
+      ],
+      "slot_snr": [
+        -13.149666193977128,
+        1.505651156449046,
+        8.170456803107815
+      ]
+    },
+    "little|0|0": {
+      "window_snr": [
+        -1.697612769859767,
+        1.3196504260272892,
+        3.498140290945482
+      ],
+      "slot_snr": [
+        -18.013285670326724,
+        -3.5475173396484894,
+        3.079803876526377
+      ]
+    },
+    "little|1|20": {
+      "window_snr": [
+        18.7553073125523,
+        21.621487662185473,
+        24.53807434935653
+      ],
+      "slot_snr": [
+        1.1692519561978312,
+        21.347705865275316,
+        25.781037412108155
+      ]
+    },
+    "little|1|10": {
+      "window_snr": [
+        9.16177830039899,
+        11.69055520645123,
+        13.897747761609502
+      ],
+      "slot_snr": [
+        -8.270082735854531,
+        11.339449562985383,
+        15.944222067725793
+      ]
+    },
+    "little|1|5": {
+      "window_snr": [
+        4.026450326395742,
+        6.801897771718523,
+        9.238641373638648
+      ],
+      "slot_snr": [
+        -13.72948808277769,
+        6.548640035214925,
+        9.765843239399887
+      ]
+    },
+    "little|1|0": {
+      "window_snr": [
+        -0.6747964170748264,
+        1.6411384852729032,
+        4.568221571858927
+      ],
+      "slot_snr": [
+        -19.28564446189606,
+        1.078125232579623,
+        6.210953106855901
+      ]
+    }
+  },
+  "scope": "Fixed normal-rate, crossed carrier, matched source family role, native timing oracle, independent per-clip noise views. Held within protocol; not fresh full-history renderer roots or KWS event acceptance.",
+  "frozen_v1307_comparator": {
+    "scope": "Frozen V1307 energy model V/B head, old DEV normalizer and zero threshold, no fitting; comparison to new training is not matched budget.",
+    "weight_sha": "234328894300a9f906bfebd63425218ff4b94d26c5a5ef2478dc7478db18fe58",
+    "normalizer_sha": "863a75c4f43577c18863298ea75029b1689ba62a3a7411690b9a9916ea1c32e4",
+    "summary": {
+      "clean": {
+        "correct": 28,
+        "total": 48,
+        "root_role": {
+          "piper0": [
+            8,
+            16
+          ],
+          "piper1": [
+            11,
+            16
+          ],
+          "little0": [
+            1,
+            8
+          ],
+          "little1": [
+            8,
+            8
+          ]
+        }
+      },
+      "20": {
+        "correct": 82,
+        "total": 144,
+        "root_role": {
+          "piper0": [
+            27,
+            48
+          ],
+          "piper1": [
+            30,
+            48
+          ],
+          "little0": [
+            3,
+            24
+          ],
+          "little1": [
+            22,
+            24
+          ]
+        }
+      },
+      "10": {
+        "correct": 77,
+        "total": 144,
+        "root_role": {
+          "piper0": [
+            23,
+            48
+          ],
+          "piper1": [
+            28,
+            48
+          ],
+          "little0": [
+            2,
+            24
+          ],
+          "little1": [
+            24,
+            24
+          ]
+        }
+      },
+      "5": {
+        "correct": 78,
+        "total": 144,
+        "root_role": {
+          "piper0": [
+            23,
+            48
+          ],
+          "piper1": [
+            30,
+            48
+          ],
+          "little0": [
+            1,
+            24
+          ],
+          "little1": [
+            24,
+            24
+          ]
+        }
+      },
+      "0": {
+        "correct": 80,
+        "total": 144,
+        "root_role": {
+          "piper0": [
+            27,
+            48
+          ],
+          "piper1": [
+            29,
+            48
+          ],
+          "little0": [
+            2,
+            24
+          ],
+          "little1": [
+            22,
+            24
+          ]
+        }
+      }
+    }
+  }
+}
