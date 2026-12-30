@@ -1,0 +1,7745 @@
+{
+  "base_commit": "a7eb5280bb188fcdfc5ebbdfe0a29153938acde0",
+  "counts": {
+    "ordinary_renders": 144,
+    "dev": 72,
+    "qualified_dev": 63,
+    "confirm": 72,
+    "qualified_confirm": 58,
+    "noise_renders": 1728,
+    "actual_steps": 768
+  },
+  "models": {
+    "mark_all": {
+      "steps": 256,
+      "n_train": 72,
+      "groups": {
+        "(0, 0)": 12,
+        "(0, 1)": 12,
+        "(1, 0)": 12,
+        "(1, 1)": 12,
+        "(2, 0)": 12,
+        "(2, 1)": 12
+      },
+      "initial_loss": 0.6906216740608215,
+      "last_loss": 0.11581006646156311,
+      "weight_sha": "fe72e50108746d641f5826365f01470070c8040f18a96ee2dff81f2d24c33890",
+      "params": 7075
+    },
+    "mark_qualified": {
+      "steps": 256,
+      "n_train": 63,
+      "groups": {
+        "(0, 0)": 12,
+        "(0, 1)": 12,
+        "(1, 0)": 7,
+        "(1, 1)": 11,
+        "(2, 0)": 12,
+        "(2, 1)": 9
+      },
+      "initial_loss": 0.6906800270080566,
+      "last_loss": 0.06835966557264328,
+      "weight_sha": "86a1a084ea18bd8b60f290c5bbbda1888a0f580dfe8a83810fda09bf30b08aa2",
+      "params": 7075
+    },
+    "neighbor_qualified": {
+      "steps": 256,
+      "n_train": 63,
+      "groups": {
+        "(0, 0)": 12,
+        "(0, 1)": 12,
+        "(1, 0)": 7,
+        "(1, 1)": 11,
+        "(2, 0)": 12,
+        "(2, 1)": 9
+      },
+      "initial_loss": 0.6884663701057434,
+      "last_loss": 0.24977385997772217,
+      "weight_sha": "324cef269b66a2cd402eed6205206c2a340e3976168ad743e9879c5621ace8c8",
+      "params": 7075
+    }
+  },
+  "summary": {
+    "mark_all|mark|dev|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 68,
+      "total": 72,
+      "family_macro": 0.9444444444444443,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.9166666666666666,
+        "5": 0.75,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9166666666666667,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 209,
+      "total": 216,
+      "family_macro": 0.9675925925925926,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 1.0,
+        "5": 0.8055555555555555,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9513888888888888,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 209,
+      "total": 216,
+      "family_macro": 0.9675925925925926,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.9444444444444445,
+        "5": 0.8611111111111112,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9652777777777778,
+        "little": 0.9722222222222222
+      }
+    },
+    "mark_all|mark|dev|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 198,
+      "total": 216,
+      "family_macro": 0.9166666666666666,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.7777777777777777,
+        "5": 0.7777777777777777,
+        "8": 0.9444444444444445,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9027777777777778,
+        "little": 0.9444444444444443
+      }
+    },
+    "mark_all|mark|dev|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 192,
+      "total": 216,
+      "family_macro": 0.888888888888889,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.75,
+        "5": 0.6944444444444445,
+        "8": 0.8888888888888888,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8888888888888888,
+        "little": 0.8888888888888888
+      }
+    },
+    "mark_all|mark|dev|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 24,
+      "total": 24,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 20,
+      "total": 24,
+      "family_macro": 0.8333333333333333,
+      "families": {
+        "4": 0.9166666666666666,
+        "5": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 65,
+      "total": 72,
+      "family_macro": 0.9027777777777777,
+      "families": {
+        "4": 1.0,
+        "5": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8541666666666667,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 65,
+      "total": 72,
+      "family_macro": 0.9027777777777779,
+      "families": {
+        "4": 0.9444444444444445,
+        "5": 0.8611111111111112
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8958333333333333,
+        "little": 0.9166666666666666
+      }
+    },
+    "mark_all|mark|dev|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 56,
+      "total": 72,
+      "family_macro": 0.7777777777777777,
+      "families": {
+        "4": 0.7777777777777777,
+        "5": 0.7777777777777777
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7083333333333333,
+        "little": 0.9166666666666666
+      }
+    },
+    "mark_all|mark|dev|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 52,
+      "total": 72,
+      "family_macro": 0.7222222222222223,
+      "families": {
+        "4": 0.75,
+        "5": 0.6944444444444445
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6875,
+        "little": 0.7916666666666666
+      }
+    },
+    "mark_all|mark|dev|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 24,
+      "total": 24,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 70,
+      "total": 72,
+      "family_macro": 0.9722222222222223,
+      "families": {
+        "8": 0.9444444444444445,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 0.9166666666666666
+      }
+    },
+    "mark_all|mark|dev|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 68,
+      "total": 72,
+      "family_macro": 0.9444444444444444,
+      "families": {
+        "8": 0.8888888888888888,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666666,
+        "little": 0.875
+      }
+    },
+    "mark_all|mark|dev_qualified|all|clean": {
+      "n": 63,
+      "views": 1,
+      "correct": 60,
+      "total": 63,
+      "family_macro": 0.9500000000000001,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 1.0,
+        "5": 0.7,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9337944664031621,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|all|20": {
+      "n": 63,
+      "views": 3,
+      "correct": 182,
+      "total": 189,
+      "family_macro": 0.9611111111111111,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 1.0,
+        "5": 0.7666666666666666,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9486166007905137,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|all|10": {
+      "n": 63,
+      "views": 3,
+      "correct": 182,
+      "total": 189,
+      "family_macro": 0.9583333333333334,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.9166666666666666,
+        "5": 0.8333333333333333,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9631093544137022,
+        "little": 0.9629629629629629
+      }
+    },
+    "mark_all|mark|dev_qualified|all|5": {
+      "n": 63,
+      "views": 3,
+      "correct": 173,
+      "total": 189,
+      "family_macro": 0.9027777777777778,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.75,
+        "5": 0.7333333333333333,
+        "8": 0.9333333333333333,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9048089591567852,
+        "little": 0.9444444444444444
+      }
+    },
+    "mark_all|mark|dev_qualified|all|0": {
+      "n": 63,
+      "views": 3,
+      "correct": 171,
+      "total": 189,
+      "family_macro": 0.8902777777777778,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.7083333333333333,
+        "5": 0.7,
+        "8": 0.9333333333333332,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8965744400527009,
+        "little": 0.9259259259259258
+      }
+    },
+    "mark_all|mark|dev_qualified|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 24,
+      "total": 24,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|1|clean": {
+      "n": 18,
+      "views": 1,
+      "correct": 15,
+      "total": 18,
+      "family_macro": 0.85,
+      "families": {
+        "4": 1.0,
+        "5": 0.7
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7857142857142857,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|1|20": {
+      "n": 18,
+      "views": 3,
+      "correct": 47,
+      "total": 54,
+      "family_macro": 0.8833333333333333,
+      "families": {
+        "4": 1.0,
+        "5": 0.7666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8333333333333335,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|1|10": {
+      "n": 18,
+      "views": 3,
+      "correct": 47,
+      "total": 54,
+      "family_macro": 0.875,
+      "families": {
+        "4": 0.9166666666666666,
+        "5": 0.8333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8809523809523809,
+        "little": 0.8333333333333334
+      }
+    },
+    "mark_all|mark|dev_qualified|1|5": {
+      "n": 18,
+      "views": 3,
+      "correct": 40,
+      "total": 54,
+      "family_macro": 0.7416666666666667,
+      "families": {
+        "4": 0.75,
+        "5": 0.7333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6904761904761905,
+        "little": 0.9166666666666666
+      }
+    },
+    "mark_all|mark|dev_qualified|1|0": {
+      "n": 18,
+      "views": 3,
+      "correct": 38,
+      "total": 54,
+      "family_macro": 0.7041666666666666,
+      "families": {
+        "4": 0.7083333333333333,
+        "5": 0.7
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6904761904761905,
+        "little": 0.75
+      }
+    },
+    "mark_all|mark|dev_qualified|2|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 21,
+      "total": 21,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|2|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 63,
+      "total": 63,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|2|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 63,
+      "total": 63,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_all|mark|dev_qualified|2|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 61,
+      "total": 63,
+      "family_macro": 0.9666666666666667,
+      "families": {
+        "8": 0.9333333333333333,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 0.888888888888889
+      }
+    },
+    "mark_all|mark|dev_qualified|2|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 61,
+      "total": 63,
+      "family_macro": 0.9666666666666666,
+      "families": {
+        "8": 0.9333333333333332,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9761904761904762,
+        "little": 0.9444444444444443
+      }
+    },
+    "mark_all|mark|confirm|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333334,
+      "families": {
+        "2": 0.5,
+        "3": 0.6666666666666666,
+        "6": 0.5,
+        "7": 0.3333333333333333,
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6666666666666667,
+        "little": 0.4166666666666667
+      }
+    },
+    "mark_all|mark|confirm|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 141,
+      "total": 216,
+      "family_macro": 0.6527777777777778,
+      "families": {
+        "2": 0.5833333333333334,
+        "3": 0.8333333333333334,
+        "6": 0.5,
+        "7": 0.49999999999999994,
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7291666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 140,
+      "total": 216,
+      "family_macro": 0.648148148148148,
+      "families": {
+        "2": 0.6944444444444445,
+        "3": 0.7777777777777777,
+        "6": 0.4444444444444444,
+        "7": 0.49999999999999994,
+        "10": 0.6666666666666666,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7291666666666665,
+        "little": 0.4861111111111111
+      }
+    },
+    "mark_all|mark|confirm|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 137,
+      "total": 216,
+      "family_macro": 0.6342592592592592,
+      "families": {
+        "2": 0.6944444444444443,
+        "3": 0.7222222222222223,
+        "6": 0.47222222222222215,
+        "7": 0.49999999999999994,
+        "10": 0.6666666666666666,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7152777777777778,
+        "little": 0.47222222222222215
+      }
+    },
+    "mark_all|mark|confirm|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 134,
+      "total": 216,
+      "family_macro": 0.6203703703703703,
+      "families": {
+        "2": 0.5555555555555555,
+        "3": 0.638888888888889,
+        "6": 0.6388888888888888,
+        "7": 0.5277777777777778,
+        "10": 0.5833333333333333,
+        "11": 0.7777777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6666666666666665,
+        "little": 0.5277777777777778
+      }
+    },
+    "mark_all|mark|confirm|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 14,
+      "total": 24,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "2": 0.5,
+        "3": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 51,
+      "total": 72,
+      "family_macro": 0.7083333333333334,
+      "families": {
+        "2": 0.5833333333333334,
+        "3": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8125,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 53,
+      "total": 72,
+      "family_macro": 0.7361111111111112,
+      "families": {
+        "2": 0.6944444444444445,
+        "3": 0.7777777777777777
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8541666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 51,
+      "total": 72,
+      "family_macro": 0.7083333333333333,
+      "families": {
+        "2": 0.6944444444444443,
+        "3": 0.7222222222222223
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8125,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 43,
+      "total": 72,
+      "family_macro": 0.5972222222222222,
+      "families": {
+        "2": 0.5555555555555555,
+        "3": 0.638888888888889
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 10,
+      "total": 24,
+      "family_macro": 0.41666666666666663,
+      "families": {
+        "6": 0.5,
+        "7": 0.3333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.25
+      }
+    },
+    "mark_all|mark|confirm|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.5,
+        "7": 0.49999999999999994
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 34,
+      "total": 72,
+      "family_macro": 0.4722222222222222,
+      "families": {
+        "6": 0.4444444444444444,
+        "7": 0.49999999999999994
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.41666666666666663
+      }
+    },
+    "mark_all|mark|confirm|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "6": 0.47222222222222215,
+        "7": 0.49999999999999994
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5208333333333333,
+        "little": 0.4166666666666667
+      }
+    },
+    "mark_all|mark|confirm|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "6": 0.6388888888888888,
+        "7": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5416666666666666
+      }
+    },
+    "mark_all|mark|confirm|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 18,
+      "total": 24,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 54,
+      "total": 72,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 53,
+      "total": 72,
+      "family_macro": 0.736111111111111,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8333333333333333,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_all|mark|confirm|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 51,
+      "total": 72,
+      "family_macro": 0.7083333333333333,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8125,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 49,
+      "total": 72,
+      "family_macro": 0.6805555555555556,
+      "families": {
+        "10": 0.5833333333333333,
+        "11": 0.7777777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_all|mark|confirm_qualified|all|clean": {
+      "n": 58,
+      "views": 1,
+      "correct": 35,
+      "total": 58,
+      "family_macro": 0.5616161616161616,
+      "families": {
+        "2": 0.5,
+        "3": 0.6363636363636364,
+        "6": 0.3333333333333333,
+        "7": 0.4,
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.680952380952381,
+        "little": 0.4117647058823529
+      }
+    },
+    "mark_all|mark|confirm_qualified|all|20": {
+      "n": 58,
+      "views": 3,
+      "correct": 115,
+      "total": 174,
+      "family_macro": 0.6141414141414141,
+      "families": {
+        "2": 0.6,
+        "3": 0.8181818181818182,
+        "6": 0.3333333333333333,
+        "7": 0.4333333333333333,
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75515873015873,
+        "little": 0.4313725490196078
+      }
+    },
+    "mark_all|mark|confirm_qualified|all|10": {
+      "n": 58,
+      "views": 3,
+      "correct": 114,
+      "total": 174,
+      "family_macro": 0.6105218855218854,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.7575757575757575,
+        "6": 0.3333333333333333,
+        "7": 0.4333333333333333,
+        "10": 0.6666666666666666,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7384920634920634,
+        "little": 0.45098039215686275
+      }
+    },
+    "mark_all|mark|confirm_qualified|all|5": {
+      "n": 58,
+      "views": 3,
+      "correct": 111,
+      "total": 174,
+      "family_macro": 0.5967171717171716,
+      "families": {
+        "2": 0.7333333333333333,
+        "3": 0.696969696969697,
+        "6": 0.3333333333333333,
+        "7": 0.4,
+        "10": 0.6666666666666666,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7226190476190476,
+        "little": 0.43137254901960786
+      }
+    },
+    "mark_all|mark|confirm_qualified|all|0": {
+      "n": 58,
+      "views": 3,
+      "correct": 107,
+      "total": 174,
+      "family_macro": 0.6167508417508417,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.6060606060606061,
+        "6": 0.6666666666666666,
+        "7": 0.4999999999999999,
+        "10": 0.5833333333333333,
+        "11": 0.7777777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6662698412698411,
+        "little": 0.4901960784313725
+      }
+    },
+    "mark_all|mark|confirm_qualified|0|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 12,
+      "total": 21,
+      "family_macro": 0.5681818181818181,
+      "families": {
+        "2": 0.5,
+        "3": 0.6363636363636364
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6428571428571428,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|mark|confirm_qualified|0|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 45,
+      "total": 63,
+      "family_macro": 0.7090909090909091,
+      "families": {
+        "2": 0.6,
+        "3": 0.8181818181818182
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8571428571428571,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|mark|confirm_qualified|0|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 45,
+      "total": 63,
+      "family_macro": 0.712121212121212,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.7575757575757575
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8571428571428572,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|mark|confirm_qualified|0|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 45,
+      "total": 63,
+      "family_macro": 0.7151515151515151,
+      "families": {
+        "2": 0.7333333333333333,
+        "3": 0.696969696969697
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8571428571428572,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|mark|confirm_qualified|0|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 37,
+      "total": 63,
+      "family_macro": 0.5863636363636364,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.6060606060606061
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6666666666666667,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|mark|confirm_qualified|1|clean": {
+      "n": 13,
+      "views": 1,
+      "correct": 5,
+      "total": 13,
+      "family_macro": 0.3666666666666667,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.4
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45,
+        "little": 0.0
+      }
+    },
+    "mark_all|mark|confirm_qualified|1|20": {
+      "n": 13,
+      "views": 3,
+      "correct": 16,
+      "total": 39,
+      "family_macro": 0.3833333333333333,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.4333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45,
+        "little": 0.16666666666666666
+      }
+    },
+    "mark_all|mark|confirm_qualified|1|10": {
+      "n": 13,
+      "views": 3,
+      "correct": 16,
+      "total": 39,
+      "family_macro": 0.3833333333333333,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.4333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45,
+        "little": 0.16666666666666666
+      }
+    },
+    "mark_all|mark|confirm_qualified|1|5": {
+      "n": 13,
+      "views": 3,
+      "correct": 15,
+      "total": 39,
+      "family_macro": 0.3666666666666667,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.4
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.41666666666666663,
+        "little": 0.16666666666666666
+      }
+    },
+    "mark_all|mark|confirm_qualified|1|0": {
+      "n": 13,
+      "views": 3,
+      "correct": 21,
+      "total": 39,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.4999999999999999
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5444444444444444,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm_qualified|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 18,
+      "total": 24,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm_qualified|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 54,
+      "total": 72,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm_qualified|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 53,
+      "total": 72,
+      "family_macro": 0.736111111111111,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8333333333333333,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_all|mark|confirm_qualified|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 51,
+      "total": 72,
+      "family_macro": 0.7083333333333333,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8125,
+        "little": 0.5
+      }
+    },
+    "mark_all|mark|confirm_qualified|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 49,
+      "total": 72,
+      "family_macro": 0.6805555555555556,
+      "families": {
+        "10": 0.5833333333333333,
+        "11": 0.7777777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_all|neighbor|dev|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.4166666666666667,
+        "4": 0.6666666666666666,
+        "5": 0.5833333333333334,
+        "8": 0.6666666666666666,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5833333333333334
+      }
+    },
+    "mark_all|neighbor|dev|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 130,
+      "total": 216,
+      "family_macro": 0.6018518518518517,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5,
+        "4": 0.638888888888889,
+        "5": 0.6388888888888888,
+        "8": 0.6944444444444443,
+        "9": 0.5555555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666667,
+        "little": 0.5972222222222222
+      }
+    },
+    "mark_all|neighbor|dev|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 126,
+      "total": 216,
+      "family_macro": 0.5833333333333334,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5,
+        "4": 0.5833333333333334,
+        "5": 0.6388888888888888,
+        "8": 0.6388888888888888,
+        "9": 0.49999999999999994
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5902777777777778,
+        "little": 0.5694444444444444
+      }
+    },
+    "mark_all|neighbor|dev|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 123,
+      "total": 216,
+      "family_macro": 0.5694444444444445,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5,
+        "4": 0.5555555555555556,
+        "5": 0.638888888888889,
+        "8": 0.611111111111111,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5694444444444444,
+        "little": 0.5694444444444444
+      }
+    },
+    "mark_all|neighbor|dev|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 125,
+      "total": 216,
+      "family_macro": 0.5787037037037036,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.5000000000000001,
+        "4": 0.5833333333333334,
+        "5": 0.6388888888888888,
+        "8": 0.6944444444444443,
+        "9": 0.3888888888888889
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.611111111111111,
+        "little": 0.5138888888888888
+      }
+    },
+    "mark_all|neighbor|dev|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333334,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.5000000000000001
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 15,
+      "total": 24,
+      "family_macro": 0.625,
+      "families": {
+        "4": 0.6666666666666666,
+        "5": 0.5833333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.75
+      }
+    },
+    "mark_all|neighbor|dev|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 46,
+      "total": 72,
+      "family_macro": 0.6388888888888888,
+      "families": {
+        "4": 0.638888888888889,
+        "5": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.7083333333333333
+      }
+    },
+    "mark_all|neighbor|dev|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 44,
+      "total": 72,
+      "family_macro": 0.6111111111111112,
+      "families": {
+        "4": 0.5833333333333334,
+        "5": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.7083333333333333
+      }
+    },
+    "mark_all|neighbor|dev|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 43,
+      "total": 72,
+      "family_macro": 0.5972222222222223,
+      "families": {
+        "4": 0.5555555555555556,
+        "5": 0.638888888888889
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333334,
+        "little": 0.625
+      }
+    },
+    "mark_all|neighbor|dev|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 44,
+      "total": 72,
+      "family_macro": 0.6111111111111112,
+      "families": {
+        "4": 0.5833333333333334,
+        "5": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333333,
+        "little": 0.5416666666666666
+      }
+    },
+    "mark_all|neighbor|dev|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 14,
+      "total": 24,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "8": 0.6666666666666666,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 45,
+      "total": 72,
+      "family_macro": 0.6249999999999999,
+      "families": {
+        "8": 0.6944444444444443,
+        "9": 0.5555555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333333,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_all|neighbor|dev|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "8": 0.6388888888888888,
+        "9": 0.49999999999999994
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "8": 0.611111111111111,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_all|neighbor|dev|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666666,
+      "families": {
+        "8": 0.6944444444444443,
+        "9": 0.3888888888888889
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev_qualified|all|clean": {
+      "n": 63,
+      "views": 1,
+      "correct": 34,
+      "total": 63,
+      "family_macro": 0.5465909090909091,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.4166666666666667,
+        "4": 0.625,
+        "5": 0.5,
+        "8": 0.7,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5770750988142292,
+        "little": 0.4444444444444444
+      }
+    },
+    "mark_all|neighbor|dev_qualified|all|20": {
+      "n": 63,
+      "views": 3,
+      "correct": 108,
+      "total": 189,
+      "family_macro": 0.5747474747474748,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5,
+        "4": 0.5833333333333333,
+        "5": 0.5666666666666667,
+        "8": 0.7,
+        "9": 0.5151515151515151
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6142951251646904,
+        "little": 0.4629629629629629
+      }
+    },
+    "mark_all|neighbor|dev_qualified|all|10": {
+      "n": 63,
+      "views": 3,
+      "correct": 108,
+      "total": 189,
+      "family_macro": 0.5715067340067339,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5,
+        "4": 0.5416666666666666,
+        "5": 0.5666666666666667,
+        "8": 0.6666666666666666,
+        "9": 0.5151515151515151
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6067193675889327,
+        "little": 0.48148148148148145
+      }
+    },
+    "mark_all|neighbor|dev_qualified|all|5": {
+      "n": 63,
+      "views": 3,
+      "correct": 103,
+      "total": 189,
+      "family_macro": 0.5428872053872054,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5,
+        "4": 0.4583333333333333,
+        "5": 0.6,
+        "8": 0.6333333333333333,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5770750988142291,
+        "little": 0.4629629629629629
+      }
+    },
+    "mark_all|neighbor|dev_qualified|all|0": {
+      "n": 63,
+      "views": 3,
+      "correct": 107,
+      "total": 189,
+      "family_macro": 0.5637626262626262,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.5000000000000001,
+        "4": 0.4583333333333333,
+        "5": 0.5999999999999999,
+        "8": 0.7333333333333333,
+        "9": 0.42424242424242425
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.606060606060606,
+        "little": 0.4629629629629629
+      }
+    },
+    "mark_all|neighbor|dev_qualified|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev_qualified|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev_qualified|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev_qualified|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev_qualified|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333334,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.5000000000000001
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev_qualified|1|clean": {
+      "n": 18,
+      "views": 1,
+      "correct": 10,
+      "total": 18,
+      "family_macro": 0.5625,
+      "families": {
+        "4": 0.625,
+        "5": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|dev_qualified|1|20": {
+      "n": 18,
+      "views": 3,
+      "correct": 31,
+      "total": 54,
+      "family_macro": 0.575,
+      "families": {
+        "4": 0.5833333333333333,
+        "5": 0.5666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6190476190476191,
+        "little": 0.41666666666666663
+      }
+    },
+    "mark_all|neighbor|dev_qualified|1|10": {
+      "n": 18,
+      "views": 3,
+      "correct": 30,
+      "total": 54,
+      "family_macro": 0.5541666666666667,
+      "families": {
+        "4": 0.5416666666666666,
+        "5": 0.5666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.49999999999999994
+      }
+    },
+    "mark_all|neighbor|dev_qualified|1|5": {
+      "n": 18,
+      "views": 3,
+      "correct": 29,
+      "total": 54,
+      "family_macro": 0.5291666666666667,
+      "families": {
+        "4": 0.4583333333333333,
+        "5": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.41666666666666663
+      }
+    },
+    "mark_all|neighbor|dev_qualified|1|0": {
+      "n": 18,
+      "views": 3,
+      "correct": 29,
+      "total": 54,
+      "family_macro": 0.5291666666666666,
+      "families": {
+        "4": 0.4583333333333333,
+        "5": 0.5999999999999999
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5952380952380951,
+        "little": 0.3333333333333333
+      }
+    },
+    "mark_all|neighbor|dev_qualified|2|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 12,
+      "total": 21,
+      "family_macro": 0.5772727272727273,
+      "families": {
+        "8": 0.7,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6607142857142857,
+        "little": 0.3333333333333333
+      }
+    },
+    "mark_all|neighbor|dev_qualified|2|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 38,
+      "total": 63,
+      "family_macro": 0.6075757575757575,
+      "families": {
+        "8": 0.7,
+        "9": 0.5151515151515151
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6607142857142857,
+        "little": 0.4444444444444444
+      }
+    },
+    "mark_all|neighbor|dev_qualified|2|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 37,
+      "total": 63,
+      "family_macro": 0.5909090909090908,
+      "families": {
+        "8": 0.6666666666666666,
+        "9": 0.5151515151515151
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6369047619047619,
+        "little": 0.4444444444444444
+      }
+    },
+    "mark_all|neighbor|dev_qualified|2|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 34,
+      "total": 63,
+      "family_macro": 0.543939393939394,
+      "families": {
+        "8": 0.6333333333333333,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.4444444444444444
+      }
+    },
+    "mark_all|neighbor|dev_qualified|2|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 36,
+      "total": 63,
+      "family_macro": 0.5787878787878787,
+      "families": {
+        "8": 0.7333333333333333,
+        "9": 0.42424242424242425
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5922619047619048,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777778,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.4166666666666667,
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5208333333333333,
+        "little": 0.5416666666666666
+      }
+    },
+    "mark_all|neighbor|confirm|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 115,
+      "total": 216,
+      "family_macro": 0.5324074074074074,
+      "families": {
+        "2": 0.6388888888888888,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.47222222222222215,
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5277777777777777,
+        "little": 0.5416666666666666
+      }
+    },
+    "mark_all|neighbor|confirm|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 116,
+      "total": 216,
+      "family_macro": 0.5370370370370371,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.5277777777777778,
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5347222222222222,
+        "little": 0.5416666666666666
+      }
+    },
+    "mark_all|neighbor|confirm|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 112,
+      "total": 216,
+      "family_macro": 0.5185185185185185,
+      "families": {
+        "2": 0.5833333333333334,
+        "3": 0.5,
+        "6": 0.4444444444444444,
+        "7": 0.5555555555555555,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5347222222222221,
+        "little": 0.4861111111111111
+      }
+    },
+    "mark_all|neighbor|confirm|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 107,
+      "total": 216,
+      "family_macro": 0.4953703703703703,
+      "families": {
+        "2": 0.47222222222222215,
+        "3": 0.4444444444444444,
+        "6": 0.4166666666666667,
+        "7": 0.5833333333333334,
+        "10": 0.5555555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4930555555555556,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 14,
+      "total": 24,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "2": 0.6388888888888888,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "2": 0.5833333333333334,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 33,
+      "total": 72,
+      "family_macro": 0.45833333333333326,
+      "families": {
+        "2": 0.47222222222222215,
+        "3": 0.4444444444444444
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4375,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 11,
+      "total": 24,
+      "family_macro": 0.45833333333333337,
+      "families": {
+        "6": 0.5,
+        "7": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4375,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "6": 0.5,
+        "7": 0.47222222222222215
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47916666666666663,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "6": 0.5,
+        "7": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5208333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_all|neighbor|confirm|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.49999999999999994,
+      "families": {
+        "6": 0.4444444444444444,
+        "7": 0.5555555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666667,
+        "little": 0.41666666666666663
+      }
+    },
+    "mark_all|neighbor|confirm|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.4166666666666667,
+        "7": 0.5833333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.4166666666666667
+      }
+    },
+    "mark_all|neighbor|confirm|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 13,
+      "total": 24,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.625
+      }
+    },
+    "mark_all|neighbor|confirm|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.625
+      }
+    },
+    "mark_all|neighbor|confirm|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.625
+      }
+    },
+    "mark_all|neighbor|confirm|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_all|neighbor|confirm|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777777,
+      "families": {
+        "10": 0.5555555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|all|clean": {
+      "n": 58,
+      "views": 1,
+      "correct": 31,
+      "total": 58,
+      "family_macro": 0.5118686868686869,
+      "families": {
+        "2": 0.7,
+        "3": 0.45454545454545453,
+        "6": 0.3333333333333333,
+        "7": 0.5,
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5119047619047619,
+        "little": 0.5882352941176471
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|all|20": {
+      "n": 58,
+      "views": 3,
+      "correct": 94,
+      "total": 174,
+      "family_macro": 0.5174242424242425,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.45454545454545453,
+        "6": 0.3333333333333333,
+        "7": 0.5666666666666667,
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5202380952380952,
+        "little": 0.5882352941176471
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|all|10": {
+      "n": 58,
+      "views": 3,
+      "correct": 95,
+      "total": 174,
+      "family_macro": 0.522979797979798,
+      "families": {
+        "2": 0.6333333333333333,
+        "3": 0.45454545454545453,
+        "6": 0.3333333333333333,
+        "7": 0.6333333333333333,
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5285714285714286,
+        "little": 0.5882352941176471
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|all|5": {
+      "n": 58,
+      "views": 3,
+      "correct": 93,
+      "total": 174,
+      "family_macro": 0.5137205387205387,
+      "families": {
+        "2": 0.6,
+        "3": 0.45454545454545453,
+        "6": 0.3333333333333333,
+        "7": 0.6666666666666666,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5281746031746031,
+        "little": 0.5490196078431372
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|all|0": {
+      "n": 58,
+      "views": 3,
+      "correct": 88,
+      "total": 174,
+      "family_macro": 0.486026936026936,
+      "families": {
+        "2": 0.4666666666666666,
+        "3": 0.3939393939393939,
+        "6": 0.3333333333333333,
+        "7": 0.6666666666666666,
+        "10": 0.5555555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47857142857142854,
+        "little": 0.5686274509803921
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|0|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 12,
+      "total": 21,
+      "family_macro": 0.5772727272727273,
+      "families": {
+        "2": 0.7,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6428571428571428,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|0|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 35,
+      "total": 63,
+      "family_macro": 0.5606060606060606,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6190476190476191,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|0|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 34,
+      "total": 63,
+      "family_macro": 0.543939393939394,
+      "families": {
+        "2": 0.6333333333333333,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5952380952380953,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|0|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 33,
+      "total": 63,
+      "family_macro": 0.5272727272727272,
+      "families": {
+        "2": 0.6,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|0|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 27,
+      "total": 63,
+      "family_macro": 0.4303030303030303,
+      "families": {
+        "2": 0.4666666666666666,
+        "3": 0.3939393939393939
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.42857142857142855,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|1|clean": {
+      "n": 13,
+      "views": 1,
+      "correct": 6,
+      "total": 13,
+      "family_macro": 0.41666666666666663,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.35,
+        "little": 1.0
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|1|20": {
+      "n": 13,
+      "views": 3,
+      "correct": 20,
+      "total": 39,
+      "family_macro": 0.44999999999999996,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.5666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.41666666666666663,
+        "little": 1.0
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|1|10": {
+      "n": 13,
+      "views": 3,
+      "correct": 22,
+      "total": 39,
+      "family_macro": 0.4833333333333333,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.6333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4833333333333333,
+        "little": 1.0
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|1|5": {
+      "n": 13,
+      "views": 3,
+      "correct": 23,
+      "total": 39,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5111111111111111,
+        "little": 1.0
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|1|0": {
+      "n": 13,
+      "views": 3,
+      "correct": 23,
+      "total": 39,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5055555555555555,
+        "little": 1.0
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 13,
+      "total": 24,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.625
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.625
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "10": 0.5833333333333334,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.625
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_all|neighbor|confirm_qualified|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777777,
+      "families": {
+        "10": 0.5555555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_qualified|mark|dev|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 67,
+      "total": 72,
+      "family_macro": 0.9305555555555557,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.8333333333333334,
+        "5": 0.75,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9375,
+        "little": 0.9166666666666666
+      }
+    },
+    "mark_qualified|mark|dev|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 207,
+      "total": 216,
+      "family_macro": 0.9583333333333334,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.9166666666666666,
+        "5": 0.8333333333333334,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666667,
+        "little": 0.9166666666666666
+      }
+    },
+    "mark_qualified|mark|dev|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 202,
+      "total": 216,
+      "family_macro": 0.9351851851851851,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.9166666666666666,
+        "5": 0.75,
+        "8": 1.0,
+        "9": 0.9444444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9444444444444444,
+        "little": 0.9166666666666666
+      }
+    },
+    "mark_qualified|mark|dev|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 201,
+      "total": 216,
+      "family_macro": 0.9305555555555555,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.7777777777777777,
+        "5": 0.8333333333333334,
+        "8": 0.9722222222222222,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9444444444444443,
+        "little": 0.9027777777777777
+      }
+    },
+    "mark_qualified|mark|dev|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 188,
+      "total": 216,
+      "family_macro": 0.8703703703703703,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.6388888888888888,
+        "5": 0.7222222222222223,
+        "8": 0.8888888888888888,
+        "9": 0.9722222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8958333333333333,
+        "little": 0.8194444444444443
+      }
+    },
+    "mark_qualified|mark|dev|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 24,
+      "total": 24,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 19,
+      "total": 24,
+      "family_macro": 0.7916666666666667,
+      "families": {
+        "4": 0.8333333333333334,
+        "5": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8125,
+        "little": 0.75
+      }
+    },
+    "mark_qualified|mark|dev|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 63,
+      "total": 72,
+      "family_macro": 0.875,
+      "families": {
+        "4": 0.9166666666666666,
+        "5": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9375,
+        "little": 0.75
+      }
+    },
+    "mark_qualified|mark|dev|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 60,
+      "total": 72,
+      "family_macro": 0.8333333333333333,
+      "families": {
+        "4": 0.9166666666666666,
+        "5": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8541666666666666,
+        "little": 0.7916666666666666
+      }
+    },
+    "mark_qualified|mark|dev|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 58,
+      "total": 72,
+      "family_macro": 0.8055555555555556,
+      "families": {
+        "4": 0.7777777777777777,
+        "5": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8333333333333333,
+        "little": 0.75
+      }
+    },
+    "mark_qualified|mark|dev|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 49,
+      "total": 72,
+      "family_macro": 0.6805555555555556,
+      "families": {
+        "4": 0.6388888888888888,
+        "5": 0.7222222222222223
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7083333333333333,
+        "little": 0.625
+      }
+    },
+    "mark_qualified|mark|dev|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 24,
+      "total": 24,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 70,
+      "total": 72,
+      "family_macro": 0.9722222222222221,
+      "families": {
+        "8": 1.0,
+        "9": 0.9444444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666666,
+        "little": 0.9583333333333333
+      }
+    },
+    "mark_qualified|mark|dev|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 71,
+      "total": 72,
+      "family_macro": 0.9861111111111112,
+      "families": {
+        "8": 0.9722222222222222,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 0.9583333333333333
+      }
+    },
+    "mark_qualified|mark|dev|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 67,
+      "total": 72,
+      "family_macro": 0.9305555555555556,
+      "families": {
+        "8": 0.8888888888888888,
+        "9": 0.9722222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666666,
+        "little": 0.8333333333333333
+      }
+    },
+    "mark_qualified|mark|dev_qualified|all|clean": {
+      "n": 63,
+      "views": 1,
+      "correct": 61,
+      "total": 63,
+      "family_macro": 0.9625,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.875,
+        "5": 0.9,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9565217391304348,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|all|20": {
+      "n": 63,
+      "views": 3,
+      "correct": 189,
+      "total": 189,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|all|10": {
+      "n": 63,
+      "views": 3,
+      "correct": 182,
+      "total": 189,
+      "family_macro": 0.9616161616161616,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 1.0,
+        "5": 0.7999999999999999,
+        "8": 1.0,
+        "9": 0.9696969696969696
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9627799736495388,
+        "little": 0.9629629629629629
+      }
+    },
+    "mark_qualified|mark|dev_qualified|all|5": {
+      "n": 63,
+      "views": 3,
+      "correct": 186,
+      "total": 189,
+      "family_macro": 0.9833333333333334,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 1.0,
+        "5": 0.9,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9776021080368906,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|all|0": {
+      "n": 63,
+      "views": 3,
+      "correct": 176,
+      "total": 189,
+      "family_macro": 0.919949494949495,
+      "families": {
+        "0": 1.0,
+        "1": 1.0,
+        "4": 0.75,
+        "5": 0.8333333333333333,
+        "8": 0.9666666666666666,
+        "9": 0.9696969696969696
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9255599472990776,
+        "little": 0.9444444444444444
+      }
+    },
+    "mark_qualified|mark|dev_qualified|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 24,
+      "total": 24,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 72,
+      "total": 72,
+      "family_macro": 1.0,
+      "families": {
+        "0": 1.0,
+        "1": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|1|clean": {
+      "n": 18,
+      "views": 1,
+      "correct": 16,
+      "total": 18,
+      "family_macro": 0.8875,
+      "families": {
+        "4": 0.875,
+        "5": 0.9
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8571428571428572,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|1|20": {
+      "n": 18,
+      "views": 3,
+      "correct": 54,
+      "total": 54,
+      "family_macro": 1.0,
+      "families": {
+        "4": 1.0,
+        "5": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|1|10": {
+      "n": 18,
+      "views": 3,
+      "correct": 48,
+      "total": 54,
+      "family_macro": 0.8999999999999999,
+      "families": {
+        "4": 1.0,
+        "5": 0.7999999999999999
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9047619047619048,
+        "little": 0.8333333333333334
+      }
+    },
+    "mark_qualified|mark|dev_qualified|1|5": {
+      "n": 18,
+      "views": 3,
+      "correct": 51,
+      "total": 54,
+      "family_macro": 0.95,
+      "families": {
+        "4": 1.0,
+        "5": 0.9
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9285714285714286,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|1|0": {
+      "n": 18,
+      "views": 3,
+      "correct": 43,
+      "total": 54,
+      "family_macro": 0.7916666666666666,
+      "families": {
+        "4": 0.75,
+        "5": 0.8333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7857142857142857,
+        "little": 0.8333333333333333
+      }
+    },
+    "mark_qualified|mark|dev_qualified|2|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 21,
+      "total": 21,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|2|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 63,
+      "total": 63,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|2|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 62,
+      "total": 63,
+      "family_macro": 0.9848484848484849,
+      "families": {
+        "8": 1.0,
+        "9": 0.9696969696969696
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9761904761904762,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|2|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 63,
+      "total": 63,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|dev_qualified|2|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 61,
+      "total": 63,
+      "family_macro": 0.968181818181818,
+      "families": {
+        "8": 0.9666666666666666,
+        "9": 0.9696969696969696
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9761904761904762,
+        "little": 0.9444444444444443
+      }
+    },
+    "mark_qualified|mark|confirm|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 44,
+      "total": 72,
+      "family_macro": 0.611111111111111,
+      "families": {
+        "2": 0.5,
+        "3": 0.6666666666666666,
+        "6": 0.5,
+        "7": 0.5,
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6666666666666667,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 142,
+      "total": 216,
+      "family_macro": 0.6574074074074074,
+      "families": {
+        "2": 0.5,
+        "3": 0.8333333333333334,
+        "6": 0.5555555555555556,
+        "7": 0.5,
+        "10": 0.75,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7291666666666667,
+        "little": 0.513888888888889
+      }
+    },
+    "mark_qualified|mark|confirm|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 145,
+      "total": 216,
+      "family_macro": 0.6712962962962963,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.7777777777777777,
+        "6": 0.611111111111111,
+        "7": 0.5,
+        "10": 0.6944444444444443,
+        "11": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7430555555555556,
+        "little": 0.5277777777777778
+      }
+    },
+    "mark_qualified|mark|confirm|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 137,
+      "total": 216,
+      "family_macro": 0.6342592592592592,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.6666666666666666,
+        "6": 0.5,
+        "7": 0.47222222222222215,
+        "10": 0.6944444444444445,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6944444444444444,
+        "little": 0.513888888888889
+      }
+    },
+    "mark_qualified|mark|confirm|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 129,
+      "total": 216,
+      "family_macro": 0.5972222222222222,
+      "families": {
+        "2": 0.5555555555555555,
+        "3": 0.5555555555555556,
+        "6": 0.5555555555555555,
+        "7": 0.5,
+        "10": 0.638888888888889,
+        "11": 0.7777777777777777
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6388888888888888,
+        "little": 0.513888888888889
+      }
+    },
+    "mark_qualified|mark|confirm|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 14,
+      "total": 24,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "2": 0.5,
+        "3": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 48,
+      "total": 72,
+      "family_macro": 0.6666666666666667,
+      "families": {
+        "2": 0.5,
+        "3": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 50,
+      "total": 72,
+      "family_macro": 0.6944444444444444,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.7777777777777777
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7916666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 48,
+      "total": 72,
+      "family_macro": 0.6666666666666666,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "2": 0.5555555555555555,
+        "3": 0.5555555555555556
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.5,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777778,
+      "families": {
+        "6": 0.5555555555555556,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "6": 0.611111111111111,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "6": 0.5,
+        "7": 0.47222222222222215
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47916666666666663,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777777,
+      "families": {
+        "6": 0.5555555555555555,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 18,
+      "total": 24,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 56,
+      "total": 72,
+      "family_macro": 0.7777777777777777,
+      "families": {
+        "10": 0.75,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8958333333333333,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|mark|confirm|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 55,
+      "total": 72,
+      "family_macro": 0.7638888888888888,
+      "families": {
+        "10": 0.6944444444444443,
+        "11": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8541666666666666,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_qualified|mark|confirm|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 54,
+      "total": 72,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.6944444444444445,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8541666666666667,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|mark|confirm|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 51,
+      "total": 72,
+      "family_macro": 0.7083333333333333,
+      "families": {
+        "10": 0.638888888888889,
+        "11": 0.7777777777777777
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7916666666666666,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|all|clean": {
+      "n": 58,
+      "views": 1,
+      "correct": 37,
+      "total": 58,
+      "family_macro": 0.5949494949494949,
+      "families": {
+        "2": 0.5,
+        "3": 0.6363636363636364,
+        "6": 0.3333333333333333,
+        "7": 0.6,
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.680952380952381,
+        "little": 0.5294117647058824
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|all|20": {
+      "n": 58,
+      "views": 3,
+      "correct": 119,
+      "total": 174,
+      "family_macro": 0.6345117845117845,
+      "families": {
+        "2": 0.5,
+        "3": 0.8181818181818182,
+        "6": 0.3333333333333333,
+        "7": 0.6,
+        "10": 0.75,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7388888888888889,
+        "little": 0.5490196078431372
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|all|10": {
+      "n": 58,
+      "views": 3,
+      "correct": 121,
+      "total": 174,
+      "family_macro": 0.6734848484848484,
+      "families": {
+        "2": 0.6,
+        "3": 0.7575757575757575,
+        "6": 0.5555555555555555,
+        "7": 0.6,
+        "10": 0.6944444444444443,
+        "11": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7468253968253967,
+        "little": 0.5686274509803921
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|all|5": {
+      "n": 58,
+      "views": 3,
+      "correct": 117,
+      "total": 174,
+      "family_macro": 0.6412457912457913,
+      "families": {
+        "2": 0.7,
+        "3": 0.6363636363636364,
+        "6": 0.4444444444444444,
+        "7": 0.5666666666666667,
+        "10": 0.6944444444444445,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7218253968253967,
+        "little": 0.5490196078431372
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|all|0": {
+      "n": 58,
+      "views": 3,
+      "correct": 109,
+      "total": 174,
+      "family_macro": 0.6275252525252525,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.5151515151515151,
+        "6": 0.6666666666666666,
+        "7": 0.6,
+        "10": 0.638888888888889,
+        "11": 0.7777777777777777
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6579365079365078,
+        "little": 0.5490196078431372
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|0|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 12,
+      "total": 21,
+      "family_macro": 0.5681818181818181,
+      "families": {
+        "2": 0.5,
+        "3": 0.6363636363636364
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6428571428571428,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|0|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 42,
+      "total": 63,
+      "family_macro": 0.6590909090909092,
+      "families": {
+        "2": 0.5,
+        "3": 0.8181818181818182
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7857142857142857,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|0|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 43,
+      "total": 63,
+      "family_macro": 0.6787878787878787,
+      "families": {
+        "2": 0.6,
+        "3": 0.7575757575757575
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8095238095238095,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|0|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 42,
+      "total": 63,
+      "family_macro": 0.6681818181818182,
+      "families": {
+        "2": 0.7,
+        "3": 0.6363636363636364
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7857142857142857,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|0|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 34,
+      "total": 63,
+      "family_macro": 0.5409090909090909,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.5151515151515151
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5952380952380953,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|1|clean": {
+      "n": 13,
+      "views": 1,
+      "correct": 7,
+      "total": 13,
+      "family_macro": 0.4666666666666667,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|1|20": {
+      "n": 13,
+      "views": 3,
+      "correct": 21,
+      "total": 39,
+      "family_macro": 0.4666666666666667,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|1|10": {
+      "n": 13,
+      "views": 3,
+      "correct": 23,
+      "total": 39,
+      "family_macro": 0.5777777777777777,
+      "families": {
+        "6": 0.5555555555555555,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5166666666666666,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|1|5": {
+      "n": 13,
+      "views": 3,
+      "correct": 21,
+      "total": 39,
+      "family_macro": 0.5055555555555555,
+      "families": {
+        "6": 0.4444444444444444,
+        "7": 0.5666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|1|0": {
+      "n": 13,
+      "views": 3,
+      "correct": 24,
+      "total": 39,
+      "family_macro": 0.6333333333333333,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.55,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 18,
+      "total": 24,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.75,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 56,
+      "total": 72,
+      "family_macro": 0.7777777777777777,
+      "families": {
+        "10": 0.75,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8958333333333333,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 55,
+      "total": 72,
+      "family_macro": 0.7638888888888888,
+      "families": {
+        "10": 0.6944444444444443,
+        "11": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8541666666666666,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 54,
+      "total": 72,
+      "family_macro": 0.75,
+      "families": {
+        "10": 0.6944444444444445,
+        "11": 0.8055555555555555
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8541666666666667,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|mark|confirm_qualified|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 51,
+      "total": 72,
+      "family_macro": 0.7083333333333333,
+      "families": {
+        "10": 0.638888888888889,
+        "11": 0.7777777777777777
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7916666666666666,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|neighbor|dev|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.3333333333333333,
+        "4": 0.5,
+        "5": 0.4166666666666667,
+        "8": 0.6666666666666666,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 127,
+      "total": 216,
+      "family_macro": 0.5879629629629629,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5,
+        "4": 0.5,
+        "5": 0.6944444444444443,
+        "8": 0.75,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6319444444444444,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 124,
+      "total": 216,
+      "family_macro": 0.5740740740740741,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5,
+        "4": 0.5277777777777778,
+        "5": 0.6388888888888888,
+        "8": 0.6666666666666666,
+        "9": 0.47222222222222227
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5138888888888888
+      }
+    },
+    "mark_qualified|neighbor|dev|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 122,
+      "total": 216,
+      "family_macro": 0.5648148148148148,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5,
+        "4": 0.5277777777777778,
+        "5": 0.638888888888889,
+        "8": 0.611111111111111,
+        "9": 0.5000000000000001
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5277777777777778
+      }
+    },
+    "mark_qualified|neighbor|dev|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 125,
+      "total": 216,
+      "family_macro": 0.5787037037037036,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5,
+        "4": 0.6388888888888888,
+        "5": 0.6388888888888888,
+        "8": 0.6944444444444443,
+        "9": 0.3611111111111111
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5972222222222222,
+        "little": 0.5416666666666666
+      }
+    },
+    "mark_qualified|neighbor|dev|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 11,
+      "total": 24,
+      "family_macro": 0.45833333333333337,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.3333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4375,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 11,
+      "total": 24,
+      "family_macro": 0.45833333333333337,
+      "families": {
+        "4": 0.5,
+        "5": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4375,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 43,
+      "total": 72,
+      "family_macro": 0.5972222222222221,
+      "families": {
+        "4": 0.5,
+        "5": 0.6944444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "4": 0.5277777777777778,
+        "5": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333334,
+      "families": {
+        "4": 0.5277777777777778,
+        "5": 0.638888888888889
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333334,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 46,
+      "total": 72,
+      "family_macro": 0.6388888888888888,
+      "families": {
+        "4": 0.6388888888888888,
+        "5": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.6666666666666666
+      }
+    },
+    "mark_qualified|neighbor|dev|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 14,
+      "total": 24,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "8": 0.6666666666666666,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 45,
+      "total": 72,
+      "family_macro": 0.625,
+      "families": {
+        "8": 0.75,
+        "9": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6875,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "8": 0.6666666666666666,
+        "9": 0.47222222222222227
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.4583333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "8": 0.611111111111111,
+        "9": 0.5000000000000001
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777777,
+      "families": {
+        "8": 0.6944444444444443,
+        "9": 0.3611111111111111
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.4583333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|all|clean": {
+      "n": 63,
+      "views": 1,
+      "correct": 30,
+      "total": 63,
+      "family_macro": 0.4785353535353536,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.3333333333333333,
+        "4": 0.5,
+        "5": 0.3,
+        "8": 0.7,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5088932806324111,
+        "little": 0.3888888888888889
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|all|20": {
+      "n": 63,
+      "views": 3,
+      "correct": 106,
+      "total": 189,
+      "family_macro": 0.561868686868687,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5,
+        "4": 0.5,
+        "5": 0.6333333333333333,
+        "8": 0.7,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6284584980237153,
+        "little": 0.3888888888888889
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|all|10": {
+      "n": 63,
+      "views": 3,
+      "correct": 104,
+      "total": 189,
+      "family_macro": 0.547516835016835,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5,
+        "4": 0.4583333333333333,
+        "5": 0.5666666666666667,
+        "8": 0.6666666666666666,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6133069828722002,
+        "little": 0.3888888888888889
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|all|5": {
+      "n": 63,
+      "views": 3,
+      "correct": 100,
+      "total": 189,
+      "family_macro": 0.5248316498316499,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5,
+        "4": 0.41666666666666663,
+        "5": 0.6,
+        "8": 0.5666666666666667,
+        "9": 0.45454545454545464
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5774044795783926,
+        "little": 0.4074074074074074
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|all|0": {
+      "n": 63,
+      "views": 3,
+      "correct": 105,
+      "total": 189,
+      "family_macro": 0.5540824915824916,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5,
+        "4": 0.45833333333333326,
+        "5": 0.5999999999999999,
+        "8": 0.7333333333333333,
+        "9": 0.3939393939393939
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5912384716732544,
+        "little": 0.462962962962963
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 11,
+      "total": 24,
+      "family_macro": 0.45833333333333337,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.3333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4375,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "0": 0.5833333333333334,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "0": 0.611111111111111,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "0": 0.6388888888888888,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|1|clean": {
+      "n": 18,
+      "views": 1,
+      "correct": 7,
+      "total": 18,
+      "family_macro": 0.4,
+      "families": {
+        "4": 0.5,
+        "5": 0.3
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.42857142857142855,
+        "little": 0.25
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|1|20": {
+      "n": 18,
+      "views": 3,
+      "correct": 31,
+      "total": 54,
+      "family_macro": 0.5666666666666667,
+      "families": {
+        "4": 0.5,
+        "5": 0.6333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6666666666666667,
+        "little": 0.25
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|1|10": {
+      "n": 18,
+      "views": 3,
+      "correct": 28,
+      "total": 54,
+      "family_macro": 0.5125,
+      "families": {
+        "4": 0.4583333333333333,
+        "5": 0.5666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5952380952380953,
+        "little": 0.25
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|1|5": {
+      "n": 18,
+      "views": 3,
+      "correct": 28,
+      "total": 54,
+      "family_macro": 0.5083333333333333,
+      "families": {
+        "4": 0.41666666666666663,
+        "5": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.3333333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|1|0": {
+      "n": 18,
+      "views": 3,
+      "correct": 29,
+      "total": 54,
+      "family_macro": 0.5291666666666666,
+      "families": {
+        "4": 0.45833333333333326,
+        "5": 0.5999999999999999
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.41666666666666663
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|2|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 12,
+      "total": 21,
+      "family_macro": 0.5772727272727273,
+      "families": {
+        "8": 0.7,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6607142857142857,
+        "little": 0.3333333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|2|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 36,
+      "total": 63,
+      "family_macro": 0.5772727272727273,
+      "families": {
+        "8": 0.7,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6607142857142857,
+        "little": 0.3333333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|2|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 35,
+      "total": 63,
+      "family_macro": 0.5606060606060606,
+      "families": {
+        "8": 0.6666666666666666,
+        "9": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6369047619047619,
+        "little": 0.3333333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|2|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 32,
+      "total": 63,
+      "family_macro": 0.5106060606060606,
+      "families": {
+        "8": 0.5666666666666667,
+        "9": 0.45454545454545464
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5744047619047619,
+        "little": 0.3333333333333333
+      }
+    },
+    "mark_qualified|neighbor|dev_qualified|2|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 35,
+      "total": 63,
+      "family_macro": 0.5636363636363636,
+      "families": {
+        "8": 0.7333333333333333,
+        "9": 0.3939393939393939
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5922619047619048,
+        "little": 0.4444444444444444
+      }
+    },
+    "mark_qualified|neighbor|confirm|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.4166666666666667,
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666667,
+        "little": 0.4583333333333333
+      }
+    },
+    "mark_qualified|neighbor|confirm|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 110,
+      "total": 216,
+      "family_macro": 0.5092592592592592,
+      "families": {
+        "2": 0.6388888888888888,
+        "3": 0.4166666666666667,
+        "6": 0.5,
+        "7": 0.5,
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5069444444444444,
+        "little": 0.5138888888888888
+      }
+    },
+    "mark_qualified|neighbor|confirm|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 113,
+      "total": 216,
+      "family_macro": 0.5231481481481481,
+      "families": {
+        "2": 0.5833333333333334,
+        "3": 0.4444444444444445,
+        "6": 0.5,
+        "7": 0.5833333333333334,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5138888888888888,
+        "little": 0.5416666666666666
+      }
+    },
+    "mark_qualified|neighbor|confirm|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 115,
+      "total": 216,
+      "family_macro": 0.5324074074074073,
+      "families": {
+        "2": 0.5555555555555556,
+        "3": 0.47222222222222227,
+        "6": 0.4444444444444444,
+        "7": 0.6944444444444443,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5555555555555555,
+        "little": 0.4861111111111111
+      }
+    },
+    "mark_qualified|neighbor|confirm|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 111,
+      "total": 216,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "2": 0.5,
+        "3": 0.4444444444444445,
+        "6": 0.4166666666666667,
+        "7": 0.6944444444444443,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5208333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 14,
+      "total": 24,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777778,
+      "families": {
+        "2": 0.6388888888888888,
+        "3": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.513888888888889,
+      "families": {
+        "2": 0.5833333333333334,
+        "3": 0.4444444444444445
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5208333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.513888888888889,
+      "families": {
+        "2": 0.5555555555555556,
+        "3": 0.47222222222222227
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5208333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 34,
+      "total": 72,
+      "family_macro": 0.4722222222222222,
+      "families": {
+        "2": 0.5,
+        "3": 0.4444444444444445
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4583333333333333,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 11,
+      "total": 24,
+      "family_macro": 0.45833333333333337,
+      "families": {
+        "6": 0.5,
+        "7": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.375
+      }
+    },
+    "mark_qualified|neighbor|confirm|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.5,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47916666666666663,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|neighbor|confirm|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "6": 0.5,
+        "7": 0.5833333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5208333333333333,
+        "little": 0.5833333333333333
+      }
+    },
+    "mark_qualified|neighbor|confirm|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "6": 0.4444444444444444,
+        "7": 0.6944444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333333,
+        "little": 0.41666666666666663
+      }
+    },
+    "mark_qualified|neighbor|confirm|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555555,
+      "families": {
+        "6": 0.4166666666666667,
+        "7": 0.6944444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666666,
+        "little": 0.45833333333333337
+      }
+    },
+    "mark_qualified|neighbor|confirm|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|neighbor|confirm|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|neighbor|confirm|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|all|clean": {
+      "n": 58,
+      "views": 1,
+      "correct": 30,
+      "total": 58,
+      "family_macro": 0.49797979797979797,
+      "families": {
+        "2": 0.7,
+        "3": 0.45454545454545453,
+        "6": 0.3333333333333333,
+        "7": 0.5,
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.536904761904762,
+        "little": 0.47058823529411764
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|all|20": {
+      "n": 58,
+      "views": 3,
+      "correct": 88,
+      "total": 174,
+      "family_macro": 0.48838383838383836,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.36363636363636365,
+        "6": 0.3333333333333333,
+        "7": 0.5666666666666667,
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4964285714285714,
+        "little": 0.5294117647058824
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|all|10": {
+      "n": 58,
+      "views": 3,
+      "correct": 90,
+      "total": 174,
+      "family_macro": 0.49806397306397304,
+      "families": {
+        "2": 0.6,
+        "3": 0.393939393939394,
+        "6": 0.3333333333333333,
+        "7": 0.6333333333333333,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5043650793650793,
+        "little": 0.5490196078431372
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|all|5": {
+      "n": 58,
+      "views": 3,
+      "correct": 96,
+      "total": 174,
+      "family_macro": 0.5308922558922559,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.42424242424242425,
+        "6": 0.3333333333333333,
+        "7": 0.8333333333333333,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5519841269841269,
+        "little": 0.5490196078431372
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|all|0": {
+      "n": 58,
+      "views": 3,
+      "correct": 91,
+      "total": 174,
+      "family_macro": 0.49065656565656574,
+      "families": {
+        "2": 0.5,
+        "3": 0.393939393939394,
+        "6": 0.2222222222222222,
+        "7": 0.8,
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5123015873015873,
+        "little": 0.5490196078431372
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|0|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 12,
+      "total": 21,
+      "family_macro": 0.5772727272727273,
+      "families": {
+        "2": 0.7,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6428571428571428,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|0|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 32,
+      "total": 63,
+      "family_macro": 0.5151515151515151,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.36363636363636365
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5476190476190476,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|0|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 31,
+      "total": 63,
+      "family_macro": 0.49696969696969695,
+      "families": {
+        "2": 0.6,
+        "3": 0.393939393939394
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5238095238095238,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|0|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 31,
+      "total": 63,
+      "family_macro": 0.4954545454545455,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.42424242424242425
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5238095238095238,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|0|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 28,
+      "total": 63,
+      "family_macro": 0.446969696969697,
+      "families": {
+        "2": 0.5,
+        "3": 0.393939393939394
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45238095238095233,
+        "little": 0.42857142857142855
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|1|clean": {
+      "n": 13,
+      "views": 1,
+      "correct": 6,
+      "total": 13,
+      "family_macro": 0.41666666666666663,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.45,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|1|20": {
+      "n": 13,
+      "views": 3,
+      "correct": 20,
+      "total": 39,
+      "family_macro": 0.44999999999999996,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.5666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.41666666666666663,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|1|10": {
+      "n": 13,
+      "views": 3,
+      "correct": 22,
+      "total": 39,
+      "family_macro": 0.4833333333333333,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.6333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4833333333333333,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|1|5": {
+      "n": 13,
+      "views": 3,
+      "correct": 28,
+      "total": 39,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "6": 0.3333333333333333,
+        "7": 0.8333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6555555555555556,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|1|0": {
+      "n": 13,
+      "views": 3,
+      "correct": 26,
+      "total": 39,
+      "family_macro": 0.5111111111111111,
+      "families": {
+        "6": 0.2222222222222222,
+        "7": 0.8
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6055555555555555,
+        "little": 1.0
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "mark_qualified|neighbor|confirm_qualified|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5416666666666667
+      }
+    },
+    "neighbor_qualified|mark|dev|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 48,
+      "total": 72,
+      "family_macro": 0.6666666666666666,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.9166666666666666,
+        "4": 0.5,
+        "5": 0.5,
+        "8": 0.75,
+        "9": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.75
+      }
+    },
+    "neighbor_qualified|mark|dev|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 135,
+      "total": 216,
+      "family_macro": 0.625,
+      "families": {
+        "0": 0.7777777777777777,
+        "1": 0.7222222222222222,
+        "4": 0.5,
+        "5": 0.4444444444444444,
+        "8": 0.6666666666666666,
+        "9": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|mark|dev|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 132,
+      "total": 216,
+      "family_macro": 0.611111111111111,
+      "families": {
+        "0": 0.8055555555555555,
+        "1": 0.5277777777777778,
+        "4": 0.5,
+        "5": 0.47222222222222215,
+        "8": 0.75,
+        "9": 0.6111111111111112
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5833333333333334
+      }
+    },
+    "neighbor_qualified|mark|dev|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 129,
+      "total": 216,
+      "family_macro": 0.5972222222222222,
+      "families": {
+        "0": 0.75,
+        "1": 0.5277777777777778,
+        "4": 0.5,
+        "5": 0.5,
+        "8": 0.638888888888889,
+        "9": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5416666666666666
+      }
+    },
+    "neighbor_qualified|mark|dev|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 128,
+      "total": 216,
+      "family_macro": 0.5925925925925926,
+      "families": {
+        "0": 0.75,
+        "1": 0.5,
+        "4": 0.47222222222222215,
+        "5": 0.5277777777777778,
+        "8": 0.6666666666666666,
+        "9": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.611111111111111
+      }
+    },
+    "neighbor_qualified|mark|dev|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 19,
+      "total": 24,
+      "family_macro": 0.7916666666666666,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.9166666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6875,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|mark|dev|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 54,
+      "total": 72,
+      "family_macro": 0.75,
+      "families": {
+        "0": 0.7777777777777777,
+        "1": 0.7222222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7083333333333333,
+        "little": 0.8333333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 48,
+      "total": 72,
+      "family_macro": 0.6666666666666666,
+      "families": {
+        "0": 0.8055555555555555,
+        "1": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333334,
+        "little": 0.7083333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 46,
+      "total": 72,
+      "family_macro": 0.6388888888888888,
+      "families": {
+        "0": 0.75,
+        "1": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333334,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|mark|dev|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 45,
+      "total": 72,
+      "family_macro": 0.625,
+      "families": {
+        "0": 0.75,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333333,
+        "little": 0.5833333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "4": 0.5,
+        "5": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4375,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|mark|dev|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 34,
+      "total": 72,
+      "family_macro": 0.4722222222222222,
+      "families": {
+        "4": 0.5,
+        "5": 0.4444444444444444
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.4583333333333333,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|dev|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "4": 0.5,
+        "5": 0.47222222222222215
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47916666666666663,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|dev|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "4": 0.5,
+        "5": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|dev|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "4": 0.47222222222222215,
+        "5": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.41666666666666663,
+        "little": 0.6666666666666666
+      }
+    },
+    "neighbor_qualified|mark|dev|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 17,
+      "total": 24,
+      "family_macro": 0.7083333333333333,
+      "families": {
+        "8": 0.75,
+        "9": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|mark|dev|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 47,
+      "total": 72,
+      "family_macro": 0.6527777777777777,
+      "families": {
+        "8": 0.6666666666666666,
+        "9": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7083333333333333,
+        "little": 0.5416666666666667
+      }
+    },
+    "neighbor_qualified|mark|dev|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 49,
+      "total": 72,
+      "family_macro": 0.6805555555555556,
+      "families": {
+        "8": 0.75,
+        "9": 0.6111111111111112
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.5416666666666667
+      }
+    },
+    "neighbor_qualified|mark|dev|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 47,
+      "total": 72,
+      "family_macro": 0.6527777777777778,
+      "families": {
+        "8": 0.638888888888889,
+        "9": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7291666666666666,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|dev|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 47,
+      "total": 72,
+      "family_macro": 0.6527777777777777,
+      "families": {
+        "8": 0.6666666666666666,
+        "9": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6875,
+        "little": 0.5833333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|all|clean": {
+      "n": 63,
+      "views": 1,
+      "correct": 45,
+      "total": 63,
+      "family_macro": 0.7059343434343434,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.9166666666666666,
+        "4": 0.625,
+        "5": 0.5,
+        "8": 0.8,
+        "9": 0.7272727272727273
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6452569169960474,
+        "little": 0.8888888888888888
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|all|20": {
+      "n": 63,
+      "views": 3,
+      "correct": 126,
+      "total": 189,
+      "family_macro": 0.6592171717171718,
+      "families": {
+        "0": 0.7777777777777777,
+        "1": 0.7222222222222222,
+        "4": 0.625,
+        "5": 0.3333333333333333,
+        "8": 0.8,
+        "9": 0.6969696969696969
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6663372859025033,
+        "little": 0.6666666666666666
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|all|10": {
+      "n": 63,
+      "views": 3,
+      "correct": 120,
+      "total": 189,
+      "family_macro": 0.6319444444444443,
+      "families": {
+        "0": 0.8055555555555555,
+        "1": 0.5277777777777778,
+        "4": 0.625,
+        "5": 0.3666666666666666,
+        "8": 0.7999999999999999,
+        "9": 0.6666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6436100131752306,
+        "little": 0.6111111111111112
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|all|5": {
+      "n": 63,
+      "views": 3,
+      "correct": 120,
+      "total": 189,
+      "family_macro": 0.6327861952861954,
+      "families": {
+        "0": 0.75,
+        "1": 0.5277777777777778,
+        "4": 0.625,
+        "5": 0.4666666666666666,
+        "8": 0.7,
+        "9": 0.7272727272727273
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6508563899868247,
+        "little": 0.5925925925925926
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|all|0": {
+      "n": 63,
+      "views": 3,
+      "correct": 115,
+      "total": 189,
+      "family_macro": 0.6055555555555555,
+      "families": {
+        "0": 0.75,
+        "1": 0.5,
+        "4": 0.5833333333333333,
+        "5": 0.4333333333333333,
+        "8": 0.7,
+        "9": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5994729907773386,
+        "little": 0.6296296296296297
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 19,
+      "total": 24,
+      "family_macro": 0.7916666666666666,
+      "families": {
+        "0": 0.6666666666666666,
+        "1": 0.9166666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6875,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 54,
+      "total": 72,
+      "family_macro": 0.75,
+      "families": {
+        "0": 0.7777777777777777,
+        "1": 0.7222222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7083333333333333,
+        "little": 0.8333333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 48,
+      "total": 72,
+      "family_macro": 0.6666666666666666,
+      "families": {
+        "0": 0.8055555555555555,
+        "1": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333334,
+        "little": 0.7083333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 46,
+      "total": 72,
+      "family_macro": 0.6388888888888888,
+      "families": {
+        "0": 0.75,
+        "1": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333334,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 45,
+      "total": 72,
+      "family_macro": 0.625,
+      "families": {
+        "0": 0.75,
+        "1": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333333,
+        "little": 0.5833333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|1|clean": {
+      "n": 18,
+      "views": 1,
+      "correct": 10,
+      "total": 18,
+      "family_macro": 0.5625,
+      "families": {
+        "4": 0.625,
+        "5": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.75
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|1|20": {
+      "n": 18,
+      "views": 3,
+      "correct": 25,
+      "total": 54,
+      "family_macro": 0.47916666666666663,
+      "families": {
+        "4": 0.625,
+        "5": 0.3333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5238095238095238,
+        "little": 0.25
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|1|10": {
+      "n": 18,
+      "views": 3,
+      "correct": 26,
+      "total": 54,
+      "family_macro": 0.4958333333333333,
+      "families": {
+        "4": 0.625,
+        "5": 0.3666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5476190476190477,
+        "little": 0.25
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|1|5": {
+      "n": 18,
+      "views": 3,
+      "correct": 29,
+      "total": 54,
+      "family_macro": 0.5458333333333333,
+      "families": {
+        "4": 0.625,
+        "5": 0.4666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.41666666666666663
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|1|0": {
+      "n": 18,
+      "views": 3,
+      "correct": 27,
+      "total": 54,
+      "family_macro": 0.5083333333333333,
+      "families": {
+        "4": 0.5833333333333333,
+        "5": 0.4333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47619047619047616,
+        "little": 0.5833333333333333
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|2|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 16,
+      "total": 21,
+      "family_macro": 0.7636363636363637,
+      "families": {
+        "8": 0.8,
+        "9": 0.7272727272727273
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7321428571428572,
+        "little": 0.8333333333333334
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|2|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 47,
+      "total": 63,
+      "family_macro": 0.7484848484848485,
+      "families": {
+        "8": 0.8,
+        "9": 0.6969696969696969
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7529761904761905,
+        "little": 0.7222222222222222
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|2|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 46,
+      "total": 63,
+      "family_macro": 0.7333333333333334,
+      "families": {
+        "8": 0.7999999999999999,
+        "9": 0.6666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7351190476190476,
+        "little": 0.7222222222222222
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|2|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 45,
+      "total": 63,
+      "family_macro": 0.7136363636363636,
+      "families": {
+        "8": 0.7,
+        "9": 0.7272727272727273
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7351190476190476,
+        "little": 0.6666666666666666
+      }
+    },
+    "neighbor_qualified|mark|dev_qualified|2|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 43,
+      "total": 63,
+      "family_macro": 0.6833333333333333,
+      "families": {
+        "8": 0.7,
+        "9": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.663690476190476,
+        "little": 0.7222222222222222
+      }
+    },
+    "neighbor_qualified|mark|confirm|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444443,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.4166666666666667,
+        "6": 0.5,
+        "7": 0.5,
+        "10": 0.6666666666666666,
+        "11": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333334,
+        "little": 0.4166666666666667
+      }
+    },
+    "neighbor_qualified|mark|confirm|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 128,
+      "total": 216,
+      "family_macro": 0.5925925925925926,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.5,
+        "10": 0.6666666666666666,
+        "11": 0.7222222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6388888888888888,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 123,
+      "total": 216,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "2": 0.5555555555555555,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.5,
+        "10": 0.611111111111111,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666667,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 114,
+      "total": 216,
+      "family_macro": 0.5277777777777778,
+      "families": {
+        "2": 0.5,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.47222222222222215,
+        "10": 0.5555555555555556,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666667,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 114,
+      "total": 216,
+      "family_macro": 0.5277777777777778,
+      "families": {
+        "2": 0.5,
+        "3": 0.5,
+        "6": 0.5,
+        "7": 0.5,
+        "10": 0.5277777777777778,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666667,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 13,
+      "total": 24,
+      "family_macro": 0.5416666666666666,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6875,
+        "little": 0.25
+      }
+    },
+    "neighbor_qualified|mark|confirm|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 38,
+      "total": 72,
+      "family_macro": 0.5277777777777777,
+      "families": {
+        "2": 0.5555555555555555,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "2": 0.5,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "2": 0.5,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.5,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.5,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.5,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "6": 0.5,
+        "7": 0.47222222222222215
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47916666666666663,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 36,
+      "total": 72,
+      "family_macro": 0.5,
+      "families": {
+        "6": 0.5,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 16,
+      "total": 24,
+      "family_macro": 0.6666666666666666,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 50,
+      "total": 72,
+      "family_macro": 0.6944444444444444,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.7222222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7916666666666666,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 49,
+      "total": 72,
+      "family_macro": 0.6805555555555556,
+      "families": {
+        "10": 0.611111111111111,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7708333333333333,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 43,
+      "total": 72,
+      "family_macro": 0.5972222222222222,
+      "families": {
+        "10": 0.5555555555555556,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333334,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|all|clean": {
+      "n": 58,
+      "views": 1,
+      "correct": 36,
+      "total": 58,
+      "family_macro": 0.6257575757575757,
+      "families": {
+        "2": 0.7,
+        "3": 0.45454545454545453,
+        "6": 0.6666666666666666,
+        "7": 0.6,
+        "10": 0.6666666666666666,
+        "11": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.680952380952381,
+        "little": 0.47058823529411764
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|all|20": {
+      "n": 58,
+      "views": 3,
+      "correct": 107,
+      "total": 174,
+      "family_macro": 0.6183501683501683,
+      "families": {
+        "2": 0.6,
+        "3": 0.45454545454545453,
+        "6": 0.6666666666666666,
+        "7": 0.6,
+        "10": 0.6666666666666666,
+        "11": 0.7222222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6499999999999999,
+        "little": 0.5294117647058824
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|all|10": {
+      "n": 58,
+      "views": 3,
+      "correct": 105,
+      "total": 174,
+      "family_macro": 0.6081649831649832,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.45454545454545453,
+        "6": 0.6666666666666666,
+        "7": 0.6,
+        "10": 0.611111111111111,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6341269841269841,
+        "little": 0.5294117647058824
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|all|5": {
+      "n": 58,
+      "views": 3,
+      "correct": 96,
+      "total": 174,
+      "family_macro": 0.5637205387205386,
+      "families": {
+        "2": 0.5,
+        "3": 0.45454545454545453,
+        "6": 0.6666666666666666,
+        "7": 0.5666666666666667,
+        "10": 0.5555555555555556,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5611111111111111,
+        "little": 0.5294117647058824
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|all|0": {
+      "n": 58,
+      "views": 3,
+      "correct": 96,
+      "total": 174,
+      "family_macro": 0.5646464646464646,
+      "families": {
+        "2": 0.5,
+        "3": 0.45454545454545453,
+        "6": 0.6666666666666666,
+        "7": 0.6,
+        "10": 0.5277777777777778,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5611111111111111,
+        "little": 0.5294117647058824
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|0|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 12,
+      "total": 21,
+      "family_macro": 0.5772727272727273,
+      "families": {
+        "2": 0.7,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7142857142857143,
+        "little": 0.2857142857142857
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|0|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 33,
+      "total": 63,
+      "family_macro": 0.5272727272727272,
+      "families": {
+        "2": 0.6,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5714285714285714,
+        "little": 0.42857142857142855
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|0|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 32,
+      "total": 63,
+      "family_macro": 0.5106060606060606,
+      "families": {
+        "2": 0.5666666666666667,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5476190476190476,
+        "little": 0.42857142857142855
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|0|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 30,
+      "total": 63,
+      "family_macro": 0.4772727272727273,
+      "families": {
+        "2": 0.5,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.42857142857142855
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|0|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 30,
+      "total": 63,
+      "family_macro": 0.4772727272727273,
+      "families": {
+        "2": 0.5,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.42857142857142855
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|1|clean": {
+      "n": 13,
+      "views": 1,
+      "correct": 8,
+      "total": 13,
+      "family_macro": 0.6333333333333333,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.55,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|1|20": {
+      "n": 13,
+      "views": 3,
+      "correct": 24,
+      "total": 39,
+      "family_macro": 0.6333333333333333,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.55,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|1|10": {
+      "n": 13,
+      "views": 3,
+      "correct": 24,
+      "total": 39,
+      "family_macro": 0.6333333333333333,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.55,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|1|5": {
+      "n": 13,
+      "views": 3,
+      "correct": 23,
+      "total": 39,
+      "family_macro": 0.6166666666666667,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.5666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5222222222222221,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|1|0": {
+      "n": 13,
+      "views": 3,
+      "correct": 24,
+      "total": 39,
+      "family_macro": 0.6333333333333333,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.6
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5499999999999999,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 16,
+      "total": 24,
+      "family_macro": 0.6666666666666666,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.6666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 50,
+      "total": 72,
+      "family_macro": 0.6944444444444444,
+      "families": {
+        "10": 0.6666666666666666,
+        "11": 0.7222222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7916666666666666,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 49,
+      "total": 72,
+      "family_macro": 0.6805555555555556,
+      "families": {
+        "10": 0.611111111111111,
+        "11": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7708333333333333,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 43,
+      "total": 72,
+      "family_macro": 0.5972222222222222,
+      "families": {
+        "10": 0.5555555555555556,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6458333333333334,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|mark|confirm_qualified|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 42,
+      "total": 72,
+      "family_macro": 0.5833333333333333,
+      "families": {
+        "10": 0.5277777777777778,
+        "11": 0.6388888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|dev|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 63,
+      "total": 72,
+      "family_macro": 0.875,
+      "families": {
+        "0": 0.9166666666666666,
+        "1": 0.9166666666666666,
+        "4": 0.75,
+        "5": 0.8333333333333334,
+        "8": 0.9166666666666666,
+        "9": 0.9166666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9166666666666667,
+        "little": 0.7916666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|dev|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 190,
+      "total": 216,
+      "family_macro": 0.8796296296296297,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.9444444444444443,
+        "4": 0.6944444444444443,
+        "5": 0.75,
+        "8": 0.9166666666666666,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9166666666666665,
+        "little": 0.8055555555555555
+      }
+    },
+    "neighbor_qualified|neighbor|dev|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 191,
+      "total": 216,
+      "family_macro": 0.8842592592592592,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.8888888888888888,
+        "4": 0.75,
+        "5": 0.7222222222222222,
+        "8": 0.9722222222222222,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.923611111111111,
+        "little": 0.8055555555555555
+      }
+    },
+    "neighbor_qualified|neighbor|dev|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 190,
+      "total": 216,
+      "family_macro": 0.8796296296296297,
+      "families": {
+        "0": 0.9444444444444443,
+        "1": 0.9722222222222222,
+        "4": 0.6944444444444443,
+        "5": 0.7222222222222223,
+        "8": 0.9444444444444445,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9166666666666665,
+        "little": 0.8055555555555557
+      }
+    },
+    "neighbor_qualified|neighbor|dev|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 169,
+      "total": 216,
+      "family_macro": 0.7824074074074074,
+      "families": {
+        "0": 0.8333333333333334,
+        "1": 0.7222222222222223,
+        "4": 0.611111111111111,
+        "5": 0.611111111111111,
+        "8": 0.9722222222222222,
+        "9": 0.9444444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.798611111111111,
+        "little": 0.75
+      }
+    },
+    "neighbor_qualified|neighbor|dev|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 22,
+      "total": 24,
+      "family_macro": 0.9166666666666666,
+      "families": {
+        "0": 0.9166666666666666,
+        "1": 0.9166666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 69,
+      "total": 72,
+      "family_macro": 0.9583333333333333,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.9444444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666666,
+        "little": 0.9166666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|dev|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 67,
+      "total": 72,
+      "family_macro": 0.9305555555555556,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.8888888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9583333333333333,
+        "little": 0.875
+      }
+    },
+    "neighbor_qualified|neighbor|dev|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 69,
+      "total": 72,
+      "family_macro": 0.9583333333333333,
+      "families": {
+        "0": 0.9444444444444443,
+        "1": 0.9722222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9375,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 56,
+      "total": 72,
+      "family_macro": 0.7777777777777779,
+      "families": {
+        "0": 0.8333333333333334,
+        "1": 0.7222222222222223
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.8333333333333333
+      }
+    },
+    "neighbor_qualified|neighbor|dev|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 19,
+      "total": 24,
+      "family_macro": 0.7916666666666667,
+      "families": {
+        "4": 0.75,
+        "5": 0.8333333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|neighbor|dev|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 52,
+      "total": 72,
+      "family_macro": 0.7222222222222221,
+      "families": {
+        "4": 0.6944444444444443,
+        "5": 0.75
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7708333333333333,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|neighbor|dev|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 53,
+      "total": 72,
+      "family_macro": 0.7361111111111112,
+      "families": {
+        "4": 0.75,
+        "5": 0.7222222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8125,
+        "little": 0.5833333333333333
+      }
+    },
+    "neighbor_qualified|neighbor|dev|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 51,
+      "total": 72,
+      "family_macro": 0.7083333333333333,
+      "families": {
+        "4": 0.6944444444444443,
+        "5": 0.7222222222222223
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8125,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|dev|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 44,
+      "total": 72,
+      "family_macro": 0.611111111111111,
+      "families": {
+        "4": 0.611111111111111,
+        "5": 0.611111111111111
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6666666666666666,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|dev|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 22,
+      "total": 24,
+      "family_macro": 0.9166666666666666,
+      "families": {
+        "8": 0.9166666666666666,
+        "9": 0.9166666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 0.75
+      }
+    },
+    "neighbor_qualified|neighbor|dev|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 69,
+      "total": 72,
+      "family_macro": 0.9583333333333333,
+      "families": {
+        "8": 0.9166666666666666,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 0.875
+      }
+    },
+    "neighbor_qualified|neighbor|dev|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 71,
+      "total": 72,
+      "family_macro": 0.9861111111111112,
+      "families": {
+        "8": 0.9722222222222222,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 0.9583333333333333
+      }
+    },
+    "neighbor_qualified|neighbor|dev|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 70,
+      "total": 72,
+      "family_macro": 0.9722222222222223,
+      "families": {
+        "8": 0.9444444444444445,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 0.9166666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|dev|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 69,
+      "total": 72,
+      "family_macro": 0.9583333333333333,
+      "families": {
+        "8": 0.9722222222222222,
+        "9": 0.9444444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666666,
+        "little": 0.9166666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|all|clean": {
+      "n": 63,
+      "views": 1,
+      "correct": 60,
+      "total": 63,
+      "family_macro": 0.9513888888888888,
+      "families": {
+        "0": 0.9166666666666666,
+        "1": 0.9166666666666666,
+        "4": 0.875,
+        "5": 1.0,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9328063241106719,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|all|20": {
+      "n": 63,
+      "views": 3,
+      "correct": 181,
+      "total": 189,
+      "family_macro": 0.9555555555555554,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.9444444444444443,
+        "4": 0.9166666666666666,
+        "5": 0.9,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9552042160737813,
+        "little": 0.9629629629629629
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|all|10": {
+      "n": 63,
+      "views": 3,
+      "correct": 179,
+      "total": 189,
+      "family_macro": 0.9476851851851853,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.8888888888888888,
+        "4": 0.9583333333333333,
+        "5": 0.8666666666666666,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.947957839262187,
+        "little": 0.9444444444444444
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|all|5": {
+      "n": 63,
+      "views": 3,
+      "correct": 180,
+      "total": 189,
+      "family_macro": 0.9499999999999998,
+      "families": {
+        "0": 0.9444444444444443,
+        "1": 0.9722222222222222,
+        "4": 0.9166666666666666,
+        "5": 0.8666666666666666,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9328063241106719,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|all|0": {
+      "n": 63,
+      "views": 3,
+      "correct": 159,
+      "total": 189,
+      "family_macro": 0.8430976430976432,
+      "families": {
+        "0": 0.8333333333333334,
+        "1": 0.7222222222222223,
+        "4": 0.8333333333333333,
+        "5": 0.7333333333333333,
+        "8": 0.9666666666666666,
+        "9": 0.9696969696969696
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8148880105401844,
+        "little": 0.9074074074074073
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 22,
+      "total": 24,
+      "family_macro": 0.9166666666666666,
+      "families": {
+        "0": 0.9166666666666666,
+        "1": 0.9166666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.875,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 69,
+      "total": 72,
+      "family_macro": 0.9583333333333333,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.9444444444444443
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666666,
+        "little": 0.9166666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 67,
+      "total": 72,
+      "family_macro": 0.9305555555555556,
+      "families": {
+        "0": 0.9722222222222222,
+        "1": 0.8888888888888888
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9583333333333333,
+        "little": 0.875
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 69,
+      "total": 72,
+      "family_macro": 0.9583333333333333,
+      "families": {
+        "0": 0.9444444444444443,
+        "1": 0.9722222222222222
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9375,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 56,
+      "total": 72,
+      "family_macro": 0.7777777777777779,
+      "families": {
+        "0": 0.8333333333333334,
+        "1": 0.7222222222222223
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.75,
+        "little": 0.8333333333333333
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|1|clean": {
+      "n": 18,
+      "views": 1,
+      "correct": 17,
+      "total": 18,
+      "family_macro": 0.9375,
+      "families": {
+        "4": 0.875,
+        "5": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9285714285714286,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|1|20": {
+      "n": 18,
+      "views": 3,
+      "correct": 49,
+      "total": 54,
+      "family_macro": 0.9083333333333333,
+      "families": {
+        "4": 0.9166666666666666,
+        "5": 0.9
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8809523809523809,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|1|10": {
+      "n": 18,
+      "views": 3,
+      "correct": 49,
+      "total": 54,
+      "family_macro": 0.9124999999999999,
+      "families": {
+        "4": 0.9583333333333333,
+        "5": 0.8666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8809523809523809,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|1|5": {
+      "n": 18,
+      "views": 3,
+      "correct": 48,
+      "total": 54,
+      "family_macro": 0.8916666666666666,
+      "families": {
+        "4": 0.9166666666666666,
+        "5": 0.8666666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.8571428571428571,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|1|0": {
+      "n": 18,
+      "views": 3,
+      "correct": 42,
+      "total": 54,
+      "family_macro": 0.7833333333333332,
+      "families": {
+        "4": 0.8333333333333333,
+        "5": 0.7333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7142857142857142,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|2|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 21,
+      "total": 21,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|2|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 63,
+      "total": 63,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|2|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 63,
+      "total": 63,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|2|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 63,
+      "total": 63,
+      "family_macro": 1.0,
+      "families": {
+        "8": 1.0,
+        "9": 1.0
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 1.0,
+        "little": 1.0
+      }
+    },
+    "neighbor_qualified|neighbor|dev_qualified|2|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 61,
+      "total": 63,
+      "family_macro": 0.968181818181818,
+      "families": {
+        "8": 0.9666666666666666,
+        "9": 0.9696969696969696
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.9791666666666666,
+        "little": 0.9444444444444443
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|all|clean": {
+      "n": 72,
+      "views": 1,
+      "correct": 40,
+      "total": 72,
+      "family_macro": 0.5555555555555556,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5833333333333334,
+        "6": 0.5833333333333334,
+        "7": 0.5,
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5416666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|all|20": {
+      "n": 72,
+      "views": 3,
+      "correct": 111,
+      "total": 216,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.47222222222222215,
+        "6": 0.5833333333333334,
+        "7": 0.4444444444444444,
+        "10": 0.47222222222222215,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.4583333333333333
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|all|10": {
+      "n": 72,
+      "views": 3,
+      "correct": 107,
+      "total": 216,
+      "family_macro": 0.4953703703703703,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.5277777777777778,
+        "6": 0.638888888888889,
+        "7": 0.3888888888888889,
+        "10": 0.3055555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5277777777777777,
+        "little": 0.4305555555555555
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|all|5": {
+      "n": 72,
+      "views": 3,
+      "correct": 113,
+      "total": 216,
+      "family_macro": 0.5231481481481481,
+      "families": {
+        "2": 0.7222222222222222,
+        "3": 0.611111111111111,
+        "6": 0.5555555555555555,
+        "7": 0.4166666666666666,
+        "10": 0.3333333333333333,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5486111111111112,
+        "little": 0.47222222222222215
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|all|0": {
+      "n": 72,
+      "views": 3,
+      "correct": 104,
+      "total": 216,
+      "family_macro": 0.48148148148148145,
+      "families": {
+        "2": 0.75,
+        "3": 0.5,
+        "6": 0.47222222222222215,
+        "7": 0.4166666666666667,
+        "10": 0.25,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.48611111111111105,
+        "little": 0.47222222222222215
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|0|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 15,
+      "total": 24,
+      "family_macro": 0.625,
+      "families": {
+        "2": 0.6666666666666666,
+        "3": 0.5833333333333334
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.625
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|0|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 39,
+      "total": 72,
+      "family_macro": 0.5416666666666666,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.47222222222222215
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333333,
+        "little": 0.4583333333333333
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|0|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 41,
+      "total": 72,
+      "family_macro": 0.5694444444444444,
+      "families": {
+        "2": 0.611111111111111,
+        "3": 0.5277777777777778
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666667,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|0|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 48,
+      "total": 72,
+      "family_macro": 0.6666666666666666,
+      "families": {
+        "2": 0.7222222222222222,
+        "3": 0.611111111111111
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.7083333333333333,
+        "little": 0.5833333333333333
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|0|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 45,
+      "total": 72,
+      "family_macro": 0.625,
+      "families": {
+        "2": 0.75,
+        "3": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6041666666666667,
+        "little": 0.6666666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|1|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 13,
+      "total": 24,
+      "family_macro": 0.5416666666666667,
+      "families": {
+        "6": 0.5833333333333334,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|1|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.5138888888888888,
+      "families": {
+        "6": 0.5833333333333334,
+        "7": 0.4444444444444444
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5625,
+        "little": 0.41666666666666663
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|1|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 37,
+      "total": 72,
+      "family_macro": 0.513888888888889,
+      "families": {
+        "6": 0.638888888888889,
+        "7": 0.3888888888888889
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.625,
+        "little": 0.2916666666666667
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|1|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "6": 0.5555555555555555,
+        "7": 0.4166666666666666
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5833333333333334,
+        "little": 0.29166666666666663
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|1|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 32,
+      "total": 72,
+      "family_macro": 0.4444444444444444,
+      "families": {
+        "6": 0.47222222222222215,
+        "7": 0.4166666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5416666666666666,
+        "little": 0.25
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "10": 0.47222222222222215,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47916666666666663,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 29,
+      "total": 72,
+      "family_macro": 0.4027777777777778,
+      "families": {
+        "10": 0.3055555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.35416666666666663,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 30,
+      "total": 72,
+      "family_macro": 0.41666666666666663,
+      "families": {
+        "10": 0.3333333333333333,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.35416666666666663,
+        "little": 0.5416666666666667
+      }
+    },
+    "neighbor_qualified|neighbor|confirm|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 27,
+      "total": 72,
+      "family_macro": 0.375,
+      "families": {
+        "10": 0.25,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.3125,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|all|clean": {
+      "n": 58,
+      "views": 1,
+      "correct": 33,
+      "total": 58,
+      "family_macro": 0.6242424242424242,
+      "families": {
+        "2": 0.7,
+        "3": 0.5454545454545454,
+        "6": 1.0,
+        "7": 0.5,
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5857142857142856,
+        "little": 0.5294117647058824
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|all|20": {
+      "n": 58,
+      "views": 3,
+      "correct": 94,
+      "total": 174,
+      "family_macro": 0.58493265993266,
+      "families": {
+        "2": 0.7,
+        "3": 0.5151515151515151,
+        "6": 0.8888888888888888,
+        "7": 0.4333333333333333,
+        "10": 0.47222222222222215,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5694444444444444,
+        "little": 0.47058823529411764
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|all|10": {
+      "n": 58,
+      "views": 3,
+      "correct": 85,
+      "total": 174,
+      "family_macro": 0.5275252525252524,
+      "families": {
+        "2": 0.6333333333333333,
+        "3": 0.5151515151515151,
+        "6": 0.7777777777777778,
+        "7": 0.4333333333333333,
+        "10": 0.3055555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5134920634920634,
+        "little": 0.43137254901960786
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|all|5": {
+      "n": 58,
+      "views": 3,
+      "correct": 90,
+      "total": 174,
+      "family_macro": 0.5398989898989899,
+      "families": {
+        "2": 0.7,
+        "3": 0.606060606060606,
+        "6": 0.6666666666666666,
+        "7": 0.4333333333333333,
+        "10": 0.3333333333333333,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5222222222222221,
+        "little": 0.5098039215686274
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|all|0": {
+      "n": 58,
+      "views": 3,
+      "correct": 85,
+      "total": 174,
+      "family_macro": 0.5174242424242425,
+      "families": {
+        "2": 0.7666666666666666,
+        "3": 0.45454545454545453,
+        "6": 0.6666666666666666,
+        "7": 0.4666666666666667,
+        "10": 0.25,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.46468253968253964,
+        "little": 0.5490196078431372
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|0|clean": {
+      "n": 21,
+      "views": 1,
+      "correct": 13,
+      "total": 21,
+      "family_macro": 0.6227272727272727,
+      "families": {
+        "2": 0.7,
+        "3": 0.5454545454545454
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6428571428571428,
+        "little": 0.5714285714285714
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|0|20": {
+      "n": 21,
+      "views": 3,
+      "correct": 38,
+      "total": 63,
+      "family_macro": 0.6075757575757575,
+      "families": {
+        "2": 0.7,
+        "3": 0.5151515151515151
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6428571428571428,
+        "little": 0.5238095238095238
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|0|10": {
+      "n": 21,
+      "views": 3,
+      "correct": 36,
+      "total": 63,
+      "family_macro": 0.5742424242424242,
+      "families": {
+        "2": 0.6333333333333333,
+        "3": 0.5151515151515151
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6190476190476191,
+        "little": 0.4761904761904762
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|0|5": {
+      "n": 21,
+      "views": 3,
+      "correct": 41,
+      "total": 63,
+      "family_macro": 0.653030303030303,
+      "families": {
+        "2": 0.7,
+        "3": 0.606060606060606
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6904761904761905,
+        "little": 0.5714285714285714
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|0|0": {
+      "n": 21,
+      "views": 3,
+      "correct": 38,
+      "total": 63,
+      "family_macro": 0.6106060606060606,
+      "families": {
+        "2": 0.7666666666666666,
+        "3": 0.45454545454545453
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5952380952380952,
+        "little": 0.619047619047619
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|1|clean": {
+      "n": 13,
+      "views": 1,
+      "correct": 8,
+      "total": 13,
+      "family_macro": 0.75,
+      "families": {
+        "6": 1.0,
+        "7": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6333333333333333,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|1|20": {
+      "n": 13,
+      "views": 3,
+      "correct": 21,
+      "total": 39,
+      "family_macro": 0.6611111111111111,
+      "families": {
+        "6": 0.8888888888888888,
+        "7": 0.4333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6055555555555555,
+        "little": 0.16666666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|1|10": {
+      "n": 13,
+      "views": 3,
+      "correct": 20,
+      "total": 39,
+      "family_macro": 0.6055555555555555,
+      "families": {
+        "6": 0.7777777777777778,
+        "7": 0.4333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.6055555555555555,
+        "little": 0.0
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|1|5": {
+      "n": 13,
+      "views": 3,
+      "correct": 19,
+      "total": 39,
+      "family_macro": 0.5499999999999999,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.4333333333333333
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.55,
+        "little": 0.16666666666666666
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|1|0": {
+      "n": 13,
+      "views": 3,
+      "correct": 20,
+      "total": 39,
+      "family_macro": 0.5666666666666667,
+      "families": {
+        "6": 0.6666666666666666,
+        "7": 0.4666666666666667
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5166666666666666,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|2|clean": {
+      "n": 24,
+      "views": 1,
+      "correct": 12,
+      "total": 24,
+      "family_macro": 0.5,
+      "families": {
+        "10": 0.5,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.5,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|2|20": {
+      "n": 24,
+      "views": 3,
+      "correct": 35,
+      "total": 72,
+      "family_macro": 0.48611111111111105,
+      "families": {
+        "10": 0.47222222222222215,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.47916666666666663,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|2|10": {
+      "n": 24,
+      "views": 3,
+      "correct": 29,
+      "total": 72,
+      "family_macro": 0.4027777777777778,
+      "families": {
+        "10": 0.3055555555555555,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.35416666666666663,
+        "little": 0.5
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|2|5": {
+      "n": 24,
+      "views": 3,
+      "correct": 30,
+      "total": 72,
+      "family_macro": 0.41666666666666663,
+      "families": {
+        "10": 0.3333333333333333,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.35416666666666663,
+        "little": 0.5416666666666667
+      }
+    },
+    "neighbor_qualified|neighbor|confirm_qualified|2|0": {
+      "n": 24,
+      "views": 3,
+      "correct": 27,
+      "total": 72,
+      "family_macro": 0.375,
+      "families": {
+        "10": 0.25,
+        "11": 0.5
+      },
+      "speaker_id_macro_by_engine": {
+        "piper": 0.3125,
+        "little": 0.5
+      }
+    }
+  },
+  "decision": "NO_WAKE_MODEL_PROMOTION; retain timing/qualification pipeline"
+}

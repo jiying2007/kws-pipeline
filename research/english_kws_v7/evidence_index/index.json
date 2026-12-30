@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1304
+    1306
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16089,6 +16089,36 @@
         "V1303固定绝对分数精确margin复算18/23层关键中位+.208/+.250，邻+.012/+.00014，全词+.739/+.769；原保守delta下界+.171/+.185保持正确独立含义。5测试 normal/-O/-OO。局部筛查不重复V89全词均值扫描，但无稳定跨噪声收益，不扩展适配器。聚合SHA ba85c1a338bb3f51fc631cb8779f95a6cb80c4dc4e72013f3c60398ca8545cd8."
       ],
       "next_step": "提高独立发音/锚覆盖与真实词族分离，尤其V/B、S/Z去除邻近上下文混淆。优先新语料的完整独立声源连续事件证据，不从弱ABX强行推模型落地。"
+    },
+    {
+      "id": "V1305",
+      "versions": [
+        1305
+      ],
+      "title": "原生Piper/Little生成器音素时长映射及双独立观察器资格",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "Piper原始图仅导出已验证的Ceil时长张量（同ReduceSum/CumSum消费者），不改任何计算节点；6次关闭随机尺度确定性基线/导出实际PCM最大差0；Little原生durations。逐id时长非负整数、总帧×hop与音频长度严格一致、PCM重采样坐标校验。144新合成156.768秒，144唯一哈希，饱和级样本0；12常用字典词对、2速率、每split2 Piper ID+1 Little ID。组内独立speaker IDs但非历史全新/真人独立。",
+        "ZIPA和TIMIT各144真实free path前向，原生权重、PCM同一实际末端320ms release、后验SHA、完整144行顺序及role矩阵验证。局部唯一最小编辑锚ZIPA132、TIMIT129、双支持122；mark区间距离和双教师间距均≤60ms的局部资格121/144（dev63/72、confirm58/72、Piper86/96、Little35/48）。同source/rate双role53/72，family/rate跨引擎双role13/24。整词自由精确48/144及8/144，局部证据不能冒充完整词真值。教师间距中位17.5、P95 37.5ms；生成时长是区间代理并非真实音素边界。",
+        "独立审查和5自动测试normal/-O/-OO。R/M、V/B仅词首，S/Z词首/词尾；carrier与family绑定，slow与normal共享声源，当前非实时anchor且非历史完全隔离。保留真实生成时标方法；聚合SHA 68c150b8acf0555a8052facbe80829985e332e690c23d441828c32fba37cbd67."
+      ],
+      "next_step": "用同生成语料和固定近邻控制，实际有界训练验证时标是否提供可迁移声学收益。"
+    },
+    {
+      "id": "V1306",
+      "versions": [
+        1306
+      ],
+      "title": "原生时标监督的六音素小型网络与匹配近邻对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "144真实合成沿用V1305冻结生成器时标，1728独立合成噪声视图（20/10/5/0dB各3），7帧40维Mel关键窗与同长不重叠相邻窗。从dev固定共享normalizer，7075参数三头局部CNN同初始化，mark-all DEV72、mark-qualified DEV63、neighbor-qualified DEV63，平衡6类，实际3×256=768更新；阈0，confirm72全保留，独立58资格敏感性。",
+        "CONFIRM全体clean/20/10/5/0dB正确：mark-all42/72、141/216、140/216、137/216、134/216；qualified44/72、142/216、145/216、137/216、129/216；近邻训练/近邻测试40/72、111/216、107/216、113/216、104/216。5dB qualified在mark 137/216对neighbor-to-mark114/216；S/Z两组优势显著强于V/B（5dB0.750 vs0.486宏平均），R/M0.667。不能区分所有音素，且已知局部时标向网络泄露位置，非端到端词/背景拒绝。",
+        "2网络测试normal/-O/-OO。保留权重/源/固定特征、三臂SHAs和明确淘汰理由。局部学到部分声学信息但V/B仍无可靠优势，不晋升双唤醒词。聚合SHA 3acedaa3e68716b5b94a8c37aaeeb1cbbfa009c1f646fe77fe92f841595d02a3."
+      ],
+      "next_step": "优先提高V/B跨上下文发音/声学信号，增加独立合法词中与词首并发音资格，之后用真实连续固定候选检测完成V3而非局部oracle分数。"
     }
   ]
 }

@@ -1,0 +1,725 @@
+{
+  "base_commit": "a7eb5280bb188fcdfc5ebbdfe0a29153938acde0",
+  "samples": 144,
+  "seconds": 156.7676875,
+  "unique": 144,
+  "saturation": 0,
+  "piper_original_sha": "10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195",
+  "piper_patched_sha": "de70f1613610e38c32faced9f67aa1ea152e0357c5ff873d30406f5597064bd1",
+  "deterministic_parity_count": 6,
+  "max_parity": 0.0,
+  "duration_ms": {
+    "piper": {
+      "n": 96,
+      "min_ms": 23.1875,
+      "median_ms": 46.4375,
+      "max_ms": 104.5
+    },
+    "little": {
+      "n": 48,
+      "min_ms": 42.625,
+      "median_ms": 69.3125,
+      "max_ms": 160.0
+    }
+  },
+  "teachers": {
+    "zipa": {
+      "sha": "13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5",
+      "examples": 144
+    },
+    "timit": {
+      "sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8",
+      "examples": 144
+    }
+  },
+  "qualification": {
+    "all": {
+      "n": 144,
+      "mark_valid": 144,
+      "zipa_support": 132,
+      "timit_support": 129,
+      "dual_support": 122,
+      "qualified": 121,
+      "zipa_exact": 48,
+      "timit_exact": 8,
+      "zipa_mark_distance_ms": [
+        5.1875,
+        38.125,
+        59.75
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        17.75,
+        26.125
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        62.5
+      ]
+    },
+    "dev": {
+      "n": 72,
+      "mark_valid": 72,
+      "zipa_support": 67,
+      "timit_support": 65,
+      "dual_support": 63,
+      "qualified": 63,
+      "zipa_exact": 14,
+      "timit_exact": 3,
+      "zipa_mark_distance_ms": [
+        1.6875,
+        38.03125,
+        59.75
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        17.6875,
+        26.125
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        57.5
+      ]
+    },
+    "piper": {
+      "n": 96,
+      "mark_valid": 96,
+      "zipa_support": 93,
+      "timit_support": 87,
+      "dual_support": 86,
+      "qualified": 86,
+      "zipa_exact": 27,
+      "timit_exact": 3,
+      "zipa_mark_distance_ms": [
+        7.125,
+        38.275,
+        59.75
+      ],
+      "timit_mark_distance_ms": [
+        1.0,
+        20.887500000000003,
+        26.125
+      ],
+      "observer_distance_ms": [
+        15.0,
+        37.5,
+        37.5
+      ]
+    },
+    "dev|piper": {
+      "n": 48,
+      "mark_valid": 48,
+      "zipa_support": 47,
+      "timit_support": 45,
+      "dual_support": 45,
+      "qualified": 45,
+      "zipa_exact": 10,
+      "timit_exact": 2,
+      "zipa_mark_distance_ms": [
+        7.125,
+        38.03125,
+        59.75
+      ],
+      "timit_mark_distance_ms": [
+        1.0,
+        17.75,
+        26.125
+      ],
+      "observer_distance_ms": [
+        12.5,
+        37.5,
+        37.5
+      ]
+    },
+    "dev|0": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 12,
+      "timit_support": 12,
+      "dual_support": 12,
+      "qualified": 12,
+      "zipa_exact": 4,
+      "timit_exact": 2,
+      "zipa_mark_distance_ms": [
+        10.59375,
+        28.16874999999999,
+        35.25
+      ],
+      "timit_mark_distance_ms": [
+        2.9375,
+        10.66874999999999,
+        17.75
+      ],
+      "observer_distance_ms": [
+        7.5,
+        21.999999999999993,
+        27.5
+      ]
+    },
+    "normal": {
+      "n": 72,
+      "mark_valid": 72,
+      "zipa_support": 65,
+      "timit_support": 64,
+      "dual_support": 59,
+      "qualified": 59,
+      "zipa_exact": 23,
+      "timit_exact": 2,
+      "zipa_mark_distance_ms": [
+        0.4375,
+        37.912499999999994,
+        58.5
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        20.51249999999998,
+        26.125
+      ],
+      "observer_distance_ms": [
+        12.5,
+        32.99999999999997,
+        57.5
+      ]
+    },
+    "dev|normal": {
+      "n": 36,
+      "mark_valid": 36,
+      "zipa_support": 33,
+      "timit_support": 33,
+      "dual_support": 31,
+      "qualified": 31,
+      "zipa_exact": 6,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        0.4375,
+        29.562499999999986,
+        43.6875
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        15.674999999999995,
+        26.125
+      ],
+      "observer_distance_ms": [
+        12.5,
+        30.0,
+        57.5
+      ]
+    },
+    "slow": {
+      "n": 72,
+      "mark_valid": 72,
+      "zipa_support": 67,
+      "timit_support": 65,
+      "dual_support": 63,
+      "qualified": 62,
+      "zipa_exact": 25,
+      "timit_exact": 6,
+      "zipa_mark_distance_ms": [
+        7.0,
+        38.03125,
+        59.75
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        17.75,
+        22.25
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        62.5
+      ]
+    },
+    "dev|slow": {
+      "n": 36,
+      "mark_valid": 36,
+      "zipa_support": 34,
+      "timit_support": 32,
+      "dual_support": 32,
+      "qualified": 32,
+      "zipa_exact": 8,
+      "timit_exact": 2,
+      "zipa_mark_distance_ms": [
+        6.9375,
+        41.18749999999998,
+        59.75
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        17.75,
+        22.25
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        37.5
+      ]
+    },
+    "little": {
+      "n": 48,
+      "mark_valid": 48,
+      "zipa_support": 39,
+      "timit_support": 42,
+      "dual_support": 36,
+      "qualified": 35,
+      "zipa_exact": 21,
+      "timit_exact": 5,
+      "zipa_mark_distance_ms": [
+        0.0,
+        28.218750000000007,
+        43.6875
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        8.512499999999974,
+        15.5
+      ],
+      "observer_distance_ms": [
+        17.5,
+        42.5,
+        62.5
+      ]
+    },
+    "dev|little": {
+      "n": 24,
+      "mark_valid": 24,
+      "zipa_support": 20,
+      "timit_support": 20,
+      "dual_support": 18,
+      "qualified": 18,
+      "zipa_exact": 4,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        0.0,
+        23.381250000000016,
+        43.6875
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        3.146875000000005,
+        9.5
+      ],
+      "observer_distance_ms": [
+        17.5,
+        40.49999999999997,
+        57.5
+      ]
+    },
+    "dev|1": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 12,
+      "timit_support": 12,
+      "dual_support": 12,
+      "qualified": 12,
+      "zipa_exact": 0,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        0.21875,
+        20.571874999999995,
+        24.9375
+      ],
+      "timit_mark_distance_ms": [
+        2.53125,
+        9.43125,
+        9.5
+      ],
+      "observer_distance_ms": [
+        10.0,
+        29.24999999999999,
+        37.5
+      ]
+    },
+    "confirm": {
+      "n": 72,
+      "mark_valid": 72,
+      "zipa_support": 65,
+      "timit_support": 64,
+      "dual_support": 59,
+      "qualified": 58,
+      "zipa_exact": 34,
+      "timit_exact": 5,
+      "zipa_mark_distance_ms": [
+        5.8125,
+        38.0625,
+        58.5
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        20.193749999999984,
+        22.9375
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        62.5
+      ]
+    },
+    "confirm|piper": {
+      "n": 48,
+      "mark_valid": 48,
+      "zipa_support": 46,
+      "timit_support": 42,
+      "dual_support": 41,
+      "qualified": 41,
+      "zipa_exact": 17,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        7.8125,
+        38.40625,
+        58.5
+      ],
+      "timit_mark_distance_ms": [
+        0.8125,
+        20.98125,
+        22.9375
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        37.5
+      ]
+    },
+    "confirm|2": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 12,
+      "timit_support": 10,
+      "dual_support": 10,
+      "qualified": 10,
+      "zipa_exact": 4,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        3.375,
+        34.0,
+        34.0
+      ],
+      "timit_mark_distance_ms": [
+        12.125,
+        22.206249999999997,
+        22.9375
+      ],
+      "observer_distance_ms": [
+        17.5,
+        30.249999999999993,
+        32.5
+      ]
+    },
+    "confirm|normal": {
+      "n": 36,
+      "mark_valid": 36,
+      "zipa_support": 32,
+      "timit_support": 31,
+      "dual_support": 28,
+      "qualified": 28,
+      "zipa_exact": 17,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        0.4375,
+        42.409375,
+        58.5
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        21.15625,
+        22.9375
+      ],
+      "observer_distance_ms": [
+        20.0,
+        35.74999999999999,
+        37.5
+      ]
+    },
+    "confirm|slow": {
+      "n": 36,
+      "mark_valid": 36,
+      "zipa_support": 33,
+      "timit_support": 33,
+      "dual_support": 31,
+      "qualified": 30,
+      "zipa_exact": 17,
+      "timit_exact": 4,
+      "zipa_mark_distance_ms": [
+        7.125,
+        35.52499999999999,
+        38.125
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        17.0,
+        20.625
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        62.5
+      ]
+    },
+    "confirm|little": {
+      "n": 24,
+      "mark_valid": 24,
+      "zipa_support": 19,
+      "timit_support": 22,
+      "dual_support": 18,
+      "qualified": 17,
+      "zipa_exact": 17,
+      "timit_exact": 4,
+      "zipa_mark_distance_ms": [
+        0.0,
+        28.21874999999999,
+        33.0
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        8.381249999999994,
+        15.5
+      ],
+      "observer_distance_ms": [
+        25.0,
+        41.249999999999964,
+        62.5
+      ]
+    },
+    "confirm|3": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 12,
+      "timit_support": 12,
+      "dual_support": 12,
+      "qualified": 11,
+      "zipa_exact": 6,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        6.21875,
+        34.012499999999996,
+        35.25
+      ],
+      "timit_mark_distance_ms": [
+        0.8125,
+        11.237499999999994,
+        15.5
+      ],
+      "observer_distance_ms": [
+        27.5,
+        48.749999999999986,
+        62.5
+      ]
+    },
+    "dev|4": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 9,
+      "timit_support": 9,
+      "dual_support": 8,
+      "qualified": 8,
+      "zipa_exact": 3,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        23.625,
+        40.4375,
+        43.6875
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        20.199999999999996,
+        26.125
+      ],
+      "observer_distance_ms": [
+        20.0,
+        46.999999999999986,
+        57.5
+      ]
+    },
+    "dev|5": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 11,
+      "timit_support": 10,
+      "dual_support": 10,
+      "qualified": 10,
+      "zipa_exact": 4,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        24.9375,
+        53.3125,
+        59.75
+      ],
+      "timit_mark_distance_ms": [
+        7.75,
+        20.224999999999994,
+        22.25
+      ],
+      "observer_distance_ms": [
+        22.5,
+        37.5,
+        37.5
+      ]
+    },
+    "confirm|6": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 6,
+      "timit_support": 8,
+      "dual_support": 3,
+      "qualified": 3,
+      "zipa_exact": 3,
+      "timit_exact": 4,
+      "zipa_mark_distance_ms": [
+        23.0,
+        42.1875,
+        47.1875
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        9.424999999999992,
+        14.5
+      ],
+      "observer_distance_ms": [
+        17.5,
+        26.5,
+        27.5
+      ]
+    },
+    "confirm|7": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 11,
+      "timit_support": 10,
+      "dual_support": 10,
+      "qualified": 10,
+      "zipa_exact": 7,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        12.9375,
+        48.5,
+        58.5
+      ],
+      "timit_mark_distance_ms": [
+        4.8125,
+        20.83125,
+        21.0
+      ],
+      "observer_distance_ms": [
+        17.5,
+        37.5,
+        37.5
+      ]
+    },
+    "dev|8": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 11,
+      "timit_support": 11,
+      "dual_support": 10,
+      "qualified": 10,
+      "zipa_exact": 0,
+      "timit_exact": 1,
+      "zipa_mark_distance_ms": [
+        0.0,
+        24.90625,
+        37.8125
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        0.65625,
+        1.0
+      ],
+      "observer_distance_ms": [
+        17.5,
+        35.24999999999999,
+        37.5
+      ]
+    },
+    "dev|9": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 12,
+      "timit_support": 11,
+      "dual_support": 11,
+      "qualified": 11,
+      "zipa_exact": 3,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        0.0,
+        3.206249999999995,
+        7.125
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        2.375,
+        4.75
+      ],
+      "observer_distance_ms": [
+        12.5,
+        22.5,
+        27.5
+      ]
+    },
+    "confirm|10": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 12,
+      "timit_support": 12,
+      "dual_support": 12,
+      "qualified": 12,
+      "zipa_exact": 4,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        0.0,
+        19.524999999999977,
+        37.8125
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        1.1843749999999986,
+        2.25
+      ],
+      "observer_distance_ms": [
+        10.0,
+        34.75,
+        37.5
+      ]
+    },
+    "confirm|11": {
+      "n": 12,
+      "mark_valid": 12,
+      "zipa_support": 12,
+      "timit_support": 12,
+      "dual_support": 12,
+      "qualified": 12,
+      "zipa_exact": 10,
+      "timit_exact": 0,
+      "zipa_mark_distance_ms": [
+        0.0,
+        11.203124999999993,
+        16.1875
+      ],
+      "timit_mark_distance_ms": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "observer_distance_ms": [
+        17.5,
+        27.5,
+        27.5
+      ]
+    }
+  },
+  "both_roles": {
+    "total": 72,
+    "qualified": 53,
+    "split": {
+      "dev": 27,
+      "confirm": 26
+    }
+  },
+  "cross_root_family_rate": [
+    13,
+    24
+  ],
+  "decision": "RETAIN_NATIVE_MARK_CONTRACT_FOR_RESEARCH"
+}
