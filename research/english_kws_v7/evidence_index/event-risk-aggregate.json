@@ -1,0 +1,2005 @@
+{
+  "scope": "Pure synthetic ordinary TRAIN and previously exposed historical families. New independent artificial noise evaluation is not new lexical/source evidence. No formal V3 target acceptance, no natural FA/hour or SSC305.",
+  "base_public": "de9138332ab5aa97658e7654a9a643164bf0206d",
+  "base_main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "teacher": "13c3e0bb320bfe46f33910a60e241d6292fc2aa49ba78584fc8025f1f052eca5",
+  "capture": {
+    "encoder_forward": 576,
+    "head_noop_forward": 576,
+    "head_noop_parity": 0.0,
+    "cache_sha": "962ec9f78f110438422623572eead72189dbc67b0cd9935b26030356e9b26ff5",
+    "pcm_sha": "322798371e5681beba05116d3afb32d2163a3732808bab703d890732394bcedc",
+    "seconds": 554.56421834
+  },
+  "hold": {
+    "rows": 144,
+    "encoder_forward": 288,
+    "head_noop_forward": 288,
+    "paths": 36288,
+    "head_noop_parity": 0.0,
+    "cache_sha": "246a61b78e8325faff38e4536bdffa4bec2c5dc50dd541ec7c782b6713c9415a",
+    "pcm_sha": "cc8af6fb4abc818bc6477f31b84ac8dbaa28c51e8f371b8058dd0826856ab915",
+    "seconds": 333.805877323
+  },
+  "noise_audit": {
+    "train": {
+      "prefix_pairs": 288,
+      "measured_snr": {
+        "noise1": {
+          "n": 96,
+          "min": 9.99984841030314,
+          "max": 10.00012382951593,
+          "mean": 9.99998443469721
+        },
+        "noise2": {
+          "n": 96,
+          "min": 14.999738819207636,
+          "max": 15.00041618804924,
+          "mean": 15.000000205910416
+        }
+      }
+    },
+    "hold": {
+      "prefix_pairs": 144,
+      "measured_snr": {
+        "hold": {
+          "n": 72,
+          "min": 9.999461321149376,
+          "max": 10.000152261972563,
+          "mean": 9.999984887248765
+        }
+      }
+    }
+  },
+  "schedule_audit": {
+    "grid_cells": 24,
+    "updates_per_cell": 8,
+    "updates": 192,
+    "lanes": {
+      "A": 96,
+      "B": 96
+    },
+    "roots": {
+      "piper": 96,
+      "little": 96
+    },
+    "cuts": {
+      "160": 96,
+      "0": 96
+    },
+    "conditions": {
+      "noise2": 64,
+      "noise1": 64,
+      "clean": 64
+    }
+  },
+  "train_summary": {
+    "complete_groups": 24,
+    "body_family_count": 9,
+    "wide_count": 99,
+    "cross_query_alternatives_min": 6,
+    "cross_query_alternatives_max": 12,
+    "event_margin": 0.1,
+    "event_tau": 0.1,
+    "event_weight": 1.0,
+    "pos_weight": 0.5,
+    "neg_weight": 0.125,
+    "cross_query_weight_per_clip": 0.05
+  },
+  "train": {
+    "arms": {
+      "control": {
+        "sha": "9f7513c36ec13a1aa7dcff102735c7dab2a1e06c3235ffea88372a3032ecb81b",
+        "params": 122880,
+        "updates": 192,
+        "presentations": 960,
+        "stack_forward": 960,
+        "head_forward": 960,
+        "paths": 15744,
+        "first": [
+          0.1183874512649974,
+          1.4962705627083779,
+          0.02964491785193483,
+          0.008925776654723449,
+          0.07262108594838777,
+          -1.9319806687533856,
+          0.011170707462026757,
+          -3.2428990413745242
+        ],
+        "last": [
+          0.12615378456151424,
+          0.9065418050003549,
+          0.008030688638488452,
+          0.180867815669626,
+          0.04517435466048989,
+          -1.991076645751794,
+          0.003986787350549855,
+          -4.190741167465846
+        ],
+        "first_pos_e": -0.02465028315782547,
+        "last_pos_e": 0.16247014328837395,
+        "first_neg_e": -2.4088132651522756,
+        "last_neg_e": -2.529463343011836,
+        "seconds": 173.36871389499993
+      },
+      "risk": {
+        "sha": "ba3b89e852aa0f5f6839e84cf9106067a1ac0fa478dcd2bd2de20caf3abf15f3",
+        "params": 122880,
+        "updates": 192,
+        "presentations": 960,
+        "stack_forward": 960,
+        "head_forward": 960,
+        "paths": 15744,
+        "first": [
+          0.11848839199611234,
+          1.5020753817943235,
+          0.030577763276717938,
+          0.005937787311025507,
+          0.07276067252053585,
+          -1.9306754139562448,
+          0.01109317181258026,
+          -3.2386716852585473
+        ],
+        "last": [
+          0.13472899295544874,
+          1.002461973267297,
+          0.019846494154383738,
+          0.18306175032630562,
+          0.03999520661355119,
+          -1.9505294121801853,
+          0.003635113783572266,
+          -4.2077495694160465
+        ],
+        "first_pos_e": -0.0257756511370341,
+        "last_pos_e": 0.1958312044541041,
+        "first_neg_e": -2.4069003546610475,
+        "last_neg_e": -2.4871195663387575,
+        "seconds": 84.56762355899946
+      }
+    },
+    "train_noop_stack_forward": 774,
+    "peak_rss_kib": 1686000
+  },
+  "evaluation": {
+    "boards": {
+      "prior1271": {
+        "clean|base": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 89,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 74,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 130,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 107,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 11,
+              "hit_both": 10,
+              "hit_any": 10,
+              "qwin_both": 9,
+              "qhit_both": 8
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 6,
+              "hit_any": 6,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 2,
+            "B": 7
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 1
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 3
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "clean|control": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 83,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 67,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 134,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 112,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 11,
+              "hit_both": 11,
+              "hit_any": 12,
+              "qwin_both": 9,
+              "qhit_both": 9
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 6,
+              "hit_any": 6,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 2,
+            "B": 8
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 1
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 4
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "clean|risk": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 87,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 69,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 143,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 120,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 12,
+              "hit_both": 12,
+              "hit_any": 12,
+              "qwin_both": 10,
+              "qhit_both": 10
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 6,
+              "hit_any": 6,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 2,
+            "B": 8
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 1
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 4
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "noise|base": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 66,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 51,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 54,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 40,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 3,
+              "hit_any": 3,
+              "qwin_both": 2,
+              "qhit_both": 1
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 2,
+              "hit_both": 0,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 1,
+            "B": 0
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 0
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {
+            "hit_any": true,
+            "hit_both": false
+          }
+        },
+        "noise|control": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 52,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 43,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 84,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 63,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 4,
+              "hit_both": 4,
+              "hit_any": 4,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 4,
+              "hit_any": 5,
+              "qwin_both": 2,
+              "qhit_both": 1
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 2,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 1,
+            "B": 2
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 0
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {
+            "hit_any": true,
+            "hit_both": true
+          }
+        },
+        "noise|risk": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 51,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 42,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 85,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 64,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 4,
+              "hit_both": 4,
+              "hit_any": 4,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 5,
+              "hit_both": 4,
+              "hit_any": 4,
+              "qwin_both": 2,
+              "qhit_both": 1
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 2,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 1,
+            "B": 2
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 0
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {
+            "hit_any": true,
+            "hit_both": true
+          }
+        }
+      },
+      "prior1269B": {
+        "clean|base": {
+          "strata": {
+            "B|sub": {
+              "n": 24,
+              "qualified": 18,
+              "win_both": 1,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 1056,
+              "qualified": 858,
+              "win_both": 278,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 185,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 24,
+              "qualified": 24,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 24,
+              "qualified": 22,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 24,
+              "qualified": 14,
+              "win_both": 22,
+              "hit_both": 18,
+              "hit_any": 21,
+              "qwin_both": 13,
+              "qhit_both": 10
+            }
+          },
+          "qualified_open_both": {
+            "B": 8
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "B": {
+              "groups": 7,
+              "two_root": 7,
+              "two_root_open": 3
+            }
+          },
+          "prior_deletion": {}
+        },
+        "clean|control": {
+          "strata": {
+            "B|sub": {
+              "n": 24,
+              "qualified": 18,
+              "win_both": 2,
+              "hit_both": 2,
+              "hit_any": 2,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 1056,
+              "qualified": 858,
+              "win_both": 309,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 207,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 24,
+              "qualified": 24,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 24,
+              "qualified": 22,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 24,
+              "qualified": 14,
+              "win_both": 23,
+              "hit_both": 21,
+              "hit_any": 21,
+              "qwin_both": 14,
+              "qhit_both": 13
+            }
+          },
+          "qualified_open_both": {
+            "B": 11
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "B": {
+              "groups": 7,
+              "two_root": 7,
+              "two_root_open": 5
+            }
+          },
+          "prior_deletion": {}
+        },
+        "clean|risk": {
+          "strata": {
+            "B|sub": {
+              "n": 24,
+              "qualified": 18,
+              "win_both": 2,
+              "hit_both": 1,
+              "hit_any": 2,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 1056,
+              "qualified": 858,
+              "win_both": 315,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 212,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 24,
+              "qualified": 24,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 24,
+              "qualified": 22,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 24,
+              "qualified": 14,
+              "win_both": 23,
+              "hit_both": 21,
+              "hit_any": 21,
+              "qwin_both": 14,
+              "qhit_both": 13
+            }
+          },
+          "qualified_open_both": {
+            "B": 9
+          },
+          "negative_query_count": 2,
+          "family_coverage": {
+            "B": {
+              "groups": 7,
+              "two_root": 7,
+              "two_root_open": 4
+            }
+          },
+          "prior_deletion": {}
+        },
+        "noise|base": {
+          "strata": {
+            "B|sub": {
+              "n": 24,
+              "qualified": 18,
+              "win_both": 1,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "B|other": {
+              "n": 1056,
+              "qualified": 858,
+              "win_both": 91,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 84,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 24,
+              "qualified": 24,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 24,
+              "qualified": 22,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 24,
+              "qualified": 14,
+              "win_both": 4,
+              "hit_both": 2,
+              "hit_any": 3,
+              "qwin_both": 4,
+              "qhit_both": 2
+            }
+          },
+          "qualified_open_both": {
+            "B": 2
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "B": {
+              "groups": 7,
+              "two_root": 7,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {}
+        },
+        "noise|control": {
+          "strata": {
+            "B|sub": {
+              "n": 24,
+              "qualified": 18,
+              "win_both": 2,
+              "hit_both": 2,
+              "hit_any": 2,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "B|other": {
+              "n": 1056,
+              "qualified": 858,
+              "win_both": 162,
+              "hit_both": 2,
+              "hit_any": 3,
+              "qwin_both": 132,
+              "qhit_both": 2
+            },
+            "B|body": {
+              "n": 24,
+              "qualified": 24,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 24,
+              "qualified": 22,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 24,
+              "qualified": 14,
+              "win_both": 8,
+              "hit_both": 5,
+              "hit_any": 6,
+              "qwin_both": 7,
+              "qhit_both": 4
+            }
+          },
+          "qualified_open_both": {
+            "B": 1
+          },
+          "negative_query_count": 3,
+          "family_coverage": {
+            "B": {
+              "groups": 7,
+              "two_root": 7,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {}
+        },
+        "noise|risk": {
+          "strata": {
+            "B|sub": {
+              "n": 24,
+              "qualified": 18,
+              "win_both": 2,
+              "hit_both": 1,
+              "hit_any": 2,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "B|other": {
+              "n": 1056,
+              "qualified": 858,
+              "win_both": 173,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 137,
+              "qhit_both": 1
+            },
+            "B|body": {
+              "n": 24,
+              "qualified": 24,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 24,
+              "qualified": 22,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 24,
+              "qualified": 14,
+              "win_both": 9,
+              "hit_both": 6,
+              "hit_any": 6,
+              "qwin_both": 7,
+              "qhit_both": 4
+            }
+          },
+          "qualified_open_both": {
+            "B": 3
+          },
+          "negative_query_count": 2,
+          "family_coverage": {
+            "B": {
+              "groups": 7,
+              "two_root": 7,
+              "two_root_open": 1
+            }
+          },
+          "prior_deletion": {}
+        }
+      },
+      "novel_noise": {
+        "clean|base": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 89,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 74,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 130,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 107,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 11,
+              "hit_both": 10,
+              "hit_any": 10,
+              "qwin_both": 9,
+              "qhit_both": 8
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 6,
+              "hit_any": 6,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 2,
+            "B": 7
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 1
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 3
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "clean|control": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 83,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 67,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 134,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 112,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 11,
+              "hit_both": 11,
+              "hit_any": 12,
+              "qwin_both": 9,
+              "qhit_both": 9
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 6,
+              "hit_any": 6,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 2,
+            "B": 8
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 1
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 4
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "clean|risk": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 87,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 69,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 143,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 120,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 12,
+              "hit_both": 12,
+              "hit_any": 12,
+              "qwin_both": 10,
+              "qhit_both": 10
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 6,
+              "hit_any": 6,
+              "qwin_both": 2,
+              "qhit_both": 2
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 1,
+              "qhit_both": 1
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 2,
+            "B": 8
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 1
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 4
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "hold|base": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 97,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 77,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 56,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 35,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 4,
+              "hit_both": 3,
+              "hit_any": 3,
+              "qwin_both": 2,
+              "qhit_both": 1
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 2,
+              "hit_any": 4,
+              "qwin_both": 2,
+              "qhit_both": 1
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 1,
+            "B": 1
+          },
+          "negative_query_count": 0,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 0
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "hold|control": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 74,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 59,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 94,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 74,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 7,
+              "hit_both": 4,
+              "hit_any": 4,
+              "qwin_both": 5,
+              "qhit_both": 2
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 5,
+              "hit_any": 5,
+              "qwin_both": 2,
+              "qhit_both": 1
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 1,
+            "B": 2
+          },
+          "negative_query_count": 0,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 0
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        },
+        "hold|risk": {
+          "strata": {
+            "A|other": {
+              "n": 408,
+              "qualified": 354,
+              "win_both": 84,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 68,
+              "qhit_both": 0
+            },
+            "B|other": {
+              "n": 816,
+              "qualified": 700,
+              "win_both": 97,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 77,
+              "qhit_both": 0
+            },
+            "B|pos": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 7,
+              "hit_both": 4,
+              "hit_any": 4,
+              "qwin_both": 5,
+              "qhit_both": 2
+            },
+            "A|pos": {
+              "n": 6,
+              "qualified": 2,
+              "win_both": 6,
+              "hit_both": 5,
+              "hit_any": 5,
+              "qwin_both": 2,
+              "qhit_both": 1
+            },
+            "A|del": {
+              "n": 6,
+              "qualified": 4,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "A|body": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|body": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|del": {
+              "n": 12,
+              "qualified": 10,
+              "win_both": 1,
+              "hit_both": 1,
+              "hit_any": 1,
+              "qwin_both": 0,
+              "qhit_both": 0
+            },
+            "B|sub": {
+              "n": 12,
+              "qualified": 12,
+              "win_both": 1,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 1,
+              "qhit_both": 0
+            },
+            "A|sub": {
+              "n": 6,
+              "qualified": 6,
+              "win_both": 0,
+              "hit_both": 0,
+              "hit_any": 0,
+              "qwin_both": 0,
+              "qhit_both": 0
+            }
+          },
+          "qualified_open_both": {
+            "A": 1,
+            "B": 1
+          },
+          "negative_query_count": 1,
+          "family_coverage": {
+            "A": {
+              "groups": 1,
+              "two_root": 1,
+              "two_root_open": 0
+            },
+            "B": {
+              "groups": 5,
+              "two_root": 5,
+              "two_root_open": 0
+            }
+          },
+          "prior_deletion": {
+            "hit_any": false,
+            "hit_both": false
+          }
+        }
+      }
+    },
+    "counts": {
+      "prior_encoder_cached": 672,
+      "prior_baseline_paths_cached": 68544,
+      "stack_noop_forward": 960,
+      "candidate_stack_forward": 1920,
+      "candidate_head_forward": 1920,
+      "candidate_paths": 209664,
+      "new_encoder_forward": 288,
+      "new_head_noop_forward": 288,
+      "new_baseline_paths": 36288
+    },
+    "stack_noop_max": 0.0,
+    "timings": {
+      "control_stack_head": 49.13007906598705,
+      "risk_stack_head": 49.10777496602623
+    },
+    "peak_rss_kib": 1441292
+  },
+  "decision_freeze": {
+    "scope": "Ordinary historical and independently drawn novel-noise diagnostic only, not target acceptance. Freeze before any candidate evaluation. No threshold changes; all ordinary role paths distinct and prior qualified, no natural homophone strict rejection.",
+    "comparison": "Both control and risk vs original frozen teacher; risk vs exact matched control additionally.",
+    "research_signal_rule": {
+      "positive": "Across three noisy boards, sum qualified complete/open B hits must improve over original baseline; no individual board B degradation; A and clean qualified complete/open no per-board degradation.",
+      "negative": "No increase in aggregate physical distinct negative events (same-query substitution/deletion/body any-hit, measured separately), no new persistent shared deletion regression, no aggregate increase in unrelated query false events or number of false queries. Not a zero-error rule.",
+      "paired_objective": "Risk must additionally improve the joint positive/negative tradeoff over matched control to justify the loss. If only relative or training improvement, no promotion.",
+      "next_gate": "Even joint historical/noise signal requires fresh independent lexical and acoustic roots and V3 separately; no formal target promotion or SSC305 claim."
+    }
+  },
+  "decision_metrics": {
+    "base": {
+      "noisy_B_sum": 3,
+      "positive_sum_improved": false,
+      "no_per_board_positive_degrade": true,
+      "distinct_events": {
+        "sub": 4,
+        "del": 1,
+        "body": 0
+      },
+      "distinct_nonincrease": true,
+      "unrelated_events": 0,
+      "unrelated_nonincrease": true,
+      "false_queries": 5,
+      "false_query_nonincrease": true,
+      "no_new_persistent_deletion": true
+    },
+    "control": {
+      "noisy_B_sum": 5,
+      "positive_sum_improved": true,
+      "no_per_board_positive_degrade": false,
+      "distinct_events": {
+        "sub": 6,
+        "del": 1,
+        "body": 0
+      },
+      "distinct_nonincrease": false,
+      "unrelated_events": 3,
+      "unrelated_nonincrease": false,
+      "false_queries": 7,
+      "false_query_nonincrease": false,
+      "no_new_persistent_deletion": false,
+      "historical_signal": false
+    },
+    "risk": {
+      "noisy_B_sum": 6,
+      "positive_sum_improved": true,
+      "no_per_board_positive_degrade": true,
+      "distinct_events": {
+        "sub": 6,
+        "del": 2,
+        "body": 0
+      },
+      "distinct_nonincrease": false,
+      "unrelated_events": 1,
+      "unrelated_nonincrease": false,
+      "false_queries": 8,
+      "false_query_nonincrease": false,
+      "no_new_persistent_deletion": false,
+      "historical_signal": false
+    }
+  },
+  "risk_advantage": false,
+  "actual_new_encoder_forwards": 864,
+  "actual_updates": 384,
+  "presentations": 1920,
+  "actual_exact_paths": 277440,
+  "focused_tests": 15,
+  "decision": "REJECTED: no joint predeclared positive+negative gain; no promotion."
+}
