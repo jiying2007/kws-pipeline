@@ -1585,3 +1585,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1291：加权 CTC 结构化背景同跨度归因
 
 [冻结重评分的真实证据](WEIGHTED_CTC_ATTRIBUTION.zh-CN.md)，[通用稀疏拓扑核及复现](WEIGHTED_CTC_ATTRIBUTION_REPRODUCE.md)。
+
+### V1292：显式 SIL 与加权 CTC 图实际训练
+
+[同预算实训与失败归因](SIL_CTC_CRF.zh-CN.md)，[通用模型、C11 和复现](SIL_CTC_CRF_REPRODUCE.md)。

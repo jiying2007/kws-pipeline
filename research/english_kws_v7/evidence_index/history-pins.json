@@ -1998,6 +1998,15 @@
         1290
       ],
       "prefix_sha256": "747daca452fb18b60613ffd35ee285b4a9fd5f43a77584913f896306392939d3"
+    },
+    {
+      "source_commit": "87e0ac7fc04dd098dba06f5b0db58c3c9aa22fbb",
+      "record_count": 897,
+      "version_span": [
+        8,
+        1291
+      ],
+      "prefix_sha256": "6b6e270501c4eea168987ae14dc1345cef1345fa98357af200797b2a212c60cc"
     }
   ]
 }

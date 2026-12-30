@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1291
+    1292
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -15881,6 +15881,23 @@
         "结论REJECTED，聚合SHA b80c018daba47f5e9f3de29301dddfa19c1d63961982a03da42d5ef7837f67d8。"
       ],
       "next_step": "拒绝冻结语言先验和独立背景分母重评分扩张。若进行真正CTC-CRF实训，需显式非语音类别与CTC null分离、独立加权图完整可微partition、同预算正负监督对照及固定新词族根噪声事件验收。否则优先更强因果声学师模上界，禁止靠阈值制造收益。双词V3不变。"
+    },
+    {
+      "id": "V1292",
+      "versions": [
+        1292
+      ],
+      "title": "显式SIL与稀疏CTC可微加权图等预算实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "41类归一化因子头，语音门、音素发射门、非语音SIL发射门分开；blank为两个非发射分量之和，SIL40是真实collapsed符号。完整词可选前后SIL四个互斥路径，纯可见零stem背景必须SIL路径，部分语音只监督独立可见锚。旧TRAIN independent unigram逐新collapsed发射计权、无EOS。原CTC对照和加精确CRF loss两臂同15146参数、同种子同调度各256步，总512实训更新3072正窗2048背景窗（1024纯SIL）。",
+        "实际256头前向、231464独立分母跨度、23464384原生子路径计算（四条互斥路径每query/span），共享80ms物理窗24/40/56/72/96/112帧；4测试，穷举重复、SIL/blank、梯度padding、C11 -O0/-O2及prefix parity；48真实窗口最大原生误差2.84e-14。",
+        "旧TRAIN clean/noise实际全局命中基线28/3，原CTC raw3/1 weighted2/0，CRF raw2/1 weighted6/0，各192。旧HOLD四候选各0/48两条件。历史暴露CHECK各64，原CTC raw1/0误1/0，weighted0/0误2/0；CRF raw2/0误1/0，weighted0/0误0/0；不晋升，不属正式目标或自然FAR。",
+        "独立旧HOLD 311锚/条件：raw条件198/131、绝对79/48；CRF条件191/130、绝对131/80，改善发射但词级失败。严格整段可见零stem窗28/条件，SIL序列质量胜空序列raw0/1，CRF28/28；加权版本均0/28，权重惩罚SIL；SIL不等blank，不能把非语音门正确视作完整词性能。仅读出+C11主机约1.45–1.46ms/音频秒2query，32query约10.75–10.92ms，不含骨干非SSC305。",
+        "结论REJECTED，拒绝继续在现有冻结声学表示上反复变换序列图。公共聚合SHA fcb03a5a2f6e3e86403560fced34e914940cc014608e62b573b32642aa7ad423，两权重及失败证据私有保留。"
+      ],
+      "next_step": "转回声学表征：建立独立新普通词族、口音声源及噪声条件的真实因果师模上界和分阶段事件归因，若教师不能可靠完成绝对词身份和开放拒绝，不继续压缩或增加图复杂度。保留双词与V3、目标隔离、纯合成范围。"
     }
   ]
 }
