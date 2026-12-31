@@ -1735,3 +1735,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1327 跨词族上下文与直接中层融合](context_diversity/CONTEXT_DIVERSITY.zh-CN.md)：匹配HH/TH暴露量，清洁独立整词5→32/48，噪声完整对仍0；研究基线非正式晋升。
 
 - [V1328 双约束频带SNR及训练对照](band_snr/BAND_SNR.zh-CN.md)：实际频带控制揭示单独高带保护不足，旧迁移13→20/48而独立噪声完整词仍弱；不晋升。
+
+- [V1329 原生TDT编码及虚拟时序slot](native_tdt/NATIVE_TDT.zh-CN.md)：原生与2 slot旧噪声迁移30/34，独立白噪完整词仍0；不晋升。

@@ -1,0 +1,60 @@
+{
+  "scope": "Native TDT cached encoder + decoder/joiner free search; not independent of TDT features. Standard spelling aliases separate, timestamps nominal decoder offsets not actual runtime release.",
+  "actual": 144,
+  "aggregate": {
+    "clean|all": {
+      "n": 48,
+      "exact_located": 39,
+      "homophone_equiv_located": 42,
+      "complete_equiv": 19
+    },
+    "clean|held_HH": {
+      "n": 24,
+      "exact_located": 19,
+      "homophone_equiv_located": 22,
+      "complete_equiv": 10
+    },
+    "white5|all": {
+      "n": 48,
+      "exact_located": 5,
+      "homophone_equiv_located": 6,
+      "complete_equiv": 1
+    },
+    "white5|held_HH": {
+      "n": 24,
+      "exact_located": 2,
+      "homophone_equiv_located": 3,
+      "complete_equiv": 0
+    },
+    "protected0|all": {
+      "n": 48,
+      "exact_located": 29,
+      "homophone_equiv_located": 31,
+      "complete_equiv": 9
+    },
+    "protected0|held_HH": {
+      "n": 24,
+      "exact_located": 15,
+      "homophone_equiv_located": 16,
+      "complete_equiv": 5
+    },
+    "clean|held_TH": {
+      "n": 24,
+      "exact_located": 20,
+      "homophone_equiv_located": 20,
+      "complete_equiv": 9
+    },
+    "white5|held_TH": {
+      "n": 24,
+      "exact_located": 3,
+      "homophone_equiv_located": 3,
+      "complete_equiv": 1
+    },
+    "protected0|held_TH": {
+      "n": 24,
+      "exact_located": 14,
+      "homophone_equiv_located": 15,
+      "complete_equiv": 4
+    }
+  }
+}

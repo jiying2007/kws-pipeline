@@ -1,0 +1,18 @@
+{
+  "base": "55dddfdbd8182210131959bd55491feebecf5bd4",
+  "scope": "Same 39-phone nominal task-specific synthetic labels; pretrained W2V and Parakeet public encoders offline and neither causal nor trained only synthetically.",
+  "train": "440 ordinary TRAIN conditions: V1320 base subset96, V1326 broad144, V1327 other subset80, V1328 HH/TH subsets120. No holdout fit; all 39 labels covered. Same pair schedule (base,broad,other,HH,TH), 20 rows per step, clean+one noise per role; HH/TH alternate white5/protected0. 384 steps, seed1329, AdamW lr0.0005.",
+  "arms": [
+    "w2v_native20",
+    "w2v_pool80_phase4",
+    "tdt_native80",
+    "tdt_phase2",
+    "tdt_phase4"
+  ],
+  "initial": "All actual trained heads zero weights, blank bias +2.5 per slot, no pretrained readout advantage. TRAIN-only mean/std per representation. W2V H6/H12 concat; TDT native 1024D valid frames. Frozen V1327 diverse_fusion and V1328 mixed retained separately as historical readouts, not equal-training comparisons.",
+  "phase": "Native TDT ~80ms subsampling, learned 2/4 virtual slots per native frame (not independent acoustic frames or actual release time). W2V 4-frame mean pool then 4 distinct slots, crop last group to original 20ms frame count; controls capacity/rate partially, not exact physical alignment. Parameters differ and are disclosed. Native CTC feasibility validated on all TRAIN rows; if impossible, skip that complete arm rather than filter examples; held rows remain counted.",
+  "evaluation": "48 fresh ordinary held originals clean/white5/protected0, 144 conditions; previous transfer96 exposed only. Same full phone vocab, complete-word, pair, absent query, target-phone alignment. Raw TDT encoder and free decoder share encoder, not independent observer. No threshold fit, product V3 FAR or device acceptance.",
+  "seed": 1329,
+  "steps": 384,
+  "lr": 0.0005
+}

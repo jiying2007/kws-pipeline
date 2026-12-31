@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1328
+    1329
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16429,6 +16429,19 @@
         "32新原音及80旧TRAIN原音，400条件，321 W2V实际前向（80原clean缓存复用），160 TDT，3臂1152更新、2冻结总6000读出、800精确CTC三分布。HH/TH标签864/854每臂；宽带5dB相同，高带HH/TH white-12.31/-9.18→protected-5/0；white-match0同高带但宽带17.31/14.18。新clean/white/protected-5/protected0/white-match0各32，prior diverse11/2/2/1/10，white8/3/2/1/9、protected9/2/2/2/11、mixed9/3/3/2/9。固定prior clean局部HH/TH各8/8却整词11/32；保护高带不足，matched白噪较少低带干扰恢复10失1。旧噪声迁移13→20/48（三臂），新white完整对white/mixed1/16；protected0全部0/16。独立TDT同音等价28/13/17/18/23，各32；绝对整句支持低。4测试普通/O/OO。聚合SHA b4e4977fbccb5fb79fe656543ad08682373f2f9e2d2186e6a50444d3555a4cad；三分布SHA 4f651b7864c6f4b03beac7a5ce719ea4307f56b8d2cd4607da24b187eba316be。"
       ],
       "next_step": "保持V1327研究基线；在相同普通词训练和独立开放板比较已可运行更强序列声学编码器TDT原生表示与现W2V融合，攻克全词剩余路径、低高频共同噪声和独立拒绝，再推进因果学生与V3。"
+    },
+    {
+      "id": "V1329",
+      "versions": [
+        1329
+      ],
+      "title": "Parakeet TDT原生序列表示与等预算虚拟slot对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "48新普通原音、144新条件；440合成TRAIN+96旧迁移+144独立评价=680原生encoder前向，另12条原生parity文本/token12/12、时标11/12。144新增W2V+1校验；五头1920更新、七头4760读出、1008精确三分布。全部680原生CTC最短路径可行。两个历史冻结头各96迁移posterior hash完全一致。新clean/white5/protected0各48：W2V20ms 23/0/2，W2V80ms×4 12/0/1，TDT80ms 10/0/7、×2 9/0/10、×4 3/0/3，历史冻结15/0/0及12/0/0。protected完整对TDT原生1/24、×2 2/24，其他0；旧噪声迁移9/12/30/34/27、历史13/20。直接TDT标准同音等价42/6/31，非独立观察器。所有白噪线性完整词0，白噪高带HH/TH中位-21.36/-22.46dB，保护高带约0。四专项测试普通/O/OO。聚合SHA 96fe44f3f658e916145ec4d24b499dcbdc8ac77662cfed4dd04c3cd271d31a86；三分布SHA f687118717b2147dd8039de410d0b5a06b5b93e519c7ebf48bf9bc810e504d8d。"
+      ],
+      "next_step": "保留细帧W2V清洁基线和TDT原生/×2噪声科研候选；直接验证TDT预测网络与词符上下文的开放集整段贡献，固定前缀/词符路径对照空历史，避免文本先验冒充声学真值；绝对拒绝与V3不降门禁，拒绝×4简单扩槽。"
     }
   ]
 }
