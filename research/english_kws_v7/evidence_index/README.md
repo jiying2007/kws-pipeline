@@ -1702,3 +1702,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1321：教师序列监督与CTC初始化
 
 [实验与复现](TEACHER_SEQUENCE.zh-CN.md)。
+
+[同训练词声线/载句转移及上下文覆盖补充](TRANSFER_FACTORIAL.zh-CN.md)。

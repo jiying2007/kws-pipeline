@@ -1,0 +1,1051 @@
+{
+  "base": "1ce3edc405b8349674c211cf80c68f8d5b9ed475",
+  "source_count": 48,
+  "actual_examples": 288,
+  "rereproduced_clean": 6,
+  "rereproduced_denominator": 12,
+  "coverage": {
+    "phrase_context": {
+      "1": {
+        "total": 264,
+        "seen": 264,
+        "unique_train": 25
+      },
+      "2": {
+        "total": 248,
+        "seen": 140,
+        "unique_train": 56
+      },
+      "3": {
+        "total": 232,
+        "seen": 100,
+        "unique_train": 73
+      }
+    },
+    "bodies": {
+      "0|0": {
+        "body": [
+          "G",
+          "AE",
+          "V",
+          "AH",
+          "L"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "G",
+              "AE"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AE",
+              "V"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "V",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "G",
+              "AE",
+              "V"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AE",
+              "V",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "V",
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ]
+      },
+      "0|1": {
+        "body": [
+          "G",
+          "AE",
+          "B",
+          "AH",
+          "L"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "G",
+              "AE"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AE",
+              "B"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "B",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "G",
+              "AE",
+              "B"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AE",
+              "B",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "B",
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ]
+      },
+      "1|0": {
+        "body": [
+          "R",
+          "AE",
+          "V",
+          "AH",
+          "L"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "R",
+              "AE"
+            ],
+            "seen": true
+          },
+          {
+            "phones": [
+              "AE",
+              "V"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "V",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "R",
+              "AE",
+              "V"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AE",
+              "V",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "V",
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ]
+      },
+      "1|1": {
+        "body": [
+          "R",
+          "AE",
+          "B",
+          "AH",
+          "L"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "R",
+              "AE"
+            ],
+            "seen": true
+          },
+          {
+            "phones": [
+              "AE",
+              "B"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "B",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "R",
+              "AE",
+              "B"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "AE",
+              "B",
+              "AH"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "B",
+              "AH",
+              "L"
+            ],
+            "seen": false
+          }
+        ]
+      },
+      "2|0": {
+        "body": [
+          "R",
+          "OW",
+          "D"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "R",
+              "OW"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "OW",
+              "D"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "R",
+              "OW",
+              "D"
+            ],
+            "seen": false
+          }
+        ]
+      },
+      "2|1": {
+        "body": [
+          "M",
+          "OW",
+          "D"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "M",
+              "OW"
+            ],
+            "seen": false
+          },
+          {
+            "phones": [
+              "OW",
+              "D"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "M",
+              "OW",
+              "D"
+            ],
+            "seen": false
+          }
+        ]
+      },
+      "3|0": {
+        "body": [
+          "S",
+          "UW",
+          "T"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "S",
+              "UW"
+            ],
+            "seen": true
+          },
+          {
+            "phones": [
+              "UW",
+              "T"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "S",
+              "UW",
+              "T"
+            ],
+            "seen": false
+          }
+        ]
+      },
+      "3|1": {
+        "body": [
+          "Z",
+          "UW",
+          "T"
+        ],
+        "bigrams": [
+          {
+            "phones": [
+              "Z",
+              "UW"
+            ],
+            "seen": true
+          },
+          {
+            "phones": [
+              "UW",
+              "T"
+            ],
+            "seen": false
+          }
+        ],
+        "trigrams": [
+          {
+            "phones": [
+              "Z",
+              "UW",
+              "T"
+            ],
+            "seen": false
+          }
+        ]
+      }
+    },
+    "scope": "Nominal stress-stripped labels; known G2P actual differences not verified as true phone context. Unique lexical \u00d7 carrier templates, not multiplied by voice/noise."
+  },
+  "aggregate": {
+    "blank_prior": {
+      "all|clean|False|False": {
+        "n": 12,
+        "unique_body": 11,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 5,
+        "blank_mean": 0.8083291209034488
+      },
+      "all|clean|True|False": {
+        "n": 12,
+        "unique_body": 6,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 2,
+        "blank_mean": 0.8276875050175462
+      },
+      "all|clean|False|True": {
+        "n": 12,
+        "unique_body": 7,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8020335020528034
+      },
+      "all|clean|True|True": {
+        "n": 12,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8162113861142674
+      },
+      "all|5dB|False|False": {
+        "n": 12,
+        "unique_body": 5,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.839780142490286
+      },
+      "all|5dB|True|False": {
+        "n": 12,
+        "unique_body": 3,
+        "foil": 1,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.885863499960544
+      },
+      "all|5dB|False|True": {
+        "n": 12,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8252626607948735
+      },
+      "all|5dB|True|True": {
+        "n": 12,
+        "unique_body": 2,
+        "foil": 1,
+        "pairs": 6,
+        "complete": 0,
+        "blank_mean": 0.8602162543695498
+      },
+      "kitten|clean|False|False": {
+        "n": 6,
+        "unique_body": 6,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 3,
+        "blank_mean": 0.8270984645924547
+      },
+      "kitten|clean|True|False": {
+        "n": 6,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8533354527632065
+      },
+      "kitten|clean|False|True": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.8347467016636774
+      },
+      "kitten|clean|True|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.860019169639174
+      },
+      "kitten|5dB|False|False": {
+        "n": 6,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8647659525324792
+      },
+      "kitten|5dB|True|False": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.9331054946219467
+      },
+      "kitten|5dB|False|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8644090500294371
+      },
+      "kitten|5dB|True|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.9223932930528256
+      },
+      "piper|clean|False|False": {
+        "n": 6,
+        "unique_body": 5,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 2,
+        "blank_mean": 0.7895597772144427
+      },
+      "piper|clean|True|False": {
+        "n": 6,
+        "unique_body": 5,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 2,
+        "blank_mean": 0.8020395572718858
+      },
+      "piper|clean|False|True": {
+        "n": 6,
+        "unique_body": 3,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.7693203024419293
+      },
+      "piper|clean|True|True": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.7724036025893612
+      },
+      "piper|5dB|False|False": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.8147943324480927
+      },
+      "piper|5dB|True|False": {
+        "n": 6,
+        "unique_body": 3,
+        "foil": 1,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.8386215052991411
+      },
+      "piper|5dB|False|True": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.7861162715603102
+      },
+      "piper|5dB|True|True": {
+        "n": 6,
+        "unique_body": 2,
+        "foil": 1,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.7980392156862745
+      }
+    },
+    "blank_weighted": {
+      "all|clean|False|False": {
+        "n": 12,
+        "unique_body": 11,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 5,
+        "blank_mean": 0.8092295067713002
+      },
+      "all|clean|True|False": {
+        "n": 12,
+        "unique_body": 5,
+        "foil": 1,
+        "pairs": 6,
+        "complete": 2,
+        "blank_mean": 0.8373655856162321
+      },
+      "all|clean|False|True": {
+        "n": 12,
+        "unique_body": 10,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 4,
+        "blank_mean": 0.7971937455048579
+      },
+      "all|clean|True|True": {
+        "n": 12,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8335676725374578
+      },
+      "all|5dB|False|False": {
+        "n": 12,
+        "unique_body": 5,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8490397654717601
+      },
+      "all|5dB|True|False": {
+        "n": 12,
+        "unique_body": 2,
+        "foil": 1,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8933047656701074
+      },
+      "all|5dB|False|True": {
+        "n": 12,
+        "unique_body": 2,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8354281886235956
+      },
+      "all|5dB|True|True": {
+        "n": 12,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 0,
+        "blank_mean": 0.8738279714660058
+      },
+      "kitten|clean|False|False": {
+        "n": 6,
+        "unique_body": 5,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 2,
+        "blank_mean": 0.8292222317946526
+      },
+      "kitten|clean|True|False": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 1,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8787038508863337
+      },
+      "kitten|clean|False|True": {
+        "n": 6,
+        "unique_body": 6,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 3,
+        "blank_mean": 0.8240399679554381
+      },
+      "kitten|clean|True|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8885491737642862
+      },
+      "kitten|5dB|False|False": {
+        "n": 6,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8785183956894831
+      },
+      "kitten|5dB|True|False": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.9462547907946095
+      },
+      "kitten|5dB|False|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8709085175871795
+      },
+      "kitten|5dB|True|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.942585110771396
+      },
+      "piper|clean|False|False": {
+        "n": 6,
+        "unique_body": 6,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 3,
+        "blank_mean": 0.7892367817479479
+      },
+      "piper|clean|True|False": {
+        "n": 6,
+        "unique_body": 5,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 2,
+        "blank_mean": 0.7960273203461304
+      },
+      "piper|clean|False|True": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.7703475230542777
+      },
+      "piper|clean|True|True": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.7785861713106295
+      },
+      "piper|5dB|False|False": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.8195611352540372
+      },
+      "piper|5dB|True|False": {
+        "n": 6,
+        "unique_body": 2,
+        "foil": 1,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.8403547405456053
+      },
+      "piper|5dB|False|True": {
+        "n": 6,
+        "unique_body": 2,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.7999478596600115
+      },
+      "piper|5dB|True|True": {
+        "n": 6,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8050708321606156
+      }
+    },
+    "blank_weighted_pair": {
+      "all|clean|False|False": {
+        "n": 12,
+        "unique_body": 12,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 6,
+        "blank_mean": 0.8039566267858347
+      },
+      "all|clean|True|False": {
+        "n": 12,
+        "unique_body": 3,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 0,
+        "blank_mean": 0.8625225455321669
+      },
+      "all|clean|False|True": {
+        "n": 12,
+        "unique_body": 10,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 4,
+        "blank_mean": 0.8032034664008338
+      },
+      "all|clean|True|True": {
+        "n": 12,
+        "unique_body": 3,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 1,
+        "blank_mean": 0.8532553107738097
+      },
+      "all|5dB|False|False": {
+        "n": 12,
+        "unique_body": 2,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 0,
+        "blank_mean": 0.8493146204131964
+      },
+      "all|5dB|True|False": {
+        "n": 12,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 0,
+        "blank_mean": 0.9086503541170724
+      },
+      "all|5dB|False|True": {
+        "n": 12,
+        "unique_body": 2,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 0,
+        "blank_mean": 0.839653507411552
+      },
+      "all|5dB|True|True": {
+        "n": 12,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 6,
+        "complete": 0,
+        "blank_mean": 0.8926692982910306
+      },
+      "kitten|clean|False|False": {
+        "n": 6,
+        "unique_body": 6,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 3,
+        "blank_mean": 0.8238086878760846
+      },
+      "kitten|clean|True|False": {
+        "n": 6,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8955474310743744
+      },
+      "kitten|clean|False|True": {
+        "n": 6,
+        "unique_body": 6,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 3,
+        "blank_mean": 0.8370808292227158
+      },
+      "kitten|clean|True|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.9023592002135352
+      },
+      "kitten|5dB|False|False": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8684624031473328
+      },
+      "kitten|5dB|True|False": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.9518889418746358
+      },
+      "kitten|5dB|False|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8704125437959389
+      },
+      "kitten|5dB|True|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.9556641430685983
+      },
+      "piper|clean|False|False": {
+        "n": 6,
+        "unique_body": 6,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 3,
+        "blank_mean": 0.7841045656955846
+      },
+      "piper|clean|True|False": {
+        "n": 6,
+        "unique_body": 2,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8294976599899596
+      },
+      "piper|clean|False|True": {
+        "n": 6,
+        "unique_body": 4,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.769326103578952
+      },
+      "piper|clean|True|True": {
+        "n": 6,
+        "unique_body": 3,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 1,
+        "blank_mean": 0.804151421334084
+      },
+      "piper|5dB|False|False": {
+        "n": 6,
+        "unique_body": 2,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8301668376790601
+      },
+      "piper|5dB|True|False": {
+        "n": 6,
+        "unique_body": 1,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8654117663595088
+      },
+      "piper|5dB|False|True": {
+        "n": 6,
+        "unique_body": 2,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8088944710271647
+      },
+      "piper|5dB|True|True": {
+        "n": 6,
+        "unique_body": 0,
+        "foil": 0,
+        "pairs": 3,
+        "complete": 0,
+        "blank_mean": 0.8296744535134629
+      }
+    }
+  },
+  "scope": "Exposed TRAIN words, 2x2 voice/carrier transfer, independent noise; no held new lexical content, no training or threshold fitting. New carrier only changes one prefix word. Both roots shared, not cross-engine holdout.",
+  "tdt": {
+    "actual": 96,
+    "aggregate": {
+      "clean|False|False": {
+        "n": 12,
+        "unique": 10,
+        "located": 10
+      },
+      "5dB|False|False": {
+        "n": 12,
+        "unique": 8,
+        "located": 7
+      },
+      "clean|False|True": {
+        "n": 12,
+        "unique": 10,
+        "located": 9
+      },
+      "5dB|False|True": {
+        "n": 12,
+        "unique": 9,
+        "located": 8
+      },
+      "clean|True|False": {
+        "n": 12,
+        "unique": 12,
+        "located": 12
+      },
+      "5dB|True|False": {
+        "n": 12,
+        "unique": 9,
+        "located": 9
+      },
+      "clean|True|True": {
+        "n": 12,
+        "unique": 10,
+        "located": 10
+      },
+      "5dB|True|True": {
+        "n": 12,
+        "unique": 9,
+        "located": 9
+      }
+    }
+  }
+}
