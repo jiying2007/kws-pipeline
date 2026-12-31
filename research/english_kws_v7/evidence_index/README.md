@@ -1721,3 +1721,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1324 同种子异谱噪声复验](NOISE_CLASS_REPLAY.zh-CN.md)：实测带内SNR与冻结头，未晋升。
 
 - [V3 双评分器固定主线前置合同](V3_READER_PREFLIGHT.zh-CN.md)：真实执行程序fixture，非候选或SSC305验收。
+
+- [V1324 整句 CTC 绝对质量审查](SEQUENCE_MASS_AUDIT.zh-CN.md)：1152次冻结后验分布复算；避免把高相对胜率误当成强教师。
