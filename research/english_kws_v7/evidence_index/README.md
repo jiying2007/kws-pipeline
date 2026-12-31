@@ -1665,3 +1665,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1313：双麦冻结 ANC 与高频保护
 
 [实验与复现](KITTEN_DEFERRED_SPATIAL.zh-CN.md)。
+
+### V1314：目标对齐理想上界
+
+[实验与复现](KITTEN_TARGET_STEERING_ORACLE.zh-CN.md)。
