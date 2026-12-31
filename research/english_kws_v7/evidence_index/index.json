@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1316
+    1317
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16260,6 +16260,20 @@
         "关键新发现：旧生成器原始标记相对独立教师中心系统偏晚，Kitten确认合格21例中位940采样。固定独立清洁教师中心对照：native clean绝对0/21→Latin11/21、English14/21；noise 0→0/5。只拟合DEV root中位偏移Piper−412、Little−308、Kitten−740采样（22/11/21有效DEV），同物理释放与前缀RMS，确认32全量native→校正绝对干净Latin0→19、English0→22，5dB 0→1、0→3，噪声正确全V、B零。三项合同测试三模式，640校正窗口逐位复现实验。原V1315六冻结模型384例回读，原生逐例决策精确，校正后真实锚点课程clean conditional6/21、shuffle0，但所有绝对仍0/21；标记偏差只是原因之一。共3634 MBFA实际推理例（含全clip）；研究聚合SHA 6b96f16183895e5f83ec7aa8f685855adb5d078f08cd5dcdcdd5ad7bdbab9c3d."
       ],
       "next_step": "保留DEV校准的语料时标修复，禁止在已曝光确认重拟合。下一阶段用新普通词族及声线独立验证校准、固定物理释放的teacher frame posterior软蒸馏，分离phone身份、发射和完整事件。强化噪声B绝对支持，不能按干净定位改善晋升模型。"
+    },
+    {
+      "id": "V1317",
+      "versions": [
+        1317
+      ],
+      "title": "冻结标记校准跨词族声线与噪声泛化",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "12普通词族（VB/RM/SZ各4）×2角色×2新载句×4声线=192实际unique合成PCM，零rail；仅相对V1308/V1310词族新，Kitten Edith/Frank历史已曝光，Piper近期板新600/601，同固定原模型SHA 10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195，标记graph与原模型6/6确定性0误差。Library大归档接收403后改从官方固定权重SHA恢复，无需重复大包。V1316 root DEV offset不变−740/−412，clean/10/5dB fresh独立噪声，同release与prefix RMS。1152固定窗口×两MBFA=2304实际前向；完整VB 128×两模型=256实际whole前向。新TIMIT-base Apache-2.0 published PER95.35%，64基础+2 tokenizer extra实际66类，纠正映射，160已记录前向全部无triplet后停止（无逐例receipt，不作声学资格），优先恢复既有可信TIMIT-large。",
+        "固定校准前→后（两根合计64/contrast/cond）：英文VB clean 0→20,10dB 0→21,5dB 0→14（两root噪声正确全V，B零）；Latin VB 1→24,3→17,2→8。English RM 26→53,1→8,0→3，SZ 35→50,28→43,13→29。Latin在部分Piper SZ反而下降；root固定offset不能当通用音素标准。完整VB原生open exact English clean/noise 0/0 of64，Latin 0/0，relative English 40/32，Latin 40/36。已恢复原固定TIMIT-large，固定family0 32 V/B实际前向；unique free triplet independent clean/noise支持 10/16、5/16；clean native/calibrated对独立anchor的中位绝对差 800.0/88.5 samples（仅unique triplet，不是真值）。聚合SHA 1bfae6921a1e444a6a612106f947dab04162bb38f866bf3edcfce9ad3ca57e62."
+      ],
+      "next_step": "保留固定校准作为离线训练标签改善，不能按全音素共用一个偏移；优先独立波形定位与角色均衡证据，特别是噪声B；构建不依赖原生标记的因果发射/完整词蒸馏，固定连续事件门禁。"
     }
   ]
 }

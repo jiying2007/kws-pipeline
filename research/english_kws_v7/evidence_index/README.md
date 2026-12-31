@@ -1677,3 +1677,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1316：预训练音素编码器与源标记时钟校准
 
 [实验与复现](MBFA_MARK_CALIBRATION.zh-CN.md)。
+
+### V1317：固定时标跨词族泛化
+
+[实验与复现](FRESH_MARK_GENERALIZATION.zh-CN.md)。

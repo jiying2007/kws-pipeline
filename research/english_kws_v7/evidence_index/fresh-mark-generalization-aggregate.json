@@ -1,0 +1,2936 @@
+{
+  "scope": "192 new-to-V1308/1310 ordinary pair clips, two frozen offsets, three fresh noise conditions, no fit or product acceptance. Kitten exposed voices, Piper new recent-panel IDs. Weak base observer card reports PER95.35%, never treated as qualifying voice truth.",
+  "local": {
+    "latin": {
+      "kitten|VB|clean|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 1,
+        "pairs": 16
+      },
+      "kitten|VB|clean|calibrated": {
+        "n": 32,
+        "relative": 24,
+        "phone_top1": 11,
+        "absolute": 11,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 5
+          },
+          "1": {
+            "n": 16,
+            "absolute": 6
+          }
+        },
+        "complete_absolute_pairs": 2,
+        "complete_relative_pairs": 8,
+        "pairs": 16
+      },
+      "kitten|VB|10dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "kitten|VB|10dB|calibrated": {
+        "n": 32,
+        "relative": 18,
+        "phone_top1": 5,
+        "absolute": 5,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 2
+          },
+          "1": {
+            "n": 16,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 3,
+        "pairs": 16
+      },
+      "kitten|VB|5dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 2,
+        "pairs": 16
+      },
+      "kitten|VB|5dB|calibrated": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 3,
+        "pairs": 16
+      },
+      "kitten|RM|clean|native": {
+        "n": 32,
+        "relative": 24,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 1
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 8,
+        "pairs": 16
+      },
+      "kitten|RM|clean|calibrated": {
+        "n": 32,
+        "relative": 31,
+        "phone_top1": 21,
+        "absolute": 21,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 7
+          },
+          "1": {
+            "n": 16,
+            "absolute": 14
+          }
+        },
+        "complete_absolute_pairs": 7,
+        "complete_relative_pairs": 15,
+        "pairs": 16
+      },
+      "kitten|RM|10dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 2,
+        "pairs": 16
+      },
+      "kitten|RM|10dB|calibrated": {
+        "n": 32,
+        "relative": 25,
+        "phone_top1": 15,
+        "absolute": 15,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 1
+          },
+          "1": {
+            "n": 16,
+            "absolute": 14
+          }
+        },
+        "complete_absolute_pairs": 1,
+        "complete_relative_pairs": 9,
+        "pairs": 16
+      },
+      "kitten|RM|5dB|native": {
+        "n": 32,
+        "relative": 20,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 4,
+        "pairs": 16
+      },
+      "kitten|RM|5dB|calibrated": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 12,
+        "absolute": 12,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 12
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "kitten|SZ|clean|native": {
+        "n": 32,
+        "relative": 21,
+        "phone_top1": 12,
+        "absolute": 12,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 12
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 5,
+        "pairs": 16
+      },
+      "kitten|SZ|clean|calibrated": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 22,
+        "absolute": 22,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 16
+          },
+          "1": {
+            "n": 16,
+            "absolute": 6
+          }
+        },
+        "complete_absolute_pairs": 6,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "kitten|SZ|10dB|native": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 7,
+        "absolute": 7,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 7
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 3,
+        "pairs": 16
+      },
+      "kitten|SZ|10dB|calibrated": {
+        "n": 32,
+        "relative": 17,
+        "phone_top1": 11,
+        "absolute": 11,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 10
+          },
+          "1": {
+            "n": 16,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 1,
+        "complete_relative_pairs": 1,
+        "pairs": 16
+      },
+      "kitten|SZ|5dB|native": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 7,
+        "absolute": 7,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 7
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "kitten|SZ|5dB|calibrated": {
+        "n": 32,
+        "relative": 17,
+        "phone_top1": 11,
+        "absolute": 11,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 11
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 1,
+        "pairs": 16
+      },
+      "kitten|all|clean|native": {
+        "n": 96,
+        "relative": 61,
+        "phone_top1": 13,
+        "absolute": 13,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 13
+          },
+          "1": {
+            "n": 48,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 14,
+        "pairs": 48
+      },
+      "kitten|all|clean|calibrated": {
+        "n": 96,
+        "relative": 77,
+        "phone_top1": 54,
+        "absolute": 54,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 28
+          },
+          "1": {
+            "n": 48,
+            "absolute": 26
+          }
+        },
+        "complete_absolute_pairs": 15,
+        "complete_relative_pairs": 29,
+        "pairs": 48
+      },
+      "kitten|all|10dB|native": {
+        "n": 96,
+        "relative": 51,
+        "phone_top1": 7,
+        "absolute": 7,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 7
+          },
+          "1": {
+            "n": 48,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 5,
+        "pairs": 48
+      },
+      "kitten|all|10dB|calibrated": {
+        "n": 96,
+        "relative": 60,
+        "phone_top1": 31,
+        "absolute": 31,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 13
+          },
+          "1": {
+            "n": 48,
+            "absolute": 18
+          }
+        },
+        "complete_absolute_pairs": 2,
+        "complete_relative_pairs": 13,
+        "pairs": 48
+      },
+      "kitten|all|5dB|native": {
+        "n": 96,
+        "relative": 58,
+        "phone_top1": 7,
+        "absolute": 7,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 7
+          },
+          "1": {
+            "n": 48,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 12,
+        "pairs": 48
+      },
+      "kitten|all|5dB|calibrated": {
+        "n": 96,
+        "relative": 58,
+        "phone_top1": 24,
+        "absolute": 24,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 11
+          },
+          "1": {
+            "n": 48,
+            "absolute": 13
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 10,
+        "pairs": 48
+      },
+      "piper|VB|clean|native": {
+        "n": 32,
+        "relative": 23,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 7,
+        "pairs": 16
+      },
+      "piper|VB|clean|calibrated": {
+        "n": 32,
+        "relative": 20,
+        "phone_top1": 13,
+        "absolute": 13,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 2
+          },
+          "1": {
+            "n": 16,
+            "absolute": 11
+          }
+        },
+        "complete_absolute_pairs": 1,
+        "complete_relative_pairs": 4,
+        "pairs": 16
+      },
+      "piper|VB|10dB|native": {
+        "n": 32,
+        "relative": 18,
+        "phone_top1": 3,
+        "absolute": 3,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 3
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 2,
+        "pairs": 16
+      },
+      "piper|VB|10dB|calibrated": {
+        "n": 32,
+        "relative": 26,
+        "phone_top1": 12,
+        "absolute": 12,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 8
+          },
+          "1": {
+            "n": 16,
+            "absolute": 4
+          }
+        },
+        "complete_absolute_pairs": 1,
+        "complete_relative_pairs": 10,
+        "pairs": 16
+      },
+      "piper|VB|5dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 2,
+        "absolute": 2,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 2
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "piper|VB|5dB|calibrated": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 7,
+        "absolute": 7,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 7
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 4,
+        "pairs": 16
+      },
+      "piper|RM|clean|native": {
+        "n": 32,
+        "relative": 31,
+        "phone_top1": 23,
+        "absolute": 23,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 11
+          },
+          "1": {
+            "n": 16,
+            "absolute": 12
+          }
+        },
+        "complete_absolute_pairs": 9,
+        "complete_relative_pairs": 15,
+        "pairs": 16
+      },
+      "piper|RM|clean|calibrated": {
+        "n": 32,
+        "relative": 28,
+        "phone_top1": 23,
+        "absolute": 23,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 8
+          },
+          "1": {
+            "n": 16,
+            "absolute": 15
+          }
+        },
+        "complete_absolute_pairs": 8,
+        "complete_relative_pairs": 12,
+        "pairs": 16
+      },
+      "piper|RM|10dB|native": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 10,
+        "absolute": 10,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 10
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "piper|RM|10dB|calibrated": {
+        "n": 32,
+        "relative": 21,
+        "phone_top1": 11,
+        "absolute": 11,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 11
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 5,
+        "pairs": 16
+      },
+      "piper|RM|5dB|native": {
+        "n": 32,
+        "relative": 21,
+        "phone_top1": 3,
+        "absolute": 3,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 5,
+        "pairs": 16
+      },
+      "piper|RM|5dB|calibrated": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 5,
+        "absolute": 5,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 5
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "piper|SZ|clean|native": {
+        "n": 32,
+        "relative": 23,
+        "phone_top1": 23,
+        "absolute": 23,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 16
+          },
+          "1": {
+            "n": 16,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 7,
+        "complete_relative_pairs": 7,
+        "pairs": 16
+      },
+      "piper|SZ|clean|calibrated": {
+        "n": 32,
+        "relative": 23,
+        "phone_top1": 22,
+        "absolute": 22,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 15
+          },
+          "1": {
+            "n": 16,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 6,
+        "complete_relative_pairs": 7,
+        "pairs": 16
+      },
+      "piper|SZ|10dB|native": {
+        "n": 32,
+        "relative": 21,
+        "phone_top1": 21,
+        "absolute": 21,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 16
+          },
+          "1": {
+            "n": 16,
+            "absolute": 5
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 5,
+        "pairs": 16
+      },
+      "piper|SZ|10dB|calibrated": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 18,
+        "absolute": 18,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 14
+          },
+          "1": {
+            "n": 16,
+            "absolute": 4
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "piper|SZ|5dB|native": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 17,
+        "absolute": 17,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 14
+          },
+          "1": {
+            "n": 16,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 3,
+        "pairs": 16
+      },
+      "piper|SZ|5dB|calibrated": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 15,
+        "absolute": 15,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 12
+          },
+          "1": {
+            "n": 16,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 3,
+        "pairs": 16
+      },
+      "piper|all|clean|native": {
+        "n": 96,
+        "relative": 77,
+        "phone_top1": 47,
+        "absolute": 47,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 27
+          },
+          "1": {
+            "n": 48,
+            "absolute": 20
+          }
+        },
+        "complete_absolute_pairs": 16,
+        "complete_relative_pairs": 29,
+        "pairs": 48
+      },
+      "piper|all|clean|calibrated": {
+        "n": 96,
+        "relative": 71,
+        "phone_top1": 58,
+        "absolute": 58,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 25
+          },
+          "1": {
+            "n": 48,
+            "absolute": 33
+          }
+        },
+        "complete_absolute_pairs": 15,
+        "complete_relative_pairs": 23,
+        "pairs": 48
+      },
+      "piper|all|10dB|native": {
+        "n": 96,
+        "relative": 61,
+        "phone_top1": 34,
+        "absolute": 34,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 19
+          },
+          "1": {
+            "n": 48,
+            "absolute": 15
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 13,
+        "pairs": 48
+      },
+      "piper|all|10dB|calibrated": {
+        "n": 96,
+        "relative": 69,
+        "phone_top1": 41,
+        "absolute": 41,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 22
+          },
+          "1": {
+            "n": 48,
+            "absolute": 19
+          }
+        },
+        "complete_absolute_pairs": 4,
+        "complete_relative_pairs": 21,
+        "pairs": 48
+      },
+      "piper|all|5dB|native": {
+        "n": 96,
+        "relative": 56,
+        "phone_top1": 22,
+        "absolute": 22,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 16
+          },
+          "1": {
+            "n": 48,
+            "absolute": 6
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 8,
+        "pairs": 48
+      },
+      "piper|all|5dB|calibrated": {
+        "n": 96,
+        "relative": 54,
+        "phone_top1": 27,
+        "absolute": 27,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 19
+          },
+          "1": {
+            "n": 48,
+            "absolute": 8
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 7,
+        "pairs": 48
+      },
+      "all|VB|clean|native": {
+        "n": 64,
+        "relative": 39,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 8,
+        "pairs": 32
+      },
+      "all|VB|clean|calibrated": {
+        "n": 64,
+        "relative": 44,
+        "phone_top1": 24,
+        "absolute": 24,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 7
+          },
+          "1": {
+            "n": 32,
+            "absolute": 17
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 12,
+        "pairs": 32
+      },
+      "all|VB|10dB|native": {
+        "n": 64,
+        "relative": 34,
+        "phone_top1": 3,
+        "absolute": 3,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 3
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 2,
+        "pairs": 32
+      },
+      "all|VB|10dB|calibrated": {
+        "n": 64,
+        "relative": 44,
+        "phone_top1": 17,
+        "absolute": 17,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 10
+          },
+          "1": {
+            "n": 32,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 1,
+        "complete_relative_pairs": 13,
+        "pairs": 32
+      },
+      "all|VB|5dB|native": {
+        "n": 64,
+        "relative": 32,
+        "phone_top1": 2,
+        "absolute": 2,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 2
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 2,
+        "pairs": 32
+      },
+      "all|VB|5dB|calibrated": {
+        "n": 64,
+        "relative": 38,
+        "phone_top1": 8,
+        "absolute": 8,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 7
+          },
+          "1": {
+            "n": 32,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 7,
+        "pairs": 32
+      },
+      "all|RM|clean|native": {
+        "n": 64,
+        "relative": 55,
+        "phone_top1": 24,
+        "absolute": 24,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 12
+          },
+          "1": {
+            "n": 32,
+            "absolute": 12
+          }
+        },
+        "complete_absolute_pairs": 9,
+        "complete_relative_pairs": 23,
+        "pairs": 32
+      },
+      "all|RM|clean|calibrated": {
+        "n": 64,
+        "relative": 59,
+        "phone_top1": 44,
+        "absolute": 44,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 15
+          },
+          "1": {
+            "n": 32,
+            "absolute": 29
+          }
+        },
+        "complete_absolute_pairs": 15,
+        "complete_relative_pairs": 27,
+        "pairs": 32
+      },
+      "all|RM|10dB|native": {
+        "n": 64,
+        "relative": 38,
+        "phone_top1": 10,
+        "absolute": 10,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 10
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 8,
+        "pairs": 32
+      },
+      "all|RM|10dB|calibrated": {
+        "n": 64,
+        "relative": 46,
+        "phone_top1": 26,
+        "absolute": 26,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 1
+          },
+          "1": {
+            "n": 32,
+            "absolute": 25
+          }
+        },
+        "complete_absolute_pairs": 1,
+        "complete_relative_pairs": 14,
+        "pairs": 32
+      },
+      "all|RM|5dB|native": {
+        "n": 64,
+        "relative": 41,
+        "phone_top1": 3,
+        "absolute": 3,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 9,
+        "pairs": 32
+      },
+      "all|RM|5dB|calibrated": {
+        "n": 64,
+        "relative": 38,
+        "phone_top1": 17,
+        "absolute": 17,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 17
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 6,
+        "pairs": 32
+      },
+      "all|SZ|clean|native": {
+        "n": 64,
+        "relative": 44,
+        "phone_top1": 35,
+        "absolute": 35,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 28
+          },
+          "1": {
+            "n": 32,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 7,
+        "complete_relative_pairs": 12,
+        "pairs": 32
+      },
+      "all|SZ|clean|calibrated": {
+        "n": 64,
+        "relative": 45,
+        "phone_top1": 44,
+        "absolute": 44,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 31
+          },
+          "1": {
+            "n": 32,
+            "absolute": 13
+          }
+        },
+        "complete_absolute_pairs": 12,
+        "complete_relative_pairs": 13,
+        "pairs": 32
+      },
+      "all|SZ|10dB|native": {
+        "n": 64,
+        "relative": 40,
+        "phone_top1": 28,
+        "absolute": 28,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 23
+          },
+          "1": {
+            "n": 32,
+            "absolute": 5
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 8,
+        "pairs": 32
+      },
+      "all|SZ|10dB|calibrated": {
+        "n": 64,
+        "relative": 39,
+        "phone_top1": 29,
+        "absolute": 29,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 24
+          },
+          "1": {
+            "n": 32,
+            "absolute": 5
+          }
+        },
+        "complete_absolute_pairs": 4,
+        "complete_relative_pairs": 7,
+        "pairs": 32
+      },
+      "all|SZ|5dB|native": {
+        "n": 64,
+        "relative": 41,
+        "phone_top1": 24,
+        "absolute": 24,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 21
+          },
+          "1": {
+            "n": 32,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 9,
+        "pairs": 32
+      },
+      "all|SZ|5dB|calibrated": {
+        "n": 64,
+        "relative": 36,
+        "phone_top1": 26,
+        "absolute": 26,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 23
+          },
+          "1": {
+            "n": 32,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 4,
+        "pairs": 32
+      },
+      "all|all|clean|native": {
+        "n": 192,
+        "relative": 138,
+        "phone_top1": 60,
+        "absolute": 60,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 40
+          },
+          "1": {
+            "n": 96,
+            "absolute": 20
+          }
+        },
+        "complete_absolute_pairs": 16,
+        "complete_relative_pairs": 43,
+        "pairs": 96
+      },
+      "all|all|clean|calibrated": {
+        "n": 192,
+        "relative": 148,
+        "phone_top1": 112,
+        "absolute": 112,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 53
+          },
+          "1": {
+            "n": 96,
+            "absolute": 59
+          }
+        },
+        "complete_absolute_pairs": 30,
+        "complete_relative_pairs": 52,
+        "pairs": 96
+      },
+      "all|all|10dB|native": {
+        "n": 192,
+        "relative": 112,
+        "phone_top1": 41,
+        "absolute": 41,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 26
+          },
+          "1": {
+            "n": 96,
+            "absolute": 15
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 18,
+        "pairs": 96
+      },
+      "all|all|10dB|calibrated": {
+        "n": 192,
+        "relative": 129,
+        "phone_top1": 72,
+        "absolute": 72,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 35
+          },
+          "1": {
+            "n": 96,
+            "absolute": 37
+          }
+        },
+        "complete_absolute_pairs": 6,
+        "complete_relative_pairs": 34,
+        "pairs": 96
+      },
+      "all|all|5dB|native": {
+        "n": 192,
+        "relative": 114,
+        "phone_top1": 29,
+        "absolute": 29,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 23
+          },
+          "1": {
+            "n": 96,
+            "absolute": 6
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 20,
+        "pairs": 96
+      },
+      "all|all|5dB|calibrated": {
+        "n": 192,
+        "relative": 112,
+        "phone_top1": 51,
+        "absolute": 51,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 30
+          },
+          "1": {
+            "n": 96,
+            "absolute": 21
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 17,
+        "pairs": 96
+      }
+    },
+    "mbfa": {
+      "kitten|VB|clean|native": {
+        "n": 32,
+        "relative": 20,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 4,
+        "pairs": 16
+      },
+      "kitten|VB|clean|calibrated": {
+        "n": 32,
+        "relative": 24,
+        "phone_top1": 10,
+        "absolute": 10,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 4
+          },
+          "1": {
+            "n": 16,
+            "absolute": 6
+          }
+        },
+        "complete_absolute_pairs": 3,
+        "complete_relative_pairs": 8,
+        "pairs": 16
+      },
+      "kitten|VB|10dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "kitten|VB|10dB|calibrated": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 11,
+        "absolute": 11,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 11
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "kitten|VB|5dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "kitten|VB|5dB|calibrated": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 7,
+        "absolute": 7,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 7
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "kitten|RM|clean|native": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 1
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 3,
+        "pairs": 16
+      },
+      "kitten|RM|clean|calibrated": {
+        "n": 32,
+        "relative": 31,
+        "phone_top1": 30,
+        "absolute": 30,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 16
+          },
+          "1": {
+            "n": 16,
+            "absolute": 14
+          }
+        },
+        "complete_absolute_pairs": 14,
+        "complete_relative_pairs": 15,
+        "pairs": 16
+      },
+      "kitten|RM|10dB|native": {
+        "n": 32,
+        "relative": 17,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 1,
+        "pairs": 16
+      },
+      "kitten|RM|10dB|calibrated": {
+        "n": 32,
+        "relative": 32,
+        "phone_top1": 2,
+        "absolute": 2,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 2
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 16,
+        "pairs": 16
+      },
+      "kitten|RM|5dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "kitten|RM|5dB|calibrated": {
+        "n": 32,
+        "relative": 30,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 14,
+        "pairs": 16
+      },
+      "kitten|SZ|clean|native": {
+        "n": 32,
+        "relative": 27,
+        "phone_top1": 14,
+        "absolute": 14,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 10
+          },
+          "1": {
+            "n": 16,
+            "absolute": 4
+          }
+        },
+        "complete_absolute_pairs": 4,
+        "complete_relative_pairs": 11,
+        "pairs": 16
+      },
+      "kitten|SZ|clean|calibrated": {
+        "n": 32,
+        "relative": 27,
+        "phone_top1": 27,
+        "absolute": 27,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 15
+          },
+          "1": {
+            "n": 16,
+            "absolute": 12
+          }
+        },
+        "complete_absolute_pairs": 11,
+        "complete_relative_pairs": 11,
+        "pairs": 16
+      },
+      "kitten|SZ|10dB|native": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 3,
+        "absolute": 3,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 1
+          },
+          "1": {
+            "n": 16,
+            "absolute": 2
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 7,
+        "pairs": 16
+      },
+      "kitten|SZ|10dB|calibrated": {
+        "n": 32,
+        "relative": 23,
+        "phone_top1": 17,
+        "absolute": 17,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 7
+          },
+          "1": {
+            "n": 16,
+            "absolute": 10
+          }
+        },
+        "complete_absolute_pairs": 6,
+        "complete_relative_pairs": 7,
+        "pairs": 16
+      },
+      "kitten|SZ|5dB|native": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 4,
+        "pairs": 16
+      },
+      "kitten|SZ|5dB|calibrated": {
+        "n": 32,
+        "relative": 21,
+        "phone_top1": 15,
+        "absolute": 15,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 5
+          },
+          "1": {
+            "n": 16,
+            "absolute": 10
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 5,
+        "pairs": 16
+      },
+      "kitten|all|clean|native": {
+        "n": 96,
+        "relative": 66,
+        "phone_top1": 15,
+        "absolute": 15,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 11
+          },
+          "1": {
+            "n": 48,
+            "absolute": 4
+          }
+        },
+        "complete_absolute_pairs": 4,
+        "complete_relative_pairs": 18,
+        "pairs": 48
+      },
+      "kitten|all|clean|calibrated": {
+        "n": 96,
+        "relative": 82,
+        "phone_top1": 67,
+        "absolute": 67,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 35
+          },
+          "1": {
+            "n": 48,
+            "absolute": 32
+          }
+        },
+        "complete_absolute_pairs": 28,
+        "complete_relative_pairs": 34,
+        "pairs": 48
+      },
+      "kitten|all|10dB|native": {
+        "n": 96,
+        "relative": 55,
+        "phone_top1": 3,
+        "absolute": 3,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 1
+          },
+          "1": {
+            "n": 48,
+            "absolute": 2
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 8,
+        "pairs": 48
+      },
+      "kitten|all|10dB|calibrated": {
+        "n": 96,
+        "relative": 71,
+        "phone_top1": 30,
+        "absolute": 30,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 18
+          },
+          "1": {
+            "n": 48,
+            "absolute": 12
+          }
+        },
+        "complete_absolute_pairs": 6,
+        "complete_relative_pairs": 23,
+        "pairs": 48
+      },
+      "kitten|all|5dB|native": {
+        "n": 96,
+        "relative": 51,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 0
+          },
+          "1": {
+            "n": 48,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 4,
+        "pairs": 48
+      },
+      "kitten|all|5dB|calibrated": {
+        "n": 96,
+        "relative": 67,
+        "phone_top1": 23,
+        "absolute": 23,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 12
+          },
+          "1": {
+            "n": 48,
+            "absolute": 11
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 19,
+        "pairs": 48
+      },
+      "piper|VB|clean|native": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "piper|VB|clean|calibrated": {
+        "n": 32,
+        "relative": 19,
+        "phone_top1": 11,
+        "absolute": 10,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 2
+          },
+          "1": {
+            "n": 16,
+            "absolute": 8
+          }
+        },
+        "complete_absolute_pairs": 1,
+        "complete_relative_pairs": 3,
+        "pairs": 16
+      },
+      "piper|VB|10dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "piper|VB|10dB|calibrated": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 10,
+        "absolute": 10,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 10
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "piper|VB|5dB|native": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "piper|VB|5dB|calibrated": {
+        "n": 32,
+        "relative": 16,
+        "phone_top1": 7,
+        "absolute": 7,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 7
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 16
+      },
+      "piper|RM|clean|native": {
+        "n": 32,
+        "relative": 31,
+        "phone_top1": 25,
+        "absolute": 25,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 15
+          },
+          "1": {
+            "n": 16,
+            "absolute": 10
+          }
+        },
+        "complete_absolute_pairs": 10,
+        "complete_relative_pairs": 15,
+        "pairs": 16
+      },
+      "piper|RM|clean|calibrated": {
+        "n": 32,
+        "relative": 32,
+        "phone_top1": 23,
+        "absolute": 23,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 11
+          },
+          "1": {
+            "n": 16,
+            "absolute": 12
+          }
+        },
+        "complete_absolute_pairs": 9,
+        "complete_relative_pairs": 16,
+        "pairs": 16
+      },
+      "piper|RM|10dB|native": {
+        "n": 32,
+        "relative": 32,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 16,
+        "pairs": 16
+      },
+      "piper|RM|10dB|calibrated": {
+        "n": 32,
+        "relative": 28,
+        "phone_top1": 6,
+        "absolute": 6,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 6
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 12,
+        "pairs": 16
+      },
+      "piper|RM|5dB|native": {
+        "n": 32,
+        "relative": 28,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 13,
+        "pairs": 16
+      },
+      "piper|RM|5dB|calibrated": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 2,
+        "absolute": 2,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 0
+          },
+          "1": {
+            "n": 16,
+            "absolute": 2
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "piper|SZ|clean|native": {
+        "n": 32,
+        "relative": 24,
+        "phone_top1": 21,
+        "absolute": 21,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 13
+          },
+          "1": {
+            "n": 16,
+            "absolute": 8
+          }
+        },
+        "complete_absolute_pairs": 6,
+        "complete_relative_pairs": 8,
+        "pairs": 16
+      },
+      "piper|SZ|clean|calibrated": {
+        "n": 32,
+        "relative": 25,
+        "phone_top1": 23,
+        "absolute": 23,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 14
+          },
+          "1": {
+            "n": 16,
+            "absolute": 9
+          }
+        },
+        "complete_absolute_pairs": 8,
+        "complete_relative_pairs": 9,
+        "pairs": 16
+      },
+      "piper|SZ|10dB|native": {
+        "n": 32,
+        "relative": 27,
+        "phone_top1": 25,
+        "absolute": 25,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 10
+          },
+          "1": {
+            "n": 16,
+            "absolute": 15
+          }
+        },
+        "complete_absolute_pairs": 9,
+        "complete_relative_pairs": 11,
+        "pairs": 16
+      },
+      "piper|SZ|10dB|calibrated": {
+        "n": 32,
+        "relative": 26,
+        "phone_top1": 26,
+        "absolute": 26,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 13
+          },
+          "1": {
+            "n": 16,
+            "absolute": 13
+          }
+        },
+        "complete_absolute_pairs": 11,
+        "complete_relative_pairs": 11,
+        "pairs": 16
+      },
+      "piper|SZ|5dB|native": {
+        "n": 32,
+        "relative": 22,
+        "phone_top1": 13,
+        "absolute": 13,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 6
+          },
+          "1": {
+            "n": 16,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 6,
+        "pairs": 16
+      },
+      "piper|SZ|5dB|calibrated": {
+        "n": 32,
+        "relative": 20,
+        "phone_top1": 14,
+        "absolute": 14,
+        "role": {
+          "0": {
+            "n": 16,
+            "absolute": 5
+          },
+          "1": {
+            "n": 16,
+            "absolute": 9
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 5,
+        "pairs": 16
+      },
+      "piper|all|clean|native": {
+        "n": 96,
+        "relative": 77,
+        "phone_top1": 46,
+        "absolute": 46,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 28
+          },
+          "1": {
+            "n": 48,
+            "absolute": 18
+          }
+        },
+        "complete_absolute_pairs": 16,
+        "complete_relative_pairs": 29,
+        "pairs": 48
+      },
+      "piper|all|clean|calibrated": {
+        "n": 96,
+        "relative": 76,
+        "phone_top1": 57,
+        "absolute": 56,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 27
+          },
+          "1": {
+            "n": 48,
+            "absolute": 29
+          }
+        },
+        "complete_absolute_pairs": 18,
+        "complete_relative_pairs": 28,
+        "pairs": 48
+      },
+      "piper|all|10dB|native": {
+        "n": 96,
+        "relative": 75,
+        "phone_top1": 26,
+        "absolute": 26,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 10
+          },
+          "1": {
+            "n": 48,
+            "absolute": 16
+          }
+        },
+        "complete_absolute_pairs": 9,
+        "complete_relative_pairs": 27,
+        "pairs": 48
+      },
+      "piper|all|10dB|calibrated": {
+        "n": 96,
+        "relative": 70,
+        "phone_top1": 42,
+        "absolute": 42,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 23
+          },
+          "1": {
+            "n": 48,
+            "absolute": 19
+          }
+        },
+        "complete_absolute_pairs": 11,
+        "complete_relative_pairs": 23,
+        "pairs": 48
+      },
+      "piper|all|5dB|native": {
+        "n": 96,
+        "relative": 66,
+        "phone_top1": 13,
+        "absolute": 13,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 6
+          },
+          "1": {
+            "n": 48,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 19,
+        "pairs": 48
+      },
+      "piper|all|5dB|calibrated": {
+        "n": 96,
+        "relative": 58,
+        "phone_top1": 23,
+        "absolute": 23,
+        "role": {
+          "0": {
+            "n": 48,
+            "absolute": 12
+          },
+          "1": {
+            "n": 48,
+            "absolute": 11
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 11,
+        "pairs": 48
+      },
+      "all|VB|clean|native": {
+        "n": 64,
+        "relative": 42,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 10,
+        "pairs": 32
+      },
+      "all|VB|clean|calibrated": {
+        "n": 64,
+        "relative": 43,
+        "phone_top1": 21,
+        "absolute": 20,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 6
+          },
+          "1": {
+            "n": 32,
+            "absolute": 14
+          }
+        },
+        "complete_absolute_pairs": 4,
+        "complete_relative_pairs": 11,
+        "pairs": 32
+      },
+      "all|VB|10dB|native": {
+        "n": 64,
+        "relative": 32,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 32
+      },
+      "all|VB|10dB|calibrated": {
+        "n": 64,
+        "relative": 32,
+        "phone_top1": 21,
+        "absolute": 21,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 21
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 32
+      },
+      "all|VB|5dB|native": {
+        "n": 64,
+        "relative": 32,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 32
+      },
+      "all|VB|5dB|calibrated": {
+        "n": 64,
+        "relative": 32,
+        "phone_top1": 14,
+        "absolute": 14,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 14
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 0,
+        "pairs": 32
+      },
+      "all|RM|clean|native": {
+        "n": 64,
+        "relative": 50,
+        "phone_top1": 26,
+        "absolute": 26,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 16
+          },
+          "1": {
+            "n": 32,
+            "absolute": 10
+          }
+        },
+        "complete_absolute_pairs": 10,
+        "complete_relative_pairs": 18,
+        "pairs": 32
+      },
+      "all|RM|clean|calibrated": {
+        "n": 64,
+        "relative": 63,
+        "phone_top1": 53,
+        "absolute": 53,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 27
+          },
+          "1": {
+            "n": 32,
+            "absolute": 26
+          }
+        },
+        "complete_absolute_pairs": 23,
+        "complete_relative_pairs": 31,
+        "pairs": 32
+      },
+      "all|RM|10dB|native": {
+        "n": 64,
+        "relative": 49,
+        "phone_top1": 1,
+        "absolute": 1,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 1
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 17,
+        "pairs": 32
+      },
+      "all|RM|10dB|calibrated": {
+        "n": 64,
+        "relative": 60,
+        "phone_top1": 8,
+        "absolute": 8,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 8
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 28,
+        "pairs": 32
+      },
+      "all|RM|5dB|native": {
+        "n": 64,
+        "relative": 44,
+        "phone_top1": 0,
+        "absolute": 0,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 0
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 13,
+        "pairs": 32
+      },
+      "all|RM|5dB|calibrated": {
+        "n": 64,
+        "relative": 52,
+        "phone_top1": 3,
+        "absolute": 3,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 0
+          },
+          "1": {
+            "n": 32,
+            "absolute": 3
+          }
+        },
+        "complete_absolute_pairs": 0,
+        "complete_relative_pairs": 20,
+        "pairs": 32
+      },
+      "all|SZ|clean|native": {
+        "n": 64,
+        "relative": 51,
+        "phone_top1": 35,
+        "absolute": 35,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 23
+          },
+          "1": {
+            "n": 32,
+            "absolute": 12
+          }
+        },
+        "complete_absolute_pairs": 10,
+        "complete_relative_pairs": 19,
+        "pairs": 32
+      },
+      "all|SZ|clean|calibrated": {
+        "n": 64,
+        "relative": 52,
+        "phone_top1": 50,
+        "absolute": 50,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 29
+          },
+          "1": {
+            "n": 32,
+            "absolute": 21
+          }
+        },
+        "complete_absolute_pairs": 19,
+        "complete_relative_pairs": 20,
+        "pairs": 32
+      },
+      "all|SZ|10dB|native": {
+        "n": 64,
+        "relative": 49,
+        "phone_top1": 28,
+        "absolute": 28,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 11
+          },
+          "1": {
+            "n": 32,
+            "absolute": 17
+          }
+        },
+        "complete_absolute_pairs": 9,
+        "complete_relative_pairs": 18,
+        "pairs": 32
+      },
+      "all|SZ|10dB|calibrated": {
+        "n": 64,
+        "relative": 49,
+        "phone_top1": 43,
+        "absolute": 43,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 20
+          },
+          "1": {
+            "n": 32,
+            "absolute": 23
+          }
+        },
+        "complete_absolute_pairs": 17,
+        "complete_relative_pairs": 18,
+        "pairs": 32
+      },
+      "all|SZ|5dB|native": {
+        "n": 64,
+        "relative": 41,
+        "phone_top1": 13,
+        "absolute": 13,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 6
+          },
+          "1": {
+            "n": 32,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 10,
+        "pairs": 32
+      },
+      "all|SZ|5dB|calibrated": {
+        "n": 64,
+        "relative": 41,
+        "phone_top1": 29,
+        "absolute": 29,
+        "role": {
+          "0": {
+            "n": 32,
+            "absolute": 10
+          },
+          "1": {
+            "n": 32,
+            "absolute": 19
+          }
+        },
+        "complete_absolute_pairs": 10,
+        "complete_relative_pairs": 10,
+        "pairs": 32
+      },
+      "all|all|clean|native": {
+        "n": 192,
+        "relative": 143,
+        "phone_top1": 61,
+        "absolute": 61,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 39
+          },
+          "1": {
+            "n": 96,
+            "absolute": 22
+          }
+        },
+        "complete_absolute_pairs": 20,
+        "complete_relative_pairs": 47,
+        "pairs": 96
+      },
+      "all|all|clean|calibrated": {
+        "n": 192,
+        "relative": 158,
+        "phone_top1": 124,
+        "absolute": 123,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 62
+          },
+          "1": {
+            "n": 96,
+            "absolute": 61
+          }
+        },
+        "complete_absolute_pairs": 46,
+        "complete_relative_pairs": 62,
+        "pairs": 96
+      },
+      "all|all|10dB|native": {
+        "n": 192,
+        "relative": 130,
+        "phone_top1": 29,
+        "absolute": 29,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 11
+          },
+          "1": {
+            "n": 96,
+            "absolute": 18
+          }
+        },
+        "complete_absolute_pairs": 9,
+        "complete_relative_pairs": 35,
+        "pairs": 96
+      },
+      "all|all|10dB|calibrated": {
+        "n": 192,
+        "relative": 141,
+        "phone_top1": 72,
+        "absolute": 72,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 41
+          },
+          "1": {
+            "n": 96,
+            "absolute": 31
+          }
+        },
+        "complete_absolute_pairs": 17,
+        "complete_relative_pairs": 46,
+        "pairs": 96
+      },
+      "all|all|5dB|native": {
+        "n": 192,
+        "relative": 117,
+        "phone_top1": 13,
+        "absolute": 13,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 6
+          },
+          "1": {
+            "n": 96,
+            "absolute": 7
+          }
+        },
+        "complete_absolute_pairs": 5,
+        "complete_relative_pairs": 23,
+        "pairs": 96
+      },
+      "all|all|5dB|calibrated": {
+        "n": 192,
+        "relative": 125,
+        "phone_top1": 46,
+        "absolute": 46,
+        "role": {
+          "0": {
+            "n": 96,
+            "absolute": 24
+          },
+          "1": {
+            "n": 96,
+            "absolute": 22
+          }
+        },
+        "complete_absolute_pairs": 10,
+        "complete_relative_pairs": 30,
+        "pairs": 96
+      }
+    }
+  },
+  "full": {
+    "latin": {
+      "kitten|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 22,
+        "pairs": 16,
+        "complete_relative": 6
+      },
+      "kitten|5dB": {
+        "n": 32,
+        "exact": 0,
+        "relative": 18,
+        "pairs": 16,
+        "complete_relative": 3
+      },
+      "piper|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 18,
+        "pairs": 16,
+        "complete_relative": 2
+      },
+      "piper|5dB": {
+        "n": 32,
+        "exact": 0,
+        "relative": 18,
+        "pairs": 16,
+        "complete_relative": 2
+      },
+      "all|clean": {
+        "n": 64,
+        "exact": 0,
+        "relative": 40,
+        "pairs": 32,
+        "complete_relative": 8
+      },
+      "all|5dB": {
+        "n": 64,
+        "exact": 0,
+        "relative": 36,
+        "pairs": 32,
+        "complete_relative": 5
+      }
+    },
+    "mbfa": {
+      "kitten|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 22,
+        "pairs": 16,
+        "complete_relative": 6
+      },
+      "kitten|5dB": {
+        "n": 32,
+        "exact": 0,
+        "relative": 16,
+        "pairs": 16,
+        "complete_relative": 0
+      },
+      "piper|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 18,
+        "pairs": 16,
+        "complete_relative": 2
+      },
+      "piper|5dB": {
+        "n": 32,
+        "exact": 0,
+        "relative": 16,
+        "pairs": 16,
+        "complete_relative": 0
+      },
+      "all|clean": {
+        "n": 64,
+        "exact": 0,
+        "relative": 40,
+        "pairs": 32,
+        "complete_relative": 8
+      },
+      "all|5dB": {
+        "n": 64,
+        "exact": 0,
+        "relative": 32,
+        "pairs": 32,
+        "complete_relative": 0
+      }
+    }
+  },
+  "observers": {
+    "weak_admission": {
+      "model_sha": "bd37e7a87664139080cce5abaea63762b6bc4c80dee009c3d0225080ca06134d",
+      "logged_examples_lower_bound": 160,
+      "logged_unique_triplet": 0,
+      "scope": "Publisher reported PER95.35%; 160/384 planned logged forwards then stopped, no per-example posterior receipt; not used for acoustic qualification."
+    },
+    "strong-observer": {
+      "model_sha": "1a75f424f914ec186123d4825540a3a169bc83d3226cd84cf9deb424dffaaff8",
+      "actual_examples": 32,
+      "summary": {
+        "kitten|VB|clean": {
+          "n": 8,
+          "supported": 6,
+          "median_offset": -840.0,
+          "median_abs_native": 840.0,
+          "median_abs_calibrated": 100.0
+        },
+        "kitten|VB|5dB": {
+          "n": 8,
+          "supported": 2,
+          "median_offset": -880.0,
+          "median_abs_native": 880.0,
+          "median_abs_calibrated": 140.0
+        },
+        "piper|VB|clean": {
+          "n": 8,
+          "supported": 4,
+          "median_offset": -420.5,
+          "median_abs_native": 420.5,
+          "median_abs_calibrated": 88.5
+        },
+        "piper|VB|5dB": {
+          "n": 8,
+          "supported": 3,
+          "median_offset": -480.0,
+          "median_abs_native": 480.0,
+          "median_abs_calibrated": 92.0
+        },
+        "all|VB|clean": {
+          "n": 16,
+          "supported": 10,
+          "median_offset": -800.0,
+          "median_abs_native": 800.0,
+          "median_abs_calibrated": 88.5
+        },
+        "all|VB|5dB": {
+          "n": 16,
+          "supported": 5,
+          "median_offset": -521.0,
+          "median_abs_native": 521.0,
+          "median_abs_calibrated": 92.0
+        }
+      },
+      "scope": "Previously pinned TIMIT-large; bounded family0 V/B subset, 16 sources x clean/noise; free collapsed path, fixed predictable simplification, unique expected 3-phone neighborhood; no forced alignment and no timing fit, full visible retrospective, not truth"
+    }
+  },
+  "actual_examples": 2592,
+  "board_sha": "6e8360850113d07f216a21fdcd08f23158feb8bbb12d6642d2b17e3c0a4c1ee8",
+  "base_commit": "a3e9d3840cae9957431b498ba54f47d1459cc6a5",
+  "piper_base_sha": "10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195",
+  "piper_mark_sha": "de70f1613610e38c32faced9f67aa1ea152e0357c5ff873d30406f5597064bd1",
+  "piper_config_sha": "b471dc60d2d8335e819c393d196d6fbf792817f40051257b269878505bc9afb3",
+  "piper_parity": [
+    {
+      "source": "piper-600",
+      "max_error": 0.0
+    },
+    {
+      "source": "piper-600",
+      "max_error": 0.0
+    },
+    {
+      "source": "piper-600",
+      "max_error": 0.0
+    },
+    {
+      "source": "piper-600",
+      "max_error": 0.0
+    },
+    {
+      "source": "piper-601",
+      "max_error": 0.0
+    },
+    {
+      "source": "piper-601",
+      "max_error": 0.0
+    }
+  ],
+  "kitten_model_sha": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+  "design_sha": "8fd2ce3ffea37bd63c7dcd1a991b2260e815979f61e96ca3bcde07616dd01aa6",
+  "families": 12,
+  "source_count": 192,
+  "offsets": {
+    "kitten": -740,
+    "piper": -412
+  },
+  "model_shas": {
+    "mbfa": "099d2b7d4b68d6effb552de748bd673d7da0265b0496c8d7825b74bb8576f461",
+    "latin": "82be1de02af4430cd5358ee290424252e3a3f35a366cc05ebabdcd83b22f2d05"
+  }
+}
