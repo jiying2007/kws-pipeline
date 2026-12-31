@@ -1669,3 +1669,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1314：目标对齐理想上界
 
 [实验与复现](KITTEN_TARGET_STEERING_ORACLE.zh-CN.md)。
+
+### V1315：紧凑双轨 CTC 与 blank 课程对照
+
+[实验与复现](CAUSAL_SVDF_SPATIAL.zh-CN.md)。

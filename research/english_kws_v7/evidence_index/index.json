@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1314
+    1315
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16232,6 +16232,20 @@
         "反向干扰确认32/臂，raw/avg/target oracle/interferer sham 双教师资格6/7/3/1/32、完整对2/3/0/0/16；三根学生混合20/24/20/19/32，目标stem独立24/24/24/16/32。完整清洁stem和混合固定评分3072；真实教师640次，其中128次旧avg量化纠正前结果只保留审计，不纳入比较。raw及精确avg 256对应波形的可见对齐采样和三个固定模型分数逐位一致；same角oracle/sham PCM完全一致。聚合SHA 3a4258758cfa3aca760baaeaa3195e3ffcb4050b70dccf9a5cb4a1a2e9d2a105."
       ],
       "next_step": "不要为当前D&S路线先建高成本追踪器；保留原音与平均对照，优先独立完整词训练和流事件的原音保留跨通道特征，不因局部oracle诊断降低门禁。"
+    },
+    {
+      "id": "V1315",
+      "versions": [
+        1315
+      ],
+      "title": "因果紧凑双轨整词训练与blank塌缩课程对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "借鉴多通道小型SVDF的因果时频分离卷积，45,298参数（与V1281 132,626 GRU不同，不是原论文等价）；显式第一路32维原音skip。1087既有合成TRAIN（1047普通、40split），465清洁源，统一去右补零最后帧；四臂raw/真实float平均/power-only双麦/dual+IPD同512steps、同批同初始化，参数相同而有效输入自由度不同。整clip uPIT同一置换CTC+activity。3测试三模式，实际全流各轨C11独立完整查询，不逐帧拼轨。第一批出现全blank，补1024总相同预算：extended续全混合、clean curriculum先465源再同512混合、anchor curriculum在同clean批使用V1281独立教师局部锚点补条件音素及仅可靠正负发射损失。二阶段混合同表，归一固定旧dual TRAIN。",
+        "raw/avg/power/dual 512step CHECK全256正事件命中 0/0/0/0，全词PER错误 3624/3624/3624/3624/3624，解码输出phone 0/0/0/0（对两个轨各窗口计数）；1024step extended/clean curriculum/anchor curriculum CHECK命中 0/0/1/256，PER错误 3624/3545/3388/3624，解码输出phone 0/215/785。独立短句CHECK所有模型0/96完整，原四臂+extended 96/96 speech、纯零和正文反转输出同样固定phone串；anchor mixed 20/96 speech与零相同，45种路径但完整仍0/96。附加512step同clean schedule的循环打乱锚点标签对照；独立Kitten确认21个双教师合格native mark，所有六臂固定标签无关轨选择的conditional和absolute正确均0/21（包括真实锚点及打乱）。只是诊断，不是流式或产品验收。实际新优化5120次、模型前向742、精确C11路径2993088，基线与候选SHA统一登记。聚合SHA 313351ba0156be617aa344c0e5bce37c541e6fbbc7b0fc09964796ad233ac93a."
+      ],
+      "next_step": "不再靠增加模型/普通CTC步数。先固定独立源上可验证的非blank发射与完整词声学身份，再引入混合轨训练和连续触发；停止裸CTC从零训练路线；首先用较强预训练编码器冻结输出，做与标签打乱对照的独立音素可辨识校验再蒸馏。"
     }
   ]
 }
