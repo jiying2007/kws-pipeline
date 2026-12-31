@@ -1,0 +1,11 @@
+{
+ "base_commit": "35d3c6f1728b5bdd0cc2bb86d9bba080bcecda19",
+ "initial": "V1324 hidden12 full state (same for all 6 arms)",
+ "train": "V1320 base + V1324 onset/full historical clean/5dB + fresh white, only task TRAIN. No old control, transfer, held or new held fit.",
+ "arms": ["label", "retain12", "mass", "identity", "joint", "joint6"],
+ "steps": 256, "seed": 1325, "lr": 0.0005, "old_retention_weight": 2, "clean_to_noise_factor_weight": 2,
+ "gate": "Fixed TRAIN-only clean teacher unique body, zero foil, reference full CTC mass >= .1 and conditional >= .9; weak rows retain CTC, not excluded. Base teacher frozen12, onset/full teacher full12 for clean->noise; only joint6 replaces same-condition base retention teacher with layer6 on historical clean/5dB.",
+ "comparisons": "label vs retain12 isolates old retention; mass/identity/joint compare against retain12 with identical labels/schedule; joint6 isolates retention teacher.",
+ "evaluation": "All fresh held vane/bane, rude/mood in two carriers, 4 voices, clean/white/AM highpass; old transfer and old held as exposed regression; absent-query diagnostics not continuous FAR; no threshold adaptation or winner promotion.",
+ "scope": "synthetic noncommercial, offline bidirectional encoder same nominal grid not synchronized emissions; no target/human recordings, no product or SSC305 acceptance"
+}

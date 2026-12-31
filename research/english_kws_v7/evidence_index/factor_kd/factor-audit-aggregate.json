@@ -1,0 +1,598 @@
+{
+  "scope": "All TRAIN paired final posterior checks; no fresh held or timing evidence. Whole distribution forward KL exact decomposition.",
+  "readouts": 2560,
+  "arms": {
+    "frozen12": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.9563870267060102,
+        "identity": 0.5030970258216743,
+        "total": 1.4594840525276844
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.9508456379923634,
+        "identity": 0.500688384186595,
+        "total": 1.4515340221789583
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 1.114788428496933,
+        "identity": 0.7207611451461975,
+        "total": 1.8355495736431302
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 1.0999773554789984,
+        "identity": 0.7212978479677525,
+        "total": 1.8212752034467508
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 1.0660081465191653,
+        "identity": 0.6602113345142875,
+        "total": 1.7262194810334528
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 1.0750163934852028,
+        "identity": 0.664489362805474,
+        "total": 1.7395057562906768
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 1.0157785287227692,
+        "identity": 0.6346035989642294,
+        "total": 1.6503821276869988
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 1.007566537339894,
+        "identity": 0.6373169204092284,
+        "total": 1.6448834577491225
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.8848538387827487,
+        "identity": 0.8141439993630256,
+        "total": 1.6989978381457744
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.9177340283285805,
+        "identity": 0.8931177854286221,
+        "total": 1.8108518137572025
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.8679232021177088,
+        "identity": 0.7314642229307535,
+        "total": 1.5993874250484623
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.982557731591225,
+        "identity": 0.8762642445671415,
+        "total": 1.8588219761583664
+      }
+    },
+    "prior_full": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.8587809976472002,
+        "identity": 0.5337708920783332,
+        "total": 1.3925518897255336
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.8513731053405078,
+        "identity": 0.5313113995368716,
+        "total": 1.3826845048773797
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 0.9504639324984702,
+        "identity": 0.7643707943189643,
+        "total": 1.7148347268174344
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 0.9395696663415486,
+        "identity": 0.7658373661934873,
+        "total": 1.705407032535036
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 0.9076626112025259,
+        "identity": 0.3953418358264562,
+        "total": 1.303004447028982
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 0.9120653605963125,
+        "identity": 0.39455309148301176,
+        "total": 1.306618452079324
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 0.8414282737823697,
+        "identity": 0.4163296284111423,
+        "total": 1.2577579021935121
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 0.8435648761371959,
+        "identity": 0.40605462518414465,
+        "total": 1.2496195013213405
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.7830908941942293,
+        "identity": 0.4262400575064864,
+        "total": 1.2093309517007158
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.7829776527541608,
+        "identity": 0.5477896890925246,
+        "total": 1.3307673418466854
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.7662730018022428,
+        "identity": 0.3598805515051989,
+        "total": 1.1261535533074418
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.8265745326515652,
+        "identity": 0.5622209618139079,
+        "total": 1.3887954944654732
+      }
+    },
+    "label": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.8886351619083565,
+        "identity": 0.5146709649054816,
+        "total": 1.4033061268138383
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.8836043413021017,
+        "identity": 0.5125040624022565,
+        "total": 1.396108403704358
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 1.0578829081052425,
+        "identity": 0.6812603429538387,
+        "total": 1.7391432510590812
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 1.052558844272068,
+        "identity": 0.6791700432183448,
+        "total": 1.731728887490413
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 0.8874165250367814,
+        "identity": 0.3473463829138158,
+        "total": 1.234762907950597
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 0.8904385378621015,
+        "identity": 0.34357157023392215,
+        "total": 1.2340101080960235
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 0.8524025377749624,
+        "identity": 0.3377953490780408,
+        "total": 1.1901978868530032
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 0.8380626507721963,
+        "identity": 0.32965388782492494,
+        "total": 1.1677165385971213
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.7972291833350802,
+        "identity": 0.37427007039018856,
+        "total": 1.1714992537252689
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.8528533309726523,
+        "identity": 0.44833628974490186,
+        "total": 1.3011896207175542
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.7473521503577167,
+        "identity": 0.3163544667766193,
+        "total": 1.063706617134336
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.8542995841628495,
+        "identity": 0.4536578450943822,
+        "total": 1.3079574292572318
+      }
+    },
+    "retain12": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.8303340233972959,
+        "identity": 0.48647549930251743,
+        "total": 1.3168095226998133
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.825098518010414,
+        "identity": 0.4831755270471615,
+        "total": 1.3082740450575754
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 0.9551871467617571,
+        "identity": 0.6611491340372406,
+        "total": 1.6163362807989976
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 0.9434910798234422,
+        "identity": 0.6602937645911096,
+        "total": 1.6037848444145517
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 0.8580811690739981,
+        "identity": 0.3535163965902186,
+        "total": 1.2115975656642168
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 0.8612731590128744,
+        "identity": 0.3496983333766509,
+        "total": 1.2109714923895254
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 0.7943634702748534,
+        "identity": 0.3457319087017686,
+        "total": 1.1400953789766222
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 0.787769469400412,
+        "identity": 0.33669857152562116,
+        "total": 1.1244680409260333
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.7463480603495039,
+        "identity": 0.3762646427842927,
+        "total": 1.1226127031337967
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.7613144072871992,
+        "identity": 0.4646351195329953,
+        "total": 1.2259495268201943
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.7203796973729776,
+        "identity": 0.3150528339908172,
+        "total": 1.0354325313637949
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.7946517683128224,
+        "identity": 0.4760627831384186,
+        "total": 1.270714551451241
+      }
+    },
+    "mass": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.34059623992291344,
+        "identity": 0.4581569246959375,
+        "total": 0.798753164618851
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.3382445906199575,
+        "identity": 0.4566727196971908,
+        "total": 0.7949173103171482
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 0.3732930196513204,
+        "identity": 0.622826900383766,
+        "total": 0.9961199200350865
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 0.36941861921987873,
+        "identity": 0.622279638635929,
+        "total": 0.9916982578558077
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 0.39649624587848237,
+        "identity": 0.34668619786365046,
+        "total": 0.7431824437421329
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 0.4042270614375832,
+        "identity": 0.3461232211146189,
+        "total": 0.7503502825522022
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 0.34251757379083025,
+        "identity": 0.3173630959144122,
+        "total": 0.6598806697052425
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 0.3421116229423764,
+        "identity": 0.310368532754316,
+        "total": 0.6524801556966925
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.3516625021060592,
+        "identity": 0.3452255039409129,
+        "total": 0.6968880060469722
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.33149153542610094,
+        "identity": 0.42512321682442233,
+        "total": 0.7566147522505233
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.35250255827603527,
+        "identity": 0.29049568720373126,
+        "total": 0.6429982454797665
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.3559643295231076,
+        "identity": 0.44725651432546104,
+        "total": 0.8032208438485687
+      }
+    },
+    "identity": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.7967798682092484,
+        "identity": 0.28625487576853065,
+        "total": 1.083034743977779
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.7910306119091685,
+        "identity": 0.2817223652439414,
+        "total": 1.07275297715311
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 0.9190970288428816,
+        "identity": 0.3928623494665093,
+        "total": 1.3119593783093908
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 0.9083793197171902,
+        "identity": 0.3898927412850224,
+        "total": 1.2982720610022127
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 0.8342184913017541,
+        "identity": 0.2643328867106933,
+        "total": 1.0985513780124474
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 0.8409960008733028,
+        "identity": 0.2610228717614167,
+        "total": 1.1020188726347195
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 0.764581915963428,
+        "identity": 0.2505691482058875,
+        "total": 1.0151510641693153
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 0.7565985934031881,
+        "identity": 0.2423955863398785,
+        "total": 0.9989941797430665
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.7226780861771934,
+        "identity": 0.3035763458820372,
+        "total": 1.0262544320592306
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.7362828813954463,
+        "identity": 0.36428356109164983,
+        "total": 1.1005664424870965
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.6904184724539325,
+        "identity": 0.24089866313364683,
+        "total": 0.9313171355875793
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.7694297844501483,
+        "identity": 0.3476378002764547,
+        "total": 1.117067584726603
+      }
+    },
+    "joint": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.33731355088418186,
+        "identity": 0.2861379835518082,
+        "total": 0.6234515344359901
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.3350772143005064,
+        "identity": 0.28210966479665045,
+        "total": 0.6171868790971569
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 0.3697178426363839,
+        "identity": 0.3945486548041318,
+        "total": 0.7642664974405158
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 0.3662002819112684,
+        "identity": 0.39162400260533764,
+        "total": 0.757824284516606
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 0.4088977541214085,
+        "identity": 0.260565392557323,
+        "total": 0.6694631466787314
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 0.4199976286312117,
+        "identity": 0.2577493955071824,
+        "total": 0.677747024138394
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 0.346886332383289,
+        "identity": 0.24675545591742754,
+        "total": 0.5936417883007166
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 0.34733831655978736,
+        "identity": 0.23850850189027908,
+        "total": 0.5858468184500665
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.3531119492887496,
+        "identity": 0.2951650552557512,
+        "total": 0.6482770045445008
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.3302296405224578,
+        "identity": 0.35460256334529133,
+        "total": 0.6848322038677491
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.3583938572741246,
+        "identity": 0.2317697342770122,
+        "total": 0.5901635915511367
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.36016263084912087,
+        "identity": 0.33870919100996655,
+        "total": 0.6988718218590874
+      }
+    },
+    "joint6": {
+      "base|5dB|all": {
+        "frames": 10908,
+        "mass": 0.2929127563633438,
+        "identity": 0.47107389760812746,
+        "total": 0.7639866539714713
+      },
+      "base|5dB|qualified": {
+        "frames": 10208,
+        "mass": 0.2910520625643435,
+        "identity": 0.47217488665306,
+        "total": 0.7632269492174036
+      },
+      "base|white|all": {
+        "frames": 10908,
+        "mass": 0.3041708524796079,
+        "identity": 0.5551313457987359,
+        "total": 0.8593021982783436
+      },
+      "base|white|qualified": {
+        "frames": 10208,
+        "mass": 0.3020336896977609,
+        "identity": 0.5545094048093091,
+        "total": 0.8565430945070699
+      },
+      "onset|5dB|all": {
+        "frames": 2624,
+        "mass": 0.3205661314530252,
+        "identity": 0.3162252369636856,
+        "total": 0.6367913684167108
+      },
+      "onset|5dB|qualified": {
+        "frames": 2215,
+        "mass": 0.326330955959322,
+        "identity": 0.3165440495225816,
+        "total": 0.6428750054819035
+      },
+      "onset|white|all": {
+        "frames": 2624,
+        "mass": 0.2911238446334491,
+        "identity": 0.32581810384847815,
+        "total": 0.6169419484819273
+      },
+      "onset|white|qualified": {
+        "frames": 2215,
+        "mass": 0.2912871382199277,
+        "identity": 0.3179035711059198,
+        "total": 0.6091907093258475
+      },
+      "full|5dB|all": {
+        "frames": 2904,
+        "mass": 0.2698800200054694,
+        "identity": 0.3561686625393833,
+        "total": 0.6260486825448527
+      },
+      "full|white|all": {
+        "frames": 2904,
+        "mass": 0.2720655464665933,
+        "identity": 0.40789825966610777,
+        "total": 0.679963806132701
+      },
+      "full|5dB|qualified": {
+        "frames": 1123,
+        "mass": 0.2743852727662674,
+        "identity": 0.29604708602250074,
+        "total": 0.5704323587887681
+      },
+      "full|white|qualified": {
+        "frames": 1123,
+        "mass": 0.2889715033636259,
+        "identity": 0.3988221313415703,
+        "total": 0.6877936347051963
+      }
+    }
+  }
+}

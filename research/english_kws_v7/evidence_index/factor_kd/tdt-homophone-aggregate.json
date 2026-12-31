@@ -1,0 +1,59 @@
+{
+  "scope": "Fixed dictionary spelling-equivalent diagnostic vane/vain/vein and rude/rood; does not establish human phoneme truth. No retroactive threshold changes. Bain proper-name pronunciation not presumed.",
+  "aggregate": {
+    "clean|all": {
+      "n": 32,
+      "exact_located": 23,
+      "homophone_equiv_located": 29,
+      "complete_equiv": 13
+    },
+    "clean|0": {
+      "n": 16,
+      "exact_located": 8,
+      "homophone_equiv_located": 14,
+      "complete_equiv": 6
+    },
+    "white|all": {
+      "n": 32,
+      "exact_located": 7,
+      "homophone_equiv_located": 8,
+      "complete_equiv": 1
+    },
+    "white|0": {
+      "n": 16,
+      "exact_located": 2,
+      "homophone_equiv_located": 3,
+      "complete_equiv": 0
+    },
+    "am_high|all": {
+      "n": 32,
+      "exact_located": 13,
+      "homophone_equiv_located": 15,
+      "complete_equiv": 6
+    },
+    "am_high|0": {
+      "n": 16,
+      "exact_located": 1,
+      "homophone_equiv_located": 3,
+      "complete_equiv": 0
+    },
+    "clean|1": {
+      "n": 16,
+      "exact_located": 15,
+      "homophone_equiv_located": 15,
+      "complete_equiv": 7
+    },
+    "white|1": {
+      "n": 16,
+      "exact_located": 5,
+      "homophone_equiv_located": 5,
+      "complete_equiv": 1
+    },
+    "am_high|1": {
+      "n": 16,
+      "exact_located": 12,
+      "homophone_equiv_located": 12,
+      "complete_equiv": 6
+    }
+  }
+}
