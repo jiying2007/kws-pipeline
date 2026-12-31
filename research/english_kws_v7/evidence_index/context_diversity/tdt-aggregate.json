@@ -1,0 +1,196 @@
+{
+  "actual": 144,
+  "model_sha": "928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353",
+  "aggregate": {
+    "clean|20": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 2
+    },
+    "clean|held_HH": {
+      "n": 24,
+      "unique": 18,
+      "located": 18,
+      "pairs": 12,
+      "complete_located": 7
+    },
+    "clean|all": {
+      "n": 48,
+      "unique": 37,
+      "located": 37,
+      "pairs": 24,
+      "complete_located": 15
+    },
+    "white|20": {
+      "n": 8,
+      "unique": 0,
+      "located": 0,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "white|held_HH": {
+      "n": 24,
+      "unique": 6,
+      "located": 6,
+      "pairs": 12,
+      "complete_located": 2
+    },
+    "white|all": {
+      "n": 48,
+      "unique": 10,
+      "located": 10,
+      "pairs": 24,
+      "complete_located": 2
+    },
+    "am_high|20": {
+      "n": 8,
+      "unique": 0,
+      "located": 0,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|held_HH": {
+      "n": 24,
+      "unique": 7,
+      "located": 7,
+      "pairs": 12,
+      "complete_located": 2
+    },
+    "am_high|all": {
+      "n": 48,
+      "unique": 15,
+      "located": 15,
+      "pairs": 24,
+      "complete_located": 4
+    },
+    "clean|21": {
+      "n": 8,
+      "unique": 8,
+      "located": 8,
+      "pairs": 4,
+      "complete_located": 4
+    },
+    "white|21": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "am_high|21": {
+      "n": 8,
+      "unique": 3,
+      "located": 3,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "clean|22": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "white|22": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "am_high|22": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 2
+    },
+    "clean|23": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "clean|held_TH": {
+      "n": 24,
+      "unique": 19,
+      "located": 19,
+      "pairs": 12,
+      "complete_located": 8
+    },
+    "white|23": {
+      "n": 8,
+      "unique": 1,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "white|held_TH": {
+      "n": 24,
+      "unique": 4,
+      "located": 4,
+      "pairs": 12,
+      "complete_located": 0
+    },
+    "am_high|23": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|held_TH": {
+      "n": 24,
+      "unique": 8,
+      "located": 8,
+      "pairs": 12,
+      "complete_located": 2
+    },
+    "clean|24": {
+      "n": 8,
+      "unique": 8,
+      "located": 8,
+      "pairs": 4,
+      "complete_located": 4
+    },
+    "white|24": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|24": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 2
+    },
+    "clean|25": {
+      "n": 8,
+      "unique": 7,
+      "located": 7,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "white|25": {
+      "n": 8,
+      "unique": 1,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|25": {
+      "n": 8,
+      "unique": 1,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    }
+  },
+  "scope": "Offline TDT free decoding; nominal word location proxy, not causal word end."
+}

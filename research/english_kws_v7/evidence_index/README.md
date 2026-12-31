@@ -1731,3 +1731,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1325→39音素扩展合同](vocab_migration/VOCAB_MIGRATION.zh-CN.md)：480实际缓存复验、概率分母与覆盖护栏；非新模型。
 
 - [V1326 完整39音素广谱词汇与残差容量](broad_phone/BROAD_PHONE.zh-CN.md)：新音素真实学习，但新词噪声完整对全零，保留可复现代码及否决证据。
+
+- [V1327 跨词族上下文与直接中层融合](context_diversity/CONTEXT_DIVERSITY.zh-CN.md)：匹配HH/TH暴露量，清洁独立整词5→32/48，噪声完整对仍0；研究基线非正式晋升。

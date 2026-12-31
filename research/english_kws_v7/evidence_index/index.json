@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1326
+    1327
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16403,6 +16403,19 @@
         "224新普通原音528条件，529 W2V前向、240 TDT，5臂1920真实更新、两冻结总6832读出；976行mask40与prior26后验精确一致。broad/shared各72 TRAIN原音等平均音素数，实际 broad/mixed/residual 39音素，shared25。新broad clean/white/AM各32：prior0/0/0、legacy和expanded shared0/0/0、broad/mixed/residual4/0/1；新增音素正确各36：broad23/6/9、mixed25/4/11、residual18/2/9；shared词族混合模型7/1/3，与shared控制一致。噪声完整双角色对全部0。残差 broad训练完整词45/7→62/15各72，但新词无增益；旧迁移9→10/48。完整39映射有效、权重不晋升；2新focused及5迁移测试普通/O/OO。聚合SHA 4e6d32eaeae6e3e1757f991087ce0d1837d4b7e39d36398423d7b08faa48492a。"
       ],
       "next_step": "增加每个音素多个独立词族、内部三元组及边界覆盖，明确新音素HH/TH噪声和旧词保留；独立合成根/声线新板先验证整词开放判别，再做轻量因果学生和V3事件验证。"
+    },
+    {
+      "id": "V1327",
+      "versions": [
+        1327
+      ],
+      "title": "HH/TH目标暴露量匹配的跨词族上下文及直接中层融合",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_BASELINE",
+      "observations": [
+        "208新普通原音464条件，609 W2V前向含144旧broad重提H6和1次反证；144 TDT；4臂1536更新、5头4800读取、720同词表整句三分布复算。真实融合960行初始logit差0；每臂HH/TH868/872标签，7680句次。复用→多样化内部三元组HH0→4/8、TH0→6/8。新clean/white/AM各48：prior5/0/0、repeat9/1/1、diverse22/2/2、repeat fusion14/0/1、diverse fusion32/1/8；clean完整对0/2/8/4/13各24，所有噪声完整对0。diverse fusion HH/TH目标清洁12/12、11/12，缺席角色误发0；旧噪声迁移9→13/48，repeat fusion19/48。white整句质量极低；同一40类、不调整V3。2 focused正常/O/OO。聚合SHA 7c839689902f1bd42c536c98f3533438ee71b061fffc242772f1a5e378c74a60；质量SHA 7727696c05d1b750ae951a62bea52a24fc9e8362632d81f6edb4dafadef0dce1。"
+      ],
+      "next_step": "保留直接层融合和多词族机制研究基线而非正式权重，冻结新词族与频带SNR匹配噪声实验，区分关键频带信息缺失/识别难题；取得开放拒绝及V3事件证据后推进因果/SSC305。"
     }
   ]
 }

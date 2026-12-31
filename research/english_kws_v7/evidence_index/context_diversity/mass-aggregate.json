@@ -1,0 +1,256 @@
+{
+  "scope": "Same 40-class held full-transcript mass exact partition, no threshold fitted or V3 event claim. Absolute mass diagnostic, not word-level detection probability.",
+  "readouts": 720,
+  "arms": {
+    "prior_mixed": {
+      "held_HH|clean": {
+        "n": 24,
+        "median_ref": 2.6093186100681488e-05,
+        "relative": 22,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_HH|white": {
+        "n": 24,
+        "median_ref": 1.740241476522326e-15,
+        "relative": 16,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_HH|am_high": {
+        "n": 24,
+        "median_ref": 3.50330307184766e-14,
+        "relative": 19,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|clean": {
+        "n": 24,
+        "median_ref": 3.3966525596217366e-09,
+        "relative": 20,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|white": {
+        "n": 24,
+        "median_ref": 1.411906221005559e-14,
+        "relative": 15,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|am_high": {
+        "n": 24,
+        "median_ref": 1.039198443533098e-13,
+        "relative": 17,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      }
+    },
+    "repeat": {
+      "held_HH|clean": {
+        "n": 24,
+        "median_ref": 3.587931723438314e-06,
+        "relative": 20,
+        "ref_ge_10": 3,
+        "unique_support": 2,
+        "ref_gt_other": 0
+      },
+      "held_HH|white": {
+        "n": 24,
+        "median_ref": 1.8814392233864288e-18,
+        "relative": 16,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_HH|am_high": {
+        "n": 24,
+        "median_ref": 1.3570697261634818e-13,
+        "relative": 19,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|clean": {
+        "n": 24,
+        "median_ref": 1.1075067793205618e-12,
+        "relative": 20,
+        "ref_ge_10": 1,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|white": {
+        "n": 24,
+        "median_ref": 2.4065364563986603e-15,
+        "relative": 13,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|am_high": {
+        "n": 24,
+        "median_ref": 4.856405462563819e-15,
+        "relative": 17,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      }
+    },
+    "diverse": {
+      "held_HH|clean": {
+        "n": 24,
+        "median_ref": 0.0001482646651703169,
+        "relative": 24,
+        "ref_ge_10": 7,
+        "unique_support": 6,
+        "ref_gt_other": 1
+      },
+      "held_HH|white": {
+        "n": 24,
+        "median_ref": 1.989634441983016e-15,
+        "relative": 18,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_HH|am_high": {
+        "n": 24,
+        "median_ref": 3.077670908130257e-11,
+        "relative": 17,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|clean": {
+        "n": 24,
+        "median_ref": 1.4515081362031167e-06,
+        "relative": 23,
+        "ref_ge_10": 2,
+        "unique_support": 2,
+        "ref_gt_other": 0
+      },
+      "held_TH|white": {
+        "n": 24,
+        "median_ref": 1.1610051418196197e-12,
+        "relative": 15,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|am_high": {
+        "n": 24,
+        "median_ref": 7.057518651983677e-11,
+        "relative": 18,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      }
+    },
+    "repeat_fusion": {
+      "held_HH|clean": {
+        "n": 24,
+        "median_ref": 5.436272234065936e-07,
+        "relative": 21,
+        "ref_ge_10": 6,
+        "unique_support": 6,
+        "ref_gt_other": 2
+      },
+      "held_HH|white": {
+        "n": 24,
+        "median_ref": 2.814421211466788e-17,
+        "relative": 16,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_HH|am_high": {
+        "n": 24,
+        "median_ref": 6.644471070279872e-13,
+        "relative": 18,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|clean": {
+        "n": 24,
+        "median_ref": 3.452946616029776e-11,
+        "relative": 19,
+        "ref_ge_10": 2,
+        "unique_support": 2,
+        "ref_gt_other": 1
+      },
+      "held_TH|white": {
+        "n": 24,
+        "median_ref": 5.2748837467159604e-17,
+        "relative": 15,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|am_high": {
+        "n": 24,
+        "median_ref": 6.033682373030555e-16,
+        "relative": 17,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      }
+    },
+    "diverse_fusion": {
+      "held_HH|clean": {
+        "n": 24,
+        "median_ref": 0.0013837703529417178,
+        "relative": 24,
+        "ref_ge_10": 8,
+        "unique_support": 8,
+        "ref_gt_other": 7
+      },
+      "held_HH|white": {
+        "n": 24,
+        "median_ref": 6.343669230947254e-12,
+        "relative": 22,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_HH|am_high": {
+        "n": 24,
+        "median_ref": 2.1686370863224035e-09,
+        "relative": 21,
+        "ref_ge_10": 2,
+        "unique_support": 2,
+        "ref_gt_other": 0
+      },
+      "held_TH|clean": {
+        "n": 24,
+        "median_ref": 0.0002157495679354788,
+        "relative": 23,
+        "ref_ge_10": 10,
+        "unique_support": 9,
+        "ref_gt_other": 5
+      },
+      "held_TH|white": {
+        "n": 24,
+        "median_ref": 1.546039825711909e-10,
+        "relative": 18,
+        "ref_ge_10": 0,
+        "unique_support": 0,
+        "ref_gt_other": 0
+      },
+      "held_TH|am_high": {
+        "n": 24,
+        "median_ref": 1.144612806566493e-09,
+        "relative": 20,
+        "ref_ge_10": 1,
+        "unique_support": 1,
+        "ref_gt_other": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "base": "e16da2472d887065a61531daa32755b03591392e",
+  "init": "V1326 expanded_mixed 40 head; identical frozen hidden12 weights all arms, fusional 768 additional lower layer6 input standardized by V1324 frozen layer6 mean/std and initialized zero; not framewise KD",
+  "arms": [
+    "repeat",
+    "diverse",
+    "repeat_fusion",
+    "diverse_fusion"
+  ],
+  "steps": 384,
+  "seed": 1327,
+  "lr": 0.0005,
+  "batch": "1 old V1320 base pair clean/historical5dB, 1 V1326 broad pair clean/white (all categories), plus 1 HH target pair, 1 TH target pair, and 1 other support pair (each clean/white; exactly one HH/TH in corresponding pair). Repeat draws target/support from previous TRAIN broad. Diverse and fusion draw new lexical families with matched root/carrier. 20 rows/update, unchanged label-only CTC, shared schedule. Target HH/TH exposure counts exactly matched aside from common replay. There are differing sentence lengths/context and phonetic distribution.",
+  "fusion": "Two-by-two data x feature representation. Concatenate H6 standardized features to H12 head, zero additional weights, same initial H12 logits and labels; identical old base/transfer/context and re-extracted prior broad new cache grids. No V1326 held H6 extraction; compare common exposed regression only.",
+  "evaluation": "All fresh held_HH/held_TH novel word pairs, clean/white/AM-highpass; prior V1320 base/transfer, V1324 held and V1326 broad TRAIN exposed regression; full lexical paths absent in inspected TRAIN/previous design. Reference/foil, complete role pair, target phone aligned correctness, absent query; no tuning, no human/target audio, no continuous FAR or product/SSC305 gate."
+}
