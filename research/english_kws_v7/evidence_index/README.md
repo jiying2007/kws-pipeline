@@ -1681,3 +1681,4 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1317：固定时标跨词族泛化
 
 [实验与复现](FRESH_MARK_GENERALIZATION.zh-CN.md)。
+[补充冻结配对偏差诊断](PAIRED_BIAS.zh-CN.md)。

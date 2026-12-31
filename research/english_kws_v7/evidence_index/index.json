@@ -16271,9 +16271,10 @@
       "decision": "DIAGNOSTIC",
       "observations": [
         "12普通词族（VB/RM/SZ各4）×2角色×2新载句×4声线=192实际unique合成PCM，零rail；仅相对V1308/V1310词族新，Kitten Edith/Frank历史已曝光，Piper近期板新600/601，同固定原模型SHA 10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195，标记graph与原模型6/6确定性0误差。Library大归档接收403后改从官方固定权重SHA恢复，无需重复大包。V1316 root DEV offset不变−740/−412，clean/10/5dB fresh独立噪声，同release与prefix RMS。1152固定窗口×两MBFA=2304实际前向；完整VB 128×两模型=256实际whole前向。新TIMIT-base Apache-2.0 published PER95.35%，64基础+2 tokenizer extra实际66类，纠正映射，160已记录前向全部无triplet后停止（无逐例receipt，不作声学资格），优先恢复既有可信TIMIT-large。",
-        "固定校准前→后（两根合计64/contrast/cond）：英文VB clean 0→20,10dB 0→21,5dB 0→14（两root噪声正确全V，B零）；Latin VB 1→24,3→17,2→8。English RM 26→53,1→8,0→3，SZ 35→50,28→43,13→29。Latin在部分Piper SZ反而下降；root固定offset不能当通用音素标准。完整VB原生open exact English clean/noise 0/0 of64，Latin 0/0，relative English 40/32，Latin 40/36。已恢复原固定TIMIT-large，固定family0 32 V/B实际前向；unique free triplet independent clean/noise支持 10/16、5/16；clean native/calibrated对独立anchor的中位绝对差 800.0/88.5 samples（仅unique triplet，不是真值）。聚合SHA 1bfae6921a1e444a6a612106f947dab04162bb38f866bf3edcfce9ad3ca57e62."
+        "固定校准前→后（两根合计64/contrast/cond）：英文VB clean 0→20,10dB 0→21,5dB 0→14（两root噪声正确全V，B零）；Latin VB 1→24,3→17,2→8。English RM 26→53,1→8,0→3，SZ 35→50,28→43,13→29。Latin在部分Piper SZ反而下降；root固定offset不能当通用音素标准。完整VB原生open exact English clean/noise 0/0 of64，Latin 0/0，relative English 40/32，Latin 40/36。已恢复原固定TIMIT-large，固定family0 32 V/B实际前向；unique free triplet independent clean/noise支持 10/16、5/16；clean native/calibrated对独立anchor的中位绝对差 800.0/88.5 samples（仅unique triplet，不是真值）。聚合SHA 1bfae6921a1e444a6a612106f947dab04162bb38f866bf3edcfce9ad3ca57e62.",
+        "补充配对分解：冻结已有两模型2304个局部窗口，384个VB配对观察，英文10/5dB校准后正delta 27/32、26/32；两角色全部偏V，完整相对配对0/32；中位delta 1.200、0.885，midpoint 2.800、2.755，B对全词表最大其他类margin −3.103、−3.181。仅既往曝光的标签时标窗口诊断，不是线上性能或全局偏置修复证据。见 PAIRED_BIAS.zh-CN.md；聚合SHA c8a00ba7251fc69c2596c6ae715ef759ba9cba1cf237547ee4a1793ca95fc758"
       ],
-      "next_step": "保留固定校准作为离线训练标签改善，不能按全音素共用一个偏移；优先独立波形定位与角色均衡证据，特别是噪声B；构建不依赖原生标记的因果发射/完整词蒸馏，固定连续事件门禁。"
+      "next_step": "独立DEV交叉词首/词中、语境、根和声线，标签无关密集物理时间网格；分离B闭塞/爆破（可见时）/元音过渡、V摩擦/过渡，明确模糊和缺失，比较配对delta与midpoint及完整词绝对竞争。固定V3连续事件门禁，不在V1317拟合偏置或蒸馏。"
     }
   ]
 }
