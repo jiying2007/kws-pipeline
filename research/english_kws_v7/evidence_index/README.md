@@ -1673,3 +1673,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1315：紧凑双轨 CTC 与 blank 课程对照
 
 [实验与复现](CAUSAL_SVDF_SPATIAL.zh-CN.md)。
+
+### V1316：预训练音素编码器与源标记时钟校准
+
+[实验与复现](MBFA_MARK_CALIBRATION.zh-CN.md)。

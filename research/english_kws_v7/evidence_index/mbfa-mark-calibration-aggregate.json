@@ -1,0 +1,1660 @@
+{
+  "base_commit": "6aa2ad4b850fe364c606fe96f83d71d86d3fd5ad",
+  "model_metadata": {
+    "latin": {
+      "model_sha": "82be1de02af4430cd5358ee290424252e3a3f35a366cc05ebabdcd83b22f2d05",
+      "config_sha": "55397355b7ebc55b9209c20f9f075135bd9676a73102b69212452ca5297849d0",
+      "parameter_count": 14870965,
+      "actual_examples": 641,
+      "archive_sha": "d32902f24546beb86b90d4e84dad7ccd6c2042ba0c3973cf99e8046dc6083ba0",
+      "elapsed": 6.408377072999997
+    },
+    "mbfa": {
+      "model_sha": "099d2b7d4b68d6effb552de748bd673d7da0265b0496c8d7825b74bb8576f461",
+      "config_sha": "04f1837a9fbb6f56030d92727840a6816a4c26c1b7749891714ffa7e09302a6f",
+      "parameter_count": 14870965,
+      "actual_examples": 641,
+      "archive_sha": "b9efb2e8c83f726313ef9211eadac174c6824a8c3500ef3af678c80bda74f7a0",
+      "elapsed": 17.137881445999938
+    }
+  },
+  "probe_summary": {
+    "latin|prefix|v1308_pairs|dev|clean": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 38,
+      "phoneme_top1": 7,
+      "raw_top1": 7,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.9187659025192261,
+      "margin_all_phone_median": -2.117875337600708,
+      "margin_sil_median": 8.027741432189941,
+      "margin_blank_median": 24.948204040527344,
+      "hidden_correct": 46,
+      "hidden_shuffle_median": 20.0,
+      "hidden_shuffle_max": 35,
+      "hidden_qualified": 33,
+      "pairs": 24,
+      "native_pairs_both": 14,
+      "hidden_pairs_both": 22,
+      "hidden_pair_rank": 24,
+      "training_pairs": 11
+    },
+    "latin|prefix|v1308_pairs|dev|noise": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 26,
+      "phoneme_top1": 5,
+      "raw_top1": 5,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.2577120065689087,
+      "margin_all_phone_median": -2.3155407905578613,
+      "margin_sil_median": 8.015890121459961,
+      "margin_blank_median": 25.383934020996094,
+      "hidden_correct": 25,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 27,
+      "hidden_qualified": 17,
+      "pairs": 24,
+      "native_pairs_both": 3,
+      "hidden_pairs_both": 1,
+      "hidden_pair_rank": 18,
+      "training_pairs": 11
+    },
+    "latin|prefix|v1308_pairs|confirm|clean": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 41,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 1.2893506288528442,
+      "margin_all_phone_median": -2.4707581996917725,
+      "margin_sil_median": 7.20815372467041,
+      "margin_blank_median": 23.517810821533203,
+      "hidden_correct": 42,
+      "hidden_shuffle_median": 23.0,
+      "hidden_shuffle_max": 34,
+      "hidden_qualified": 22,
+      "pairs": 24,
+      "native_pairs_both": 17,
+      "hidden_pairs_both": 18,
+      "hidden_pair_rank": 24,
+      "training_pairs": 11
+    },
+    "latin|prefix|v1308_pairs|confirm|noise": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 23,
+      "phoneme_top1": 2,
+      "raw_top1": 2,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.10218280553817749,
+      "margin_all_phone_median": -2.987529754638672,
+      "margin_sil_median": 5.745332717895508,
+      "margin_blank_median": 21.181995391845703,
+      "hidden_correct": 21,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 28,
+      "hidden_qualified": 9,
+      "pairs": 24,
+      "native_pairs_both": 1,
+      "hidden_pairs_both": 0,
+      "hidden_pair_rank": 14,
+      "training_pairs": 11
+    },
+    "latin|prefix|v1310_kitten|dev|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 15,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.16997087001800537,
+      "margin_all_phone_median": -4.553443908691406,
+      "margin_sil_median": 4.543790340423584,
+      "margin_blank_median": 21.53347396850586,
+      "hidden_correct": 17,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 18,
+      "hidden_qualified": 12,
+      "pairs": 16,
+      "native_pairs_both": 1,
+      "hidden_pairs_both": 2,
+      "hidden_pair_rank": 10,
+      "training_pairs": 11
+    },
+    "latin|prefix|v1310_kitten|dev|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 19,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.146925687789917,
+      "margin_all_phone_median": -4.387651443481445,
+      "margin_sil_median": 5.569206237792969,
+      "margin_blank_median": 19.843225479125977,
+      "hidden_correct": 18,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 20,
+      "hidden_qualified": 11,
+      "pairs": 16,
+      "native_pairs_both": 4,
+      "hidden_pairs_both": 3,
+      "hidden_pair_rank": 10,
+      "training_pairs": 11
+    },
+    "latin|prefix|v1310_kitten|confirm|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 23,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.41903918981552124,
+      "margin_all_phone_median": -4.840410232543945,
+      "margin_sil_median": 4.954106330871582,
+      "margin_blank_median": 19.4249267578125,
+      "hidden_correct": 23,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 21,
+      "hidden_qualified": 15,
+      "pairs": 16,
+      "native_pairs_both": 7,
+      "hidden_pairs_both": 7,
+      "hidden_pair_rank": 14,
+      "training_pairs": 11
+    },
+    "latin|prefix|v1310_kitten|confirm|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 16,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.02181345224380493,
+      "margin_all_phone_median": -5.577550888061523,
+      "margin_sil_median": 5.0556535720825195,
+      "margin_blank_median": 20.786867141723633,
+      "hidden_correct": 17,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 19,
+      "hidden_qualified": 12,
+      "pairs": 16,
+      "native_pairs_both": 1,
+      "hidden_pairs_both": 2,
+      "hidden_pair_rank": 7,
+      "training_pairs": 11
+    },
+    "latin|window|v1308_pairs|dev|clean": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 34,
+      "phoneme_top1": 5,
+      "raw_top1": 5,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.9035390615463257,
+      "margin_all_phone_median": -2.075809955596924,
+      "margin_sil_median": 7.849636077880859,
+      "margin_blank_median": 24.2735595703125,
+      "hidden_correct": 46,
+      "hidden_shuffle_median": 21.0,
+      "hidden_shuffle_max": 34,
+      "hidden_qualified": 33,
+      "pairs": 24,
+      "native_pairs_both": 10,
+      "hidden_pairs_both": 22,
+      "hidden_pair_rank": 24,
+      "training_pairs": 11
+    },
+    "latin|window|v1308_pairs|dev|noise": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 25,
+      "phoneme_top1": 6,
+      "raw_top1": 6,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.06861472129821777,
+      "margin_all_phone_median": -2.2932004928588867,
+      "margin_sil_median": 8.076207160949707,
+      "margin_blank_median": 25.36687469482422,
+      "hidden_correct": 32,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 27,
+      "hidden_qualified": 25,
+      "pairs": 24,
+      "native_pairs_both": 2,
+      "hidden_pairs_both": 8,
+      "hidden_pair_rank": 19,
+      "training_pairs": 11
+    },
+    "latin|window|v1308_pairs|confirm|clean": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 38,
+      "phoneme_top1": 1,
+      "raw_top1": 1,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.882060170173645,
+      "margin_all_phone_median": -2.262335777282715,
+      "margin_sil_median": 6.7785844802856445,
+      "margin_blank_median": 23.381166458129883,
+      "hidden_correct": 34,
+      "hidden_shuffle_median": 23.0,
+      "hidden_shuffle_max": 29,
+      "hidden_qualified": 19,
+      "pairs": 24,
+      "native_pairs_both": 14,
+      "hidden_pairs_both": 10,
+      "hidden_pair_rank": 23,
+      "training_pairs": 11
+    },
+    "latin|window|v1308_pairs|confirm|noise": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 23,
+      "phoneme_top1": 2,
+      "raw_top1": 2,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.15154552459716797,
+      "margin_all_phone_median": -2.898020029067993,
+      "margin_sil_median": 5.668129920959473,
+      "margin_blank_median": 20.826793670654297,
+      "hidden_correct": 30,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 27,
+      "hidden_qualified": 18,
+      "pairs": 24,
+      "native_pairs_both": 1,
+      "hidden_pairs_both": 8,
+      "hidden_pair_rank": 17,
+      "training_pairs": 11
+    },
+    "latin|window|v1310_kitten|dev|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 13,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.1385696530342102,
+      "margin_all_phone_median": -4.043182849884033,
+      "margin_sil_median": 3.454176425933838,
+      "margin_blank_median": 19.94122314453125,
+      "hidden_correct": 16,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 19,
+      "hidden_qualified": 12,
+      "pairs": 16,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 0,
+      "hidden_pair_rank": 7,
+      "training_pairs": 11
+    },
+    "latin|window|v1310_kitten|dev|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 18,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.2557334303855896,
+      "margin_all_phone_median": -4.162169456481934,
+      "margin_sil_median": 6.063267707824707,
+      "margin_blank_median": 21.665969848632812,
+      "hidden_correct": 16,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 20,
+      "hidden_qualified": 10,
+      "pairs": 16,
+      "native_pairs_both": 3,
+      "hidden_pairs_both": 1,
+      "hidden_pair_rank": 9,
+      "training_pairs": 11
+    },
+    "latin|window|v1310_kitten|confirm|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 20,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.3504917621612549,
+      "margin_all_phone_median": -4.395129203796387,
+      "margin_sil_median": 4.698169231414795,
+      "margin_blank_median": 21.19083023071289,
+      "hidden_correct": 17,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 20,
+      "hidden_qualified": 10,
+      "pairs": 16,
+      "native_pairs_both": 4,
+      "hidden_pairs_both": 1,
+      "hidden_pair_rank": 14,
+      "training_pairs": 11
+    },
+    "latin|window|v1310_kitten|confirm|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 15,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.17224809527397156,
+      "margin_all_phone_median": -5.5235700607299805,
+      "margin_sil_median": 5.580160140991211,
+      "margin_blank_median": 20.83584213256836,
+      "hidden_correct": 15,
+      "hidden_shuffle_median": 17.0,
+      "hidden_shuffle_max": 18,
+      "hidden_qualified": 10,
+      "pairs": 16,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 0,
+      "hidden_pair_rank": 5,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1308_pairs|dev|clean": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 35,
+      "phoneme_top1": 6,
+      "raw_top1": 5,
+      "sil_top1": 1,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 1.2470314502716064,
+      "margin_all_phone_median": -4.154111385345459,
+      "margin_sil_median": 2.65939998626709,
+      "margin_blank_median": 8.169713973999023,
+      "hidden_correct": 42,
+      "hidden_shuffle_median": 22.0,
+      "hidden_shuffle_max": 39,
+      "hidden_qualified": 31,
+      "pairs": 24,
+      "native_pairs_both": 11,
+      "hidden_pairs_both": 19,
+      "hidden_pair_rank": 23,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1308_pairs|dev|noise": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 24,
+      "phoneme_top1": 9,
+      "raw_top1": 9,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.4788253903388977,
+      "margin_all_phone_median": -3.1240367889404297,
+      "margin_sil_median": 2.9431843757629395,
+      "margin_blank_median": 6.877784729003906,
+      "hidden_correct": 27,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 27,
+      "hidden_qualified": 21,
+      "pairs": 24,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 5,
+      "hidden_pair_rank": 17,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1308_pairs|confirm|clean": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 37,
+      "phoneme_top1": 3,
+      "raw_top1": 2,
+      "sil_top1": 1,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.962207555770874,
+      "margin_all_phone_median": -3.9574084281921387,
+      "margin_sil_median": 1.9275083541870117,
+      "margin_blank_median": 7.455204010009766,
+      "hidden_correct": 34,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 35,
+      "hidden_qualified": 19,
+      "pairs": 24,
+      "native_pairs_both": 14,
+      "hidden_pairs_both": 10,
+      "hidden_pair_rank": 20,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1308_pairs|confirm|noise": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 24,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.16634368896484375,
+      "margin_all_phone_median": -4.452165126800537,
+      "margin_sil_median": 2.3810911178588867,
+      "margin_blank_median": 5.524997711181641,
+      "hidden_correct": 25,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 32,
+      "hidden_qualified": 15,
+      "pairs": 24,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 4,
+      "hidden_pair_rank": 17,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1310_kitten|dev|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 17,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.03877371549606323,
+      "margin_all_phone_median": -6.7251105308532715,
+      "margin_sil_median": 0.3534741699695587,
+      "margin_blank_median": 4.327186107635498,
+      "hidden_correct": 15,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 21,
+      "hidden_qualified": 11,
+      "pairs": 16,
+      "native_pairs_both": 2,
+      "hidden_pairs_both": 0,
+      "hidden_pair_rank": 9,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1310_kitten|dev|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 16,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.05470782518386841,
+      "margin_all_phone_median": -6.477624893188477,
+      "margin_sil_median": 1.4152342081069946,
+      "margin_blank_median": 3.6078009605407715,
+      "hidden_correct": 16,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 18,
+      "hidden_qualified": 11,
+      "pairs": 16,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 1,
+      "hidden_pair_rank": 9,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1310_kitten|confirm|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 16,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.0392749086022377,
+      "margin_all_phone_median": -7.007036209106445,
+      "margin_sil_median": 0.38590317964553833,
+      "margin_blank_median": 4.326727867126465,
+      "hidden_correct": 16,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 23,
+      "hidden_qualified": 11,
+      "pairs": 16,
+      "native_pairs_both": 1,
+      "hidden_pairs_both": 0,
+      "hidden_pair_rank": 10,
+      "training_pairs": 11
+    },
+    "mbfa|prefix|v1310_kitten|confirm|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 16,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.010025739669799805,
+      "margin_all_phone_median": -6.796550750732422,
+      "margin_sil_median": 0.5796952247619629,
+      "margin_blank_median": 2.9008822441101074,
+      "hidden_correct": 16,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 18,
+      "hidden_qualified": 11,
+      "pairs": 16,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 0,
+      "hidden_pair_rank": 6,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1308_pairs|dev|clean": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 32,
+      "phoneme_top1": 6,
+      "raw_top1": 6,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 1.0920016765594482,
+      "margin_all_phone_median": -3.6876535415649414,
+      "margin_sil_median": 2.508204698562622,
+      "margin_blank_median": 8.172097206115723,
+      "hidden_correct": 43,
+      "hidden_shuffle_median": 21.5,
+      "hidden_shuffle_max": 35,
+      "hidden_qualified": 31,
+      "pairs": 24,
+      "native_pairs_both": 8,
+      "hidden_pairs_both": 19,
+      "hidden_pair_rank": 24,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1308_pairs|dev|noise": {
+      "n": 48,
+      "qualified": 33,
+      "pair_rank": 24,
+      "phoneme_top1": 9,
+      "raw_top1": 9,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.4819200038909912,
+      "margin_all_phone_median": -3.0295681953430176,
+      "margin_sil_median": 2.9249324798583984,
+      "margin_blank_median": 6.852667808532715,
+      "hidden_correct": 30,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 28,
+      "hidden_qualified": 23,
+      "pairs": 24,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 6,
+      "hidden_pair_rank": 19,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1308_pairs|confirm|clean": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 35,
+      "phoneme_top1": 3,
+      "raw_top1": 2,
+      "sil_top1": 1,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.7941622734069824,
+      "margin_all_phone_median": -3.8570029735565186,
+      "margin_sil_median": 1.803747534751892,
+      "margin_blank_median": 7.3898186683654785,
+      "hidden_correct": 30,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 35,
+      "hidden_qualified": 15,
+      "pairs": 24,
+      "native_pairs_both": 12,
+      "hidden_pairs_both": 8,
+      "hidden_pair_rank": 21,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1308_pairs|confirm|noise": {
+      "n": 48,
+      "qualified": 27,
+      "pair_rank": 25,
+      "phoneme_top1": 1,
+      "raw_top1": 1,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": 0.21319222450256348,
+      "margin_all_phone_median": -4.226080894470215,
+      "margin_sil_median": 2.2759459018707275,
+      "margin_blank_median": 5.559165954589844,
+      "hidden_correct": 27,
+      "hidden_shuffle_median": 24.0,
+      "hidden_shuffle_max": 30,
+      "hidden_qualified": 13,
+      "pairs": 24,
+      "native_pairs_both": 1,
+      "hidden_pairs_both": 4,
+      "hidden_pair_rank": 17,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1310_kitten|dev|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 16,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.024281978607177734,
+      "margin_all_phone_median": -6.244301795959473,
+      "margin_sil_median": -0.1344040036201477,
+      "margin_blank_median": 4.926996231079102,
+      "hidden_correct": 13,
+      "hidden_shuffle_median": 16.5,
+      "hidden_shuffle_max": 19,
+      "hidden_qualified": 9,
+      "pairs": 16,
+      "native_pairs_both": 1,
+      "hidden_pairs_both": 0,
+      "hidden_pair_rank": 7,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1310_kitten|dev|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 16,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.06066596508026123,
+      "margin_all_phone_median": -6.183670520782471,
+      "margin_sil_median": 1.4688222408294678,
+      "margin_blank_median": 4.133523941040039,
+      "hidden_correct": 18,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 20,
+      "hidden_qualified": 11,
+      "pairs": 16,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 3,
+      "hidden_pair_rank": 5,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1310_kitten|confirm|clean": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 14,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.09174762666225433,
+      "margin_all_phone_median": -7.017547607421875,
+      "margin_sil_median": 0.06933431327342987,
+      "margin_blank_median": 4.483506202697754,
+      "hidden_correct": 17,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 21,
+      "hidden_qualified": 11,
+      "pairs": 16,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 2,
+      "hidden_pair_rank": 7,
+      "training_pairs": 11
+    },
+    "mbfa|window|v1310_kitten|confirm|noise": {
+      "n": 32,
+      "qualified": 21,
+      "pair_rank": 16,
+      "phoneme_top1": 0,
+      "raw_top1": 0,
+      "sil_top1": 0,
+      "blank_top1": 0,
+      "other_special_top1": 0,
+      "margin_foil_median": -0.018400073051452637,
+      "margin_all_phone_median": -6.593373775482178,
+      "margin_sil_median": 0.5812901258468628,
+      "margin_blank_median": 2.8307242393493652,
+      "hidden_correct": 15,
+      "hidden_shuffle_median": 16.0,
+      "hidden_shuffle_max": 18,
+      "hidden_qualified": 9,
+      "pairs": 16,
+      "native_pairs_both": 0,
+      "hidden_pairs_both": 2,
+      "hidden_pair_rank": 6,
+      "training_pairs": 11
+    }
+  },
+  "native_full": {
+    "latin": {
+      "dev|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 17,
+        "pairs": 2
+      },
+      "dev|noise": {
+        "n": 32,
+        "exact": 0,
+        "relative": 13,
+        "pairs": 1
+      },
+      "confirm|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 24,
+        "pairs": 8
+      },
+      "confirm|noise": {
+        "n": 32,
+        "exact": 0,
+        "relative": 18,
+        "pairs": 2
+      }
+    },
+    "mbfa": {
+      "dev|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 17,
+        "pairs": 1
+      },
+      "dev|noise": {
+        "n": 32,
+        "exact": 0,
+        "relative": 16,
+        "pairs": 0
+      },
+      "confirm|clean": {
+        "n": 32,
+        "exact": 0,
+        "relative": 24,
+        "pairs": 8
+      },
+      "confirm|noise": {
+        "n": 32,
+        "exact": 0,
+        "relative": 16,
+        "pairs": 0
+      }
+    }
+  },
+  "teacher_center": {
+    "latin": {
+      "v1308_pairs|dev|clean|native": {
+        "n": 33,
+        "relative": 27,
+        "top1": 5,
+        "absolute": 5,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|dev|clean|peer": {
+        "n": 33,
+        "relative": 23,
+        "top1": 13,
+        "absolute": 13,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|dev|noise|native": {
+        "n": 33,
+        "relative": 19,
+        "top1": 5,
+        "absolute": 5,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|dev|noise|peer": {
+        "n": 33,
+        "relative": 20,
+        "top1": 6,
+        "absolute": 6,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|confirm|clean|native": {
+        "n": 27,
+        "relative": 23,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 489.0
+      },
+      "v1308_pairs|confirm|clean|peer": {
+        "n": 27,
+        "relative": 23,
+        "top1": 10,
+        "absolute": 10,
+        "median_delta": 489.0
+      },
+      "v1308_pairs|confirm|noise|native": {
+        "n": 27,
+        "relative": 10,
+        "top1": 1,
+        "absolute": 1,
+        "median_delta": 489.0
+      },
+      "v1308_pairs|confirm|noise|peer": {
+        "n": 27,
+        "relative": 16,
+        "top1": 3,
+        "absolute": 3,
+        "median_delta": 489.0
+      },
+      "v1310_kitten|dev|clean|native": {
+        "n": 21,
+        "relative": 10,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|dev|clean|peer": {
+        "n": 21,
+        "relative": 12,
+        "top1": 10,
+        "absolute": 10,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|dev|noise|native": {
+        "n": 21,
+        "relative": 11,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|dev|noise|peer": {
+        "n": 21,
+        "relative": 8,
+        "top1": 1,
+        "absolute": 1,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|confirm|clean|native": {
+        "n": 21,
+        "relative": 15,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 940.0
+      },
+      "v1310_kitten|confirm|clean|peer": {
+        "n": 21,
+        "relative": 16,
+        "top1": 11,
+        "absolute": 11,
+        "median_delta": 940.0
+      },
+      "v1310_kitten|confirm|noise|native": {
+        "n": 21,
+        "relative": 10,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 940.0
+      },
+      "v1310_kitten|confirm|noise|peer": {
+        "n": 21,
+        "relative": 9,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 940.0
+      }
+    },
+    "mbfa": {
+      "v1308_pairs|dev|clean|native": {
+        "n": 33,
+        "relative": 23,
+        "top1": 5,
+        "absolute": 4,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|dev|clean|peer": {
+        "n": 33,
+        "relative": 26,
+        "top1": 14,
+        "absolute": 12,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|dev|noise|native": {
+        "n": 33,
+        "relative": 16,
+        "top1": 7,
+        "absolute": 7,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|dev|noise|peer": {
+        "n": 33,
+        "relative": 16,
+        "top1": 11,
+        "absolute": 11,
+        "median_delta": 357.0
+      },
+      "v1308_pairs|confirm|clean|native": {
+        "n": 27,
+        "relative": 22,
+        "top1": 2,
+        "absolute": 1,
+        "median_delta": 489.0
+      },
+      "v1308_pairs|confirm|clean|peer": {
+        "n": 27,
+        "relative": 23,
+        "top1": 11,
+        "absolute": 7,
+        "median_delta": 489.0
+      },
+      "v1308_pairs|confirm|noise|native": {
+        "n": 27,
+        "relative": 10,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 489.0
+      },
+      "v1308_pairs|confirm|noise|peer": {
+        "n": 27,
+        "relative": 10,
+        "top1": 6,
+        "absolute": 6,
+        "median_delta": 489.0
+      },
+      "v1310_kitten|dev|clean|native": {
+        "n": 21,
+        "relative": 12,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|dev|clean|peer": {
+        "n": 21,
+        "relative": 13,
+        "top1": 11,
+        "absolute": 11,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|dev|noise|native": {
+        "n": 21,
+        "relative": 9,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|dev|noise|peer": {
+        "n": 21,
+        "relative": 9,
+        "top1": 6,
+        "absolute": 6,
+        "median_delta": 740.0
+      },
+      "v1310_kitten|confirm|clean|native": {
+        "n": 21,
+        "relative": 10,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 940.0
+      },
+      "v1310_kitten|confirm|clean|peer": {
+        "n": 21,
+        "relative": 16,
+        "top1": 15,
+        "absolute": 14,
+        "median_delta": 940.0
+      },
+      "v1310_kitten|confirm|noise|native": {
+        "n": 21,
+        "relative": 10,
+        "top1": 0,
+        "absolute": 0,
+        "median_delta": 940.0
+      },
+      "v1310_kitten|confirm|noise|peer": {
+        "n": 21,
+        "relative": 10,
+        "top1": 5,
+        "absolute": 5,
+        "median_delta": 940.0
+      }
+    }
+  },
+  "dev_calibration": {
+    "latin": {
+      "summary": {
+        "v1308_pairs|dev|clean|native": {
+          "n": 48,
+          "relative": 38,
+          "top1": 7,
+          "absolute": 7,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|dev|clean|calibrated": {
+          "n": 48,
+          "relative": 35,
+          "top1": 23,
+          "absolute": 23,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|dev|noise|native": {
+          "n": 48,
+          "relative": 26,
+          "top1": 5,
+          "absolute": 5,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|dev|noise|calibrated": {
+          "n": 48,
+          "relative": 29,
+          "top1": 11,
+          "absolute": 11,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|clean|native": {
+          "n": 48,
+          "relative": 41,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|clean|calibrated": {
+          "n": 48,
+          "relative": 43,
+          "top1": 14,
+          "absolute": 14,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|noise|native": {
+          "n": 48,
+          "relative": 23,
+          "top1": 2,
+          "absolute": 2,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|noise|calibrated": {
+          "n": 48,
+          "relative": 23,
+          "top1": 6,
+          "absolute": 6,
+          "median_delta": 412.0
+        },
+        "v1310_kitten|dev|clean|native": {
+          "n": 32,
+          "relative": 15,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|dev|clean|calibrated": {
+          "n": 32,
+          "relative": 18,
+          "top1": 14,
+          "absolute": 14,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|dev|noise|native": {
+          "n": 32,
+          "relative": 19,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|dev|noise|calibrated": {
+          "n": 32,
+          "relative": 13,
+          "top1": 1,
+          "absolute": 1,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|clean|native": {
+          "n": 32,
+          "relative": 23,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|clean|calibrated": {
+          "n": 32,
+          "relative": 26,
+          "top1": 19,
+          "absolute": 19,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|noise|native": {
+          "n": 32,
+          "relative": 16,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|noise|calibrated": {
+          "n": 32,
+          "relative": 15,
+          "top1": 1,
+          "absolute": 1,
+          "median_delta": 740.0
+        }
+      },
+      "actual_examples": 640,
+      "offsets": {
+        "piper": -412,
+        "little": -308,
+        "kitten": -740
+      },
+      "offset_counts": {
+        "piper": 22,
+        "little": 11,
+        "kitten": 21
+      },
+      "scope": "Median clean teacher consensus minus native center from DEV only per renderer; held corrected and native centers at same physical release and RMS; fixed correction for noise; offline corpus mark calibration not streaming detection",
+      "confirm_kitten_clean_role": {
+        "0": {
+          "n": 16,
+          "absolute": 9
+        },
+        "1": {
+          "n": 16,
+          "absolute": 10
+        }
+      },
+      "confirm_kitten_noise_role": {
+        "0": {
+          "n": 16,
+          "absolute": 1
+        },
+        "1": {
+          "n": 16,
+          "absolute": 0
+        }
+      }
+    },
+    "mbfa": {
+      "summary": {
+        "v1308_pairs|dev|clean|native": {
+          "n": 48,
+          "relative": 35,
+          "top1": 6,
+          "absolute": 5,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|dev|clean|calibrated": {
+          "n": 48,
+          "relative": 37,
+          "top1": 21,
+          "absolute": 20,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|dev|noise|native": {
+          "n": 48,
+          "relative": 24,
+          "top1": 9,
+          "absolute": 9,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|dev|noise|calibrated": {
+          "n": 48,
+          "relative": 24,
+          "top1": 19,
+          "absolute": 19,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|clean|native": {
+          "n": 48,
+          "relative": 37,
+          "top1": 3,
+          "absolute": 2,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|clean|calibrated": {
+          "n": 48,
+          "relative": 42,
+          "top1": 15,
+          "absolute": 13,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|noise|native": {
+          "n": 48,
+          "relative": 24,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 412.0
+        },
+        "v1308_pairs|confirm|noise|calibrated": {
+          "n": 48,
+          "relative": 24,
+          "top1": 9,
+          "absolute": 9,
+          "median_delta": 412.0
+        },
+        "v1310_kitten|dev|clean|native": {
+          "n": 32,
+          "relative": 17,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|dev|clean|calibrated": {
+          "n": 32,
+          "relative": 18,
+          "top1": 14,
+          "absolute": 13,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|dev|noise|native": {
+          "n": 32,
+          "relative": 16,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|dev|noise|calibrated": {
+          "n": 32,
+          "relative": 16,
+          "top1": 8,
+          "absolute": 8,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|clean|native": {
+          "n": 32,
+          "relative": 16,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|clean|calibrated": {
+          "n": 32,
+          "relative": 24,
+          "top1": 22,
+          "absolute": 22,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|noise|native": {
+          "n": 32,
+          "relative": 16,
+          "top1": 0,
+          "absolute": 0,
+          "median_delta": 740.0
+        },
+        "v1310_kitten|confirm|noise|calibrated": {
+          "n": 32,
+          "relative": 16,
+          "top1": 3,
+          "absolute": 3,
+          "median_delta": 740.0
+        }
+      },
+      "actual_examples": 640,
+      "offsets": {
+        "piper": -412,
+        "little": -308,
+        "kitten": -740
+      },
+      "offset_counts": {
+        "piper": 22,
+        "little": 11,
+        "kitten": 21
+      },
+      "scope": "Median clean teacher consensus minus native center from DEV only per renderer; held corrected and native centers at same physical release and RMS; fixed correction for noise; offline corpus mark calibration not streaming detection",
+      "confirm_kitten_clean_role": {
+        "0": {
+          "n": 16,
+          "absolute": 8
+        },
+        "1": {
+          "n": 16,
+          "absolute": 14
+        }
+      },
+      "confirm_kitten_noise_role": {
+        "0": {
+          "n": 16,
+          "absolute": 3
+        },
+        "1": {
+          "n": 16,
+          "absolute": 0
+        }
+      }
+    }
+  },
+  "svdf_recheck": {
+    "dual": {
+      "dev|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      }
+    },
+    "extended": {
+      "dev|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      }
+    },
+    "curriculum-clean": {
+      "dev|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      }
+    },
+    "anchor_curriculum-clean": {
+      "dev|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 8,
+        "any_absolute": 0,
+        "any_conditional": 8,
+        "emitted": 6
+      },
+      "dev|peer": {
+        "n": 21,
+        "absolute": 1,
+        "conditional": 8,
+        "any_absolute": 1,
+        "any_conditional": 8,
+        "emitted": 7
+      },
+      "confirm|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 6,
+        "any_absolute": 0,
+        "any_conditional": 6,
+        "emitted": 5
+      },
+      "confirm|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 2,
+        "any_absolute": 0,
+        "any_conditional": 2,
+        "emitted": 7
+      }
+    },
+    "shuffled-anchor-clean": {
+      "dev|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      }
+    },
+    "anchor_curriculum": {
+      "dev|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "dev|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 1,
+        "any_absolute": 0,
+        "any_conditional": 1,
+        "emitted": 2
+      },
+      "confirm|native": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      },
+      "confirm|calibrated": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 1,
+        "any_absolute": 0,
+        "any_conditional": 1,
+        "emitted": 0
+      },
+      "confirm|peer": {
+        "n": 21,
+        "absolute": 0,
+        "conditional": 0,
+        "any_absolute": 0,
+        "any_conditional": 0,
+        "emitted": 0
+      }
+    }
+  },
+  "actual_model_examples": 3634,
+  "actual_svdf_recheck_forwards": 384,
+  "mark_contract": {
+    "exact_windows": 640,
+    "cal": {
+      "piper": -412,
+      "little": -308,
+      "kitten": -740
+    },
+    "counts": {
+      "piper": 22,
+      "little": 11,
+      "kitten": 21
+    }
+  },
+  "weights_sha": "48058760d240e6e8f54df1e47fd4d1bac2583c5aa5242966af47a064aa597699",
+  "scope": "exposed ordinary synthetic clean/noisy diagnostic; independent DEV fit fixed root medians, no target training, no continuous wake acceptance"
+}

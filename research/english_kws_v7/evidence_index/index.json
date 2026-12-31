@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1315
+    1316
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16246,6 +16246,20 @@
         "raw/avg/power/dual 512step CHECK全256正事件命中 0/0/0/0，全词PER错误 3624/3624/3624/3624/3624，解码输出phone 0/0/0/0（对两个轨各窗口计数）；1024step extended/clean curriculum/anchor curriculum CHECK命中 0/0/1/256，PER错误 3624/3545/3388/3624，解码输出phone 0/215/785。独立短句CHECK所有模型0/96完整，原四臂+extended 96/96 speech、纯零和正文反转输出同样固定phone串；anchor mixed 20/96 speech与零相同，45种路径但完整仍0/96。附加512step同clean schedule的循环打乱锚点标签对照；独立Kitten确认21个双教师合格native mark，所有六臂固定标签无关轨选择的conditional和absolute正确均0/21（包括真实锚点及打乱）。只是诊断，不是流式或产品验收。实际新优化5120次、模型前向742、精确C11路径2993088，基线与候选SHA统一登记。聚合SHA 313351ba0156be617aa344c0e5bce37c541e6fbbc7b0fc09964796ad233ac93a."
       ],
       "next_step": "不再靠增加模型/普通CTC步数。先固定独立源上可验证的非blank发射与完整词声学身份，再引入混合轨训练和连续触发；停止裸CTC从零训练路线；首先用较强预训练编码器冻结输出，做与标签打乱对照的独立音素可辨识校验再蒸馏。"
+    },
+    {
+      "id": "V1316",
+      "versions": [
+        1316
+      ],
+      "title": "预训练英文MBFA与原生标记时钟偏移对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "云电脑临时工作区重建，Library恢复V1308/V1310/V1311/V1315及长期统一index，精确SHA核对成功。复审历史V160 Latin及V1156 CUPE3，避免复做旧模型；新MBFA English revision 3a652c33cbd027c91b1be1b69eb7e259a30035b6 权重SHA 099d2b7d4b68d6effb552de748bd673d7da0265b0496c8d7825b74bb8576f461，与旧Latin revision 9d2f33865b9b101e9f17792f1ebb0b33940ecf18 权重SHA 82be1de02af4430cd5358ee290424252e3a3f35a366cc05ebabdcd83b22f2d05，恢复固定源c703cf08fd8a33112eecda2871aba6a03a0a655c逐文件SHA，strict安全张量加载14.87M参数，两模型同208类。AGPL科研隔离。160原普通PCM、5dB rep0混合/噪声SHA全部精确，1280实际120ms本地窗口+2零例，前缀与窗口RMS独立条件；四组512D闭式岭探针、每组32配对标签乱置负控，仅旧DEV11完整合格对。Kitten确认native中心两模型全类0/32；Latin prefix隐表征干净23/32(乱置最高21)，噪声17/32(乱置最高19)，English16/32及16/32。256原生全可见整段例，Kitten确认全部open exact0/32；相对干净24/32两模型，噪Latin18、English16，完整对2/16、0/16。",
+        "关键新发现：旧生成器原始标记相对独立教师中心系统偏晚，Kitten确认合格21例中位940采样。固定独立清洁教师中心对照：native clean绝对0/21→Latin11/21、English14/21；noise 0→0/5。只拟合DEV root中位偏移Piper−412、Little−308、Kitten−740采样（22/11/21有效DEV），同物理释放与前缀RMS，确认32全量native→校正绝对干净Latin0→19、English0→22，5dB 0→1、0→3，噪声正确全V、B零。三项合同测试三模式，640校正窗口逐位复现实验。原V1315六冻结模型384例回读，原生逐例决策精确，校正后真实锚点课程clean conditional6/21、shuffle0，但所有绝对仍0/21；标记偏差只是原因之一。共3634 MBFA实际推理例（含全clip）；研究聚合SHA 6b96f16183895e5f83ec7aa8f685855adb5d078f08cd5dcdcdd5ad7bdbab9c3d."
+      ],
+      "next_step": "保留DEV校准的语料时标修复，禁止在已曝光确认重拟合。下一阶段用新普通词族及声线独立验证校准、固定物理释放的teacher frame posterior软蒸馏，分离phone身份、发射和完整事件。强化噪声B绝对支持，不能按干净定位改善晋升模型。"
     }
   ]
 }
