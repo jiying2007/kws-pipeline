@@ -1,0 +1,1805 @@
+{
+  "scope": "Retrospective same-utterance exact full transcript scores with A/B carrier shared; no new inference, no lexical LM fit, variable render timings. Dual-position agreement = both strict carrier/body, not PCM localization.",
+  "base": "b5ad16ac5295705b48659e1b07eb5436d2ef5ff6",
+  "pairs": 192,
+  "aggregate": {
+    "legacy|clean|all|all": {
+      "pairs": 24,
+      "reciprocal": 24,
+      "complete": 21,
+      "both_A": 3,
+      "both_B": 0,
+      "median_delta": 17.868959426879883,
+      "median_midpoint": 1.1414246559143066,
+      "roleA": {
+        "body": 10,
+        "unanchored": 11,
+        "other": 3
+      },
+      "roleB": {
+        "unanchored": 14,
+        "body": 4,
+        "other": 6
+      },
+      "joint_pos": 6,
+      "joint_pos_pairs": 1
+    },
+    "legacy|clean|all|0": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 10,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 18.265384674072266,
+      "median_midpoint": 0.46387434005737305,
+      "roleA": {
+        "body": 3,
+        "unanchored": 9
+      },
+      "roleB": {
+        "unanchored": 10,
+        "other": 1,
+        "body": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy|clean|all|1": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 11,
+      "both_A": 1,
+      "both_B": 0,
+      "median_delta": 17.868959426879883,
+      "median_midpoint": 1.4405732154846191,
+      "roleA": {
+        "body": 7,
+        "other": 3,
+        "unanchored": 2
+      },
+      "roleB": {
+        "body": 3,
+        "unanchored": 4,
+        "other": 5
+      },
+      "joint_pos": 5,
+      "joint_pos_pairs": 1
+    },
+    "legacy|clean|VB|all": {
+      "pairs": 16,
+      "reciprocal": 16,
+      "complete": 16,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 17.868959426879883,
+      "median_midpoint": 1.1414246559143066,
+      "roleA": {
+        "body": 7,
+        "unanchored": 6,
+        "other": 3
+      },
+      "roleB": {
+        "unanchored": 9,
+        "body": 3,
+        "other": 4
+      },
+      "joint_pos": 5,
+      "joint_pos_pairs": 1
+    },
+    "legacy|clean|VB|0": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.265384674072266,
+      "median_midpoint": -0.810603141784668,
+      "roleA": {
+        "body": 2,
+        "unanchored": 6
+      },
+      "roleB": {
+        "unanchored": 7,
+        "other": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|clean|VB|1": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 17.868959426879883,
+      "median_midpoint": 1.4670658111572266,
+      "roleA": {
+        "body": 5,
+        "other": 3
+      },
+      "roleB": {
+        "body": 3,
+        "unanchored": 2,
+        "other": 3
+      },
+      "joint_pos": 5,
+      "joint_pos_pairs": 1
+    },
+    "legacy|clean|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 4,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 29.56894588470459,
+      "median_midpoint": 0.46387434005737305,
+      "roleA": {
+        "body": 3,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "other": 2,
+        "unanchored": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy|clean|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 27.140372276306152,
+      "median_midpoint": 0.46387434005737305,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy|clean|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 29.836746215820312,
+      "median_midpoint": -0.8128776550292969,
+      "roleA": {
+        "body": 2
+      },
+      "roleB": {
+        "other": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|clean|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 1,
+      "both_A": 3,
+      "both_B": 0,
+      "median_delta": 4.281964302062988,
+      "median_midpoint": 3.3505821228027344,
+      "roleA": {
+        "unanchored": 4
+      },
+      "roleB": {
+        "unanchored": 4
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|clean|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 7.138587951660156,
+      "median_midpoint": 5.996974945068359,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|clean|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 1,
+      "both_A": 1,
+      "both_B": 0,
+      "median_delta": 3.301041603088379,
+      "median_midpoint": 1.5577702522277832,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|all|all": {
+      "pairs": 24,
+      "reciprocal": 19,
+      "complete": 5,
+      "both_A": 9,
+      "both_B": 10,
+      "median_delta": 1.663985252380371,
+      "median_midpoint": 0.6407136917114258,
+      "roleA": {
+        "unanchored": 24
+      },
+      "roleB": {
+        "unanchored": 23,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|all|0": {
+      "pairs": 12,
+      "reciprocal": 11,
+      "complete": 2,
+      "both_A": 2,
+      "both_B": 8,
+      "median_delta": 3.355597496032715,
+      "median_midpoint": -2.2562074661254883,
+      "roleA": {
+        "unanchored": 12
+      },
+      "roleB": {
+        "unanchored": 11,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|all|1": {
+      "pairs": 12,
+      "reciprocal": 8,
+      "complete": 3,
+      "both_A": 7,
+      "both_B": 2,
+      "median_delta": 0.9813823699951172,
+      "median_midpoint": 1.3645706176757812,
+      "roleA": {
+        "unanchored": 12
+      },
+      "roleB": {
+        "unanchored": 12
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|VB|all": {
+      "pairs": 16,
+      "reciprocal": 11,
+      "complete": 2,
+      "both_A": 5,
+      "both_B": 9,
+      "median_delta": 0.7605695724487305,
+      "median_midpoint": -1.445786476135254,
+      "roleA": {
+        "unanchored": 16
+      },
+      "roleB": {
+        "unanchored": 16
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|VB|0": {
+      "pairs": 8,
+      "reciprocal": 7,
+      "complete": 1,
+      "both_A": 0,
+      "both_B": 7,
+      "median_delta": 1.6373624801635742,
+      "median_midpoint": -2.6842031478881836,
+      "roleA": {
+        "unanchored": 8
+      },
+      "roleB": {
+        "unanchored": 8
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|VB|1": {
+      "pairs": 8,
+      "reciprocal": 4,
+      "complete": 1,
+      "both_A": 5,
+      "both_B": 2,
+      "median_delta": 0.004009246826171875,
+      "median_midpoint": 1.3645706176757812,
+      "roleA": {
+        "unanchored": 8
+      },
+      "roleB": {
+        "unanchored": 8
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 3,
+      "both_A": 0,
+      "both_B": 1,
+      "median_delta": 17.008816719055176,
+      "median_midpoint": 0.07328176498413086,
+      "roleA": {
+        "unanchored": 4
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 3
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 1,
+      "both_A": 0,
+      "both_B": 1,
+      "median_delta": 11.643823146820068,
+      "median_midpoint": -0.34157299995422363,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 17.008816719055176,
+      "median_midpoint": 0.07328176498413086,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 0,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 3.4318313598632812,
+      "median_midpoint": 4.501281261444092,
+      "roleA": {
+        "unanchored": 4
+      },
+      "roleB": {
+        "unanchored": 4
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 5.920112609863281,
+      "median_midpoint": 5.78720760345459,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy|5dB|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 1.2891302108764648,
+      "median_midpoint": 4.501281261444092,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|clean|all|all": {
+      "pairs": 24,
+      "reciprocal": 24,
+      "complete": 20,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 18.424352645874023,
+      "median_midpoint": 1.0733132362365723,
+      "roleA": {
+        "body": 15,
+        "unanchored": 8,
+        "other": 1
+      },
+      "roleB": {
+        "body": 11,
+        "other": 8,
+        "unanchored": 4,
+        "foil": 1
+      },
+      "joint_pos": 13,
+      "joint_pos_pairs": 2
+    },
+    "legacy_pad|clean|all|0": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 10,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 18.591851234436035,
+      "median_midpoint": -0.06454086303710938,
+      "roleA": {
+        "body": 6,
+        "unanchored": 5,
+        "other": 1
+      },
+      "roleB": {
+        "body": 6,
+        "other": 3,
+        "unanchored": 3
+      },
+      "joint_pos": 3,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|clean|all|1": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 10,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 18.424352645874023,
+      "median_midpoint": 1.8959660530090332,
+      "roleA": {
+        "body": 9,
+        "unanchored": 3
+      },
+      "roleB": {
+        "body": 5,
+        "other": 5,
+        "foil": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 10,
+      "joint_pos_pairs": 2
+    },
+    "legacy_pad|clean|VB|all": {
+      "pairs": 16,
+      "reciprocal": 16,
+      "complete": 16,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.424352645874023,
+      "median_midpoint": 0.5609035491943359,
+      "roleA": {
+        "body": 12,
+        "unanchored": 4
+      },
+      "roleB": {
+        "body": 9,
+        "other": 7
+      },
+      "joint_pos": 10,
+      "joint_pos_pairs": 1
+    },
+    "legacy_pad|clean|VB|0": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.591851234436035,
+      "median_midpoint": -0.4967494010925293,
+      "roleA": {
+        "body": 4,
+        "unanchored": 4
+      },
+      "roleB": {
+        "body": 5,
+        "other": 3
+      },
+      "joint_pos": 2,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|clean|VB|1": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.424352645874023,
+      "median_midpoint": 1.8959660530090332,
+      "roleA": {
+        "body": 8
+      },
+      "roleB": {
+        "body": 4,
+        "other": 4
+      },
+      "joint_pos": 8,
+      "joint_pos_pairs": 1
+    },
+    "legacy_pad|clean|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 4,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 29.31065082550049,
+      "median_midpoint": 0.7844023704528809,
+      "roleA": {
+        "body": 2,
+        "unanchored": 2
+      },
+      "roleB": {
+        "body": 2,
+        "unanchored": 1,
+        "other": 1
+      },
+      "joint_pos": 2,
+      "joint_pos_pairs": 1
+    },
+    "legacy_pad|clean|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 27.807515144348145,
+      "median_midpoint": 1.2164874076843262,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|clean|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 31.04603099822998,
+      "median_midpoint": 0.13704538345336914,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "other": 1
+      },
+      "joint_pos": 2,
+      "joint_pos_pairs": 1
+    },
+    "legacy_pad|clean|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 0,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 4.305768013000488,
+      "median_midpoint": 4.858998775482178,
+      "roleA": {
+        "body": 1,
+        "unanchored": 2,
+        "other": 1
+      },
+      "roleB": {
+        "unanchored": 3,
+        "foil": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|clean|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 6.539300918579102,
+      "median_midpoint": 6.405646324157715,
+      "roleA": {
+        "body": 1,
+        "other": 1
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|clean|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 2.782332420349121,
+      "median_midpoint": 2.846264362335205,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "foil": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|all|all": {
+      "pairs": 24,
+      "reciprocal": 20,
+      "complete": 6,
+      "both_A": 10,
+      "both_B": 8,
+      "median_delta": 1.7865700721740723,
+      "median_midpoint": -0.20360898971557617,
+      "roleA": {
+        "unanchored": 17,
+        "other": 5,
+        "body": 2
+      },
+      "roleB": {
+        "unanchored": 20,
+        "other": 1,
+        "body": 3
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|all|0": {
+      "pairs": 12,
+      "reciprocal": 10,
+      "complete": 3,
+      "both_A": 3,
+      "both_B": 6,
+      "median_delta": 2.2138326168060303,
+      "median_midpoint": -2.3468098640441895,
+      "roleA": {
+        "unanchored": 6,
+        "other": 5,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 9,
+        "other": 1,
+        "body": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|all|1": {
+      "pairs": 12,
+      "reciprocal": 10,
+      "complete": 3,
+      "both_A": 7,
+      "both_B": 2,
+      "median_delta": 1.7704272270202637,
+      "median_midpoint": 1.0758991241455078,
+      "roleA": {
+        "unanchored": 11,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 11,
+        "body": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|VB|all": {
+      "pairs": 16,
+      "reciprocal": 12,
+      "complete": 2,
+      "both_A": 6,
+      "both_B": 8,
+      "median_delta": 1.0522689819335938,
+      "median_midpoint": -1.363194465637207,
+      "roleA": {
+        "unanchored": 13,
+        "other": 2,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 14,
+        "other": 1,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|VB|0": {
+      "pairs": 8,
+      "reciprocal": 6,
+      "complete": 1,
+      "both_A": 1,
+      "both_B": 6,
+      "median_delta": 1.008988857269287,
+      "median_midpoint": -3.4597866535186768,
+      "roleA": {
+        "unanchored": 5,
+        "other": 2,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 6,
+        "other": 1,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|VB|1": {
+      "pairs": 8,
+      "reciprocal": 6,
+      "complete": 1,
+      "both_A": 5,
+      "both_B": 2,
+      "median_delta": 1.2907524108886719,
+      "median_midpoint": 1.0758991241455078,
+      "roleA": {
+        "unanchored": 8
+      },
+      "roleB": {
+        "unanchored": 8
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 4,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 16.501830577850342,
+      "median_midpoint": -0.23291015625,
+      "roleA": {
+        "unanchored": 2,
+        "body": 1,
+        "other": 1
+      },
+      "roleB": {
+        "body": 2,
+        "unanchored": 2
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.498579025268555,
+      "median_midpoint": -0.23291015625,
+      "roleA": {
+        "unanchored": 1,
+        "other": 1
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 16.501830577850342,
+      "median_midpoint": -1.0020182132720947,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 0,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 3.7398109436035156,
+      "median_midpoint": 6.012938976287842,
+      "roleA": {
+        "other": 2,
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 4
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 6.01585578918457,
+      "median_midpoint": 8.203433990478516,
+      "roleA": {
+        "other": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "legacy_pad|5dB|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 1.3876948356628418,
+      "median_midpoint": 4.723891019821167,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|all|all": {
+      "pairs": 24,
+      "reciprocal": 24,
+      "complete": 21,
+      "both_A": 3,
+      "both_B": 0,
+      "median_delta": 17.755615234375,
+      "median_midpoint": 1.1149063110351562,
+      "roleA": {
+        "body": 12,
+        "unanchored": 12
+      },
+      "roleB": {
+        "unanchored": 13,
+        "body": 4,
+        "other": 7
+      },
+      "joint_pos": 9,
+      "joint_pos_pairs": 1
+    },
+    "text_nopad|clean|all|0": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 10,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 18.265384674072266,
+      "median_midpoint": 0.46387434005737305,
+      "roleA": {
+        "body": 3,
+        "unanchored": 9
+      },
+      "roleB": {
+        "unanchored": 10,
+        "other": 1,
+        "body": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|all|1": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 11,
+      "both_A": 1,
+      "both_B": 0,
+      "median_delta": 17.468585968017578,
+      "median_midpoint": 1.9341840744018555,
+      "roleA": {
+        "body": 9,
+        "unanchored": 3
+      },
+      "roleB": {
+        "body": 3,
+        "other": 6,
+        "unanchored": 3
+      },
+      "joint_pos": 8,
+      "joint_pos_pairs": 1
+    },
+    "text_nopad|clean|VB|all": {
+      "pairs": 16,
+      "reciprocal": 16,
+      "complete": 16,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 17.755615234375,
+      "median_midpoint": 1.0923070907592773,
+      "roleA": {
+        "body": 9,
+        "unanchored": 7
+      },
+      "roleB": {
+        "unanchored": 7,
+        "body": 3,
+        "other": 6
+      },
+      "joint_pos": 7,
+      "joint_pos_pairs": 1
+    },
+    "text_nopad|clean|VB|0": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.265384674072266,
+      "median_midpoint": -0.810603141784668,
+      "roleA": {
+        "body": 2,
+        "unanchored": 6
+      },
+      "roleB": {
+        "unanchored": 7,
+        "other": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|VB|1": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 17.468585968017578,
+      "median_midpoint": 1.5990734100341797,
+      "roleA": {
+        "body": 7,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 3,
+        "other": 5
+      },
+      "joint_pos": 7,
+      "joint_pos_pairs": 1
+    },
+    "text_nopad|clean|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 4,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 27.140372276306152,
+      "median_midpoint": 0.46387434005737305,
+      "roleA": {
+        "body": 2,
+        "unanchored": 2
+      },
+      "roleB": {
+        "body": 1,
+        "other": 1,
+        "unanchored": 2
+      },
+      "joint_pos": 2,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 27.140372276306152,
+      "median_midpoint": 0.46387434005737305,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 28.541715621948242,
+      "median_midpoint": 0.18854618072509766,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "other": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 1,
+      "both_A": 3,
+      "both_B": 0,
+      "median_delta": 4.679347991943359,
+      "median_midpoint": 3.746562957763672,
+      "roleA": {
+        "unanchored": 3,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 4
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 7.138587951660156,
+      "median_midpoint": 5.996974945068359,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|clean|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 1,
+      "both_A": 1,
+      "both_B": 0,
+      "median_delta": 3.2963027954101562,
+      "median_midpoint": 2.0800418853759766,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|all|all": {
+      "pairs": 24,
+      "reciprocal": 22,
+      "complete": 6,
+      "both_A": 8,
+      "both_B": 10,
+      "median_delta": 2.400392532348633,
+      "median_midpoint": 0.1497054100036621,
+      "roleA": {
+        "unanchored": 24
+      },
+      "roleB": {
+        "unanchored": 23,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|all|0": {
+      "pairs": 12,
+      "reciprocal": 11,
+      "complete": 2,
+      "both_A": 2,
+      "both_B": 8,
+      "median_delta": 3.355597496032715,
+      "median_midpoint": -2.2562074661254883,
+      "roleA": {
+        "unanchored": 12
+      },
+      "roleB": {
+        "unanchored": 11,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|all|1": {
+      "pairs": 12,
+      "reciprocal": 11,
+      "complete": 4,
+      "both_A": 6,
+      "both_B": 2,
+      "median_delta": 1.8508129119873047,
+      "median_midpoint": 1.6340112686157227,
+      "roleA": {
+        "unanchored": 12
+      },
+      "roleB": {
+        "unanchored": 12
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|VB|all": {
+      "pairs": 16,
+      "reciprocal": 14,
+      "complete": 3,
+      "both_A": 4,
+      "both_B": 9,
+      "median_delta": 1.3682365417480469,
+      "median_midpoint": -1.1235389709472656,
+      "roleA": {
+        "unanchored": 16
+      },
+      "roleB": {
+        "unanchored": 16
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|VB|0": {
+      "pairs": 8,
+      "reciprocal": 7,
+      "complete": 1,
+      "both_A": 0,
+      "both_B": 7,
+      "median_delta": 1.6373624801635742,
+      "median_midpoint": -2.6842031478881836,
+      "roleA": {
+        "unanchored": 8
+      },
+      "roleB": {
+        "unanchored": 8
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|VB|1": {
+      "pairs": 8,
+      "reciprocal": 7,
+      "complete": 2,
+      "both_A": 4,
+      "both_B": 2,
+      "median_delta": 1.2544898986816406,
+      "median_midpoint": 0.8649158477783203,
+      "roleA": {
+        "unanchored": 8
+      },
+      "roleB": {
+        "unanchored": 8
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 3,
+      "both_A": 0,
+      "both_B": 1,
+      "median_delta": 13.885160446166992,
+      "median_midpoint": 0.5656378269195557,
+      "roleA": {
+        "unanchored": 4
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 3
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 1,
+      "both_A": 0,
+      "both_B": 1,
+      "median_delta": 11.643823146820068,
+      "median_midpoint": -0.34157299995422363,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 13.885160446166992,
+      "median_midpoint": 0.9281072616577148,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 0,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 4.049527168273926,
+      "median_midpoint": 5.266828536987305,
+      "roleA": {
+        "unanchored": 4
+      },
+      "roleB": {
+        "unanchored": 4
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 5.920112609863281,
+      "median_midpoint": 5.78720760345459,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text_nopad|5dB|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 2.400392532348633,
+      "median_midpoint": 5.266828536987305,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|all|all": {
+      "pairs": 24,
+      "reciprocal": 24,
+      "complete": 20,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 18.238054275512695,
+      "median_midpoint": 0.8951950073242188,
+      "roleA": {
+        "body": 15,
+        "other": 2,
+        "unanchored": 7
+      },
+      "roleB": {
+        "body": 9,
+        "other": 10,
+        "unanchored": 5
+      },
+      "joint_pos": 9,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|all|0": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 10,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 18.591851234436035,
+      "median_midpoint": -0.06454086303710938,
+      "roleA": {
+        "body": 6,
+        "unanchored": 5,
+        "other": 1
+      },
+      "roleB": {
+        "body": 6,
+        "other": 3,
+        "unanchored": 3
+      },
+      "joint_pos": 3,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|all|1": {
+      "pairs": 12,
+      "reciprocal": 12,
+      "complete": 10,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 18.238054275512695,
+      "median_midpoint": 2.1573381423950195,
+      "roleA": {
+        "other": 1,
+        "unanchored": 2,
+        "body": 9
+      },
+      "roleB": {
+        "other": 7,
+        "body": 3,
+        "unanchored": 2
+      },
+      "joint_pos": 6,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|VB|all": {
+      "pairs": 16,
+      "reciprocal": 16,
+      "complete": 16,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.238054275512695,
+      "median_midpoint": 0.5150632858276367,
+      "roleA": {
+        "body": 10,
+        "other": 1,
+        "unanchored": 5
+      },
+      "roleB": {
+        "body": 8,
+        "other": 8
+      },
+      "joint_pos": 6,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|VB|0": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.591851234436035,
+      "median_midpoint": -0.4967494010925293,
+      "roleA": {
+        "body": 4,
+        "unanchored": 4
+      },
+      "roleB": {
+        "body": 5,
+        "other": 3
+      },
+      "joint_pos": 2,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|VB|1": {
+      "pairs": 8,
+      "reciprocal": 8,
+      "complete": 8,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.238054275512695,
+      "median_midpoint": 2.2582035064697266,
+      "roleA": {
+        "other": 1,
+        "unanchored": 1,
+        "body": 6
+      },
+      "roleB": {
+        "other": 5,
+        "body": 3
+      },
+      "joint_pos": 4,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 4,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 28.01685905456543,
+      "median_midpoint": 0.21325302124023438,
+      "roleA": {
+        "body": 3,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "other": 2,
+        "unanchored": 1
+      },
+      "joint_pos": 2,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 27.807515144348145,
+      "median_midpoint": 1.2164874076843262,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 28.84217929840088,
+      "median_midpoint": 0.056726932525634766,
+      "roleA": {
+        "body": 2
+      },
+      "roleB": {
+        "other": 2
+      },
+      "joint_pos": 2,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 0,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 6.357049942016602,
+      "median_midpoint": 5.539555549621582,
+      "roleA": {
+        "body": 2,
+        "other": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "unanchored": 4
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 6.539300918579102,
+      "median_midpoint": 6.405646324157715,
+      "roleA": {
+        "body": 1,
+        "other": 1
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 1,
+      "joint_pos_pairs": 0
+    },
+    "text|clean|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 4.168712615966797,
+      "median_midpoint": 3.761930465698242,
+      "roleA": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|all|all": {
+      "pairs": 24,
+      "reciprocal": 19,
+      "complete": 8,
+      "both_A": 8,
+      "both_B": 8,
+      "median_delta": 1.9180946350097656,
+      "median_midpoint": -0.020818710327148438,
+      "roleA": {
+        "unanchored": 18,
+        "other": 5,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 20,
+        "other": 1,
+        "body": 3
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|all|0": {
+      "pairs": 12,
+      "reciprocal": 10,
+      "complete": 3,
+      "both_A": 3,
+      "both_B": 6,
+      "median_delta": 2.2138326168060303,
+      "median_midpoint": -2.3468098640441895,
+      "roleA": {
+        "unanchored": 6,
+        "other": 5,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 9,
+        "other": 1,
+        "body": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|all|1": {
+      "pairs": 12,
+      "reciprocal": 9,
+      "complete": 5,
+      "both_A": 5,
+      "both_B": 2,
+      "median_delta": 1.9180946350097656,
+      "median_midpoint": 1.336379051208496,
+      "roleA": {
+        "unanchored": 12
+      },
+      "roleB": {
+        "unanchored": 11,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|VB|all": {
+      "pairs": 16,
+      "reciprocal": 11,
+      "complete": 4,
+      "both_A": 4,
+      "both_B": 8,
+      "median_delta": 1.1394615173339844,
+      "median_midpoint": -1.5332326889038086,
+      "roleA": {
+        "unanchored": 13,
+        "other": 2,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 14,
+        "other": 1,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|VB|0": {
+      "pairs": 8,
+      "reciprocal": 6,
+      "complete": 1,
+      "both_A": 1,
+      "both_B": 6,
+      "median_delta": 1.008988857269287,
+      "median_midpoint": -3.4597866535186768,
+      "roleA": {
+        "unanchored": 5,
+        "other": 2,
+        "body": 1
+      },
+      "roleB": {
+        "unanchored": 6,
+        "other": 1,
+        "body": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|VB|1": {
+      "pairs": 8,
+      "reciprocal": 5,
+      "complete": 3,
+      "both_A": 3,
+      "both_B": 2,
+      "median_delta": 1.5407485961914062,
+      "median_midpoint": 1.2127304077148438,
+      "roleA": {
+        "unanchored": 8
+      },
+      "roleB": {
+        "unanchored": 8
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|RM|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 4,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 14.216769218444824,
+      "median_midpoint": -0.23291015625,
+      "roleA": {
+        "unanchored": 3,
+        "other": 1
+      },
+      "roleB": {
+        "body": 2,
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|RM|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 18.498579025268555,
+      "median_midpoint": -0.23291015625,
+      "roleA": {
+        "unanchored": 1,
+        "other": 1
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|RM|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 2,
+      "both_A": 0,
+      "both_B": 0,
+      "median_delta": 14.216769218444824,
+      "median_midpoint": -0.6513772010803223,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "body": 1,
+        "unanchored": 1
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|SZ|all": {
+      "pairs": 4,
+      "reciprocal": 4,
+      "complete": 0,
+      "both_A": 4,
+      "both_B": 0,
+      "median_delta": 4.05745267868042,
+      "median_midpoint": 5.870398283004761,
+      "roleA": {
+        "other": 2,
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 4
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|SZ|0": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 6.01585578918457,
+      "median_midpoint": 8.203433990478516,
+      "roleA": {
+        "other": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    },
+    "text|5dB|SZ|1": {
+      "pairs": 2,
+      "reciprocal": 2,
+      "complete": 0,
+      "both_A": 2,
+      "both_B": 0,
+      "median_delta": 1.7762060165405273,
+      "median_midpoint": 5.016269207000732,
+      "roleA": {
+        "unanchored": 2
+      },
+      "roleB": {
+        "unanchored": 2
+      },
+      "joint_pos": 0,
+      "joint_pos_pairs": 0
+    }
+  }
+}

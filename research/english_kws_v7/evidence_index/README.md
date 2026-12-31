@@ -1690,3 +1690,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1319：Piper 输入契约与整词身份
 
 [实验与复现](FRONTEND_LEXICAL.zh-CN.md)。
+
+[完整转录配对方向补充](LEXICAL_RECIPROCITY.zh-CN.md)。
