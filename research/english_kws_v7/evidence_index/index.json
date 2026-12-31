@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1321
+    1322
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16335,6 +16335,20 @@
         "补充冻结完成时标：192原始TRAIN条件及384终段/前载句等长干预，共576实际重放，缓存和未编辑前缀posterior逐位一致。clean/5dB唯一body81/58，首释放提前77/57，中位−55.69/−51.97ms；尾token连续末帧中位−45/−40.75ms。原唯一body终段保留50/81与37/58，sham22/81与22/58；其中终段保留且干预前释放21/13。时标为名义生成器代理，非最终音素真值。4测试普通/O/OO通过，无训练/晋升。聚合SHA 7ba71949288d2121b50b046e24e8590ececf1b6116cd6bfcc59d04c04a541762"
       ],
       "next_step": "新独立词族按contrast triphone既见/未见分层，交叉声线及载句，扩大多上下文组合，且先测冻结预训练声学读出上界；不能只复制同模板。维持V3。 增加长词歧义前缀及终段/等长sham，分开完整词、物理时标与实际错误。"
+    },
+    {
+      "id": "V1322",
+      "versions": [
+        1322
+      ],
+      "title": "冻结预训练声学读出及新词族三元音素上下文验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "真实416 core 条件、80新条件40原始普通词PCM，498 W2V forwards含2 parity，80 TDT，四CTC线性读出2048更新及1984条件评估。仅合成任务特定拟合；预训练本身非纯合成。hidden6 TRAIN192/192、同词迁移80/96，历史blank_prior迁移42/96；新CHECK0/128所有臂。hidden12 CHECK编辑395/1056、563/1056，旧614/805。 聚合SHA 0860a346683948bce617f60151a554441f72f429c07177cebbeb939b73eabfd3",
+        "新板5词族，名义contrast triphone covered24和uncovered16每条件。hidden12 clean10/40（全部covered）、5dB1/40；配对3/20、0/20。TDT全板位置代理34/40、10/40，跨角色14/20、1/20。长词5/8 clean含短词原始前缀，非实际误唤醒。未做因果释放、未做独立40h或硬件；未晋升。两测试普通/O/OO。聚合SHA 11390652d5cc78c6f99dba582efa249e67af27f0913bd2aef4cb50bf653254a2 教师SHA d2ea9a5dcf8ddc4a1c6fc6d6e6c1fa2f35fea699a3764c7f7e7938f3195fb74a"
+      ],
+      "next_step": "扩大按词族和对比三元音素上下文交叉的纯合成训练，保留发音真值和候选资格；冻结优质表示后采用因果时序关系蒸馏，而非全上下文逐点拟合。新板覆盖、共享PCM前缀和真实物理事件共同验证；V3不变。"
     }
   ]
 }

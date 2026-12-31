@@ -1,0 +1,22 @@
+{
+  "base_git": "15d28ba2b72c81bef7bc35c53386141816daa163",
+  "scope": "Previously exposed ordinary synthetic word boards, no new final blind test, no target voice training. Frozen pretrained model was trained externally on speech; only task-specific head fitting uses synthetic data.",
+  "fit": "V1320 192 original clean/noisy conditions, all rows retained, no teacher filtering",
+  "check": "V1321 128 original conditions plus V1321 transfer 96 conditions, both exposed",
+  "arms": [
+    "mel40",
+    "w2v_hidden0",
+    "w2v_hidden6",
+    "w2v_hidden12"
+  ],
+  "head": "framewise linear CTC, same blank +2.5 prior, same optimizer, 512 updates, same pair sampling; mel40 lower effective params, 20ms stride on same 400 sample support grid",
+  "pretrained": "facebook/wav2vec2-base-960h 22aad52d435eb6dbaf354bdad9b0da84ce7d6156. Offline full utterance normalization/group norm/positional convolution/context. Not causal at any hidden layer.",
+  "gate": "report all arm results on exposed CHECK/TRANSFER, full free greedy exact words and near-foil, paired complete both roles, PER, nominal raw offsets diagnostic only. No model promotion.",
+  "references": [
+    "https://arxiv.org/abs/2006.11477",
+    "https://arxiv.org/abs/2107.04734",
+    "https://www.isca-archive.org/interspeech_2023/yang23y_interspeech.pdf",
+    "https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.html",
+    "https://www.isca-archive.org/interspeech_2024/jin24d_interspeech.html"
+  ]
+}

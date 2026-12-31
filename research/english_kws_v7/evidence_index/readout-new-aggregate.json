@@ -1,0 +1,383 @@
+{
+  "arms": {
+    "mel40": {
+      "clean": {
+        "True": {
+          "n": 24,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 352,
+          "reference": 352,
+          "relative": 14,
+          "pair_unique": 0,
+          "pair_relative": 2,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 240,
+          "reference": 240,
+          "relative": 10,
+          "pair_unique": 0,
+          "pair_relative": 2,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 592,
+          "reference": 592,
+          "relative": 24,
+          "pair_unique": 0,
+          "pair_relative": 4,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 0,
+          "correct_longer_unique": 0
+        }
+      },
+      "5dB": {
+        "True": {
+          "n": 24,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 352,
+          "reference": 352,
+          "relative": 12,
+          "pair_unique": 0,
+          "pair_relative": 0,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 240,
+          "reference": 240,
+          "relative": 8,
+          "pair_unique": 0,
+          "pair_relative": 0,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 592,
+          "reference": 592,
+          "relative": 20,
+          "pair_unique": 0,
+          "pair_relative": 0,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 0,
+          "correct_longer_unique": 0
+        }
+      }
+    },
+    "w2v_hidden0": {
+      "clean": {
+        "True": {
+          "n": 24,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 229,
+          "reference": 352,
+          "relative": 20,
+          "pair_unique": 0,
+          "pair_relative": 8,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 171,
+          "reference": 240,
+          "relative": 9,
+          "pair_unique": 0,
+          "pair_relative": 1,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 400,
+          "reference": 592,
+          "relative": 29,
+          "pair_unique": 0,
+          "pair_relative": 9,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 0,
+          "correct_longer_unique": 0
+        }
+      },
+      "5dB": {
+        "True": {
+          "n": 24,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 280,
+          "reference": 352,
+          "relative": 13,
+          "pair_unique": 0,
+          "pair_relative": 1,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 190,
+          "reference": 240,
+          "relative": 8,
+          "pair_unique": 0,
+          "pair_relative": 0,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 470,
+          "reference": 592,
+          "relative": 21,
+          "pair_unique": 0,
+          "pair_relative": 1,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 0,
+          "correct_longer_unique": 0
+        }
+      }
+    },
+    "w2v_hidden6": {
+      "clean": {
+        "True": {
+          "n": 24,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 246,
+          "reference": 352,
+          "relative": 21,
+          "pair_unique": 0,
+          "pair_relative": 9,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 192,
+          "reference": 240,
+          "relative": 13,
+          "pair_unique": 0,
+          "pair_relative": 5,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 438,
+          "reference": 592,
+          "relative": 34,
+          "pair_unique": 0,
+          "pair_relative": 14,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 2,
+          "correct_longer_unique": 0
+        }
+      },
+      "5dB": {
+        "True": {
+          "n": 24,
+          "unique": 3,
+          "any_body": 3,
+          "foil": 0,
+          "exact": 0,
+          "edits": 239,
+          "reference": 352,
+          "relative": 19,
+          "pair_unique": 0,
+          "pair_relative": 8,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 183,
+          "reference": 240,
+          "relative": 8,
+          "pair_unique": 0,
+          "pair_relative": 2,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 3,
+          "any_body": 3,
+          "foil": 0,
+          "exact": 0,
+          "edits": 422,
+          "reference": 592,
+          "relative": 27,
+          "pair_unique": 0,
+          "pair_relative": 10,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 0,
+          "correct_longer_unique": 0
+        }
+      }
+    },
+    "w2v_hidden12": {
+      "clean": {
+        "True": {
+          "n": 24,
+          "unique": 10,
+          "any_body": 10,
+          "foil": 0,
+          "exact": 0,
+          "edits": 141,
+          "reference": 352,
+          "relative": 24,
+          "pair_unique": 3,
+          "pair_relative": 12,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 128,
+          "reference": 240,
+          "relative": 16,
+          "pair_unique": 0,
+          "pair_relative": 8,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 10,
+          "any_body": 10,
+          "foil": 0,
+          "exact": 0,
+          "edits": 269,
+          "reference": 592,
+          "relative": 40,
+          "pair_unique": 3,
+          "pair_relative": 20,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 5,
+          "correct_longer_unique": 5
+        }
+      },
+      "5dB": {
+        "True": {
+          "n": 24,
+          "unique": 1,
+          "any_body": 1,
+          "foil": 0,
+          "exact": 0,
+          "edits": 222,
+          "reference": 352,
+          "relative": 18,
+          "pair_unique": 0,
+          "pair_relative": 6,
+          "pairs": 12
+        },
+        "False": {
+          "n": 16,
+          "unique": 0,
+          "any_body": 0,
+          "foil": 0,
+          "exact": 0,
+          "edits": 168,
+          "reference": 240,
+          "relative": 11,
+          "pair_unique": 0,
+          "pair_relative": 4,
+          "pairs": 8
+        },
+        "all": {
+          "n": 40,
+          "unique": 1,
+          "any_body": 1,
+          "foil": 0,
+          "exact": 0,
+          "edits": 390,
+          "reference": 592,
+          "relative": 29,
+          "pair_unique": 0,
+          "pair_relative": 10,
+          "pairs": 20
+        },
+        "longer": {
+          "n": 8,
+          "shorter_raw_prefix": 1,
+          "correct_longer_unique": 0
+        }
+      }
+    }
+  },
+  "feature_forwards": 81,
+  "n_distinct": 80,
+  "scope": "Offline whole-input diagnostic. No product test, no live latency, no true final blind set. Shorter raw prefix counts not false alarms."
+}
