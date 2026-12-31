@@ -1708,3 +1708,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1321 冻结完成时标与终段干预](COMPLETION_AUDIT.zh-CN.md)（聚合 completion-aggregate.json）：仅已曝光 TRAIN 的物理回放，非产品门禁。
 
 - [冻结声学读出与新词族证据](FROZEN_READOUT.zh-CN.md)：W2V三层与logmel线性读出、上下文覆盖和新普通词诊断，非部署模型。
+
+- [冻结读出词尾和局部竞争复核](READOUT_TAIL_AUDIT.zh-CN.md)：80条已曝光后验的局部诊断，非真实事件验收。
