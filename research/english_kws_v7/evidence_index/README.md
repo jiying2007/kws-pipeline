@@ -1713,3 +1713,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 
 - [等预算互补音素上下文及词尾训练](COMPLEMENTARY_CURRICULUM.zh-CN.md)：实际训练和前缀重推理，研究证据不晋升。
 - [V1323 冻结旧词迁移保留补充](TRANSFER_RETENTION.zh-CN.md)：已曝光交叉板，无新训练。
+
+- [V1324 完整内部路径及旧词保留对照](CONTEXT_RETENTION.zh-CN.md)：实际训练、固定平均与跨声线迁移，研究证据不晋升。

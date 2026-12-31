@@ -1,0 +1,49 @@
+{
+  "actual": 64,
+  "model_sha": "928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353",
+  "aggregate": {
+    "clean|6": {
+      "n": 16,
+      "unique": 13,
+      "located": 13,
+      "pairs": 8,
+      "complete_located": 5
+    },
+    "clean|all": {
+      "n": 32,
+      "unique": 29,
+      "located": 29,
+      "pairs": 16,
+      "complete_located": 13
+    },
+    "5dB|6": {
+      "n": 16,
+      "unique": 5,
+      "located": 5,
+      "pairs": 8,
+      "complete_located": 2
+    },
+    "5dB|all": {
+      "n": 32,
+      "unique": 14,
+      "located": 14,
+      "pairs": 16,
+      "complete_located": 5
+    },
+    "clean|7": {
+      "n": 16,
+      "unique": 16,
+      "located": 16,
+      "pairs": 8,
+      "complete_located": 8
+    },
+    "5dB|7": {
+      "n": 16,
+      "unique": 9,
+      "located": 9,
+      "pairs": 8,
+      "complete_located": 3
+    }
+  },
+  "scope": "Offline TDT free decoding; nominal word location proxy, not causal word end."
+}

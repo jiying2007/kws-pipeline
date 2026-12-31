@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1323
+    1324
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16364,6 +16364,19 @@
         "物理前缀真实80 W2V及960头推理，16已曝光hold条件，名义终点至480ms每160ms采样、保留事后稳定；hidden6 Bplus clean4/8、5dB0/8稳定；hidden12 Aplus3/8、2/8稳定，完整配对1/4、1/4。hidden12 Bplus噪声1/8有他词出现，不构成真实FAR。三focused测试普通/O/OO；非SSC305、非产品准入。前缀SHA 2da45c88a38fdfc23bfbbca8fc110cc7d11e444bba02d33bf3f4c04c852a4782"
       ],
       "next_step": "冻结覆盖完整内部路径与词尾/边界的多词族测试，扩大合法合成语料；等预算随机交叉多家族对照及旧词保留约束，避免只补词首。选可重复增益再进行因果关系蒸馏和真实连续事件验收；V3不变。"
+    },
+    {
+      "id": "V1324",
+      "versions": [
+        1324
+      ],
+      "title": "完整名义内部音素路径与旧词保留对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "128新原音256条件，Piper严格56/64及8个ER变体保留、Kitten32/32单ID差异。完整词内三元组28/28对照20/28，左边界8/8右完整8/8对照0/8；无held整路径训练。257冻结W2V实际前向、64 TDT；10头2560更新、2冻结4固定平均16头12032真实读出。hidden12 control→full clean2→14/32，5dB0→1/32；KD13/1，完整对1/0，旧TRAIN KL .08218→.02856但旧词噪声迁移7→8/48 (<frozen12)。固定平均恢复部分迁移但新词clean3/32、noise0。full和full_kd各一个非查询词发生；无晋升。四测试普通/O/OO。聚合SHA aa3c09fa69884a8935cce15ba9e6402918df646ee70656ad0c119ee6508c077b，TDT SHA 9ccd1b0b6858915be6958b77a5e16104e069a7b3b53cfa7aa15ecc4da18b4d0c。"
+      ],
+      "next_step": "停止同批尾部加量，强教师噪声证据及同物理时间 clean/noisy 孪生监督；分离身份与blank保留，旧词保留、未见多词族和绝对拒绝同步验证；V3不变。"
     }
   ]
 }

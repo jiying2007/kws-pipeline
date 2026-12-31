@@ -1,0 +1,26 @@
+{
+  "base": "da9067843dd165741798a02b48b0c53fd0e5c4ff",
+  "hypothesis": "Whole internal trigram and both boundary coverage with no held full lexical substring; fixed onset dose versus matched role/root/carrier control, plus frozen old TRAIN posterior retention.",
+  "arms": [
+    "frozen",
+    "base",
+    "control",
+    "full",
+    "control_kd",
+    "full_kd"
+  ],
+  "updates": 256,
+  "lr": 0.0005,
+  "batch_pairs": 4,
+  "replay_pairs": 2,
+  "onset_pairs": 1,
+  "tail_pairs": 1,
+  "retention": "Forward KL p_frozen || p_current on old TRAIN replay frames only (true lengths); fixed weight 2.0 times mean KL per actual frame, without CHECK/transfer use. Same random schedule and initialization.",
+  "held": "Both families and all 32 held raw origins under clean and fixed common-pair 5dB noise; no exclusion based on observer output. Lexical family and V/B tail length difference remain confounds. No target use.",
+  "reference": [
+    "https://arxiv.org/abs/2210.15282",
+    "https://www.isca-archive.org/interspeech_2026/ma26d_interspeech.html",
+    "https://doi.org/10.1016/j.specom.2024.103071"
+  ],
+  "secondary": "Fixed 0.5 parameter interpolation between frozen and each full/full_kd head, no optimization or selection from held/transfer. Offline diagnostic only."
+}

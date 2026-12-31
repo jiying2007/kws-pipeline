@@ -1,0 +1,19 @@
+{
+  "piper_rows": 64,
+  "piper_body_match": 56,
+  "piper_matches_by_family": {
+    "0": 8,
+    "1": 8,
+    "2": 4,
+    "3": 8,
+    "4": 8,
+    "5": 8,
+    "6": 4,
+    "7": 8
+  },
+  "kitten_pairs": 32,
+  "kitten_exact_one_token": 32,
+  "scope": "Frontend convention only, AH0 schwa, ER0 rhotic schwa+rhotic approximant and \u1d7b normalized to IH. Not independent acoustic truth.",
+  "mismatch_count": 8,
+  "mismatch_type": "ER0 rhotic schwa with or without separately emitted approximant; all rows retained"
+}
