@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1327
+    1328
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16416,6 +16416,19 @@
         "208新普通原音464条件，609 W2V前向含144旧broad重提H6和1次反证；144 TDT；4臂1536更新、5头4800读取、720同词表整句三分布复算。真实融合960行初始logit差0；每臂HH/TH868/872标签，7680句次。复用→多样化内部三元组HH0→4/8、TH0→6/8。新clean/white/AM各48：prior5/0/0、repeat9/1/1、diverse22/2/2、repeat fusion14/0/1、diverse fusion32/1/8；clean完整对0/2/8/4/13各24，所有噪声完整对0。diverse fusion HH/TH目标清洁12/12、11/12，缺席角色误发0；旧噪声迁移9→13/48，repeat fusion19/48。white整句质量极低；同一40类、不调整V3。2 focused正常/O/OO。聚合SHA 7c839689902f1bd42c536c98f3533438ee71b061fffc242772f1a5e378c74a60；质量SHA 7727696c05d1b750ae951a62bea52a24fc9e8362632d81f6edb4dafadef0dce1。"
       ],
       "next_step": "保留直接层融合和多词族机制研究基线而非正式权重，冻结新词族与频带SNR匹配噪声实验，区分关键频带信息缺失/识别难题；取得开放拒绝及V3事件证据后推进因果/SSC305。"
+    },
+    {
+      "id": "V1328",
+      "versions": [
+        1328
+      ],
+      "title": "成对宽带与体窗高频SNR双约束及等预算频谱课程",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "32新原音及80旧TRAIN原音，400条件，321 W2V实际前向（80原clean缓存复用），160 TDT，3臂1152更新、2冻结总6000读出、800精确CTC三分布。HH/TH标签864/854每臂；宽带5dB相同，高带HH/TH white-12.31/-9.18→protected-5/0；white-match0同高带但宽带17.31/14.18。新clean/white/protected-5/protected0/white-match0各32，prior diverse11/2/2/1/10，white8/3/2/1/9、protected9/2/2/2/11、mixed9/3/3/2/9。固定prior clean局部HH/TH各8/8却整词11/32；保护高带不足，matched白噪较少低带干扰恢复10失1。旧噪声迁移13→20/48（三臂），新white完整对white/mixed1/16；protected0全部0/16。独立TDT同音等价28/13/17/18/23，各32；绝对整句支持低。4测试普通/O/OO。聚合SHA b4e4977fbccb5fb79fe656543ad08682373f2f9e2d2186e6a50444d3555a4cad；三分布SHA 4f651b7864c6f4b03beac7a5ce719ea4307f56b8d2cd4607da24b187eba316be。"
+      ],
+      "next_step": "保持V1327研究基线；在相同普通词训练和独立开放板比较已可运行更强序列声学编码器TDT原生表示与现W2V融合，攻克全词剩余路径、低高频共同噪声和独立拒绝，再推进因果学生与V3。"
     }
   ]
 }

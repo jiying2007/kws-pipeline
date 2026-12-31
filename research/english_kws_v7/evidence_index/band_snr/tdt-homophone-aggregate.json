@@ -1,0 +1,95 @@
+{
+  "scope": "Limited standard English spelling aliases heel/heal and tease/tees/teas separately reported; not acoustic truth, no label changes.",
+  "aggregate": {
+    "clean|all": {
+      "n": 32,
+      "exact_located": 24,
+      "homophone_equiv_located": 28,
+      "complete_equiv": 12
+    },
+    "clean|held_HH": {
+      "n": 16,
+      "exact_located": 12,
+      "homophone_equiv_located": 16,
+      "complete_equiv": 8
+    },
+    "white5|all": {
+      "n": 32,
+      "exact_located": 10,
+      "homophone_equiv_located": 13,
+      "complete_equiv": 4
+    },
+    "white5|held_HH": {
+      "n": 16,
+      "exact_located": 8,
+      "homophone_equiv_located": 11,
+      "complete_equiv": 4
+    },
+    "protected_m5|all": {
+      "n": 32,
+      "exact_located": 14,
+      "homophone_equiv_located": 17,
+      "complete_equiv": 5
+    },
+    "protected_m5|held_HH": {
+      "n": 16,
+      "exact_located": 9,
+      "homophone_equiv_located": 12,
+      "complete_equiv": 5
+    },
+    "protected0|all": {
+      "n": 32,
+      "exact_located": 15,
+      "homophone_equiv_located": 18,
+      "complete_equiv": 5
+    },
+    "protected0|held_HH": {
+      "n": 16,
+      "exact_located": 10,
+      "homophone_equiv_located": 13,
+      "complete_equiv": 5
+    },
+    "white_match0|all": {
+      "n": 32,
+      "exact_located": 20,
+      "homophone_equiv_located": 23,
+      "complete_equiv": 8
+    },
+    "white_match0|held_HH": {
+      "n": 16,
+      "exact_located": 10,
+      "homophone_equiv_located": 13,
+      "complete_equiv": 5
+    },
+    "clean|held_TH": {
+      "n": 16,
+      "exact_located": 12,
+      "homophone_equiv_located": 12,
+      "complete_equiv": 4
+    },
+    "white5|held_TH": {
+      "n": 16,
+      "exact_located": 2,
+      "homophone_equiv_located": 2,
+      "complete_equiv": 0
+    },
+    "protected_m5|held_TH": {
+      "n": 16,
+      "exact_located": 5,
+      "homophone_equiv_located": 5,
+      "complete_equiv": 0
+    },
+    "protected0|held_TH": {
+      "n": 16,
+      "exact_located": 5,
+      "homophone_equiv_located": 5,
+      "complete_equiv": 0
+    },
+    "white_match0|held_TH": {
+      "n": 16,
+      "exact_located": 10,
+      "homophone_equiv_located": 10,
+      "complete_equiv": 3
+    }
+  }
+}

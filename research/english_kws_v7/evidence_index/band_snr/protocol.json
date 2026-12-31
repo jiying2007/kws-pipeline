@@ -1,0 +1,10 @@
+{
+ "base": "d0a4edfacc6b19997ec1d62d5d19584ed12daa05",
+ "init": "V1327 diverse_fusion 40 classes, direct H6/H12 frozen features; V1327 repeat_fusion and diverse_fusion frozen controls. Same init and optimizer for all trained arms.",
+ "arms": ["white", "protected", "mixed"],
+ "steps": 384, "seed": 1328, "lr": 0.0003,
+ "batch": "One old base pair, one V1326 prior broad pair, one V1327 other pair, one HH and one TH pair. 20 rows per step (clean + one noise per role). Shared schedule, exact target-label totals, no KD.",
+ "noise": "New TRAIN 80 prior ordinary HH/TH raw origins, exact archived clean, paired new white5 or joint broad5/body highband0. White uses all white5; protected all protected0; mixed per step HH/TH opposite and reverse every step: equal 192 of each per category. Same new clean PCM; no held fit.",
+ "held": "32 fresh ordinary originals, 5 conditions each clean/white5/protected_m5/protected0/white_match0, paired Gaussian components and common gain. Both protected broad5; white_match0 has same joint 2–8k Hann body band noise power as protected0 but different low frequencies and broadband SNR. Fixed roles not equally audibly supported, body mark oracle for construction, not deployable.",
+ "evaluation": "All fresh held, exposed V1327 prior held, V1320 old transfer, V1324 held and broad/other base replay. Full lexical identity, complete pairs, foil/absent query and aligned HH/TH counts; exact same-40 whole-transcript reference/foil/other probabilities on held. No threshold fit, no real event FAR or product acceptance."
+}

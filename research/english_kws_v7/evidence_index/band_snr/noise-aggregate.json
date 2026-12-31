@@ -1,0 +1,221 @@
+{
+  "scope": "Measured postquantization pair SNR: active broadband RMS / Hann body mean highband power. Joint does not imply equal role or critical-phone SNR. Protected mixes offline oracle stimuli, not denoiser or real scene.",
+  "metrics": {
+    "HH|white5": {
+      "pairs": 16,
+      "broad_median": 4.99999638113019,
+      "broad_range": [
+        4.999980731770986,
+        5.000015434340325
+      ],
+      "high_body_median": -12.969731628417474,
+      "high_body_range": [
+        -26.936305852864095,
+        -3.2588610284066926
+      ],
+      "role_high_range": [
+        -27.54885791199245,
+        -2.179448212974571
+      ],
+      "gain_min": 1.0
+    },
+    "HH|protected0": {
+      "pairs": 16,
+      "broad_median": 4.999999518751884,
+      "broad_range": [
+        4.999972854870009,
+        5.000027436982254
+      ],
+      "high_body_median": -7.108829525967314e-05,
+      "high_body_range": [
+        -0.00046276073524547084,
+        0.0016763942834595454
+      ],
+      "role_high_range": [
+        -6.928074277996802,
+        2.5291141174283815
+      ],
+      "gain_min": 1.0
+    },
+    "TH|white5": {
+      "pairs": 24,
+      "broad_median": 4.999998379849028,
+      "broad_range": [
+        4.999981032482265,
+        5.000018776126813
+      ],
+      "high_body_median": -18.770396267642624,
+      "high_body_range": [
+        -29.152165916681025,
+        -6.5568716659130235
+      ],
+      "role_high_range": [
+        -31.889341530416488,
+        -5.749154438904071
+      ],
+      "gain_min": 1.0
+    },
+    "TH|protected0": {
+      "pairs": 24,
+      "broad_median": 5.000002555476529,
+      "broad_range": [
+        4.999978027425018,
+        5.000018012678252
+      ],
+      "high_body_median": -8.05562369997345e-06,
+      "high_body_range": [
+        -0.0021661522032862357,
+        0.0018746516364101802
+      ],
+      "role_high_range": [
+        -5.693549686673739,
+        2.3817947670235453
+      ],
+      "gain_min": 1.0
+    },
+    "held_HH|white5": {
+      "pairs": 8,
+      "broad_median": 5.000004882822825,
+      "broad_range": [
+        4.999986283683183,
+        5.000015198903981
+      ],
+      "high_body_median": -12.306277387018348,
+      "high_body_range": [
+        -16.091845138087688,
+        -5.838856750299533
+      ],
+      "role_high_range": [
+        -18.506670340344986,
+        -5.662318728592316
+      ],
+      "gain_min": 1.0
+    },
+    "held_HH|protected_m5": {
+      "pairs": 8,
+      "broad_median": 4.999991943084938,
+      "broad_range": [
+        4.999982710927536,
+        5.000005535620317
+      ],
+      "high_body_median": -4.999975074489441,
+      "high_body_range": [
+        -5.000162325228295,
+        -4.999827881666295
+      ],
+      "role_high_range": [
+        -7.604605331633789,
+        -3.429557722632798
+      ],
+      "gain_min": 1.0
+    },
+    "held_HH|protected0": {
+      "pairs": 8,
+      "broad_median": 4.999999697604721,
+      "broad_range": [
+        4.999991337439294,
+        5.000038308575338
+      ],
+      "high_body_median": 5.7418139794892606e-05,
+      "high_body_range": [
+        -0.0002946291275858793,
+        0.00019980610599712188
+      ],
+      "role_high_range": [
+        -2.60440481009042,
+        1.570644153023646
+      ],
+      "gain_min": 1.0
+    },
+    "held_HH|white_match0": {
+      "pairs": 8,
+      "broad_median": 17.30629329806994,
+      "broad_range": [
+        10.838879547016889,
+        21.091769656686104
+      ],
+      "high_body_median": 5.8877119696740975e-05,
+      "high_body_range": [
+        -0.00024791981275533665,
+        0.0002951098979734145
+      ],
+      "role_high_range": [
+        -2.6046170046000783,
+        1.5708653514881423
+      ],
+      "gain_min": 1.0
+    },
+    "held_TH|white5": {
+      "pairs": 8,
+      "broad_median": 4.999998389672075,
+      "broad_range": [
+        4.999989955869649,
+        5.000004650579646
+      ],
+      "high_body_median": -9.18133146721516,
+      "high_body_range": [
+        -13.270313210622449,
+        -7.658332698861284
+      ],
+      "role_high_range": [
+        -14.134258953636284,
+        -6.174278216509003
+      ],
+      "gain_min": 1.0
+    },
+    "held_TH|protected_m5": {
+      "pairs": 8,
+      "broad_median": 4.999993610981276,
+      "broad_range": [
+        4.999976386783989,
+        5.000030810308987
+      ],
+      "high_body_median": -5.000036970782687,
+      "high_body_range": [
+        -5.000074568335306,
+        -4.99993637991576
+      ],
+      "role_high_range": [
+        -8.92612041288279,
+        -2.9420385069467296
+      ],
+      "gain_min": 1.0
+    },
+    "held_TH|protected0": {
+      "pairs": 8,
+      "broad_median": 4.999999627281075,
+      "broad_range": [
+        4.999974867347914,
+        5.000019672015009
+      ],
+      "high_body_median": -7.028335604862742e-05,
+      "high_body_range": [
+        -0.00015253900616664457,
+        3.599916623885809e-05
+      ],
+      "role_high_range": [
+        -3.9261341243466137,
+        2.057914158623814
+      ],
+      "gain_min": 1.0
+    },
+    "held_TH|white_match0": {
+      "pairs": 8,
+      "broad_median": 14.181293351156974,
+      "broad_range": [
+        12.65829766311996,
+        18.270243668027916
+      ],
+      "high_body_median": 1.7431144054469894e-05,
+      "high_body_range": [
+        -0.00019789030522660041,
+        0.00017512980816959223
+      ],
+      "role_high_range": [
+        -3.926192642766473,
+        2.058001353814102
+      ],
+      "gain_min": 1.0
+    }
+  }
+}
