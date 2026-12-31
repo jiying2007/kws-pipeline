@@ -1,0 +1,375 @@
+{
+  "base": "8758df3db839df476c5c6aa95ba1419a27933cf5",
+  "actual": 128,
+  "source_rows": 16,
+  "aggregate": {
+    "all|clean": {
+      "n": 8,
+      "pairs": 4,
+      "counts": {
+        "fullhit": 7,
+        "pre_any": 0,
+        "by500": 8,
+        "stable_by500": 6,
+        "foil_seen": 0
+      },
+      "complete": {
+        "fullhit": 3,
+        "pre_any": 0,
+        "by500": 4,
+        "stable_by500": 2,
+        "foil_seen": 0
+      },
+      "first_ms": [
+        0.0,
+        265.0,
+        125.4375,
+        266.0625,
+        85.0,
+        110.0,
+        116.375,
+        128.0
+      ],
+      "stable_ms": [
+        0.0,
+        null,
+        125.4375,
+        666.0625,
+        85.0,
+        110.0,
+        116.375,
+        128.0
+      ],
+      "revisions": 9
+    },
+    "all|5dB": {
+      "n": 8,
+      "pairs": 4,
+      "counts": {
+        "fullhit": 5,
+        "pre_any": 0,
+        "by500": 7,
+        "stable_by500": 5,
+        "foil_seen": 4
+      },
+      "complete": {
+        "fullhit": 2,
+        "pre_any": 0,
+        "by500": 3,
+        "stable_by500": 2,
+        "foil_seen": 1
+      },
+      "first_ms": [
+        0.0,
+        null,
+        125.4375,
+        346.0625,
+        85.0,
+        110.0,
+        116.375,
+        128.0
+      ],
+      "stable_ms": [
+        null,
+        null,
+        125.4375,
+        346.0625,
+        85.0,
+        110.0,
+        116.375,
+        null
+      ],
+      "revisions": 8
+    },
+    "kitten|clean": {
+      "n": 4,
+      "pairs": 2,
+      "counts": {
+        "fullhit": 3,
+        "pre_any": 0,
+        "by500": 4,
+        "stable_by500": 3,
+        "foil_seen": 0
+      },
+      "complete": {
+        "fullhit": 1,
+        "pre_any": 0,
+        "by500": 2,
+        "stable_by500": 1,
+        "foil_seen": 0
+      },
+      "first_ms": [
+        0.0,
+        265.0,
+        85.0,
+        110.0
+      ],
+      "stable_ms": [
+        0.0,
+        null,
+        85.0,
+        110.0
+      ],
+      "revisions": 4
+    },
+    "kitten|5dB": {
+      "n": 4,
+      "pairs": 2,
+      "counts": {
+        "fullhit": 2,
+        "pre_any": 0,
+        "by500": 3,
+        "stable_by500": 2,
+        "foil_seen": 2
+      },
+      "complete": {
+        "fullhit": 1,
+        "pre_any": 0,
+        "by500": 1,
+        "stable_by500": 1,
+        "foil_seen": 1
+      },
+      "first_ms": [
+        0.0,
+        null,
+        85.0,
+        110.0
+      ],
+      "stable_ms": [
+        null,
+        null,
+        85.0,
+        110.0
+      ],
+      "revisions": 3
+    },
+    "piper|clean": {
+      "n": 4,
+      "pairs": 2,
+      "counts": {
+        "fullhit": 4,
+        "pre_any": 0,
+        "by500": 4,
+        "stable_by500": 3,
+        "foil_seen": 0
+      },
+      "complete": {
+        "fullhit": 2,
+        "pre_any": 0,
+        "by500": 2,
+        "stable_by500": 1,
+        "foil_seen": 0
+      },
+      "first_ms": [
+        125.4375,
+        266.0625,
+        116.375,
+        128.0
+      ],
+      "stable_ms": [
+        125.4375,
+        666.0625,
+        116.375,
+        128.0
+      ],
+      "revisions": 5
+    },
+    "piper|5dB": {
+      "n": 4,
+      "pairs": 2,
+      "counts": {
+        "fullhit": 3,
+        "pre_any": 0,
+        "by500": 4,
+        "stable_by500": 3,
+        "foil_seen": 2
+      },
+      "complete": {
+        "fullhit": 1,
+        "pre_any": 0,
+        "by500": 2,
+        "stable_by500": 1,
+        "foil_seen": 0
+      },
+      "first_ms": [
+        125.4375,
+        346.0625,
+        116.375,
+        128.0
+      ],
+      "stable_ms": [
+        125.4375,
+        346.0625,
+        116.375,
+        null
+      ],
+      "revisions": 5
+    }
+  },
+  "scope": "Exposed V1320 pairs, two VB families \u00d7 two engines \u00d7 two roles \u00d7 clean/5dB. Physical 80ms grid, one preword control and seven post-common-end releases if available. Same-prefix offline reruns, no streaming claim, no fit. Native body marks used only to define diagnostic release schedule.",
+  "span_sensitivity": {
+    "kitten|clean|original": {
+      "n": 12,
+      "unique_span": 9,
+      "iou_05": 4,
+      "iou_median": 0.46875,
+      "width_ms_median": 400.0,
+      "center_abs_ms_median": 60.0,
+      "invalid": 0
+    },
+    "all|clean|original": {
+      "n": 24,
+      "unique_span": 20,
+      "iou_05": 11,
+      "iou_median": 0.5491071428571428,
+      "width_ms_median": 320.0,
+      "center_abs_ms_median": 41.25,
+      "invalid": 0
+    },
+    "kitten|5dB|original": {
+      "n": 12,
+      "unique_span": 8,
+      "iou_05": 7,
+      "iou_median": 0.59375,
+      "width_ms_median": 360.0,
+      "center_abs_ms_median": 36.25,
+      "invalid": 0
+    },
+    "all|5dB|original": {
+      "n": 24,
+      "unique_span": 16,
+      "iou_05": 11,
+      "iou_median": 0.571484375,
+      "width_ms_median": 360.0,
+      "center_abs_ms_median": 51.09375,
+      "invalid": 0
+    },
+    "kitten|clean|body_absent": {
+      "n": 12,
+      "unique_span": 0,
+      "iou_05": 0,
+      "iou_median": null,
+      "width_ms_median": null,
+      "center_abs_ms_median": null,
+      "invalid": 0
+    },
+    "all|clean|body_absent": {
+      "n": 22,
+      "unique_span": 0,
+      "iou_05": 0,
+      "iou_median": null,
+      "width_ms_median": null,
+      "center_abs_ms_median": null,
+      "invalid": 0
+    },
+    "kitten|clean|carrier_sham": {
+      "n": 12,
+      "unique_span": 9,
+      "iou_05": 6,
+      "iou_median": 0.5625,
+      "width_ms_median": 400.0,
+      "center_abs_ms_median": 42.5,
+      "invalid": 0
+    },
+    "all|clean|carrier_sham": {
+      "n": 22,
+      "unique_span": 16,
+      "iou_05": 10,
+      "iou_median": 0.5771683673469388,
+      "width_ms_median": 320.0,
+      "center_abs_ms_median": 41.25,
+      "invalid": 0
+    },
+    "piper|clean|original": {
+      "n": 12,
+      "unique_span": 11,
+      "iou_05": 7,
+      "iou_median": 0.616796875,
+      "width_ms_median": 320.0,
+      "center_abs_ms_median": 28.65625,
+      "invalid": 0
+    },
+    "piper|5dB|original": {
+      "n": 12,
+      "unique_span": 8,
+      "iou_05": 4,
+      "iou_median": 0.5369531249999999,
+      "width_ms_median": 360.0,
+      "center_abs_ms_median": 66.40625,
+      "invalid": 0
+    },
+    "piper|clean|body_absent": {
+      "n": 10,
+      "unique_span": 0,
+      "iou_05": 0,
+      "iou_median": null,
+      "width_ms_median": null,
+      "center_abs_ms_median": null,
+      "invalid": 0
+    },
+    "piper|clean|carrier_sham": {
+      "n": 10,
+      "unique_span": 7,
+      "iou_05": 4,
+      "iou_median": 0.603578154425612,
+      "width_ms_median": 320.0,
+      "center_abs_ms_median": 33.125,
+      "invalid": 0
+    },
+    "kitten|5dB|body_absent": {
+      "n": 12,
+      "unique_span": 0,
+      "iou_05": 0,
+      "iou_median": null,
+      "width_ms_median": null,
+      "center_abs_ms_median": null,
+      "invalid": 0
+    },
+    "all|5dB|body_absent": {
+      "n": 22,
+      "unique_span": 0,
+      "iou_05": 0,
+      "iou_median": null,
+      "width_ms_median": null,
+      "center_abs_ms_median": null,
+      "invalid": 0
+    },
+    "kitten|5dB|carrier_sham": {
+      "n": 12,
+      "unique_span": 4,
+      "iou_05": 3,
+      "iou_median": 0.6796875,
+      "width_ms_median": 360.0,
+      "center_abs_ms_median": 15.0,
+      "invalid": 0
+    },
+    "all|5dB|carrier_sham": {
+      "n": 22,
+      "unique_span": 9,
+      "iou_05": 4,
+      "iou_median": 0.4934375,
+      "width_ms_median": 320.0,
+      "center_abs_ms_median": 52.6875,
+      "invalid": 0
+    },
+    "piper|5dB|body_absent": {
+      "n": 10,
+      "unique_span": 0,
+      "iou_05": 0,
+      "iou_median": null,
+      "width_ms_median": null,
+      "center_abs_ms_median": null,
+      "invalid": 0
+    },
+    "piper|5dB|carrier_sham": {
+      "n": 10,
+      "unique_span": 5,
+      "iou_05": 1,
+      "iou_median": 0.4707489187343501,
+      "width_ms_median": 320.0,
+      "center_abs_ms_median": 72.65625,
+      "invalid": 0
+    }
+  },
+  "phone_noisy_mask_status": "NOT_RUN (phone evaluated original noisy and clean edited only)"
+}

@@ -1696,3 +1696,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1320：跨引擎整词声学归因及遮蔽
 
 [实验与复现](GROUNDED_LEXICAL.zh-CN.md)。
+
+[Parakeet物理prefix可用性与时标敏感度补充](PREFIX_STABILITY.zh-CN.md)。

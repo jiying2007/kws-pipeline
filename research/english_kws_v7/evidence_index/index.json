@@ -16315,9 +16315,10 @@
       "decision": "DIAGNOSTIC",
       "observations": [
         "96原始两引擎PCM，280条件真实PCM；11/12预选pair等长遮蔽/sham（几何不足一对保留原始），名义body零样本，共同残差max1 LSB，遮蔽等长但非等能量。{\"clean\": {\"w_body\": 58, \"h_body\": 66, \"joint_unique\": 53, \"joint_loc\": 53, \"joint_strict\": 53}, \"5dB\": {\"w_body\": 14, \"h_body\": 45, \"joint_unique\": 13, \"joint_loc\": 13, \"joint_strict\": 8}}",
-        "遮蔽原始词关联而非正确识别；同几何子集：{\"clean\": {\"original\": 11, \"sham\": 8, \"removed_assoc\": 0, \"removed_any\": 0, \"grounded\": 7, \"independent_phone\": 6}, \"5dB\": {\"original\": 2, \"sham\": 1, \"removed_assoc\": 0, \"removed_any\": 0, \"grounded\": 0, \"independent_phone\": 0}}；合计788次实际观察器推理。无模型晋升，聚合SHA 8b453eb593503430ed3d55d1029cc339c03f3ae323ecb1e3c4892648631d4b71"
+        "遮蔽原始词关联而非正确识别；同几何子集：{\"clean\": {\"original\": 11, \"sham\": 8, \"removed_assoc\": 0, \"removed_any\": 0, \"grounded\": 7, \"independent_phone\": 6}, \"5dB\": {\"original\": 2, \"sham\": 1, \"removed_assoc\": 0, \"removed_any\": 0, \"grounded\": 0, \"independent_phone\": 0}}；合计788次实际观察器推理。无模型晋升，聚合SHA 8b453eb593503430ed3d55d1029cc339c03f3ae323ecb1e3c4892648631d4b71",
+        "补充已曝光V1320四VB配对16条件输入128次真实80ms prefix重推理，同已接收PCM；clean/5dB 500ms内出现8/8、7/8，事后稳定6/8、5/8，完整稳定配对均2/4；噪声4/8曾出现foil。全板缓存TDT原始span IoU≥.5 clean/5dB均11/24；phone noisy edits NOT_RUN。无训练/晋升。见 PREFIX_STABILITY.zh-CN.md；聚合SHA ed9f1f394be88f817de6b6bd2fe3f23f640d20e6ca36dd780c840825161f5b27"
       ],
-      "next_step": "保留全部原始和遮蔽分母，结合强词级观察器与独立定位、新根/新词族继续语料准入，不以相对路径排名或弱筛选替代连续验收。"
+      "next_step": "在新独立词族和声源检验固定80ms物理prefix与后续上下文对照、独立body-end标记不确定性；优先区间/序列监督，不把全上下文token时标误作因果逐帧标签。保持V3。"
     }
   ]
 }
