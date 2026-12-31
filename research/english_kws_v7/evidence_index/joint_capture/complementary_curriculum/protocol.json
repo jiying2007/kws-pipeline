@@ -1,0 +1,10 @@
+{
+ "base_commit":"2ea2fbad19c54512cc7c21e8de2fde299ad30e1e",
+ "design":"Before any candidate evaluation, freeze core 128 originals (32 each A/B, 64 held), supplementary 32 originals (16 each A/B). Two roots, matched train speaker/carrier/role counts, held speakers disjoint from task fit. Nominal lexical paths held disjoint from all fit paths. Four held families, two per onset treatment. Tail support deliberately available for only one held family in each arm; no full internal trigram support for any.",
+ "arms":{"frozen":"prior head unchanged","base":"256 updates, 4 original pairs","A":"256 updates, 2 original+2 A onset pairs","B":"256 updates, 2 original+2 B onset pairs","Aplus":"256 updates, 2 original+1 A onset+1 A tail pair","Bplus":"256 updates, 2 original+1 B onset+1 B tail pair"},
+ "layer":["w2v_hidden6","w2v_hidden12"],
+ "normalization":"fixed V1322 original TRAIN only",
+ "evaluation":"same held PCM for all arms, free query unique and foreign occurrence counts, full phrase PER, nominal local onset and shared tail, role pairs and family-level deltas, prior boards regression. No threshold fit, no streaming/FAR.",
+ "interpretation":"Family assignments are not randomized. Tail budget is replacement of one onset pair with one tail pair, not strictly same onset exposure. Ordinary synthetic word path only, no product or wake target acceptance.",
+ "references":["https://arxiv.org/abs/2407.16840","https://arxiv.org/abs/2002.01322","https://www.isca-archive.org/interspeech_2025/zhang25h_interspeech.pdf","https://www.isca-archive.org/interspeech_2026/zhang26ia_interspeech.html"]
+}

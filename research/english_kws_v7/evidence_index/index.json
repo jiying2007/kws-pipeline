@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1322
+    1323
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16350,6 +16350,20 @@
         "补充冻结hidden12 80条件局部±80ms及等帧前载句对照：clean covered/uncovered词首出现23/24与16/16，连续词尾13/24与0/16；局部强制胜单音素foil23/24、15/16，完整body10/24、0/16；有限同长对照胜20/24、2/16。所有10个clean body来自ray/may和rain/main，covered vet/bet同样0/8。5dB词首11/24、5/16，词尾1/24、0/16。16条件用逆序音素候选（非真实词），非独立背景门禁，不证明覆盖因果。缓存SHA核对，3 focused tests普通/O/OO，未新增训练/推理或晋升。聚合SHA 100c5807248c62be0320b5c06f1b52047d071a3d8e4839258c26613442ff7b98"
       ],
       "next_step": "扩大按词族和对比三元音素上下文交叉的纯合成训练，保留发音真值和候选资格；冻结优质表示后采用因果时序关系蒸馏，而非全上下文逐点拟合。新板覆盖、共享PCM前缀和真实物理事件共同验证；V3不变。 采用同一新词族板，比较两套等预算且互补上下文支持的合成训练补充集，分别统计词内尾部及边界覆盖，禁止以相对单音素foil分数代替开放事件。"
+    },
+    {
+      "id": "V1323",
+      "versions": [
+        1323
+      ],
+      "title": "互补音素上下文及词尾等预算实际训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "160新原音/320条件，80 Piper frontend body符号符合名义、40 Kitten配对仅一ID改动。两层冻结W2V 322前向，TDT128，10款头共2560实际更新 + 两冻结基线，8640读出。相同持出PCM128条件，A/B各词首三元组8/8互补，plus只为对应一族添加词尾二元组及右边界4/8，所有held内部三元组仍0。hidden6 B→Bplus vote/boat clean0→16/16、5dB0→1/16；hidden12 A→Aplus rush/mush clean5→10/16、5dB10→10/16。held全板hidden6 Bplus17/64 clean、2/64 noisy、其他查询4/1；hidden12 Aplus12/64、10/64、其他查询1/0。旧TRAIN回归，不晋升。聚合SHA 4a4b962d7f18d8b6ecde9f5928ea8f2742bae870defbf7ef8c60a35f9b274b05 教师SHA 90be960bb968f20f0eb3e5fd05cd6058a153e3b002d198c331904659010e75d7",
+        "物理前缀真实80 W2V及960头推理，16已曝光hold条件，名义终点至480ms每160ms采样、保留事后稳定；hidden6 Bplus clean4/8、5dB0/8稳定；hidden12 Aplus3/8、2/8稳定，完整配对1/4、1/4。hidden12 Bplus噪声1/8有他词出现，不构成真实FAR。三focused测试普通/O/OO；非SSC305、非产品准入。前缀SHA 2da45c88a38fdfc23bfbbca8fc110cc7d11e444bba02d33bf3f4c04c852a4782"
+      ],
+      "next_step": "冻结覆盖完整内部路径与词尾/边界的多词族测试，扩大合法合成语料；等预算随机交叉多家族对照及旧词保留约束，避免只补词首。选可重复增益再进行因果关系蒸馏和真实连续事件验收；V3不变。"
     }
   ]
 }

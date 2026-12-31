@@ -1,0 +1,25 @@
+{
+  "scope": "Frontend symbol and ID parity only; nominal acoustic pronunciation not established.",
+  "results": {
+    "v1323_curriculum": {
+      "piper_rows": 64,
+      "piper_body_match": 64,
+      "piper_mismatch": [],
+      "kitten_pairs": 32,
+      "kitten_exact_one_token": 32,
+      "kitten_different_token_count_hist": {
+        "1": 32
+      }
+    },
+    "v1323_tail_support": {
+      "piper_rows": 16,
+      "piper_body_match": 16,
+      "piper_mismatch": [],
+      "kitten_pairs": 8,
+      "kitten_exact_one_token": 8,
+      "kitten_different_token_count_hist": {
+        "1": 8
+      }
+    }
+  }
+}
