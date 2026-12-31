@@ -1727,3 +1727,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1324 冻结层教师同源支持审查](LAYER_TEACHER_JOIN.zh-CN.md)：旧 TRAIN 层6优势与迁移绝对质量崩溃，保留对照，不做实时投票。
 
 - [V1325 清洁→噪声双因子与层教师等预算对照](factor_kd/FACTOR_KD.zh-CN.md)：完成实际训练，目标函数下降但新词噪声完整对全零，候选淘汰。
+
+- [V1325→39音素扩展合同](vocab_migration/VOCAB_MIGRATION.zh-CN.md)：480实际缓存复验、概率分母与覆盖护栏；非新模型。
