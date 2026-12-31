@@ -2232,6 +2232,15 @@
         1318
       ],
       "prefix_sha256": "a2a53685e6bc11911c6eca57fc71989fb1236b0207693db459d25625b0e847ba"
+    },
+    {
+      "source_commit": "9ff5e6c9a38d71053ff02f797531ec79bcccdeaf",
+      "record_count": 925,
+      "version_span": [
+        8,
+        1319
+      ],
+      "prefix_sha256": "af4e5eeca52f46fb64bee195fd7e7ddd6ba8ddbb9280e99a6b574cfa4980e9a7"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1319
+    1320
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16304,6 +16304,20 @@
         "补充冻结CTC配对：384个CTC/384个Whisper receipt逐一核验；192配对。clean各入口24/24正delta，VB16/16完整相对；5dB四入口19/20/22/19 of24正delta但完整5/6/6/8，VB完整仅2/2/3/4 of16。双ASR严格载句位置body只PAD臂1/48，VB所有0/32。无新增推理或拟合；聚合SHA 2581b5797a7f75e65202810d4ebd623c44737ae2329eba1cf515b687ae4e596e"
       ],
       "next_step": "新跨引擎语料板小规模配对body遮蔽、等长carrier-sham及自然pause对照，固定共同物理release，记录完整配对/开放集/独立定位；不筛掉CHECK未支持样本。维持V3。"
+    },
+    {
+      "id": "V1320",
+      "versions": [
+        1320
+      ],
+      "title": "跨引擎整体声学归因与等长遮蔽对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "96原始两引擎PCM，280条件真实PCM；11/12预选pair等长遮蔽/sham（几何不足一对保留原始），名义body零样本，共同残差max1 LSB，遮蔽等长但非等能量。{\"clean\": {\"w_body\": 58, \"h_body\": 66, \"joint_unique\": 53, \"joint_loc\": 53, \"joint_strict\": 53}, \"5dB\": {\"w_body\": 14, \"h_body\": 45, \"joint_unique\": 13, \"joint_loc\": 13, \"joint_strict\": 8}}",
+        "遮蔽原始词关联而非正确识别；同几何子集：{\"clean\": {\"original\": 11, \"sham\": 8, \"removed_assoc\": 0, \"removed_any\": 0, \"grounded\": 7, \"independent_phone\": 6}, \"5dB\": {\"original\": 2, \"sham\": 1, \"removed_assoc\": 0, \"removed_any\": 0, \"grounded\": 0, \"independent_phone\": 0}}；合计788次实际观察器推理。无模型晋升，聚合SHA 8b453eb593503430ed3d55d1029cc339c03f3ae323ecb1e3c4892648631d4b71"
+      ],
+      "next_step": "保留全部原始和遮蔽分母，结合强词级观察器与独立定位、新根/新词族继续语料准入，不以相对路径排名或弱筛选替代连续验收。"
     }
   ]
 }
