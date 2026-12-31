@@ -1723,3 +1723,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V3 双评分器固定主线前置合同](V3_READER_PREFLIGHT.zh-CN.md)：真实执行程序fixture，非候选或SSC305验收。
 
 - [V1324 整句 CTC 绝对质量审查](SEQUENCE_MASS_AUDIT.zh-CN.md)：1152次冻结后验分布复算；避免把高相对胜率误当成强教师。
+
+- [V1324 冻结层教师同源支持审查](LAYER_TEACHER_JOIN.zh-CN.md)：旧 TRAIN 层6优势与迁移绝对质量崩溃，保留对照，不做实时投票。
