@@ -1,0 +1,28 @@
+{
+  "actual": 32,
+  "model_sha": "928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353",
+  "aggregate": {
+    "white|6": {
+      "n": 16,
+      "unique": 3,
+      "located": 3,
+      "pairs": 8,
+      "complete_located": 0
+    },
+    "white|all": {
+      "n": 32,
+      "unique": 9,
+      "located": 9,
+      "pairs": 16,
+      "complete_located": 2
+    },
+    "white|7": {
+      "n": 16,
+      "unique": 6,
+      "located": 6,
+      "pairs": 8,
+      "complete_located": 2
+    }
+  },
+  "scope": "Offline TDT free decoding; nominal word location proxy, not causal word end."
+}
