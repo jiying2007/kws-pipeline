@@ -1715,3 +1715,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1323 冻结旧词迁移保留补充](TRANSFER_RETENTION.zh-CN.md)：已曝光交叉板，无新训练。
 
 - [V1324 完整内部路径及旧词保留对照](CONTEXT_RETENTION.zh-CN.md)：实际训练、固定平均与跨声线迁移，研究证据不晋升。
+
+- [V1324 同物理网格双因子交换](CONTEXT_FACTOR_ORACLE.zh-CN.md)：冻结后验oracle，不改变历史索引或验收结论。
