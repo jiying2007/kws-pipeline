@@ -1712,3 +1712,4 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [冻结读出词尾和局部竞争复核](READOUT_TAIL_AUDIT.zh-CN.md)：80条已曝光后验的局部诊断，非真实事件验收。
 
 - [等预算互补音素上下文及词尾训练](COMPLEMENTARY_CURRICULUM.zh-CN.md)：实际训练和前缀重推理，研究证据不晋升。
+- [V1323 冻结旧词迁移保留补充](TRANSFER_RETENTION.zh-CN.md)：已曝光交叉板，无新训练。
