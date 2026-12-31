@@ -1,0 +1,20 @@
+{
+  "main_v3": {
+    "passed": 16,
+    "skipped": 0
+  },
+  "main_room": {
+    "passed": 10,
+    "skipped": 1,
+    "skip_reason": "CMake and C++ compiler required for relocated SDK"
+  },
+  "custom": {
+    "normal": 4,
+    "O": 4,
+    "OO": 4
+  },
+  "logs": {
+    "v3-suite.log": "3a188b2220d6ac2bd684e79abe91cde9da45a29b7062727a305843a94a3aa3df",
+    "room-suite.log": "7e19a48cdd8153ef4b95b444a1de9df7f20227ef47b6c3d86c94fa70d647018a"
+  }
+}

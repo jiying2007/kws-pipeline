@@ -1719,3 +1719,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1324 同物理网格双因子交换](CONTEXT_FACTOR_ORACLE.zh-CN.md)：冻结后验oracle，不改变历史索引或验收结论。
 
 - [V1324 同种子异谱噪声复验](NOISE_CLASS_REPLAY.zh-CN.md)：实测带内SNR与冻结头，未晋升。
+
+- [V3 双评分器固定主线前置合同](V3_READER_PREFLIGHT.zh-CN.md)：真实执行程序fixture，非候选或SSC305验收。

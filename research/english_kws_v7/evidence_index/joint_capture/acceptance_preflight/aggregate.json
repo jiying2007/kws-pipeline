@@ -1,0 +1,53 @@
+{
+  "synthetic": {
+    "lane_events": {
+      "MERO": 1,
+      "VOSEN": 1
+    },
+    "system_events": 1,
+    "earliest_ms": -90.0,
+    "extra_target_events": 1,
+    "numeric_all_checks": false,
+    "promotion_allowed": false
+  },
+  "sample_collision": {
+    "raw_count": 2,
+    "raw_ids": [
+      "cb-0",
+      "cb-1"
+    ],
+    "export_error": "invalid or duplicate event sample",
+    "scorer_error": "invalid or duplicate event sample"
+  },
+  "device_fixture": {
+    "closest_ms": 10.0,
+    "duplicates": 1,
+    "same_timestamp_callbacks": 2,
+    "same_timestamp_duplicates": 1
+  },
+  "percentile_fixture": {
+    "n": 20,
+    "nearest_ms": 490,
+    "linear_ms": 500.50000000000017
+  },
+  "scopes": {
+    "synthetic_design": "english-kws-industry-eval-design-v1",
+    "synthetic_replay": "english-kws-industry-eval-replay-v1",
+    "synthetic_sample_rate": 16000,
+    "room_schemas": {
+      "ssc305-v7-room-plan-v1": [
+        "ssc305-v7-callback-evidence-v1",
+        "ssc305-v7-callback-readback-v1"
+      ],
+      "ssc305-v7-room-plan-v2": [
+        "ssc305-v7-callback-evidence-v2",
+        "ssc305-v7-callback-readback-v2"
+      ]
+    },
+    "acceptance": "NOT_RUN",
+    "candidate": "NONE",
+    "fixture_only": true
+  },
+  "main_sha": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+  "research_sha": "f944f2b44b3043c4ad1b20dac6101536cb0ce47b"
+}

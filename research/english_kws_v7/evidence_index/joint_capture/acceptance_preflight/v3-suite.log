@@ -1,0 +1,21 @@
+test_equivalence_not_near (__main__.IndustryMetricsTests.test_equivalence_not_near) ... ok
+test_equivalent_in_unintended_stream_counts (__main__.IndustryMetricsTests.test_equivalent_in_unintended_stream_counts) ... ok
+test_equivalent_variation_as_intended_positive (__main__.IndustryMetricsTests.test_equivalent_variation_as_intended_positive) ... ok
+test_failed_target_planned_denominator (__main__.IndustryMetricsTests.test_failed_target_planned_denominator) ... ok
+test_full_fixture_numeric_not_qualification (__main__.IndustryMetricsTests.test_full_fixture_numeric_not_qualification) ... ok
+test_label_freeze_and_model_binding (__main__.IndustryMetricsTests.test_label_freeze_and_model_binding) ... ok
+test_missing_review_digest (__main__.IndustryMetricsTests.test_missing_review_digest) ... ok
+test_missing_stratum_cannot_pass (__main__.IndustryMetricsTests.test_missing_stratum_cannot_pass) ... ok
+test_no_system_no_system_pass (__main__.IndustryMetricsTests.test_no_system_no_system_pass) ... ok
+test_nonzero_near_allowed_under_existing_cap (__main__.IndustryMetricsTests.test_nonzero_near_allowed_under_existing_cap) ... ok
+test_pooled_pass_not_condition_qualification (__main__.IndustryMetricsTests.test_pooled_pass_not_condition_qualification) ... ok
+test_rate_assumption_unknown (__main__.IndustryMetricsTests.test_rate_assumption_unknown) ... ok
+test_scene_report_and_model_latency (__main__.IndustryMetricsTests.test_scene_report_and_model_latency) ... ok
+test_unknown_near_not_benign (__main__.IndustryMetricsTests.test_unknown_near_not_benign) ... ok
+test_wrong_source_and_duplicate (__main__.IndustryMetricsTests.test_wrong_source_and_duplicate) ... ok
+test_zero_short_exposure_not_pass (__main__.IndustryMetricsTests.test_zero_short_exposure_not_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.175s
+
+OK

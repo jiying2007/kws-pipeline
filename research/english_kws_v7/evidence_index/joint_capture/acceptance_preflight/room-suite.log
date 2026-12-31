@@ -1,0 +1,16 @@
+test_inclusive_window_early_late_duplicates_and_one_to_one (__main__.DeviceCallbacks.test_inclusive_window_early_late_duplicates_and_one_to_one) ... ok
+test_native_start_and_scored_reader_bind_the_same_original_records (__main__.DeviceCallbacks.test_native_start_and_scored_reader_bind_the_same_original_records) ... ok
+test_no_trigger_rate_and_fixed_percentiles (__main__.DeviceCallbacks.test_no_trigger_rate_and_fixed_percentiles) ... ok
+test_producer_gap_and_tail_are_not_hidden_by_sequential_consumer_rows (__main__.DeviceCallbacks.test_producer_gap_and_tail_are_not_hidden_by_sequential_consumer_rows) ... ok
+test_relocated_sdk_links_external_c_and_cxx_owners (__main__.DeviceCallbacks.test_relocated_sdk_links_external_c_and_cxx_owners) ... skipped 'CMake and a C++ compiler are required for installed SDK linkage'
+test_scored_drain_is_bound_to_measured_process_and_completed_blocks (__main__.DeviceCallbacks.test_scored_drain_is_bound_to_measured_process_and_completed_blocks) ... ok
+test_scored_refuses_legacy_candidate_and_nonfinite_resealed_records (__main__.DeviceCallbacks.test_scored_refuses_legacy_candidate_and_nonfinite_resealed_records) ... ok
+test_scored_resource_rejects_burst_clock_splice_and_other_binding (__main__.DeviceCallbacks.test_scored_resource_rejects_burst_clock_splice_and_other_binding) ... ok
+test_scored_room_unchanged_callback_metrics_and_queue_deadline (__main__.DeviceCallbacks.test_scored_room_unchanged_callback_metrics_and_queue_deadline) ... ok
+test_source_only_cli_and_identical_suite (__main__.DeviceCallbacks.test_source_only_cli_and_identical_suite) ... ok
+test_synchronized_callback_clock_and_complete_window_required (__main__.DeviceCallbacks.test_synchronized_callback_clock_and_complete_window_required) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.556s
+
+OK (skipped=1)
