@@ -1698,3 +1698,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 [实验与复现](GROUNDED_LEXICAL.zh-CN.md)。
 
 [Parakeet物理prefix可用性与时标敏感度补充](PREFIX_STABILITY.zh-CN.md)。
+
+### V1321：教师序列监督与CTC初始化
+
+[实验与复现](TEACHER_SEQUENCE.zh-CN.md)。

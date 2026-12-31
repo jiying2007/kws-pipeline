@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1320
+    1321
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16319,6 +16319,20 @@
         "补充已曝光V1320四VB配对16条件输入128次真实80ms prefix重推理，同已接收PCM；clean/5dB 500ms内出现8/8、7/8，事后稳定6/8、5/8，完整稳定配对均2/4；噪声4/8曾出现foil。全板缓存TDT原始span IoU≥.5 clean/5dB均11/24；phone noisy edits NOT_RUN。无训练/晋升。见 PREFIX_STABILITY.zh-CN.md；聚合SHA ed9f1f394be88f817de6b6bd2fe3f23f640d20e6ca36dd780c840825161f5b27"
       ],
       "next_step": "在新独立词族和声源检验固定80ms物理prefix与后续上下文对照、独立body-end标记不确定性；优先区间/序列监督，不把全上下文token时标误作因果逐帧标签。保持V3。"
+    },
+    {
+      "id": "V1321",
+      "versions": [
+        1321
+      ],
+      "title": "教师资格加权序列CTC与非blank发射坍塌根因",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "192 TRAIN原始条件，教师资格75/96 clean与59/96 noisy；128新CHECK条件，教师full59/64、30/64；中性后续对照500ms稳定3/8、1/8，完整pair1/4、0/4。真实新教师508例。",
+        "真实31,466参数三臂512步，对照blank先验+2.5三臂各512步为已曝光诊断；原三臂Z单类约90%及blank0。TRAIN/CHECK完整body统计 {\"plain\": {\"clean\": [0, 0], \"5dB\": [0, 0]}, \"weighted\": {\"clean\": [0, 0], \"5dB\": [0, 0]}, \"weighted_pair\": {\"clean\": [0, 0], \"5dB\": [0, 0]}, \"blank_prior\": {\"clean\": [81, 0], \"5dB\": [58, 0]}, \"blank_weighted\": {\"clean\": [82, 0], \"5dB\": [45, 0]}, \"blank_weighted_pair\": {\"clean\": [74, 0], \"5dB\": [31, 0]}}，4个连续流/128关键词无产品晋升。聚合SHA ba47b2f5a59ee733ffdcdbf4b3d36d792650a4f5fe0e8bd1f638fadac9ec4529"
+      ],
+      "next_step": "固定blank初始化研究候选、扩展多根多词族多载句且独立CHECK，先验证跨词通用声学表示，再蒸馏，不以训练命中或相对分数代替验收。"
     }
   ]
 }
