@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1317
+    1318
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16275,6 +16275,20 @@
         "补充配对分解：冻结已有两模型2304个局部窗口，384个VB配对观察，英文10/5dB校准后正delta 27/32、26/32；两角色全部偏V，完整相对配对0/32；中位delta 1.200、0.885，midpoint 2.800、2.755，B对全词表最大其他类margin −3.103、−3.181。仅既往曝光的标签时标窗口诊断，不是线上性能或全局偏置修复证据。见 PAIRED_BIAS.zh-CN.md；聚合SHA c8a00ba7251fc69c2596c6ae715ef759ba9cba1cf237547ee4a1793ca95fc758"
       ],
       "next_step": "独立DEV交叉词首/词中、语境、根和声线，标签无关密集物理时间网格；分离B闭塞/爆破（可见时）/元音过渡、V摩擦/过渡，明确模糊和缺失，比较配对delta与midpoint及完整词绝对竞争。固定V3连续事件门禁，不在V1317拟合偏置或蒸馏。"
+    },
+    {
+      "id": "V1318",
+      "versions": [
+        1318
+      ],
+      "title": "新词族物理网格及声学时标/开放集竞争",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "192 unique 原始合成PCM，576条件，49,833实际因果网格；FIT4/CAL2/CHECK6词族隔离和CHECK声线隔离；同clip SNR缩放残差cos≥0.99999984。两个紧凑模型和三种teacher校准实际1920更新；冻结+强观察器+救援2703实际推理。固定/wave CHECK clean50/96 false38 vs18 false14，5dB3/96 vs0，V均零；固定偏置、affine、fusion 无可晋升结果。",
+        "强观察器clean23/48 unique，5dB7/48；固定时标误差440→190及640→100，wave启发式更差，V59/96偏离>60ms。5dB中心40ms救援B相对0→9/12但绝对0/12，整窗救援5/12，不支持部署。五测试通过，未做真实产品验收。聚合SHA 2b77943c13c7e0c04ee0952e00a68b195fe0ef5a71f0f571d5cb7370c51e5831"
+      ],
+      "next_step": "新独立声学标注与序列上下文竞争，拒绝重复全局偏置或无验证的波形启发式，保持V3连续事件门禁。"
     }
   ]
 }
