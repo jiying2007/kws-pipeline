@@ -1686,3 +1686,7 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 ### V1318：独立声学标记及物理网格竞争
 
 [实验与复现](LANDMARK_DENSE_GRID.zh-CN.md)。
+
+### V1319：Piper 输入契约与整词身份
+
+[实验与复现](FRONTEND_LEXICAL.zh-CN.md)。

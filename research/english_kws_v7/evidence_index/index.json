@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1318
+    1319
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16289,6 +16289,20 @@
         "强观察器clean23/48 unique，5dB7/48；固定时标误差440→190及640→100，wave启发式更差，V59/96偏离>60ms。5dB中心40ms救援B相对0→9/12但绝对0/12，整窗救援5/12，不支持部署。五测试通过，未做真实产品验收。聚合SHA 2b77943c13c7e0c04ee0952e00a68b195fe0ef5a71f0f571d5cb7370c51e5831"
       ],
       "next_step": "新独立声学标注与序列上下文竞争，拒绝重复全局偏置或无验证的波形启发式，保持V3连续事件门禁。"
+    },
+    {
+      "id": "V1319",
+      "versions": [
+        1319
+      ],
+      "title": "Piper前端输入契约与整词识别因素分解",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "历史原Python与训练/C++及现行API BOS PAD存在版本分歧。288条历史输入均缺PAD，保留原结果；48基础样本×2×2入口×2噪声=384实际PCM，96同ID检查逐位一致；PAD影响48/48原音。192标记图零LSB，时标中心位移中位743 samples。",
+        "冻结W2V960h、Whisper tiny.en与TIMIT共864次有receipt推理，实际统计严格整句/唯一body/n：{\"w2v\": {\"clean\": {\"legacy\": [14, 24, 48], \"text\": [24, 25, 48]}, \"5dB\": {\"legacy\": [1, 4, 48], \"text\": [4, 8, 48]}}, \"whisper\": {\"clean\": {\"legacy\": [14, 30, 48], \"text\": [19, 23, 48]}, \"5dB\": {\"legacy\": [6, 13, 48], \"text\": [6, 11, 48]}}, \"phone\": {\"clean\": {\"legacy\": [0, 12, 24], \"text\": [1, 11, 24]}, \"5dB\": {\"legacy\": [0, 7, 24], \"text\": [0, 6, 24]}}}。独立CTC验证96路径，9自动测试。无训练/晋升。聚合SHA ef95a4fd4aec44a840d1c41d5d1f764929b99e5286d8f60637eea18eb2d3eb9c"
+      ],
+      "next_step": "生成器训练/C++与现行API契约明确登记；先在新独立词族、声源和连续噪声场景实施可靠整体身份资格，禁止根据相对路径排名晋升。根据实际整词及独立phone证据后决定训练。"
     }
   ]
 }
