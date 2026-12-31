@@ -1,0 +1,322 @@
+{
+  "actual": 240,
+  "model_sha": "928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353",
+  "aggregate": {
+    "clean|18": {
+      "n": 8,
+      "unique": 6,
+      "located": 6,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "clean|held_broad": {
+      "n": 32,
+      "unique": 23,
+      "located": 22,
+      "pairs": 16,
+      "complete_located": 10
+    },
+    "clean|all": {
+      "n": 80,
+      "unique": 60,
+      "located": 58,
+      "pairs": 40,
+      "complete_located": 23
+    },
+    "white|18": {
+      "n": 8,
+      "unique": 1,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "white|held_broad": {
+      "n": 32,
+      "unique": 12,
+      "located": 12,
+      "pairs": 16,
+      "complete_located": 3
+    },
+    "white|all": {
+      "n": 80,
+      "unique": 25,
+      "located": 24,
+      "pairs": 40,
+      "complete_located": 4
+    },
+    "am_high|18": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "am_high|held_broad": {
+      "n": 32,
+      "unique": 14,
+      "located": 14,
+      "pairs": 16,
+      "complete_located": 5
+    },
+    "am_high|all": {
+      "n": 80,
+      "unique": 37,
+      "located": 36,
+      "pairs": 40,
+      "complete_located": 10
+    },
+    "clean|19": {
+      "n": 8,
+      "unique": 8,
+      "located": 7,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "white|19": {
+      "n": 8,
+      "unique": 6,
+      "located": 6,
+      "pairs": 4,
+      "complete_located": 2
+    },
+    "am_high|19": {
+      "n": 8,
+      "unique": 7,
+      "located": 7,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "clean|20": {
+      "n": 8,
+      "unique": 7,
+      "located": 7,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "white|20": {
+      "n": 8,
+      "unique": 3,
+      "located": 3,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "am_high|20": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "clean|21": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "white|21": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|21": {
+      "n": 8,
+      "unique": 1,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "clean|22": {
+      "n": 8,
+      "unique": 8,
+      "located": 7,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "clean|held_shared": {
+      "n": 32,
+      "unique": 27,
+      "located": 26,
+      "pairs": 16,
+      "complete_located": 11
+    },
+    "white|22": {
+      "n": 8,
+      "unique": 2,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "white|held_shared": {
+      "n": 32,
+      "unique": 7,
+      "located": 6,
+      "pairs": 16,
+      "complete_located": 1
+    },
+    "am_high|22": {
+      "n": 8,
+      "unique": 4,
+      "located": 3,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|held_shared": {
+      "n": 32,
+      "unique": 15,
+      "located": 14,
+      "pairs": 16,
+      "complete_located": 4
+    },
+    "clean|23": {
+      "n": 8,
+      "unique": 7,
+      "located": 7,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "white|23": {
+      "n": 8,
+      "unique": 1,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|23": {
+      "n": 8,
+      "unique": 3,
+      "located": 3,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "clean|24": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 2
+    },
+    "white|24": {
+      "n": 8,
+      "unique": 1,
+      "located": 1,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|24": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 2
+    },
+    "clean|25": {
+      "n": 8,
+      "unique": 7,
+      "located": 7,
+      "pairs": 4,
+      "complete_located": 3
+    },
+    "white|25": {
+      "n": 8,
+      "unique": 3,
+      "located": 3,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "am_high|25": {
+      "n": 8,
+      "unique": 3,
+      "located": 3,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "clean|26": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "clean|held_broad_extension": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "white|26": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "white|held_broad_extension": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|26": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "am_high|held_broad_extension": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "clean|27": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "clean|held_shared_extension": {
+      "n": 8,
+      "unique": 5,
+      "located": 5,
+      "pairs": 4,
+      "complete_located": 1
+    },
+    "white|27": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "white|held_shared_extension": {
+      "n": 8,
+      "unique": 2,
+      "located": 2,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|27": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 0
+    },
+    "am_high|held_shared_extension": {
+      "n": 8,
+      "unique": 4,
+      "located": 4,
+      "pairs": 4,
+      "complete_located": 0
+    }
+  },
+  "scope": "Offline TDT free decoding; nominal word location proxy, not causal word end."
+}

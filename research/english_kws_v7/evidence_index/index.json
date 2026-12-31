@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1325
+    1326
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16390,6 +16390,19 @@
         "32新普通原音，160新TRAIN白噪声及96新held条件，共256 PCM；257 W2V前向和96 TDT；6臂1536更新、2冻结共6400真实读出，2560复核缓存。固定gate90/96、27/32、13/32。新词clean/white/AM高通：prior13/0/2、label13/1/2、retain12 14/0/1、mass12/0/1、identity13/0/1、joint12/0/1、joint6 7/0/0；全部噪声完整对0/16且严格支持0/32。joint基线旧词5dB迁移9/48<冻结12的12；joint6 6/48。base合格5dB因子KL retain12 0.8251/0.4832→joint0.3351/0.2821，未改善新词。5 focused测试普通/O/OO。聚合SHA 2e62758f807286e7896af3df19bc93afad1af241c8e3b12d643c1a31d552aa39；因子SHA 71562ccdc1a0bc558a6f02282287ea0ae127cc4592ff15c4dac20d62615f6933。"
       ],
       "next_step": "停止重复同批帧级线性KD；先扩展全普通音素词汇与跨声源独立验证，再有条件推进强教师到因果轻量学生，保持V3和正式双模型界限。"
+    },
+    {
+      "id": "V1326",
+      "versions": [
+        1326
+      ],
+      "title": "完整39音素广谱词汇与非线性残差容量等预算对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "224新普通原音528条件，529 W2V前向、240 TDT，5臂1920真实更新、两冻结总6832读出；976行mask40与prior26后验精确一致。broad/shared各72 TRAIN原音等平均音素数，实际 broad/mixed/residual 39音素，shared25。新broad clean/white/AM各32：prior0/0/0、legacy和expanded shared0/0/0、broad/mixed/residual4/0/1；新增音素正确各36：broad23/6/9、mixed25/4/11、residual18/2/9；shared词族混合模型7/1/3，与shared控制一致。噪声完整双角色对全部0。残差 broad训练完整词45/7→62/15各72，但新词无增益；旧迁移9→10/48。完整39映射有效、权重不晋升；2新focused及5迁移测试普通/O/OO。聚合SHA 4e6d32eaeae6e3e1757f991087ce0d1837d4b7e39d36398423d7b08faa48492a。"
+      ],
+      "next_step": "增加每个音素多个独立词族、内部三元组及边界覆盖，明确新音素HH/TH噪声和旧词保留；独立合成根/声线新板先验证整词开放判别，再做轻量因果学生和V3事件验证。"
     }
   ]
 }

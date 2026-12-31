@@ -1,0 +1,18 @@
+{
+  "base": "d3a00f32348403e30df430a28fb80ae0b1f74458",
+  "init": "V1325 prior_full hidden12 (prior V1324 full), old map preserved; expanded new weights zero, fixed bias -2, no fit masked parity",
+  "arms": [
+    "legacy_shared",
+    "expanded_shared",
+    "expanded_broad",
+    "expanded_mixed",
+    "expanded_broad_residual"
+  ],
+  "steps": 384,
+  "seed": 1326,
+  "lr": 0.0005,
+  "batch": "2 paired old TRAIN pairs (clean/historical5dB), 2 paired new TRAIN pairs (clean/white), 16 rows per update; broad/shared count matched; mixed uses one of each. Same sampled pair indices for arms. No KD.",
+  "evaluation": "All new held broad/shared novel word pairs, held extension related families reported separately; no complete held phone path in inspected prior or current train transcripts. Novel roots not held out entirely; two voices held from task TRAIN, same two TTS roots. No threshold fit, no direct comparison of absolute CTC scores across alphabet sizes, old-only masked conditional parity debug only.",
+  "acceptance": "Research ordinary whole-word greedy, foil and absent-query counts, per-role pair completion, phone errors; all unsupported rows preserved; no event FAR or product claim.",
+  "residual_comparator": "Before training: extra residual MLP 768->64->40, GELU, zero output init; identical broad data/schedule/steps. Architecture comparator, full offline encoder only."
+}

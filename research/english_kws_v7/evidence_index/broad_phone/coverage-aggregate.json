@@ -1,0 +1,167 @@
+{
+  "scope": "Nominal manifest union by arm; mixed samples both curricula equally per update rather than doubling data. No held fit or acoustic truth.",
+  "arms": {
+    "broad": {
+      "held_broad": {
+        "train_total_phones": 39,
+        "train_body_phones": 34,
+        "train_internal_trigrams": 37,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 8,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 9,
+        "held_boundary_trigram_covered": 11,
+        "held_boundary_trigrams": 48,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_shared": {
+        "train_total_phones": 39,
+        "train_body_phones": 34,
+        "train_internal_trigrams": 37,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 8,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 9,
+        "held_boundary_trigram_covered": 4,
+        "held_boundary_trigrams": 40,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_broad_extension": {
+        "train_total_phones": 39,
+        "train_body_phones": 34,
+        "train_internal_trigrams": 37,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 2,
+        "held_internal_trigram_covered": 2,
+        "held_internal_trigrams": 3,
+        "held_boundary_trigram_covered": 4,
+        "held_boundary_trigrams": 12,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_shared_extension": {
+        "train_total_phones": 39,
+        "train_body_phones": 34,
+        "train_internal_trigrams": 37,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 2,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 4,
+        "held_boundary_trigram_covered": 2,
+        "held_boundary_trigrams": 10,
+        "shared_roots": 2,
+        "shared_sources": 0
+      }
+    },
+    "shared": {
+      "held_broad": {
+        "train_total_phones": 25,
+        "train_body_phones": 21,
+        "train_internal_trigrams": 34,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 8,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 9,
+        "held_boundary_trigram_covered": 3,
+        "held_boundary_trigrams": 48,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_shared": {
+        "train_total_phones": 25,
+        "train_body_phones": 21,
+        "train_internal_trigrams": 34,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 8,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 9,
+        "held_boundary_trigram_covered": 11,
+        "held_boundary_trigrams": 40,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_broad_extension": {
+        "train_total_phones": 25,
+        "train_body_phones": 21,
+        "train_internal_trigrams": 34,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 2,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 3,
+        "held_boundary_trigram_covered": 0,
+        "held_boundary_trigrams": 12,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_shared_extension": {
+        "train_total_phones": 25,
+        "train_body_phones": 21,
+        "train_internal_trigrams": 34,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 2,
+        "held_internal_trigram_covered": 2,
+        "held_internal_trigrams": 4,
+        "held_boundary_trigram_covered": 3,
+        "held_boundary_trigrams": 10,
+        "shared_roots": 2,
+        "shared_sources": 0
+      }
+    },
+    "mixed": {
+      "held_broad": {
+        "train_total_phones": 39,
+        "train_body_phones": 37,
+        "train_internal_trigrams": 58,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 8,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 9,
+        "held_boundary_trigram_covered": 12,
+        "held_boundary_trigrams": 48,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_shared": {
+        "train_total_phones": 39,
+        "train_body_phones": 37,
+        "train_internal_trigrams": 58,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 8,
+        "held_internal_trigram_covered": 0,
+        "held_internal_trigrams": 9,
+        "held_boundary_trigram_covered": 11,
+        "held_boundary_trigrams": 40,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_broad_extension": {
+        "train_total_phones": 39,
+        "train_body_phones": 37,
+        "train_internal_trigrams": 58,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 2,
+        "held_internal_trigram_covered": 2,
+        "held_internal_trigrams": 3,
+        "held_boundary_trigram_covered": 4,
+        "held_boundary_trigrams": 12,
+        "shared_roots": 2,
+        "shared_sources": 0
+      },
+      "held_shared_extension": {
+        "train_total_phones": 39,
+        "train_body_phones": 37,
+        "train_internal_trigrams": 58,
+        "held_full_body_in_train_sentences": 0,
+        "held_body_paths": 2,
+        "held_internal_trigram_covered": 2,
+        "held_internal_trigrams": 4,
+        "held_boundary_trigram_covered": 3,
+        "held_boundary_trigrams": 10,
+        "shared_roots": 2,
+        "shared_sources": 0
+      }
+    }
+  }
+}
