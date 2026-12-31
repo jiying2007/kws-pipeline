@@ -1704,3 +1704,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 [实验与复现](TEACHER_SEQUENCE.zh-CN.md)。
 
 [同训练词声线/载句转移及上下文覆盖补充](TRANSFER_FACTORIAL.zh-CN.md)。
+
+- [V1321 冻结完成时标与终段干预](COMPLETION_AUDIT.zh-CN.md)（聚合 completion-aggregate.json）：仅已曝光 TRAIN 的物理回放，非产品门禁。

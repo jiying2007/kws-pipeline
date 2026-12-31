@@ -16331,9 +16331,10 @@
       "observations": [
         "192 TRAIN原始条件，教师资格75/96 clean与59/96 noisy；128新CHECK条件，教师full59/64、30/64；中性后续对照500ms稳定3/8、1/8，完整pair1/4、0/4。真实新教师508例。",
         "真实31,466参数三臂512步，对照blank先验+2.5三臂各512步为已曝光诊断；原三臂Z单类约90%及blank0。TRAIN/CHECK完整body统计 {\"plain\": {\"clean\": [0, 0], \"5dB\": [0, 0]}, \"weighted\": {\"clean\": [0, 0], \"5dB\": [0, 0]}, \"weighted_pair\": {\"clean\": [0, 0], \"5dB\": [0, 0]}, \"blank_prior\": {\"clean\": [81, 0], \"5dB\": [58, 0]}, \"blank_weighted\": {\"clean\": [82, 0], \"5dB\": [45, 0]}, \"blank_weighted_pair\": {\"clean\": [74, 0], \"5dB\": [31, 0]}}，4个连续流/128关键词无产品晋升。聚合SHA ba47b2f5a59ee733ffdcdbf4b3d36d792650a4f5fe0e8bd1f638fadac9ec4529",
-        "补充 nominal ngram coverage：unigram264/264、bigram140/248、trigram100/232，CHECK内部trigram0/16；同训练词声线/载句2×2交叉48新render/96条件，288冻结学生+96 TDT真实推理。blank_prior clean旧旧11/12、仅新voice6、仅新carrier7、双新4；噪声5/3/4/2。TDT clean10/12/10/10，noise8/9/9/9。旧旧Piper6/6逐位一致，Kitten6/6同长度corr>.9993不位同。无训练或晋升，聚合SHA fae0de34180df35ac1f9622ad53947dec6934cee86732771096046e58d44c5f6"
+        "补充 nominal ngram coverage：unigram264/264、bigram140/248、trigram100/232，CHECK内部trigram0/16；同训练词声线/载句2×2交叉48新render/96条件，288冻结学生+96 TDT真实推理。blank_prior clean旧旧11/12、仅新voice6、仅新carrier7、双新4；噪声5/3/4/2。TDT clean10/12/10/10，noise8/9/9/9。旧旧Piper6/6逐位一致，Kitten6/6同长度corr>.9993不位同。无训练或晋升，聚合SHA fae0de34180df35ac1f9622ad53947dec6934cee86732771096046e58d44c5f6",
+        "补充冻结完成时标：192原始TRAIN条件及384终段/前载句等长干预，共576实际重放，缓存和未编辑前缀posterior逐位一致。clean/5dB唯一body81/58，首释放提前77/57，中位−55.69/−51.97ms；尾token连续末帧中位−45/−40.75ms。原唯一body终段保留50/81与37/58，sham22/81与22/58；其中终段保留且干预前释放21/13。时标为名义生成器代理，非最终音素真值。4测试普通/O/OO通过，无训练/晋升。聚合SHA 7ba71949288d2121b50b046e24e8590ececf1b6116cd6bfcc59d04c04a541762"
       ],
-      "next_step": "新独立词族按contrast triphone既见/未见分层，交叉声线及载句，扩大多上下文组合，且先测冻结预训练声学读出上界；不能只复制同模板。维持V3。"
+      "next_step": "新独立词族按contrast triphone既见/未见分层，交叉声线及载句，扩大多上下文组合，且先测冻结预训练声学读出上界；不能只复制同模板。维持V3。 增加长词歧义前缀及终段/等长sham，分开完整词、物理时标与实际错误。"
     }
   ]
 }
