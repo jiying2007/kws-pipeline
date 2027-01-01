@@ -1,0 +1,7 @@
+{
+ "base":"2409f2f4b61d7bd6175864db6a55e9f9760757d6",
+ "scope":"Exposed V1331 cached mechanism isolation, no fresh frozen acceptance, no target audio.",
+ "subset":"All white5 conditions, carrier0, each CAL and CHECK word including unrelated, both roots. 24 per split, 48 total, every original grid window retained.",
+ "arithmetic":"Exact literal lowercase word-start token ID segmentations from pinned archived vocabulary. Same history and time grid, strict final blank sigma=0. Distinct predictor token histories not merged, exact path scores computed independently; single path, max among tied shortest, exhaustive max, exhaustive logsumexp. Symmetric all eight query scores; fixed background from V1331 unchanged. Diagnostic threshold 0 previously frozen in V1331; no fit. C recurrence compared to Python and every original fixed path on this subset within 1e-9.",
+ "boundaries":"Audit actual greedy same-text fragments versus complete global word token spans, right boundary only observed at next word-start or known end of full offline utterance. No streaming release claim. Does not itself fix forced-path substring behavior."
+}

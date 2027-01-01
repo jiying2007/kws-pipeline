@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1331
+    1332
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16468,6 +16468,19 @@
         "96新原音、288真实encoder、344367 joiner、8028扫描窗、79876精确格，128448评分和4608查询极值复算；4测试普通/O/OO。独立词族voice分割、两根共享、部分旧音素子路径，Piper48/48名义IPA、Kitten16/16单音素差。CAL 96pos/48负，冻结empty-only disabled、competition阈值0。CAL free47/96错0，competition57/96错2，负0/48；CHECK free70/96错0，competition38/96错1，负0/48。CHECK无冻结晋升，真实FAR和SSC305不运行。追因诊断：34条greedy正确但固定格遗漏，其中29条native同词不同tokenization、3条无完整同词窗口；用同一已评分native同词路径与最少piece max，不新推理不调阈值，CAL57→60错2→1，CHECK38→67错1、负0/48，曝光诊断不算通过。冻结SHA 0d09ba709650602c8038099012ab42292553e383a8beba21ac012adc76cf66c2；聚合SHA 1e0ae2b9f4096e4e518e85eeea86ba0936e96be20ab21d5d344719571e333f0f；追因SHA a04252a456cdc818eb638694b72131a97dbc261d72950669a2743fc8770cb415。"
       ],
       "next_step": "淘汰最少piece单路径；预登记原生SentencePiece或多tokenization TDT格，整段真实开放背景及连续负例拒绝，重新独立CAL/CHECK，再考虑因果蒸馏；不使用曝光CHECK做门禁与训练标签准入。"
+    },
+    {
+      "id": "V1332",
+      "versions": [
+        1332
+      ],
+      "title": "全分词精确格对称消融与真实词尾边界回归",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V1331曝光分词恢复集中两词族，归档词符表核验60/62合法路径、10/14等长最短。white5 carrier0固定两根CAL/CHECK各24原行，全部1398窗口、374166真实Joiner、87991精确格；13980固定路径/背景实测与Python精确相等，单路径winner窗口完全一致，576 C11随机fixture、4测试普通/O/OO。正16/集，单→同最短→全max→全sum CAL8→9→9→9，CHECK6→12→12→12，free8/10；两集每臂负0/8、无错词。CHECK增益仅joke/choke、tuck/duck各3/4；全max无额外收益。32新普通真实PCM base与-ed词尾，32encoder、2766 Joiner、310格，16base自由15/16；16词尾自由8/16完整、8/16误识为base。2真实Kitten词尾完整解码行的截断窗被旧同表面rescue提升跨阈值0，固定及全边界限定rescue均不过0；非全clip仲裁。拒绝固定单路径，保留紧凑同最短max，词边界及遗漏仍待解决。聚合SHA eefcb79a236129ca7c351ca0cf1b1dd520895a5296201614ce314b1d957e939e；波形SHA 67ca64233b87351b2bfe9380d5edbe0e8d81ea00a6aef7fec08f7d7de58ae93f。"
+      ],
+      "next_step": "冻结新词族及独立声线的等长最短trie与开放背景竞争，完整词边界、词尾/词首/跨界foils与连续负例独立验收，才考虑因果学生。保持V3、真实产品与SSC305暂缓，不将曝光板晋升。"
     }
   ]
 }

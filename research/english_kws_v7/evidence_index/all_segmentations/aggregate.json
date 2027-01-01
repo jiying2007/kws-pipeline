@@ -1,0 +1,648 @@
+{
+  "scope": "White5 carrier0 exposed 24/split; fixed threshold0, all paths literal lowercase, background unchanged, no model promotion.",
+  "splits": {
+    "CAL": {
+      "joiner_calls": 190283,
+      "exact_paths": 43484,
+      "parity_checks": 7020,
+      "parity_maxerr": 0.0,
+      "winner_score_parity_maxerr": 0,
+      "paths": 60,
+      "metrics": {
+        "all": {
+          "n_pos": 16,
+          "n_neg": 8,
+          "hazard_windows": 1,
+          "hazard_clips": 1,
+          "arms": {
+            "single": {
+              "reject": 8,
+              "hit": 8,
+              "miss": 8
+            },
+            "tied": {
+              "reject": 8,
+              "hit": 9,
+              "miss": 7
+            },
+            "all_max": {
+              "reject": 8,
+              "hit": 9,
+              "miss": 7
+            },
+            "all_sum": {
+              "reject": 8,
+              "hit": 9,
+              "miss": 7
+            },
+            "greedy": {
+              "reject": 8,
+              "hit": 8,
+              "miss": 8
+            }
+          }
+        },
+        "kitten": {
+          "n_pos": 8,
+          "n_neg": 4,
+          "hazard_windows": 1,
+          "hazard_clips": 1,
+          "arms": {
+            "single": {
+              "reject": 4,
+              "hit": 6,
+              "miss": 2
+            },
+            "tied": {
+              "reject": 4,
+              "hit": 7,
+              "miss": 1
+            },
+            "all_max": {
+              "reject": 4,
+              "hit": 7,
+              "miss": 1
+            },
+            "all_sum": {
+              "reject": 4,
+              "hit": 7,
+              "miss": 1
+            },
+            "greedy": {
+              "reject": 4,
+              "hit": 7,
+              "miss": 1
+            }
+          }
+        },
+        "family8": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family9": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family10": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family11": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family0": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "hit": 2,
+              "miss": 2
+            },
+            "tied": {
+              "hit": 2,
+              "miss": 2
+            },
+            "all_max": {
+              "hit": 2,
+              "miss": 2
+            },
+            "all_sum": {
+              "hit": 2,
+              "miss": 2
+            },
+            "greedy": {
+              "hit": 2,
+              "miss": 2
+            }
+          }
+        },
+        "family1": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 1,
+          "hazard_clips": 1,
+          "arms": {
+            "single": {
+              "hit": 1,
+              "miss": 3
+            },
+            "tied": {
+              "hit": 2,
+              "miss": 2
+            },
+            "all_max": {
+              "hit": 2,
+              "miss": 2
+            },
+            "all_sum": {
+              "hit": 2,
+              "miss": 2
+            },
+            "greedy": {
+              "hit": 2,
+              "miss": 2
+            }
+          }
+        },
+        "family2": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "hit": 3,
+              "miss": 1
+            },
+            "tied": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_max": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_sum": {
+              "hit": 3,
+              "miss": 1
+            },
+            "greedy": {
+              "hit": 2,
+              "miss": 2
+            }
+          }
+        },
+        "family3": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "hit": 2,
+              "miss": 2
+            },
+            "tied": {
+              "hit": 2,
+              "miss": 2
+            },
+            "all_max": {
+              "hit": 2,
+              "miss": 2
+            },
+            "all_sum": {
+              "hit": 2,
+              "miss": 2
+            },
+            "greedy": {
+              "hit": 2,
+              "miss": 2
+            }
+          }
+        },
+        "piper": {
+          "n_pos": 8,
+          "n_neg": 4,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 4,
+              "miss": 6,
+              "hit": 2
+            },
+            "tied": {
+              "reject": 4,
+              "miss": 6,
+              "hit": 2
+            },
+            "all_max": {
+              "reject": 4,
+              "miss": 6,
+              "hit": 2
+            },
+            "all_sum": {
+              "reject": 4,
+              "miss": 6,
+              "hit": 2
+            },
+            "greedy": {
+              "reject": 4,
+              "miss": 7,
+              "hit": 1
+            }
+          }
+        }
+      },
+      "mass_comparison": {
+        "query_windows": 5616,
+        "all_max_gt_tied": 74,
+        "all_sum_gt_max": 5355,
+        "median_true_score_gain": {
+          "tied": 0.0,
+          "all_max": 0.0,
+          "all_sum": 4.801205409599163e-05
+        },
+        "tied_paths": 10
+      }
+    },
+    "CHECK": {
+      "joiner_calls": 183883,
+      "exact_paths": 44507,
+      "parity_checks": 6960,
+      "parity_maxerr": 0.0,
+      "winner_score_parity_maxerr": 0,
+      "paths": 62,
+      "metrics": {
+        "all": {
+          "n_pos": 16,
+          "n_neg": 8,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 8,
+              "hit": 6,
+              "miss": 10
+            },
+            "tied": {
+              "reject": 8,
+              "hit": 12,
+              "miss": 4
+            },
+            "all_max": {
+              "reject": 8,
+              "hit": 12,
+              "miss": 4
+            },
+            "all_sum": {
+              "reject": 8,
+              "hit": 12,
+              "miss": 4
+            },
+            "greedy": {
+              "reject": 8,
+              "hit": 10,
+              "miss": 6
+            }
+          }
+        },
+        "kitten": {
+          "n_pos": 8,
+          "n_neg": 4,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 4,
+              "hit": 4,
+              "miss": 4
+            },
+            "tied": {
+              "reject": 4,
+              "hit": 8
+            },
+            "all_max": {
+              "reject": 4,
+              "hit": 8
+            },
+            "all_sum": {
+              "reject": 4,
+              "hit": 8
+            },
+            "greedy": {
+              "reject": 4,
+              "hit": 6,
+              "miss": 2
+            }
+          }
+        },
+        "family12": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family13": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family14": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family15": {
+          "n_pos": 0,
+          "n_neg": 2,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 2
+            },
+            "tied": {
+              "reject": 2
+            },
+            "all_max": {
+              "reject": 2
+            },
+            "all_sum": {
+              "reject": 2
+            },
+            "greedy": {
+              "reject": 2
+            }
+          }
+        },
+        "family4": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "hit": 3,
+              "miss": 1
+            },
+            "tied": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_max": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_sum": {
+              "hit": 3,
+              "miss": 1
+            },
+            "greedy": {
+              "hit": 3,
+              "miss": 1
+            }
+          }
+        },
+        "family5": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "miss": 4
+            },
+            "tied": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_max": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_sum": {
+              "hit": 3,
+              "miss": 1
+            },
+            "greedy": {
+              "hit": 3,
+              "miss": 1
+            }
+          }
+        },
+        "family6": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "hit": 3,
+              "miss": 1
+            },
+            "tied": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_max": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_sum": {
+              "hit": 3,
+              "miss": 1
+            },
+            "greedy": {
+              "hit": 3,
+              "miss": 1
+            }
+          }
+        },
+        "family7": {
+          "n_pos": 4,
+          "n_neg": 0,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "miss": 4
+            },
+            "tied": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_max": {
+              "hit": 3,
+              "miss": 1
+            },
+            "all_sum": {
+              "hit": 3,
+              "miss": 1
+            },
+            "greedy": {
+              "miss": 3,
+              "hit": 1
+            }
+          }
+        },
+        "piper": {
+          "n_pos": 8,
+          "n_neg": 4,
+          "hazard_windows": 0,
+          "hazard_clips": 0,
+          "arms": {
+            "single": {
+              "reject": 4,
+              "miss": 6,
+              "hit": 2
+            },
+            "tied": {
+              "reject": 4,
+              "miss": 4,
+              "hit": 4
+            },
+            "all_max": {
+              "reject": 4,
+              "miss": 4,
+              "hit": 4
+            },
+            "all_sum": {
+              "reject": 4,
+              "miss": 4,
+              "hit": 4
+            },
+            "greedy": {
+              "reject": 4,
+              "miss": 4,
+              "hit": 4
+            }
+          }
+        }
+      },
+      "mass_comparison": {
+        "query_windows": 5568,
+        "all_max_gt_tied": 0,
+        "all_sum_gt_max": 5476,
+        "median_true_score_gain": {
+          "tied": 4.424675774530612,
+          "all_max": 4.424675774530612,
+          "all_sum": 4.424908836761752
+        },
+        "tied_paths": 14
+      }
+    }
+  }
+}

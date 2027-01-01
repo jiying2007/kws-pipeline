@@ -1,0 +1,68 @@
+{
+  "scope": "Real clean synthetic base vs -ed inflection audio; actual greedy fragments and exact path scores only on same-query windows; not full clip arbitration or calibrated continuous FAR.",
+  "actual_encoders": 32,
+  "joiner_calls": 2766,
+  "exact_paths": 310,
+  "metrics": {
+    "0": {
+      "n": 16,
+      "full_query": 15,
+      "full_expected": 15,
+      "has_partial": 0,
+      "partial_windows": 0,
+      "partial_fixed_threshold": 0,
+      "partial_old_rescue_threshold": 0,
+      "partial_extra_rescue": 0
+    },
+    "0|piper": {
+      "n": 8,
+      "full_query": 7,
+      "full_expected": 7,
+      "has_partial": 0,
+      "partial_windows": 0,
+      "partial_fixed_threshold": 0,
+      "partial_old_rescue_threshold": 0,
+      "partial_extra_rescue": 0
+    },
+    "1": {
+      "n": 16,
+      "full_query": 8,
+      "full_expected": 8,
+      "has_partial": 2,
+      "partial_windows": 2,
+      "partial_fixed_threshold": 0,
+      "partial_old_rescue_threshold": 2,
+      "partial_extra_rescue": 2
+    },
+    "1|piper": {
+      "n": 8,
+      "full_query": 4,
+      "full_expected": 4,
+      "has_partial": 0,
+      "partial_windows": 0,
+      "partial_fixed_threshold": 0,
+      "partial_old_rescue_threshold": 0,
+      "partial_extra_rescue": 0
+    },
+    "0|kitten": {
+      "n": 8,
+      "full_query": 8,
+      "full_expected": 8,
+      "has_partial": 0,
+      "partial_windows": 0,
+      "partial_fixed_threshold": 0,
+      "partial_old_rescue_threshold": 0,
+      "partial_extra_rescue": 0
+    },
+    "1|kitten": {
+      "n": 8,
+      "full_query": 4,
+      "full_expected": 4,
+      "has_partial": 2,
+      "partial_windows": 2,
+      "partial_fixed_threshold": 0,
+      "partial_old_rescue_threshold": 2,
+      "partial_extra_rescue": 2
+    }
+  }
+}
