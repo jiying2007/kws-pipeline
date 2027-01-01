@@ -1,0 +1,53 @@
+{
+  "scope": "Historical exposed Little third-generator confirm, absent from current training. 8 physical V/B minimal pairs, shared padded end/noise/gain, same-span two equal-length queries, no threshold",
+  "groups": {
+    "baseline|clean": {
+      "pairs": 8,
+      "role0_ref_wins": 0,
+      "role1_ref_wins": 8,
+      "both_correct": 0,
+      "reciprocal_direction": 5,
+      "same_query_preference": 8
+    },
+    "point|clean": {
+      "pairs": 8,
+      "role0_ref_wins": 0,
+      "role1_ref_wins": 8,
+      "both_correct": 0,
+      "reciprocal_direction": 7,
+      "same_query_preference": 8
+    },
+    "geometry|clean": {
+      "pairs": 8,
+      "role0_ref_wins": 2,
+      "role1_ref_wins": 6,
+      "both_correct": 0,
+      "reciprocal_direction": 3,
+      "same_query_preference": 8
+    },
+    "baseline|white5": {
+      "pairs": 8,
+      "role0_ref_wins": 0,
+      "role1_ref_wins": 8,
+      "both_correct": 0,
+      "reciprocal_direction": 5,
+      "same_query_preference": 8
+    },
+    "point|white5": {
+      "pairs": 8,
+      "role0_ref_wins": 0,
+      "role1_ref_wins": 8,
+      "both_correct": 0,
+      "reciprocal_direction": 2,
+      "same_query_preference": 8
+    },
+    "geometry|white5": {
+      "pairs": 8,
+      "role0_ref_wins": 0,
+      "role1_ref_wins": 8,
+      "both_correct": 0,
+      "reciprocal_direction": 3,
+      "same_query_preference": 8
+    }
+  }
+}

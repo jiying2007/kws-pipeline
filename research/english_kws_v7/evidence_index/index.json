@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
   "snapshot_date": "2027-01-01",
-  "repository_base": "c6d95a20c373751ee474c80a24eab07cc1474e43",
+  "repository_base": "0a1efaeb94f7942852356b652cb5aca0a075eb91",
   "version_span": [
     8,
-    1345
+    1346
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16662,6 +16662,21 @@
         "权重SHA baseline e569ae4e6898454df84bbd558269dbbb58085ffdae04a0dd6b81dc7fbd5f3346；point 9b782ecb171e485773f976db3e41237cc5d8b9ca8ff6a3a5889673e13bf74415；relation 6b6bfe02e0563206e7dd310e61d8e5e58a96429c55576862af87dad216176d16。CHECK聚合4460c8dd5879073bbd212b422a27cc04dd8311caf413aee2c3e7ed2cd2818f6c；表示18681d433d94e5ef7c00b7af15bc0e3763ecc6c3eaa6d48c7cb8469bb40e7f45；Little ab7ab763fd71f8df7afc522eb9dda3c0dd9db85f2f71b032a9df83bb47956e40；收据3934be3e338e12084bb11ea344ced421c0620b35a6415009225ddbcb7c75b671。"
       ],
       "next_step": "保留point为表示研究基线非KWS晋升。冻结蒸馏表示训练开放query完整span判别头，独立CAL/LOCKED及普通连续非意图对照，不按已曝光CHECK调门限；V3和产品/SSC305暂缓不变。"
+    },
+    {
+      "id": "V1346",
+      "versions": [
+        1346
+      ],
+      "title": "双冻结编码器同头CAL/LOCKED与物理反事实",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1345 592历史合成原始1776TRAIN视图，baseline/point原生64维hidden及能量几何对照；同一7651参数有序归一化query头，512更新每臂1536总，6144正/6144一phone替换/6144其他/2205嵌套/6144早载句每臂；等schedule/label/budget，未用训练专用projector。CAL与LOCKED各96新原始192条件，词/PCM不交叉旧板，Piper625/627分离、Kitten Eleanor共用训练外声线；每板8目标查询与4无意图普通词，实际四暖流396.249625/386.202s，非意图131.35375/127.005625s，三头2347.354875s、768意图。固定CAL网格零误/一误最优均0/128，阈值12冻结后LOCKED同为0/128零事件。CAL事后20误base仅5正，point/geometry≤100误0正，未用于LOCKED。非FAR达标。",
+        "14 CAL clean物理同窗口一phone换query/词体擦除/等长载句sham（22几何不足）。base/point原及擦body均14/14相对胜，energy11/14；Piper body ref drop1.67/1.47、sham1.90/2.01；Kitten1.01/2.11 vs sham约0/.002，能量不等；42真实byte相同前缀与不同未来hidden/logit误差0。第三根Little历史8个V/B实际等长pair×clean/white5，两查询共享窗口/噪声/增益；三个头双角色正确0/8且相同query preference8/8，base/point role0全败role1全胜。方向base5/5 point7/2 geometry3/3。不是独立盲. 6测试普通/O/OO；8查询24窗主机Torch头26.4–28.5ms/秒，非全链路/A32。",
+        "head SHA baseline a1212b24dbe0bf3a12457e90d87aa5a615a51ca62655a0090cb9fa20463fcdba；point 8e88fbbd84425bf81156296d37da063457d86caf1dbcba759f867af2b8e68c7b；geometry 31e9e7fc2d2b9e992851afd526e6884d93dd16650247b4c2286e0c02a6e7b394。CAL freeze SHA b8cea3a5c106c67a49577b2f3389147357091d5634d1ed0aec7e0c7fbca245ff；CAL 0929bdaa37f70486c9f2fdf29282284880c6d541ce376ae78a75fe17f7bc1d4e，LOCKED eea3b1b1a977b8ced5781b5b5f35eb2f6342be01cbf3bed7b31c696d1e9ccc8b；control 199547e66c6a23cc5e79a1e0167cb97d1d9f8b18fcd3634609a3b698ee30806c；reciprocity 86faeec3207ed0a9328ddc1f889d79a462496fe64a83a2a8b6a866e94d78f43f。"
+      ],
+      "next_step": "实际等phone数一phone差异双角色2×2对称训练，共享几何与噪声，query prior抵消的交互损失和绝对拒绝同测；新CAL/LOCKED，不使用已曝光面板调门。V3与产品暂缓不变。"
     }
   ]
 }

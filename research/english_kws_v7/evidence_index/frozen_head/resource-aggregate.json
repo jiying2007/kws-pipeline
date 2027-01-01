@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "head_params": 7651,
+    "queries": 8,
+    "windows": 24,
+    "median_host_ms_per_audio_second": 28.488477000792045,
+    "p95": 36.140578852791805
+  },
+  "point": {
+    "head_params": 7651,
+    "queries": 8,
+    "windows": 24,
+    "median_host_ms_per_audio_second": 28.34262249962194,
+    "p95": 34.80975624843268
+  },
+  "geometry": {
+    "head_params": 7651,
+    "queries": 8,
+    "windows": 24,
+    "median_host_ms_per_audio_second": 26.43802299280651,
+    "p95": 36.3239016085572
+  }
+}

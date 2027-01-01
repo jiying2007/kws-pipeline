@@ -1,0 +1,164 @@
+{
+  "scope": "CAL retrospective curve only; 0/1 preregistered LOCKED; other budgets not applied to LOCKED",
+  "arms": {
+    "baseline": {
+      "0": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "1": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "5": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "10": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "20": {
+        "threshold": 1.5,
+        "matched": 5,
+        "intents": 128,
+        "callbacks": 25,
+        "false": 20,
+        "sibling": 4,
+        "other_false": 16
+      },
+      "50": {
+        "threshold": 1.5,
+        "matched": 5,
+        "intents": 128,
+        "callbacks": 25,
+        "false": 20,
+        "sibling": 4,
+        "other_false": 16
+      },
+      "100": {
+        "threshold": 1.5,
+        "matched": 5,
+        "intents": 128,
+        "callbacks": 25,
+        "false": 20,
+        "sibling": 4,
+        "other_false": 16
+      }
+    },
+    "point": {
+      "0": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "1": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "5": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "10": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "20": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "50": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "100": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      }
+    },
+    "geometry": {
+      "0": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "1": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "5": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "10": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "20": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "50": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      },
+      "100": {
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 128,
+        "callbacks": 0,
+        "false": 0
+      }
+    }
+  }
+}
