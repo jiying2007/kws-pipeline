@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
   "snapshot_date": "2027-01-01",
-  "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
+  "repository_base": "c39888595929ee232835f007cc103362b3f77c22",
   "version_span": [
     8,
-    1340
+    1341
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16589,6 +16589,20 @@
         "候选权重SHA：kitten dc4262e6933a197830087a89294ab26a6f99bbbe0e0d9beb0a7f477212bf43d9；piper 294fe60aa4d18b0896513584bd1cd221a35a6f8545a9c7a02bdf0b5204609327；mixed acf82d5b80dce0a87c335a1ae1db4d2d31da2157fad96a56b798d3b4e3caa232；mixed_cross 6142e3fd7f19df64790bb57cbd62b0cda2220d302808341243b11eefd7ea2dbd。聚合SHA a42a6564afd6bd19cc03799974855beec6cf14f6e54f3dc4a97b4f3eac8d2c9c；流SHA 22f1e271a9957417eee09e78bec86069c592ee94916e2c0cff010881a3839a70；覆盖SHA e2807ee892cdc287b9fec831670575a67d54bd1cf54e957237a5b823438ccc0c；资源SHA d631c00955ba4cbd5ab4166198a22eb96a13807344dfd9121a62ae14bd75f0d7。"
       ],
       "next_step": "混根减少声源迁移损失但绝对完整词无召回；不继续同类帧分类和阈值扫掠，优先修复生成器名义OTHER污染与教师对齐支持、可辨别多音素序列和明确字界竞争，采用新独立普通词板连续开放验证。V3与产品/SSC305暂缓不变。"
+    },
+    {
+      "id": "V1341",
+      "versions": [
+        1341
+      ],
+      "title": "冻结门限有序路径存在性审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "旧最大和路径随后最弱门不等价于存在严格全通过路径；精确贪心反例与700穷举矩阵、2000窗对照，4项测试普通/O/OO。5冻结模型960原后验片段组合，2混根模型8实际暖态流384意图；旧回调与V1340逐条相同。每门片段538440及暖态233616窗查询，绝对门全部0可行/0回调，排除搜索漏检为本门主因。相对门片段941→964窗（23差异），回调148→148，正确20→20，新2邻错/移除2其他；暖态353→367窗（14差异），回调63→64，正确13→14/384，新1正确1邻错/移除1其他错误。固定0门限、480ms尾窗、40ms步，无训练/新阈值、非自然FAR。",
+        "可行路径源码SHA a1f6b1cffb896f9316081d95f9a80c310fb38f815814bbca0c01197d9c8e0d2d；聚合SHA 69f1433722ab4ab5496ed104492b15fc350b54c307b791ca0a8a649d04e44083；回调收据SHA 87548c3db28db3443ab744480502a7cd7f24c7269cfeb3174e9cb8dc787851bb。"
+      ],
+      "next_step": "保留正确的可行路径检查作诊断，不晋升；词内未知归属与真实背景分离，再用教师对齐支持实训并在新独立普通词板检验。V3和产品暂缓不变。"
     }
   ]
 }
