@@ -1,0 +1,40 @@
+{
+  "scope": "Exposed post-freeze small physical prefix replay; whole-prefix recomputed offline, 160ms grid, explicit EOS only at actual end, callback irreversible; surgical shared prefix protocol only.",
+  "actual_encoders": 126,
+  "joiner_calls": 1390,
+  "metrics": {
+    "pos": {
+      "n": 6,
+      "naive": 6,
+      "closed": 6,
+      "stable": 6,
+      "stable_before_nominal_body_end": 0,
+      "stable_delay_ms": [
+        480.0,
+        250.0,
+        305.9375,
+        605.25,
+        310.0,
+        282.75
+      ]
+    },
+    "suffix": {
+      "n": 6,
+      "naive": 3,
+      "closed": 3,
+      "stable": 3,
+      "stable_before_nominal_body_end": 0,
+      "stable_delay_ms": [
+        615.0,
+        472.5,
+        310.0
+      ]
+    }
+  },
+  "surgical": {
+    "first_different_sample": 11745,
+    "identical_prefix_tests": 4,
+    "identical_decisions": 4,
+    "naive_or_closed_before_difference": 0
+  }
+}

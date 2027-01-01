@@ -1743,3 +1743,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1331 独立CAL/CHECK无标注拒绝扫描](open_guard/OPEN_GUARD.zh-CN.md)：CHECK固定格38/96，对比free70/96；同词原生分词曝光追因67/96，拒绝固定最少piece。
 
 - [V1332 全分词对称消融及词尾波形回归](all_segmentations/ALL_SEGMENTATIONS.zh-CN.md)：等长最短max白噪CHECK6→12/16，全路径无新增；真实截断窗2例越阈值，仅完整边界rescue可阻止；未晋升。
+
+- [V1333 新词尾声学拒绝与物理前缀](boundary_guard/BOUNDARY_GUARD.zh-CN.md)：冻结CHECK suffix0/32正、独立phone4/32，清洁尾部14→白噪4/16；停止同板拟合。

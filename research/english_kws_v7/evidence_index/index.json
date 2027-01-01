@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1332
+    1333
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16481,6 +16481,19 @@
         "V1331曝光分词恢复集中两词族，归档词符表核验60/62合法路径、10/14等长最短。white5 carrier0固定两根CAL/CHECK各24原行，全部1398窗口、374166真实Joiner、87991精确格；13980固定路径/背景实测与Python精确相等，单路径winner窗口完全一致，576 C11随机fixture、4测试普通/O/OO。正16/集，单→同最短→全max→全sum CAL8→9→9→9，CHECK6→12→12→12，free8/10；两集每臂负0/8、无错词。CHECK增益仅joke/choke、tuck/duck各3/4；全max无额外收益。32新普通真实PCM base与-ed词尾，32encoder、2766 Joiner、310格，16base自由15/16；16词尾自由8/16完整、8/16误识为base。2真实Kitten词尾完整解码行的截断窗被旧同表面rescue提升跨阈值0，固定及全边界限定rescue均不过0；非全clip仲裁。拒绝固定单路径，保留紧凑同最短max，词边界及遗漏仍待解决。聚合SHA eefcb79a236129ca7c351ca0cf1b1dd520895a5296201614ce314b1d957e939e；波形SHA 67ca64233b87351b2bfe9380d5edbe0e8d81ea00a6aef7fec08f7d7de58ae93f。"
       ],
       "next_step": "冻结新词族及独立声线的等长最短trie与开放背景竞争，完整词边界、词尾/词首/跨界foils与连续负例独立验收，才考虑因果学生。保持V3、真实产品与SSC305暂缓，不将曝光板晋升。"
+    },
+    {
+      "id": "V1333",
+      "versions": [
+        1333
+      ],
+      "title": "独立新词尾负例、紧凑TDT与独立音素门禁及物理前缀回放",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "80新普通原音160条件，主160encoder、436477 joiner、4536窗口、116167格、133776分复算；名义Piper38/40、16Kitten对。CAL各32pos/32词尾/16无关，greedy11/8、compact3/1、boundary4/1、suffix3/0/all3/0(正/词尾误接受)。CHECK greedy21/4、compact1/1、boundary4/2、suffix及all0/0；无关均0/16，不晋升。独立TIMIT160encoder、3908CTC，CAL双阈值8/-8，CAL与CHECK各4正确/1词尾误接受/0无关。曝光体窗共享64对2752路径，CAL clean base12/suffix14/完整10，white14/4/4；CHECK clean15/14/13，white15/4/4，各16。CHECK配对delta中位9.763→0.325，bias-4.201→+1.707。物理前缀126encoder/1390joiner，6正均释放、6词尾3误释放，稳定2次正等待中位307.97ms最大605.25ms；首不同样点11745，相同分支4/4 PCM/特征/输出完全一致、无提前closed；曝光诊断非实时。4门禁测试普通/O/OO，2CTC测试。主聚合SHA 7aa267c1f5f74e660fc85de7cf81b2b3443790e891e05cb8962150a3fcd4c9e8；phoneSHA 3cebc25e68d8f865fe5279d8f5477485ac11d4c3f1b98a3a643305edb13b7e2f；体窗SHA 5d4deb2c163ce265038dcc46960ad0d59a5086b44406b98229811f3b50bc5277；前缀SHA 728d0fbfc24b7fa5287e28a948483e6b987e08263676b99ff1a730bab8b23871。"
+      ],
+      "next_step": "拒绝现有紧凑TDT/边界/尾部guard与双观察器gate晋升；集中尾部声学可控合成及局部因果辅助训练，真实末辅音/词间起始辅音对照和不同频谱噪声，独立新声源确认，再推进完整词学生；不继续同板拟合。V3及真实产品/SSC305暂缓不变。"
     }
   ]
 }

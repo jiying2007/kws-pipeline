@@ -1,0 +1,5 @@
+{
+ "scope":"Supplemental pre-CHECK evaluation, fixed native TIMIT W2V phone observer. CAL TDT result already known, no CHECK result read before freezing observer gate.",
+ "method":"Choose highest compact TDT query/window (no oracle), retain its score; same expanded right 2 native frames if valid. Independent TIMIT native full utterance, 20 ms centers 200+320k, only centers inside [a*1280,(b+2)*1280). Exact CTC mass sum over distinct phoneme variants with optional stop closures+edge h#, compare proposed base vs registered suffix using same physical window. No fit of acoustic model.",
+ "grid":"TDT score thresholds -12,-10,-8,-6,-4,-2,0,2,4,6,8,10,12,16,20,24; independent phone suffix margin -8,-4,-2,0,2,4,8,12. CAL only same false constraints as main gate. Highest hits, then higher TDT score, then higher phone margin. Disabled permitted. CHECK gate frozen before loading CHECK TIMIT audio. No absolute phone open posterior or real product claim."
+}

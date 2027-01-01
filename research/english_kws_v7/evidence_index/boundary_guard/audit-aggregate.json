@@ -1,0 +1,19 @@
+{
+  "scope": "Receipt arithmetic, audio/cache identity and no-end-window guard coverage; not new inference.",
+  "splits": {
+    "CAL": {
+      "windows": 2244,
+      "expanded_windows": 1860,
+      "fragment_windows": 8,
+      "score_replays": 65640,
+      "rows": 80
+    },
+    "CHECK": {
+      "windows": 2292,
+      "expanded_windows": 1968,
+      "fragment_windows": 8,
+      "score_replays": 68136,
+      "rows": 80
+    }
+  }
+}

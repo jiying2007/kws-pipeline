@@ -1,0 +1,55 @@
+{
+  "piper": {
+    "CAL|pos": {
+      "n": 8,
+      "strict": 8
+    },
+    "CAL|suffix": {
+      "n": 8,
+      "strict": 8
+    },
+    "CHECK|pos": {
+      "n": 8,
+      "strict": 8
+    },
+    "CHECK|suffix": {
+      "n": 8,
+      "strict": 7
+    },
+    "CAL|unrelated": {
+      "n": 4,
+      "strict": 3
+    },
+    "CHECK|unrelated": {
+      "n": 4,
+      "strict": 4
+    }
+  },
+  "piper_mismatch": [
+    {
+      "i": 58,
+      "body": "faced",
+      "got": "fe\u026asd",
+      "expected": "fe\u026ast",
+      "split": "CHECK"
+    },
+    {
+      "i": 64,
+      "body": "mitten",
+      "got": "m\u026a\u0294n\u0329",
+      "expected": "m\u026at\u0259n",
+      "split": "CAL"
+    }
+  ],
+  "kitten": {
+    "CAL": {
+      "pairs": 8,
+      "distinct_suffix_recipe": 8
+    },
+    "CHECK": {
+      "pairs": 8,
+      "distinct_suffix_recipe": 8
+    }
+  },
+  "scope": "Nominal recipe, no exclusion or claim human boundary truth."
+}
