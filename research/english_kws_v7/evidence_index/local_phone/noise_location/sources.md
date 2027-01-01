@@ -1,0 +1,4 @@
+# Primary references and scope
+- Spectral and Temporal Envelope Cues for Human and Automatic Speech Recognition in Noise, https://pmc.ncbi.nlm.nih.gov/articles/PMC7062952/ — spectral and temporal cues and noise characteristics affect recognition differently; motivates measured band SNR rather than a single broad SNR.
+- Optimised spectral weightings for noise-dependent speech intelligibility enhancement, https://www.isca-archive.org/interspeech_2012/tang12_interspeech.html — spectral reallocation at fixed overall energy can change intelligibility. Our experiment reallocates the known additive residual, not speech, and is not an implementation of that paper.
+- How Bad Are Artifacts?: Analyzing the Impact of Speech Enhancement Errors on ASR, https://arxiv.org/abs/2201.06685 — separate perturbation effects from changes to desired signal. Our ideal residual masks use paired clean audio, not a deployable single-channel enhancement method.

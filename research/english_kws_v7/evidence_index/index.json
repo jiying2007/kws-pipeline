@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1353
+    1354
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16782,6 +16782,21 @@
         "基于旧V1350暴露CAL四实际流逐SHA复原96意图/356.632s每臂，四encoder16前向、855360实际窗口query双模式分数；直接phone posterior严格排序和64/末4格几何null，不训head；固定.10 all64正误frozen1/0 scratch16/21 dense14/18 pair12/20，recent4 3/1,19/67,24/47,21/44；.20 all640/0,1/0,0/0,0/0；recent4 0/0,4/0,2/1,1/1。scratch虽4正确0误但FRR95.8%，非自然连续FAR；未晋升/不调阈值，不读LOCKED。5 focused tests普通/O/OO。完成trace后NumPy int64序列化错，直接trace重建无重跑。Host20秒固定prefix单Torch线程，12query双模式 CPU/墙钟ms每音频秒40.37/16.63,40.78/17.43,45.51/21.63,45.11/20.29；并行teacher影响墙钟，非ARM。"
       ],
       "next_step": "不再全局时移或阈值搜索；优先声源与噪声频段独立诊断、稳定标记普通词显式连续时长/完整序列与开放背景联合训练；新独立连续板验证，保留全部失败和V3，目标隔离无SSC305。"
+    },
+    {
+      "id": "V1354",
+      "versions": [
+        1354
+      ],
+      "title": "同波形噪声位置与等能量频谱干预",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "核验V1352 192原始普通词与同源噪声、96对实际PCM，pair残差逐样本0LSB差、pooled SNR5.000约±0.00003dB。Piper/Kitten中位活动帧占比.669/.431、活动SNR6.76/8.63、nominal body 8.26/9.28，Kitten非更差宽带剂量；body 0-.5k18.69/19.47、.5-2k7.68/10.17、2-4k−7.42/−15.36、4-8k−14.16/−22.44。窗口频谱与activity是代理非语音边界真值。预先固定12 even families，起/中/末各4，一载句两根48orig，所有24pair具几何；双role union 0/80ms guard、10ms taper，与平移非重叠sham，同一整句x+round(mr)/x+r-round(mr)精确互补，核心与外部逐样本保留，288新PCM、144实际互补对；0guard body仅噪能量Piper.1584/Kitten.1104，sham .1593/.1164；宽区.2672/.1955，近似非强制等量。两频谱0-2/2-8k按已知残差正交分解，固定.4保护幅度、另一带补偿原总能量，96新PCM，能量比.999994~1.000006；全句相同增益且零rail。",
+        "V1353固定Parakeet四资产同SHA，384实际新free decode及四冻结学生1536forward，原clean/white5同48条96 teacher/384 student回执SHA复用。每根24角色/12pair，Piper/Kitten teacher clean21/22、white5 10/1、窄body only12/5、outside only14/5、宽body only11/5、宽outside only19/16、sham only19/19、sham outside10/0、高频保护10/5、低频保护14/4；双角色按序10/10,4/0,3/1,5/1,3/1,8/6,8/8,3/0,4/0,4/0。宽outside救回clean正确且原noise失败9/11、14/21；窄body only对sham only净−7/−14且剂量近似，宽比窄outside +5/+11；pair符号随机化仅描述性未多重校正，不作盲试。词体邻接局部区掩蔽重要，上下文也有收益，不把native边界当真。频谱等能量重分布无稳健恢复（高vs低保护10vs14、5vs4）且另一带补偿，不能推断固定高带增益足够。",
+        "四学生仍弱，warm_dense宽outside Piper/Kitten critical top9/8,全同长竞争winner18/18，abs open3/1，warm_pair 7/9,18/19,2/1；teacher分别19/16正确仍仅abs3/1与2/1。两个等能量频谱臂warm_dense/pair各根abs0，scratch Kitten high仅1；不晋升。5 focused tests及144真实补集、96实际频谱归档回读普通/O/OO通过。纯oracle已知residual干预非端侧算法、无新模型参数、非流式或产品FAR。"
+      ],
+      "next_step": "不采用单一宽带SNR或高带增益；在TRAIN另行生成随机局部/上下文掩蔽和扰动，联合显式连续时长、完整序列和背景证据，新独立全流验证。不删CHECK、不降V3、不入训目标或真人、无SSC305。"
     }
   ]
 }
