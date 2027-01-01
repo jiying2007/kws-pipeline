@@ -1765,3 +1765,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1342 词内未知标签与教师受限对齐](unknown_alignment/UNKNOWN_ALIGNMENT.zh-CN.md)：128教师clean行（67新推理），1152实训更新；词内标签遮罩及稀疏教师填补均无绝对召回，拒绝晋升。
 
 - [V1343 元音锚点词界与区间先验](vowel_anchor/VOWEL_ANCHOR.zh-CN.md)：同配236位置、1500路径评分、96独立词级实际推理；宽区间改善但词内边界不足，不晋升。
+
+- [V1344 完整句有序区间联合实训](interval_train/INTERVAL_TRAIN.zh-CN.md)：1152更新，TRAIN正证据改善但新词板绝对/区间池均零召回，拒绝。

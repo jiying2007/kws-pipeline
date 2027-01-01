@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
   "snapshot_date": "2027-01-01",
-  "repository_base": "a17cd5629626c17ad9f9d0275127d44c4ffd7b00",
+  "repository_base": "e3204eb7d3c09435584fb724b474b91f8b4b8d41",
   "version_span": [
     8,
-    1343
+    1344
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16632,6 +16632,21 @@
         "独立冻结TDT真实96编码（12弱元音discordant配对×2根×4物理crop），原PCM SHA匹配，等200ms padding无增益/无提示；full/nominal/80/160严格拼写Piper8/4/4/8，Kitten9/4/4/7每12；nominal sole正确词均4/12。仅曝光诊断，非phone真值、自然FAR或产品。聚合SHA f510bf110a3ce10b9ce51f9d943428e7c0b1c306d6bb773c95c3f8e73743f4b9；序列98529fc078f801d3451f07087d967708d5d8e559e6d1077c2cc340c3064ec304；词级846995a90332997086d788268f11ae4f4cb5ec1fe51229c6d4709fcfdfdbefbf；收据SHA 0f5e0386016f00e38a0d05f491d14c1d3920137cd61a602729f16b4a416620c0 / 04956feddd38c18d84009fc16bfafc213dcfc9b75f2db436c8825ac5849fdfb9 / 1a03ab6c4ffe896d4d1874909b87bbe7965069e9991a572a2052a01b37899f89。"
       ],
       "next_step": "完整句有序位置监督结合局部目标与词界竞争，归一化路径先验，已曝光TRAIN不用于验收；新词板检验，不晋升。"
+    },
+    {
+      "id": "V1344",
+      "versions": [
+        1344
+      ],
+      "title": "归一化有序区间及完整句词界竞争实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1342 64 matched配置128合成原始/384 TRAIN视图、原feature SHA/同schedule384步/同归一化权重；三14488参数臂，共1152实际更新13824实例。local gap mask+区间正；joint再完整句±160ms顺序（120/128源），joint_comp再固定换元音4608、其他query4608、嵌套负2597、早载句负4608；各joint完整句4295。均匀有序槽先验log-mean-exp平均log odds，非概率；5测试普通/O/OO。曝光TRAIN384正/foil过0：旧0/0、local107/56、joint111/79、comp78/31，早载句0/0/6/1。",
+        "新96原始/192 clean/white5条件，词体与训练和V1342 CHECK不重叠，声线与TRAIN分离。全12查询480ms/40ms，5模型绝对门及归一化区间池0有效事件。3候选相对片段正确0/4/5每192，回调46/72/71；暖态0/5/4正确、47/72/75回调。旧V1342 mask/native暖态2/1正、50/43回调。每模型391.577875s、五模型1957.889375s/960意图；不做自然FAR。每臂16真前缀误差0，主机网络0.589–1.868ms/s非全链路或SSC305；候选不晋升。",
+        "权重SHA local af65b1d67972b52a54fc80da0a151b3eef713e18c636510497c0ceff21d03e53；joint 25aa6c65eff008320a731cdea7e9cc36b2a2c3b869fa8d294c97823e014d7b25；joint_comp b0ad66740ce7486b0e3b844bd35dfb5dc2f9bbd5998bf191c27a8db4d4750fb3。fit SHA21c544e02a8aea27492bca4aa1d0ad02e3c9fd998f2e18f3f921d35bdb55a9b6；train聚合70542932233a652bdb86e60f92ffe5bc95d6cd6e0b88ec951e38086f380eaa1d；CHECK聚合828d0bb20a32ae40b7678464825bdb09ee4d9f26b49dbd6b82aefc33c6982d8a；收据389b2ea9162db1eb97a9250c600d706762d4242aa2f0ab463b20cfd0d9e41e2d。"
+      ],
+      "next_step": "有序区间目标改变TRAIN但未泛化，停止同一小词板loss堆叠；扩大合成上下文与生成根覆盖，采用强教师表示和因果学生时间接口实训，保留独立根、新词体和开放流验收；V3及产品暂缓不变。"
     }
   ]
 }
