@@ -1,0 +1,17 @@
+{
+  "intact": {
+    "fixtures": 6,
+    "max_hidden_delta": 0.0,
+    "max_score_delta": 0.0
+  },
+  "splice": {
+    "fixtures": 6,
+    "max_hidden_delta": 0.0,
+    "max_score_delta": 0.0
+  },
+  "mixed": {
+    "fixtures": 6,
+    "max_hidden_delta": 0.0,
+    "max_score_delta": 0.0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "head_sha": "65320f30d524c109d9714b59c6b77864265492e11bbc3f21d73af758938f0f5a",
+  "encoder_sha": "e569ae4e6898454df84bbd558269dbbb58085ffdae04a0dd6b81dc7fbd5f3346",
+  "params": 7651,
+  "updates": 384,
+  "pair_instances": 3072,
+  "modes": {
+    "intact": 3072
+  },
+  "manifest_sha": "d37768c6aba72638954772ce1208b668bc4d904ebd4da8f03802acc4ce43aac0",
+  "schedule_sha": "25ef6c835d98bf54e7ac8a7102552de93b6b8b178bdfd9ab4c92f849b27af381",
+  "features_sha": "6ffea9fdad89b0bfbc58e72f3e805c635099ffa04469bda8ebd10ef2dc27301d",
+  "seconds": 16.804193717005546
+}

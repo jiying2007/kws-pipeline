@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1348
+    1349
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16707,6 +16707,21 @@
         "冻结头CAL24对×5臂×3处理360实际2×2矩阵，加共用−40dB活动端/擦槽240矩阵。Kitten raw→active baseline方向2→8/12但双正确0，point BCE双正确0→2/12、方向8→7，geometry方向2→6双正确0；擦槽两role分数误差≤1e−6，Piper baseline BCE1/12和point BCE2/12仍有分数>0（非回调）。独立Parakeet TDT144实际推理/192逻辑行，严格期望词完整42/48、孤立34/48、拼接32/48、擦槽0，所有foil0。四测试普通/O/OO；不删除弱观察器行，不晋升。LOCKED在V1348不评分。"
       ],
       "next_step": "在实际新词体构造上比较同预算完整句、拼接、混合与相同擦槽负例；完整句独立新板为主，不把生成器时标或能量端点当真实音素边界，保留V3不降门。"
+    },
+    {
+      "id": "V1349",
+      "versions": [
+        1349
+      ],
+      "title": "新词体完整句/物理插入/混合等预算实际训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1348新普通合成词TRAIN96实际最小对、12词族。完整句主板，CAL/LOCKED各24对、词首/中元音/末音目标及同类别非意图，声线边界同V1348。固定V1345 baseline原生hidden，1152实际TRAIN缓存，clean/5dB同对噪声/增益，擦槽与拼接同噪声/gain且role PCM/hidden严格相同；不同形态整条RMS并非有效词体SNR一致。共用TRAIN归一化，三7651参数头同384步×8配对×3，1152真实更新/9216配对实例/36864矩阵score/55296负问；每步两根各4，混合1544插入1528完整。拼接共用较晚−40dB活动端，完整句共用较晚名义端，不等于音素真值。",
+        "CAL整句双正确 intact10 splice3 mixed12/48；LOCKED 9/1/12，方向25/27/34，绝对双正确均0。LOCKED Piper clean/noise intact5/3、splice1/0、mixed5/3；Kitten1/0、0/0、3/1，各12。完整句+物理插入有有限互补但拼接独用失败。CAL/LOCKED每臂48意图三模型均0正确0误0callback，CAL零误门12，事后CAL容许1/5/10/20误仍0正确。24暖流共1121.868s/288意图，每臂CAL179.74675s非意图89.793、LOCKED194.20925s非意图95.4865；非自然FA/h，无V3合格声明。",
+        "18实际前缀改变未来 hidden/logit最大差0；1152 feature与schedule/模型SHA校验普通/O/OO通过；三头SHA intact 65320f30d524c109d9714b59c6b77864265492e11bbc3f21d73af758938f0f5a, splice 9067db0236896ae02996024c8a07b8b7c05082272afbf6c980ed28d148fc7725, mixed c4718784ec1c357ad952e398d1debb7e6fccabb9f8708375f2346c896e9f394c；freeze 84ec3c4571fb1ba53161f5019572f0c986dcdd136809b008e463bc9dba89ecb8，LOCKED回执 c42aad9ab94bb47caa327064c9fbb00eed39b90d8edae08850dab1f82104612d。宿主实际推理不等于设备资源验收，不晋升。"
+      ],
+      "next_step": "停止只拼接或同小样本loss/调阈值；更大量新普通词族和音素上下文、不同真实TTS句以及物理控制混合，需独立开放负流与声源、保留V3，不训练目标。"
     }
   ]
 }

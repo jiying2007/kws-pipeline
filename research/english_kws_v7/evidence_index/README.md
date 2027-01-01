@@ -1775,3 +1775,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1347 实际最小对互易监督](reciprocal/RECIPROCAL.zh-CN.md)：2560更新，TRAIN双角色正确增加但LOCKED开放事件仍零，拒绝。
 
 - [V1348 物理词体拼接与泄露预检](owned_body/OWNED_BODY.zh-CN.md)：464真实合成、144独立最小对、144教师真实解码；拼接弱于完整句，擦槽角色相同，诊断不晋升。
+
+- [V1349 完整句/插入/混合等预算训练](placement_train/PLACEMENT_TRAIN.zh-CN.md)：1152真实更新，混合方向改善但开放事件仍零，拒绝晋升。
