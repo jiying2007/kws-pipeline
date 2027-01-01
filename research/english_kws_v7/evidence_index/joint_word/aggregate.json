@@ -1,0 +1,167 @@
+{
+  "whole_only": {
+    "all": {
+      "clips": 192,
+      "hits": 167,
+      "miss": 21,
+      "wrong_time": 4,
+      "sibling_false": 171,
+      "unrelated_false": 172,
+      "strict_success": 1,
+      "boundary_proxy_correct": 25
+    },
+    "clean": {
+      "clips": 96,
+      "hits": 80,
+      "miss": 12,
+      "wrong_time": 4,
+      "sibling_false": 84,
+      "unrelated_false": 84,
+      "strict_success": 1,
+      "boundary_proxy_correct": 11
+    },
+    "white5": {
+      "clips": 96,
+      "hits": 87,
+      "miss": 9,
+      "wrong_time": 0,
+      "sibling_false": 87,
+      "unrelated_false": 88,
+      "strict_success": 0,
+      "boundary_proxy_correct": 14
+    },
+    "resolved": {
+      "clips": 128,
+      "hits": 127,
+      "miss": 0,
+      "wrong_time": 1,
+      "sibling_false": 128,
+      "unrelated_false": 127,
+      "strict_success": 0,
+      "boundary_proxy_correct": 19
+    },
+    "repeat": {
+      "clips": 64,
+      "hits": 40,
+      "miss": 21,
+      "wrong_time": 3,
+      "sibling_false": 43,
+      "unrelated_false": 45,
+      "strict_success": 1,
+      "boundary_proxy_correct": 6
+    },
+    "prefix_max_err": 0,
+    "query_scans": 576,
+    "host_elapsed_seconds": 5.615407928999048
+  },
+  "whole_boundary": {
+    "all": {
+      "clips": 192,
+      "hits": 134,
+      "miss": 17,
+      "wrong_time": 41,
+      "sibling_false": 175,
+      "unrelated_false": 178,
+      "strict_success": 0,
+      "boundary_proxy_correct": 140
+    },
+    "clean": {
+      "clips": 96,
+      "hits": 65,
+      "miss": 10,
+      "wrong_time": 21,
+      "sibling_false": 86,
+      "unrelated_false": 88,
+      "strict_success": 0,
+      "boundary_proxy_correct": 77
+    },
+    "white5": {
+      "clips": 96,
+      "hits": 69,
+      "miss": 7,
+      "wrong_time": 20,
+      "sibling_false": 89,
+      "unrelated_false": 90,
+      "strict_success": 0,
+      "boundary_proxy_correct": 63
+    },
+    "resolved": {
+      "clips": 128,
+      "hits": 100,
+      "miss": 0,
+      "wrong_time": 28,
+      "sibling_false": 128,
+      "unrelated_false": 128,
+      "strict_success": 0,
+      "boundary_proxy_correct": 76
+    },
+    "repeat": {
+      "clips": 64,
+      "hits": 34,
+      "miss": 17,
+      "wrong_time": 13,
+      "sibling_false": 47,
+      "unrelated_false": 50,
+      "strict_success": 0,
+      "boundary_proxy_correct": 64
+    },
+    "prefix_max_err": 0,
+    "query_scans": 576,
+    "host_elapsed_seconds": 10.464867520000553
+  },
+  "energy_boundary": {
+    "all": {
+      "clips": 192,
+      "hits": 83,
+      "miss": 4,
+      "wrong_time": 105,
+      "sibling_false": 187,
+      "unrelated_false": 185,
+      "strict_success": 1,
+      "boundary_proxy_correct": 127
+    },
+    "clean": {
+      "clips": 96,
+      "hits": 52,
+      "miss": 4,
+      "wrong_time": 40,
+      "sibling_false": 91,
+      "unrelated_false": 90,
+      "strict_success": 1,
+      "boundary_proxy_correct": 64
+    },
+    "white5": {
+      "clips": 96,
+      "hits": 31,
+      "miss": 0,
+      "wrong_time": 65,
+      "sibling_false": 96,
+      "unrelated_false": 95,
+      "strict_success": 0,
+      "boundary_proxy_correct": 63
+    },
+    "resolved": {
+      "clips": 128,
+      "hits": 57,
+      "miss": 0,
+      "wrong_time": 71,
+      "sibling_false": 128,
+      "unrelated_false": 127,
+      "strict_success": 0,
+      "boundary_proxy_correct": 63
+    },
+    "repeat": {
+      "clips": 64,
+      "hits": 26,
+      "miss": 4,
+      "wrong_time": 34,
+      "sibling_false": 59,
+      "unrelated_false": 58,
+      "strict_success": 1,
+      "boundary_proxy_correct": 64
+    },
+    "prefix_max_err": 0,
+    "query_scans": 576,
+    "host_elapsed_seconds": 18.54500473299413
+  }
+}

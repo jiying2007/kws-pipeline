@@ -1,0 +1,19 @@
+{
+  "arm": "hard_window",
+  "params": 48630,
+  "updates": 384,
+  "examples": 4608,
+  "matched_time_positive_negative_frames": [
+    74546,
+    149092
+  ],
+  "last32": [
+    0.5748067013919353,
+    0.015355171010014601
+  ],
+  "model_sha": "bbef99d314e79bf1545f59aee6c65d4606273cea1f9813ec5e5e5824065d68ee",
+  "fit_seconds": 41.595624278998,
+  "baseline_fit_sha": "6a7034017bb36570362fef62866e70286af0f1edb6ab89359dcb2249e07f473d",
+  "schedule_sha": "d092b33d7bba972232bb1ceae38f3e1117a6c11f42502aab3a04808ce2c9abce",
+  "scope": "Post-exposure diagnosis, same train inputs, no CHECK fitting; no independent promotion."
+}

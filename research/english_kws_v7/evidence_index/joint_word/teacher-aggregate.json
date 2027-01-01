@@ -1,0 +1,54 @@
+{
+  "result": {
+    "clean|repeat": {
+      "pairs": 16,
+      "tdt": 7,
+      "timit": 2,
+      "both": 1,
+      "tdt_free": 5
+    },
+    "clean|syllabic": {
+      "pairs": 8,
+      "tdt": 8,
+      "timit": 8,
+      "both": 8,
+      "tdt_free": 6
+    },
+    "clean|vowel": {
+      "pairs": 24,
+      "tdt": 24,
+      "timit": 24,
+      "both": 24,
+      "tdt_free": 18
+    },
+    "white5|repeat": {
+      "pairs": 16,
+      "tdt": 1,
+      "timit": 0,
+      "both": 0,
+      "tdt_free": 0
+    },
+    "white5|syllabic": {
+      "pairs": 8,
+      "tdt": 8,
+      "timit": 6,
+      "both": 6,
+      "tdt_free": 2
+    },
+    "white5|vowel": {
+      "pairs": 24,
+      "tdt": 23,
+      "timit": 13,
+      "both": 13,
+      "tdt_free": 9
+    }
+  },
+  "tdt_encoders": 192,
+  "timit_encoders": 192,
+  "tdt_paths": 1056,
+  "timit_paths": 8704,
+  "joiner_calls": 23990,
+  "tdt_sha": "edef4107f207ac3a23eaa9bbeaab27889aed5864b6d66160174e53c5c4461185",
+  "timit_sha": "f77b8e5951d7a58dc4543cfd104b349600634089fe9d7e45f58b0df5775b54ae",
+  "scope": "Full shared nominal body+follower, TDT known carrier and TIMIT offline full waveform; not runtime, labels not physical truth, all CHECK included."
+}

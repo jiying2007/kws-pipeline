@@ -1,0 +1,113 @@
+{
+  "arms": {
+    "whole_only": {
+      "warm_all": {
+        "hits": 124,
+        "intents": 192,
+        "miss": 68,
+        "duplicate": 84,
+        "early": 153,
+        "other_false": 4289,
+        "callbacks": 4650,
+        "samples": 8245760
+      },
+      "warm_clean": {
+        "hits": 57,
+        "intents": 96,
+        "miss": 39,
+        "duplicate": 41,
+        "early": 67,
+        "other_false": 2039,
+        "callbacks": 2204,
+        "samples": 4122880
+      },
+      "warm_white5": {
+        "hits": 67,
+        "intents": 96,
+        "miss": 29,
+        "duplicate": 43,
+        "early": 86,
+        "other_false": 2250,
+        "callbacks": 2446,
+        "samples": 4122880
+      },
+      "cold_first_end_hit": 53,
+      "cold_any_end_hit": 124,
+      "cold_early_runs": 162,
+      "cold_runs": 384
+    },
+    "whole_boundary": {
+      "warm_all": {
+        "hits": 126,
+        "intents": 192,
+        "miss": 66,
+        "duplicate": 82,
+        "early": 187,
+        "other_false": 4967,
+        "callbacks": 5362,
+        "samples": 8245760
+      },
+      "warm_clean": {
+        "hits": 65,
+        "intents": 96,
+        "miss": 31,
+        "duplicate": 37,
+        "early": 87,
+        "other_false": 2446,
+        "callbacks": 2635,
+        "samples": 4122880
+      },
+      "warm_white5": {
+        "hits": 61,
+        "intents": 96,
+        "miss": 35,
+        "duplicate": 45,
+        "early": 100,
+        "other_false": 2521,
+        "callbacks": 2727,
+        "samples": 4122880
+      },
+      "cold_first_end_hit": 26,
+      "cold_any_end_hit": 128,
+      "cold_early_runs": 232,
+      "cold_runs": 478
+    },
+    "energy_boundary": {
+      "warm_all": {
+        "hits": 134,
+        "intents": 192,
+        "miss": 58,
+        "duplicate": 136,
+        "early": 199,
+        "other_false": 7545,
+        "callbacks": 8014,
+        "samples": 8245760
+      },
+      "warm_clean": {
+        "hits": 77,
+        "intents": 96,
+        "miss": 19,
+        "duplicate": 87,
+        "early": 115,
+        "other_false": 3583,
+        "callbacks": 3862,
+        "samples": 4122880
+      },
+      "warm_white5": {
+        "hits": 57,
+        "intents": 96,
+        "miss": 39,
+        "duplicate": 49,
+        "early": 84,
+        "other_false": 3962,
+        "callbacks": 4152,
+        "samples": 4122880
+      },
+      "cold_first_end_hit": 23,
+      "cold_any_end_hit": 139,
+      "cold_early_runs": 371,
+      "cold_runs": 671
+    }
+  },
+  "scope": "Exposed CHECK, nominal end only, 24 continuous streams 192 intents, 0.25s gaps and no hidden warmup. No natural-hour FAR."
+}

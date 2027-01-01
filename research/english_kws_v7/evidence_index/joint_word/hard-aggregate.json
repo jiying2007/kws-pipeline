@@ -1,0 +1,90 @@
+{
+  "NEW_EXPOSED": {
+    "all": {
+      "clips": 192,
+      "hits": 124,
+      "miss": 59,
+      "wrong_time": 9,
+      "sibling_false": 137,
+      "unrelated_false": 136,
+      "strict_success": 1,
+      "boundary_proxy_correct": 147,
+      "strict_end_hit": 64,
+      "first_correct": 11,
+      "any_wrong": 183,
+      "unrelated_queries": 1333
+    },
+    "clean": {
+      "clips": 96,
+      "hits": 56,
+      "miss": 36,
+      "wrong_time": 4,
+      "sibling_false": 63,
+      "unrelated_false": 61,
+      "strict_success": 1,
+      "boundary_proxy_correct": 80,
+      "strict_end_hit": 38,
+      "first_correct": 6,
+      "any_wrong": 89,
+      "unrelated_queries": 624
+    },
+    "white5": {
+      "clips": 96,
+      "hits": 68,
+      "miss": 23,
+      "wrong_time": 5,
+      "sibling_false": 74,
+      "unrelated_false": 75,
+      "strict_success": 0,
+      "boundary_proxy_correct": 67,
+      "strict_end_hit": 26,
+      "first_correct": 5,
+      "any_wrong": 94,
+      "unrelated_queries": 709
+    }
+  },
+  "SAME_WORD_CONTROL": {
+    "all": {
+      "clips": 192,
+      "hits": 124,
+      "miss": 62,
+      "wrong_time": 6,
+      "sibling_false": 128,
+      "unrelated_false": 121,
+      "strict_success": 3,
+      "boundary_proxy_correct": 158,
+      "strict_end_hit": 61,
+      "first_correct": 5,
+      "any_wrong": 182,
+      "unrelated_queries": 1256
+    },
+    "clean": {
+      "clips": 96,
+      "hits": 55,
+      "miss": 40,
+      "wrong_time": 1,
+      "sibling_false": 53,
+      "unrelated_false": 52,
+      "strict_success": 2,
+      "boundary_proxy_correct": 82,
+      "strict_end_hit": 40,
+      "first_correct": 2,
+      "any_wrong": 88,
+      "unrelated_queries": 565
+    },
+    "white5": {
+      "clips": 96,
+      "hits": 69,
+      "miss": 22,
+      "wrong_time": 5,
+      "sibling_false": 75,
+      "unrelated_false": 69,
+      "strict_success": 1,
+      "boundary_proxy_correct": 76,
+      "strict_end_hit": 21,
+      "first_correct": 3,
+      "any_wrong": 94,
+      "unrelated_queries": 691
+    }
+  }
+}

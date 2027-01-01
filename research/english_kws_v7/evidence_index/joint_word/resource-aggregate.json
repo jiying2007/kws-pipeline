@@ -1,0 +1,38 @@
+{
+  "whole_only": {
+    "params": 48630,
+    "fp32_parameter_bytes": 194520,
+    "host_ms_per_audio_second_median": 2.3097095000000003,
+    "host_ms_p95": 3.71341575,
+    "measurements": 50,
+    "acoustic_mac_per_frame": 16608,
+    "query_mac_per_frame": 7200,
+    "query_setup_mac": 23472,
+    "acoustic_history_fp32_bytes": 24192,
+    "scope": "Torch batch 100 frames and two queries, single host thread, possible contention; no C front-end, no allocated runtime, no SSC305."
+  },
+  "whole_boundary": {
+    "params": 48630,
+    "fp32_parameter_bytes": 194520,
+    "host_ms_per_audio_second_median": 2.263483,
+    "host_ms_p95": 3.8709244999999983,
+    "measurements": 50,
+    "acoustic_mac_per_frame": 16608,
+    "query_mac_per_frame": 7200,
+    "query_setup_mac": 23472,
+    "acoustic_history_fp32_bytes": 24192,
+    "scope": "Torch batch 100 frames and two queries, single host thread, possible contention; no C front-end, no allocated runtime, no SSC305."
+  },
+  "energy_boundary": {
+    "params": 48630,
+    "fp32_parameter_bytes": 194520,
+    "host_ms_per_audio_second_median": 2.0062125,
+    "host_ms_p95": 3.5739852,
+    "measurements": 50,
+    "acoustic_mac_per_frame": 16608,
+    "query_mac_per_frame": 7200,
+    "query_setup_mac": 23472,
+    "acoustic_history_fp32_bytes": 24192,
+    "scope": "Torch batch 100 frames and two queries, single host thread, possible contention; no C front-end, no allocated runtime, no SSC305."
+  }
+}

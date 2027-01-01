@@ -1,0 +1,52 @@
+{
+  "arms": {
+    "whole_only": {
+      "params": 48630,
+      "updates": 384,
+      "examples": 4608,
+      "supervised_frames": [
+        74546,
+        2559019
+      ],
+      "last32": [
+        0.1614737929776311,
+        1.6870244704186916
+      ],
+      "model_sha": "911fabf386ebf8c3e37de2ac31341cd2877d4fa69304dea7c613f1b920b716b5",
+      "fit_seconds": 30.374533902009716
+    },
+    "whole_boundary": {
+      "params": 48630,
+      "updates": 384,
+      "examples": 4608,
+      "supervised_frames": [
+        74546,
+        2559019
+      ],
+      "last32": [
+        0.18193531828001142,
+        0.01938090135809034
+      ],
+      "model_sha": "a52bde9d548862dd8a2b3e3b3976a21d177d3c4d34efee8fa02448baf1a145db",
+      "fit_seconds": 77.2769077970006
+    },
+    "energy_boundary": {
+      "params": 48630,
+      "updates": 384,
+      "examples": 4608,
+      "supervised_frames": [
+        74546,
+        2559019
+      ],
+      "last32": [
+        0.2880434882827103,
+        0.3704193001613021
+      ],
+      "model_sha": "513e7413b8ab062dca42a31b43dd92b2d898e942ac98181711e75a4702b6e254",
+      "fit_seconds": 211.11955773700902
+    }
+  },
+  "manifest_sha": "b3ddfd8807432158f28cf9c00abe981792682d423460726df7627e592df03d25",
+  "protocol_sha": "100710771245cc2fec07ba3b4d12d4daeeb64184f514c1e4a5e7688c20c1ebf3",
+  "schedule_sha": "d092b33d7bba972232bb1ceae38f3e1117a6c11f42502aab3a04808ce2c9abce"
+}

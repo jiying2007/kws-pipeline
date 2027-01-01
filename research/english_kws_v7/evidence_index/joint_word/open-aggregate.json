@@ -1,0 +1,151 @@
+{
+  "arms": {
+    "whole_only": {
+      "all": {
+        "clips": 192,
+        "first_correct": 1,
+        "first_unresolved": 166,
+        "no_event": 11,
+        "any_wrong": 181,
+        "unrelated_queries": 1738,
+        "all_queries": 2304
+      },
+      "clean": {
+        "clips": 96,
+        "first_correct": 1,
+        "first_unresolved": 81,
+        "no_event": 7,
+        "any_wrong": 89,
+        "unrelated_queries": 858,
+        "all_queries": 1152
+      },
+      "white5": {
+        "clips": 96,
+        "first_correct": 0,
+        "first_unresolved": 85,
+        "no_event": 4,
+        "any_wrong": 92,
+        "unrelated_queries": 880,
+        "all_queries": 1152
+      },
+      "resolved": {
+        "clips": 128,
+        "first_correct": 1,
+        "first_unresolved": 118,
+        "no_event": 0,
+        "any_wrong": 128,
+        "unrelated_queries": 1270,
+        "all_queries": 1536
+      },
+      "repeat": {
+        "clips": 64,
+        "first_correct": 0,
+        "first_unresolved": 48,
+        "no_event": 11,
+        "any_wrong": 53,
+        "unrelated_queries": 468,
+        "all_queries": 768
+      },
+      "elapsed_seconds": 43.38244598500023
+    },
+    "whole_boundary": {
+      "all": {
+        "clips": 192,
+        "first_correct": 0,
+        "first_unresolved": 170,
+        "no_event": 10,
+        "any_wrong": 182,
+        "unrelated_queries": 1755,
+        "all_queries": 2304
+      },
+      "clean": {
+        "clips": 96,
+        "first_correct": 0,
+        "first_unresolved": 84,
+        "no_event": 7,
+        "any_wrong": 89,
+        "unrelated_queries": 868,
+        "all_queries": 1152
+      },
+      "white5": {
+        "clips": 96,
+        "first_correct": 0,
+        "first_unresolved": 86,
+        "no_event": 3,
+        "any_wrong": 93,
+        "unrelated_queries": 887,
+        "all_queries": 1152
+      },
+      "resolved": {
+        "clips": 128,
+        "first_correct": 0,
+        "first_unresolved": 124,
+        "no_event": 0,
+        "any_wrong": 128,
+        "unrelated_queries": 1265,
+        "all_queries": 1536
+      },
+      "repeat": {
+        "clips": 64,
+        "first_correct": 0,
+        "first_unresolved": 46,
+        "no_event": 10,
+        "any_wrong": 54,
+        "unrelated_queries": 490,
+        "all_queries": 768
+      },
+      "elapsed_seconds": 5.948139282001648
+    },
+    "energy_boundary": {
+      "all": {
+        "clips": 192,
+        "first_correct": 0,
+        "first_unresolved": 176,
+        "no_event": 0,
+        "any_wrong": 192,
+        "unrelated_queries": 1869,
+        "all_queries": 2304
+      },
+      "clean": {
+        "clips": 96,
+        "first_correct": 0,
+        "first_unresolved": 87,
+        "no_event": 0,
+        "any_wrong": 96,
+        "unrelated_queries": 923,
+        "all_queries": 1152
+      },
+      "white5": {
+        "clips": 96,
+        "first_correct": 0,
+        "first_unresolved": 89,
+        "no_event": 0,
+        "any_wrong": 96,
+        "unrelated_queries": 946,
+        "all_queries": 1152
+      },
+      "resolved": {
+        "clips": 128,
+        "first_correct": 0,
+        "first_unresolved": 119,
+        "no_event": 0,
+        "any_wrong": 128,
+        "unrelated_queries": 1266,
+        "all_queries": 1536
+      },
+      "repeat": {
+        "clips": 64,
+        "first_correct": 0,
+        "first_unresolved": 57,
+        "no_event": 0,
+        "any_wrong": 64,
+        "unrelated_queries": 603,
+        "all_queries": 768
+      },
+      "elapsed_seconds": 4.314063128011185
+    }
+  },
+  "physical_prefix_fbank": 32,
+  "query_count": 12,
+  "scope": "All queries on same new held board; first-event arbitration with ties unresolved. No hour-based FAR."
+}

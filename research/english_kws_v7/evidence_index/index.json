@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
-  "snapshot_date": "2026-12-24",
+  "snapshot_date": "2027-01-01",
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1336
+    1337
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16533,6 +16533,20 @@
         "V1335普通TRAIN288条件/62376帧统计，96新CHECK原音192条件；4臂15,698参数各512更新，额外曝光dense修复512，共2560更新51200实例/2400完整读取。own/dual/qualified/energy早ownership126/111/112/109、晚114/117/138/118 (每192)，晚完整21/23/45/31 (每96)，presence dual138/159/145。qualified选择29/48且同首真重复0/16来源缺口；white同首repeat晚完整1/16 vs syllabic6/8。新CHECK clean独立96+96真实encoder、6016 phone+680TDT路径/14657 joiner，完整资格32/48、元音24/24、同首8/24全syllabic、真repeat0/16，不删行。原dense正hit0/0/2/28，四臂base false96/96。曝光全背景追加99262正帧1591860负帧，固定阈值0.5/3帧，正hit2→62/96、base false96→72、wrong-time94→25、miss9；白噪同首repeat base false16/16，拒绝晋升。C11每15,698权重62792B/状态12884B，5臂211200独立CHECK帧max2.814e-5符号差0，拆段40/40；实际PCM prefix32/32 bitwise特征、max1.91e-6。host神经头0.887–1.085ms/audio秒，非SSC305。4测试普通/O/OO。聚合SHA aea02c82f56b83abfcf0c3e943b1f95c99e44ddfd683d079a29f613332ba52d3；denseSHA 7b0aa719c386bdc0a0ab70b3c408050b172d7eada1462c13d11fc350aeb8abd4；runtimeSHA 2c7a45324a1f6d5059015a4afaa5b43ecdd6a6ed086f3fe642a9cce87b999047；资格SHA 862f521f32c9309c66fd55d4a6ce8102b36ab83d22e98cbeb511cd39efaaabe4。"
       ],
       "next_step": "保留C11因果头与全背景监督，不晋升本轮5权重；新独立声源、真正相邻重复融合/未决标签、coda/onset/both分支与完整关键词候选联合定位，先冻结新板再训练；不以名义辅助proxy替代V3或真实产品/SSC305。"
+    },
+    {
+      "id": "V1337",
+      "versions": [
+        1337
+      ],
+      "title": "完整有序音素查询、未决边界和同时间负例联合训练；开放12查询与暖流",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "192新普通原音（新词及同词控制各96）384声学条件930.5665秒；历史TRAIN192原音576条件125736帧，查询全序列+因果6层48,630参数，三臂各384真实更新(另曝光同时间硬负修复384)，共1536更新18432实例。新词192三臂正确查询167/134/83，邻词171/175/187，无关单查询172/178/185，严格三查询1/0/1，名义辅助25/140/127。12查询首判1/0/0，1920无关查询触发1738/1755/1869；同词新voice/carrier首判1/1/0，无关1627/1694/1847。曝光hard候选同时间正74546负149092，首判11/192、邻词137/192、无关单136/192、全无关1333/1920，严格词末64/192；同词首判5/192，无关1256；不晋升。实际24暖流515.36s/192 intents、词末命中124/126/134，重复84/82/136，提前153/187/199，其他误回调4289/4967/7545；冷首严格末53/26/23后续任意124/128/139。三臂16实际特征prefix max0、32真实PCM特征bitwise，6测试普通/O/OO。资源FP32 194520B、卷积历史24192B、双查询3.101M MAC/s估计，host Torch 2.310/2.263/2.006ms/audio秒中位，不是C/SSC305。192 TDT及192 TIMIT真实encoder、23990 joiner、1056TDT/8704CTC；clean元音共同24/24、真repeat1/16、音节8/8，white13/24、0/16、6/8；自由TDT noisy repeat0/16。四权重全部淘汰。",
+        "聚合 SHA aggregate.json:5474aeb37ced7ba359043e0ec3d48e353a3fcf4734eb645da862b9ee5d2e3cd5; open-aggregate.json:6bc0e3bbb813d5590e36d9e5f617295edc15a22233057f1f67376fd927933029; control-aggregate.json:c791337035727ecbc80b8a429c763c769663881e0bf97459af068134e73e1670; hard-aggregate.json:d18cb5f8010ef8ff8f0c2b73fb10e0c934c54bd88bed010be9d26af5f468cc25; stream-aggregate.json:d5912358d1ae72a0d06dbca10ea45914ad3fb4542ebb0909ef7fcc96e77a8499; teacher-aggregate.json:2303200d74873f0b79d9ce29dea18bbb90afd9de60797ce677a7d3a07d5a1fa2; resource-aggregate.json:a28fb04940d888126bfba26124aa9e17fd123e70696339557f748c6fb9897635; fit.json:6a7034017bb36570362fef62866e70286af0f1edb6ab89359dcb2249e07f473d; hard-fit.json:28767e18c03801cb518aeefcb27ea5482bb7645e69ae293038aad7f614241522"
+      ],
+      "next_step": "四权重拒绝晋升。停止整体query MLP/阈值搜索；采用带有序每音素位置证据与绝对拒绝、训练特征对齐容错及完整候选发布的单调匹配；完整路径部分重叠负例及独立新声源验证，不回到裸CTC。V3及真实产品/SSC305暂缓不变。"
     }
   ]
 }
