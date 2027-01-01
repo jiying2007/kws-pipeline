@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1333
+    1334
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16494,6 +16494,19 @@
         "80新普通原音160条件，主160encoder、436477 joiner、4536窗口、116167格、133776分复算；名义Piper38/40、16Kitten对。CAL各32pos/32词尾/16无关，greedy11/8、compact3/1、boundary4/1、suffix3/0/all3/0(正/词尾误接受)。CHECK greedy21/4、compact1/1、boundary4/2、suffix及all0/0；无关均0/16，不晋升。独立TIMIT160encoder、3908CTC，CAL双阈值8/-8，CAL与CHECK各4正确/1词尾误接受/0无关。曝光体窗共享64对2752路径，CAL clean base12/suffix14/完整10，white14/4/4；CHECK clean15/14/13，white15/4/4，各16。CHECK配对delta中位9.763→0.325，bias-4.201→+1.707。物理前缀126encoder/1390joiner，6正均释放、6词尾3误释放，稳定2次正等待中位307.97ms最大605.25ms；首不同样点11745，相同分支4/4 PCM/特征/输出完全一致、无提前closed；曝光诊断非实时。4门禁测试普通/O/OO，2CTC测试。主聚合SHA 7aa267c1f5f74e660fc85de7cf81b2b3443790e891e05cb8962150a3fcd4c9e8；phoneSHA 3cebc25e68d8f865fe5279d8f5477485ac11d4c3f1b98a3a643305edb13b7e2f；体窗SHA 5d4deb2c163ce265038dcc46960ad0d59a5086b44406b98229811f3b50bc5277；前缀SHA 728d0fbfc24b7fa5287e28a948483e6b987e08263676b99ff1a730bab8b23871。"
       ],
       "next_step": "拒绝现有紧凑TDT/边界/尾部guard与双观察器gate晋升；集中尾部声学可控合成及局部因果辅助训练，真实末辅音/词间起始辅音对照和不同频谱噪声，独立新声源确认，再推进完整词学生；不继续同板拟合。V3及真实产品/SSC305暂缓不变。"
+    },
+    {
+      "id": "V1334",
+      "versions": [
+        1334
+      ],
+      "title": "词尾局部噪声干预、等能量sham及固定输入归一化",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "16原音对两根CAL/CHECK各8、96真实PCM条件，原clean/white64/64 bitwise复现；同shared原noise/gain、20ms扩展≥80ms尾窗、10ms taper、等长载句sham，16对实测量化移除相对误差<5.21e-5，suffix尾部宽带中位CAL -8.743→-1.280、CHECK -3.179→4.210dB；高频-14.828→-5.294和-16.040→-5.635。128 TIMIT真实encoder、4032格；固定及各自归一化离散完全相同，CAL white/tail/sham base7/7/7、suffix2/3/1、完整2/3/1、rank4/5/6；CHECK base8/7/8、suffix1/4/1、完整1/4/1、rank3/6/3。固定norm tail-over-sham pair delta CAL4/8中位+0.210，CHECK5/8中位+0.584；CAL Kitten中位-1.100不稳。64 TDT真实encoder、959 joiner，CHECK base3/3/3、suffix1/2/2、完整0/1/1，没有尾部优于sham。Piper faced暴露重分/st/→/sd/160格，清洁suffix margin -11.907→+1.318，white+4.253→+6.017，不修历史或人声真值。4测试普通/O/OO。聚合SHA 127c9315fd5a608717f7a219cc60750392435cdd62b2bc3b4364e12453a9294b；前端SHA 8f791dea9e9896867dd0c405c229cb7c6614da96ec1c44f5382c699d8a44039f。"
+      ],
+      "next_step": "保留真实tail/sham工具，未证明可靠跨根双观察器；新crossed词尾及跨词同辅音对照，固定不同噪声与尾部实际声学证据，再局部因果辅助训练，不能先使用未资格标签。V3与真实产品暂缓不变。"
     }
   ]
 }

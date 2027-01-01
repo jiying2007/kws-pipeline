@@ -1,0 +1,102 @@
+{
+  "scope": "Exposed cached path diagnostic only, frontend label is not independently established pronunciation. No retroactive label change.",
+  "actual_ctc_paths": 160,
+  "rows": [
+    {
+      "root": "kitten",
+      "condition": "clean",
+      "role": "pos",
+      "nominal_margin": 1.2446430513741085,
+      "frontend_margin": 3.173955802225702,
+      "path_mass": {
+        "base": -27.606469869502973,
+        "nominal_st": -28.851112920877082,
+        "frontend_sd": -30.780425671728675
+      }
+    },
+    {
+      "root": "kitten",
+      "condition": "clean",
+      "role": "suffix",
+      "nominal_margin": 1.071836456184485,
+      "frontend_margin": 3.438067189058671,
+      "path_mass": {
+        "base": -17.954990407299384,
+        "nominal_st": -19.02682686348387,
+        "frontend_sd": -21.393057596358055
+      }
+    },
+    {
+      "root": "kitten",
+      "condition": "white5",
+      "role": "pos",
+      "nominal_margin": 4.479495280463643,
+      "frontend_margin": 6.374491837049405,
+      "path_mass": {
+        "base": -10.232978620872924,
+        "nominal_st": -14.712473901336567,
+        "frontend_sd": -16.60747045792233
+      }
+    },
+    {
+      "root": "kitten",
+      "condition": "white5",
+      "role": "suffix",
+      "nominal_margin": 4.887548097613957,
+      "frontend_margin": 6.5802208003626586,
+      "path_mass": {
+        "base": -14.07197054275248,
+        "nominal_st": -18.959518640366436,
+        "frontend_sd": -20.65219134311514
+      }
+    },
+    {
+      "root": "piper",
+      "condition": "clean",
+      "role": "pos",
+      "nominal_margin": -0.07334522440388014,
+      "frontend_margin": 2.2052188108015542,
+      "path_mass": {
+        "base": -35.25234401076741,
+        "nominal_st": -35.17899878636353,
+        "frontend_sd": -37.45756282156896
+      }
+    },
+    {
+      "root": "piper",
+      "condition": "clean",
+      "role": "suffix",
+      "nominal_margin": -11.907356112163455,
+      "frontend_margin": 1.318308161922694,
+      "path_mass": {
+        "base": -30.927638825245616,
+        "nominal_st": -19.02028271308216,
+        "frontend_sd": -32.24594698716831
+      }
+    },
+    {
+      "root": "piper",
+      "condition": "white5",
+      "role": "pos",
+      "nominal_margin": 3.131695253752813,
+      "frontend_margin": 5.118649966794731,
+      "path_mass": {
+        "base": -12.799663269081666,
+        "nominal_st": -15.93135852283448,
+        "frontend_sd": -17.918313235876397
+      }
+    },
+    {
+      "root": "piper",
+      "condition": "white5",
+      "role": "suffix",
+      "nominal_margin": 4.252677158138121,
+      "frontend_margin": 6.016840597973968,
+      "path_mass": {
+        "base": -4.565188278529125,
+        "nominal_st": -8.817865436667246,
+        "frontend_sd": -10.582028876503093
+      }
+    }
+  ]
+}

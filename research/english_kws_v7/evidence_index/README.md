@@ -1745,3 +1745,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1332 全分词对称消融及词尾波形回归](all_segmentations/ALL_SEGMENTATIONS.zh-CN.md)：等长最短max白噪CHECK6→12/16，全路径无新增；真实截断窗2例越阈值，仅完整边界rescue可阻止；未晋升。
 
 - [V1333 新词尾声学拒绝与物理前缀](boundary_guard/BOUNDARY_GUARD.zh-CN.md)：冻结CHECK suffix0/32正、独立phone4/32，清洁尾部14→白噪4/16；停止同板拟合。
+
+- [V1334 尾部局部噪声与等能量sham](tail_relief/TAIL_RELIEF.zh-CN.md)：CHECK独立phone完整1→4/8、sham仍1，固定归一化一致，跨观察器未支持；不晋升。

@@ -1,0 +1,9 @@
+{
+ "base":"75df1e10928672d4b87ed4d75025dbda964ae74c",
+ "scope":"Exposed V1333 tail masking mechanism, no new acceptance, no training.",
+ "pairs":"CAL pack,pike,cane,bus; CHECK dime,town,face,phase. Both synthesis roots, 16 word-pair origins, each base/suffix actual clean and same V1333 white noise. No excluded rows.",
+ "tail":"Extract nominal suffix duration from archived native generator IDs/durations, expand 20ms either side and minimum 80ms centered. Shared physical mask based on suffix role applied to both roles. Same-length sham in carrier immediately before earlier body start, 20ms gap; if unavailable mark infeasible. Native markers are not independently verified waveform truth.",
+ "noise":"Reproduce raw V1333 pair shared noise seed, common gain, exact baseline clean/noisy PCM. Tail and sham 10ms cosine tapers, choose 90% of smaller maximum removable noise energy, solve each attenuation for same removed energy. Preserve signal and gain, no clipping or re-normalization in preparation. Report quantized energy balance and tail local broadband/high-band SNR.",
+ "observer":"Same locked TIMIT, exact CTC variants and nominal pair-union ±80ms physical window as V1333. For each tail/sham PCM, two actual inference arms per utterance: its own mean/scale, and same baseline white5 mean/scale fixed per role. Baseline cached identical. Pair rank, median separation and center, base/suffix accuracy and full pairs by split/root. No threshold.",
+ "mismatch":"Piper faced row58 and reciprocal base, both conditions and Kitten analog: score nominal /st/ and frontend /sd/ on same archived logits; no old result alteration."
+}
