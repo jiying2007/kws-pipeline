@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1330
+    1331
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16455,6 +16455,19 @@
         "同V1329曝光144条件、72对、6词族。NeMo末blank与末label替代策略fixture .144<.150 vs .744>.150，800组穷举、4测试普通/O/OO。实际14274次逐帧joiner，末策略翻转2/432；matched clean/white/protected两词正确40/34/40，swapped40/34/40，blank40/31/40；正确且胜empty matched35/11/29 vs blank1/0/1。固定12词真实23520 joiner，原两词mass精确相等，top1 40/21/40，且胜empty35/11/29，完整对11/3/9；缺席外词胜empty0/1/0。96真实encoder波形切除重跑、3172 joiner；48clean相对40→body37/sham38，正确且胜empty35→2/23，ref-empty下降中位15.221/3.879，44/48体窗低于sham，sham能量删除中位35.5%>body21.1%。无阈值拟合，12词非open posterior，empty非自然负例，不能晋升。聚合SHA c82f2d6d152f13467e4fec998918fd93fe94cfa05ad62ecdb4b4622d036df183；12词SHA e07e9ed40a6f44ea42a5357e2859087403adaa6389e9d8d4b12c2064ae87269c；波形SHA 151fd9936bbaaabe027aacc2c534c3833ae3d870e3b5564080d5d0456b74d36e。"
       ],
       "next_step": "保留严格格、绝对拒绝与波形工具；固定名义体窗和预测器不是线上定位。新未曝光词族和独立声源预登记开放背景竞争、连续未知词拒绝及阈值CAL/CHECK，合成科研不降V3，绝不以相对排名作为训练准入。"
+    },
+    {
+      "id": "V1331",
+      "versions": [
+        1331
+      ],
+      "title": "独立CAL/CHECK无标注扫描与TDT有限开放竞争观察",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "96新原音、288真实encoder、344367 joiner、8028扫描窗、79876精确格，128448评分和4608查询极值复算；4测试普通/O/OO。独立词族voice分割、两根共享、部分旧音素子路径，Piper48/48名义IPA、Kitten16/16单音素差。CAL 96pos/48负，冻结empty-only disabled、competition阈值0。CAL free47/96错0，competition57/96错2，负0/48；CHECK free70/96错0，competition38/96错1，负0/48。CHECK无冻结晋升，真实FAR和SSC305不运行。追因诊断：34条greedy正确但固定格遗漏，其中29条native同词不同tokenization、3条无完整同词窗口；用同一已评分native同词路径与最少piece max，不新推理不调阈值，CAL57→60错2→1，CHECK38→67错1、负0/48，曝光诊断不算通过。冻结SHA 0d09ba709650602c8038099012ab42292553e383a8beba21ac012adc76cf66c2；聚合SHA 1e0ae2b9f4096e4e518e85eeea86ba0936e96be20ab21d5d344719571e333f0f；追因SHA a04252a456cdc818eb638694b72131a97dbc261d72950669a2743fc8770cb415。"
+      ],
+      "next_step": "淘汰最少piece单路径；预登记原生SentencePiece或多tokenization TDT格，整段真实开放背景及连续负例拒绝，重新独立CAL/CHECK，再考虑因果蒸馏；不使用曝光CHECK做门禁与训练标签准入。"
     }
   ]
 }

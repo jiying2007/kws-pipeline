@@ -1,0 +1,34 @@
+{
+  "piper": {
+    "CAL|pos": {
+      "n": 16,
+      "strict": 16
+    },
+    "CHECK|pos": {
+      "n": 16,
+      "strict": 16
+    },
+    "CAL|negative": {
+      "n": 8,
+      "strict": 8
+    },
+    "CHECK|negative": {
+      "n": 8,
+      "strict": 8
+    }
+  },
+  "kitten": {
+    "CAL": {
+      "pairs": 8,
+      "one_phone": 8,
+      "same_ids": 0
+    },
+    "CHECK": {
+      "pairs": 8,
+      "one_phone": 8,
+      "same_ids": 0
+    }
+  },
+  "piper_mismatch": [],
+  "scope": "No exclusion; nominal IPA contract and direct recipe, not phonetic truth."
+}

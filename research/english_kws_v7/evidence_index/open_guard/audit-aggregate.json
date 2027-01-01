@@ -1,0 +1,17 @@
+{
+  "scope": "Full independent arithmetic and manifest replay, not fresh inference.",
+  "splits": {
+    "CAL": {
+      "rows": 144,
+      "windows": 4050,
+      "score_checks": 64800,
+      "query_checks": 2304
+    },
+    "CHECK": {
+      "rows": 144,
+      "windows": 3978,
+      "score_checks": 63648,
+      "query_checks": 2304
+    }
+  }
+}

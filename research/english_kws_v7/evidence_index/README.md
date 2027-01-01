@@ -1739,3 +1739,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1329 原生TDT编码及虚拟时序slot](native_tdt/NATIVE_TDT.zh-CN.md)：原生与2 slot旧噪声迁移30/34，独立白噪完整词仍0；不晋升。
 
 - [V1330 TDT固定词符格及真实波形干预](tdt_prefix/PREFIX.zh-CN.md)：白噪12词竞争21/48，体窗切除相对排序仍37/48而绝对支持降2/48；不晋升。
+
+- [V1331 独立CAL/CHECK无标注拒绝扫描](open_guard/OPEN_GUARD.zh-CN.md)：CHECK固定格38/96，对比free70/96；同词原生分词曝光追因67/96，拒绝固定最少piece。

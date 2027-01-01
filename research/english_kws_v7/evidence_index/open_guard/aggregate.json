@@ -1,0 +1,899 @@
+{
+  "scope": "Fresh-family/voice split, ordinary single-utterance winner; closed finite candidate alternative plus unconstrained greedy substring; no full open posterior or event FAR.",
+  "frozen": {
+    "empty_only": {
+      "threshold": null,
+      "n_pos": 96,
+      "n_neg": 48,
+      "hit": 0,
+      "wrong": 0,
+      "mislocated": 0,
+      "miss": 96,
+      "false": 0,
+      "reject": 48
+    },
+    "competition": {
+      "threshold": 0,
+      "n_pos": 96,
+      "n_neg": 48,
+      "hit": 57,
+      "wrong": 2,
+      "mislocated": 0,
+      "miss": 37,
+      "false": 0,
+      "reject": 48
+    }
+  },
+  "cal_receipt_sha": "16eab83fb60a5952b0b3533e48254d3ac371cf37dbc8c57f805ca090270c9c41",
+  "protocol_sha": "8d6679a2a9e4e6fb2e375b92fee5e3964b8a612c4157bb2d75ba54b011900bd0",
+  "splits": {
+    "CAL": {
+      "actual_encoders": 144,
+      "joiner_calls": 171905,
+      "windows": 4050,
+      "exact_dp": 40283,
+      "metrics": {
+        "empty_only": {
+          "all": {
+            "n_pos": 96,
+            "n_neg": 48,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 96,
+            "false": 0,
+            "reject": 48
+          },
+          "clean": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 32,
+            "false": 0,
+            "reject": 16
+          },
+          "kitten": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 48,
+            "false": 0,
+            "reject": 24
+          },
+          "family8": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family9": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "white5": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 32,
+            "false": 0,
+            "reject": 16
+          },
+          "protected0": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 32,
+            "false": 0,
+            "reject": 16
+          },
+          "family10": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family11": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family0": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "family1": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "family2": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "family3": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "piper": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 48,
+            "false": 0,
+            "reject": 24
+          }
+        },
+        "competition": {
+          "all": {
+            "n_pos": 96,
+            "n_neg": 48,
+            "hit": 57,
+            "wrong": 2,
+            "mislocated": 0,
+            "miss": 37,
+            "false": 0,
+            "reject": 48
+          },
+          "clean": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 23,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 8,
+            "false": 0,
+            "reject": 16
+          },
+          "kitten": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 37,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 10,
+            "false": 0,
+            "reject": 24
+          },
+          "family8": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family9": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "white5": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 16,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 16,
+            "false": 0,
+            "reject": 16
+          },
+          "protected0": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 18,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 13,
+            "false": 0,
+            "reject": 16
+          },
+          "family10": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family11": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family0": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 14,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 10,
+            "false": 0,
+            "reject": 0
+          },
+          "family1": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 8,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 15,
+            "false": 0,
+            "reject": 0
+          },
+          "family2": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 18,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 6,
+            "false": 0,
+            "reject": 0
+          },
+          "family3": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 17,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 6,
+            "false": 0,
+            "reject": 0
+          },
+          "piper": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 20,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 27,
+            "false": 0,
+            "reject": 24
+          }
+        },
+        "greedy": {
+          "all": {
+            "n_pos": 96,
+            "n_neg": 48,
+            "hit": 47,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 49,
+            "false": 0,
+            "reject": 48
+          },
+          "clean": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 22,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 10,
+            "false": 0,
+            "reject": 16
+          },
+          "kitten": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 31,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 17,
+            "false": 0,
+            "reject": 24
+          },
+          "family8": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family9": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "white5": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 10,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 22,
+            "false": 0,
+            "reject": 16
+          },
+          "protected0": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 15,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 17,
+            "false": 0,
+            "reject": 16
+          },
+          "family10": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family11": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family0": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 9,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 15,
+            "false": 0,
+            "reject": 0
+          },
+          "family1": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 10,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 14,
+            "false": 0,
+            "reject": 0
+          },
+          "family2": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 13,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 11,
+            "false": 0,
+            "reject": 0
+          },
+          "family3": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 15,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 9,
+            "false": 0,
+            "reject": 0
+          },
+          "piper": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 16,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 32,
+            "false": 0,
+            "reject": 24
+          }
+        }
+      }
+    },
+    "CHECK": {
+      "actual_encoders": 144,
+      "joiner_calls": 172462,
+      "windows": 3978,
+      "exact_dp": 39593,
+      "metrics": {
+        "empty_only": {
+          "all": {
+            "n_pos": 96,
+            "n_neg": 48,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 96,
+            "false": 0,
+            "reject": 48
+          },
+          "clean": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 32,
+            "false": 0,
+            "reject": 16
+          },
+          "kitten": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 48,
+            "false": 0,
+            "reject": 24
+          },
+          "family12": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family13": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "white5": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 32,
+            "false": 0,
+            "reject": 16
+          },
+          "protected0": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 32,
+            "false": 0,
+            "reject": 16
+          },
+          "family14": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family15": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family4": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "family5": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "family6": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "family7": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "piper": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 48,
+            "false": 0,
+            "reject": 24
+          }
+        },
+        "competition": {
+          "all": {
+            "n_pos": 96,
+            "n_neg": 48,
+            "hit": 38,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 57,
+            "false": 0,
+            "reject": 48
+          },
+          "clean": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 13,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 19,
+            "false": 0,
+            "reject": 16
+          },
+          "kitten": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 22,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 26,
+            "false": 0,
+            "reject": 24
+          },
+          "family12": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family13": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "white5": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 13,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 19,
+            "false": 0,
+            "reject": 16
+          },
+          "protected0": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 12,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 19,
+            "false": 0,
+            "reject": 16
+          },
+          "family14": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family15": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family4": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 20,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 4,
+            "false": 0,
+            "reject": 0
+          },
+          "family5": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 24,
+            "false": 0,
+            "reject": 0
+          },
+          "family6": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 18,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 6,
+            "false": 0,
+            "reject": 0
+          },
+          "family7": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 0,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 23,
+            "false": 0,
+            "reject": 0
+          },
+          "piper": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 16,
+            "wrong": 1,
+            "mislocated": 0,
+            "miss": 31,
+            "false": 0,
+            "reject": 24
+          }
+        },
+        "greedy": {
+          "all": {
+            "n_pos": 96,
+            "n_neg": 48,
+            "hit": 70,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 26,
+            "false": 0,
+            "reject": 48
+          },
+          "clean": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 28,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 4,
+            "false": 0,
+            "reject": 16
+          },
+          "kitten": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 39,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 9,
+            "false": 0,
+            "reject": 24
+          },
+          "family12": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family13": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "white5": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 20,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 12,
+            "false": 0,
+            "reject": 16
+          },
+          "protected0": {
+            "n_pos": 32,
+            "n_neg": 16,
+            "hit": 22,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 10,
+            "false": 0,
+            "reject": 16
+          },
+          "family14": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family15": {
+            "n_pos": 0,
+            "n_neg": 12,
+            "hit": 0,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 0,
+            "false": 0,
+            "reject": 12
+          },
+          "family4": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 19,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 5,
+            "false": 0,
+            "reject": 0
+          },
+          "family5": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 20,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 4,
+            "false": 0,
+            "reject": 0
+          },
+          "family6": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 19,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 5,
+            "false": 0,
+            "reject": 0
+          },
+          "family7": {
+            "n_pos": 24,
+            "n_neg": 0,
+            "hit": 12,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 12,
+            "false": 0,
+            "reject": 0
+          },
+          "piper": {
+            "n_pos": 48,
+            "n_neg": 24,
+            "hit": 31,
+            "wrong": 0,
+            "mislocated": 0,
+            "miss": 17,
+            "false": 0,
+            "reject": 24
+          }
+        }
+      }
+    }
+  }
+}
