@@ -1,0 +1,126 @@
+{
+  "scope": "12 fixed named word token paths (10 foreign per row), not open posterior; exact original pair mass parity, matched prefix.",
+  "joiner_calls": 23520,
+  "metrics": {
+    "clean": {
+      "n": 48,
+      "top1": 40,
+      "top1_and_empty": 35,
+      "pair_complete": 11,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "clean|held_HH": {
+      "n": 24,
+      "top1": 24,
+      "top1_and_empty": 23,
+      "pair_complete": 11,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "clean|kitten": {
+      "n": 24,
+      "top1": 20,
+      "top1_and_empty": 18,
+      "pair_complete": 6,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "clean|piper": {
+      "n": 24,
+      "top1": 20,
+      "top1_and_empty": 17,
+      "pair_complete": 5,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "clean|held_TH": {
+      "n": 24,
+      "top1": 16,
+      "top1_and_empty": 12,
+      "pair_complete": 0,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "protected0": {
+      "n": 48,
+      "top1": 40,
+      "top1_and_empty": 29,
+      "pair_complete": 9,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "protected0|held_HH": {
+      "n": 24,
+      "top1": 24,
+      "top1_and_empty": 20,
+      "pair_complete": 9,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "protected0|kitten": {
+      "n": 24,
+      "top1": 20,
+      "top1_and_empty": 17,
+      "pair_complete": 6,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "protected0|piper": {
+      "n": 24,
+      "top1": 20,
+      "top1_and_empty": 12,
+      "pair_complete": 3,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "protected0|held_TH": {
+      "n": 24,
+      "top1": 16,
+      "top1_and_empty": 9,
+      "pair_complete": 0,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "white5": {
+      "n": 48,
+      "top1": 21,
+      "top1_and_empty": 11,
+      "pair_complete": 3,
+      "any_foreign_over_empty": 1,
+      "foreign_over_empty": 1
+    },
+    "white5|held_HH": {
+      "n": 24,
+      "top1": 15,
+      "top1_and_empty": 8,
+      "pair_complete": 2,
+      "any_foreign_over_empty": 1,
+      "foreign_over_empty": 1
+    },
+    "white5|kitten": {
+      "n": 24,
+      "top1": 8,
+      "top1_and_empty": 4,
+      "pair_complete": 0,
+      "any_foreign_over_empty": 1,
+      "foreign_over_empty": 1
+    },
+    "white5|piper": {
+      "n": 24,
+      "top1": 13,
+      "top1_and_empty": 7,
+      "pair_complete": 3,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    },
+    "white5|held_TH": {
+      "n": 24,
+      "top1": 6,
+      "top1_and_empty": 3,
+      "pair_complete": 1,
+      "any_foreign_over_empty": 0,
+      "foreign_over_empty": 0
+    }
+  }
+}

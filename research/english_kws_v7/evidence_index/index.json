@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1329
+    1330
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16442,6 +16442,19 @@
         "48新普通原音、144新条件；440合成TRAIN+96旧迁移+144独立评价=680原生encoder前向，另12条原生parity文本/token12/12、时标11/12。144新增W2V+1校验；五头1920更新、七头4760读出、1008精确三分布。全部680原生CTC最短路径可行。两个历史冻结头各96迁移posterior hash完全一致。新clean/white5/protected0各48：W2V20ms 23/0/2，W2V80ms×4 12/0/1，TDT80ms 10/0/7、×2 9/0/10、×4 3/0/3，历史冻结15/0/0及12/0/0。protected完整对TDT原生1/24、×2 2/24，其他0；旧噪声迁移9/12/30/34/27、历史13/20。直接TDT标准同音等价42/6/31，非独立观察器。所有白噪线性完整词0，白噪高带HH/TH中位-21.36/-22.46dB，保护高带约0。四专项测试普通/O/OO。聚合SHA 96fe44f3f658e916145ec4d24b499dcbdc8ac77662cfed4dd04c3cd271d31a86；三分布SHA f687118717b2147dd8039de410d0b5a06b5b93e519c7ebf48bf9bc810e504d8d。"
       ],
       "next_step": "保留细帧W2V清洁基线和TDT原生/×2噪声科研候选；直接验证TDT预测网络与词符上下文的开放集整段贡献，固定前缀/词符路径对照空历史，避免文本先验冒充声学真值；绝对拒绝与V3不降门禁，拒绝×4简单扩槽。"
+    },
+    {
+      "id": "V1330",
+      "versions": [
+        1330
+      ],
+      "title": "TDT固定词符格与预测历史交叉、12词竞争及真实波形切除",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "同V1329曝光144条件、72对、6词族。NeMo末blank与末label替代策略fixture .144<.150 vs .744>.150，800组穷举、4测试普通/O/OO。实际14274次逐帧joiner，末策略翻转2/432；matched clean/white/protected两词正确40/34/40，swapped40/34/40，blank40/31/40；正确且胜empty matched35/11/29 vs blank1/0/1。固定12词真实23520 joiner，原两词mass精确相等，top1 40/21/40，且胜empty35/11/29，完整对11/3/9；缺席外词胜empty0/1/0。96真实encoder波形切除重跑、3172 joiner；48clean相对40→body37/sham38，正确且胜empty35→2/23，ref-empty下降中位15.221/3.879，44/48体窗低于sham，sham能量删除中位35.5%>body21.1%。无阈值拟合，12词非open posterior，empty非自然负例，不能晋升。聚合SHA c82f2d6d152f13467e4fec998918fd93fe94cfa05ad62ecdb4b4622d036df183；12词SHA e07e9ed40a6f44ea42a5357e2859087403adaa6389e9d8d4b12c2064ae87269c；波形SHA 151fd9936bbaaabe027aacc2c534c3833ae3d870e3b5564080d5d0456b74d36e。"
+      ],
+      "next_step": "保留严格格、绝对拒绝与波形工具；固定名义体窗和预测器不是线上定位。新未曝光词族和独立声源预登记开放背景竞争、连续未知词拒绝及阈值CAL/CHECK，合成科研不降V3，绝不以相对排名作为训练准入。"
     }
   ]
 }
