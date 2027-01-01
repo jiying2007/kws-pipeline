@@ -1,0 +1,12 @@
+{
+ "base_staging": "ff56b4e0a93377826c494307bf50bafe7d9481ac",
+ "main": "6d61f15b1b9898f27c29a2e86303d8f8624db8a6",
+ "piper_graph_sha256": "10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195",
+ "piper_config_sha256": "b471dc60d2d8335e819c393d196d6fbf792817f40051257b269878505bc9afb3",
+ "piper_marked_graph_sha256": "de70f1613610e38c32faced9f67aa1ea152e0357c5ff873d30406f5597064bd1",
+ "kitten_revision": "a5632deac7d92f6178db814d933eba746a97f2dc",
+ "kitten_graph_sha256": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+ "kitten_voice_sha256": "48496124eef320b70ccf741d871e401889597d5e14e15e6b2116bdc6100f1a0c",
+ "kitten_vocabulary_sha256": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046",
+ "scope": "Existing open-source TTS assets; no actual target or human recording. Graph parity was verified in historical V1347 for the same marked Piper graph, not rerun here."
+}

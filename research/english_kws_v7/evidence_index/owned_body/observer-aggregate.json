@@ -1,0 +1,56 @@
+{
+  "scope": "CAL strict unprompted TDT spelling; no LOCKED, no phone truth or training filter; seam duplicate only decoded once",
+  "actual_inferences": 144,
+  "logical_rows": 192,
+  "model_sha": "928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353",
+  "groups": {
+    "piper|splice": {
+      "rows": 24,
+      "expected_only": 18,
+      "foil": 0,
+      "both": 0
+    },
+    "piper|isolated": {
+      "rows": 24,
+      "expected_only": 16,
+      "foil": 0,
+      "both": 0
+    },
+    "piper|intact": {
+      "rows": 24,
+      "expected_only": 20,
+      "foil": 0,
+      "both": 0
+    },
+    "piper|seam": {
+      "rows": 24,
+      "expected_only": 0,
+      "foil": 0,
+      "both": 0
+    },
+    "kitten|splice": {
+      "rows": 24,
+      "expected_only": 14,
+      "foil": 0,
+      "both": 0
+    },
+    "kitten|isolated": {
+      "rows": 24,
+      "expected_only": 18,
+      "foil": 0,
+      "both": 0
+    },
+    "kitten|intact": {
+      "rows": 24,
+      "expected_only": 22,
+      "foil": 0,
+      "both": 0
+    },
+    "kitten|seam": {
+      "rows": 24,
+      "expected_only": 0,
+      "foil": 0,
+      "both": 0
+    }
+  }
+}

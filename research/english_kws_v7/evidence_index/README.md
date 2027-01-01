@@ -1773,3 +1773,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1346 同头CAL/LOCKED与物理反事实](frozen_head/FROZEN_HEAD.zh-CN.md)：1536更新、CAL/LOCKED零正确，Little双角色全有统一query偏置，拒绝。
 
 - [V1347 实际最小对互易监督](reciprocal/RECIPROCAL.zh-CN.md)：2560更新，TRAIN双角色正确增加但LOCKED开放事件仍零，拒绝。
+
+- [V1348 物理词体拼接与泄露预检](owned_body/OWNED_BODY.zh-CN.md)：464真实合成、144独立最小对、144教师真实解码；拼接弱于完整句，擦槽角色相同，诊断不晋升。

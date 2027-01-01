@@ -1,0 +1,89 @@
+{
+  "scope": "TRAIN+CAL only. 10ms frame energy relative to max, no phoneme truth, no trimming; LOCKED kept unscored",
+  "groups": {
+    "piper|-30": {
+      "rows": 120,
+      "median_ms": [
+        30.0,
+        6.03125,
+        340.0
+      ],
+      "max_ms": [
+        70.0,
+        93.1875,
+        558.9375
+      ],
+      "active_over_640": 0
+    },
+    "piper|-40": {
+      "rows": 120,
+      "median_ms": [
+        10.0,
+        0.0,
+        390.5625
+      ],
+      "max_ms": [
+        50.0,
+        3.1875,
+        558.9375
+      ],
+      "active_over_640": 0
+    },
+    "piper|-50": {
+      "rows": 120,
+      "median_ms": [
+        0.0,
+        0.0,
+        395.5625
+      ],
+      "max_ms": [
+        10.0,
+        0.0,
+        568.9375
+      ],
+      "active_over_640": 0
+    },
+    "kitten|-30": {
+      "rows": 120,
+      "median_ms": [
+        290.0,
+        370.0,
+        315.0
+      ],
+      "max_ms": [
+        340.0,
+        455.0,
+        430.0
+      ],
+      "active_over_640": 0
+    },
+    "kitten|-40": {
+      "rows": 120,
+      "median_ms": [
+        280.0,
+        345.0,
+        355.0
+      ],
+      "max_ms": [
+        320.0,
+        405.0,
+        450.0
+      ],
+      "active_over_640": 0
+    },
+    "kitten|-50": {
+      "rows": 120,
+      "median_ms": [
+        270.0,
+        325.0,
+        405.0
+      ],
+      "max_ms": [
+        310.0,
+        395.0,
+        740.0
+      ],
+      "active_over_640": 10
+    }
+  }
+}

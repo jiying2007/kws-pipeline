@@ -1,0 +1,176 @@
+{
+  "scope": "CAL only, frozen historical heads, no training, no deployable event threshold; raw end vs -40dB shared active end vs nominal full sentence end",
+  "arms": {
+    "baseline_bce": {
+      "piper|splice_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 6,
+        "any_absolute_positive": 2,
+        "median_delta": 0.013727664947509766,
+        "median_abs_bias": 0.7956774532794952
+      },
+      "piper|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 1,
+        "median_delta": 0.0,
+        "median_abs_bias": 0.9459983557462692
+      },
+      "kitten|splice_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 8,
+        "any_absolute_positive": 2,
+        "median_delta": 0.1482912302017212,
+        "median_abs_bias": 1.7623781096190214
+      },
+      "kitten|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 1.2513882517814636
+      }
+    },
+    "baseline_recip": {
+      "piper|splice_active": {
+        "pairs": 12,
+        "both": 1,
+        "direction": 6,
+        "any_absolute_positive": 2,
+        "median_delta": 0.1049768477678299,
+        "median_abs_bias": 0.975166380405426
+      },
+      "piper|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 1.360471487045288
+      },
+      "kitten|splice_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 6,
+        "any_absolute_positive": 2,
+        "median_delta": -0.07934832572937012,
+        "median_abs_bias": 1.4408806208521128
+      },
+      "kitten|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 2.7601585388183594
+      }
+    },
+    "point_bce": {
+      "piper|splice_active": {
+        "pairs": 12,
+        "both": 2,
+        "direction": 8,
+        "any_absolute_positive": 10,
+        "median_delta": 0.03076969087123871,
+        "median_abs_bias": 0.2901731301099062
+      },
+      "piper|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 2,
+        "median_delta": 0.0,
+        "median_abs_bias": 0.2936851382255554
+      },
+      "kitten|splice_active": {
+        "pairs": 12,
+        "both": 2,
+        "direction": 7,
+        "any_absolute_positive": 2,
+        "median_delta": 0.12310546636581421,
+        "median_abs_bias": 0.8381951451301575
+      },
+      "kitten|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 1.1371428966522217
+      }
+    },
+    "point_recip": {
+      "piper|splice_active": {
+        "pairs": 12,
+        "both": 3,
+        "direction": 8,
+        "any_absolute_positive": 5,
+        "median_delta": 0.33467089757323265,
+        "median_abs_bias": 1.1732390820980072
+      },
+      "piper|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 0.4834195375442505
+      },
+      "kitten|splice_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 6,
+        "any_absolute_positive": 0,
+        "median_delta": 0.14850002527236938,
+        "median_abs_bias": 1.3112341165542603
+      },
+      "kitten|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 0.8600516319274902
+      }
+    },
+    "geometry_recip": {
+      "piper|splice_active": {
+        "pairs": 12,
+        "both": 1,
+        "direction": 5,
+        "any_absolute_positive": 0,
+        "median_delta": -0.002051994204521179,
+        "median_abs_bias": 0.02867281436920166
+      },
+      "piper|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 0.05301636457443237
+      },
+      "kitten|splice_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 6,
+        "any_absolute_positive": 0,
+        "median_delta": -0.0002447962760925293,
+        "median_abs_bias": 0.017549917101860046
+      },
+      "kitten|seam_active": {
+        "pairs": 12,
+        "both": 0,
+        "direction": 0,
+        "any_absolute_positive": 0,
+        "median_delta": 0.0,
+        "median_abs_bias": 0.05307215452194214
+      }
+    }
+  },
+  "actual_matrix_rows": 240
+}

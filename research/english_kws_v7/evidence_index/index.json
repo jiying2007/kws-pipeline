@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1347
+    1348
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16692,6 +16692,21 @@
         "CAL物理配对擦body/sham18 pair、6几何不足，90真相同byte prefix改未来hidden/logit误差0；Piper baseline_recip交互中位.715→.105/1.263；Kitten point_recip .271→.644/.271，擦body双正确2→4/12，不支持稳定局部因果；等长度非等能量，geometry近0。候选均拒绝。head SHA baseline_bce cc2317cdebb24c4e6bbeddee4edcd92aac7f4b702f2b026d72f073c5fd19de5a，baseline_recip c2379d5f59f06e9304cc05c9c7e5b50f72a4f4cfc00e0e5b767d52aa7d7218fd，point_bce 8bdc614cc00558e082d91bde0807a34b11e65bcf107a84fbcd73826e7753ea74，point_recip 76f8d7994219dbec56c92c5c928db635b1b264793fb90fc6c33226c58c3e09ef，geometry_recip d7dedfe1d5d715fcc09ab7b3c8ca07fc3c563d66377fb8a4d11c455ac4823943。CAL freeze 2ea205ff9f27dbcfbd342c3f13f625b02d80ea81e775ff58550a35c6075b4215；LOCKED pair b5115fffcb95153e7a240343fbffa970e0ccd165952a9a9c355f5920f9800729；LOCKED事件 dc0529231dc77e5c8d6e041ee3bc9d3b2dbb42997c8deac5c5b99e8954a9acc7；控制 b2fa0d344797741d8ed3b73b470bce4357fada003b9a290f6b33e8ca09102ae2。"
       ],
       "next_step": "停止同小词板loss堆叠。物理可确定词界合成拼接与更广多音素上下文训练，真正完整句独立板验证跨合成形态迁移和开放事件；不得把拼接当自然语音，不降V3，不晋升。"
+    },
+    {
+      "id": "V1348",
+      "versions": [
+        1348
+      ],
+      "title": "实际词体物理插入与完整句/擦槽对照",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V1347双正确7→11/48但方向39→34、交互中位.365→.291、公共query偏置中位.704→.575，point双正确8→5且方向36→28；geometry方向31但双正确0。对2×2实际回执分解d与b，不重训或拟合门。",
+        "实际464 TTS图推理、24新词族与既往415 body查无重叠，TRAIN96配对、CAL/LOCKED各24配对，词首/中间元音/末音各1目标1非意图。两根Piper独立声线640/641→642→643，Kitten训练Edith/Frank、两板Eleanor共用训练外声；固定2秒槽，成对相同随机偏移、载句与间隔；独立完整句、原始孤立体插槽、擦除三臂。144对864实际PCM，零rail，跨split原始PCM SHA交集0、144擦槽配对角色逐样本相同，非排除所有跨族拼接伪迹。原始总长Piper中位406.4ms、Kitten975ms；TRAIN+CAL每根120 −40dB前/后低能Piper10/0、Kitten280/345ms，活动390.6/355ms；全体不裁剪，能量范围非音素真值。",
+        "冻结头CAL24对×5臂×3处理360实际2×2矩阵，加共用−40dB活动端/擦槽240矩阵。Kitten raw→active baseline方向2→8/12但双正确0，point BCE双正确0→2/12、方向8→7，geometry方向2→6双正确0；擦槽两role分数误差≤1e−6，Piper baseline BCE1/12和point BCE2/12仍有分数>0（非回调）。独立Parakeet TDT144实际推理/192逻辑行，严格期望词完整42/48、孤立34/48、拼接32/48、擦槽0，所有foil0。四测试普通/O/OO；不删除弱观察器行，不晋升。LOCKED在V1348不评分。"
+      ],
+      "next_step": "在实际新词体构造上比较同预算完整句、拼接、混合与相同擦槽负例；完整句独立新板为主，不把生成器时标或能量端点当真实音素边界，保留V3不降门。"
     }
   ]
 }

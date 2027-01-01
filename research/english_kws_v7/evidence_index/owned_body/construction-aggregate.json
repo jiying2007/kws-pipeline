@@ -1,0 +1,55 @@
+{
+  "scope": "physical slot and exact raw isolated insertion known; role-matched erased support only; does not rule out seam artifacts between splice and natural sentences",
+  "manifest_sha": "d37768c6aba72638954772ce1208b668bc4d904ebd4da8f03802acc4ce43aac0",
+  "audio_sha": "10d361793d5e1ad1bb1064b4ce27bdbfaa66de0c585c652cf953e99408bebbd3",
+  "pairs": 144,
+  "stats": {
+    "TRAIN|piper": {
+      "rows": 288,
+      "rails": 0,
+      "role_identical_seams": 48
+    },
+    "TRAIN|kitten": {
+      "rows": 288,
+      "rails": 0,
+      "role_identical_seams": 48
+    },
+    "CAL|piper": {
+      "rows": 72,
+      "rails": 0,
+      "role_identical_seams": 12
+    },
+    "CAL|kitten": {
+      "rows": 72,
+      "rails": 0,
+      "role_identical_seams": 12
+    },
+    "LOCKED|piper": {
+      "rows": 72,
+      "rails": 0,
+      "role_identical_seams": 12
+    },
+    "LOCKED|kitten": {
+      "rows": 72,
+      "rails": 0,
+      "role_identical_seams": 12
+    }
+  },
+  "body_total_ms": {
+    "piper": [
+      313.5,
+      406.375,
+      568.9375
+    ],
+    "kitten": [
+      875.0,
+      975.0,
+      1075.0
+    ]
+  },
+  "unique_pcm_by_split": {
+    "TRAIN": 384,
+    "CAL": 96,
+    "LOCKED": 96
+  }
+}
