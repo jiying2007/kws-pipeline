@@ -1,0 +1,36 @@
+{
+  "hard": {
+    "clean": {
+      "frames": 2188,
+      "correct": 1562,
+      "macro": 0.4968201662541485
+    },
+    "white5": {
+      "frames": 2088,
+      "correct": 1124,
+      "macro": 0.35677902000268763
+    },
+    "white10": {
+      "frames": 2290,
+      "correct": 1370,
+      "macro": 0.4204571503764783
+    }
+  },
+  "soft": {
+    "clean": {
+      "frames": 2188,
+      "correct": 1535,
+      "macro": 0.49393614286546333
+    },
+    "white5": {
+      "frames": 2088,
+      "correct": 1169,
+      "macro": 0.3648283987718944
+    },
+    "white10": {
+      "frames": 2290,
+      "correct": 1405,
+      "macro": 0.4279434346390706
+    }
+  }
+}

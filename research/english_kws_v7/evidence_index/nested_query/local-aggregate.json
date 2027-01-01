@@ -1,0 +1,89 @@
+{
+  "arms": {
+    "hard": {
+      "by_condition": {
+        "clean": {
+          "rows": 48,
+          "oracle_rank": 24,
+          "mean_oracle_right": 0,
+          "mean_oracle_sibling": 0,
+          "mean_oracle_unrelated": 0,
+          "mean_hit": 0,
+          "mean_events": 0,
+          "weak_oracle_right": 0,
+          "weak_oracle_sibling": 0,
+          "weak_oracle_unrelated": 0,
+          "weak_hit": 0,
+          "weak_events": 0,
+          "phone_mark_correct": 1646,
+          "phone_mark_total": 3996,
+          "macro_phone_mark_acc": 0.318119646338006
+        },
+        "white5": {
+          "rows": 48,
+          "oracle_rank": 19,
+          "mean_oracle_right": 0,
+          "mean_oracle_sibling": 0,
+          "mean_oracle_unrelated": 0,
+          "mean_hit": 0,
+          "mean_events": 0,
+          "weak_oracle_right": 0,
+          "weak_oracle_sibling": 0,
+          "weak_oracle_unrelated": 0,
+          "weak_hit": 0,
+          "weak_events": 0,
+          "phone_mark_correct": 935,
+          "phone_mark_total": 3996,
+          "macro_phone_mark_acc": 0.19102901615347517
+        }
+      },
+      "prefix_max_abs": 0.0,
+      "host_torch_ms_per_second_median": 0.7096939953044057,
+      "host_p95": 1.1469355544249993,
+      "rows": 96
+    },
+    "soft": {
+      "by_condition": {
+        "clean": {
+          "rows": 48,
+          "oracle_rank": 21,
+          "mean_oracle_right": 0,
+          "mean_oracle_sibling": 0,
+          "mean_oracle_unrelated": 0,
+          "mean_hit": 0,
+          "mean_events": 0,
+          "weak_oracle_right": 0,
+          "weak_oracle_sibling": 0,
+          "weak_oracle_unrelated": 0,
+          "weak_hit": 0,
+          "weak_events": 0,
+          "phone_mark_correct": 1636,
+          "phone_mark_total": 3996,
+          "macro_phone_mark_acc": 0.32567043205934854
+        },
+        "white5": {
+          "rows": 48,
+          "oracle_rank": 20,
+          "mean_oracle_right": 0,
+          "mean_oracle_sibling": 0,
+          "mean_oracle_unrelated": 0,
+          "mean_hit": 0,
+          "mean_events": 0,
+          "weak_oracle_right": 0,
+          "weak_oracle_sibling": 0,
+          "weak_oracle_unrelated": 0,
+          "weak_hit": 0,
+          "weak_events": 0,
+          "phone_mark_correct": 1001,
+          "phone_mark_total": 3996,
+          "macro_phone_mark_acc": 0.20124143565466146
+        }
+      },
+      "prefix_max_abs": 0.0,
+      "host_torch_ms_per_second_median": 0.5639315058942884,
+      "host_p95": 0.9623727557482197,
+      "rows": 96
+    }
+  },
+  "scope": "Independent fresh ordinary synthetic words and held-out Kitten voice relative to training, one generator root only. Mark accuracy is not human truth. Fixed thresholds uncalibrated, 480ms trailing window, 40ms stride, strict nominal end to end+500ms, no reset within each clip; isolated carrier sentences are not continuous FAR."
+}
