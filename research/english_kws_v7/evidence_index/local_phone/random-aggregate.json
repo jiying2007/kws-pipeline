@@ -1,0 +1,16 @@
+{
+  "graph_sha": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+  "stochastic_nodes": [
+    {
+      "name": "/RandomNormalLike",
+      "op": "RandomNormalLike",
+      "seed": []
+    }
+  ],
+  "actual_rerenders": 576,
+  "exact": 0,
+  "same_length": 576,
+  "max_lsb": 4589,
+  "median_per_clip_max_lsb": 999.0,
+  "scope": "Unseeded RandomNormalLike in pinned graph; same-ID actual PCM differs. Reuse preserved raw bytes; not a claim that every difference is solely random noise."
+}

@@ -1781,3 +1781,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1350 查询全音素覆盖与非意图网格](query_coverage/QUERY_COVERAGE.zh-CN.md)：1344真实TTS、1536更新，修复未见query行混淆、开放召回仍零，拒绝晋升。
 
 - [V1351 路径终端质量及释放诊断](completion/COMPLETION.zh-CN.md)：213840实际查询，时间所有权有缺陷但零误召回仍零。
+
+- [V1352 广覆盖局部音素encoder](local_phone/LOCAL_PHONE.zh-CN.md)：1026同ID再合成绑定、2304更新、1536新CHECK推理；局部收益但整词弱，不晋升。

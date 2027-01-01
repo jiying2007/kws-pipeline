@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1351
+    1352
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16752,6 +16752,21 @@
         "固定6种近期归一化z替换或log近期mass相对null惩罚4/16/32格，不重训，无筛选，所有CAL零误0正；旧endpoint20误预算0正，替换4格1正3误、惩罚16格3正6误；grid惩罚4格1正5误、16格2正17误。P95惩罚4格endpoint24正349误、grid14正295误。两旧和直接近期读法均8/8 cell正峰中位低于背景P95；惩罚虽部分改善margin但Open误增，无晋升。保留V1350旧结果。"
       ],
       "next_step": "时间归属可复用但非充分，优先新广覆盖真实合成音频编码器局部phone表征，独立新词和绝对声学验证，不降门，不训练目标。"
+    },
+    {
+      "id": "V1352",
+      "versions": [
+        1352
+      ],
+      "title": "广覆盖实际局部因果音素encoder训练与新词证据",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V1350准入513实际pair/1026orig为恢复native局部duration需要实rerender。Piper450与旧PCM逐样本同SHA并复用旧clean/5dB，Kitten576同ID实际0/576字节同、长度576相同、最大4589LSB/逐clip最大差中位999，图含未seed RandomNormalLike；保存新原始和对应native时标/共享5dB，不将新标记套旧PCM。实际1026orig/2052views/39phone及外pad类全有标签，固定10ms release，40ms滞后20ms重叠，内部未知不当OTHER。2052实际feature216232可标记帧、11124 critical帧；零rail。",
+        "预冻结新CHECK24普通最小对，起/中/末各8，39phone且critical类别39，词与V1350/V1348及去stress路径 disjoint、旧body词排除；Piper654训练外声，KittenEleanor训练外共用历史held（非新根），say...clearly/repeat...please两载句。各根96原创共192、clean/5dB384视图、Piper32未配准保留总分母/Kitten全配准。标记仅生成器代理，本轮无独立大观察器/真人真值。3同23400参数encoder scratch dense/warm dense/warm dense+局部期望foil pair项，固定旧归一化，同768步/臂8对，2304真实更新/18432pair instances/36864训练examples，每臂1295941有效帧/12288局部项（仅warm_pair入loss）。",
+        "四模型1536实际新CHECK forward，严格位置总1392（1252native支持）frozen184→scratch266/warm dense286/warm pair294，clean109→173/179/188，5dB75→93/107/106（各696）。critical双角色正确相对82→99/98/105，绝对13→20/19/23（192pair）；5dB绝对4→5/4/5（96pair）。完整词逐phone全top0→5/6/5（384）；词体有序path双相对84→99/95/94，固定词体open代理双正确0→1/2/2（192）；非全流FAR。±80ms诊断绝对局部top65→147/167/166。局部收益真实但整词弱，warm_pair/warm_dense研究候选非晋升；不调门。3 tests及实schedule/feature/fit核验普通/O/OO，32实际同byte prefix改未来hidden/logit差0。Host同23400参数同19.754s三次CPU/墙钟中位 frozen11.06/1.95、scratch16.67/2.70、warm12.22/2.10、pair13.43/2.30ms/s，native线程未控非SSC305。SHA scratch d8146299af9afd0451c348456139d5e8130d96656a3992430ad0481ab59d89fa，warm dense8651586e76733330b34250de4196259e17ef0155a6e2a4a84549f31d0cae8cb7，warm pair a06324598fb71123db3e947d8dfaf6b3a2e7966ffae340c37938f77f365c1606。CHECK回执5f70ea0bfb6687502b7b62f94bd763060e66ec3d80c20c7511c12e6ce9b0168d。"
+      ],
+      "next_step": "选局部研究encoder，不宣称模型终验；先新强独立观察器校验语音与局部边界，完成词路径/开放拒绝训练及新独立连续板，保留V3及目标隔离。"
     }
   ]
 }

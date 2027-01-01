@@ -1,0 +1,22 @@
+{
+  "frozen": {
+    "fixtures": 8,
+    "max_hidden_delta": 0.0,
+    "max_logit_delta": 0.0
+  },
+  "scratch_dense": {
+    "fixtures": 8,
+    "max_hidden_delta": 0.0,
+    "max_logit_delta": 0.0
+  },
+  "warm_dense": {
+    "fixtures": 8,
+    "max_hidden_delta": 0.0,
+    "max_logit_delta": 0.0
+  },
+  "warm_pair": {
+    "fixtures": 8,
+    "max_hidden_delta": 0.0,
+    "max_logit_delta": 0.0
+  }
+}

@@ -1,0 +1,3 @@
+PASS 2052 train views 513 pairs 768 updates per arm {'examples': 12288, 'valid_frames': 1295941, 'critical_local_terms': 12288, 'pairs': 6144} new CHECK critical inventory 39
+PASS 2052 train views 513 pairs 768 updates per arm {'examples': 12288, 'valid_frames': 1295941, 'critical_local_terms': 12288, 'pairs': 6144} new CHECK critical inventory 39
+PASS 2052 train views 513 pairs 768 updates per arm {'examples': 12288, 'valid_frames': 1295941, 'critical_local_terms': 12288, 'pairs': 6144} new CHECK critical inventory 39

@@ -1,0 +1,42 @@
+{
+  "scope": "Piper exact re-render raw parity; Kitten actual new raw and native marks co-owned, no substitution of mismatching labels",
+  "sources": {
+    "new_train": "1dbb1fc56756afa2f303bb0c91afaee4a185a62d61e1aec8eabb3bc19a541782",
+    "check": "c6f0fc07dd782c01375f91ee93edff64f1cd3a20b227454c53d850d3426da190",
+    "v1350": "4eaf10e8f7cd9280436382f01d8eb3f329cd8d47890c3731605ede0f6dde50cf"
+  },
+  "stats": {
+    "TRAIN|piper": {
+      "pairs": 225,
+      "qualified_pairs": 225,
+      "views": 900,
+      "qualified_views": 900,
+      "rails": 0
+    },
+    "CHECK|piper": {
+      "pairs": 48,
+      "qualified_pairs": 38,
+      "views": 192,
+      "qualified_views": 160,
+      "rails": 0
+    },
+    "TRAIN|kitten": {
+      "pairs": 288,
+      "qualified_pairs": 288,
+      "views": 1152,
+      "qualified_views": 1152,
+      "rails": 0
+    },
+    "CHECK|kitten": {
+      "pairs": 48,
+      "qualified_pairs": 48,
+      "views": 192,
+      "qualified_views": 192,
+      "rails": 0
+    }
+  },
+  "kitten_train_raw_exact": 0,
+  "kitten_train_raw_total": 576,
+  "kitten_train_different_lengths": 0,
+  "kitten_train_max_lsb": 4589
+}

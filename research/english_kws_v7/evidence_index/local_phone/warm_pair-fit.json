@@ -1,0 +1,21 @@
+{
+  "sha": "a06324598fb71123db3e947d8dfaf6b3a2e7966ffae340c37938f77f365c1606",
+  "base_encoder_sha": "e569ae4e6898454df84bbd558269dbbb58085ffdae04a0dd6b81dc7fbd5f3346",
+  "initialization": "warm",
+  "params": 23400,
+  "updates": 768,
+  "counts": {
+    "examples": 12288,
+    "valid_frames": 1295941,
+    "critical_local_terms": 12288,
+    "pairs": 6144
+  },
+  "manifest_sha": "a4558b6ffb306df2598bc07a94d8e0df7664f84e50803166551a8965ca9cdb39",
+  "schedule_sha": "4dd96eecf326c7d4d3c33e2ca0fce5de0779cbb565613e768ee9a694ae3ed3fb",
+  "feature_sha": "b5ec14dbbb6abf3fba51521208c892fbb4ba8d6d8b2729a88677832c8b76d92d",
+  "seconds": 49.429069075999905,
+  "last32": [
+    0.8681543916463852,
+    0.20206892647547647
+  ]
+}
