@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1334
+    1335
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16507,6 +16507,19 @@
         "16原音对两根CAL/CHECK各8、96真实PCM条件，原clean/white64/64 bitwise复现；同shared原noise/gain、20ms扩展≥80ms尾窗、10ms taper、等长载句sham，16对实测量化移除相对误差<5.21e-5，suffix尾部宽带中位CAL -8.743→-1.280、CHECK -3.179→4.210dB；高频-14.828→-5.294和-16.040→-5.635。128 TIMIT真实encoder、4032格；固定及各自归一化离散完全相同，CAL white/tail/sham base7/7/7、suffix2/3/1、完整2/3/1、rank4/5/6；CHECK base8/7/8、suffix1/4/1、完整1/4/1、rank3/6/3。固定norm tail-over-sham pair delta CAL4/8中位+0.210，CHECK5/8中位+0.584；CAL Kitten中位-1.100不稳。64 TDT真实encoder、959 joiner，CHECK base3/3/3、suffix1/2/2、完整0/1/1，没有尾部优于sham。Piper faced暴露重分/st/→/sd/160格，清洁suffix margin -11.907→+1.318，white+4.253→+6.017，不修历史或人声真值。4测试普通/O/OO。聚合SHA 127c9315fd5a608717f7a219cc60750392435cdd62b2bc3b4364e12453a9294b；前端SHA 8f791dea9e9896867dd0c405c229cb7c6614da96ec1c44f5382c699d8a44039f。"
       ],
       "next_step": "保留真实tail/sham工具，未证明可靠跨根双观察器；新crossed词尾及跨词同辅音对照，固定不同噪声与尾部实际声学证据，再局部因果辅助训练，不能先使用未资格标签。V3与真实产品暂缓不变。"
+    },
+    {
+      "id": "V1335",
+      "versions": [
+        1335
+      ],
+      "title": "6尾部族双根双载句同首音交叉及同音链词界",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "112新原音、224真实条件480.805s；6族96原音extension×后词×根×载句，2juncture族16原音；两根同音链8/8名义配对，Piper两词rhotic统一36/48。实际224 TIMIT encoder/15488格，224 TDT encoder/21131 Joiner/1024格；额外35200 Joiner/1056格prefix控制，3测试普通/O/OO。各24对clean元音/white元音/clean同首/white同首：TDT local完整18/19/8/8，full23/24/13/11；TIMIT local21/10/8/8，full22/13/8/5，共同full21/13/8/5。TIMIT同首local base错误15/10→full0/0但extension正确21/14→8/5，center偏base；白噪元音full两observer rank24/24，共同完整13。TDT white元音full known/freeprefix/blank完整24/23/24，同首11/11/10；后词仍已知非开放。juncture full TIMIT两角色全16对margin0，不作严格负例；TDT white full rank7/8但双正确4/8，自由prefix/blank rank8/8，word free完整0。保留分离尾部声学与归属，非运行时定位或模型晋升。聚合SHA 21f04ed69333f8d288c6e32cdc25620b37056e1a30251662746c54a22bf37134；prefixSHA 0400972bb61aae2df7679907ea83dedf21cbda776495a05d675278ef7d361277。"
+      ],
+      "next_step": "停止把局部辅音存在当作硬拒绝，独立尾部声学/词界归属双分支，新的独立跨声源及自然同首phone对照后，再做局部因果辅助训练及真实release；V3、产品与SSC305暂缓不变。"
     }
   ]
 }

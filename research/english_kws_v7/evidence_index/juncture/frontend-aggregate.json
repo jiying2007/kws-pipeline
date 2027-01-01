@@ -1,0 +1,468 @@
+{
+  "piper_extension_rhotic_convention_match": 36,
+  "piper": {
+    "extension": {
+      "n": 48,
+      "strict": 16
+    },
+    "juncture": {
+      "n": 8,
+      "strict": 8
+    }
+  },
+  "piper_mismatches": [
+    {
+      "i": 0,
+      "family": 0,
+      "body": "walk",
+      "follower": "over",
+      "actual": [
+        "w\u0254k",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0254k",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 1,
+      "family": 0,
+      "body": "walked",
+      "follower": "over",
+      "actual": [
+        "w\u0254kt",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0254kt",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 4,
+      "family": 0,
+      "body": "walk",
+      "follower": "over",
+      "actual": [
+        "w\u0254k",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0254k",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 5,
+      "family": 0,
+      "body": "walked",
+      "follower": "over",
+      "actual": [
+        "w\u0254kt",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0254kt",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 16,
+      "family": 1,
+      "body": "grab",
+      "follower": "over",
+      "actual": [
+        "\u0261\u0279\u00e6b",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "\u0261\u0279\u00e6b",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 17,
+      "family": 1,
+      "body": "grabbed",
+      "follower": "over",
+      "actual": [
+        "\u0261\u0279\u00e6bd",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "\u0261\u0279\u00e6bd",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 20,
+      "family": 1,
+      "body": "grab",
+      "follower": "over",
+      "actual": [
+        "\u0261\u0279\u00e6b",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "\u0261\u0279\u00e6b",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 21,
+      "family": 1,
+      "body": "grabbed",
+      "follower": "over",
+      "actual": [
+        "\u0261\u0279\u00e6bd",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "\u0261\u0279\u00e6bd",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 32,
+      "family": 2,
+      "body": "clip",
+      "follower": "over",
+      "actual": [
+        "kl\u026ap",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "kl\u026ap",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 33,
+      "family": 2,
+      "body": "clips",
+      "follower": "over",
+      "actual": [
+        "kl\u026aps",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "kl\u026aps",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 36,
+      "family": 2,
+      "body": "clip",
+      "follower": "over",
+      "actual": [
+        "kl\u026ap",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "kl\u026ap",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 37,
+      "family": 2,
+      "body": "clips",
+      "follower": "over",
+      "actual": [
+        "kl\u026aps",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "kl\u026aps",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 48,
+      "family": 3,
+      "body": "bag",
+      "follower": "over",
+      "actual": [
+        "b\u00e6\u0261",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 49,
+      "family": 3,
+      "body": "bags",
+      "follower": "over",
+      "actual": [
+        "b\u00e6\u0261z",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261z",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 50,
+      "family": 3,
+      "body": "bag",
+      "follower": "zero",
+      "actual": [
+        "b\u00e6\u0261",
+        "zi\u0259\u0279o\u028a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261",
+        "z\u026a\u0279o\u028a"
+      ]
+    },
+    {
+      "i": 51,
+      "family": 3,
+      "body": "bags",
+      "follower": "zero",
+      "actual": [
+        "b\u00e6\u0261z",
+        "zi\u0259\u0279o\u028a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261z",
+        "z\u026a\u0279o\u028a"
+      ]
+    },
+    {
+      "i": 52,
+      "family": 3,
+      "body": "bag",
+      "follower": "over",
+      "actual": [
+        "b\u00e6\u0261",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 53,
+      "family": 3,
+      "body": "bags",
+      "follower": "over",
+      "actual": [
+        "b\u00e6\u0261z",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261z",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 54,
+      "family": 3,
+      "body": "bag",
+      "follower": "zero",
+      "actual": [
+        "b\u00e6\u0261",
+        "zi\u0259\u0279o\u028a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261",
+        "z\u026a\u0279o\u028a"
+      ]
+    },
+    {
+      "i": 55,
+      "family": 3,
+      "body": "bags",
+      "follower": "zero",
+      "actual": [
+        "b\u00e6\u0261z",
+        "zi\u0259\u0279o\u028a"
+      ],
+      "nominal": [
+        "b\u00e6\u0261z",
+        "z\u026a\u0279o\u028a"
+      ]
+    },
+    {
+      "i": 64,
+      "family": 4,
+      "body": "want",
+      "follower": "over",
+      "actual": [
+        "w\u0254nt",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0251nt",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 65,
+      "family": 4,
+      "body": "wanted",
+      "follower": "over",
+      "actual": [
+        "w\u0254nt\u026ad",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0251nt\u026ad",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 66,
+      "family": 4,
+      "body": "want",
+      "follower": "inside",
+      "actual": [
+        "w\u0254nt",
+        "\u026ansa\u026ad"
+      ],
+      "nominal": [
+        "w\u0251nt",
+        "\u026ansa\u026ad"
+      ]
+    },
+    {
+      "i": 67,
+      "family": 4,
+      "body": "wanted",
+      "follower": "inside",
+      "actual": [
+        "w\u0254nt\u026ad",
+        "\u026ansa\u026ad"
+      ],
+      "nominal": [
+        "w\u0251nt\u026ad",
+        "\u026ansa\u026ad"
+      ]
+    },
+    {
+      "i": 68,
+      "family": 4,
+      "body": "want",
+      "follower": "over",
+      "actual": [
+        "w\u0254nt",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0251nt",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 69,
+      "family": 4,
+      "body": "wanted",
+      "follower": "over",
+      "actual": [
+        "w\u0254nt\u026ad",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u0251nt\u026ad",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 70,
+      "family": 4,
+      "body": "want",
+      "follower": "inside",
+      "actual": [
+        "w\u0254nt",
+        "\u026ansa\u026ad"
+      ],
+      "nominal": [
+        "w\u0251nt",
+        "\u026ansa\u026ad"
+      ]
+    },
+    {
+      "i": 71,
+      "family": 4,
+      "body": "wanted",
+      "follower": "inside",
+      "actual": [
+        "w\u0254nt\u026ad",
+        "\u026ansa\u026ad"
+      ],
+      "nominal": [
+        "w\u0251nt\u026ad",
+        "\u026ansa\u026ad"
+      ]
+    },
+    {
+      "i": 80,
+      "family": 5,
+      "body": "wish",
+      "follower": "over",
+      "actual": [
+        "w\u026a\u0283",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u026a\u0283",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 81,
+      "family": 5,
+      "body": "wishes",
+      "follower": "over",
+      "actual": [
+        "w\u026a\u0283\u026az",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u026a\u0283\u026az",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 84,
+      "family": 5,
+      "body": "wish",
+      "follower": "over",
+      "actual": [
+        "w\u026a\u0283",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u026a\u0283",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 85,
+      "family": 5,
+      "body": "wishes",
+      "follower": "over",
+      "actual": [
+        "w\u026a\u0283\u026az",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "w\u026a\u0283\u026az",
+        "o\u028av\u025a\u0279"
+      ]
+    }
+  ],
+  "piper_juncture_equal_chain": 4,
+  "piper_juncture_pairs": 4,
+  "kitten_nominal_equal_ids_differ": 4,
+  "kitten_juncture_pairs": 4,
+  "scope": "Nominal marker/phones are not independent acoustic truth; no exclusions."
+}
