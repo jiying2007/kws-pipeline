@@ -1,0 +1,61 @@
+{
+  "scope": "Exposed selected weak-vowel diagnostic, independent lexical model, unprompted greedy, no rescaling; crops padded equally; strict spelling token, not phone truth",
+  "selected_pairs": [
+    53,
+    90,
+    94,
+    169,
+    176,
+    195,
+    197,
+    198,
+    201,
+    204,
+    207,
+    213
+  ],
+  "actual_encoders": 96,
+  "model_sha": "928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353",
+  "groups": {
+    "piper|full": {
+      "rows": 12,
+      "expected_token": 8,
+      "sole_token": 0
+    },
+    "piper|nominal": {
+      "rows": 12,
+      "expected_token": 4,
+      "sole_token": 4
+    },
+    "piper|80": {
+      "rows": 12,
+      "expected_token": 4,
+      "sole_token": 0
+    },
+    "piper|160": {
+      "rows": 12,
+      "expected_token": 8,
+      "sole_token": 0
+    },
+    "kitten|full": {
+      "rows": 12,
+      "expected_token": 9,
+      "sole_token": 0
+    },
+    "kitten|nominal": {
+      "rows": 12,
+      "expected_token": 4,
+      "sole_token": 4
+    },
+    "kitten|80": {
+      "rows": 12,
+      "expected_token": 4,
+      "sole_token": 0
+    },
+    "kitten|160": {
+      "rows": 12,
+      "expected_token": 7,
+      "sole_token": 0
+    }
+  }
+}

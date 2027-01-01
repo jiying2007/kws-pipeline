@@ -1,0 +1,8 @@
+# V1343 元音锚点、词界与区间先验审计
+Base staging a17cd5629626c17ad9f9d0275127d44c4ffd7b00。V1342已曝光合成TRAIN only，无新训练/阈值调参，无目标或真人音频。 
+- 125 mapped body、488 phone位置，严格同配置同位置同phone配对236（69vowel+167consonant）。原±80ms允许区间，Piper弱元音7/69、Kitten39/69（全Kitten42/74），弱辅音24/167 vs16/167。元音配对Piper通过/Kitten弱33，反向1，共通过29、共弱6；全39弱均为重读，弱竞争主要ih/ax/ow。宽到±160ms，Kitten33 discordant中32恢复直接p≥0.2；全匹配39弱中36恢复。宽窗仅诊断，不准入；可读取邻词同音素。
+- 同一几何下正确、固定首元音替换、逆序三查询的严格递增槽：125行×4窗口×3查询=1500次评分；每个评分为均匀允许路径先验下log-mean-exp的log odds总和（非CTC概率）。4位置6/12槽的零证据路径数15/495，归一化前差ln33≈3.50，归一化后均0。4正式测试普通/-O/-OO，包括穷举、非均匀先验、gap和重复槽。
+- 80→160→240ms，配对同两根完整正确可行13→34→35/61；全Piper31→36→36/61，Kitten17→42→43/64；固定元音foil每根1/各分母。严格nominal body内即使±160位置范围，Piper14/61 & Kitten0/64：宽位置改善同时依赖越出名义body，不能视为独立词体证据。归一化相对胜foil在Kitten55→64→64/64，绝对正仅24→55→51；不晋升。
+- 独立冻结Parakeet TDT真实96 encoder：12确定性首个discordant pair，24原PCM严格SHA，4物理裁剪（完整原句、nominal body、±80、±160），裁剪同200ms前后静音、无增益改变、无提示。Piper严格body spelling token 8/4/4/8，Kitten9/4/4/7（每12）。纯body只正确单词均4/12，宽窗有附带词；独立词级观察器也支持名义body裁剪损失，不能证明具体元音误发或精密真值。首轮缺libonnxruntime修复LD_LIBRARY_PATH后实际执行。
+- 结论：不能简单全局扩大窗口或搬运教师峰；跨生成根监督的名义时钟差异集中在元音，优先完整句位置顺序与局部词体边界竞争，归一化路径先验防止长度偏差。参考 [Segmental CRF](https://www.isca-archive.org/interspeech_2017/lu17_interspeech.html)、[Discriminative KWS](https://research.google/pubs/discriminative-keyword-spotting/)。不晋升、不放宽V3。
+复现：V1342 manifest、teacher-post、teacher与alignment审计收据，V1326/27/35/36合成缓存、V1277映射、V1320 TDT资产；`PYTHONPATH=deps python v1343_vowel_anchor/audit.py`、sequence.py、test_interval.py，及 `LD_LIBRARY_PATH=$PWD/v1320_grounded/tdtcore/sherpa_onnx/lib PYTHONPATH=deps python v1343_vowel_anchor/lexical.py`。公开源码+聚合，私有逐条证据。

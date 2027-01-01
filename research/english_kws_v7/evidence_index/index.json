@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
   "snapshot_date": "2027-01-01",
-  "repository_base": "068d2029bea0b63296d47fdc5778cd33063865cd",
+  "repository_base": "a17cd5629626c17ad9f9d0275127d44c4ffd7b00",
   "version_span": [
     8,
-    1342
+    1343
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16618,6 +16618,20 @@
         "权重SHA native 42dcdfc31ad8fb551d6b0471ad99db6b436a5b081d944e1a42ad9ed8ccba7823；gap_mask 75a5369ffa1b99e370ce37f01d1912597cfdc353d864a5d1fc283d8818d9a7c9；teacher_gap fe41ce369dfa2cc503baab48b0e240f4ff7127f1b0bc66c25a7c79c3ffd9e84a。聚合SHA 77352c71b429495b2da3a0bbce0352baef3cd7bc898f6252006f7bd998460b84，支持聚合 e6f5ae7df09148bd2020865472be3cd7dd5bb6f87a22f8db195aa877329d8830，逐条对齐209b834a35c03338d75229fdf043bb663719f771a0c32feb51193c0bb4c6bf29，回调5c6ea3810be10b6d757763c508cdd13781d0b8113a44a12513eb5603e618272c。历史导入污染四文件已从归档逐一原SHA恢复。"
       ],
       "next_step": "停止相同类型密集帧监督与稀疏峰填补；转向有序区间级多实例位置监督、持续时间与字界竞争及开放拒绝的新板实训，不回退裸CTC，不放宽V3。产品与SSC305验收暂缓。"
+    },
+    {
+      "id": "V1343",
+      "versions": [
+        1343
+      ],
+      "title": "元音锚点词界及有序区间归一化审计",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V1342已曝光TRAIN 125mapped body/488位置；236严格同配置同位置同phone（69元音、167辅音）。80ms弱元音Piper7/69 vsKitten39/69，Piper正Kitten弱33/69；160ms 32/33救回直接p≥0.2，但可能跨词；39弱全为重读。1500评分，同几何正确/固定元音替换/逆序，均匀允许路径log-mean-exp log odds，4位置6/12槽15/495，零证据归一化均0。完整可行两根配对13→34→35/61（80/160/240）；严格nominal body内160位置Piper14/61、Kitten0/64，说明跨名义词体而非可认定独立声学；单foil全宽每根1错误。4测试普通/O/OO。",
+        "独立冻结TDT真实96编码（12弱元音discordant配对×2根×4物理crop），原PCM SHA匹配，等200ms padding无增益/无提示；full/nominal/80/160严格拼写Piper8/4/4/8，Kitten9/4/4/7每12；nominal sole正确词均4/12。仅曝光诊断，非phone真值、自然FAR或产品。聚合SHA f510bf110a3ce10b9ce51f9d943428e7c0b1c306d6bb773c95c3f8e73743f4b9；序列98529fc078f801d3451f07087d967708d5d8e559e6d1077c2cc340c3064ec304；词级846995a90332997086d788268f11ae4f4cb5ec1fe51229c6d4709fcfdfdbefbf；收据SHA 0f5e0386016f00e38a0d05f491d14c1d3920137cd61a602729f16b4a416620c0 / 04956feddd38c18d84009fc16bfafc213dcfc9b75f2db436c8825ac5849fdfb9 / 1a03ab6c4ffe896d4d1874909b87bbe7965069e9991a572a2052a01b37899f89。"
+      ],
+      "next_step": "完整句有序位置监督结合局部目标与词界竞争，归一化路径先验，已曝光TRAIN不用于验收；新词板检验，不晋升。"
     }
   ]
 }

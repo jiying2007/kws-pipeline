@@ -1,0 +1,128 @@
+{
+  "scope": "Frozen TRAIN whole monotonic position evidence, same geometry ref/foil/reverse. Log-mean-exp log odds under uniform admissible placement prior; not calibrated acoustic probability, no runtime",
+  "groups": {
+    "piper|80": {
+      "rows": 61,
+      "no_path": 0,
+      "ref_feasible": 31,
+      "foil_feasible": 1,
+      "ref_only_feasible": 30,
+      "ref_wins_foil": 58,
+      "ref_wins_reverse": 59,
+      "ref_positive": 44,
+      "ref_positive_only": 30
+    },
+    "piper|160": {
+      "rows": 61,
+      "no_path": 0,
+      "ref_feasible": 36,
+      "foil_feasible": 1,
+      "ref_only_feasible": 35,
+      "ref_wins_foil": 60,
+      "ref_wins_reverse": 58,
+      "ref_positive": 47,
+      "ref_positive_only": 35
+    },
+    "piper|240": {
+      "rows": 61,
+      "no_path": 0,
+      "ref_feasible": 36,
+      "foil_feasible": 1,
+      "ref_only_feasible": 35,
+      "ref_wins_foil": 59,
+      "ref_wins_reverse": 58,
+      "ref_positive": 43,
+      "ref_positive_only": 34
+    },
+    "piper|160_body_only": {
+      "rows": 61,
+      "no_path": 0,
+      "ref_feasible": 14,
+      "foil_feasible": 1,
+      "ref_only_feasible": 13,
+      "ref_wins_foil": 59,
+      "ref_wins_reverse": 59,
+      "ref_positive": 26,
+      "ref_positive_only": 17
+    },
+    "kitten|80": {
+      "rows": 64,
+      "no_path": 0,
+      "ref_feasible": 17,
+      "foil_feasible": 1,
+      "ref_only_feasible": 16,
+      "ref_wins_foil": 55,
+      "ref_wins_reverse": 61,
+      "ref_positive": 24,
+      "ref_positive_only": 11
+    },
+    "kitten|160": {
+      "rows": 64,
+      "no_path": 0,
+      "ref_feasible": 42,
+      "foil_feasible": 1,
+      "ref_only_feasible": 41,
+      "ref_wins_foil": 64,
+      "ref_wins_reverse": 62,
+      "ref_positive": 55,
+      "ref_positive_only": 41
+    },
+    "kitten|240": {
+      "rows": 64,
+      "no_path": 0,
+      "ref_feasible": 43,
+      "foil_feasible": 1,
+      "ref_only_feasible": 42,
+      "ref_wins_foil": 64,
+      "ref_wins_reverse": 62,
+      "ref_positive": 51,
+      "ref_positive_only": 42
+    },
+    "kitten|160_body_only": {
+      "rows": 64,
+      "no_path": 0,
+      "ref_feasible": 0,
+      "foil_feasible": 0,
+      "ref_only_feasible": 0,
+      "ref_wins_foil": 50,
+      "ref_wins_reverse": 58,
+      "ref_positive": 4,
+      "ref_positive_only": 4
+    }
+  },
+  "paired": {
+    "80": {
+      "pairs": 61,
+      "piper_ref_feasible": 31,
+      "piper_foil_feasible": 1,
+      "kitten_ref_feasible": 17,
+      "kitten_foil_feasible": 1,
+      "both_ref_feasible": 13
+    },
+    "160": {
+      "pairs": 61,
+      "piper_ref_feasible": 36,
+      "piper_foil_feasible": 1,
+      "kitten_ref_feasible": 41,
+      "kitten_foil_feasible": 1,
+      "both_ref_feasible": 34
+    },
+    "240": {
+      "pairs": 61,
+      "piper_ref_feasible": 36,
+      "piper_foil_feasible": 1,
+      "kitten_ref_feasible": 42,
+      "kitten_foil_feasible": 1,
+      "both_ref_feasible": 35
+    },
+    "160_body_only": {
+      "pairs": 61,
+      "piper_ref_feasible": 14,
+      "piper_foil_feasible": 1,
+      "kitten_ref_feasible": 0,
+      "kitten_foil_feasible": 0,
+      "both_ref_feasible": 0
+    }
+  },
+  "source_sha": "62901a58892814d8df5066bcabca99f204a6465ea91a41aa1dc768e147682116"
+}
