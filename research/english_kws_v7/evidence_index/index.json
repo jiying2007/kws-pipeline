@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
   "snapshot_date": "2027-01-01",
-  "repository_base": "c39888595929ee232835f007cc103362b3f77c22",
+  "repository_base": "068d2029bea0b63296d47fdc5778cd33063865cd",
   "version_span": [
     8,
-    1341
+    1342
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16603,6 +16603,21 @@
         "可行路径源码SHA a1f6b1cffb896f9316081d95f9a80c310fb38f815814bbca0c01197d9c8e0d2d；聚合SHA 69f1433722ab4ab5496ed104492b15fc350b54c307b791ca0a8a649d04e44083；回调收据SHA 87548c3db28db3443ab744480502a7cd7f24c7269cfeb3174e9cb8dc787851bb。"
       ],
       "next_step": "保留正确的可行路径检查作诊断，不晋升；词内未知归属与真实背景分离，再用教师对齐支持实训并在新独立普通词板检验。V3和产品暂缓不变。"
+    },
+    {
+      "id": "V1342",
+      "versions": [
+        1342
+      ],
+      "title": "词内未知归属消融与独立教师受限对齐",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "128合成原始/384 TRAIN视图，64 matched配置两根，36普通词；与V1340 TRAIN逐行及特征SHA一致，61原TIMIT clean缓存PCM/post SHA匹配，67实际新teacher编码。名义body/phone±80ms受限CTC前后向，closure/h#/pause/blank为non-emission而非静音；整串胜nuisance且每phone直接p≥0.2，50/128满足（Piper33、Kitten17），3未映射、75至少一位弱；峰在名义区间外157/236、210/252，非真值。遮罩OTHER 885.59/1239.75帧当量，teacher恢复157.71/20.97，423/84帧。背景/已知标签不变。",
+        "三个14488参数同预算384步，1152真实更新13824实例；CHECK新96合成原始/192条件，旧词体及PCM不交叉，源声线与本训练分离。Piper clean/white5名义标记1006/667→1072/663→1086/695每3543，Kitten814/521→840/537→792/508每3684；四模型含旧V1340对照绝对全12查询零召回。相对片段正确2/1/2，回调47/60/47；四模型真实暖态1539.774s、768意图，三臂相对正确0/1/1，回调54/68/55；非自然FAR。16前缀每臂误差0，Torch主机网络0.604–0.762ms/s，非A32；3测试普通/O/OO。",
+        "权重SHA native 42dcdfc31ad8fb551d6b0471ad99db6b436a5b081d944e1a42ad9ed8ccba7823；gap_mask 75a5369ffa1b99e370ce37f01d1912597cfdc353d864a5d1fc283d8818d9a7c9；teacher_gap fe41ce369dfa2cc503baab48b0e240f4ff7127f1b0bc66c25a7c79c3ffd9e84a。聚合SHA 77352c71b429495b2da3a0bbce0352baef3cd7bc898f6252006f7bd998460b84，支持聚合 e6f5ae7df09148bd2020865472be3cd7dd5bb6f87a22f8db195aa877329d8830，逐条对齐209b834a35c03338d75229fdf043bb663719f771a0c32feb51193c0bb4c6bf29，回调5c6ea3810be10b6d757763c508cdd13781d0b8113a44a12513eb5603e618272c。历史导入污染四文件已从归档逐一原SHA恢复。"
+      ],
+      "next_step": "停止相同类型密集帧监督与稀疏峰填补；转向有序区间级多实例位置监督、持续时间与字界竞争及开放拒绝的新板实训，不回退裸CTC，不放宽V3。产品与SSC305验收暂缓。"
     }
   ]
 }

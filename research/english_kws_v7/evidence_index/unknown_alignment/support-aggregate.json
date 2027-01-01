@@ -1,0 +1,263 @@
+{
+  "groups": {
+    "piper": {
+      "all": 64,
+      "no_path": 0,
+      "no_ref_vs_nuisance": 0,
+      "any_weak_phone": 28,
+      "both_fail": 0,
+      "admitted": 33,
+      "state_peak_total": 236,
+      "outside_nominal": 157,
+      "unqualified": 3
+    },
+    "kitten": {
+      "all": 64,
+      "no_path": 0,
+      "no_ref_vs_nuisance": 1,
+      "any_weak_phone": 47,
+      "both_fail": 1,
+      "admitted": 17,
+      "state_peak_total": 252,
+      "outside_nominal": 210
+    }
+  },
+  "phone_support": {
+    "piper|M": {
+      "total": 7,
+      "weak": 1
+    },
+    "piper|EH": {
+      "total": 1,
+      "weak": 1
+    },
+    "piper|S": {
+      "total": 5,
+      "weak": 0
+    },
+    "kitten|M": {
+      "total": 7,
+      "weak": 0
+    },
+    "kitten|EH": {
+      "total": 1,
+      "weak": 1
+    },
+    "kitten|S": {
+      "total": 5,
+      "weak": 0
+    },
+    "piper|R": {
+      "total": 11,
+      "weak": 0
+    },
+    "piper|IH": {
+      "total": 24,
+      "weak": 0
+    },
+    "piper|B": {
+      "total": 17,
+      "weak": 6
+    },
+    "kitten|R": {
+      "total": 11,
+      "weak": 0
+    },
+    "kitten|IH": {
+      "total": 26,
+      "weak": 4
+    },
+    "kitten|B": {
+      "total": 17,
+      "weak": 6
+    },
+    "piper|W": {
+      "total": 9,
+      "weak": 0
+    },
+    "piper|EY": {
+      "total": 6,
+      "weak": 1
+    },
+    "piper|V": {
+      "total": 1,
+      "weak": 0
+    },
+    "kitten|W": {
+      "total": 12,
+      "weak": 0
+    },
+    "kitten|EY": {
+      "total": 6,
+      "weak": 5
+    },
+    "kitten|V": {
+      "total": 1,
+      "weak": 0
+    },
+    "piper|F": {
+      "total": 3,
+      "weak": 0
+    },
+    "piper|N": {
+      "total": 10,
+      "weak": 0
+    },
+    "kitten|F": {
+      "total": 3,
+      "weak": 1
+    },
+    "kitten|N": {
+      "total": 13,
+      "weak": 0
+    },
+    "piper|K": {
+      "total": 30,
+      "weak": 7
+    },
+    "piper|NG": {
+      "total": 1,
+      "weak": 0
+    },
+    "kitten|K": {
+      "total": 30,
+      "weak": 8
+    },
+    "kitten|NG": {
+      "total": 1,
+      "weak": 0
+    },
+    "piper|Y": {
+      "total": 1,
+      "weak": 0
+    },
+    "piper|AO": {
+      "total": 7,
+      "weak": 1
+    },
+    "kitten|Y": {
+      "total": 1,
+      "weak": 0
+    },
+    "kitten|AO": {
+      "total": 7,
+      "weak": 7
+    },
+    "piper|T": {
+      "total": 6,
+      "weak": 0
+    },
+    "kitten|T": {
+      "total": 9,
+      "weak": 0
+    },
+    "piper|TH": {
+      "total": 1,
+      "weak": 0
+    },
+    "kitten|TH": {
+      "total": 1,
+      "weak": 0
+    },
+    "piper|ER": {
+      "total": 2,
+      "weak": 0
+    },
+    "kitten|ER": {
+      "total": 2,
+      "weak": 0
+    },
+    "piper|AH": {
+      "total": 8,
+      "weak": 0
+    },
+    "kitten|AH": {
+      "total": 8,
+      "weak": 6
+    },
+    "piper|JH": {
+      "total": 1,
+      "weak": 0
+    },
+    "piper|P": {
+      "total": 15,
+      "weak": 4
+    },
+    "kitten|JH": {
+      "total": 1,
+      "weak": 0
+    },
+    "kitten|P": {
+      "total": 15,
+      "weak": 1
+    },
+    "piper|L": {
+      "total": 14,
+      "weak": 0
+    },
+    "piper|AY": {
+      "total": 1,
+      "weak": 0
+    },
+    "kitten|L": {
+      "total": 14,
+      "weak": 0
+    },
+    "kitten|AY": {
+      "total": 1,
+      "weak": 1
+    },
+    "piper|AE": {
+      "total": 10,
+      "weak": 4
+    },
+    "piper|G": {
+      "total": 12,
+      "weak": 0
+    },
+    "piper|Z": {
+      "total": 8,
+      "weak": 0
+    },
+    "kitten|AE": {
+      "total": 10,
+      "weak": 10
+    },
+    "kitten|G": {
+      "total": 12,
+      "weak": 0
+    },
+    "kitten|Z": {
+      "total": 8,
+      "weak": 0
+    },
+    "piper|D": {
+      "total": 11,
+      "weak": 6
+    },
+    "kitten|D": {
+      "total": 13,
+      "weak": 1
+    },
+    "kitten|AA": {
+      "total": 3,
+      "weak": 3
+    },
+    "piper|SH": {
+      "total": 4,
+      "weak": 0
+    },
+    "kitten|SH": {
+      "total": 4,
+      "weak": 0
+    },
+    "piper|IY": {
+      "total": 10,
+      "weak": 0
+    },
+    "kitten|IY": {
+      "total": 10,
+      "weak": 5
+    }
+  }
+}

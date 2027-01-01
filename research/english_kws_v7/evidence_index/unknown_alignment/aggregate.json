@@ -1,0 +1,636 @@
+{
+  "arms": {
+    "native": {
+      "groups": {
+        "piper|clean": {
+          "mark": {
+            "total": 3543,
+            "correct": 1006,
+            "body_total": 694,
+            "body_correct": 123,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 22,
+            "other_false": 16,
+            "early": 2,
+            "sibling": 3
+          }
+        },
+        "piper|white5": {
+          "mark": {
+            "total": 3543,
+            "correct": 667,
+            "body_total": 694,
+            "body_correct": 96,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 14,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 15,
+            "sibling": 1
+          }
+        },
+        "kitten|clean": {
+          "mark": {
+            "total": 3684,
+            "correct": 814,
+            "body_total": 774,
+            "body_correct": 98,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 1,
+            "early": 1
+          }
+        },
+        "kitten|white5": {
+          "mark": {
+            "total": 3684,
+            "correct": 521,
+            "body_total": 774,
+            "body_correct": 47,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 9,
+            "other_false": 6,
+            "sibling": 2
+          }
+        }
+      },
+      "warm": {
+        "piper|clean": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 15,
+            "early": 5,
+            "sibling": 4,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 24
+          }
+        },
+        "piper|white5": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 14,
+            "early": 1,
+            "sibling": 3,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 18
+          }
+        },
+        "kitten|clean": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "early": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 1
+          }
+        },
+        "kitten|white5": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 10,
+            "sibling": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 11
+          }
+        }
+      },
+      "prefix_count": 16,
+      "prefix_max_abs": 0.0,
+      "host_network_ms_per_second_median": 0.7340320007642731,
+      "model_sha": "42dcdfc31ad8fb551d6b0471ad99db6b436a5b081d944e1a42ad9ed8ccba7823"
+    },
+    "gap_mask": {
+      "groups": {
+        "piper|clean": {
+          "mark": {
+            "total": 3543,
+            "correct": 1072,
+            "body_total": 694,
+            "body_correct": 128,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 27,
+            "other_false": 20,
+            "early": 4,
+            "sibling": 3
+          }
+        },
+        "piper|white5": {
+          "mark": {
+            "total": 3543,
+            "correct": 663,
+            "body_total": 694,
+            "body_correct": 103,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 15,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 17,
+            "sibling": 1,
+            "early": 1
+          }
+        },
+        "kitten|clean": {
+          "mark": {
+            "total": 3684,
+            "correct": 840,
+            "body_total": 774,
+            "body_correct": 89,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 4,
+            "other_false": 2,
+            "early": 1,
+            "sibling": 1
+          }
+        },
+        "kitten|white5": {
+          "mark": {
+            "total": 3684,
+            "correct": 537,
+            "body_total": 774,
+            "body_correct": 56,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 12,
+            "sibling": 2,
+            "other_false": 9
+          }
+        }
+      },
+      "warm": {
+        "piper|clean": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 22,
+            "early": 6,
+            "sibling": 4,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 32
+          }
+        },
+        "piper|white5": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 14,
+            "sibling": 2,
+            "early": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 17
+          }
+        },
+        "kitten|clean": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 1,
+            "early": 1,
+            "sibling": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 3
+          }
+        },
+        "kitten|white5": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 13,
+            "sibling": 2,
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 16
+          }
+        }
+      },
+      "prefix_count": 16,
+      "prefix_max_abs": 0.0,
+      "host_network_ms_per_second_median": 0.670793502649758,
+      "model_sha": "75a5369ffa1b99e370ce37f01d1912597cfdc353d864a5d1fc283d8818d9a7c9"
+    },
+    "teacher_gap": {
+      "groups": {
+        "piper|clean": {
+          "mark": {
+            "total": 3543,
+            "correct": 1086,
+            "body_total": 694,
+            "body_correct": 125,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 24,
+            "other_false": 18,
+            "early": 2,
+            "sibling": 3
+          }
+        },
+        "piper|white5": {
+          "mark": {
+            "total": 3543,
+            "correct": 695,
+            "body_total": 694,
+            "body_correct": 106,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 8,
+            "other_false": 7,
+            "sibling": 1
+          }
+        },
+        "kitten|clean": {
+          "mark": {
+            "total": 3684,
+            "correct": 792,
+            "body_total": 774,
+            "body_correct": 80,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 5,
+            "other_false": 3,
+            "early": 1,
+            "sibling": 1
+          }
+        },
+        "kitten|white5": {
+          "mark": {
+            "total": 3684,
+            "correct": 508,
+            "body_total": 774,
+            "body_correct": 47,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 10,
+            "other_false": 7,
+            "sibling": 2
+          }
+        }
+      },
+      "warm": {
+        "piper|clean": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 17,
+            "early": 3,
+            "sibling": 3,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 23
+          }
+        },
+        "piper|white5": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 11,
+            "sibling": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 12
+          }
+        },
+        "kitten|clean": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 4,
+            "early": 1,
+            "sibling": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 6
+          }
+        },
+        "kitten|white5": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 11,
+            "sibling": 2,
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 14
+          }
+        }
+      },
+      "prefix_count": 16,
+      "prefix_max_abs": 0.0,
+      "host_network_ms_per_second_median": 0.7621339973411523,
+      "model_sha": "fe41ce369dfa2cc503baab48b0e240f4ff7127f1b0bc66c25a7c79c3ffd9e84a"
+    },
+    "V1340_mixed": {
+      "groups": {
+        "piper|clean": {
+          "mark": {
+            "total": 3543,
+            "correct": 1176,
+            "body_total": 694,
+            "body_correct": 104,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 12,
+            "matched": 1,
+            "intents": 48,
+            "callbacks": 21,
+            "sibling": 4,
+            "early": 4
+          }
+        },
+        "piper|white5": {
+          "mark": {
+            "total": 3543,
+            "correct": 694,
+            "body_total": 694,
+            "body_correct": 63,
+            "body_other": 168
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 42,
+            "other_false": 33,
+            "early": 3,
+            "sibling": 6
+          }
+        },
+        "kitten|clean": {
+          "mark": {
+            "total": 3684,
+            "correct": 975,
+            "body_total": 774,
+            "body_correct": 100,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 5,
+            "other_false": 5
+          }
+        },
+        "kitten|white5": {
+          "mark": {
+            "total": 3684,
+            "correct": 712,
+            "body_total": 774,
+            "body_correct": 62,
+            "body_other": 228
+          },
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 17,
+            "other_false": 14,
+            "early": 1,
+            "sibling": 2
+          }
+        }
+      },
+      "warm": {
+        "piper|clean": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 12,
+            "sibling": 2,
+            "early": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 15
+          }
+        },
+        "piper|white5": {
+          "seconds": 80.97175,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 33,
+            "early": 3,
+            "sibling": 5,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 41
+          }
+        },
+        "kitten|clean": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 2,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 2
+          }
+        },
+        "kitten|white5": {
+          "seconds": 111.5,
+          "absolute": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0
+          },
+          "relative": {
+            "other_false": 16,
+            "early": 1,
+            "sibling": 1,
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 18
+          }
+        }
+      },
+      "prefix_count": 16,
+      "prefix_max_abs": 0.0,
+      "host_network_ms_per_second_median": 0.6039170039002784,
+      "model_sha": "acf82d5b80dce0a87c335a1ae1db4d2d31da2157fad96a56b798d3b4e3caa232"
+    }
+  },
+  "scope": "new synthetic ordinary words, fixed queries, not independent new generator root or natural FAR; actual warm streams"
+}

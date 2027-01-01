@@ -1761,3 +1761,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1340 跨生成根局部音素实训](crossroot_local/CROSSROOT_LOCAL.zh-CN.md)：1536更新、192条件和连续暖态384意图；混根迁移收益但绝对完整词零召回，拒绝。
 
 - [V1341 冻结有序门可行路径消融](feasible_path/FEASIBLE_PATH.zh-CN.md)：每门772056窗查询，绝对门无可行路径，相对门微弱增益伴邻错，诊断不晋升。
+
+- [V1342 词内未知标签与教师受限对齐](unknown_alignment/UNKNOWN_ALIGNMENT.zh-CN.md)：128教师clean行（67新推理），1152实训更新；词内标签遮罩及稀疏教师填补均无绝对召回，拒绝晋升。
