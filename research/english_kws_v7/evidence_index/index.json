@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
   "snapshot_date": "2027-01-01",
-  "repository_base": "e3204eb7d3c09435584fb724b474b91f8b4b8d41",
+  "repository_base": "c6d95a20c373751ee474c80a24eab07cc1474e43",
   "version_span": [
     8,
-    1344
+    1345
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16647,6 +16647,21 @@
         "权重SHA local af65b1d67972b52a54fc80da0a151b3eef713e18c636510497c0ceff21d03e53；joint 25aa6c65eff008320a731cdea7e9cc36b2a2c3b869fa8d294c97823e014d7b25；joint_comp b0ad66740ce7486b0e3b844bd35dfb5dc2f9bbd5998bf191c27a8db4d4750fb3。fit SHA21c544e02a8aea27492bca4aa1d0ad02e3c9fd998f2e18f3f921d35bdb55a9b6；train聚合70542932233a652bdb86e60f92ffe5bc95d6cd6e0b88ec951e38086f380eaa1d；CHECK聚合828d0bb20a32ae40b7678464825bdb09ee4d9f26b49dbd6b82aefc33c6982d8a；收据389b2ea9162db1eb97a9250c600d706762d4242aa2f0ab463b20cfd0d9e41e2d。"
       ],
       "next_step": "有序区间目标改变TRAIN但未泛化，停止同一小词板loss堆叠；扩大合成上下文与生成根覆盖，采用强教师表示和因果学生时间接口实训，保留独立根、新词体和开放流验收；V3及产品暂缓不变。"
+    },
+    {
+      "id": "V1345",
+      "versions": [
+        1345
+      ],
+      "title": "跨根广覆盖合成与点式/时间关系中间表示蒸馏",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "592历史合成原始1776TRAIN视图、123普通body/292完整序列/39phone/7声线，128→592扩大本阶段覆盖；选240clean/120matched、各根120、77body，133精确layer6缓存、107新真实教师编码、2完整截断真实比对误差0、7真实prefix余弦中位.848/关系MAE.045；主声线各99、非均匀。教师公开人声预训练但本次纯合成输入。固定64投影和47.5ms release对齐、clean噪声同钟，非padding。三23400参数同768步，共2304更新27648实例；point/rel各3771 teacher样例、249342帧，rel940803历史对；4096训练映射不部署。",
+        "新96原始192条件；同板Piper clean/white5标记baseline1394/853、point1365/945、rel1255/847每3758；Kitten1169/410、1097/619、1063/391每3893；point弱噪声改善+92/+209，旧V1340对照Kitten716白噪故非全面历史最佳。48实际新CHECK clean encoder、288学生view：point Piper cos.497/.454 Kitten.555/.510；rel MSE Piper.0334/.0358 Kitten.0538/.051 vs随机baseline.1567/.161/.1735/.1727。独立当前训练外Little历史16原始32条件，point相对2/6回调、4误，其他0。全5模型20实际warm流1979.673125s/960意图绝对/池门0；新板相对亦无正确，rel 4误。3测试普通/O/OO，16prefix每模型误差0，非自然FAR/A32。",
+        "权重SHA baseline e569ae4e6898454df84bbd558269dbbb58085ffdae04a0dd6b81dc7fbd5f3346；point 9b782ecb171e485773f976db3e41237cc5d8b9ca8ff6a3a5889673e13bf74415；relation 6b6bfe02e0563206e7dd310e61d8e5e58a96429c55576862af87dad216176d16。CHECK聚合4460c8dd5879073bbd212b422a27cc04dd8311caf413aee2c3e7ed2cd2818f6c；表示18681d433d94e5ef7c00b7af15bc0e3763ecc6c3eaa6d48c7cb8469bb40e7f45；Little ab7ab763fd71f8df7afc522eb9dda3c0dd9db85f2f71b032a9df83bb47956e40；收据3934be3e338e12084bb11ea344ced421c0620b35a6415009225ddbcb7c75b671。"
+      ],
+      "next_step": "保留point为表示研究基线非KWS晋升。冻结蒸馏表示训练开放query完整span判别头，独立CAL/LOCKED及普通连续非意图对照，不按已曝光CHECK调门限；V3和产品/SSC305暂缓不变。"
     }
   ]
 }

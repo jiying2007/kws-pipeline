@@ -1,0 +1,120 @@
+{
+  "scope": "Historical exposed third-generator, absent from current training, 16 originals/32 conditions; 8 queries; no independent blind claim",
+  "arms": {
+    "baseline": {
+      "clean": {
+        "absolute": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        },
+        "relative": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 2,
+          "other_false": 2
+        },
+        "pool": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        }
+      },
+      "white5": {
+        "absolute": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        },
+        "relative": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 2,
+          "other_false": 1,
+          "sibling": 1
+        },
+        "pool": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        }
+      }
+    },
+    "point": {
+      "clean": {
+        "absolute": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        },
+        "relative": {
+          "matched": 1,
+          "intents": 16,
+          "callbacks": 3,
+          "other_false": 2
+        },
+        "pool": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        }
+      },
+      "white5": {
+        "absolute": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        },
+        "relative": {
+          "matched": 1,
+          "intents": 16,
+          "callbacks": 3,
+          "sibling": 1,
+          "other_false": 1
+        },
+        "pool": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        }
+      }
+    },
+    "relation": {
+      "clean": {
+        "absolute": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        },
+        "relative": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 2,
+          "other_false": 2
+        },
+        "pool": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        }
+      },
+      "white5": {
+        "absolute": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        },
+        "relative": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        },
+        "pool": {
+          "matched": 0,
+          "intents": 16,
+          "callbacks": 0
+        }
+      }
+    }
+  }
+}

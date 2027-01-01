@@ -1,0 +1,67 @@
+{
+  "scope": "post-training independent new CHECK clean teacher embeddings, students clean/noisy; untrained baseline projection, diagnostic only",
+  "actual_teachers": 48,
+  "student_views": 288,
+  "groups": {
+    "baseline|piper|clean": {
+      "rows": 24,
+      "mean_cos": 0.03211209923028946,
+      "mean_relation_mse": 0.1566683780401945
+    },
+    "point|piper|clean": {
+      "rows": 24,
+      "mean_cos": 0.4965276854733626,
+      "mean_relation_mse": 0.08783601783216
+    },
+    "relation|piper|clean": {
+      "rows": 24,
+      "mean_cos": -0.023628684381643932,
+      "mean_relation_mse": 0.0334255233562241
+    },
+    "baseline|piper|white5": {
+      "rows": 24,
+      "mean_cos": 0.021725284556547802,
+      "mean_relation_mse": 0.16102696706851324
+    },
+    "point|piper|white5": {
+      "rows": 24,
+      "mean_cos": 0.45375223457813263,
+      "mean_relation_mse": 0.08321268577128649
+    },
+    "relation|piper|white5": {
+      "rows": 24,
+      "mean_cos": -0.021512103577454884,
+      "mean_relation_mse": 0.035844472624982394
+    },
+    "baseline|kitten|clean": {
+      "rows": 24,
+      "mean_cos": 0.01597738265991211,
+      "mean_relation_mse": 0.17349184366563955
+    },
+    "point|kitten|clean": {
+      "rows": 24,
+      "mean_cos": 0.5550434589385986,
+      "mean_relation_mse": 0.11762229508409898
+    },
+    "relation|kitten|clean": {
+      "rows": 24,
+      "mean_cos": -0.03671850264072418,
+      "mean_relation_mse": 0.05378211786349615
+    },
+    "baseline|kitten|white5": {
+      "rows": 24,
+      "mean_cos": 0.004221439361572266,
+      "mean_relation_mse": 0.17274667198459306
+    },
+    "point|kitten|white5": {
+      "rows": 24,
+      "mean_cos": 0.5103444208701452,
+      "mean_relation_mse": 0.10904807907839616
+    },
+    "relation|kitten|white5": {
+      "rows": 24,
+      "mean_cos": -0.037547354896863304,
+      "mean_relation_mse": 0.05097395569706956
+    }
+  }
+}
