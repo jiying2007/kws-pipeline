@@ -1,0 +1,87 @@
+{
+  "scope": "exposed new CHECK provenance at fixed .2, callback release placement vs nominal body; score may use earlier frames, not causal localization",
+  "groups": {
+    "warm_dense|singleton": {
+      "correct": 2
+    },
+    "warm_dense|contiguous": {
+      "false": 251,
+      "false_query_len_3": 250,
+      "pre_body": 102,
+      "intent_body": 71,
+      "different_query_on_body": 89,
+      "correct": 14,
+      "nonintent_body": 33,
+      "post_body": 45,
+      "own_body_early": 12,
+      "same_family_wrong": 3,
+      "false_query_len_5": 1
+    },
+    "dense|singleton": {
+      "false": 7,
+      "false_query_len_3": 7,
+      "intent_body": 4,
+      "different_query_on_body": 7,
+      "nonintent_body": 3,
+      "correct": 3
+    },
+    "dense|contiguous": {
+      "false": 254,
+      "false_query_len_3": 250,
+      "pre_body": 132,
+      "post_body": 36,
+      "intent_body": 52,
+      "different_query_on_body": 75,
+      "correct": 16,
+      "nonintent_body": 34,
+      "own_body_early": 8,
+      "same_family_wrong": 3,
+      "false_query_len_5": 4
+    },
+    "segment|singleton": {
+      "false": 15,
+      "false_query_len_3": 15,
+      "intent_body": 7,
+      "different_query_on_body": 11,
+      "post_body": 3,
+      "nonintent_body": 5,
+      "correct": 3,
+      "own_body_early": 1
+    },
+    "segment|contiguous": {
+      "false": 313,
+      "false_query_len_3": 304,
+      "pre_body": 190,
+      "intent_body": 53,
+      "different_query_on_body": 68,
+      "correct": 19,
+      "nonintent_body": 26,
+      "post_body": 44,
+      "own_body_early": 9,
+      "false_query_len_5": 9,
+      "same_family_wrong": 2
+    },
+    "open|singleton": {
+      "false": 15,
+      "false_query_len_3": 15,
+      "intent_body": 6,
+      "different_query_on_body": 12,
+      "correct": 4,
+      "post_body": 3,
+      "nonintent_body": 6
+    },
+    "open|contiguous": {
+      "false": 335,
+      "false_query_len_3": 318,
+      "pre_body": 193,
+      "intent_body": 56,
+      "different_query_on_body": 74,
+      "correct": 17,
+      "nonintent_body": 27,
+      "post_body": 59,
+      "own_body_early": 7,
+      "false_query_len_5": 17,
+      "same_family_wrong": 2
+    }
+  }
+}

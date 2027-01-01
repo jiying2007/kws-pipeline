@@ -1,0 +1,1003 @@
+{
+  "scope": "new frozen synthetic source/word board, no fit or threshold selection, native duration time proxy, not real natural FAR or SSC305",
+  "teacher": {
+    "piper|clean": {
+      "rows": 72,
+      "correct": 48,
+      "foil": 0,
+      "pairs": 36,
+      "pair_both": 17
+    },
+    "piper|white5": {
+      "rows": 72,
+      "correct": 29,
+      "foil": 2,
+      "pairs": 36,
+      "pair_both": 5
+    },
+    "kitten|clean": {
+      "rows": 72,
+      "correct": 67,
+      "foil": 0,
+      "pairs": 36,
+      "pair_both": 31
+    },
+    "kitten|white5": {
+      "rows": 72,
+      "correct": 51,
+      "foil": 0,
+      "pairs": 36,
+      "pair_both": 19
+    }
+  },
+  "body": {
+    "warm_dense|piper|clean|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 13,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 59,
+      "winner": 47,
+      "absolute": 1,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 15,
+      "pair_absolute": 0
+    },
+    "warm_dense|piper|clean|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 13,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 59,
+      "winner": 44,
+      "absolute": 9,
+      "teacher_correct_absolute": 6,
+      "pairs": 36,
+      "pair_winner": 13,
+      "pair_absolute": 1
+    },
+    "warm_dense|piper|white5|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 15,
+      "critical_absolute": 15,
+      "path_supported": 72,
+      "relative": 53,
+      "winner": 40,
+      "absolute": 1,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 11,
+      "pair_absolute": 0
+    },
+    "warm_dense|piper|white5|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 15,
+      "critical_absolute": 15,
+      "path_supported": 72,
+      "relative": 56,
+      "winner": 38,
+      "absolute": 3,
+      "teacher_correct_absolute": 1,
+      "pairs": 36,
+      "pair_winner": 12,
+      "pair_absolute": 0
+    },
+    "warm_dense|kitten|clean|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 23,
+      "critical_absolute": 30,
+      "path_supported": 72,
+      "relative": 64,
+      "winner": 52,
+      "absolute": 5,
+      "teacher_correct_absolute": 4,
+      "pairs": 36,
+      "pair_winner": 20,
+      "pair_absolute": 0
+    },
+    "warm_dense|kitten|clean|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 23,
+      "critical_absolute": 30,
+      "path_supported": 72,
+      "relative": 65,
+      "winner": 54,
+      "absolute": 10,
+      "teacher_correct_absolute": 9,
+      "pairs": 36,
+      "pair_winner": 20,
+      "pair_absolute": 2
+    },
+    "warm_dense|kitten|white5|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 18,
+      "critical_absolute": 23,
+      "path_supported": 72,
+      "relative": 59,
+      "winner": 49,
+      "absolute": 3,
+      "teacher_correct_absolute": 3,
+      "pairs": 36,
+      "pair_winner": 19,
+      "pair_absolute": 0
+    },
+    "warm_dense|kitten|white5|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 18,
+      "critical_absolute": 23,
+      "path_supported": 72,
+      "relative": 62,
+      "winner": 58,
+      "absolute": 3,
+      "teacher_correct_absolute": 3,
+      "pairs": 36,
+      "pair_winner": 23,
+      "pair_absolute": 0
+    },
+    "dense|piper|clean|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 15,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 59,
+      "winner": 44,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 13,
+      "pair_absolute": 0
+    },
+    "dense|piper|clean|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 15,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 58,
+      "winner": 44,
+      "absolute": 5,
+      "teacher_correct_absolute": 3,
+      "pairs": 36,
+      "pair_winner": 14,
+      "pair_absolute": 0
+    },
+    "dense|piper|white5|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 15,
+      "critical_absolute": 16,
+      "path_supported": 72,
+      "relative": 52,
+      "winner": 39,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 11,
+      "pair_absolute": 0
+    },
+    "dense|piper|white5|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 15,
+      "critical_absolute": 16,
+      "path_supported": 72,
+      "relative": 56,
+      "winner": 40,
+      "absolute": 4,
+      "teacher_correct_absolute": 2,
+      "pairs": 36,
+      "pair_winner": 12,
+      "pair_absolute": 1
+    },
+    "dense|kitten|clean|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 26,
+      "critical_absolute": 32,
+      "path_supported": 72,
+      "relative": 64,
+      "winner": 56,
+      "absolute": 3,
+      "teacher_correct_absolute": 2,
+      "pairs": 36,
+      "pair_winner": 21,
+      "pair_absolute": 0
+    },
+    "dense|kitten|clean|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 26,
+      "critical_absolute": 32,
+      "path_supported": 72,
+      "relative": 64,
+      "winner": 56,
+      "absolute": 7,
+      "teacher_correct_absolute": 6,
+      "pairs": 36,
+      "pair_winner": 21,
+      "pair_absolute": 0
+    },
+    "dense|kitten|white5|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 21,
+      "critical_absolute": 24,
+      "path_supported": 72,
+      "relative": 63,
+      "winner": 56,
+      "absolute": 0,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 22,
+      "pair_absolute": 0
+    },
+    "dense|kitten|white5|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 21,
+      "critical_absolute": 24,
+      "path_supported": 72,
+      "relative": 62,
+      "winner": 58,
+      "absolute": 2,
+      "teacher_correct_absolute": 2,
+      "pairs": 36,
+      "pair_winner": 23,
+      "pair_absolute": 0
+    },
+    "segment|piper|clean|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 11,
+      "critical_absolute": 18,
+      "path_supported": 72,
+      "relative": 59,
+      "winner": 47,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 15,
+      "pair_absolute": 0
+    },
+    "segment|piper|clean|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 11,
+      "critical_absolute": 18,
+      "path_supported": 72,
+      "relative": 60,
+      "winner": 44,
+      "absolute": 6,
+      "teacher_correct_absolute": 3,
+      "pairs": 36,
+      "pair_winner": 13,
+      "pair_absolute": 0
+    },
+    "segment|piper|white5|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 12,
+      "critical_absolute": 18,
+      "path_supported": 72,
+      "relative": 50,
+      "winner": 38,
+      "absolute": 4,
+      "teacher_correct_absolute": 2,
+      "pairs": 36,
+      "pair_winner": 9,
+      "pair_absolute": 0
+    },
+    "segment|piper|white5|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 12,
+      "critical_absolute": 18,
+      "path_supported": 72,
+      "relative": 55,
+      "winner": 37,
+      "absolute": 3,
+      "teacher_correct_absolute": 2,
+      "pairs": 36,
+      "pair_winner": 10,
+      "pair_absolute": 0
+    },
+    "segment|kitten|clean|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 24,
+      "critical_absolute": 33,
+      "path_supported": 72,
+      "relative": 65,
+      "winner": 57,
+      "absolute": 7,
+      "teacher_correct_absolute": 6,
+      "pairs": 36,
+      "pair_winner": 23,
+      "pair_absolute": 1
+    },
+    "segment|kitten|clean|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 24,
+      "critical_absolute": 33,
+      "path_supported": 72,
+      "relative": 65,
+      "winner": 60,
+      "absolute": 8,
+      "teacher_correct_absolute": 7,
+      "pairs": 36,
+      "pair_winner": 25,
+      "pair_absolute": 1
+    },
+    "segment|kitten|white5|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 20,
+      "critical_absolute": 26,
+      "path_supported": 72,
+      "relative": 59,
+      "winner": 52,
+      "absolute": 0,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 18,
+      "pair_absolute": 0
+    },
+    "segment|kitten|white5|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 20,
+      "critical_absolute": 26,
+      "path_supported": 72,
+      "relative": 60,
+      "winner": 56,
+      "absolute": 3,
+      "teacher_correct_absolute": 3,
+      "pairs": 36,
+      "pair_winner": 20,
+      "pair_absolute": 0
+    },
+    "open|piper|clean|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 12,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 58,
+      "winner": 47,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 14,
+      "pair_absolute": 0
+    },
+    "open|piper|clean|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 48,
+      "critical_supported": 64,
+      "critical_top": 12,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 60,
+      "winner": 43,
+      "absolute": 6,
+      "teacher_correct_absolute": 3,
+      "pairs": 36,
+      "pair_winner": 12,
+      "pair_absolute": 0
+    },
+    "open|piper|white5|singleton": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 12,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 52,
+      "winner": 41,
+      "absolute": 3,
+      "teacher_correct_absolute": 1,
+      "pairs": 36,
+      "pair_winner": 11,
+      "pair_absolute": 0
+    },
+    "open|piper|white5|contiguous": {
+      "rows": 72,
+      "qualified": 64,
+      "teacher_correct": 29,
+      "critical_supported": 64,
+      "critical_top": 12,
+      "critical_absolute": 17,
+      "path_supported": 72,
+      "relative": 55,
+      "winner": 39,
+      "absolute": 4,
+      "teacher_correct_absolute": 2,
+      "pairs": 36,
+      "pair_winner": 10,
+      "pair_absolute": 1
+    },
+    "open|kitten|clean|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 24,
+      "critical_absolute": 33,
+      "path_supported": 72,
+      "relative": 65,
+      "winner": 57,
+      "absolute": 8,
+      "teacher_correct_absolute": 7,
+      "pairs": 36,
+      "pair_winner": 23,
+      "pair_absolute": 2
+    },
+    "open|kitten|clean|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 67,
+      "critical_supported": 72,
+      "critical_top": 24,
+      "critical_absolute": 33,
+      "path_supported": 72,
+      "relative": 65,
+      "winner": 60,
+      "absolute": 8,
+      "teacher_correct_absolute": 7,
+      "pairs": 36,
+      "pair_winner": 25,
+      "pair_absolute": 1
+    },
+    "open|kitten|white5|singleton": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 20,
+      "critical_absolute": 28,
+      "path_supported": 72,
+      "relative": 62,
+      "winner": 55,
+      "absolute": 0,
+      "teacher_correct_absolute": 0,
+      "pairs": 36,
+      "pair_winner": 20,
+      "pair_absolute": 0
+    },
+    "open|kitten|white5|contiguous": {
+      "rows": 72,
+      "qualified": 72,
+      "teacher_correct": 51,
+      "critical_supported": 72,
+      "critical_top": 20,
+      "critical_absolute": 28,
+      "path_supported": 72,
+      "relative": 63,
+      "winner": 59,
+      "absolute": 2,
+      "teacher_correct_absolute": 2,
+      "pairs": 36,
+      "pair_winner": 23,
+      "pair_absolute": 0
+    }
+  },
+  "stream": {
+    "warm_dense|singleton|0.025": {
+      "other_false": 1720,
+      "sibling": 75,
+      "duplicate": 26,
+      "early": 29,
+      "matched": 65,
+      "intents": 144,
+      "callbacks": 1915,
+      "false": 1850
+    },
+    "warm_dense|singleton|0.05": {
+      "other_false": 769,
+      "sibling": 41,
+      "duplicate": 9,
+      "early": 22,
+      "matched": 41,
+      "intents": 144,
+      "callbacks": 882,
+      "false": 841
+    },
+    "warm_dense|singleton|0.1": {
+      "other_false": 156,
+      "duplicate": 4,
+      "sibling": 12,
+      "matched": 20,
+      "intents": 144,
+      "callbacks": 202,
+      "false": 182,
+      "early": 10
+    },
+    "warm_dense|singleton|0.2": {
+      "matched": 2,
+      "intents": 144,
+      "callbacks": 2,
+      "false": 0
+    },
+    "warm_dense|contiguous|0.025": {
+      "other_false": 3224,
+      "sibling": 86,
+      "duplicate": 23,
+      "early": 49,
+      "matched": 83,
+      "intents": 144,
+      "callbacks": 3465,
+      "false": 3382
+    },
+    "warm_dense|contiguous|0.05": {
+      "other_false": 2336,
+      "sibling": 70,
+      "duplicate": 11,
+      "early": 47,
+      "matched": 69,
+      "intents": 144,
+      "callbacks": 2533,
+      "false": 2464
+    },
+    "warm_dense|contiguous|0.1": {
+      "other_false": 893,
+      "sibling": 39,
+      "duplicate": 5,
+      "early": 29,
+      "matched": 49,
+      "intents": 144,
+      "callbacks": 1015,
+      "false": 966
+    },
+    "warm_dense|contiguous|0.2": {
+      "other_false": 235,
+      "early": 12,
+      "matched": 14,
+      "intents": 144,
+      "callbacks": 265,
+      "false": 251,
+      "sibling": 4
+    },
+    "dense|singleton|0.025": {
+      "other_false": 1474,
+      "sibling": 72,
+      "duplicate": 32,
+      "early": 32,
+      "matched": 75,
+      "intents": 144,
+      "callbacks": 1685,
+      "false": 1610
+    },
+    "dense|singleton|0.05": {
+      "other_false": 667,
+      "sibling": 34,
+      "duplicate": 9,
+      "early": 25,
+      "matched": 35,
+      "intents": 144,
+      "callbacks": 770,
+      "false": 735
+    },
+    "dense|singleton|0.1": {
+      "other_false": 140,
+      "early": 11,
+      "sibling": 6,
+      "matched": 15,
+      "intents": 144,
+      "callbacks": 172,
+      "false": 157
+    },
+    "dense|singleton|0.2": {
+      "matched": 3,
+      "intents": 144,
+      "callbacks": 10,
+      "false": 7,
+      "other_false": 7
+    },
+    "dense|contiguous|0.025": {
+      "other_false": 3120,
+      "sibling": 85,
+      "duplicate": 15,
+      "early": 55,
+      "matched": 74,
+      "intents": 144,
+      "callbacks": 3349,
+      "false": 3275
+    },
+    "dense|contiguous|0.05": {
+      "other_false": 2268,
+      "sibling": 64,
+      "duplicate": 12,
+      "early": 47,
+      "matched": 62,
+      "intents": 144,
+      "callbacks": 2453,
+      "false": 2391
+    },
+    "dense|contiguous|0.1": {
+      "other_false": 983,
+      "sibling": 30,
+      "duplicate": 2,
+      "early": 31,
+      "matched": 38,
+      "intents": 144,
+      "callbacks": 1084,
+      "false": 1046
+    },
+    "dense|contiguous|0.2": {
+      "other_false": 242,
+      "early": 8,
+      "sibling": 4,
+      "matched": 16,
+      "intents": 144,
+      "callbacks": 270,
+      "false": 254
+    },
+    "segment|singleton|0.025": {
+      "other_false": 1360,
+      "sibling": 67,
+      "duplicate": 20,
+      "early": 32,
+      "matched": 68,
+      "intents": 144,
+      "callbacks": 1547,
+      "false": 1479
+    },
+    "segment|singleton|0.05": {
+      "other_false": 634,
+      "sibling": 30,
+      "duplicate": 9,
+      "early": 21,
+      "matched": 42,
+      "intents": 144,
+      "callbacks": 736,
+      "false": 694
+    },
+    "segment|singleton|0.1": {
+      "other_false": 183,
+      "early": 11,
+      "sibling": 9,
+      "matched": 18,
+      "intents": 144,
+      "callbacks": 222,
+      "false": 204,
+      "duplicate": 1
+    },
+    "segment|singleton|0.2": {
+      "other_false": 14,
+      "matched": 3,
+      "intents": 144,
+      "callbacks": 18,
+      "false": 15,
+      "early": 1
+    },
+    "segment|contiguous|0.025": {
+      "other_false": 3107,
+      "sibling": 83,
+      "duplicate": 13,
+      "early": 61,
+      "matched": 71,
+      "intents": 144,
+      "callbacks": 3335,
+      "false": 3264
+    },
+    "segment|contiguous|0.05": {
+      "other_false": 2403,
+      "sibling": 69,
+      "duplicate": 9,
+      "early": 56,
+      "matched": 66,
+      "intents": 144,
+      "callbacks": 2603,
+      "false": 2537
+    },
+    "segment|contiguous|0.1": {
+      "other_false": 1055,
+      "sibling": 33,
+      "duplicate": 3,
+      "early": 38,
+      "matched": 43,
+      "intents": 144,
+      "callbacks": 1172,
+      "false": 1129
+    },
+    "segment|contiguous|0.2": {
+      "other_false": 300,
+      "matched": 19,
+      "intents": 144,
+      "callbacks": 332,
+      "false": 313,
+      "duplicate": 1,
+      "early": 9,
+      "sibling": 3
+    },
+    "open|singleton|0.025": {
+      "other_false": 1361,
+      "sibling": 61,
+      "duplicate": 25,
+      "early": 29,
+      "matched": 70,
+      "intents": 144,
+      "callbacks": 1546,
+      "false": 1476
+    },
+    "open|singleton|0.05": {
+      "other_false": 629,
+      "sibling": 28,
+      "duplicate": 10,
+      "early": 20,
+      "matched": 41,
+      "intents": 144,
+      "callbacks": 728,
+      "false": 687
+    },
+    "open|singleton|0.1": {
+      "other_false": 196,
+      "duplicate": 2,
+      "early": 11,
+      "sibling": 9,
+      "matched": 16,
+      "intents": 144,
+      "callbacks": 234,
+      "false": 218
+    },
+    "open|singleton|0.2": {
+      "other_false": 15,
+      "matched": 4,
+      "intents": 144,
+      "callbacks": 19,
+      "false": 15
+    },
+    "open|contiguous|0.025": {
+      "other_false": 2984,
+      "sibling": 78,
+      "duplicate": 11,
+      "early": 63,
+      "matched": 74,
+      "intents": 144,
+      "callbacks": 3210,
+      "false": 3136
+    },
+    "open|contiguous|0.05": {
+      "other_false": 2310,
+      "sibling": 63,
+      "duplicate": 9,
+      "early": 54,
+      "matched": 65,
+      "intents": 144,
+      "callbacks": 2501,
+      "false": 2436
+    },
+    "open|contiguous|0.1": {
+      "other_false": 1071,
+      "sibling": 32,
+      "duplicate": 3,
+      "early": 37,
+      "matched": 46,
+      "intents": 144,
+      "callbacks": 1189,
+      "false": 1143
+    },
+    "open|contiguous|0.2": {
+      "other_false": 323,
+      "early": 7,
+      "matched": 17,
+      "intents": 144,
+      "callbacks": 352,
+      "false": 335,
+      "duplicate": 1,
+      "sibling": 4
+    }
+  },
+  "nominal_matched_delay_ms": {
+    "warm_dense|singleton|0.025": [
+      53.3125,
+      381.99999999999994
+    ],
+    "warm_dense|singleton|0.05": [
+      50.0,
+      382.875
+    ],
+    "warm_dense|singleton|0.1": [
+      46.0625,
+      95.98125000000029
+    ],
+    "warm_dense|singleton|0.2": [
+      17.5,
+      19.75
+    ],
+    "warm_dense|contiguous|0.025": [
+      50.0,
+      413.9999999999995
+    ],
+    "warm_dense|contiguous|0.05": [
+      43.8125,
+      403.5749999999997
+    ],
+    "warm_dense|contiguous|0.1": [
+      35.0,
+      107.99999999999983
+    ],
+    "warm_dense|contiguous|0.2": [
+      29.40625,
+      214.93749999999986
+    ],
+    "dense|singleton|0.025": [
+      59.5,
+      413.0
+    ],
+    "dense|singleton|0.05": [
+      40.4375,
+      278.0249999999998
+    ],
+    "dense|singleton|0.1": [
+      46.0625,
+      404.8937499999999
+    ],
+    "dense|singleton|0.2": [
+      15.0,
+      24.0
+    ],
+    "dense|contiguous|0.025": [
+      52.71875,
+      399.9625
+    ],
+    "dense|contiguous|0.05": [
+      34.65625,
+      395.9687499999999
+    ],
+    "dense|contiguous|0.1": [
+      34.65625,
+      117.62187499999997
+    ],
+    "dense|contiguous|0.2": [
+      29.40625,
+      163.1875
+    ],
+    "segment|singleton|0.025": [
+      50.0,
+      448.0
+    ],
+    "segment|singleton|0.05": [
+      37.71875,
+      342.4999999999998
+    ],
+    "segment|singleton|0.1": [
+      35.21875,
+      403.4374999999999
+    ],
+    "segment|singleton|0.2": [
+      25.0,
+      43.95625
+    ],
+    "segment|contiguous|0.025": [
+      53.6875,
+      368.3125
+    ],
+    "segment|contiguous|0.05": [
+      48.03125,
+      409.96875
+    ],
+    "segment|contiguous|0.1": [
+      34.3125,
+      352.41249999999974
+    ],
+    "segment|contiguous|0.2": [
+      20.0,
+      51.88124999999996
+    ],
+    "open|singleton|0.025": [
+      50.0,
+      445.99999999999994
+    ],
+    "open|singleton|0.05": [
+      40.0,
+      345.0
+    ],
+    "open|singleton|0.1": [
+      35.21875,
+      166.578125
+    ],
+    "open|singleton|0.2": [
+      35.53125,
+      46.0625
+    ],
+    "open|contiguous|0.025": [
+      65.0,
+      324.0687499999999
+    ],
+    "open|contiguous|0.05": [
+      50.0,
+      369.29999999999995
+    ],
+    "open|contiguous|0.1": [
+      42.03125,
+      323.59375
+    ],
+    "open|contiguous|0.2": [
+      34.3125,
+      61.762499999999996
+    ]
+  },
+  "nominal_body_frames_per_phone_percentile": [
+    3.0,
+    3.8,
+    5.333333333333333,
+    7.333333333333333,
+    9.0
+  ],
+  "grid_coverage": 254,
+  "grid_total": 288,
+  "teacher_forwards": 288,
+  "body_forwards": 1152,
+  "stream_forwards": 16,
+  "query_mode_scores": 1998144,
+  "fits": {
+    "warm_dense": "8651586e76733330b34250de4196259e17ef0155a6e2a4a84549f31d0cae8cb7",
+    "dense": "748e24cbeee0ef40932d8786822f72530250d8af3782931977d2a0c1bbf0e2c2",
+    "segment": "1dfbc929b3a17bd07b176fe3085a7b0e72685d717503631e234753ab29e2c74b",
+    "open": "2996e18a39b0782a85b7fda53ebca095d3347d51557b31ab5676b3b54fb5fa85"
+  }
+}

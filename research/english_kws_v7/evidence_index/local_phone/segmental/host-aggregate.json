@@ -1,0 +1,38 @@
+{
+  "scope": "host Python/NumPy/Torch feature+encoder and independent duration score, 1 thread, 20s prefix, three repeats; concurrent teacher/eval may affect wall",
+  "columns": [
+    "encoder_cpu_ms_per_s",
+    "encoder_wall_ms_per_s",
+    "score_cpu_ms_per_s",
+    "score_wall_ms_per_s"
+  ],
+  "queries": 18,
+  "audio_seconds": 20.0,
+  "peak_process_rss_kib": 348480,
+  "arms": {
+    "warm_dense": [
+      1.4135807000000167,
+      1.4137163499981398,
+      12.49560879999998,
+      12.495634099832387
+    ],
+    "dense": [
+      1.269131099999976,
+      1.2692609001533128,
+      12.691635249999988,
+      12.691668600018602
+    ],
+    "segment": [
+      1.5591355500000237,
+      1.5592585998092545,
+      12.88983465000002,
+      12.891453849806567
+    ],
+    "open": [
+      1.1862448500000067,
+      1.1863442497997312,
+      13.963088099999998,
+      13.963219449942699
+    ]
+  }
+}

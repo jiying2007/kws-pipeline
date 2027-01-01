@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1354
+    1355
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16797,6 +16797,21 @@
         "四学生仍弱，warm_dense宽outside Piper/Kitten critical top9/8,全同长竞争winner18/18，abs open3/1，warm_pair 7/9,18/19,2/1；teacher分别19/16正确仍仅abs3/1与2/1。两个等能量频谱臂warm_dense/pair各根abs0，scratch Kitten high仅1；不晋升。5 focused tests及144真实补集、96实际频谱归档回读普通/O/OO通过。纯oracle已知residual干预非端侧算法、无新模型参数、非流式或产品FAR。"
       ],
       "next_step": "不采用单一宽带SNR或高带增益；在TRAIN另行生成随机局部/上下文掩蔽和扰动，联合显式连续时长、完整序列和背景证据，新独立全流验证。不删CHECK、不降V3、不入训目标或真人、无SSC305。"
+    },
+    {
+      "id": "V1355",
+      "versions": [
+        1355
+      ],
+      "title": "连续时长phone路径及开放背景联合实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1352 513 TRAIN pair/1026原始SHA绑定，同clean/white5 residual配对guard0/40/80ms与±20ms jitter，4模式各1026=4104实际feature；零rail。固定非空连续phone segment覆盖全span，log路径mass减C(T−1,U−1)几何null除T，非CRF/Open后验。4 focused tests穷举/变长/梯度/无未来。相同warm dense 23400参数base8651586e76733330b34250de4196259e17ef0155a6e2a4a84549f31d0cae8cb7，dense/segment/open同384更新，共1152实际更新18432examples，单臂white3130 clean1538 body712 context764，648684有效帧、6144序列及foil、6144same-length absent和5487已知carrier background（912/1026支持），距body80ms。末32NLL1.825→1.628/1.628，open loss .0821→.0690。未用新CHECK拟合。",
+        "预冻结18新普通最小对，36词/去stress path与TRAIN及V1352 CHECK disjoint，起中末各6，9/9意图非意图；Piper655新声，Kitten Otis训练外历史声，pronounce...softly/read...aloud，144实际orig/288views，Piper每条件8未配准保留，span全有、零rail。独立固定Parakeet288推理Piper clean/noise48/29各72，Kitten67/51，pair17/5和31/19。相比既往Eleanor板Kitten5dB8/96，新声线/词/载句不同不能归因root。四冻结模型1152实forward，base/dense/segment/open critical top clean36/41/35/36 noise33/36/32/32。singleton abs clean6/5/9/10 noise4/2/4/3；contiguous abs clean19/12/14/14 noise6/6/6/6（各144），双角色contig clean3/0/1/1 noise0/1/0/1。没有稳健开放提升。",
+        "新4暖流每臂555.33575s/144意图，16实际整流forward、1998144窗口双modequery，原singleton recent4和contig固定4/6/8/10帧每phone，nominal覆盖254/288。固定.1 singleton正误20/182,15/157,18/204,16/218，contig49/966,38/1046,43/1129,46/1143；.2 singleton2/0,3/7,3/15,4/15，contig14/251,16/254,19/313,17/335。contig误触250/251,250/254,304/313,318/335为3phone（10/18查询）且释放前载102/132/190/193；混淆错词体89/75/68/74。绝对open失败并非仅时序；TRAIN等长名义片段负例与实际max-over-duration短窗有分布错位，下一步训练时挖掘完整载句短词多窗hard negatives。4 tests和实schedule/哈希/64prefix fixtures普通/O/OO通过，差0；首次verify同名import错误修复，未重复训练/推理。host20s 18query encoder+contig CPU ms/s1.41+12.50,1.27+12.69,1.56+12.89,1.19+13.96，非ARM。SHA dense748e24cbeee0ef40932d8786822f72530250d8af3782931977d2a0c1bbf0e2c2，segment1dfbc929b3a17bd07b176fe3085a7b0e72685d717503631e234753ab29e2c74b，open2996e18a39b0782a85b7fda53ebca095d3347d51557b31ab5676b3b54fb5fa85。全部拒绝，无目标或真人入训。"
+      ],
+      "next_step": "训练时实际流式多duration/endpoint短query hard-negative mining，完整边界与背景竞争，固定新词/声源独立连续验证；不在新CHECK调门，保留V3和原两唤醒词。"
     }
   ]
 }

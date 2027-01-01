@@ -1,0 +1,28 @@
+{
+  "sha": "748e24cbeee0ef40932d8786822f72530250d8af3782931977d2a0c1bbf0e2c2",
+  "base": "8651586e76733330b34250de4196259e17ef0155a6e2a4a84549f31d0cae8cb7",
+  "params": 23400,
+  "updates": 384,
+  "counts": {
+    "examples": 6144,
+    "valid_frames": 648684,
+    "sequence_terms": 6144,
+    "absent_terms": 6144,
+    "background_terms": 5487,
+    "white5": 3130,
+    "body_noise": 712,
+    "context_noise": 764,
+    "clean": 1538
+  },
+  "last32": [
+    0.7478049583733082,
+    1.824904590845108,
+    0.08208705950528383,
+    -1.824904590845108,
+    -2.5606481432914734,
+    -5.584853619337082
+  ],
+  "schedule_sha": "bfabb11ecb0b1ce13aa47ff944dd9b4fcab1eee4916d03857212e1853fa8aabd",
+  "feature_sha": "f0893e3b12104b001b04ce909e2c23173b29e9c95b97d5141a0bfe188879cada",
+  "seconds": 15.723924737998459
+}

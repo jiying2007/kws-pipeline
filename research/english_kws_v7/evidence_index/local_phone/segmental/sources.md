@@ -1,0 +1,3 @@
+- Segmental Recurrent Neural Networks for End-to-end Speech Recognition, https://arxiv.org/abs/1603.00223 — marginalize latent segmentation. Our simpler path-average is not their globally normalized CRF.
+- Multitask Learning with CTC and Segmental CRF for Speech Recognition, https://arxiv.org/abs/1702.06378 — complementary frame and sequence training; not a claim that our CE+contiguous probability implements SCRF.
+- Discriminative Keyword Spotting, https://research.google/pubs/discriminative-keyword-spotting/ — compare keyword evidence with non-keyword utterances and learn discriminative score; motivates streamed hard-negative training.
