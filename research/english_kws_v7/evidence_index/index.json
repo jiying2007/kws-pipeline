@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1350
+    1351
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16737,6 +16737,21 @@
         "两同7651头冻结23400原生encoder，2052实际feature、同归一化及每臂768更新，共1536更新/12288pair instances/49152矩阵score/73728负评分；相同非意图完整句query/PCM，基线固定endpoint，grid每对四负分改40ms随机窗、两其他query负分相同；按规范phone路径禁止目标包含，非真实发音保证。每臂实际调度39query最少333最多3124次、两根4/步、59窗端点。CAL covered/novel双正确 endpoint13/16 grid20/16（各48）；LOCKED11/15→13/16、方向36/33→35/35，绝对总3→3；无稳定trigram层级差或开放改进。16真实暖流1479.37s/384意图，两臂CAL/LOCKED各96目标0正确0误0触发，CAL门12；事后CAL至20误仍0，50误endpoint2正21误grid0，未应用held。LOCKED窗负P95 Piper clean1.659→1.083但Kitten clean2.048→2.194、5dB1.278→2.165。16实际同byte prefix未来变化hidden/logit max0；测试与真实schedule审计普通/O/OO通过。Host同31051参12query 3次process CPU/墙钟中位64.35/21.02→58.75/15.73ms/s，native库并发未知，不是C11/SSC305实测。SHA endpoint e268f018b9f254354388ec3c3bdbfffe91dc3e7eb1156b3b03eb265cabab7040，grid 3d7925142d902b9ac0e273314d83f6bbaf786d18d86261d7f14e07754d334384；CAL freeze 743214691934ba06b197921d3d6b2ee8e894ee14435a05900a7b5b6a9925574a，LOCKED回执 e4b0a613cfff09ef68114f7beb54a7fe11f13b651533ae83facb2ecba12a0f8c。两臂拒绝晋升。"
       ],
       "next_step": "已修复query覆盖混淆但开放声学身份仍弱，不增加同型head混合损失；优先验证广覆盖原生局部phone证据及新编码器/蒸馏的实际声学进步，不降V3，不训练目标或真人，不声称产品/设备验收。"
+    },
+    {
+      "id": "V1351",
+      "versions": [
+        1351
+      ],
+      "title": "冻结终端槽路径守恒与释放失败因果诊断",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "实际DP终slot互斥近期4/16/32格与stale，logaddexp守恒，均匀零证据路径做几何null。两峰平移(2,4)→(12,14)，总logmass均20.00068098、最大摘要相同、末2格mass .00908%→99.99544%；原头不保全完成时刻，非真实语音因果证明。4测试普通/O/OO；V1350 CAL四暖流原PCM SHA/意图完全复现，两头8实际流713.264s、17820窗、213840query，旧logit差0。只暴露CAL，无LOCKED再评分。",
+        "原头每96意图及时窗内不赢endpoint52/grid65；冻结门12其余44/31赢但弱，0正确0回调。背景P95诊断弱27/25、过早持续7/0、正确新释放10/6、误131/97。0门持久19/12、正确25/19、误650/582。V1350已存LOCKED15/16 cell峰中位低于背景P95；当前非单一过早回调问题。CAL近期40ms first-post mass .405/.401 vs几何null .233，低null15/11；旧峰 .265/.208低null43/56；160ms first-post .884/.881 vs .694，低null8/7，旧峰 .710/.702低null47/50。旧峰部分陈旧，但潜在亲和路径非真实phone时间。",
+        "固定6种近期归一化z替换或log近期mass相对null惩罚4/16/32格，不重训，无筛选，所有CAL零误0正；旧endpoint20误预算0正，替换4格1正3误、惩罚16格3正6误；grid惩罚4格1正5误、16格2正17误。P95惩罚4格endpoint24正349误、grid14正295误。两旧和直接近期读法均8/8 cell正峰中位低于背景P95；惩罚虽部分改善margin但Open误增，无晋升。保留V1350旧结果。"
+      ],
+      "next_step": "时间归属可复用但非充分，优先新广覆盖真实合成音频编码器局部phone表征，独立新词和绝对声学验证，不降门，不训练目标。"
     }
   ]
 }

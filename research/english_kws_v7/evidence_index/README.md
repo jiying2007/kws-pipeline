@@ -1779,3 +1779,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1349 完整句/插入/混合等预算训练](placement_train/PLACEMENT_TRAIN.zh-CN.md)：1152真实更新，混合方向改善但开放事件仍零，拒绝晋升。
 
 - [V1350 查询全音素覆盖与非意图网格](query_coverage/QUERY_COVERAGE.zh-CN.md)：1344真实TTS、1536更新，修复未见query行混淆、开放召回仍零，拒绝晋升。
+
+- [V1351 路径终端质量及释放诊断](completion/COMPLETION.zh-CN.md)：213840实际查询，时间所有权有缺陷但零误召回仍零。
