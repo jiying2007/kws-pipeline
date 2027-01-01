@@ -1,0 +1,4 @@
+# Primary source references
+- CTC-aligned Audio-Text Embedding for Streaming Open-vocabulary Keyword Spotting, https://arxiv.org/abs/2406.07923 — explicit end-frame alignment and sequence scoring; motivates terminal-supported evidence, not a claim that our model implements their method.
+- Less Peaky and More Accurate CTC Forced Alignment by Label Priors, https://arxiv.org/abs/2406.02560 — recognition confidence/CTC timing and phone boundary accuracy are distinct. Here native TTS marks and token times remain proxies.
+- Sherpa-ONNX official Parakeet v2 INT8 usage, https://github.com/k2-fsa/sherpa-onnx/blob/master/rust-api-examples/run-nemo-parakeet-en.sh — frozen free decoder; pinned model export csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 revision c71fb9dd741f3f98f5149db796c59affd29341f3, CC-BY-4.0, upstream NVIDIA Parakeet TDT0.6B v2.

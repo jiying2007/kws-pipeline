@@ -1783,3 +1783,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1351 路径终端质量及释放诊断](completion/COMPLETION.zh-CN.md)：213840实际查询，时间所有权有缺陷但零误召回仍零。
 
 - [V1352 广覆盖局部音素encoder](local_phone/LOCAL_PHONE.zh-CN.md)：1026同ID再合成绑定、2304更新、1536新CHECK推理；局部收益但整词弱，不晋升。
+
+- [V1353 独立词级观察器与直接因果phone路径](local_phone/alignment/ALIGNMENT.zh-CN.md)：重新冻结观察器和四编码器，实际开放CAL，拒绝晋升。

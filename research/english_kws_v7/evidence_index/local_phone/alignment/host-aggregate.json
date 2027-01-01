@@ -1,0 +1,24 @@
+{
+  "scope": "x86 host Python/Torch/Numpy feature+encoder+12 query joint all64/recent4, 20s exposed CAL prefix, 1 torch thread, three repeats; not ARM or SSC305, concurrent observer may affect wall",
+  "audio_seconds": 20,
+  "queries": 12,
+  "peak_process_rss_kib": 294504,
+  "arms": {
+    "frozen": {
+      "cpu_ms_per_audio_s": 40.371292649999994,
+      "wall_ms_per_audio_s": 16.62509070001761
+    },
+    "scratch_dense": {
+      "cpu_ms_per_audio_s": 40.77732515000001,
+      "wall_ms_per_audio_s": 17.425015499975416
+    },
+    "warm_dense": {
+      "cpu_ms_per_audio_s": 45.50619774999998,
+      "wall_ms_per_audio_s": 21.625057699975514
+    },
+    "warm_pair": {
+      "cpu_ms_per_audio_s": 45.10883330000013,
+      "wall_ms_per_audio_s": 20.291655700020783
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1352
+    1353
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16767,6 +16767,21 @@
         "四模型1536实际新CHECK forward，严格位置总1392（1252native支持）frozen184→scratch266/warm dense286/warm pair294，clean109→173/179/188，5dB75→93/107/106（各696）。critical双角色正确相对82→99/98/105，绝对13→20/19/23（192pair）；5dB绝对4→5/4/5（96pair）。完整词逐phone全top0→5/6/5（384）；词体有序path双相对84→99/95/94，固定词体open代理双正确0→1/2/2（192）；非全流FAR。±80ms诊断绝对局部top65→147/167/166。局部收益真实但整词弱，warm_pair/warm_dense研究候选非晋升；不调门。3 tests及实schedule/feature/fit核验普通/O/OO，32实际同byte prefix改未来hidden/logit差0。Host同23400参数同19.754s三次CPU/墙钟中位 frozen11.06/1.95、scratch16.67/2.70、warm12.22/2.10、pair13.43/2.30ms/s，native线程未控非SSC305。SHA scratch d8146299af9afd0451c348456139d5e8130d96656a3992430ad0481ab59d89fa，warm dense8651586e76733330b34250de4196259e17ef0155a6e2a4a84549f31d0cae8cb7，warm pair a06324598fb71123db3e947d8dfaf6b3a2e7966ffae340c37938f77f365c1606。CHECK回执5f70ea0bfb6687502b7b62f94bd763060e66ec3d80c20c7511c12e6ce9b0168d。"
       ],
       "next_step": "选局部研究encoder，不宣称模型终验；先新强独立观察器校验语音与局部边界，完成词路径/开放拒绝训练及新独立连续板，保留V3及目标隔离。"
+    },
+    {
+      "id": "V1353",
+      "versions": [
+        1353
+      ],
+      "title": "独立词级观察及连续直接音素路径证据",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "冻结V1352四encoder实际1536 CHECK前向，原384句已暴露，固定40ms原lag优于±40/80ms替代。每条件696位置626 native支持。frozen/scratch/warm dense/warm pair clean严格top109/173/179/188、5dB75/93/107/106，局部±160ms乐观oracle top259/344/357/357、218/232/271/245，很多峰在原区外且可侵入相邻音。全同长度竞争body path winner clean84/90/113/107、5dB54/60/75/69（各184支持/192总），绝对open代理clean1/5/7/9、noise0/1/3/2。非全局错位可解决。",
+        "固定官方Parakeet TDT0.6B v2 INT8 CC-BY4.0 revision c71fb9dd741f3f98f5149db796c59affd29341f3，encoder SHA928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353，四资产校验。实际744次无提示free decode=384整句+180 nominal body±80ms+180等时前载句sham，12缺几何保留整句。Piper clean/5dB严格词78/34，Kitten81/8（各96），整句159/192→42/192，完整pair69/96→13/96。body crop clean55/90→noise4/90、sham0/180。TDT正确首token偏nominal中位Piper−33/−12ms，Kitten−80/−62.5ms；token时间非音素真值。TDT正确159clean与42noise子组仍仅open代理1/5/7/9和0/0/1/1，不能删失败行。强观察器本身在5dB明显弱，Kitten更差，需区分合成、声学及学生瓶颈。",
+        "基于旧V1350暴露CAL四实际流逐SHA复原96意图/356.632s每臂，四encoder16前向、855360实际窗口query双模式分数；直接phone posterior严格排序和64/末4格几何null，不训head；固定.10 all64正误frozen1/0 scratch16/21 dense14/18 pair12/20，recent4 3/1,19/67,24/47,21/44；.20 all640/0,1/0,0/0,0/0；recent4 0/0,4/0,2/1,1/1。scratch虽4正确0误但FRR95.8%，非自然连续FAR；未晋升/不调阈值，不读LOCKED。5 focused tests普通/O/OO。完成trace后NumPy int64序列化错，直接trace重建无重跑。Host20秒固定prefix单Torch线程，12query双模式 CPU/墙钟ms每音频秒40.37/16.63,40.78/17.43,45.51/21.63,45.11/20.29；并行teacher影响墙钟，非ARM。"
+      ],
+      "next_step": "不再全局时移或阈值搜索；优先声源与噪声频段独立诊断、稳定标记普通词显式连续时长/完整序列与开放背景联合训练；新独立连续板验证，保留全部失败和V3，目标隔离无SSC305。"
     }
   ]
 }
