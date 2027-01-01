@@ -1,0 +1,58 @@
+{
+  "scope": "C11 FP32 neural readout only, normalized logmel input; no C frontend, end-device, memory allocator or real-time SSC305 claim.",
+  "network_macs_per_frame": 14688,
+  "arms": {
+    "own_nominal": {
+      "weights": 15698,
+      "weight_bytes": 62792,
+      "weight_sha": "c4f56165aef17603fe117bde1529b54b7f8daea5c0d9996c43b32560d26f3e6c",
+      "state_bytes": 12884,
+      "actual_frames": 42240,
+      "actual_clips": 192,
+      "max_abs_logit_diff": 2.5570392608642578e-05,
+      "sign_diff": 0,
+      "chunk_bitwise_parity": 8,
+      "host_c_seconds": 0.402226842023083,
+      "host_ms_per_audio_s": 0.9522415767591926
+    },
+    "dual_nominal": {
+      "weights": 15698,
+      "weight_bytes": 62792,
+      "weight_sha": "6bd46295bfade2dae2790d0e9e67cffc586b753285b4e45d117edcc2530728ef",
+      "state_bytes": 12884,
+      "actual_frames": 42240,
+      "actual_clips": 192,
+      "max_abs_logit_diff": 1.9818544387817383e-05,
+      "sign_diff": 0,
+      "chunk_bitwise_parity": 8,
+      "host_c_seconds": 0.44320931199763436,
+      "host_ms_per_audio_s": 1.049264469691369
+    },
+    "dual_qualified": {
+      "weights": 15698,
+      "weight_bytes": 62792,
+      "weight_sha": "d641f0641cd266e79550f0b7d11e63ec6df787e1b11394eb373df129933a3ef7",
+      "state_bytes": 12884,
+      "actual_frames": 42240,
+      "actual_clips": 192,
+      "max_abs_logit_diff": 2.8133392333984375e-05,
+      "sign_diff": 0,
+      "chunk_bitwise_parity": 8,
+      "host_c_seconds": 0.3745057748601539,
+      "host_ms_per_audio_s": 0.8866140503318037
+    },
+    "energy_only": {
+      "weights": 15698,
+      "weight_bytes": 62792,
+      "weight_sha": "27652db93a70b63d2649ce2f2ebf734f9f694e2c9be72f1862353925167db474",
+      "state_bytes": 12884,
+      "actual_frames": 42240,
+      "actual_clips": 192,
+      "max_abs_logit_diff": 9.179115295410156e-06,
+      "sign_diff": 0,
+      "chunk_bitwise_parity": 8,
+      "host_c_seconds": 0.4387733100593323,
+      "host_ms_per_audio_s": 1.0387625711631918
+    }
+  }
+}

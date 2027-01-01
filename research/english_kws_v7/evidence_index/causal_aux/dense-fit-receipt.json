@@ -1,0 +1,15 @@
+{
+  "params": 15698,
+  "updates": 512,
+  "instances": 10240,
+  "positive_frame_supervision": 99262,
+  "negative_frame_supervision": 1591860,
+  "model_sha": "d5f899dad58746b91a7adbfc4f6597dee8e122c9ed2a86938c18ba6a85f558c9",
+  "schedule_sha": "880a6565acc2be1ec0fe7f4c32b072e6709f2f1e874c56fb38d7061e5f8edb14",
+  "dense_protocol_sha": "504bc1c6808f7784304bb0bbd29931bc98e4676104dd1481a1925e8690597f3f",
+  "last32": [
+    0.04423406650312245,
+    0.012510474618466105
+  ],
+  "fit_seconds": 50.30592931499996
+}

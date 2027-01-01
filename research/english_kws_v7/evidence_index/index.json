@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1335
+    1336
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16520,6 +16520,19 @@
         "112新原音、224真实条件480.805s；6族96原音extension×后词×根×载句，2juncture族16原音；两根同音链8/8名义配对，Piper两词rhotic统一36/48。实际224 TIMIT encoder/15488格，224 TDT encoder/21131 Joiner/1024格；额外35200 Joiner/1056格prefix控制，3测试普通/O/OO。各24对clean元音/white元音/clean同首/white同首：TDT local完整18/19/8/8，full23/24/13/11；TIMIT local21/10/8/8，full22/13/8/5，共同full21/13/8/5。TIMIT同首local base错误15/10→full0/0但extension正确21/14→8/5，center偏base；白噪元音full两observer rank24/24，共同完整13。TDT white元音full known/freeprefix/blank完整24/23/24，同首11/11/10；后词仍已知非开放。juncture full TIMIT两角色全16对margin0，不作严格负例；TDT white full rank7/8但双正确4/8，自由prefix/blank rank8/8，word free完整0。保留分离尾部声学与归属，非运行时定位或模型晋升。聚合SHA 21f04ed69333f8d288c6e32cdc25620b37056e1a30251662746c54a22bf37134；prefixSHA 0400972bb61aae2df7679907ea83dedf21cbda776495a05d675278ef7d361277。"
       ],
       "next_step": "停止把局部辅音存在当作硬拒绝，独立尾部声学/词界归属双分支，新的独立跨声源及自然同首phone对照后，再做局部因果辅助训练及真实release；V3、产品与SSC305暂缓不变。"
+    },
+    {
+      "id": "V1336",
+      "versions": [
+        1336
+      ],
+      "title": "真实因果ownership/presence双任务、能量控制、全背景修复及C11 parity",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1335普通TRAIN288条件/62376帧统计，96新CHECK原音192条件；4臂15,698参数各512更新，额外曝光dense修复512，共2560更新51200实例/2400完整读取。own/dual/qualified/energy早ownership126/111/112/109、晚114/117/138/118 (每192)，晚完整21/23/45/31 (每96)，presence dual138/159/145。qualified选择29/48且同首真重复0/16来源缺口；white同首repeat晚完整1/16 vs syllabic6/8。新CHECK clean独立96+96真实encoder、6016 phone+680TDT路径/14657 joiner，完整资格32/48、元音24/24、同首8/24全syllabic、真repeat0/16，不删行。原dense正hit0/0/2/28，四臂base false96/96。曝光全背景追加99262正帧1591860负帧，固定阈值0.5/3帧，正hit2→62/96、base false96→72、wrong-time94→25、miss9；白噪同首repeat base false16/16，拒绝晋升。C11每15,698权重62792B/状态12884B，5臂211200独立CHECK帧max2.814e-5符号差0，拆段40/40；实际PCM prefix32/32 bitwise特征、max1.91e-6。host神经头0.887–1.085ms/audio秒，非SSC305。4测试普通/O/OO。聚合SHA aea02c82f56b83abfcf0c3e943b1f95c99e44ddfd683d079a29f613332ba52d3；denseSHA 7b0aa719c386bdc0a0ab70b3c408050b172d7eada1462c13d11fc350aeb8abd4；runtimeSHA 2c7a45324a1f6d5059015a4afaa5b43ecdd6a6ed086f3fe642a9cce87b999047；资格SHA 862f521f32c9309c66fd55d4a6ce8102b36ab83d22e98cbeb511cd39efaaabe4。"
+      ],
+      "next_step": "保留C11因果头与全背景监督，不晋升本轮5权重；新独立声源、真正相邻重复融合/未决标签、coda/onset/both分支与完整关键词候选联合定位，先冻结新板再训练；不以名义辅助proxy替代V3或真实产品/SSC305。"
     }
   ]
 }

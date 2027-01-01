@@ -1,0 +1,1752 @@
+{
+  "scope": "Independent clean observational qualification on fresh held, nominal test denominator never filtered; post-hoc subset sensitivity only.",
+  "actual_timit": 96,
+  "actual_tdt": 96,
+  "timit_paths": 6016,
+  "tdt_paths": 680,
+  "tdt_joiner_calls": 14657,
+  "results": {
+    "qualification": {
+      "all": {
+        "pairs": 48,
+        "qualified": 32
+      },
+      "0": {
+        "pairs": 24,
+        "qualified": 24
+      },
+      "kitten": {
+        "pairs": 24,
+        "qualified": 16
+      },
+      "family0": {
+        "pairs": 8,
+        "qualified": 4
+      },
+      "repeat_consonant": {
+        "pairs": 32,
+        "qualified": 16
+      },
+      "1": {
+        "pairs": 24,
+        "qualified": 8
+      },
+      "piper": {
+        "pairs": 24,
+        "qualified": 16
+      },
+      "family1": {
+        "pairs": 8,
+        "qualified": 4
+      },
+      "family2": {
+        "pairs": 8,
+        "qualified": 4
+      },
+      "family3": {
+        "pairs": 8,
+        "qualified": 4
+      },
+      "family4": {
+        "pairs": 8,
+        "qualified": 8
+      },
+      "syllabic_overlap": {
+        "pairs": 16,
+        "qualified": 16
+      },
+      "family5": {
+        "pairs": 8,
+        "qualified": 8
+      }
+    },
+    "own_nominal": {
+      "qualified": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 33,
+              "presence_correct": 39
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 32,
+              "presence_correct": 16
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 2
+            }
+          },
+          "n": 128,
+          "own_correct": 87,
+          "own_base_correct": 44,
+          "own_extension_correct": 43,
+          "presence_correct": 57,
+          "presence_positive_correct": 18,
+          "presence_negative_correct": 39,
+          "pair_complete": 25,
+          "pairs": 64,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 230.0
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 43,
+              "presence_correct": 48
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 18,
+              "presence_correct": 3
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 15,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 7,
+              "presence_correct": 0
+            }
+          },
+          "n": 128,
+          "own_correct": 83,
+          "own_base_correct": 58,
+          "own_extension_correct": 25,
+          "presence_correct": 51,
+          "presence_positive_correct": 3,
+          "presence_negative_correct": 48,
+          "pair_complete": 20,
+          "pairs": 64,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 330.0
+        },
+        "dense": {
+          "n": 128,
+          "hit": 0,
+          "false": 64,
+          "wrong_time": 64,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|clean": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 15,
+              "presence_correct": 15
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 17,
+              "presence_correct": 16
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 6,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 7,
+              "presence_correct": 2
+            }
+          },
+          "n": 64,
+          "own_correct": 45,
+          "own_base_correct": 21,
+          "own_extension_correct": 24,
+          "presence_correct": 33,
+          "presence_positive_correct": 18,
+          "presence_negative_correct": 15,
+          "pair_complete": 14,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 24,
+              "presence_correct": 24
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 8,
+              "presence_correct": 3
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 4,
+              "presence_correct": 0
+            }
+          },
+          "n": 64,
+          "own_correct": 44,
+          "own_base_correct": 32,
+          "own_extension_correct": 12,
+          "presence_correct": 27,
+          "presence_positive_correct": 3,
+          "presence_negative_correct": 24,
+          "pair_complete": 12,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 20,
+              "presence_correct": 1
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 19,
+              "presence_correct": 1
+            }
+          },
+          "n": 64,
+          "own_correct": 39,
+          "own_base_correct": 20,
+          "own_extension_correct": 19,
+          "presence_correct": 2,
+          "presence_positive_correct": 2,
+          "presence_negative_correct": 0,
+          "pair_complete": 8,
+          "pairs": 32,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 19,
+              "presence_correct": 6
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 12,
+              "presence_correct": 9
+            }
+          },
+          "n": 64,
+          "own_correct": 31,
+          "own_base_correct": 19,
+          "own_extension_correct": 12,
+          "presence_correct": 15,
+          "presence_positive_correct": 15,
+          "presence_negative_correct": 0,
+          "pair_complete": 1,
+          "pairs": 32,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|clean": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 1
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 8,
+              "presence_correct": 1
+            }
+          },
+          "n": 32,
+          "own_correct": 19,
+          "own_base_correct": 11,
+          "own_extension_correct": 8,
+          "presence_correct": 2,
+          "presence_positive_correct": 2,
+          "presence_negative_correct": 0,
+          "pair_complete": 4,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 10,
+              "presence_correct": 6
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 6,
+              "presence_correct": 9
+            }
+          },
+          "n": 32,
+          "own_correct": 16,
+          "own_base_correct": 10,
+          "own_extension_correct": 6,
+          "presence_correct": 15,
+          "presence_positive_correct": 15,
+          "presence_negative_correct": 0,
+          "pair_complete": 0,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 0,
+          "false": 16,
+          "wrong_time": 16,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|white5": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 18,
+              "presence_correct": 24
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 15,
+              "presence_correct": 0
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 5,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 4,
+              "presence_correct": 0
+            }
+          },
+          "n": 64,
+          "own_correct": 42,
+          "own_base_correct": 23,
+          "own_extension_correct": 19,
+          "presence_correct": 24,
+          "presence_positive_correct": 0,
+          "presence_negative_correct": 24,
+          "pair_complete": 11,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 19,
+              "presence_correct": 24
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 10,
+              "presence_correct": 0
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 7,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 3,
+              "presence_correct": 0
+            }
+          },
+          "n": 64,
+          "own_correct": 39,
+          "own_base_correct": 26,
+          "own_extension_correct": 13,
+          "presence_correct": 24,
+          "presence_positive_correct": 0,
+          "presence_negative_correct": 24,
+          "pair_complete": 8,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|white5": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 9,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 0
+            }
+          },
+          "n": 32,
+          "own_correct": 20,
+          "own_base_correct": 9,
+          "own_extension_correct": 11,
+          "presence_correct": 0,
+          "presence_positive_correct": 0,
+          "presence_negative_correct": 0,
+          "pair_complete": 4,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 9,
+              "presence_correct": 0
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 6,
+              "presence_correct": 0
+            }
+          },
+          "n": 32,
+          "own_correct": 15,
+          "own_base_correct": 9,
+          "own_extension_correct": 6,
+          "presence_correct": 0,
+          "presence_positive_correct": 0,
+          "presence_negative_correct": 0,
+          "pair_complete": 1,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 0,
+          "false": 16,
+          "wrong_time": 16,
+          "miss": 0,
+          "reject": 0
+        }
+      }
+    },
+    "dual_nominal": {
+      "qualified": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 33,
+              "presence_correct": 24
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 19,
+              "presence_correct": 40
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 12,
+              "presence_correct": 14
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 14
+            }
+          },
+          "n": 128,
+          "own_correct": 75,
+          "own_base_correct": 45,
+          "own_extension_correct": 30,
+          "presence_correct": 92,
+          "presence_positive_correct": 68,
+          "presence_negative_correct": 24,
+          "pair_complete": 14,
+          "pairs": 64,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 230.0
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 46,
+              "presence_correct": 41
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 19,
+              "presence_correct": 28
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 15,
+              "presence_correct": 12
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 7,
+              "presence_correct": 11
+            }
+          },
+          "n": 128,
+          "own_correct": 87,
+          "own_base_correct": 61,
+          "own_extension_correct": 26,
+          "presence_correct": 92,
+          "presence_positive_correct": 51,
+          "presence_negative_correct": 41,
+          "pair_complete": 23,
+          "pairs": 64,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 330.0
+        },
+        "dense": {
+          "n": 128,
+          "hit": 0,
+          "false": 64,
+          "wrong_time": 64,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|clean": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 12,
+              "presence_correct": 8
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 14,
+              "presence_correct": 22
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 7,
+              "presence_correct": 8
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 7,
+              "presence_correct": 8
+            }
+          },
+          "n": 64,
+          "own_correct": 40,
+          "own_base_correct": 19,
+          "own_extension_correct": 21,
+          "presence_correct": 46,
+          "presence_positive_correct": 38,
+          "presence_negative_correct": 8,
+          "pair_complete": 11,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 23,
+              "presence_correct": 21
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 13,
+              "presence_correct": 16
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 5
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 3,
+              "presence_correct": 6
+            }
+          },
+          "n": 64,
+          "own_correct": 47,
+          "own_base_correct": 31,
+          "own_extension_correct": 16,
+          "presence_correct": 48,
+          "presence_positive_correct": 27,
+          "presence_negative_correct": 21,
+          "pair_complete": 15,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 25,
+              "presence_correct": 28
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 11,
+              "presence_correct": 30
+            }
+          },
+          "n": 64,
+          "own_correct": 36,
+          "own_base_correct": 25,
+          "own_extension_correct": 11,
+          "presence_correct": 58,
+          "presence_positive_correct": 58,
+          "presence_negative_correct": 0,
+          "pair_complete": 6,
+          "pairs": 32,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 24,
+              "presence_correct": 22
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 6,
+              "presence_correct": 24
+            }
+          },
+          "n": 64,
+          "own_correct": 30,
+          "own_base_correct": 24,
+          "own_extension_correct": 6,
+          "presence_correct": 46,
+          "presence_positive_correct": 46,
+          "presence_negative_correct": 0,
+          "pair_complete": 0,
+          "pairs": 32,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|clean": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 10,
+              "presence_correct": 14
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 7,
+              "presence_correct": 14
+            }
+          },
+          "n": 32,
+          "own_correct": 17,
+          "own_base_correct": 10,
+          "own_extension_correct": 7,
+          "presence_correct": 28,
+          "presence_positive_correct": 28,
+          "presence_negative_correct": 0,
+          "pair_complete": 3,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 10
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 4,
+              "presence_correct": 12
+            }
+          },
+          "n": 32,
+          "own_correct": 15,
+          "own_base_correct": 11,
+          "own_extension_correct": 4,
+          "presence_correct": 22,
+          "presence_positive_correct": 22,
+          "presence_negative_correct": 0,
+          "pair_complete": 0,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 0,
+          "false": 16,
+          "wrong_time": 16,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|white5": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 21,
+              "presence_correct": 16
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 5,
+              "presence_correct": 18
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 5,
+              "presence_correct": 6
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 4,
+              "presence_correct": 6
+            }
+          },
+          "n": 64,
+          "own_correct": 35,
+          "own_base_correct": 26,
+          "own_extension_correct": 9,
+          "presence_correct": 46,
+          "presence_positive_correct": 30,
+          "presence_negative_correct": 16,
+          "pair_complete": 3,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 23,
+              "presence_correct": 20
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 6,
+              "presence_correct": 12
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 7,
+              "presence_correct": 7
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 4,
+              "presence_correct": 5
+            }
+          },
+          "n": 64,
+          "own_correct": 40,
+          "own_base_correct": 30,
+          "own_extension_correct": 10,
+          "presence_correct": 44,
+          "presence_positive_correct": 24,
+          "presence_negative_correct": 20,
+          "pair_complete": 8,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|white5": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 15,
+              "presence_correct": 14
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 4,
+              "presence_correct": 16
+            }
+          },
+          "n": 32,
+          "own_correct": 19,
+          "own_base_correct": 15,
+          "own_extension_correct": 4,
+          "presence_correct": 30,
+          "presence_positive_correct": 30,
+          "presence_negative_correct": 0,
+          "pair_complete": 3,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 13,
+              "presence_correct": 12
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 2,
+              "presence_correct": 12
+            }
+          },
+          "n": 32,
+          "own_correct": 15,
+          "own_base_correct": 13,
+          "own_extension_correct": 2,
+          "presence_correct": 24,
+          "presence_positive_correct": 24,
+          "presence_negative_correct": 0,
+          "pair_complete": 0,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 0,
+          "false": 16,
+          "wrong_time": 16,
+          "miss": 0,
+          "reject": 0
+        }
+      }
+    },
+    "dual_qualified": {
+      "qualified": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 13,
+              "presence_correct": 10
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 44,
+              "presence_correct": 47
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 13,
+              "presence_correct": 13
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 13,
+              "presence_correct": 14
+            }
+          },
+          "n": 128,
+          "own_correct": 83,
+          "own_base_correct": 26,
+          "own_extension_correct": 57,
+          "presence_correct": 84,
+          "presence_positive_correct": 74,
+          "presence_negative_correct": 10,
+          "pair_complete": 21,
+          "pairs": 64,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 230.0
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 37,
+              "presence_correct": 34
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 38,
+              "presence_correct": 40
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 14,
+              "presence_correct": 13
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 16,
+              "presence_correct": 16
+            }
+          },
+          "n": 128,
+          "own_correct": 105,
+          "own_base_correct": 51,
+          "own_extension_correct": 54,
+          "presence_correct": 103,
+          "presence_positive_correct": 69,
+          "presence_negative_correct": 34,
+          "pair_complete": 42,
+          "pairs": 64,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 330.0
+        },
+        "dense": {
+          "n": 128,
+          "hit": 1,
+          "false": 64,
+          "wrong_time": 63,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|clean": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 6,
+              "presence_correct": 5
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 23,
+              "presence_correct": 24
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 6,
+              "presence_correct": 6
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 8
+            }
+          },
+          "n": 64,
+          "own_correct": 43,
+          "own_base_correct": 12,
+          "own_extension_correct": 31,
+          "presence_correct": 43,
+          "presence_positive_correct": 38,
+          "presence_negative_correct": 5,
+          "pair_complete": 12,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 19,
+              "presence_correct": 18
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 19,
+              "presence_correct": 19
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 6
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 8
+            }
+          },
+          "n": 64,
+          "own_correct": 54,
+          "own_base_correct": 27,
+          "own_extension_correct": 27,
+          "presence_correct": 51,
+          "presence_positive_correct": 33,
+          "presence_negative_correct": 18,
+          "pair_complete": 22,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 17,
+              "presence_correct": 22
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 12,
+              "presence_correct": 23
+            }
+          },
+          "n": 64,
+          "own_correct": 29,
+          "own_base_correct": 17,
+          "own_extension_correct": 12,
+          "presence_correct": 45,
+          "presence_positive_correct": 45,
+          "presence_negative_correct": 0,
+          "pair_complete": 1,
+          "pairs": 32,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 5,
+              "presence_correct": 27
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 28,
+              "presence_correct": 29
+            }
+          },
+          "n": 64,
+          "own_correct": 33,
+          "own_base_correct": 5,
+          "own_extension_correct": 28,
+          "presence_correct": 56,
+          "presence_positive_correct": 56,
+          "presence_negative_correct": 0,
+          "pair_complete": 3,
+          "pairs": 32,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 64,
+          "hit": 1,
+          "false": 32,
+          "wrong_time": 31,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|clean": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 10,
+              "presence_correct": 11
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 3,
+              "presence_correct": 11
+            }
+          },
+          "n": 32,
+          "own_correct": 13,
+          "own_base_correct": 10,
+          "own_extension_correct": 3,
+          "presence_correct": 22,
+          "presence_positive_correct": 22,
+          "presence_negative_correct": 0,
+          "pair_complete": 0,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 3,
+              "presence_correct": 13
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 13,
+              "presence_correct": 13
+            }
+          },
+          "n": 32,
+          "own_correct": 16,
+          "own_base_correct": 3,
+          "own_extension_correct": 13,
+          "presence_correct": 26,
+          "presence_positive_correct": 26,
+          "presence_negative_correct": 0,
+          "pair_complete": 2,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 0,
+          "false": 16,
+          "wrong_time": 16,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|white5": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 7,
+              "presence_correct": 5
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 21,
+              "presence_correct": 23
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 7,
+              "presence_correct": 7
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 5,
+              "presence_correct": 6
+            }
+          },
+          "n": 64,
+          "own_correct": 40,
+          "own_base_correct": 14,
+          "own_extension_correct": 26,
+          "presence_correct": 41,
+          "presence_positive_correct": 36,
+          "presence_negative_correct": 5,
+          "pair_complete": 9,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 18,
+              "presence_correct": 16
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 19,
+              "presence_correct": 21
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 6,
+              "presence_correct": 7
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 8
+            }
+          },
+          "n": 64,
+          "own_correct": 51,
+          "own_base_correct": 24,
+          "own_extension_correct": 27,
+          "presence_correct": 52,
+          "presence_positive_correct": 36,
+          "presence_negative_correct": 16,
+          "pair_complete": 20,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 1,
+          "false": 32,
+          "wrong_time": 31,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|white5": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 7,
+              "presence_correct": 11
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 9,
+              "presence_correct": 12
+            }
+          },
+          "n": 32,
+          "own_correct": 16,
+          "own_base_correct": 7,
+          "own_extension_correct": 9,
+          "presence_correct": 23,
+          "presence_positive_correct": 23,
+          "presence_negative_correct": 0,
+          "pair_complete": 1,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 2,
+              "presence_correct": 14
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 15,
+              "presence_correct": 16
+            }
+          },
+          "n": 32,
+          "own_correct": 17,
+          "own_base_correct": 2,
+          "own_extension_correct": 15,
+          "presence_correct": 30,
+          "presence_positive_correct": 30,
+          "presence_negative_correct": 0,
+          "pair_complete": 1,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 1,
+          "false": 16,
+          "wrong_time": 15,
+          "miss": 0,
+          "reject": 0
+        }
+      }
+    },
+    "energy_only": {
+      "qualified": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 29,
+              "presence_correct": 10
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 25,
+              "presence_correct": 46
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 13
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 16
+            }
+          },
+          "n": 128,
+          "own_correct": 76,
+          "own_base_correct": 40,
+          "own_extension_correct": 36,
+          "presence_correct": 85,
+          "presence_positive_correct": 75,
+          "presence_negative_correct": 10,
+          "pair_complete": 15,
+          "pairs": 64,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 230.0
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 48,
+              "own_correct": 32,
+              "presence_correct": 12
+            },
+            "coda|vowel": {
+              "n": 48,
+              "own_correct": 26,
+              "presence_correct": 41
+            },
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 16,
+              "presence_correct": 14
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 13,
+              "presence_correct": 14
+            }
+          },
+          "n": 128,
+          "own_correct": 87,
+          "own_base_correct": 48,
+          "own_extension_correct": 39,
+          "presence_correct": 81,
+          "presence_positive_correct": 69,
+          "presence_negative_correct": 12,
+          "pair_complete": 28,
+          "pairs": 64,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 330.0
+        },
+        "dense": {
+          "n": 128,
+          "hit": 18,
+          "false": 64,
+          "wrong_time": 46,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|clean": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 9,
+              "presence_correct": 5
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 21,
+              "presence_correct": 22
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 5,
+              "presence_correct": 5
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 8
+            }
+          },
+          "n": 64,
+          "own_correct": 43,
+          "own_base_correct": 14,
+          "own_extension_correct": 29,
+          "presence_correct": 40,
+          "presence_positive_correct": 35,
+          "presence_negative_correct": 5,
+          "pair_complete": 11,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 18,
+              "presence_correct": 11
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 15,
+              "presence_correct": 19
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 6
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 6,
+              "presence_correct": 6
+            }
+          },
+          "n": 64,
+          "own_correct": 47,
+          "own_base_correct": 26,
+          "own_extension_correct": 21,
+          "presence_correct": 42,
+          "presence_positive_correct": 31,
+          "presence_negative_correct": 11,
+          "pair_complete": 15,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 18,
+          "false": 32,
+          "wrong_time": 14,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 24,
+              "presence_correct": 29
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 9,
+              "presence_correct": 30
+            }
+          },
+          "n": 64,
+          "own_correct": 33,
+          "own_base_correct": 24,
+          "own_extension_correct": 9,
+          "presence_correct": 59,
+          "presence_positive_correct": 59,
+          "presence_negative_correct": 0,
+          "pair_complete": 3,
+          "pairs": 32,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 32,
+              "own_correct": 14,
+              "presence_correct": 32
+            },
+            "coda|same_onset": {
+              "n": 32,
+              "own_correct": 17,
+              "presence_correct": 32
+            }
+          },
+          "n": 64,
+          "own_correct": 31,
+          "own_base_correct": 14,
+          "own_extension_correct": 17,
+          "presence_correct": 64,
+          "presence_positive_correct": 64,
+          "presence_negative_correct": 0,
+          "pair_complete": 3,
+          "pairs": 32,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 64,
+          "hit": 10,
+          "false": 32,
+          "wrong_time": 22,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|clean": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 9,
+              "presence_correct": 13
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 6,
+              "presence_correct": 14
+            }
+          },
+          "n": 32,
+          "own_correct": 15,
+          "own_base_correct": 9,
+          "own_extension_correct": 6,
+          "presence_correct": 27,
+          "presence_positive_correct": 27,
+          "presence_negative_correct": 0,
+          "pair_complete": 1,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 3,
+              "presence_correct": 16
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 13,
+              "presence_correct": 16
+            }
+          },
+          "n": 32,
+          "own_correct": 16,
+          "own_base_correct": 3,
+          "own_extension_correct": 13,
+          "presence_correct": 32,
+          "presence_positive_correct": 32,
+          "presence_negative_correct": 0,
+          "pair_complete": 2,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 10,
+          "false": 16,
+          "wrong_time": 6,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "qualified|white5": {
+        "early": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 20,
+              "presence_correct": 5
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 4,
+              "presence_correct": 24
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 6,
+              "presence_correct": 8
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 3,
+              "presence_correct": 8
+            }
+          },
+          "n": 64,
+          "own_correct": 33,
+          "own_base_correct": 26,
+          "own_extension_correct": 7,
+          "presence_correct": 45,
+          "presence_positive_correct": 40,
+          "presence_negative_correct": 5,
+          "pair_complete": 4,
+          "pairs": 32,
+          "release_delay_median_ms": 107.5,
+          "release_delay_p95_ms": 226.24999999999986
+        },
+        "late": {
+          "states": {
+            "base|vowel": {
+              "n": 24,
+              "own_correct": 14,
+              "presence_correct": 1
+            },
+            "coda|vowel": {
+              "n": 24,
+              "own_correct": 11,
+              "presence_correct": 22
+            },
+            "base|same_onset": {
+              "n": 8,
+              "own_correct": 8,
+              "presence_correct": 8
+            },
+            "coda|same_onset": {
+              "n": 8,
+              "own_correct": 7,
+              "presence_correct": 8
+            }
+          },
+          "n": 64,
+          "own_correct": 40,
+          "own_base_correct": 22,
+          "own_extension_correct": 18,
+          "presence_correct": 39,
+          "presence_positive_correct": 38,
+          "presence_negative_correct": 1,
+          "pair_complete": 13,
+          "pairs": 32,
+          "release_delay_median_ms": 207.5,
+          "release_delay_p95_ms": 326.2499999999999
+        },
+        "dense": {
+          "n": 64,
+          "hit": 0,
+          "false": 32,
+          "wrong_time": 32,
+          "miss": 0,
+          "reject": 0
+        }
+      },
+      "not_qualified|white5": {
+        "early": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 15,
+              "presence_correct": 16
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 3,
+              "presence_correct": 16
+            }
+          },
+          "n": 32,
+          "own_correct": 18,
+          "own_base_correct": 15,
+          "own_extension_correct": 3,
+          "presence_correct": 32,
+          "presence_positive_correct": 32,
+          "presence_negative_correct": 0,
+          "pair_complete": 2,
+          "pairs": 16,
+          "release_delay_median_ms": 108.59375,
+          "release_delay_p95_ms": 157.5625
+        },
+        "late": {
+          "states": {
+            "base|same_onset": {
+              "n": 16,
+              "own_correct": 11,
+              "presence_correct": 16
+            },
+            "coda|same_onset": {
+              "n": 16,
+              "own_correct": 4,
+              "presence_correct": 16
+            }
+          },
+          "n": 32,
+          "own_correct": 15,
+          "own_base_correct": 11,
+          "own_extension_correct": 4,
+          "presence_correct": 32,
+          "presence_positive_correct": 32,
+          "presence_negative_correct": 0,
+          "pair_complete": 1,
+          "pairs": 16,
+          "release_delay_median_ms": 208.59375,
+          "release_delay_p95_ms": 257.5625
+        },
+        "dense": {
+          "n": 32,
+          "hit": 0,
+          "false": 16,
+          "wrong_time": 16,
+          "miss": 0,
+          "reject": 0
+        }
+      }
+    }
+  }
+}

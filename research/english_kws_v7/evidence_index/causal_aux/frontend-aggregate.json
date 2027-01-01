@@ -1,0 +1,240 @@
+{
+  "piper_extension_rhotic_convention_match": 44,
+  "piper": {
+    "extension": {
+      "n": 48,
+      "strict": 32
+    }
+  },
+  "piper_mismatches": [
+    {
+      "i": 0,
+      "family": 0,
+      "body": "kick",
+      "follower": "over",
+      "actual": [
+        "k\u026ak",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "k\u026ak",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 1,
+      "family": 0,
+      "body": "kicked",
+      "follower": "over",
+      "actual": [
+        "k\u026akt",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "k\u026akt",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 16,
+      "family": 1,
+      "body": "clean",
+      "follower": "over",
+      "actual": [
+        "klin",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "klin",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 17,
+      "family": 1,
+      "body": "cleaned",
+      "follower": "over",
+      "actual": [
+        "klind",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "klind",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 22,
+      "family": 1,
+      "body": "clean",
+      "follower": "daily",
+      "actual": [
+        "klin",
+        "de\u026ali\u02b2"
+      ],
+      "nominal": [
+        "klin",
+        "de\u026ali"
+      ]
+    },
+    {
+      "i": 23,
+      "family": 1,
+      "body": "cleaned",
+      "follower": "daily",
+      "actual": [
+        "klind",
+        "de\u026ali\u02b2"
+      ],
+      "nominal": [
+        "klind",
+        "de\u026ali"
+      ]
+    },
+    {
+      "i": 32,
+      "family": 2,
+      "body": "cup",
+      "follower": "over",
+      "actual": [
+        "k\u028cp",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "k\u028cp",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 33,
+      "family": 2,
+      "body": "cups",
+      "follower": "over",
+      "actual": [
+        "k\u028cps",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "k\u028cps",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 38,
+      "family": 2,
+      "body": "cup",
+      "follower": "slowly",
+      "actual": [
+        "k\u028cp",
+        "slo\u028ali\u02b2"
+      ],
+      "nominal": [
+        "k\u028cp",
+        "slo\u028ali"
+      ]
+    },
+    {
+      "i": 39,
+      "family": 2,
+      "body": "cups",
+      "follower": "slowly",
+      "actual": [
+        "k\u028cps",
+        "slo\u028ali\u02b2"
+      ],
+      "nominal": [
+        "k\u028cps",
+        "slo\u028ali"
+      ]
+    },
+    {
+      "i": 48,
+      "family": 3,
+      "body": "beam",
+      "follower": "over",
+      "actual": [
+        "bim",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "bim",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 49,
+      "family": 3,
+      "body": "beams",
+      "follower": "over",
+      "actual": [
+        "bimz",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "bimz",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 64,
+      "family": 4,
+      "body": "need",
+      "follower": "over",
+      "actual": [
+        "nid",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "nid",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 65,
+      "family": 4,
+      "body": "needed",
+      "follower": "over",
+      "actual": [
+        "nid\u026ad",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "nid\u026ad",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 80,
+      "family": 5,
+      "body": "brush",
+      "follower": "over",
+      "actual": [
+        "b\u0279\u028c\u0283",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "b\u0279\u028c\u0283",
+        "o\u028av\u025a\u0279"
+      ]
+    },
+    {
+      "i": 81,
+      "family": 5,
+      "body": "brushes",
+      "follower": "over",
+      "actual": [
+        "b\u0279\u028c\u0283\u026az",
+        "o\u028av\u025a"
+      ],
+      "nominal": [
+        "b\u0279\u028c\u0283\u026az",
+        "o\u028av\u025a\u0279"
+      ]
+    }
+  ],
+  "piper_juncture_equal_chain": 0,
+  "piper_juncture_pairs": 0,
+  "kitten_nominal_equal_ids_differ": 0,
+  "kitten_juncture_pairs": 0,
+  "scope": "Nominal marker/phones are not independent acoustic truth; no exclusions."
+}

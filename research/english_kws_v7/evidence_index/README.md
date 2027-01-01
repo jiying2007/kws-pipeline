@@ -1749,3 +1749,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1334 尾部局部噪声与等能量sham](tail_relief/TAIL_RELIEF.zh-CN.md)：CHECK独立phone完整1→4/8、sham仍1，固定归一化一致，跨观察器未支持；不晋升。
 
 - [V1335 尾部声音与归属交叉验证](juncture/JUNCTURE.zh-CN.md)：白噪元音TDT完整24/24，同首phone11/24；TIMIT两者13/5，不能硬拒绝。
+
+- [V1336 因果双任务真实训练与C11](causal_aux/CAUSAL_AUX.zh-CN.md)：2560更新，C11 211200帧符号完全一致；dense正2→62/96但base假72/96，候选淘汰。

@@ -1,0 +1,19 @@
+{
+  "scope": "C11 FP32 neural readout only, normalized logmel input; no C frontend, end-device, memory allocator or real-time SSC305 claim.",
+  "network_macs_per_frame": 14688,
+  "arms": {
+    "dense_bg_qualified": {
+      "weights": 15698,
+      "weight_bytes": 62792,
+      "weight_sha": "7f37576d92ddc0918125f314a7bb46a3e15c996423aaf7b0747da015a31f7ee7",
+      "state_bytes": 12884,
+      "actual_frames": 42240,
+      "actual_clips": 192,
+      "max_abs_logit_diff": 2.0265579223632812e-05,
+      "sign_diff": 0,
+      "chunk_bitwise_parity": 8,
+      "host_c_seconds": 0.45822781597962603,
+      "host_ms_per_audio_s": 1.0848196401032812
+    }
+  }
+}

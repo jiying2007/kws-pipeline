@@ -1,0 +1,25 @@
+{
+  "scope": "Actual held PCM prefix vs full causal 40ms+ frames; no future input or EOS, score parity only.",
+  "arms": {
+    "own_nominal": {
+      "actual_prefix_pcm": 8,
+      "feature_bitwise": 8,
+      "max_model_logit_diff": 1.9073486328125e-06
+    },
+    "dual_nominal": {
+      "actual_prefix_pcm": 8,
+      "feature_bitwise": 8,
+      "max_model_logit_diff": 1.9073486328125e-06
+    },
+    "dual_qualified": {
+      "actual_prefix_pcm": 8,
+      "feature_bitwise": 8,
+      "max_model_logit_diff": 1.9073486328125e-06
+    },
+    "energy_only": {
+      "actual_prefix_pcm": 8,
+      "feature_bitwise": 8,
+      "max_model_logit_diff": 1.1920928955078125e-06
+    }
+  }
+}

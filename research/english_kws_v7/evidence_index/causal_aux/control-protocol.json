@@ -1,0 +1,1 @@
+{"scope":"Pre-CHECK supplemental equal-budget baseline; no spectral phone features. Same dual architecture, exact nominal schedule, trained on mean logmel energy envelope per frame repeated to 40 dimensions, scalar TRAIN normalization, query same. Actual causal timestamps and padding remain. No threshold fit. Original three arms unchanged."}
