@@ -1,0 +1,42 @@
+{
+  "TRAIN|piper": {
+    "body_frames": 5309,
+    "body_phone": 3954,
+    "body_other": 1075,
+    "body_masked": 280,
+    "all_frames": 43199,
+    "all_phone": 18046,
+    "all_other": 24586,
+    "all_masked": 567
+  },
+  "TRAIN|kitten": {
+    "body_frames": 6149,
+    "body_phone": 4609,
+    "body_other": 1540,
+    "body_masked": 0,
+    "all_frames": 64626,
+    "all_phone": 20126,
+    "all_other": 44500,
+    "all_masked": 0
+  },
+  "CHECK|piper": {
+    "body_frames": 848,
+    "body_phone": 683,
+    "body_other": 165,
+    "body_masked": 0,
+    "all_frames": 7713,
+    "all_phone": 3590,
+    "all_other": 4028,
+    "all_masked": 95
+  },
+  "CHECK|kitten": {
+    "body_frames": 1049,
+    "body_phone": 831,
+    "body_other": 218,
+    "body_masked": 0,
+    "all_frames": 10773,
+    "all_phone": 3789,
+    "all_other": 6984,
+    "all_masked": 0
+  }
+}

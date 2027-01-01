@@ -1,0 +1,26 @@
+{
+  "kitten": {
+    "median_ms_per_audio_sec": 0.8387959969695657,
+    "p95": 3.9745574562402908,
+    "params": 14488,
+    "fp32_bytes": 57952
+  },
+  "piper": {
+    "median_ms_per_audio_sec": 0.8534099979442544,
+    "p95": 3.5864789970219135,
+    "params": 14488,
+    "fp32_bytes": 57952
+  },
+  "mixed": {
+    "median_ms_per_audio_sec": 0.7699429988861084,
+    "p95": 3.113847853092011,
+    "params": 14488,
+    "fp32_bytes": 57952
+  },
+  "mixed_cross": {
+    "median_ms_per_audio_sec": 0.8935404985095374,
+    "p95": 5.190434461110269,
+    "params": 14488,
+    "fp32_bytes": 57952
+  }
+}

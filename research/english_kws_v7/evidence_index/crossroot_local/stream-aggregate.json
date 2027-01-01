@@ -1,0 +1,123 @@
+{
+  "mixed": {
+    "piper|clean": {
+      "seconds": 82.156,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "sibling": 2,
+        "other_false": 1,
+        "matched": 3,
+        "intents": 48,
+        "callbacks": 6
+      }
+    },
+    "piper|white5": {
+      "seconds": 82.156,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "sibling": 4,
+        "other_false": 10,
+        "matched": 3,
+        "intents": 48,
+        "callbacks": 17
+      }
+    },
+    "kitten|clean": {
+      "seconds": 112.675,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "sibling": 2,
+        "matched": 1,
+        "intents": 48,
+        "callbacks": 3
+      }
+    },
+    "kitten|white5": {
+      "seconds": 112.675,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "other_false": 8,
+        "matched": 1,
+        "intents": 48,
+        "callbacks": 9
+      }
+    }
+  },
+  "mixed_cross": {
+    "piper|clean": {
+      "seconds": 82.156,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "sibling": 2,
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 2
+      }
+    },
+    "piper|white5": {
+      "seconds": 82.156,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "sibling": 2,
+        "other_false": 9,
+        "matched": 1,
+        "intents": 48,
+        "callbacks": 12
+      }
+    },
+    "kitten|clean": {
+      "seconds": 112.675,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "sibling": 3,
+        "other_false": 1,
+        "matched": 3,
+        "intents": 48,
+        "callbacks": 7
+      }
+    },
+    "kitten|white5": {
+      "seconds": 112.675,
+      "weak_abs": {
+        "matched": 0,
+        "intents": 48,
+        "callbacks": 0
+      },
+      "weak_relative": {
+        "sibling": 1,
+        "other_false": 5,
+        "matched": 1,
+        "intents": 48,
+        "callbacks": 7
+      }
+    }
+  }
+}

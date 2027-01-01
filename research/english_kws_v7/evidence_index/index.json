@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1339
+    1340
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16574,6 +16574,21 @@
         "296已曝光Kitten非Eleanor普通词原始视图、888 TRAIN/193878帧，新Eleanor48原始/96条件，body词和PCM不交叉、单TTS根。两14,488参数因果局部音素候选512真实更新/6144实例；hard/soft新板clean标记正确1646/1636每3996，white5 935/1001每3996，12-query oracle排名24/21与19/20每48；固定480ms尾窗40ms步、平均及最弱门全部零事件/零召回。无晋升。16真实前缀每臂误差0；x86 Torch主机网络0.710/0.564ms每秒，非A32。6测试普通/O/OO。候选hard SHA 15318fe07ee3a7b442d8827dd1f6067e24fbde1033ff2cd80a0d07c6a2bf74c0；soft SHA 2b58ca2050b9ac29a5ceed26a167ef6afb9162572cf3c12e7d3237b03d04a3f5；嵌套aggregate SHA 7e85867b0b86c0fdab05655c8b04ee87d625be9de1298b0c1a2169f5e8b99a5a；local aggregate SHA 63868b93713c085e678d1a7ca233386f39b026e326a3e02ce5101eacf49ad80c；fit audit SHA fa1915034a71119d25d7e2cf22535d1d893c72cd47bb4293a18d98a20c49b635."
       ],
       "next_step": "不用同跨度子串作为整词阈值；本轮局部对齐监督仍不充分，下一阶段不同生成根及稳健音素判别监督、真实字界与开放连续负例共同验证，不放宽V3。"
+    },
+    {
+      "id": "V1340",
+      "versions": [
+        1340
+      ],
+      "title": "跨生成根局部音素监督与中心对比及开放流",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "296 matched文本配置两根592原始/1776 TRAIN视图，Piper129597/Kitten193878帧；严格原生ID/IPA唯一全词匹配，Piper训练1186/1208词、282/296body、3910/4012phone映射，其它遮罩；新CHECK96原始/192条件，Piper623/Kitten Eleanor与TRAIN声线/词体/PCM互斥，历史根，Piper原图48/48误差0。名义body OTHER占Piper165/848、Kitten218/1049，非声学静音。",
+        "四相同14488参数、384步、4608实例，合计1536更新18432实例；Kitten-only/Piper-only/mixed/mixed_cross；跨根类中心对比0.15。Piper clean/white5标记正确496/335,1213/821,1183/799,1136/776每3590；Kitten1179/782,476/356,1011/760,1054/796每3789。V1339 soft对照Piper363/229、Kitten1049/692。全12query固定弱绝对门五模型0/192有效事件，mixed相对门7/192正27错误，cross4/192正23错误。两混根实际连续暖态389.662秒每臂，384意图，两弱绝对门0，相对门8/192与5/192，错误27与23。非自然FAR。真实前缀各16零误差，x86 Torch网络0.77–0.89ms/s，FP32 57952B，非C11/A32。7测试普通/O/OO。",
+        "候选权重SHA：kitten dc4262e6933a197830087a89294ab26a6f99bbbe0e0d9beb0a7f477212bf43d9；piper 294fe60aa4d18b0896513584bd1cd221a35a6f8545a9c7a02bdf0b5204609327；mixed acf82d5b80dce0a87c335a1ae1db4d2d31da2157fad96a56b798d3b4e3caa232；mixed_cross 6142e3fd7f19df64790bb57cbd62b0cda2220d302808341243b11eefd7ea2dbd。聚合SHA a42a6564afd6bd19cc03799974855beec6cf14f6e54f3dc4a97b4f3eac8d2c9c；流SHA 22f1e271a9957417eee09e78bec86069c592ee94916e2c0cff010881a3839a70；覆盖SHA e2807ee892cdc287b9fec831670575a67d54bd1cf54e957237a5b823438ccc0c；资源SHA d631c00955ba4cbd5ab4166198a22eb96a13807344dfd9121a62ae14bd75f0d7。"
+      ],
+      "next_step": "混根减少声源迁移损失但绝对完整词无召回；不继续同类帧分类和阈值扫掠，优先修复生成器名义OTHER污染与教师对齐支持、可辨别多音素序列和明确字界竞争，采用新独立普通词板连续开放验证。V3与产品/SSC305暂缓不变。"
     }
   ]
 }
