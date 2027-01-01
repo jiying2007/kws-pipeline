@@ -1,0 +1,195 @@
+{
+  "scope": "new ordinary actual minimal pairs; same 2x2 questions, shared end/noise/gain; no threshold or fitting",
+  "arms": {
+    "baseline_bce": {
+      "piper|clean": {
+        "pairs": 12,
+        "role0_correct": 5,
+        "role1_correct": 6,
+        "both_correct": 0,
+        "direction": 10,
+        "same_query": 11,
+        "absolute_both_correct_only": 0
+      },
+      "piper|white5": {
+        "pairs": 12,
+        "role0_correct": 9,
+        "role1_correct": 7,
+        "both_correct": 4,
+        "direction": 11,
+        "same_query": 8,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|clean": {
+        "pairs": 12,
+        "role0_correct": 8,
+        "role1_correct": 6,
+        "both_correct": 3,
+        "direction": 9,
+        "same_query": 8,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|white5": {
+        "pairs": 12,
+        "role0_correct": 8,
+        "role1_correct": 4,
+        "both_correct": 0,
+        "direction": 9,
+        "same_query": 12,
+        "absolute_both_correct_only": 0
+      }
+    },
+    "baseline_recip": {
+      "piper|clean": {
+        "pairs": 12,
+        "role0_correct": 6,
+        "role1_correct": 9,
+        "both_correct": 3,
+        "direction": 10,
+        "same_query": 9,
+        "absolute_both_correct_only": 0
+      },
+      "piper|white5": {
+        "pairs": 12,
+        "role0_correct": 7,
+        "role1_correct": 7,
+        "both_correct": 3,
+        "direction": 9,
+        "same_query": 8,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|clean": {
+        "pairs": 12,
+        "role0_correct": 9,
+        "role1_correct": 6,
+        "both_correct": 4,
+        "direction": 9,
+        "same_query": 7,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|white5": {
+        "pairs": 12,
+        "role0_correct": 6,
+        "role1_correct": 5,
+        "both_correct": 1,
+        "direction": 6,
+        "same_query": 9,
+        "absolute_both_correct_only": 0
+      }
+    },
+    "point_bce": {
+      "piper|clean": {
+        "pairs": 12,
+        "role0_correct": 5,
+        "role1_correct": 7,
+        "both_correct": 0,
+        "direction": 8,
+        "same_query": 12,
+        "absolute_both_correct_only": 0
+      },
+      "piper|white5": {
+        "pairs": 12,
+        "role0_correct": 5,
+        "role1_correct": 9,
+        "both_correct": 2,
+        "direction": 11,
+        "same_query": 10,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|clean": {
+        "pairs": 12,
+        "role0_correct": 9,
+        "role1_correct": 8,
+        "both_correct": 5,
+        "direction": 9,
+        "same_query": 7,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|white5": {
+        "pairs": 12,
+        "role0_correct": 6,
+        "role1_correct": 6,
+        "both_correct": 1,
+        "direction": 8,
+        "same_query": 10,
+        "absolute_both_correct_only": 0
+      }
+    },
+    "point_recip": {
+      "piper|clean": {
+        "pairs": 12,
+        "role0_correct": 6,
+        "role1_correct": 8,
+        "both_correct": 2,
+        "direction": 8,
+        "same_query": 10,
+        "absolute_both_correct_only": 0
+      },
+      "piper|white5": {
+        "pairs": 12,
+        "role0_correct": 3,
+        "role1_correct": 7,
+        "both_correct": 1,
+        "direction": 5,
+        "same_query": 8,
+        "absolute_both_correct_only": 1
+      },
+      "kitten|clean": {
+        "pairs": 12,
+        "role0_correct": 7,
+        "role1_correct": 6,
+        "both_correct": 1,
+        "direction": 9,
+        "same_query": 11,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|white5": {
+        "pairs": 12,
+        "role0_correct": 8,
+        "role1_correct": 5,
+        "both_correct": 1,
+        "direction": 6,
+        "same_query": 11,
+        "absolute_both_correct_only": 0
+      }
+    },
+    "geometry_recip": {
+      "piper|clean": {
+        "pairs": 12,
+        "role0_correct": 6,
+        "role1_correct": 6,
+        "both_correct": 0,
+        "direction": 8,
+        "same_query": 12,
+        "absolute_both_correct_only": 0
+      },
+      "piper|white5": {
+        "pairs": 12,
+        "role0_correct": 8,
+        "role1_correct": 4,
+        "both_correct": 0,
+        "direction": 8,
+        "same_query": 12,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|clean": {
+        "pairs": 12,
+        "role0_correct": 6,
+        "role1_correct": 6,
+        "both_correct": 0,
+        "direction": 9,
+        "same_query": 12,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|white5": {
+        "pairs": 12,
+        "role0_correct": 8,
+        "role1_correct": 4,
+        "both_correct": 0,
+        "direction": 6,
+        "same_query": 12,
+        "absolute_both_correct_only": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "scope": "exposed TRAIN clean/white5 reciprocal score audit",
+  "arms": {
+    "baseline_bce": {
+      "piper|clean": {
+        "pairs": 86,
+        "both_correct": 54,
+        "direction": 82,
+        "same_query": 31,
+        "absolute_both_correct_only": 26
+      },
+      "piper|white5": {
+        "pairs": 86,
+        "both_correct": 58,
+        "direction": 85,
+        "same_query": 28,
+        "absolute_both_correct_only": 23
+      },
+      "kitten|clean": {
+        "pairs": 86,
+        "both_correct": 61,
+        "direction": 82,
+        "same_query": 24,
+        "absolute_both_correct_only": 22
+      },
+      "kitten|white5": {
+        "pairs": 86,
+        "both_correct": 46,
+        "direction": 79,
+        "same_query": 40,
+        "absolute_both_correct_only": 18
+      }
+    },
+    "baseline_recip": {
+      "piper|clean": {
+        "pairs": 86,
+        "both_correct": 76,
+        "direction": 83,
+        "same_query": 10,
+        "absolute_both_correct_only": 56
+      },
+      "piper|white5": {
+        "pairs": 86,
+        "both_correct": 75,
+        "direction": 85,
+        "same_query": 10,
+        "absolute_both_correct_only": 48
+      },
+      "kitten|clean": {
+        "pairs": 86,
+        "both_correct": 75,
+        "direction": 85,
+        "same_query": 11,
+        "absolute_both_correct_only": 47
+      },
+      "kitten|white5": {
+        "pairs": 86,
+        "both_correct": 68,
+        "direction": 81,
+        "same_query": 18,
+        "absolute_both_correct_only": 42
+      }
+    },
+    "point_bce": {
+      "piper|clean": {
+        "pairs": 86,
+        "both_correct": 55,
+        "direction": 81,
+        "same_query": 31,
+        "absolute_both_correct_only": 12
+      },
+      "piper|white5": {
+        "pairs": 86,
+        "both_correct": 50,
+        "direction": 80,
+        "same_query": 35,
+        "absolute_both_correct_only": 12
+      },
+      "kitten|clean": {
+        "pairs": 86,
+        "both_correct": 56,
+        "direction": 80,
+        "same_query": 29,
+        "absolute_both_correct_only": 13
+      },
+      "kitten|white5": {
+        "pairs": 86,
+        "both_correct": 46,
+        "direction": 78,
+        "same_query": 38,
+        "absolute_both_correct_only": 10
+      }
+    },
+    "point_recip": {
+      "piper|clean": {
+        "pairs": 86,
+        "both_correct": 77,
+        "direction": 85,
+        "same_query": 9,
+        "absolute_both_correct_only": 33
+      },
+      "piper|white5": {
+        "pairs": 86,
+        "both_correct": 73,
+        "direction": 84,
+        "same_query": 13,
+        "absolute_both_correct_only": 30
+      },
+      "kitten|clean": {
+        "pairs": 86,
+        "both_correct": 61,
+        "direction": 85,
+        "same_query": 25,
+        "absolute_both_correct_only": 33
+      },
+      "kitten|white5": {
+        "pairs": 86,
+        "both_correct": 60,
+        "direction": 85,
+        "same_query": 26,
+        "absolute_both_correct_only": 25
+      }
+    },
+    "geometry_recip": {
+      "piper|clean": {
+        "pairs": 86,
+        "both_correct": 2,
+        "direction": 51,
+        "same_query": 83,
+        "absolute_both_correct_only": 0
+      },
+      "piper|white5": {
+        "pairs": 86,
+        "both_correct": 0,
+        "direction": 49,
+        "same_query": 86,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|clean": {
+        "pairs": 86,
+        "both_correct": 0,
+        "direction": 41,
+        "same_query": 84,
+        "absolute_both_correct_only": 0
+      },
+      "kitten|white5": {
+        "pairs": 86,
+        "both_correct": 0,
+        "direction": 46,
+        "same_query": 86,
+        "absolute_both_correct_only": 0
+      }
+    }
+  }
+}

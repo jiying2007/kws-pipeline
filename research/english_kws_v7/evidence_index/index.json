@@ -1,10 +1,10 @@
 {
   "schema": "english-kws-research-index-v1",
   "snapshot_date": "2027-01-01",
-  "repository_base": "0a1efaeb94f7942852356b652cb5aca0a075eb91",
+  "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1346
+    1347
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16677,6 +16677,21 @@
         "head SHA baseline a1212b24dbe0bf3a12457e90d87aa5a615a51ca62655a0090cb9fa20463fcdba；point 8e88fbbd84425bf81156296d37da063457d86caf1dbcba759f867af2b8e68c7b；geometry 31e9e7fc2d2b9e992851afd526e6884d93dd16650247b4c2286e0c02a6e7b394。CAL freeze SHA b8cea3a5c106c67a49577b2f3389147357091d5634d1ed0aec7e0c7fbca245ff；CAL 0929bdaa37f70486c9f2fdf29282284880c6d541ce376ae78a75fe17f7bc1d4e，LOCKED eea3b1b1a977b8ced5781b5b5f35eb2f6342be01cbf3bed7b31c696d1e9ccc8b；control 199547e66c6a23cc5e79a1e0167cb97d1d9f8b18fcd3634609a3b698ee30806c；reciprocity 86faeec3207ed0a9328ddc1f889d79a462496fe64a83a2a8b6a866e94d78f43f。"
       ],
       "next_step": "实际等phone数一phone差异双角色2×2对称训练，共享几何与噪声，query prior抵消的交互损失和绝对拒绝同测；新CAL/LOCKED，不使用已曝光面板调门。V3与产品暂缓不变。"
+    },
+    {
+      "id": "V1347",
+      "versions": [
+        1347
+      ],
+      "title": "实际2×2最小对互易训练独立开放验证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1326/27历史原始合成配对172（两根各86），344原始1032 TRAIN视图，实际共PCM padding/噪声/gain/窗尾，phone数相同一phone不同；两根5声线，其中Piper613不在V1345 frozen训练。全612 pair-condition验证共有钟。五个同7651参数头512步共2560更新，20480 pair实例/81920 2x2 scores，early81920/other40960负评分；baseline/point各对称BCE与额外行列交互，geometry互易对照。差分对query列和audio行bias不变，9测试普通/O/OO。",
+        "TRAIN344双角色正确base219→294、point207→271，绝对双正交叉负89→193、47→121；新CAL48双正确9→12、11→7；新LOCKED48双正确7→11、8→5、geometry0；LOCKED同query偏好39→33/39→40，绝对双正确仅point_recip1/48。每板24新最小pair48原始/96条件，12新词族旧body不交叉，Piper631/633分离、KittenEleanor共用训练外声线；四目标两非意图词族。5模型40实际暖流CAL167.82675/LOCKED173.66325s每臂，合1707.45s/640意图，8查询CAL零/一误门均12无触发，LOCKED0/64均无回调，不是V3 FAR通过。",
+        "CAL物理配对擦body/sham18 pair、6几何不足，90真相同byte prefix改未来hidden/logit误差0；Piper baseline_recip交互中位.715→.105/1.263；Kitten point_recip .271→.644/.271，擦body双正确2→4/12，不支持稳定局部因果；等长度非等能量，geometry近0。候选均拒绝。head SHA baseline_bce cc2317cdebb24c4e6bbeddee4edcd92aac7f4b702f2b026d72f073c5fd19de5a，baseline_recip c2379d5f59f06e9304cc05c9c7e5b50f72a4f4cfc00e0e5b767d52aa7d7218fd，point_bce 8bdc614cc00558e082d91bde0807a34b11e65bcf107a84fbcd73826e7753ea74，point_recip 76f8d7994219dbec56c92c5c928db635b1b264793fb90fc6c33226c58c3e09ef，geometry_recip d7dedfe1d5d715fcc09ab7b3c8ca07fc3c563d66377fb8a4d11c455ac4823943。CAL freeze 2ea205ff9f27dbcfbd342c3f13f625b02d80ea81e775ff58550a35c6075b4215；LOCKED pair b5115fffcb95153e7a240343fbffa970e0ccd165952a9a9c355f5920f9800729；LOCKED事件 dc0529231dc77e5c8d6e041ee3bc9d3b2dbb42997c8deac5c5b99e8954a9acc7；控制 b2fa0d344797741d8ed3b73b470bce4357fada003b9a290f6b33e8ca09102ae2。"
+      ],
+      "next_step": "停止同小词板loss堆叠。物理可确定词界合成拼接与更广多音素上下文训练，真正完整句独立板验证跨合成形态迁移和开放事件；不得把拼接当自然语音，不降V3，不晋升。"
     }
   ]
 }

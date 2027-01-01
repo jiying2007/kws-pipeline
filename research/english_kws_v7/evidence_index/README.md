@@ -1771,3 +1771,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1345 广覆盖合成与教师表示蒸馏](feature_distill/FEATURE_DISTILL.zh-CN.md)：2304更新、107新增TRAIN与48CHECK教师推理，表示迁移/噪声标记改善但完整词零召回，不晋升。
 
 - [V1346 同头CAL/LOCKED与物理反事实](frozen_head/FROZEN_HEAD.zh-CN.md)：1536更新、CAL/LOCKED零正确，Little双角色全有统一query偏置，拒绝。
+
+- [V1347 实际最小对互易监督](reciprocal/RECIPROCAL.zh-CN.md)：2560更新，TRAIN双角色正确增加但LOCKED开放事件仍零，拒绝。
