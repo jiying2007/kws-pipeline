@@ -1,0 +1,12 @@
+{
+  "endpoint": {
+    "fixtures": 8,
+    "max_hidden_delta": 0.0,
+    "max_score_delta": 0.0
+  },
+  "grid": {
+    "fixtures": 8,
+    "max_hidden_delta": 0.0,
+    "max_score_delta": 0.0
+  }
+}

@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1349
+    1350
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16722,6 +16722,21 @@
         "18实际前缀改变未来 hidden/logit最大差0；1152 feature与schedule/模型SHA校验普通/O/OO通过；三头SHA intact 65320f30d524c109d9714b59c6b77864265492e11bbc3f21d73af758938f0f5a, splice 9067db0236896ae02996024c8a07b8b7c05082272afbf6c980ed28d148fc7725, mixed c4718784ec1c357ad952e398d1debb7e6fccabb9f8708375f2346c896e9f394c；freeze 84ec3c4571fb1ba53161f5019572f0c986dcdd136809b008e463bc9dba89ecb8，LOCKED回执 c42aad9ab94bb47caa327064c9fbb00eed39b90d8edae08850dab1f82104612d。宿主实际推理不等于设备资源验收，不晋升。"
       ],
       "next_step": "停止只拼接或同小样本loss/调阈值；更大量新普通词族和音素上下文、不同真实TTS句以及物理控制混合，需独立开放负流与声源、保留V3，不训练目标。"
+    },
+    {
+      "id": "V1350",
+      "versions": [
+        1350
+      ],
+      "title": "全39查询音素覆盖与真实非意图窗网格训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "REJECTED",
+      "observations": [
+        "V1349冻结回执/3模型实际核对，TRAIN正/负query仅17/39，LOCKED六目标都至少一未见phone，9/18occ、1/12bigram、0/6trigram。22未见embedding行跨三头数值完全一致，已见最大差.1643，与初始seed×AdamW衰减差3.91e−5；不是未见权重不变或单独组合失败。云工作区重置后9已登记档案699247825字节逐SHA恢复，Piper marked图重建完全同SHA、冻结原生encoder同SHA。使用已发布CMU字典/wordfreq词频（非真人音频），唯一字典发音及去stress同音排除，估计长度成本贪心144精确单phone差新家族，39正query最低8独立词位、568 bigram/643 trigram。CAL/LOCKED每板12新家族，covered/novel trigram×起中末×意图/非意图，所有bigram已见；covered全trigram、novel每query至少一新trigram；预渲染冻结，不按声学结果选。",
+        "两根实际各672完整句TTS共1344原始1893.098125s，Piper原图4真实回放误差0，零rail；TRAIN576对/1152orig，Piper双方原生匹配225/288、Kitten288/288，保留63对未入训。实际513合格训练对1026orig及2052 clean/white5视图，真实每根39正query，Piper453/481和Kitten568/643二/三元；独立载句与Piper650/651→652→653声线，Kitten Edith/Frank→Eleanor两个held共用；各板48配对96orig/192views，实际覆盖strata完整，未删除LOCKED4名义不合格原始。估计成本与实际配对音频时长相关Piper.540 Kitten.798。所有端点时标/字典标签非真实音素边界。",
+        "两同7651头冻结23400原生encoder，2052实际feature、同归一化及每臂768更新，共1536更新/12288pair instances/49152矩阵score/73728负评分；相同非意图完整句query/PCM，基线固定endpoint，grid每对四负分改40ms随机窗、两其他query负分相同；按规范phone路径禁止目标包含，非真实发音保证。每臂实际调度39query最少333最多3124次、两根4/步、59窗端点。CAL covered/novel双正确 endpoint13/16 grid20/16（各48）；LOCKED11/15→13/16、方向36/33→35/35，绝对总3→3；无稳定trigram层级差或开放改进。16真实暖流1479.37s/384意图，两臂CAL/LOCKED各96目标0正确0误0触发，CAL门12；事后CAL至20误仍0，50误endpoint2正21误grid0，未应用held。LOCKED窗负P95 Piper clean1.659→1.083但Kitten clean2.048→2.194、5dB1.278→2.165。16实际同byte prefix未来变化hidden/logit max0；测试与真实schedule审计普通/O/OO通过。Host同31051参12query 3次process CPU/墙钟中位64.35/21.02→58.75/15.73ms/s，native库并发未知，不是C11/SSC305实测。SHA endpoint e268f018b9f254354388ec3c3bdbfffe91dc3e7eb1156b3b03eb265cabab7040，grid 3d7925142d902b9ac0e273314d83f6bbaf786d18d86261d7f14e07754d334384；CAL freeze 743214691934ba06b197921d3d6b2ee8e894ee14435a05900a7b5b6a9925574a，LOCKED回执 e4b0a613cfff09ef68114f7beb54a7fe11f13b651533ae83facb2ecba12a0f8c。两臂拒绝晋升。"
+      ],
+      "next_step": "已修复query覆盖混淆但开放声学身份仍弱，不增加同型head混合损失；优先验证广覆盖原生局部phone证据及新编码器/蒸馏的实际声学进步，不降V3，不训练目标或真人，不声称产品/设备验收。"
     }
   ]
 }

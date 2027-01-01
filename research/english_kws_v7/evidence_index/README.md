@@ -1777,3 +1777,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1348 物理词体拼接与泄露预检](owned_body/OWNED_BODY.zh-CN.md)：464真实合成、144独立最小对、144教师真实解码；拼接弱于完整句，擦槽角色相同，诊断不晋升。
 
 - [V1349 完整句/插入/混合等预算训练](placement_train/PLACEMENT_TRAIN.zh-CN.md)：1152真实更新，混合方向改善但开放事件仍零，拒绝晋升。
+
+- [V1350 查询全音素覆盖与非意图网格](query_coverage/QUERY_COVERAGE.zh-CN.md)：1344真实TTS、1536更新，修复未见query行混淆、开放召回仍零，拒绝晋升。

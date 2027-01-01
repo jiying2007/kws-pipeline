@@ -1,0 +1,12 @@
+{
+  "piper": {
+    "families": 144,
+    "estimate_vs_real_pair_audio_seconds_pearson": 0.539866515945495,
+    "total_train_original_audio_sec": 660.8461875
+  },
+  "kitten": {
+    "families": 144,
+    "estimate_vs_real_pair_audio_seconds_pearson": 0.7977096661469246,
+    "total_train_original_audio_sec": 962.55
+  }
+}

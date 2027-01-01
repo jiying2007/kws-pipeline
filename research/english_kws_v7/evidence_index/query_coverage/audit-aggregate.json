@@ -1,0 +1,104 @@
+{
+  "train_phones": [
+    "AA",
+    "AE",
+    "AH",
+    "B",
+    "D",
+    "EH",
+    "IH",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "R",
+    "S",
+    "T",
+    "W",
+    "Y"
+  ],
+  "coverage": {
+    "1": [
+      9,
+      18
+    ],
+    "2": [
+      1,
+      12
+    ],
+    "3": [
+      0,
+      6
+    ]
+  },
+  "held": [
+    {
+      "query": [
+        "K",
+        "AE",
+        "SH"
+      ],
+      "missing": [
+        "SH"
+      ]
+    },
+    {
+      "query": [
+        "D",
+        "AE",
+        "SH"
+      ],
+      "missing": [
+        "SH"
+      ]
+    },
+    {
+      "query": [
+        "HH",
+        "AA",
+        "G"
+      ],
+      "missing": [
+        "G",
+        "HH"
+      ]
+    },
+    {
+      "query": [
+        "HH",
+        "AE",
+        "G"
+      ],
+      "missing": [
+        "G",
+        "HH"
+      ]
+    },
+    {
+      "query": [
+        "F",
+        "AA",
+        "G"
+      ],
+      "missing": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "query": [
+        "F",
+        "AA",
+        "P"
+      ],
+      "missing": [
+        "F"
+      ]
+    }
+  ],
+  "missing_rows": 22,
+  "missing_max_cross_head_difference": 0.0,
+  "missing_max_vs_seed_decay": 3.910064697265625e-05,
+  "seen_max_cross_head_difference": 0.1643080711364746
+}

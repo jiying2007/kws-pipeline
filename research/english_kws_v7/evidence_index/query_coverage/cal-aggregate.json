@@ -1,0 +1,302 @@
+{
+  "scope": "Short independent intact synthetic streams, nominal times not phone truth, no natural FAR",
+  "arms": {
+    "endpoint": {
+      "piper|clean": {
+        "seconds": 76.316,
+        "negative_seconds": 37.79812499999999,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      },
+      "piper|white5": {
+        "seconds": 76.316,
+        "negative_seconds": 37.79812499999999,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      },
+      "kitten|clean": {
+        "seconds": 102.0,
+        "negative_seconds": 50.85,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      },
+      "kitten|white5": {
+        "seconds": 102.0,
+        "negative_seconds": 50.85,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      }
+    },
+    "grid": {
+      "piper|clean": {
+        "seconds": 76.316,
+        "negative_seconds": 37.79812499999999,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      },
+      "piper|white5": {
+        "seconds": 76.316,
+        "negative_seconds": 37.79812499999999,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      },
+      "kitten|clean": {
+        "seconds": 102.0,
+        "negative_seconds": 50.85,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      },
+      "kitten|white5": {
+        "seconds": 102.0,
+        "negative_seconds": 50.85,
+        "unknown_timing": 0,
+        "threshold": 12.0,
+        "matched": 0,
+        "intents": 24,
+        "callbacks": 0,
+        "false": 0
+      }
+    }
+  },
+  "paired": {
+    "endpoint": {
+      "piper|clean|novel_trigram": {
+        "pairs": 12,
+        "direction": 12,
+        "both": 5,
+        "absolute_both": 0
+      },
+      "piper|clean|covered_trigram": {
+        "pairs": 12,
+        "direction": 9,
+        "both": 4,
+        "absolute_both": 1
+      },
+      "piper|white5|novel_trigram": {
+        "pairs": 12,
+        "direction": 11,
+        "both": 3,
+        "absolute_both": 0
+      },
+      "piper|white5|covered_trigram": {
+        "pairs": 12,
+        "direction": 9,
+        "both": 5,
+        "absolute_both": 1
+      },
+      "kitten|clean|novel_trigram": {
+        "pairs": 12,
+        "direction": 10,
+        "both": 5,
+        "absolute_both": 0
+      },
+      "kitten|clean|covered_trigram": {
+        "pairs": 12,
+        "direction": 9,
+        "both": 3,
+        "absolute_both": 0
+      },
+      "kitten|white5|novel_trigram": {
+        "pairs": 12,
+        "direction": 9,
+        "both": 3,
+        "absolute_both": 0
+      },
+      "kitten|white5|covered_trigram": {
+        "pairs": 12,
+        "direction": 9,
+        "both": 1,
+        "absolute_both": 0
+      }
+    },
+    "grid": {
+      "piper|clean|novel_trigram": {
+        "pairs": 12,
+        "direction": 8,
+        "both": 4,
+        "absolute_both": 2
+      },
+      "piper|clean|covered_trigram": {
+        "pairs": 12,
+        "direction": 10,
+        "both": 4,
+        "absolute_both": 2
+      },
+      "piper|white5|novel_trigram": {
+        "pairs": 12,
+        "direction": 11,
+        "both": 3,
+        "absolute_both": 2
+      },
+      "piper|white5|covered_trigram": {
+        "pairs": 12,
+        "direction": 11,
+        "both": 5,
+        "absolute_both": 0
+      },
+      "kitten|clean|novel_trigram": {
+        "pairs": 12,
+        "direction": 12,
+        "both": 6,
+        "absolute_both": 2
+      },
+      "kitten|clean|covered_trigram": {
+        "pairs": 12,
+        "direction": 11,
+        "both": 6,
+        "absolute_both": 0
+      },
+      "kitten|white5|novel_trigram": {
+        "pairs": 12,
+        "direction": 10,
+        "both": 3,
+        "absolute_both": 0
+      },
+      "kitten|white5|covered_trigram": {
+        "pairs": 12,
+        "direction": 11,
+        "both": 5,
+        "absolute_both": 0
+      }
+    }
+  },
+  "grid_margins": {
+    "endpoint": {
+      "piper|clean": {
+        "negative_windows": 1475,
+        "negative_max": 2.8808910846710205,
+        "negative_p95": 1.810865879058838,
+        "positive_peak_median": {
+          "novel_trigram": 1.2373788356781006,
+          "covered_trigram": 1.7918766736984253
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      },
+      "piper|white5": {
+        "negative_windows": 1475,
+        "negative_max": 2.7335243225097656,
+        "negative_p95": 1.8428412675857544,
+        "positive_peak_median": {
+          "novel_trigram": 0.48542290925979614,
+          "covered_trigram": 0.6793513000011444
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      },
+      "kitten|clean": {
+        "negative_windows": 2109,
+        "negative_max": 2.2994537353515625,
+        "negative_p95": 1.4343795776367188,
+        "positive_peak_median": {
+          "novel_trigram": 0.7866311073303223,
+          "covered_trigram": 1.346113920211792
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      },
+      "kitten|white5": {
+        "negative_windows": 2109,
+        "negative_max": 2.0700953006744385,
+        "negative_p95": 1.3048100471496582,
+        "positive_peak_median": {
+          "novel_trigram": 0.8657485842704773,
+          "covered_trigram": -0.4668562114238739
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      }
+    },
+    "grid": {
+      "piper|clean": {
+        "negative_windows": 1475,
+        "negative_max": 2.863349676132202,
+        "negative_p95": 2.1986730098724365,
+        "positive_peak_median": {
+          "novel_trigram": 0.37860090285539627,
+          "covered_trigram": 1.7951371669769287
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      },
+      "piper|white5": {
+        "negative_windows": 1475,
+        "negative_max": 3.192192792892456,
+        "negative_p95": 2.2832512855529785,
+        "positive_peak_median": {
+          "novel_trigram": 0.1371951848268509,
+          "covered_trigram": 0.93980672955513
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      },
+      "kitten|clean": {
+        "negative_windows": 2109,
+        "negative_max": 3.3115265369415283,
+        "negative_p95": 2.3997044563293457,
+        "positive_peak_median": {
+          "novel_trigram": 0.6223474442958832,
+          "covered_trigram": 1.759964942932129
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      },
+      "kitten|white5": {
+        "negative_windows": 2109,
+        "negative_max": 3.2064855098724365,
+        "negative_p95": 2.348764419555664,
+        "positive_peak_median": {
+          "novel_trigram": 0.6529816687107086,
+          "covered_trigram": 0.7209101915359497
+        },
+        "positive_windows": {
+          "novel_trigram": 12,
+          "covered_trigram": 12
+        }
+      }
+    }
+  },
+  "calibration_sha": "743214691934ba06b197921d3d6b2ee8e894ee14435a05900a7b5b6a9925574a"
+}

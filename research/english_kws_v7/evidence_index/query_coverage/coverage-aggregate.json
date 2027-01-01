@@ -1,0 +1,265 @@
+{
+  "scope": "Native matched labels only TRAIN; held never deleted. Dictionary/nominal labels not acoustic truth.",
+  "selection_sha": "49709b304bd795d3cc6880c8fa3bc76cc4a4786fed28d0f74a8b0fa62086409b",
+  "audio_sha": "4eaf10e8f7cd9280436382f01d8eb3f329cd8d47890c3731605ede0f6dde50cf",
+  "stats": {
+    "TRAIN|piper": {
+      "pairs": 288,
+      "native_pair_qualified": 225,
+      "views": 1152,
+      "rails": 0
+    },
+    "CAL|piper": {
+      "pairs": 24,
+      "native_pair_qualified": 24,
+      "views": 96,
+      "rails": 0
+    },
+    "LOCKED|piper": {
+      "pairs": 24,
+      "native_pair_qualified": 22,
+      "views": 96,
+      "rails": 0
+    },
+    "TRAIN|kitten": {
+      "pairs": 288,
+      "native_pair_qualified": 288,
+      "views": 1152,
+      "rails": 0
+    },
+    "CAL|kitten": {
+      "pairs": 24,
+      "native_pair_qualified": 24,
+      "views": 96,
+      "rails": 0
+    },
+    "LOCKED|kitten": {
+      "pairs": 24,
+      "native_pair_qualified": 24,
+      "views": 96,
+      "rails": 0
+    }
+  },
+  "admitted_query_phone_counts": {
+    "K": 195,
+    "AH": 196,
+    "M": 120,
+    "P": 106,
+    "EH": 106,
+    "R": 217,
+    "IH": 192,
+    "NG": 116,
+    "L": 244,
+    "S": 262,
+    "T": 186,
+    "EY": 100,
+    "N": 188,
+    "D": 250,
+    "AE": 84,
+    "F": 131,
+    "IY": 148,
+    "CH": 63,
+    "ER": 215,
+    "V": 110,
+    "DH": 30,
+    "OW": 100,
+    "Z": 124,
+    "W": 56,
+    "JH": 66,
+    "AA": 128,
+    "G": 88,
+    "SH": 42,
+    "B": 102,
+    "TH": 58,
+    "HH": 76,
+    "OY": 28,
+    "AW": 52,
+    "UW": 94,
+    "AY": 88,
+    "AO": 90,
+    "UH": 41,
+    "ZH": 30,
+    "Y": 38
+  },
+  "admitted_query_gram_counts": {
+    "1": 39,
+    "2": 568,
+    "3": 643
+  },
+  "carriers": {
+    "piper|0": 52,
+    "piper|2": 55,
+    "piper|1": 59,
+    "piper|3": 59,
+    "kitten|0": 72,
+    "kitten|2": 72,
+    "kitten|1": 72,
+    "kitten|3": 72
+  },
+  "carrier_phone_counts": {
+    "piper": {
+      "S": 221,
+      "EY": 107,
+      "AH": 107,
+      "G": 52,
+      "EH": 170,
+      "N": 225,
+      "P": 55,
+      "L": 291,
+      "IY": 114,
+      "Z": 55,
+      "W": 55,
+      "T": 118,
+      "AW": 118,
+      "OW": 59
+    },
+    "kitten": {
+      "S": 288,
+      "EY": 144,
+      "AH": 144,
+      "G": 72,
+      "EH": 216,
+      "N": 288,
+      "P": 72,
+      "L": 360,
+      "IY": 144,
+      "Z": 72,
+      "W": 72,
+      "T": 144,
+      "AW": 144,
+      "OW": 72
+    }
+  },
+  "positive_query_counts_by_root": {
+    "piper": {
+      "K": 93,
+      "AH": 72,
+      "M": 52,
+      "P": 38,
+      "EH": 44,
+      "R": 95,
+      "IH": 74,
+      "NG": 44,
+      "L": 108,
+      "S": 112,
+      "T": 78,
+      "EY": 42,
+      "N": 84,
+      "D": 122,
+      "AE": 38,
+      "F": 63,
+      "IY": 46,
+      "CH": 27,
+      "ER": 97,
+      "V": 50,
+      "DH": 14,
+      "OW": 46,
+      "Z": 50,
+      "W": 22,
+      "JH": 30,
+      "AA": 54,
+      "G": 36,
+      "SH": 18,
+      "B": 42,
+      "TH": 26,
+      "HH": 34,
+      "OY": 12,
+      "AW": 24,
+      "UW": 42,
+      "AY": 38,
+      "AO": 42,
+      "UH": 17,
+      "ZH": 14,
+      "Y": 12
+    },
+    "kitten": {
+      "K": 102,
+      "AH": 124,
+      "M": 68,
+      "P": 68,
+      "EH": 62,
+      "R": 122,
+      "IH": 118,
+      "NG": 72,
+      "L": 136,
+      "S": 150,
+      "T": 108,
+      "EY": 58,
+      "N": 104,
+      "D": 128,
+      "AE": 46,
+      "F": 68,
+      "IY": 102,
+      "CH": 36,
+      "ER": 118,
+      "V": 60,
+      "DH": 16,
+      "OW": 54,
+      "Z": 74,
+      "W": 34,
+      "JH": 36,
+      "AA": 74,
+      "G": 52,
+      "SH": 24,
+      "B": 60,
+      "TH": 32,
+      "HH": 42,
+      "Y": 26,
+      "UH": 24,
+      "AO": 48,
+      "OY": 16,
+      "AW": 28,
+      "UW": 52,
+      "AY": 50,
+      "ZH": 16
+    }
+  },
+  "query_gram_counts_by_root": {
+    "piper": {
+      "1": 39,
+      "2": 453,
+      "3": 481
+    },
+    "kitten": {
+      "1": 39,
+      "2": 568,
+      "3": 643
+    }
+  },
+  "voices": {
+    "piper|650": 114,
+    "piper|651": 111,
+    "kitten|edith": 144,
+    "kitten|frank": 144
+  },
+  "held_coverage": {
+    "CAL|covered_trigram": {
+      "rows": 48,
+      "all_phones": 48,
+      "all_bigrams": 48,
+      "all_trigrams": 48,
+      "nominal_qualified": 48
+    },
+    "CAL|novel_trigram": {
+      "rows": 48,
+      "all_phones": 48,
+      "all_bigrams": 48,
+      "all_trigrams": 0,
+      "nominal_qualified": 48
+    },
+    "LOCKED|covered_trigram": {
+      "rows": 48,
+      "all_phones": 48,
+      "all_bigrams": 48,
+      "all_trigrams": 48,
+      "nominal_qualified": 48
+    },
+    "LOCKED|novel_trigram": {
+      "rows": 48,
+      "all_phones": 48,
+      "all_bigrams": 48,
+      "all_trigrams": 0,
+      "nominal_qualified": 44
+    }
+  }
+}

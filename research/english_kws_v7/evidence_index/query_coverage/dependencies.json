@@ -1,0 +1,29 @@
+{
+  "runtime": {
+    "cmudict": "1.1.3",
+    "wordfreq": "3.1.1",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.6.0",
+    "scipy": "1.17.0",
+    "onnxruntime": "1.32.0",
+    "onnx": "1.24.0",
+    "piper-tts": "1.9.3"
+  },
+  "sources": {
+    "v1317_new_roots/assets/piper/piper.onnx": "10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195",
+    "v1317_new_roots/assets/piper/piper.json": "b471dc60d2d8335e819c393d196d6fbf792817f40051257b269878505bc9afb3",
+    "v1317_new_roots/assets/piper/marked.onnx": "de70f1613610e38c32faced9f67aa1ea152e0357c5ff873d30406f5597064bd1",
+    "v1310_kitten/assets/kitten_tts_2_pico_en.onnx": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+    "v1310_kitten/assets/voices_en.npz": "48496124eef320b70ccf741d871e401889597d5e14e15e6b2116bdc6100f1a0c",
+    "v1310_kitten/assets/vocab.json": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046",
+    "v1345_feature_distill/baseline-model.pt": "e569ae4e6898454df84bbd558269dbbb58085ffdae04a0dd6b81dc7fbd5f3346",
+    "v1345_feature_distill/baseline-fit.json": "061823365c5ab9de439d548af45c57eb5120ead9534b093b2d6935784145b08c",
+    "v1347_reciprocal/head.py": "a12ef4b876bd10243bc9999150556278a7b64ab22b63fc69542b4d8e934d1743",
+    "v1347_reciprocal/cache.py": "e905ea256407a0d3c21d4dfed50f8bfca82a7975b8dc3ed9906fd8fec5d645f8",
+    "v1347_reciprocal/runtime.py": "872af23f361926421ad1afc9c2d6f7cc4c7e28c68d2b9b0a34351741c17f2a97",
+    "v1337_joint_word/features.py": "dd1b14e312196589344fd2c20655c2200fcea398a27811a4802ef4d1d0e66261"
+  },
+  "scope": "Rehydrated verified old artifacts after environment reset. Torch/ORT reinstall current versions, exact model SHA preserved; no claim old software runtime parity.",
+  "cmudict": "https://www.speech.cs.cmu.edu/cgi-bin/cmudict",
+  "wordfreq_attribution": "Robyn Speer wordfreq 3.1.1 released Apache-2.0; data attributions include Marc Brysbaert et al. SUBTLEX, freely available; OpenSubtitles, Google Books Ngram Viewer, other source credits per installed package NOTICE. Only lexical frequency ranking used, not copied training speech."
+}
