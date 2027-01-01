@@ -4,7 +4,7 @@
   "repository_base": "244b41d9f4ff971d34217c76fa1f55089513e698",
   "version_span": [
     8,
-    1337
+    1338
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16547,6 +16547,19 @@
         "聚合 SHA aggregate.json:5474aeb37ced7ba359043e0ec3d48e353a3fcf4734eb645da862b9ee5d2e3cd5; open-aggregate.json:6bc0e3bbb813d5590e36d9e5f617295edc15a22233057f1f67376fd927933029; control-aggregate.json:c791337035727ecbc80b8a429c763c769663881e0bf97459af068134e73e1670; hard-aggregate.json:d18cb5f8010ef8ff8f0c2b73fb10e0c934c54bd88bed010be9d26af5f468cc25; stream-aggregate.json:d5912358d1ae72a0d06dbca10ea45914ad3fb4542ebb0909ef7fcc96e77a8499; teacher-aggregate.json:2303200d74873f0b79d9ce29dea18bbb90afd9de60797ce677a7d3a07d5a1fa2; resource-aggregate.json:a28fb04940d888126bfba26124aa9e17fd123e70696339557f748c6fb9897635; fit.json:6a7034017bb36570362fef62866e70286af0f1edb6ab89359dcb2249e07f473d; hard-fit.json:28767e18c03801cb518aeefcb27ea5482bb7645e69ae293038aad7f614241522"
       ],
       "next_step": "四权重拒绝晋升。停止整体query MLP/阈值搜索；采用带有序每音素位置证据与绝对拒绝、训练特征对齐容错及完整候选发布的单调匹配；完整路径部分重叠负例及独立新声源验证，不回到裸CTC。V3及真实产品/SSC305暂缓不变。"
+    },
+    {
+      "id": "V1338",
+      "versions": [
+        1338
+      ],
+      "title": "冻结帧证据有序非复用与完全CTC子串补集",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "DIAGNOSTIC",
+      "observations": [
+        "V1337 192已曝光TIMIT实际后验、576共享窗（词体/两词/前置载句）×12查询6912路径，384逆序再算：独立每位最大取峰 vs 严格不同且递增槽 vs 最大路径最弱位置>0 vs CTC折叠后忽略stop-closure的确切query子串/补集，固定赔率>0、概率>0.5；非独立字界或运行时。词体clean正确88→66→43→42/96、邻72→58→21→21、无关23→0→0→0/960、white5正确26→21→6→2、邻20→16→5→3、无关13→0→0→0。独立逆序88/26触发，有序0/0，正向胜逆序0/0→95/86（容差1e-10）。两词clean/white有序正确96/26邻93/23无关0/1，精确子串72/3邻44/3无关0/0。前置载句192/192可用clean1152查询独立12有序1最弱/子串0，white均0。5测试普通/O/OO，包括穷举、重复槽和独立总概率分区；无新推理/训练。归属/边界未解，不晋升。聚合SHA e15da36dace74b4d3544e2eb04ae287d4059ee180600162b6b14a2aaa3918212，逐窗收据SHA 335cdf51c9b8f0daaaed331659aec8771fedb17611cae45d58bb1fdb6abcb3c4。"
+      ],
+      "next_step": "有序显著减少无关及逆序但白噪绝对正确不足且仍有邻词误报。下一阶段容错音素对齐、位置局部监督和同跨度绝对背景/词界竞争，在新独立板上冻结检验。不晋升，不改变V3及产品和SSC305暂缓。"
     }
   ]
 }

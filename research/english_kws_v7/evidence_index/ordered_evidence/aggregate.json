@@ -1,0 +1,178 @@
+{
+  "result": {
+    "local|clean": {
+      "ind": {
+        "rows": 96,
+        "top_unique": 71,
+        "pair_rank": 71,
+        "absolute_correct": 88,
+        "absolute_sibling": 72,
+        "absolute_unrelated": 23,
+        "reverse_cases": 96,
+        "reverse_rank": 0,
+        "reverse_absolute": 88
+      },
+      "ordered": {
+        "rows": 96,
+        "top_unique": 71,
+        "pair_rank": 71,
+        "absolute_correct": 66,
+        "absolute_sibling": 58,
+        "absolute_unrelated": 0,
+        "weak_guard_correct": 43,
+        "weak_guard_sibling": 21,
+        "weak_guard_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 95,
+        "reverse_absolute": 0
+      },
+      "hit_probability": {
+        "rows": 96,
+        "top_unique": 47,
+        "pair_rank": 47,
+        "absolute_correct": 42,
+        "absolute_sibling": 21,
+        "absolute_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 93,
+        "reverse_absolute": 0
+      }
+    },
+    "local|white5": {
+      "ind": {
+        "rows": 96,
+        "top_unique": 47,
+        "pair_rank": 62,
+        "absolute_correct": 26,
+        "absolute_sibling": 20,
+        "absolute_unrelated": 13,
+        "reverse_cases": 96,
+        "reverse_rank": 0,
+        "reverse_absolute": 26
+      },
+      "ordered": {
+        "rows": 96,
+        "top_unique": 52,
+        "pair_rank": 62,
+        "absolute_correct": 21,
+        "absolute_sibling": 16,
+        "absolute_unrelated": 0,
+        "weak_guard_correct": 6,
+        "weak_guard_sibling": 5,
+        "weak_guard_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 86,
+        "reverse_absolute": 0
+      },
+      "hit_probability": {
+        "rows": 96,
+        "top_unique": 33,
+        "pair_rank": 47,
+        "absolute_correct": 2,
+        "absolute_sibling": 3,
+        "absolute_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 76,
+        "reverse_absolute": 0
+      }
+    },
+    "full|clean": {
+      "ind": {
+        "rows": 96,
+        "top_unique": 66,
+        "pair_rank": 66,
+        "absolute_correct": 96,
+        "absolute_sibling": 93,
+        "absolute_unrelated": 43,
+        "reverse_cases": 96,
+        "reverse_rank": 0,
+        "reverse_absolute": 96
+      },
+      "ordered": {
+        "rows": 96,
+        "top_unique": 66,
+        "pair_rank": 66,
+        "absolute_correct": 96,
+        "absolute_sibling": 93,
+        "absolute_unrelated": 0,
+        "weak_guard_correct": 74,
+        "weak_guard_sibling": 46,
+        "weak_guard_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 96,
+        "reverse_absolute": 7
+      },
+      "hit_probability": {
+        "rows": 96,
+        "top_unique": 48,
+        "pair_rank": 48,
+        "absolute_correct": 72,
+        "absolute_sibling": 44,
+        "absolute_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 96,
+        "reverse_absolute": 0
+      }
+    },
+    "full|white5": {
+      "ind": {
+        "rows": 96,
+        "top_unique": 40,
+        "pair_rank": 60,
+        "absolute_correct": 31,
+        "absolute_sibling": 27,
+        "absolute_unrelated": 26,
+        "reverse_cases": 96,
+        "reverse_rank": 0,
+        "reverse_absolute": 31
+      },
+      "ordered": {
+        "rows": 96,
+        "top_unique": 50,
+        "pair_rank": 62,
+        "absolute_correct": 26,
+        "absolute_sibling": 23,
+        "absolute_unrelated": 1,
+        "weak_guard_correct": 7,
+        "weak_guard_sibling": 5,
+        "weak_guard_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 81,
+        "reverse_absolute": 0
+      },
+      "hit_probability": {
+        "rows": 96,
+        "top_unique": 33,
+        "pair_rank": 48,
+        "absolute_correct": 3,
+        "absolute_sibling": 3,
+        "absolute_unrelated": 0,
+        "reverse_cases": 96,
+        "reverse_rank": 79,
+        "reverse_absolute": 0
+      }
+    }
+  },
+  "prefix_negative": {
+    "clean": {
+      "total": 96,
+      "available": 96,
+      "ind": 12,
+      "ordered": 1,
+      "weak": 0,
+      "substring": 0
+    },
+    "white5": {
+      "total": 96,
+      "available": 96,
+      "ind": 0,
+      "ordered": 0,
+      "weak": 0,
+      "substring": 0
+    }
+  },
+  "rows": 576,
+  "query_paths": 6912,
+  "source_receipt_sha": "f77b8e5951d7a58dc4543cfd104b349600634089fe9d7e45f58b0df5775b54ae",
+  "scope": "Old exposed offline TIMIT posteriors only. Exact substring partition after collapsing CTC then removing stop closures, no lexical boundary or runtime assertion. Thresholds zero local odds, or 0.5 substring probability, not calibrated."
+}
