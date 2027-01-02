@@ -1,0 +1,16 @@
+{
+  "id": "V1370",
+  "versions": [
+    1370
+  ],
+  "title": "实际候选关键音素错位分解及身份绝对拒绝失败",
+  "scope": "EXPOSED_DEVELOPMENT",
+  "decision": "RESEARCH_ONLY",
+  "observations": [
+    "Base d4bf2b920c4cf3aa4ca033da5aaf9e9e44504d2c；冻结V1362 trunk 8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b。836前向/4704400 cells；原uniform分数/窗数一致，单slot margin除U误差3.10e-7。exposed noisy phase0/2近窗Piper86/82、Kitten94/95，原bin胜62/55、70/73，native中心73/65、72/74，native完整支持75/70、75/76；双角色Piper19→28/40、16→23/37，Kitten25→27/47、26→28/47。中心救回/损失Piper11/0、11/1，Kitten4/2、3/2；offset control无一致Kitten优势。no-overlap29/28、33/30，support wholly outside7/6、11/12；保留空near及全部near逐行。native时序仅诊断。",
+    "固定uniform真实发布，1832 TRAIN/836 eval、2668原forward和3数字背景；5546 near正、same sibling、same全字典absent、any峰absent、clear-carrier off各5546；112 no-near phase，738 digital背景负项，共28468候选、11092配对。共享identity145params和rejection161params两阶段各256更新，32768/36864 draws；identity SHA 3baf6a98f8a119b64227e9e4d52a2c970bff050bddd4399ae466f38117437ccd，rejection SHA c0a48c727987e322c42b1f40390e3dd8571c5c16de7d5c540282ccee3c8bad01，schedule 0f1d0ac5e237f3326f6a3ac0095a2efdf565a41d8ddded22edce89b9caa0bd50，receipt 762b52c55e5fc5858eecfa7e1e76535e84bb58fb6fe57138689e30d2671439a9。首次eval float32误差超过2e-6，改1e-5仅恢复836 eval，误差3.020e-6；未重训，末loss未落盘不伪造。560016释放query cells per arm含无关语句。",
+    "exposed noisy baseline/identity/reject joint Piper phase0 23/0/18 of92、phase2 22/0/18，Kitten25/0/16 of96、28/0/18。全部noisy identity true max off；wrong≥0全数。reject zero Piper near77/73,wrong92/91,off91/89,matched unrelated91/91；Kitten near92/89 wrong96/96 off95/94 unrelated95/95。真实other AUC baseline→reject Piper .778→.653/.799→.599,Kitten .702→.587/.766→.628。inner noisy同样退化。4×12s独立数字背景，24CHECK query，4×(5696+5692)cells reject≥0=0，但真实其他语句错很多，非自然FAR。6 tests通过。",
+    "聚合SHA 3cd41ca5bb0df5341fd8e566848ed96c551e3d84a75aee1a67aa865796b3cb0c / b5a06da58b76bde1ba9c874bba3f2ceadde9ca47c1a368b514f3367c9cb0aca9 / bfead19a4726149ce868790a6e044a8bf9d2c80dbe80eb10724a21b68a7ca1cf；无C11/ARM/产品验收。"
+  ],
+  "next_step": "淘汰无界身份残差+后置rejection。先在fixed released candidate上分解共同漂移与局部相对差异，审查V1366归一方案，约束分布/量纲并联合训练实际开放语音同窗与跨窗拒绝；新载句、位置、根及词独立连续板。纯合成、V3不变、无真人/目标训练，产品验收暂缓。"
+}

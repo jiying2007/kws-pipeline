@@ -1817,3 +1817,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1368 固定跨度内外分割机制](local_phone/span_geometry/GEOMETRY.zh-CN.md)：真实同预算对照与失败机制。
 
 - [V1369 竞争错误及因果时长提议](local_phone/span_competition/COMPETITION.zh-CN.md)：真实同预算对照与失败机制。
+
+- [V1370 关键音素与候选身份拒绝](local_phone/released_slot/SLOT.zh-CN.md)：真实同预算对照与失败机制。

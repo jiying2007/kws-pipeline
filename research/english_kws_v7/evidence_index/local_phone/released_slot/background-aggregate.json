@@ -1,0 +1,125 @@
+{
+  "scope": "independent digital background, 24 held ordinary paths, same release cadence, not natural FAR",
+  "result": [
+    {
+      "kind": "silence",
+      "rms": 0.0,
+      "pcm_sha": "fec9afb531a8e036eba1d81651896e1b2c1f78b0234dbadc8e7549563f09407b",
+      "seconds": 12,
+      "phases": [
+        {
+          "phase": 0,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5696,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -5.294825553894043,
+          "median_query_max": -6.031517505645752
+        },
+        {
+          "phase": 2,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5692,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -5.283935070037842,
+          "median_query_max": -5.875443935394287
+        }
+      ]
+    },
+    {
+      "kind": "white002",
+      "rms": 0.02,
+      "pcm_sha": "52a943e161e60e7ff4bacc29a5743a888c1723ba96fc8c275f9fb22663e83965",
+      "seconds": 12,
+      "phases": [
+        {
+          "phase": 0,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5696,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -4.348050117492676,
+          "median_query_max": -4.8610594272613525
+        },
+        {
+          "phase": 2,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5692,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -4.146500587463379,
+          "median_query_max": -4.9246838092803955
+        }
+      ]
+    },
+    {
+      "kind": "white008",
+      "rms": 0.08,
+      "pcm_sha": "c8ae6b13a7e0df0ab6dc1914558f064b8f3cca1364ba2cdf75815ba3cfe95706",
+      "seconds": 12,
+      "phases": [
+        {
+          "phase": 0,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5696,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -1.6115176677703857,
+          "median_query_max": -3.1649973392486572
+        },
+        {
+          "phase": 2,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5692,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -1.7142635583877563,
+          "median_query_max": -3.11020827293396
+        }
+      ]
+    },
+    {
+      "kind": "white012",
+      "rms": 0.12,
+      "pcm_sha": "2b2b1ac490e55197721d1272097f89a6cc297d6f6af99f4f85f0d7a0e5f568fe",
+      "seconds": 12,
+      "phases": [
+        {
+          "phase": 0,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5696,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -1.3081806898117065,
+          "median_query_max": -2.161907434463501
+        },
+        {
+          "phase": 2,
+          "counts": {
+            "query_n": 24,
+            "release_cells": 5692,
+            "ge0_cells": 0,
+            "ge0_queries": 0
+          },
+          "max_reject": -1.2979594469070435,
+          "median_query_max": -2.262017011642456
+        }
+      ]
+    }
+  ]
+}
