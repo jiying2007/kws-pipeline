@@ -1,0 +1,19 @@
+{
+  "sha": "b08eb3bb194d6fba48ea88e2f2bf1c011bc8798cb6f9bd23e5a557354b2c4f5c",
+  "base": "83c5690d3998ee707eb04f22f20828edce71e1b1b577ee59175a9bd5379d3981",
+  "parameters": 23400,
+  "updates": 192,
+  "ctc_examples_per_root": 768,
+  "effective_ctc_normalized_example_coefficient_per_root": 12.800000000000002,
+  "stats": {
+    "presentations": 2304,
+    "frames": 290898
+  },
+  "seconds": 5.313146672997391,
+  "loss": [
+    1.0902229584753513,
+    3.071540705859661
+  ],
+  "schedule_sha": "386e888e93e712c3fc6c10c92a377125cc59a0430023baab6afb726e90ae1fa5",
+  "features_sha": "8d4a9931b9165250de2a4fb8f9a8567cb4e9fbd3cb24146c284d974b5292ab02"
+}

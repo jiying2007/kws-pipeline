@@ -1,0 +1,235 @@
+{
+  "scope": "statistical selection, not pronunciation truth; familiar/new flank measured on nominal CMU paths; CAL/LOCKED share templates but not lexical families/voices",
+  "groups": {
+    "piper|TRAIN|repeat|initial|673|clean": 8,
+    "piper|TRAIN|repeat|initial|673|white5": 8,
+    "piper|TRAIN|diverse|initial|673|clean": 8,
+    "piper|TRAIN|diverse|initial|673|white5": 8,
+    "piper|TRAIN|repeat|medial|673|clean": 8,
+    "piper|TRAIN|repeat|medial|673|white5": 8,
+    "piper|TRAIN|diverse|medial|673|clean": 8,
+    "piper|TRAIN|diverse|medial|673|white5": 8,
+    "piper|TRAIN|repeat|final|673|clean": 8,
+    "piper|TRAIN|repeat|final|673|white5": 8,
+    "piper|TRAIN|diverse|final|673|clean": 8,
+    "piper|TRAIN|diverse|final|673|white5": 8,
+    "piper|TRAIN|repeat|initial|674|clean": 8,
+    "piper|TRAIN|repeat|initial|674|white5": 8,
+    "piper|TRAIN|diverse|initial|674|clean": 8,
+    "piper|TRAIN|diverse|initial|674|white5": 8,
+    "piper|TRAIN|repeat|medial|674|clean": 8,
+    "piper|TRAIN|repeat|medial|674|white5": 8,
+    "piper|TRAIN|diverse|medial|674|clean": 8,
+    "piper|TRAIN|diverse|medial|674|white5": 8,
+    "piper|TRAIN|repeat|final|674|clean": 8,
+    "piper|TRAIN|repeat|final|674|white5": 8,
+    "piper|TRAIN|diverse|final|674|clean": 8,
+    "piper|TRAIN|diverse|final|674|white5": 8,
+    "piper|CAL|familiar|initial|675|clean": 8,
+    "piper|CAL|familiar|initial|675|white5": 8,
+    "piper|CAL|novel|initial|675|clean": 8,
+    "piper|CAL|novel|initial|675|white5": 8,
+    "piper|CAL|familiar|medial|675|clean": 8,
+    "piper|CAL|familiar|medial|675|white5": 8,
+    "piper|CAL|novel|medial|675|clean": 8,
+    "piper|CAL|novel|medial|675|white5": 8,
+    "piper|CAL|familiar|final|675|clean": 8,
+    "piper|CAL|familiar|final|675|white5": 8,
+    "piper|CAL|novel|final|675|clean": 8,
+    "piper|CAL|novel|final|675|white5": 8,
+    "piper|LOCKED|familiar|initial|677|clean": 8,
+    "piper|LOCKED|familiar|initial|677|white5": 8,
+    "piper|LOCKED|novel|initial|677|clean": 8,
+    "piper|LOCKED|novel|initial|677|white5": 8,
+    "piper|LOCKED|familiar|medial|677|clean": 8,
+    "piper|LOCKED|familiar|medial|677|white5": 8,
+    "piper|LOCKED|novel|medial|677|clean": 8,
+    "piper|LOCKED|novel|medial|677|white5": 8,
+    "piper|LOCKED|familiar|final|677|clean": 8,
+    "piper|LOCKED|familiar|final|677|white5": 8,
+    "piper|LOCKED|novel|final|677|clean": 8,
+    "piper|LOCKED|novel|final|677|white5": 8,
+    "kitten|TRAIN|repeat|initial|edith|clean": 8,
+    "kitten|TRAIN|repeat|initial|edith|white5": 8,
+    "kitten|TRAIN|diverse|initial|edith|clean": 8,
+    "kitten|TRAIN|diverse|initial|edith|white5": 8,
+    "kitten|TRAIN|repeat|medial|edith|clean": 8,
+    "kitten|TRAIN|repeat|medial|edith|white5": 8,
+    "kitten|TRAIN|diverse|medial|edith|clean": 8,
+    "kitten|TRAIN|diverse|medial|edith|white5": 8,
+    "kitten|TRAIN|repeat|final|edith|clean": 8,
+    "kitten|TRAIN|repeat|final|edith|white5": 8,
+    "kitten|TRAIN|diverse|final|edith|clean": 8,
+    "kitten|TRAIN|diverse|final|edith|white5": 8,
+    "kitten|TRAIN|repeat|initial|frank|clean": 8,
+    "kitten|TRAIN|repeat|initial|frank|white5": 8,
+    "kitten|TRAIN|diverse|initial|frank|clean": 8,
+    "kitten|TRAIN|diverse|initial|frank|white5": 8,
+    "kitten|TRAIN|repeat|medial|frank|clean": 8,
+    "kitten|TRAIN|repeat|medial|frank|white5": 8,
+    "kitten|TRAIN|diverse|medial|frank|clean": 8,
+    "kitten|TRAIN|diverse|medial|frank|white5": 8,
+    "kitten|TRAIN|repeat|final|frank|clean": 8,
+    "kitten|TRAIN|repeat|final|frank|white5": 8,
+    "kitten|TRAIN|diverse|final|frank|clean": 8,
+    "kitten|TRAIN|diverse|final|frank|white5": 8,
+    "kitten|CAL|familiar|initial|otis|clean": 8,
+    "kitten|CAL|familiar|initial|otis|white5": 8,
+    "kitten|CAL|novel|initial|otis|clean": 8,
+    "kitten|CAL|novel|initial|otis|white5": 8,
+    "kitten|CAL|familiar|medial|otis|clean": 8,
+    "kitten|CAL|familiar|medial|otis|white5": 8,
+    "kitten|CAL|novel|medial|otis|clean": 8,
+    "kitten|CAL|novel|medial|otis|white5": 8,
+    "kitten|CAL|familiar|final|otis|clean": 8,
+    "kitten|CAL|familiar|final|otis|white5": 8,
+    "kitten|CAL|novel|final|otis|clean": 8,
+    "kitten|CAL|novel|final|otis|white5": 8,
+    "kitten|LOCKED|familiar|initial|eleanor|clean": 8,
+    "kitten|LOCKED|familiar|initial|eleanor|white5": 8,
+    "kitten|LOCKED|novel|initial|eleanor|clean": 8,
+    "kitten|LOCKED|novel|initial|eleanor|white5": 8,
+    "kitten|LOCKED|familiar|medial|eleanor|clean": 8,
+    "kitten|LOCKED|familiar|medial|eleanor|white5": 8,
+    "kitten|LOCKED|novel|medial|eleanor|clean": 8,
+    "kitten|LOCKED|novel|medial|eleanor|white5": 8,
+    "kitten|LOCKED|familiar|final|eleanor|clean": 8,
+    "kitten|LOCKED|familiar|final|eleanor|white5": 8,
+    "kitten|LOCKED|novel|final|eleanor|clean": 8,
+    "kitten|LOCKED|novel|final|eleanor|white5": 8,
+    "flite|TRAIN|repeat|initial|rms|clean": 8,
+    "flite|TRAIN|repeat|initial|rms|white5": 8,
+    "flite|TRAIN|diverse|initial|rms|clean": 8,
+    "flite|TRAIN|diverse|initial|rms|white5": 8,
+    "flite|TRAIN|repeat|medial|rms|clean": 8,
+    "flite|TRAIN|repeat|medial|rms|white5": 8,
+    "flite|TRAIN|diverse|medial|rms|clean": 8,
+    "flite|TRAIN|diverse|medial|rms|white5": 8,
+    "flite|TRAIN|repeat|final|rms|clean": 8,
+    "flite|TRAIN|repeat|final|rms|white5": 8,
+    "flite|TRAIN|diverse|final|rms|clean": 8,
+    "flite|TRAIN|diverse|final|rms|white5": 8,
+    "flite|TRAIN|repeat|initial|kal16|clean": 8,
+    "flite|TRAIN|repeat|initial|kal16|white5": 8,
+    "flite|TRAIN|diverse|initial|kal16|clean": 8,
+    "flite|TRAIN|diverse|initial|kal16|white5": 8,
+    "flite|TRAIN|repeat|medial|kal16|clean": 8,
+    "flite|TRAIN|repeat|medial|kal16|white5": 8,
+    "flite|TRAIN|diverse|medial|kal16|clean": 8,
+    "flite|TRAIN|diverse|medial|kal16|white5": 8,
+    "flite|TRAIN|repeat|final|kal16|clean": 8,
+    "flite|TRAIN|repeat|final|kal16|white5": 8,
+    "flite|TRAIN|diverse|final|kal16|clean": 8,
+    "flite|TRAIN|diverse|final|kal16|white5": 8,
+    "flite|CAL|familiar|initial|slt|clean": 8,
+    "flite|CAL|familiar|initial|slt|white5": 8,
+    "flite|CAL|novel|initial|slt|clean": 8,
+    "flite|CAL|novel|initial|slt|white5": 8,
+    "flite|CAL|familiar|medial|slt|clean": 8,
+    "flite|CAL|familiar|medial|slt|white5": 8,
+    "flite|CAL|novel|medial|slt|clean": 8,
+    "flite|CAL|novel|medial|slt|white5": 8,
+    "flite|CAL|familiar|final|slt|clean": 8,
+    "flite|CAL|familiar|final|slt|white5": 8,
+    "flite|CAL|novel|final|slt|clean": 8,
+    "flite|CAL|novel|final|slt|white5": 8,
+    "flite|LOCKED|familiar|initial|awb|clean": 8,
+    "flite|LOCKED|familiar|initial|awb|white5": 8,
+    "flite|LOCKED|novel|initial|awb|clean": 8,
+    "flite|LOCKED|novel|initial|awb|white5": 8,
+    "flite|LOCKED|familiar|medial|awb|clean": 8,
+    "flite|LOCKED|familiar|medial|awb|white5": 8,
+    "flite|LOCKED|novel|medial|awb|clean": 8,
+    "flite|LOCKED|novel|medial|awb|white5": 8,
+    "flite|LOCKED|familiar|final|awb|clean": 8,
+    "flite|LOCKED|familiar|final|awb|white5": 8,
+    "flite|LOCKED|novel|final|awb|clean": 8,
+    "flite|LOCKED|novel|final|awb|white5": 8
+  },
+  "flanks": {
+    "initial|repeat": [
+      [
+        null,
+        "K"
+      ]
+    ],
+    "initial|diverse": [
+      [
+        null,
+        "S"
+      ],
+      [
+        null,
+        "W"
+      ]
+    ],
+    "initial|familiar": [
+      [
+        null,
+        "K"
+      ]
+    ],
+    "initial|novel": [
+      [
+        null,
+        "M"
+      ]
+    ],
+    "medial|repeat": [
+      [
+        "K",
+        "T"
+      ]
+    ],
+    "medial|diverse": [
+      [
+        "L",
+        "S"
+      ],
+      [
+        "EY",
+        "T"
+      ]
+    ],
+    "medial|familiar": [
+      [
+        "K",
+        "T"
+      ]
+    ],
+    "medial|novel": [
+      [
+        "T",
+        "HH"
+      ]
+    ],
+    "final|repeat": [
+      [
+        "EY",
+        null
+      ]
+    ],
+    "final|diverse": [
+      [
+        "L",
+        null
+      ],
+      [
+        "T",
+        null
+      ]
+    ],
+    "final|familiar": [
+      [
+        "EY",
+        null
+      ]
+    ],
+    "final|novel": [
+      [
+        "Z",
+        null
+      ]
+    ]
+  }
+}

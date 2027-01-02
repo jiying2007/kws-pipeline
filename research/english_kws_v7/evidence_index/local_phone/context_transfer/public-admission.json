@@ -1,0 +1,227 @@
+{
+  "scope": "native whole path and independent clean observer full text; all 4 roles/contexts admission; not pronunciation truth",
+  "stats": {
+    "piper|TRAIN|repeat": {
+      "roles": 48,
+      "body_native": 43,
+      "full_native": 43,
+      "word_observer": 36,
+      "full_observer": 25,
+      "admitted": 23
+    },
+    "piper|TRAIN|diverse": {
+      "roles": 48,
+      "body_native": 43,
+      "full_native": 43,
+      "word_observer": 38,
+      "full_observer": 27,
+      "admitted": 24
+    },
+    "piper|CAL|familiar": {
+      "roles": 24,
+      "body_native": 20,
+      "full_native": 20,
+      "word_observer": 10,
+      "full_observer": 7,
+      "admitted": 6
+    },
+    "piper|CAL|novel": {
+      "roles": 24,
+      "body_native": 20,
+      "full_native": 6,
+      "word_observer": 19,
+      "full_observer": 12,
+      "admitted": 6
+    },
+    "piper|LOCKED|familiar": {
+      "roles": 24,
+      "body_native": 20,
+      "full_native": 20,
+      "word_observer": 22,
+      "full_observer": 22,
+      "admitted": 18
+    },
+    "piper|LOCKED|novel": {
+      "roles": 24,
+      "body_native": 20,
+      "full_native": 6,
+      "word_observer": 21,
+      "full_observer": 15,
+      "admitted": 5
+    },
+    "kitten|TRAIN|repeat": {
+      "roles": 48,
+      "body_native": 48,
+      "full_native": 48,
+      "word_observer": 39,
+      "full_observer": 38,
+      "admitted": 38
+    },
+    "kitten|TRAIN|diverse": {
+      "roles": 48,
+      "body_native": 48,
+      "full_native": 48,
+      "word_observer": 43,
+      "full_observer": 38,
+      "admitted": 38
+    },
+    "kitten|CAL|familiar": {
+      "roles": 24,
+      "body_native": 24,
+      "full_native": 24,
+      "word_observer": 21,
+      "full_observer": 20,
+      "admitted": 20
+    },
+    "kitten|CAL|novel": {
+      "roles": 24,
+      "body_native": 24,
+      "full_native": 24,
+      "word_observer": 21,
+      "full_observer": 14,
+      "admitted": 14
+    },
+    "kitten|LOCKED|familiar": {
+      "roles": 24,
+      "body_native": 24,
+      "full_native": 24,
+      "word_observer": 20,
+      "full_observer": 19,
+      "admitted": 19
+    },
+    "kitten|LOCKED|novel": {
+      "roles": 24,
+      "body_native": 24,
+      "full_native": 24,
+      "word_observer": 22,
+      "full_observer": 16,
+      "admitted": 16
+    },
+    "flite|TRAIN|repeat": {
+      "roles": 48,
+      "body_native": 39,
+      "full_native": 39,
+      "word_observer": 35,
+      "full_observer": 34,
+      "admitted": 27
+    },
+    "flite|TRAIN|diverse": {
+      "roles": 48,
+      "body_native": 39,
+      "full_native": 39,
+      "word_observer": 37,
+      "full_observer": 34,
+      "admitted": 29
+    },
+    "flite|CAL|familiar": {
+      "roles": 24,
+      "body_native": 23,
+      "full_native": 23,
+      "word_observer": 17,
+      "full_observer": 14,
+      "admitted": 13
+    },
+    "flite|CAL|novel": {
+      "roles": 24,
+      "body_native": 23,
+      "full_native": 16,
+      "word_observer": 17,
+      "full_observer": 9,
+      "admitted": 9
+    },
+    "flite|LOCKED|familiar": {
+      "roles": 24,
+      "body_native": 18,
+      "full_native": 18,
+      "word_observer": 15,
+      "full_observer": 12,
+      "admitted": 9
+    },
+    "flite|LOCKED|novel": {
+      "roles": 24,
+      "body_native": 18,
+      "full_native": 12,
+      "word_observer": 19,
+      "full_observer": 12,
+      "admitted": 11
+    }
+  },
+  "matched_counts": {
+    "piper": 6,
+    "kitten": 15,
+    "flite": 9
+  },
+  "matched_coverage": {
+    "piper": {
+      "count": 6,
+      "voices": {
+        "673": 4,
+        "674": 2
+      },
+      "phrase_pos": {
+        "final": 2,
+        "initial": 4
+      }
+    },
+    "kitten": {
+      "count": 15,
+      "voices": {
+        "edith": 8,
+        "frank": 7
+      },
+      "phrase_pos": {
+        "initial": 6,
+        "medial": 5,
+        "final": 4
+      }
+    },
+    "flite": {
+      "count": 9,
+      "voices": {
+        "rms": 6,
+        "kal16": 3
+      },
+      "phrase_pos": {
+        "final": 3,
+        "medial": 2,
+        "initial": 4
+      }
+    }
+  },
+  "selection_sha": "44a80bb18b91fdea9229fc058822e4ca7a147951fb46d5703b1aecc8262b7d51",
+  "roots": {
+    "piper": {
+      "audio_sha": "d94df00e6edc1aca01f8d7c290eda7e15e8005992b731d1de2ea4ad9c94e0901",
+      "manifest_sha": "5914f7f8a0290fb2eabdf00f36cb480a7c1f01d4f7732074c82434d6da1e2b6b",
+      "observer_sha": "79e3ab919376ea446d862a08f0a94f8af60d83a4d74162f99c07f4bcfb04c9ee",
+      "assets": {
+        "marked.onnx": "de70f1613610e38c32faced9f67aa1ea152e0357c5ff873d30406f5597064bd1",
+        "piper.json": "b471dc60d2d8335e819c393d196d6fbf792817f40051257b269878505bc9afb3"
+      }
+    },
+    "kitten": {
+      "audio_sha": "e4a57c50858e03efcf04a7a33bad601d099d5304ab2f53cab3f7a5aea39fdcf6",
+      "manifest_sha": "85698f2e061238a3778b60ab777b8a8eb97069246c24b467f62f4e10a5226411",
+      "observer_sha": "3e7d67b282e0dd6b262bb0fe6c122813fc63b81a51b495d7a5222fb2b86f7124",
+      "assets": {
+        "kitten_tts_2_pico_en.onnx": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+        "voices_en.npz": "48496124eef320b70ccf741d871e401889597d5e14e15e6b2116bdc6100f1a0c",
+        "vocab.json": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046"
+      }
+    },
+    "flite": {
+      "audio_sha": "af16057d99c85bdacfa5cbb5f76ec6568d2e75327d20bd7ff481b5a09adeaf2e",
+      "manifest_sha": "d6f0f82ac9a60b1f89889a6815da2fd5f23e7bfadf51b684839d7035573b7487",
+      "observer_sha": "138e47356f589f0ab875c9909b5500505361a29f5b915c0cedaa63f3c6476f1f",
+      "assets": {
+        "libflite.so.2.2": "490ffd91ee67acbe4279a6b736dafdacba7a88211985960282e27c0d2d7c6eaf",
+        "libflite_cmu_us_rms.so.2.2": "47d191b001ac15fa6e3b077b83c4ac2dc2e1938dd4e0ef7b66f87809eae5f903",
+        "libflite_cmu_us_slt.so.2.2": "bc025b00db2d651a244f66e85d80a234284921e8d141d96e3189d75839a7980a",
+        "libflite_cmu_us_awb.so.2.2": "1281b5b93ff265ee733bd4ad833629c15cc024138c25edbd65593b125d8e4023",
+        "libflite_cmu_us_kal16.so.2.2": "8f701f8618eda9b912ba249ddecda3f9f4af8148072c9df8f9e82e16b84cabd3",
+        "libflite_usenglish.so.2.2": "bd46f4507c4cfd14a470ea4775778518af55d7ce9a688c77606607c3414b0357",
+        "libflite_cmulex.so.2.2": "0bbf45f1cdc8f045ea04723494e6f870fe695f9926e75a4c8c2c9916e3970bb8"
+      }
+    }
+  }
+}

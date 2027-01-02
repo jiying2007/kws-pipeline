@@ -1,0 +1,86 @@
+{
+  "piper|CAL|familiar": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 4
+  },
+  "piper|CAL|novel": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 18
+  },
+  "piper|LOCKED|familiar": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 4
+  },
+  "piper|LOCKED|novel": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 18
+  },
+  "kitten|CAL|familiar": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 0
+  },
+  "kitten|CAL|novel": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 0
+  },
+  "kitten|LOCKED|familiar": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 0
+  },
+  "kitten|LOCKED|novel": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 0
+  },
+  "flite|CAL|familiar": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 24
+  },
+  "flite|CAL|novel": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 24
+  },
+  "flite|LOCKED|familiar": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 24
+  },
+  "flite|LOCKED|novel": {
+    "clips": 24,
+    "joins": 23,
+    "native_mark_join_occurrences": 0,
+    "native_mark_other_within": 0,
+    "clips_unqualified_or_unknown_native": 24
+  }
+}

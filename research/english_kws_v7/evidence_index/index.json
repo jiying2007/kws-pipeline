@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1374
+    1375
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -17108,6 +17108,22 @@
         "CTC AX 归因修正：原每根1536项/38.4 effective normalized example coeff；AX Piper/Kitten各1536/27.7667，Flite1230/21.2667；非纯标签 ablation。5 focused tests/192 C-Python cases；无新训练和ARM验证。汇总SHA 2fc9f24fc09520e2cdb1cf776463cef2495132868c384041ab080a8f78f41ccd / 9a9cbf086bb3403e13692898d78c8047f29fac743c8ba79e7aced96392ae35d7 / 4c0c55cf9338f1648ea3dd7c0596dbcdd4bb053e1127801266ba1e9b14cc27cb"
       ],
       "next_step": "停止已曝光板 beam/阈值循环；新全序列多根独立语料，固定每根CTC监督预算，强化开放背景与定位，再以真正独立冻结板及连续流检查。继续纯合成非商业研究，暂缓产品验收。"
+    },
+    {
+      "id": "V1375",
+      "versions": [
+        1375
+      ],
+      "title": "新载句与词位置转移：同预算三根CTC完整句训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Base ee101fde75e010d51aa310314f8ad3cf1d464e94;48新族96词/路径，TRAIN24 CAL12 LOCKED12；句首中尾与contrast九格均覆盖计划，intent均衡。TRAIN重复3 vs diverse6完整模板，held familiar/novel新模板分离TRAIN，CAL/LOCKED共享模板；三根两TRAIN声线分别，576原始1152PCM零rail，576次数TDT. 四角色全路径及独立完整词准入后匹配6/15/9族，Piper medial缺格，非全因子。",
+        "同AX warm SHA 83c5690d3998ee707eb04f22f20828edce71e1b1b577ee59175a9bd5379d3981；2×192updates each2304 presentations，per-root768CTC effective coefficient12.8固定，291018/290898valid frames，23400params不变。repeat SHA d90640a97217276d45ede543f1e1827f678c3aa6c8d3d9ca9a96e4a91ba111e8；diverse b08eb3bb194d6fba48ea88e2f2bf1c011bc8798cb6f9bd23e5a557354b2c4f5c；schedule 386e888e93e712c3fc6c10c92a377125cc59a0430023baab6afb726e90ae1fa5。",
+        "LOCKED white5 body-qualified familiar62 body281 carrier442: baseline/repeat/diverse body edits397/296/298,carrier597/489/549,ambiguous219/166/153; novel62 body281 carrier419: body409/380/354,carrier884/662/607,ambiguous155/170/132; full edits1448/1212/1093 novel. Greedy0. Release novel exact joint6/6/4 of60, contains5/8/5; no promotion.",
+        "1800 actual forwards/885726cells,72continuous forwards,496.92s LOCKED each arm144 intents. CAL max-neg gate exact/contains LOCKED coverage baseline0/0 repeat0/0 diverse1/1; negative query streams0/0,0/1,1/1. Zero nominal join accidental/unknown; native mark join 276 no observed collision but unknown and proxy; not event FAR. 2 focused tests, x86 p50 .695/.784/.680ms not ARM. aggregate SHA c099933a16089748fd275d9f5cc602111ecc406a516e4d8bc5203665e1dfd191 / ea1ed60cc0a293301551167a4b90765b8b6372374c8c653b37ea42fc40ddeb3c / 8e5482674805e5a6f99d47094e4ea4a550f0b44837cb72d9574537e2dec41c1c / 0655f6191d0bdda8b0e7fadcfae6c9a9a70f4888af4d084a4e5271c9fb8c58c3"
+      ],
+      "next_step": "拒绝此轮晋升。增补实际全路径准入和词/载句分层，固定每根预算；显式训练连续完整语句的开集词-时间竞争，使用真实同词离时窗口/错词/跨句代理并保留无门禁放宽。纯合成非商业V3，暂缓产品验收。"
     }
   ]
 }

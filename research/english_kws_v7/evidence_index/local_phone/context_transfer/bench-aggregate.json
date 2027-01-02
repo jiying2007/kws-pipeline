@@ -1,0 +1,32 @@
+{
+  "scope": "host trunk only, no front end/CTC; concurrent audit possible, not ARM",
+  "arms": {
+    "base": {
+      "sha": "83c5690d3998ee707eb04f22f20828edce71e1b1b577ee59175a9bd5379d3981",
+      "params": 23400,
+      "parameter_bytes": 93600,
+      "p50_ms": 0.694899,
+      "p99_ms": 2.2496158300000095,
+      "frames": 191,
+      "threads": 1
+    },
+    "repeat": {
+      "sha": "d90640a97217276d45ede543f1e1827f678c3aa6c8d3d9ca9a96e4a91ba111e8",
+      "params": 23400,
+      "parameter_bytes": 93600,
+      "p50_ms": 0.7839015,
+      "p99_ms": 9.042339940000048,
+      "frames": 191,
+      "threads": 1
+    },
+    "diverse": {
+      "sha": "b08eb3bb194d6fba48ea88e2f2bf1c011bc8798cb6f9bd23e5a557354b2c4f5c",
+      "params": 23400,
+      "parameter_bytes": 93600,
+      "p50_ms": 0.680131,
+      "p99_ms": 3.925647550000002,
+      "frames": 191,
+      "threads": 1
+    }
+  }
+}
