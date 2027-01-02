@@ -1,0 +1,674 @@
+{
+  "frozen|piper|CAL|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 28,
+    "contains_same_query_other_speech": 21,
+    "contains_both_roles_same_window": 14
+  },
+  "frozen|piper|CAL|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 28,
+    "contains_same_query_other_speech": 21,
+    "contains_both_roles_same_window": 14
+  },
+  "frozen|piper|CAL|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 22,
+    "contains_same_query_other_speech": 18,
+    "contains_both_roles_same_window": 16
+  },
+  "frozen|piper|CAL|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 22,
+    "contains_same_query_other_speech": 18,
+    "contains_both_roles_same_window": 16
+  },
+  "frozen|piper|LOCKED|clean|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 20,
+    "contains_both_roles_same_window": 6
+  },
+  "frozen|piper|LOCKED|clean|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 10,
+    "contains_same_query_other_speech": 16,
+    "contains_both_roles_same_window": 4
+  },
+  "frozen|piper|LOCKED|white5|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 16,
+    "contains_same_query_other_speech": 18,
+    "contains_both_roles_same_window": 6
+  },
+  "frozen|piper|LOCKED|white5|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 3,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 14,
+    "contains_both_roles_same_window": 6
+  },
+  "frozen|kitten|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 38,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 22
+  },
+  "frozen|kitten|CAL|clean|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 38,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 22
+  },
+  "frozen|kitten|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 2,
+    "exact_both_roles_same_window": 40,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 16
+  },
+  "frozen|kitten|CAL|white5|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 2,
+    "exact_both_roles_same_window": 40,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 16
+  },
+  "frozen|kitten|LOCKED|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 4
+  },
+  "frozen|kitten|LOCKED|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 4
+  },
+  "frozen|kitten|LOCKED|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 10,
+    "contains_same_query_other_speech": 16,
+    "contains_both_roles_same_window": 6
+  },
+  "frozen|kitten|LOCKED|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 10,
+    "contains_same_query_other_speech": 16,
+    "contains_both_roles_same_window": 6
+  },
+  "frozen|flite|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 32,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 20
+  },
+  "frozen|flite|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 0,
+    "exact_both_roles_same_window": 18,
+    "contains_same_query_other_speech": 4,
+    "contains_both_roles_same_window": 4
+  },
+  "frozen|flite|CAL|clean|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 20,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 10
+  },
+  "frozen|flite|CAL|white5|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 0,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 1,
+    "contains_both_roles_same_window": 4
+  },
+  "frozen|flite|LOCKED|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 1,
+    "exact_both_roles_same_window": 16,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 6
+  },
+  "frozen|flite|LOCKED|clean|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 1,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 14,
+    "contains_both_roles_same_window": 6
+  },
+  "frozen|flite|LOCKED|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 0,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 20,
+    "contains_both_roles_same_window": 8
+  },
+  "frozen|flite|LOCKED|white5|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 0,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 8
+  },
+  "dense|piper|CAL|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 9,
+    "exact_both_roles_same_window": 24,
+    "contains_same_query_other_speech": 27,
+    "contains_both_roles_same_window": 12
+  },
+  "dense|piper|CAL|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 9,
+    "exact_both_roles_same_window": 24,
+    "contains_same_query_other_speech": 27,
+    "contains_both_roles_same_window": 12
+  },
+  "dense|piper|CAL|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 18,
+    "contains_same_query_other_speech": 20,
+    "contains_both_roles_same_window": 8
+  },
+  "dense|piper|CAL|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 18,
+    "contains_same_query_other_speech": 20,
+    "contains_both_roles_same_window": 8
+  },
+  "dense|piper|LOCKED|clean|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 8,
+    "exact_both_roles_same_window": 20,
+    "contains_same_query_other_speech": 21,
+    "contains_both_roles_same_window": 6
+  },
+  "dense|piper|LOCKED|clean|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 8,
+    "exact_both_roles_same_window": 16,
+    "contains_same_query_other_speech": 18,
+    "contains_both_roles_same_window": 6
+  },
+  "dense|piper|LOCKED|white5|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 22,
+    "contains_same_query_other_speech": 13,
+    "contains_both_roles_same_window": 16
+  },
+  "dense|piper|LOCKED|white5|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 20,
+    "contains_same_query_other_speech": 9,
+    "contains_both_roles_same_window": 16
+  },
+  "dense|kitten|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 11,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 25,
+    "contains_both_roles_same_window": 18
+  },
+  "dense|kitten|CAL|clean|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 11,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 25,
+    "contains_both_roles_same_window": 18
+  },
+  "dense|kitten|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 14
+  },
+  "dense|kitten|CAL|white5|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 14
+  },
+  "dense|kitten|LOCKED|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 14,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 2
+  },
+  "dense|kitten|LOCKED|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 14,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 2
+  },
+  "dense|kitten|LOCKED|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 14,
+    "contains_both_roles_same_window": 6
+  },
+  "dense|kitten|LOCKED|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 14,
+    "contains_both_roles_same_window": 6
+  },
+  "dense|flite|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 26,
+    "contains_same_query_other_speech": 24,
+    "contains_both_roles_same_window": 18
+  },
+  "dense|flite|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 3,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 16,
+    "contains_both_roles_same_window": 4
+  },
+  "dense|flite|CAL|clean|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 7,
+    "exact_both_roles_same_window": 16,
+    "contains_same_query_other_speech": 13,
+    "contains_both_roles_same_window": 6
+  },
+  "dense|flite|CAL|white5|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 3,
+    "exact_both_roles_same_window": 0,
+    "contains_same_query_other_speech": 10,
+    "contains_both_roles_same_window": 2
+  },
+  "dense|flite|LOCKED|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 1,
+    "exact_both_roles_same_window": 16,
+    "contains_same_query_other_speech": 12,
+    "contains_both_roles_same_window": 8
+  },
+  "dense|flite|LOCKED|clean|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 1,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 11,
+    "contains_both_roles_same_window": 8
+  },
+  "dense|flite|LOCKED|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 10,
+    "contains_same_query_other_speech": 20,
+    "contains_both_roles_same_window": 6
+  },
+  "dense|flite|LOCKED|white5|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 6
+  },
+  "sequence|piper|CAL|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 28,
+    "contains_same_query_other_speech": 28,
+    "contains_both_roles_same_window": 12
+  },
+  "sequence|piper|CAL|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 28,
+    "contains_same_query_other_speech": 28,
+    "contains_both_roles_same_window": 12
+  },
+  "sequence|piper|CAL|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 12
+  },
+  "sequence|piper|CAL|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 12
+  },
+  "sequence|piper|LOCKED|clean|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 25,
+    "contains_both_roles_same_window": 6
+  },
+  "sequence|piper|LOCKED|clean|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 10,
+    "contains_same_query_other_speech": 21,
+    "contains_both_roles_same_window": 6
+  },
+  "sequence|piper|LOCKED|white5|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 7,
+    "exact_both_roles_same_window": 22,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 20
+  },
+  "sequence|piper|LOCKED|white5|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 20,
+    "contains_same_query_other_speech": 10,
+    "contains_both_roles_same_window": 18
+  },
+  "sequence|kitten|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 15,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 28,
+    "contains_both_roles_same_window": 22
+  },
+  "sequence|kitten|CAL|clean|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 15,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 28,
+    "contains_both_roles_same_window": 22
+  },
+  "sequence|kitten|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 30,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 16
+  },
+  "sequence|kitten|CAL|white5|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 30,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 16
+  },
+  "sequence|kitten|LOCKED|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 12,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 22,
+    "contains_both_roles_same_window": 2
+  },
+  "sequence|kitten|LOCKED|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 12,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 22,
+    "contains_both_roles_same_window": 2
+  },
+  "sequence|kitten|LOCKED|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 9,
+    "exact_both_roles_same_window": 4,
+    "contains_same_query_other_speech": 12,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence|kitten|LOCKED|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 9,
+    "exact_both_roles_same_window": 4,
+    "contains_same_query_other_speech": 12,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence|flite|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 8,
+    "exact_both_roles_same_window": 28,
+    "contains_same_query_other_speech": 21,
+    "contains_both_roles_same_window": 14
+  },
+  "sequence|flite|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence|flite|CAL|clean|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 18,
+    "contains_same_query_other_speech": 13,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence|flite|CAL|white5|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 6,
+    "contains_same_query_other_speech": 9,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence|flite|LOCKED|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 1,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 14,
+    "contains_both_roles_same_window": 12
+  },
+  "sequence|flite|LOCKED|clean|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 1,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 13,
+    "contains_both_roles_same_window": 12
+  },
+  "sequence|flite|LOCKED|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 6,
+    "contains_same_query_other_speech": 18,
+    "contains_both_roles_same_window": 10
+  },
+  "sequence|flite|LOCKED|white5|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 6,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 10
+  },
+  "sequence_ax|piper|CAL|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 9,
+    "exact_both_roles_same_window": 26,
+    "contains_same_query_other_speech": 26,
+    "contains_both_roles_same_window": 16
+  },
+  "sequence_ax|piper|CAL|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 9,
+    "exact_both_roles_same_window": 26,
+    "contains_same_query_other_speech": 26,
+    "contains_both_roles_same_window": 16
+  },
+  "sequence_ax|piper|CAL|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 21,
+    "contains_both_roles_same_window": 6
+  },
+  "sequence_ax|piper|CAL|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 21,
+    "contains_both_roles_same_window": 6
+  },
+  "sequence_ax|piper|LOCKED|clean|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 11,
+    "exact_both_roles_same_window": 18,
+    "contains_same_query_other_speech": 22,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence_ax|piper|LOCKED|clean|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence_ax|piper|LOCKED|white5|all": {
+    "n": 45,
+    "exact_same_query_other_speech": 10,
+    "exact_both_roles_same_window": 22,
+    "contains_same_query_other_speech": 12,
+    "contains_both_roles_same_window": 16
+  },
+  "sequence_ax|piper|LOCKED|white5|both_qualified": {
+    "n": 37,
+    "exact_same_query_other_speech": 8,
+    "exact_both_roles_same_window": 20,
+    "contains_same_query_other_speech": 8,
+    "contains_both_roles_same_window": 16
+  },
+  "sequence_ax|kitten|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 19,
+    "exact_both_roles_same_window": 38,
+    "contains_same_query_other_speech": 27,
+    "contains_both_roles_same_window": 20
+  },
+  "sequence_ax|kitten|CAL|clean|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 19,
+    "exact_both_roles_same_window": 38,
+    "contains_same_query_other_speech": 27,
+    "contains_both_roles_same_window": 20
+  },
+  "sequence_ax|kitten|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 14,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 26,
+    "contains_both_roles_same_window": 14
+  },
+  "sequence_ax|kitten|CAL|white5|both_qualified": {
+    "n": 48,
+    "exact_same_query_other_speech": 14,
+    "exact_both_roles_same_window": 34,
+    "contains_same_query_other_speech": 26,
+    "contains_both_roles_same_window": 14
+  },
+  "sequence_ax|kitten|LOCKED|clean|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 16,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 2
+  },
+  "sequence_ax|kitten|LOCKED|clean|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 16,
+    "exact_both_roles_same_window": 14,
+    "contains_same_query_other_speech": 23,
+    "contains_both_roles_same_window": 2
+  },
+  "sequence_ax|kitten|LOCKED|white5|all": {
+    "n": 46,
+    "exact_same_query_other_speech": 7,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 13,
+    "contains_both_roles_same_window": 10
+  },
+  "sequence_ax|kitten|LOCKED|white5|both_qualified": {
+    "n": 46,
+    "exact_same_query_other_speech": 7,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 13,
+    "contains_both_roles_same_window": 10
+  },
+  "sequence_ax|flite|CAL|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 8,
+    "exact_both_roles_same_window": 28,
+    "contains_same_query_other_speech": 27,
+    "contains_both_roles_same_window": 14
+  },
+  "sequence_ax|flite|CAL|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 6,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence_ax|flite|CAL|clean|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 6,
+    "exact_both_roles_same_window": 18,
+    "contains_same_query_other_speech": 17,
+    "contains_both_roles_same_window": 8
+  },
+  "sequence_ax|flite|CAL|white5|both_qualified": {
+    "n": 32,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 4,
+    "contains_same_query_other_speech": 10,
+    "contains_both_roles_same_window": 6
+  },
+  "sequence_ax|flite|LOCKED|clean|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 2,
+    "exact_both_roles_same_window": 12,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 10
+  },
+  "sequence_ax|flite|LOCKED|clean|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 2,
+    "exact_both_roles_same_window": 8,
+    "contains_same_query_other_speech": 14,
+    "contains_both_roles_same_window": 10
+  },
+  "sequence_ax|flite|LOCKED|white5|all": {
+    "n": 48,
+    "exact_same_query_other_speech": 5,
+    "exact_both_roles_same_window": 10,
+    "contains_same_query_other_speech": 18,
+    "contains_both_roles_same_window": 10
+  },
+  "sequence_ax|flite|LOCKED|white5|both_qualified": {
+    "n": 40,
+    "exact_same_query_other_speech": 4,
+    "exact_both_roles_same_window": 10,
+    "contains_same_query_other_speech": 15,
+    "contains_both_roles_same_window": 10
+  }
+}

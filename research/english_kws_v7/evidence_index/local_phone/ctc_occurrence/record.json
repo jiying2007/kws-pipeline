@@ -1,0 +1,15 @@
+{
+  "id": "V1374",
+  "versions": [
+    1374
+  ],
+  "title": "精确 CTC 序列及包含概率：固定释放窗开放证据审计",
+  "scope": "EXPOSED_DEVELOPMENT",
+  "decision": "RESEARCH_ONLY",
+  "observations": [
+    "Base 64630370627351034c140ed8d6bd99180d625753; CTC exact 与 contains（含前后合法载句，raw symbol repeat/blank reset/KMP absorbing），四冻结候选 2304 实际 forward、229680 window-query cells，三查询 expected/sibling/one absent。固定 V1373 release parity，near IoU≥.5/end±8；oracle 非部署。无阈值拟合。",
+    "AX LOCKED noisy qualified Piper/Kitten/Flite exact oracle joint 31/42,29/48,29/42；contains 23/42,28/48,26/42；fixed release joint exact3/39,6/46,3/42; contains1/39,0/46,5/42。配对同 query 跨语音 exact8/37,7/46,4/40; contains8/37,13/46,15/40。known-span 优势不足以支持实际开放身份。",
+    "CTC AX 归因修正：原每根1536项/38.4 effective normalized example coeff；AX Piper/Kitten各1536/27.7667，Flite1230/21.2667；非纯标签 ablation。5 focused tests/192 C-Python cases；无新训练和ARM验证。汇总SHA 2fc9f24fc09520e2cdb1cf776463cef2495132868c384041ab080a8f78f41ccd / 9a9cbf086bb3403e13692898d78c8047f29fac743c8ba79e7aced96392ae35d7 / 4c0c55cf9338f1648ea3dd7c0596dbcdd4bb053e1127801266ba1e9b14cc27cb"
+  ],
+  "next_step": "停止已曝光板 beam/阈值循环；新全序列多根独立语料，固定每根CTC监督预算，强化开放背景与定位，再以真正独立冻结板及连续流检查。继续纯合成非商业研究，暂缓产品验收。"
+}

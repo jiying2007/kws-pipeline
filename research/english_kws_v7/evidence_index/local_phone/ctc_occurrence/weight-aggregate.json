@@ -1,0 +1,41 @@
+{
+  "new-feature-receipt.json": {
+    "draws": {
+      "piper": 1536,
+      "kitten": 1536
+    },
+    "denominators": {
+      "8": 384
+    },
+    "ctc_normalized_example_weight": {
+      "piper": 38.39999999999889,
+      "kitten": 38.39999999999889
+    },
+    "raw_nll_weight": {
+      "piper": 2.771346153846171,
+      "kitten": 2.7838965201465276
+    }
+  },
+  "ax-feature-receipt.json": {
+    "draws": {
+      "piper": 1536,
+      "kitten": 1536,
+      "flite": 1230
+    },
+    "denominators": {
+      "12": 250,
+      "10": 115,
+      "8": 19
+    },
+    "ctc_normalized_example_weight": {
+      "piper": 27.766666666666293,
+      "kitten": 27.766666666666293,
+      "flite": 21.266666666666648
+    },
+    "raw_nll_weight": {
+      "piper": 2.001412087912063,
+      "kitten": 2.0139178876678714,
+      "flite": 1.5701014541014466
+    }
+  }
+}
