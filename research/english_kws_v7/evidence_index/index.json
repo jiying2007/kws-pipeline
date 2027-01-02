@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1371
+    1372
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -17062,6 +17062,21 @@
         "relative-only AUC .605/.637/.564/.603 vs base .778/.799/.702/.766；fixed near sibling Piper62/55→62/63，Kitten70/73→58/65。有界近基线，无跨根稳定收益。6 focused tests；无训练、无阈值拟合、无产品验收。聚合 SHA 0d73510112c28775aef0deab5e8febf21b8bf3fb70513dc182ee94d9f1c15dad"
       ],
       "next_step": "停止此局部残差家族；更换底层声学表示/监督，使用全新普通合成词、载句、位置与声源冻结板，完整序列与开放拒绝联合，V3与纯合成研究边界不变。"
+    },
+    {
+      "id": "V1372",
+      "versions": [
+        1372
+      ],
+      "title": "因果逐带噪声地板条件输入及配对一致性实训",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Base 1f16ba48b94364b70f930cce31c635c1aa1a2a48；固定 V1362 trunk。573历史普通训练对，4584实际特征（2292新局部/上下文有色噪声），三个同预算候选各384更新/4608呈现，151532配对帧；386/573抽中，Piper/Kitten768/384 pair draws。control SHA 55a7d7c530fd9062478757f645386e2cdfd900bdd41fe7f0995bebe470008e43；conditioned e00ed1562b510c35f0ef9aeb6ebd1e250bc9426ec10e582f6ce9929dc6a11e93；consistency ccbf06eedda1476446f1b547656ca0d34ba953899d53d208dbc21f95fbfc0478；schedule a953ae18639b196729be7e51ad87f0c799f1930b96c7b0105915dbbe5f7d43cc；features ffc03da00314f95cf0a84817bdfac8dcaa76673b1d46aa5b8926593eb6ee63ff",
+        "新12家族192orig384views，35音素，Piper84/96、Kitten96/96 per condition qualified，384 TDT真实观察器 {'piper|clean': {'n': 96, 'expected_only': 75, 'foil_present': 1}, 'piper|white5': {'n': 96, 'expected_only': 52, 'foil_present': 3}, 'kitten|clean': {'n': 96, 'expected_only': 78, 'foil_present': 4}, 'kitten|white5': {'n': 96, 'expected_only': 35, 'foil_present': 2}}；1600学生前向/8872624 cells。no output前同长度第三词不足，加入TRAIN物理缺席词典。5dB phase0/2 frozen/control/conditioned/consistency joint Piper5/7/8/12、5/5/8/6 of84；Kitten9/9/10/8、10/7/11/7 of96。条件化AUC小幅改善但未稳定提升局部判别。",
+        "64连续流前向，同一16流/臂691.36s，CAL/LOCKED独立词族，CAL max负峰固定，4臂LOCKED0/96可覆盖，CAL仅conditioned/consistency各1/96，非回调FAR。C11 floor 19743frames/789720 cells/629calls max1.907e-6 state164B；5 tests PASS；x86 23400/25960params，93600/103840weights bytes，非ARM。聚合 SHA 9c23576577b34fee6cc5abacf36552b7be7fb5dab570d16f465f78e07f373696 / a517332f93ac179cc1fe2bdee876479a5fe19a199aa7aa110192944075ee74c9 / b0161f844b36dda5c5f3abed66f7783d7d94fdbd10ce8b5798c35e9efb3e8c79"
+      ],
+      "next_step": "保留因果噪声条件化代码为诊断/候选基线，不晋升；停止噪声地板继续调参，转向全序列声学监督与新的声源和训练标签可靠性。纯合成、V3不变、无真人/目标词训练、产品验收暂缓。"
     }
   ]
 }

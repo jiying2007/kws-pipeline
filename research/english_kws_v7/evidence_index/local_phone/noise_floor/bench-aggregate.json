@@ -1,0 +1,43 @@
+{
+  "scope": "host x86 one-thread utterance forward only, not C11 model runtime or SSC305; C11 floor standalone",
+  "frames": 19743,
+  "cells": 789720,
+  "calls": 629,
+  "seconds": 0.009276894998038188,
+  "max_error": 1.9073486328125e-06,
+  "state_bytes": 164,
+  "models": {
+    "frozen": {
+      "params": 23400,
+      "weight_bytes": 93600,
+      "p50_ms": 0.6927199938218109,
+      "p95_ms": 1.1905682484211866,
+      "input_frames": 157,
+      "rtf": 0.0004412229260011535
+    },
+    "control": {
+      "params": 25960,
+      "weight_bytes": 103840,
+      "p50_ms": 0.7508815033361316,
+      "p95_ms": 2.9284130927408096,
+      "input_frames": 157,
+      "rtf": 0.0004782684734625042
+    },
+    "conditioned": {
+      "params": 25960,
+      "weight_bytes": 103840,
+      "p50_ms": 0.6679185025859624,
+      "p95_ms": 1.3207164578489021,
+      "input_frames": 157,
+      "rtf": 0.00042542579782545376
+    },
+    "consistency": {
+      "params": 25960,
+      "weight_bytes": 103840,
+      "p50_ms": 0.6556750013260171,
+      "p95_ms": 1.3733825537201458,
+      "input_frames": 157,
+      "rtf": 0.0004176273893796287
+    }
+  }
+}
