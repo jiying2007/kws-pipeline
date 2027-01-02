@@ -1,0 +1,15 @@
+{
+  "id": "V1359",
+  "versions": [
+    1359
+  ],
+  "title": "真实误触尾部采样覆盖与冻结校准控制",
+  "scope": "EXPOSED_DEVELOPMENT",
+  "decision": "RESEARCH_ONLY",
+  "observations": [
+    "V1358 pooled负损失斜率饱和不等于真实触发尾部梯度低。固定V1356 1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73 复用TRAIN A/B各12family，8实连续流379.93275s/96意图，raw/bins/条件全trace parity0。固定.1/.15/.2错误16/8/6，其中期望路径缺席10/5/3全不在V1358每行bank，自身时序不确定6/3/3不能标缺席；实际schedule对应音频缺席条件出现3/2/1，不能重建历史动态梯度。缺席误触负score slope最低.4327/.8203/.9712，中位.7782/.9256/.9916；原bank精确覆盖0。",
+    "扩大到整bank仅诊断，连续同相位每query/clip conditional最大端点精确复现8/10、3/5、3/3，剩余更高窗替代；10真实孤立clip forward exact1/10、0/5、1/3，同duration且±40ms近似8/10、3/5、3/3，slope中位.6893/.8983/.9916。支持修正查询覆盖，非声学已修复。低门缺席错误集中两个query 9/1，不能推为泛化。",
+    "同冻结实际trace DEV_A正48/负1104 episodes，raw及bg最大去重1472窗；DEV_B相同episodes1397窗。A-only class/episode-balanced logistic拟合3phone及长query，scalar同斜率与separate非负a,b。短分离a=0不保留绝对raw。固定.5标量A10/229 B1/243，分离A10/238 B2/247；.9标量A2/2 B10/2，分离A6/2 B16/2。预定A预算5原.15 A10/5 B19/3，预算20原.1 A12/11 B23/5；新头无稳健召回收益，拒绝冻结校准晋升。8流×14cut×2臂224 fixed-cut稀疏callback等价，4 focused tests普通/O/OO。无新声学权重或部署接受。"
+  ],
+  "next_step": "采用全TRAIN query字典的自适应hard negative bank与rawwindow上界精确筛选，去除整句真实子串，同query/clip episode去重，保留正证据；时序早触发和重复独立处理，匹配训练预算和新独立合成板，不用暴露CHECK调门。"
+}

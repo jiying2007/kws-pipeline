@@ -1,0 +1,111 @@
+{
+  "scope": "frozen TRAIN-only exposed replay, actual baseline miner eligibility not historical updated selection, nominal expected labels proxy",
+  "model_sha": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+  "stream_forwards": 8,
+  "isolated_forwards": 10,
+  "max_replay_delta": 0,
+  "cuts": {
+    "0.1": {
+      "callbacks": 16,
+      "categories": {
+        "query_missing": 10,
+        "own_timing_uncertain": 6
+      },
+      "event_types": {
+        "other_false": 10,
+        "early": 4,
+        "duplicate": 2
+      },
+      "deduplicated": 16,
+      "unique_categories": {
+        "query_missing": 10,
+        "own_timing_uncertain": 6
+      },
+      "sampled": 6,
+      "verified_absent": 10,
+      "absent_sampled": 3,
+      "exact_global": 0,
+      "exact_local": 0,
+      "near_local": 0,
+      "expanded_global_exact": 8,
+      "expanded_local_exact": 1,
+      "expanded_local_near": 8,
+      "expanded_local_slope_median": 0.6892949493002787,
+      "expanded_global_slope_min": 0.4327424030680762,
+      "negative_slope_min": 0.4327424030680762,
+      "negative_slope_median": 0.7781950349822385,
+      "missing_query_counts": [
+        9,
+        1
+      ]
+    },
+    "0.15": {
+      "callbacks": 8,
+      "categories": {
+        "query_missing": 5,
+        "own_timing_uncertain": 3
+      },
+      "event_types": {
+        "other_false": 5,
+        "early": 2,
+        "duplicate": 1
+      },
+      "deduplicated": 8,
+      "unique_categories": {
+        "query_missing": 5,
+        "own_timing_uncertain": 3
+      },
+      "sampled": 2,
+      "verified_absent": 5,
+      "absent_sampled": 2,
+      "exact_global": 0,
+      "exact_local": 0,
+      "near_local": 0,
+      "expanded_global_exact": 3,
+      "expanded_local_exact": 0,
+      "expanded_local_near": 3,
+      "expanded_local_slope_median": 0.8983329161568127,
+      "expanded_global_slope_min": 0.8751133656135804,
+      "negative_slope_min": 0.8203255019355218,
+      "negative_slope_median": 0.9256175572546506,
+      "missing_query_counts": [
+        4,
+        1
+      ]
+    },
+    "0.2": {
+      "callbacks": 6,
+      "categories": {
+        "query_missing": 3,
+        "own_timing_uncertain": 3
+      },
+      "event_types": {
+        "other_false": 3,
+        "early": 1,
+        "duplicate": 2
+      },
+      "deduplicated": 6,
+      "unique_categories": {
+        "query_missing": 3,
+        "own_timing_uncertain": 3
+      },
+      "sampled": 1,
+      "verified_absent": 3,
+      "absent_sampled": 1,
+      "exact_global": 0,
+      "exact_local": 0,
+      "near_local": 0,
+      "expanded_global_exact": 3,
+      "expanded_local_exact": 1,
+      "expanded_local_near": 3,
+      "expanded_local_slope_median": 0.9915773576904339,
+      "expanded_global_slope_min": 0.9711592053337504,
+      "negative_slope_min": 0.9711592053337504,
+      "negative_slope_median": 0.9915773576904339,
+      "missing_query_counts": [
+        2,
+        1
+      ]
+    }
+  }
+}

@@ -1795,3 +1795,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1357 同窗全标签竞争分区](local_phone/rerank/RERANK.zh-CN.md)：精确排序和稀疏分区、新词误触下降仍未达标。
 
 - [V1358 全标签分区训练](local_phone/partition/PARTITION.zh-CN.md)：匹配训练预算、新词连续验证与独立门禁。
+
+- [V1359 真实误触采样覆盖](local_phone/miner/MINER.zh-CN.md)：全查询漏查与冻结校准控制。
