@@ -1,0 +1,3753 @@
+{
+  "scope": "head-only split: frozen trunk exposed to all historical TRAIN; external V1366 CHECK also exposed as evaluation, not virgin product",
+  "base": "8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b",
+  "components": 153,
+  "fit_paths": 246,
+  "held_paths": 60,
+  "counts": {
+    "('head_fit', 'piper', 'clean')": 388,
+    "('head_fit', 'piper', 'white5')": 388,
+    "('head_fit', 'kitten', 'clean')": 528,
+    "('head_fit', 'kitten', 'white5')": 528,
+    "('inner_held', 'piper', 'clean')": 110,
+    "('inner_held', 'piper', 'white5')": 110,
+    "('inner_held', 'kitten', 'clean')": 120,
+    "('inner_held', 'kitten', 'white5')": 120,
+    "('exposed_check', 'piper', 'clean')": 96,
+    "('exposed_check', 'piper', 'white5')": 96,
+    "('exposed_check', 'kitten', 'clean')": 96,
+    "('exposed_check', 'kitten', 'white5')": 96
+  },
+  "segment_rows": 34536,
+  "clips": 2676,
+  "arms": {
+    "trunk": {
+      "inner_held|piper|clean|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 102,
+        "critical_top": 68,
+        "word_n": 110,
+        "word_sibling_win": 102,
+        "word_all_win": 102,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9996440014239943,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 5.34648128950371,
+          "median": 5.3008430898189545
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 9.391519662466916,
+            "median": 8.90247631072998
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 2.546239081296054,
+            "median": 2.1939446926116943
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|clean|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 104,
+        "critical_top": 60,
+        "word_n": 110,
+        "word_sibling_win": 104,
+        "word_all_win": 104,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9994660021359915,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 5.083944289189465,
+          "median": 5.068921685218811
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 49,
+          "interaction": {
+            "n": 55,
+            "mean": 8.982868988947434,
+            "median": 8.193649768829346
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 49,
+          "interaction": {
+            "n": 55,
+            "mean": 2.443821417201649,
+            "median": 2.006473183631897
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|clean|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 103,
+        "critical_top": 67,
+        "word_n": 110,
+        "word_sibling_win": 103,
+        "word_all_win": 103,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9991990032039871,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 5.307637072677882,
+          "median": 5.175171077251434
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 48,
+          "interaction": {
+            "n": 55,
+            "mean": 9.42354903871363,
+            "median": 8.634119749069214
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 48,
+          "interaction": {
+            "n": 55,
+            "mean": 2.548112365874377,
+            "median": 2.2396903038024902
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|white5|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 98,
+        "critical_top": 50,
+        "word_n": 110,
+        "word_sibling_win": 98,
+        "word_all_win": 96,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9991100035599858,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 4.5756663123391705,
+          "median": 4.503793239593506
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 7.61116534688256,
+            "median": 6.328457355499268
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 2.0670620864087885,
+            "median": 1.6610746383666992
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|white5|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 98,
+        "critical_top": 45,
+        "word_n": 110,
+        "word_sibling_win": 98,
+        "word_all_win": 96,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9975970096119615,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 4.326776011372512,
+          "median": 4.246761798858643
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 7.303806214982813,
+            "median": 6.288112640380859
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 1.9850860086354343,
+            "median": 1.5720281600952148
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|white5|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 100,
+        "critical_top": 50,
+        "word_n": 110,
+        "word_sibling_win": 100,
+        "word_all_win": 99,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9994660021359915,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 4.530260162533454,
+          "median": 4.4567148089408875
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 45,
+          "interaction": {
+            "n": 55,
+            "mean": 7.565106536041607,
+            "median": 6.177125453948975
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 45,
+          "interaction": {
+            "n": 55,
+            "mean": 2.0528496395457876,
+            "median": 1.5824334621429443
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|kitten|clean|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 111,
+        "critical_top": 69,
+        "word_n": 120,
+        "word_sibling_win": 111,
+        "word_all_win": 110,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9991230867346939,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 5.038545101881027,
+          "median": 5.154418408870697
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 8.640544780095418,
+            "median": 8.170788049697876
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 2.2887122790018717,
+            "median": 2.1292684674263
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|clean|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 113,
+        "critical_top": 71,
+        "word_n": 120,
+        "word_sibling_win": 113,
+        "word_all_win": 112,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9999202806122449,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 5.128900385328701,
+          "median": 5.12966787815094
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 53,
+          "interaction": {
+            "n": 60,
+            "mean": 8.838228072722753,
+            "median": 8.760008573532104
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 53,
+          "interaction": {
+            "n": 60,
+            "mean": 2.3541530201832455,
+            "median": 2.206386834383011
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|clean|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 111,
+        "critical_top": 59,
+        "word_n": 120,
+        "word_sibling_win": 111,
+        "word_all_win": 109,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9954559948979592,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 4.6225979913558275,
+          "median": 4.583168983459473
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 7.997418713569641,
+            "median": 6.960097074508667
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 2.108356940746307,
+            "median": 2.015765756368637
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|white5|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 104,
+        "critical_top": 52,
+        "word_n": 120,
+        "word_sibling_win": 104,
+        "word_all_win": 101,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9927455357142857,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 4.076084441372326,
+          "median": 4.024169445037842
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 44,
+          "interaction": {
+            "n": 60,
+            "mean": 7.439550364017487,
+            "median": 6.261488914489746
+          },
+          "positive": 59
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 44,
+          "interaction": {
+            "n": 60,
+            "mean": 1.9806953549385071,
+            "median": 1.617496907711029
+          },
+          "positive": 59
+        }
+      },
+      "inner_held|kitten|white5|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 106,
+        "critical_top": 50,
+        "word_n": 120,
+        "word_sibling_win": 106,
+        "word_all_win": 104,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.99609375,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 4.202087284731014,
+          "median": 4.214345574378967
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 46,
+          "interaction": {
+            "n": 60,
+            "mean": 7.571618916591008,
+            "median": 6.890020370483398
+          },
+          "positive": 59
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 46,
+          "interaction": {
+            "n": 60,
+            "mean": 2.024861283103625,
+            "median": 1.717513084411621
+          },
+          "positive": 59
+        }
+      },
+      "inner_held|kitten|white5|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 103,
+        "critical_top": 43,
+        "word_n": 120,
+        "word_sibling_win": 103,
+        "word_all_win": 97,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9883609693877551,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 3.741499552237136,
+          "median": 3.620614767074585
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 6.917029744386673,
+            "median": 5.519434571266174
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 1.8332843651374182,
+            "median": 1.5281535983085632
+          },
+          "positive": 60
+        }
+      },
+      "exposed_check|piper|clean|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 81,
+        "critical_top": 26,
+        "word_n": 92,
+        "word_sibling_win": 81,
+        "word_all_win": 71,
+        "unrelated_n": 92,
+        "unrelated_win": 89,
+        "unrelated_auc": 0.9774338374291115,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 3.6533283785633417,
+          "median": 3.5552929639816284
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 6.927799720655788,
+            "median": 6.5898884534835815
+          },
+          "positive": 41
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 1.8646711707115173,
+            "median": 1.763886570930481
+          },
+          "positive": 41
+        }
+      },
+      "exposed_check|piper|clean|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 80,
+        "critical_top": 21,
+        "word_n": 92,
+        "word_sibling_win": 80,
+        "word_all_win": 67,
+        "unrelated_n": 92,
+        "unrelated_win": 89,
+        "unrelated_auc": 0.9629017013232514,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 3.224520332139471,
+          "median": 3.2292498350143433
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 6.59901465069164,
+            "median": 5.911532163619995
+          },
+          "positive": 42
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 1.7653219672766598,
+            "median": 1.6739394664764404
+          },
+          "positive": 42
+        }
+      },
+      "exposed_check|piper|clean|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 81,
+        "critical_top": 32,
+        "word_n": 92,
+        "word_sibling_win": 81,
+        "word_all_win": 76,
+        "unrelated_n": 92,
+        "unrelated_win": 91,
+        "unrelated_auc": 0.9852315689981096,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 3.9300237317448077,
+          "median": 3.8685184717178345
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 7.132465316490694,
+            "median": 6.208910584449768
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 1.917618376287547,
+            "median": 1.828423261642456
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 80,
+        "critical_top": 21,
+        "word_n": 92,
+        "word_sibling_win": 80,
+        "word_all_win": 71,
+        "unrelated_n": 92,
+        "unrelated_win": 90,
+        "unrelated_auc": 0.9417533081285444,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 3.2035739434802015,
+          "median": 2.947641611099243
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 5.680473035032099,
+            "median": 6.014206647872925
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 1.5453440872105686,
+            "median": 1.7233905792236328
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 78,
+        "critical_top": 16,
+        "word_n": 92,
+        "word_sibling_win": 78,
+        "word_all_win": 64,
+        "unrelated_n": 92,
+        "unrelated_win": 88,
+        "unrelated_auc": 0.9280482041587902,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.842278786327528,
+          "median": 2.677248775959015
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 31,
+          "interaction": {
+            "n": 44,
+            "mean": 5.237727677280253,
+            "median": 5.654854476451874
+          },
+          "positive": 41
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 31,
+          "interaction": {
+            "n": 44,
+            "mean": 1.414588451385498,
+            "median": 1.4743882417678833
+          },
+          "positive": 41
+        }
+      },
+      "exposed_check|piper|white5|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 81,
+        "critical_top": 29,
+        "word_n": 92,
+        "word_sibling_win": 81,
+        "word_all_win": 73,
+        "unrelated_n": 92,
+        "unrelated_win": 91,
+        "unrelated_auc": 0.9512051039697542,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 3.3925466278324956,
+          "median": 3.2398955821990967
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 5.833169544284994,
+            "median": 6.214390754699707
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 1.585505872964859,
+            "median": 1.690888524055481
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|kitten|clean|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 92,
+        "critical_top": 52,
+        "word_n": 96,
+        "word_sibling_win": 92,
+        "word_all_win": 91,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9953342013888888,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 4.1202549282461405,
+          "median": 4.081055998802185
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 44,
+          "interaction": {
+            "n": 48,
+            "mean": 9.134698436905941,
+            "median": 7.985018491744995
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 44,
+          "interaction": {
+            "n": 48,
+            "mean": 2.494856101771196,
+            "median": 2.220822513103485
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 91,
+        "critical_top": 52,
+        "word_n": 96,
+        "word_sibling_win": 91,
+        "word_all_win": 90,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9957682291666666,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 4.298068320378661,
+          "median": 4.299977004528046
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 43,
+          "interaction": {
+            "n": 48,
+            "mean": 9.314613660176596,
+            "median": 8.128280520439148
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 43,
+          "interaction": {
+            "n": 48,
+            "mean": 2.5553825510044894,
+            "median": 2.2465978860855103
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 90,
+        "critical_top": 48,
+        "word_n": 96,
+        "word_sibling_win": 90,
+        "word_all_win": 86,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9913194444444444,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 3.6820242876807847,
+          "median": 3.6453689336776733
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 42,
+          "interaction": {
+            "n": 48,
+            "mean": 8.605377829323212,
+            "median": 8.735478401184082
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 42,
+          "interaction": {
+            "n": 48,
+            "mean": 2.332676743467649,
+            "median": 2.21968537569046
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|white5|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 77,
+        "critical_top": 30,
+        "word_n": 96,
+        "word_sibling_win": 77,
+        "word_all_win": 69,
+        "unrelated_n": 96,
+        "unrelated_win": 95,
+        "unrelated_auc": 0.9736328125,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 3.1890745076040425,
+          "median": 3.2238566875457764
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 30,
+          "interaction": {
+            "n": 48,
+            "mean": 6.426765516400337,
+            "median": 6.619612038135529
+          },
+          "positive": 45
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 30,
+          "interaction": {
+            "n": 48,
+            "mean": 1.8115541463096936,
+            "median": 1.7834290266036987
+          },
+          "positive": 45
+        }
+      },
+      "exposed_check|kitten|white5|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 80,
+        "critical_top": 28,
+        "word_n": 96,
+        "word_sibling_win": 80,
+        "word_all_win": 72,
+        "unrelated_n": 96,
+        "unrelated_win": 94,
+        "unrelated_auc": 0.9723307291666666,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 3.3254151990016303,
+          "median": 3.425974130630493
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 6.507024546464284,
+            "median": 6.788201212882996
+          },
+          "positive": 45
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 1.830068662762642,
+            "median": 1.8638378381729126
+          },
+          "positive": 45
+        }
+      },
+      "exposed_check|kitten|white5|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 78,
+        "critical_top": 32,
+        "word_n": 96,
+        "word_sibling_win": 78,
+        "word_all_win": 68,
+        "unrelated_n": 96,
+        "unrelated_win": 95,
+        "unrelated_auc": 0.9618055555555556,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.858751660833756,
+          "median": 2.8691552877426147
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 31,
+          "interaction": {
+            "n": 48,
+            "mean": 6.132611334323883,
+            "median": 6.118387997150421
+          },
+          "positive": 46
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 31,
+          "interaction": {
+            "n": 48,
+            "mean": 1.7295803800225258,
+            "median": 1.6739966869354248
+          },
+          "positive": 46
+        }
+      }
+    },
+    "zero": {
+      "inner_held|piper|clean|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 102,
+        "critical_top": 50,
+        "word_n": 110,
+        "word_sibling_win": 102,
+        "word_all_win": 102,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9983980064079744,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.2335021400226736,
+          "median": 3.1804930567741394
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 5.196261952140114,
+            "median": 5.084321022033691
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 1.4026271505789323,
+            "median": 1.1946051120758057
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|clean|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 99,
+        "critical_top": 53,
+        "word_n": 110,
+        "word_sibling_win": 99,
+        "word_all_win": 99,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9975080099679601,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.0346741378307343,
+          "median": 2.9271872639656067
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 44,
+          "interaction": {
+            "n": 55,
+            "mean": 4.886365721442482,
+            "median": 4.5432868003845215
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 44,
+          "interaction": {
+            "n": 55,
+            "mean": 1.317855662649328,
+            "median": 1.1749178171157837
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|clean|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 101,
+        "critical_top": 55,
+        "word_n": 110,
+        "word_sibling_win": 101,
+        "word_all_win": 97,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9977750088999644,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.22218124540347,
+          "median": 3.3740978837013245
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 46,
+          "interaction": {
+            "n": 55,
+            "mean": 5.350484238971363,
+            "median": 5.543663024902344
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 46,
+          "interaction": {
+            "n": 55,
+            "mean": 1.4412965330210599,
+            "median": 1.387946367263794
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|white5|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 97,
+        "critical_top": 43,
+        "word_n": 110,
+        "word_sibling_win": 97,
+        "word_all_win": 94,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9971520113919544,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.9702464252148033,
+          "median": 2.9832677841186523
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 4.827128213102167,
+            "median": 4.582402467727661
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 1.2881436304612592,
+            "median": 1.3045190572738647
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|white5|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 97,
+        "critical_top": 36,
+        "word_n": 110,
+        "word_sibling_win": 97,
+        "word_all_win": 93,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9934140263438946,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.798038787999243,
+          "median": 2.7887945771217346
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 4.53912156495181,
+            "median": 4.422480821609497
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 1.2117612437768417,
+            "median": 1.1056201457977295
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|white5|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 97,
+        "critical_top": 42,
+        "word_n": 110,
+        "word_sibling_win": 97,
+        "word_all_win": 91,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.997686009255963,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.898350882080366,
+          "median": 2.8373895287513733
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 4.773994621363554,
+            "median": 4.689051151275635
+          },
+          "positive": 53
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 1.2716311476447366,
+            "median": 1.1505873203277588
+          },
+          "positive": 53
+        }
+      },
+      "inner_held|kitten|clean|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 109,
+        "critical_top": 60,
+        "word_n": 120,
+        "word_sibling_win": 109,
+        "word_all_win": 107,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9985650510204082,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 3.0514619978410855,
+          "median": 3.149048149585724
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 49,
+          "interaction": {
+            "n": 60,
+            "mean": 5.328271225094795,
+            "median": 5.117706894874573
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 49,
+          "interaction": {
+            "n": 60,
+            "mean": 1.4144845128059387,
+            "median": 1.3126918077468872
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|clean|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 110,
+        "critical_top": 66,
+        "word_n": 120,
+        "word_sibling_win": 110,
+        "word_all_win": 109,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9991230867346939,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 3.159976034824337,
+          "median": 3.3135436177253723
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 5.476586122314135,
+            "median": 5.671358048915863
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 1.4600406140089035,
+            "median": 1.426584780216217
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|clean|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 109,
+        "critical_top": 52,
+        "word_n": 120,
+        "word_sibling_win": 109,
+        "word_all_win": 106,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9962531887755102,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.684563306293317,
+          "median": 2.792263150215149
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 49,
+          "interaction": {
+            "n": 60,
+            "mean": 4.7930753628412885,
+            "median": 4.389100074768066
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 49,
+          "interaction": {
+            "n": 60,
+            "mean": 1.272159786025683,
+            "median": 1.1160731315612793
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|white5|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 102,
+        "critical_top": 45,
+        "word_n": 120,
+        "word_sibling_win": 102,
+        "word_all_win": 96,
+        "unrelated_n": 112,
+        "unrelated_win": 110,
+        "unrelated_auc": 0.9895567602040817,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.669216826558113,
+          "median": 2.8111703991889954
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 4.757315773765246,
+            "median": 4.213727116584778
+          },
+          "positive": 58
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 1.2676824688911439,
+            "median": 1.161722481250763
+          },
+          "positive": 58
+        }
+      },
+      "inner_held|kitten|white5|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 103,
+        "critical_top": 53,
+        "word_n": 120,
+        "word_sibling_win": 103,
+        "word_all_win": 97,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9933832908163265,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.809245747647115,
+          "median": 2.889702558517456
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 4.9298848440249765,
+            "median": 4.712477684020996
+          },
+          "positive": 58
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 1.314791374405225,
+            "median": 1.1781983971595764
+          },
+          "positive": 58
+        }
+      },
+      "inner_held|kitten|white5|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 103,
+        "critical_top": 39,
+        "word_n": 120,
+        "word_sibling_win": 103,
+        "word_all_win": 92,
+        "unrelated_n": 112,
+        "unrelated_win": 108,
+        "unrelated_auc": 0.9807079081632653,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.315682640033109,
+          "median": 2.378813922405243
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 44,
+          "interaction": {
+            "n": 60,
+            "mean": 4.3361882338921225,
+            "median": 3.611748218536377
+          },
+          "positive": 59
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 44,
+          "interaction": {
+            "n": 60,
+            "mean": 1.1442338486512502,
+            "median": 0.902937114238739
+          },
+          "positive": 59
+        }
+      },
+      "exposed_check|piper|clean|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 87,
+        "critical_top": 36,
+        "word_n": 92,
+        "word_sibling_win": 87,
+        "word_all_win": 81,
+        "unrelated_n": 92,
+        "unrelated_win": 89,
+        "unrelated_auc": 0.9799149338374291,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.2361119739387347,
+          "median": 2.4453436732292175
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 40,
+          "interaction": {
+            "n": 44,
+            "mean": 4.4076553393494,
+            "median": 4.481127858161926
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 40,
+          "interaction": {
+            "n": 44,
+            "mean": 1.1834438957951285,
+            "median": 1.197426438331604
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|clean|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 85,
+        "critical_top": 26,
+        "word_n": 92,
+        "word_sibling_win": 85,
+        "word_all_win": 74,
+        "unrelated_n": 92,
+        "unrelated_win": 86,
+        "unrelated_auc": 0.9612476370510397,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.911129072956417,
+          "median": 2.052385091781616
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 38,
+          "interaction": {
+            "n": 44,
+            "mean": 4.099342980168083,
+            "median": 3.271385908126831
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 38,
+          "interaction": {
+            "n": 44,
+            "mean": 1.0918802348050205,
+            "median": 0.9588303565979004
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|clean|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 84,
+        "critical_top": 44,
+        "word_n": 92,
+        "word_sibling_win": 84,
+        "word_all_win": 80,
+        "unrelated_n": 92,
+        "unrelated_win": 90,
+        "unrelated_auc": 0.9890122873345936,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.5252407037693523,
+          "median": 2.7647196650505066
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 4.59812976826321,
+            "median": 4.794223666191101
+          },
+          "positive": 42
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 1.2368857101960615,
+            "median": 1.2572028636932373
+          },
+          "positive": 42
+        }
+      },
+      "exposed_check|piper|white5|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 83,
+        "critical_top": 27,
+        "word_n": 92,
+        "word_sibling_win": 83,
+        "word_all_win": 75,
+        "unrelated_n": 92,
+        "unrelated_win": 88,
+        "unrelated_auc": 0.9493147448015122,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.945893555879593,
+          "median": 2.0871851444244385
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 35,
+          "interaction": {
+            "n": 44,
+            "mean": 4.156923779032447,
+            "median": 3.794914484024048
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 35,
+          "interaction": {
+            "n": 44,
+            "mean": 1.1295100152492523,
+            "median": 1.0753769874572754
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 81,
+        "critical_top": 20,
+        "word_n": 92,
+        "word_sibling_win": 81,
+        "word_all_win": 68,
+        "unrelated_n": 92,
+        "unrelated_win": 82,
+        "unrelated_auc": 0.9319470699432892,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.706665883893552,
+          "median": 1.8768179416656494
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 3.6360164040868934,
+            "median": 3.0013806223869324
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 0.9906390851194208,
+            "median": 0.786845326423645
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 82,
+        "critical_top": 31,
+        "word_n": 92,
+        "word_sibling_win": 82,
+        "word_all_win": 77,
+        "unrelated_n": 92,
+        "unrelated_win": 91,
+        "unrelated_auc": 0.9732986767485823,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.138618403154871,
+          "median": 2.267831802368164
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 34,
+          "interaction": {
+            "n": 44,
+            "mean": 4.460327183658427,
+            "median": 4.407045125961304
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 34,
+          "interaction": {
+            "n": 44,
+            "mean": 1.2098245376890355,
+            "median": 1.2418797612190247
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|kitten|clean|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 85,
+        "critical_top": 53,
+        "word_n": 96,
+        "word_sibling_win": 85,
+        "word_all_win": 85,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9903428819444444,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.7405959398796162,
+          "median": 2.781623899936676
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 37,
+          "interaction": {
+            "n": 48,
+            "mean": 5.367667729655902,
+            "median": 5.272098779678345
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 37,
+          "interaction": {
+            "n": 48,
+            "mean": 1.4507047546406586,
+            "median": 1.5040543377399445
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 88,
+        "critical_top": 59,
+        "word_n": 96,
+        "word_sibling_win": 88,
+        "word_all_win": 87,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9953342013888888,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.9658662720272937,
+          "median": 3.051875591278076
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 40,
+          "interaction": {
+            "n": 48,
+            "mean": 5.506793936093648,
+            "median": 5.594007968902588
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 40,
+          "interaction": {
+            "n": 48,
+            "mean": 1.4998168038825195,
+            "median": 1.4461498856544495
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 89,
+        "critical_top": 42,
+        "word_n": 96,
+        "word_sibling_win": 89,
+        "word_all_win": 87,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9825303819444444,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.3306566762427487,
+          "median": 2.3815099000930786
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 41,
+          "interaction": {
+            "n": 48,
+            "mean": 4.924775953094165,
+            "median": 5.444319367408752
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 41,
+          "interaction": {
+            "n": 48,
+            "mean": 1.3346334223945935,
+            "median": 1.3560909032821655
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|white5|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 81,
+        "critical_top": 37,
+        "word_n": 96,
+        "word_sibling_win": 81,
+        "word_all_win": 71,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9890407986111112,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.2865059915930033,
+          "median": 2.263132333755493
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 4.634991027414799,
+            "median": 4.727916240692139
+          },
+          "positive": 44
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 1.2677093259990215,
+            "median": 1.393473505973816
+          },
+          "positive": 44
+        }
+      },
+      "exposed_check|kitten|white5|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 79,
+        "critical_top": 41,
+        "word_n": 96,
+        "word_sibling_win": 79,
+        "word_all_win": 73,
+        "unrelated_n": 96,
+        "unrelated_win": 95,
+        "unrelated_auc": 0.9905598958333334,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.482633357246717,
+          "median": 2.4789260625839233
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 34,
+          "interaction": {
+            "n": 48,
+            "mean": 4.79645603398482,
+            "median": 4.744634389877319
+          },
+          "positive": 45
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 34,
+          "interaction": {
+            "n": 48,
+            "mean": 1.3214194054404895,
+            "median": 1.4158796668052673
+          },
+          "positive": 45
+        }
+      },
+      "exposed_check|kitten|white5|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 82,
+        "critical_top": 37,
+        "word_n": 96,
+        "word_sibling_win": 82,
+        "word_all_win": 72,
+        "unrelated_n": 96,
+        "unrelated_win": 94,
+        "unrelated_auc": 0.9615885416666666,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 1.9234163078169029,
+          "median": 1.9699546694755554
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 35,
+          "interaction": {
+            "n": 48,
+            "mean": 4.132514715194702,
+            "median": 4.167582750320435
+          },
+          "positive": 44
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 35,
+          "interaction": {
+            "n": 48,
+            "mean": 1.1414526278773944,
+            "median": 1.1889426112174988
+          },
+          "positive": 44
+        }
+      }
+    },
+    "max": {
+      "inner_held|piper|clean|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 100,
+        "critical_top": 57,
+        "word_n": 110,
+        "word_sibling_win": 100,
+        "word_all_win": 100,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9985760056959773,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.280598998632071,
+          "median": 3.318819135427475
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 45,
+          "interaction": {
+            "n": 55,
+            "mean": 5.242447488958185,
+            "median": 5.218940019607544
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 45,
+          "interaction": {
+            "n": 55,
+            "mean": 1.4127384348349137,
+            "median": 1.2625960111618042
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|clean|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 96,
+        "critical_top": 54,
+        "word_n": 110,
+        "word_sibling_win": 96,
+        "word_all_win": 96,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9982200071199715,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.075646952638086,
+          "median": 2.99684077501297
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 41,
+          "interaction": {
+            "n": 55,
+            "mean": 4.936467294259505,
+            "median": 4.7225189208984375
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 41,
+          "interaction": {
+            "n": 55,
+            "mean": 1.3321991421959616,
+            "median": 1.2183786630630493
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|clean|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 100,
+        "critical_top": 55,
+        "word_n": 110,
+        "word_sibling_win": 100,
+        "word_all_win": 97,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9978640085439658,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.266865806759528,
+          "median": 3.4295355677604675
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 46,
+          "interaction": {
+            "n": 55,
+            "mean": 5.407928937131708,
+            "median": 5.410595893859863
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 46,
+          "interaction": {
+            "n": 55,
+            "mean": 1.4527997905557806,
+            "median": 1.3526487350463867
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|white5|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 98,
+        "critical_top": 44,
+        "word_n": 110,
+        "word_sibling_win": 98,
+        "word_all_win": 96,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9971520113919544,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.990931992823223,
+          "median": 2.91793954372406
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 4.860777146166021,
+            "median": 4.7079384326934814
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 1.296666547385129,
+            "median": 1.2361375093460083
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|white5|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 96,
+        "critical_top": 38,
+        "word_n": 110,
+        "word_sibling_win": 96,
+        "word_all_win": 93,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9936810252758989,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.8303970835118926,
+          "median": 2.7157362699508667
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 41,
+          "interaction": {
+            "n": 55,
+            "mean": 4.570836041190407,
+            "median": 4.62970757484436
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 41,
+          "interaction": {
+            "n": 55,
+            "mean": 1.2225837089798668,
+            "median": 1.1574268341064453
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|white5|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 97,
+        "critical_top": 37,
+        "word_n": 110,
+        "word_sibling_win": 97,
+        "word_all_win": 93,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9975970096119615,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.918336941386169,
+          "median": 2.8560991287231445
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 4.805678173628721,
+            "median": 4.699653387069702
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 42,
+          "interaction": {
+            "n": 55,
+            "mean": 1.27795278375799,
+            "median": 1.1929494142532349
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|kitten|clean|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 111,
+        "critical_top": 62,
+        "word_n": 120,
+        "word_sibling_win": 111,
+        "word_all_win": 110,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9987244897959183,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 3.0724638445036754,
+          "median": 3.1314229369163513
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 5.341246928771337,
+            "median": 5.200801968574524
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 1.4196622848510743,
+            "median": 1.363083928823471
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|clean|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 110,
+        "critical_top": 66,
+        "word_n": 120,
+        "word_sibling_win": 110,
+        "word_all_win": 109,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9992825255102041,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 3.1650117928428307,
+          "median": 3.281102240085602
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 5.467560554544131,
+            "median": 5.261208951473236
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 1.4567562947670618,
+            "median": 1.3434665203094482
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|clean|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 110,
+        "critical_top": 48,
+        "word_n": 120,
+        "word_sibling_win": 110,
+        "word_all_win": 107,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9966517857142857,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.7218360735901763,
+          "median": 2.8526387214660645
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 4.867801398038864,
+            "median": 4.5820019245147705
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 1.2942316542069117,
+            "median": 1.213155210018158
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|white5|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 102,
+        "critical_top": 47,
+        "word_n": 120,
+        "word_sibling_win": 102,
+        "word_all_win": 96,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9912308673469388,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.691858693957329,
+          "median": 2.808366596698761
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 4.863879063725472,
+            "median": 4.125890791416168
+          },
+          "positive": 58
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 43,
+          "interaction": {
+            "n": 60,
+            "mean": 1.293715238571167,
+            "median": 1.06278657913208
+          },
+          "positive": 58
+        }
+      },
+      "inner_held|kitten|white5|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 106,
+        "critical_top": 55,
+        "word_n": 120,
+        "word_sibling_win": 106,
+        "word_all_win": 101,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9938616071428571,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.8130299422357763,
+          "median": 2.848965883255005
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 46,
+          "interaction": {
+            "n": 60,
+            "mean": 4.996513495842616,
+            "median": 4.694615542888641
+          },
+          "positive": 58
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 46,
+          "interaction": {
+            "n": 60,
+            "mean": 1.3330802669127781,
+            "median": 1.1720659136772156
+          },
+          "positive": 58
+        }
+      },
+      "inner_held|kitten|white5|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 101,
+        "critical_top": 41,
+        "word_n": 120,
+        "word_sibling_win": 101,
+        "word_all_win": 89,
+        "unrelated_n": 112,
+        "unrelated_win": 108,
+        "unrelated_auc": 0.9822225765306123,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.357985827539648,
+          "median": 2.431331992149353
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 42,
+          "interaction": {
+            "n": 60,
+            "mean": 4.465835195779801,
+            "median": 3.6480153799057007
+          },
+          "positive": 59
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 42,
+          "interaction": {
+            "n": 60,
+            "mean": 1.1780451019605,
+            "median": 0.9693326354026794
+          },
+          "positive": 59
+        }
+      },
+      "exposed_check|piper|clean|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 86,
+        "critical_top": 34,
+        "word_n": 92,
+        "word_sibling_win": 86,
+        "word_all_win": 80,
+        "unrelated_n": 92,
+        "unrelated_win": 88,
+        "unrelated_auc": 0.9790879017013232,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.2175500749245933,
+          "median": 2.432350516319275
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 39,
+          "interaction": {
+            "n": 44,
+            "mean": 4.357260785319588,
+            "median": 4.266799688339233
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 39,
+          "interaction": {
+            "n": 44,
+            "mean": 1.1696635091846639,
+            "median": 1.198963463306427
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|clean|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 84,
+        "critical_top": 23,
+        "word_n": 92,
+        "word_sibling_win": 84,
+        "word_all_win": 73,
+        "unrelated_n": 92,
+        "unrelated_win": 86,
+        "unrelated_auc": 0.9585302457466919,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.9035105148087377,
+          "median": 2.071634888648987
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 37,
+          "interaction": {
+            "n": 44,
+            "mean": 4.034037925980308,
+            "median": 2.89881694316864
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 37,
+          "interaction": {
+            "n": 44,
+            "mean": 1.0731995783068917,
+            "median": 0.8766118288040161
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|clean|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 86,
+        "critical_top": 41,
+        "word_n": 92,
+        "word_sibling_win": 86,
+        "word_all_win": 82,
+        "unrelated_n": 92,
+        "unrelated_win": 91,
+        "unrelated_auc": 0.9886578449905482,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.4876401009766953,
+          "median": 2.7263110876083374
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 38,
+          "interaction": {
+            "n": 44,
+            "mean": 4.544708528301933,
+            "median": 4.721415638923645
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 38,
+          "interaction": {
+            "n": 44,
+            "mean": 1.2271004806865344,
+            "median": 1.2674599885940552
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 84,
+        "critical_top": 26,
+        "word_n": 92,
+        "word_sibling_win": 84,
+        "word_all_win": 76,
+        "unrelated_n": 92,
+        "unrelated_win": 87,
+        "unrelated_auc": 0.9541587901701323,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.9428582826386327,
+          "median": 2.1165781021118164
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 4.11049591682174,
+            "median": 3.683017373085022
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 1.119873521002856,
+            "median": 1.0251038074493408
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 83,
+        "critical_top": 18,
+        "word_n": 92,
+        "word_sibling_win": 83,
+        "word_all_win": 71,
+        "unrelated_n": 92,
+        "unrelated_win": 84,
+        "unrelated_auc": 0.9360822306238186,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.7167965860470482,
+          "median": 1.8792113065719604
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 35,
+          "interaction": {
+            "n": 44,
+            "mean": 3.5818233544176277,
+            "median": 2.762330651283264
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 35,
+          "interaction": {
+            "n": 44,
+            "mean": 0.9796104620803486,
+            "median": 0.828926682472229
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 84,
+        "critical_top": 33,
+        "word_n": 92,
+        "word_sibling_win": 84,
+        "word_all_win": 80,
+        "unrelated_n": 92,
+        "unrelated_win": 90,
+        "unrelated_auc": 0.9725897920604915,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.1204012230686518,
+          "median": 2.2080541849136353
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 4.4264911548657855,
+            "median": 4.354182839393616
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 1.203150150450793,
+            "median": 1.2064135670661926
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|kitten|clean|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 86,
+        "critical_top": 54,
+        "word_n": 96,
+        "word_sibling_win": 86,
+        "word_all_win": 85,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9919704861111112,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.7532338288923106,
+          "median": 2.821457326412201
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 38,
+          "interaction": {
+            "n": 48,
+            "mean": 5.276288092136383,
+            "median": 5.218331813812256
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 38,
+          "interaction": {
+            "n": 48,
+            "mean": 1.4341436276833217,
+            "median": 1.396156370639801
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 89,
+        "critical_top": 62,
+        "word_n": 96,
+        "word_sibling_win": 89,
+        "word_all_win": 89,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9944661458333334,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.959178989753127,
+          "median": 3.0664653182029724
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 41,
+          "interaction": {
+            "n": 48,
+            "mean": 5.4609367201725645,
+            "median": 5.650539517402649
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 41,
+          "interaction": {
+            "n": 48,
+            "mean": 1.4901499710977077,
+            "median": 1.4126349091529846
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 88,
+        "critical_top": 45,
+        "word_n": 96,
+        "word_sibling_win": 88,
+        "word_all_win": 86,
+        "unrelated_n": 96,
+        "unrelated_win": 95,
+        "unrelated_auc": 0.9849175347222222,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.377510005608201,
+          "median": 2.5070950984954834
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 40,
+          "interaction": {
+            "n": 48,
+            "mean": 4.903180712213119,
+            "median": 5.265839874744415
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 40,
+          "interaction": {
+            "n": 48,
+            "mean": 1.3346552588045597,
+            "median": 1.293881356716156
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|white5|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 81,
+        "critical_top": 39,
+        "word_n": 96,
+        "word_sibling_win": 81,
+        "word_all_win": 73,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9890407986111112,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.308784537638227,
+          "median": 2.2656479477882385
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 4.463613671561082,
+            "median": 4.570576190948486
+          },
+          "positive": 44
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 1.2306795430680115,
+            "median": 1.360343337059021
+          },
+          "positive": 44
+        }
+      },
+      "exposed_check|kitten|white5|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 80,
+        "critical_top": 41,
+        "word_n": 96,
+        "word_sibling_win": 80,
+        "word_all_win": 75,
+        "unrelated_n": 96,
+        "unrelated_win": 95,
+        "unrelated_auc": 0.9904513888888888,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.496894375110666,
+          "median": 2.4889376163482666
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 34,
+          "interaction": {
+            "n": 48,
+            "mean": 4.723548608521621,
+            "median": 4.6228185296058655
+          },
+          "positive": 46
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 34,
+          "interaction": {
+            "n": 48,
+            "mean": 1.3094757807751496,
+            "median": 1.3217766284942627
+          },
+          "positive": 46
+        }
+      },
+      "exposed_check|kitten|white5|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 81,
+        "critical_top": 35,
+        "word_n": 96,
+        "word_sibling_win": 81,
+        "word_all_win": 72,
+        "unrelated_n": 96,
+        "unrelated_win": 95,
+        "unrelated_auc": 0.9657118055555556,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 1.9587554099659126,
+          "median": 2.028427243232727
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 35,
+          "interaction": {
+            "n": 48,
+            "mean": 4.020153885086377,
+            "median": 4.136670887470245
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 35,
+          "interaction": {
+            "n": 48,
+            "mean": 1.1199811846017838,
+            "median": 1.1942344307899475
+          },
+          "positive": 43
+        }
+      }
+    },
+    "moment": {
+      "inner_held|piper|clean|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 101,
+        "critical_top": 55,
+        "word_n": 110,
+        "word_sibling_win": 101,
+        "word_all_win": 101,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9989320042719829,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.24300228424792,
+          "median": 3.1743341088294983
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 5.135872663151134,
+            "median": 5.075191020965576
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 1.3815750989046964,
+            "median": 1.2563517093658447
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|clean|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 99,
+        "critical_top": 49,
+        "word_n": 110,
+        "word_sibling_win": 99,
+        "word_all_win": 98,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.997686009255963,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.058464086842987,
+          "median": 2.9454129338264465
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 44,
+          "interaction": {
+            "n": 55,
+            "mean": 4.792808036370711,
+            "median": 4.453657388687134
+          },
+          "positive": 53
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 44,
+          "interaction": {
+            "n": 55,
+            "mean": 1.2869820952415467,
+            "median": 1.1683329343795776
+          },
+          "positive": 53
+        }
+      },
+      "inner_held|piper|clean|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 102,
+        "critical_top": 57,
+        "word_n": 110,
+        "word_sibling_win": 102,
+        "word_all_win": 99,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9983980064079744,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.2171778833528735,
+          "median": 3.3671696186065674
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 5.294051350246776,
+            "median": 5.461321949958801
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 47,
+          "interaction": {
+            "n": 55,
+            "mean": 1.4214750609614633,
+            "median": 1.365330696105957
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|white5|0": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 99,
+        "critical_top": 43,
+        "word_n": 110,
+        "word_sibling_win": 99,
+        "word_all_win": 95,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9966180135279459,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 3.008942475858724,
+          "median": 2.9196390509605408
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 44,
+          "interaction": {
+            "n": 55,
+            "mean": 4.833965985341505,
+            "median": 4.68430495262146
+          },
+          "positive": 55
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 44,
+          "interaction": {
+            "n": 55,
+            "mean": 1.2856070973656395,
+            "median": 1.2414240837097168
+          },
+          "positive": 55
+        }
+      },
+      "inner_held|piper|white5|-1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 96,
+        "critical_top": 42,
+        "word_n": 110,
+        "word_sibling_win": 96,
+        "word_all_win": 91,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9935920256318975,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.8203011380051666,
+          "median": 2.83496630191803
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 41,
+          "interaction": {
+            "n": 55,
+            "mean": 4.449823347004977,
+            "median": 4.597907185554504
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 41,
+          "interaction": {
+            "n": 55,
+            "mean": 1.1839293956756591,
+            "median": 1.0591869354248047
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|piper|white5|1": {
+        "clips": 110,
+        "critical_n": 110,
+        "critical_win": 98,
+        "critical_top": 44,
+        "word_n": 110,
+        "word_sibling_win": 98,
+        "word_all_win": 94,
+        "unrelated_n": 106,
+        "unrelated_win": 106,
+        "unrelated_auc": 0.9974190103239587,
+        "unrelated_margin": {
+          "n": 106,
+          "mean": 2.903713730708608,
+          "median": 2.803673028945923
+        },
+        "critical_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 4.783642828464508,
+            "median": 4.4672019481658936
+          },
+          "positive": 54
+        },
+        "word_reciprocal": {
+          "pairs": 55,
+          "both": 43,
+          "interaction": {
+            "n": 55,
+            "mean": 1.2696620388464495,
+            "median": 1.0947505235671997
+          },
+          "positive": 54
+        }
+      },
+      "inner_held|kitten|clean|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 111,
+        "critical_top": 61,
+        "word_n": 120,
+        "word_sibling_win": 111,
+        "word_all_win": 109,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9986447704081632,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 3.0357478207775523,
+          "median": 3.1391690969467163
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 5.311003504196803,
+            "median": 5.059126257896423
+          },
+          "positive": 59
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 51,
+          "interaction": {
+            "n": 60,
+            "mean": 1.4063669562339782,
+            "median": 1.3545026779174805
+          },
+          "positive": 59
+        }
+      },
+      "inner_held|kitten|clean|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 110,
+        "critical_top": 70,
+        "word_n": 120,
+        "word_sibling_win": 110,
+        "word_all_win": 109,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9992825255102041,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 3.1501502336135934,
+          "median": 3.2050567865371704
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 5.430206218361855,
+            "median": 5.411639213562012
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 50,
+          "interaction": {
+            "n": 60,
+            "mean": 1.4423655281464258,
+            "median": 1.3719382286071777
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|clean|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 108,
+        "critical_top": 50,
+        "word_n": 120,
+        "word_sibling_win": 108,
+        "word_all_win": 106,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9960140306122449,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.6642357584621226,
+          "median": 2.771317958831787
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 48,
+          "interaction": {
+            "n": 60,
+            "mean": 4.735522387425105,
+            "median": 4.3919678926467896
+          },
+          "positive": 60
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 48,
+          "interaction": {
+            "n": 60,
+            "mean": 1.256896224617958,
+            "median": 1.1429901719093323
+          },
+          "positive": 60
+        }
+      },
+      "inner_held|kitten|white5|0": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 101,
+        "critical_top": 47,
+        "word_n": 120,
+        "word_sibling_win": 101,
+        "word_all_win": 97,
+        "unrelated_n": 112,
+        "unrelated_win": 111,
+        "unrelated_auc": 0.9905133928571429,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.6752838902175426,
+          "median": 2.7872730493545532
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 42,
+          "interaction": {
+            "n": 60,
+            "mean": 4.766935061415037,
+            "median": 4.431373775005341
+          },
+          "positive": 58
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 42,
+          "interaction": {
+            "n": 60,
+            "mean": 1.2708022207021714,
+            "median": 1.195166289806366
+          },
+          "positive": 58
+        }
+      },
+      "inner_held|kitten|white5|-1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 105,
+        "critical_top": 59,
+        "word_n": 120,
+        "word_sibling_win": 105,
+        "word_all_win": 99,
+        "unrelated_n": 112,
+        "unrelated_win": 112,
+        "unrelated_auc": 0.9938616071428571,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.8115910834499767,
+          "median": 2.8944130539894104
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 45,
+          "interaction": {
+            "n": 60,
+            "mean": 4.887505153814952,
+            "median": 4.570536673069
+          },
+          "positive": 58
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 45,
+          "interaction": {
+            "n": 60,
+            "mean": 1.3053949455420175,
+            "median": 1.2426083087921143
+          },
+          "positive": 58
+        }
+      },
+      "inner_held|kitten|white5|1": {
+        "clips": 120,
+        "critical_n": 120,
+        "critical_win": 104,
+        "critical_top": 39,
+        "word_n": 120,
+        "word_sibling_win": 104,
+        "word_all_win": 95,
+        "unrelated_n": 112,
+        "unrelated_win": 108,
+        "unrelated_auc": 0.9801498724489796,
+        "unrelated_margin": {
+          "n": 112,
+          "mean": 2.32227134598153,
+          "median": 2.426364779472351
+        },
+        "critical_reciprocal": {
+          "pairs": 60,
+          "both": 44,
+          "interaction": {
+            "n": 60,
+            "mean": 4.293703607718149,
+            "median": 3.798838257789612
+          },
+          "positive": 59
+        },
+        "word_reciprocal": {
+          "pairs": 60,
+          "both": 44,
+          "interaction": {
+            "n": 60,
+            "mean": 1.1365493456522624,
+            "median": 0.9847284555435181
+          },
+          "positive": 59
+        }
+      },
+      "exposed_check|piper|clean|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 84,
+        "critical_top": 32,
+        "word_n": 92,
+        "word_sibling_win": 84,
+        "word_all_win": 77,
+        "unrelated_n": 92,
+        "unrelated_win": 88,
+        "unrelated_auc": 0.9796786389413988,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.2281061255413555,
+          "median": 2.4259378910064697
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 37,
+          "interaction": {
+            "n": 44,
+            "mean": 4.291518646207723,
+            "median": 4.317081689834595
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 37,
+          "interaction": {
+            "n": 44,
+            "mean": 1.157653339884498,
+            "median": 1.100905179977417
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|clean|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 83,
+        "critical_top": 24,
+        "word_n": 92,
+        "word_sibling_win": 83,
+        "word_all_win": 74,
+        "unrelated_n": 92,
+        "unrelated_win": 86,
+        "unrelated_auc": 0.9561672967863895,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.8884096404780513,
+          "median": 1.9884580373764038
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 3.9043021364645525,
+            "median": 3.112152576446533
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 1.0461343012072823,
+            "median": 0.9071483612060547
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|clean|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 84,
+        "critical_top": 41,
+        "word_n": 92,
+        "word_sibling_win": 84,
+        "word_all_win": 80,
+        "unrelated_n": 92,
+        "unrelated_win": 90,
+        "unrelated_auc": 0.986531190926276,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.4923488342243694,
+          "median": 2.7660142183303833
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 4.432133251970464,
+            "median": 4.813090801239014
+          },
+          "positive": 42
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 1.194821983575821,
+            "median": 1.1523079872131348
+          },
+          "positive": 42
+        }
+      },
+      "exposed_check|piper|white5|0": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 84,
+        "critical_top": 22,
+        "word_n": 92,
+        "word_sibling_win": 84,
+        "word_all_win": 75,
+        "unrelated_n": 92,
+        "unrelated_win": 87,
+        "unrelated_auc": 0.9494328922495274,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.9331904001857922,
+          "median": 2.1062532663345337
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 4.019446131857959,
+            "median": 3.52402663230896
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 36,
+          "interaction": {
+            "n": 44,
+            "mean": 1.0943396795879712,
+            "median": 0.9927449226379395
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|-1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 81,
+        "critical_top": 18,
+        "word_n": 92,
+        "word_sibling_win": 81,
+        "word_all_win": 69,
+        "unrelated_n": 92,
+        "unrelated_win": 81,
+        "unrelated_auc": 0.923086011342155,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 1.686919293973757,
+          "median": 1.896152377128601
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 3.412035172635859,
+            "median": 2.704837679862976
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 0.9357095469128002,
+            "median": 0.7494009733200073
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|piper|white5|1": {
+        "clips": 96,
+        "critical_n": 92,
+        "critical_win": 81,
+        "critical_top": 30,
+        "word_n": 92,
+        "word_sibling_win": 81,
+        "word_all_win": 77,
+        "unrelated_n": 92,
+        "unrelated_win": 91,
+        "unrelated_auc": 0.9768431001890359,
+        "unrelated_margin": {
+          "n": 92,
+          "mean": 2.119431434766106,
+          "median": 2.2667311429977417
+        },
+        "critical_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 4.371254728599028,
+            "median": 4.284867703914642
+          },
+          "positive": 43
+        },
+        "word_reciprocal": {
+          "pairs": 44,
+          "both": 33,
+          "interaction": {
+            "n": 44,
+            "mean": 1.1817789619619197,
+            "median": 1.1842768788337708
+          },
+          "positive": 43
+        }
+      },
+      "exposed_check|kitten|clean|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 86,
+        "critical_top": 52,
+        "word_n": 96,
+        "word_sibling_win": 86,
+        "word_all_win": 86,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9881727430555556,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.6807104715456567,
+          "median": 2.864723563194275
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 38,
+          "interaction": {
+            "n": 48,
+            "mean": 5.453935459256172,
+            "median": 5.152802109718323
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 38,
+          "interaction": {
+            "n": 48,
+            "mean": 1.4744809207816918,
+            "median": 1.4190919995307922
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 89,
+        "critical_top": 59,
+        "word_n": 96,
+        "word_sibling_win": 89,
+        "word_all_win": 88,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9938151041666666,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.9202350291113057,
+          "median": 2.9894245862960815
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 41,
+          "interaction": {
+            "n": 48,
+            "mean": 5.632932151357333,
+            "median": 5.610121846199036
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 41,
+          "interaction": {
+            "n": 48,
+            "mean": 1.5366249307990074,
+            "median": 1.4429743885993958
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|clean|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 88,
+        "critical_top": 41,
+        "word_n": 96,
+        "word_sibling_win": 88,
+        "word_all_win": 85,
+        "unrelated_n": 96,
+        "unrelated_win": 95,
+        "unrelated_auc": 0.9763454861111112,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.2328856649498143,
+          "median": 2.2862708568573
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 40,
+          "interaction": {
+            "n": 48,
+            "mean": 4.828829313317935,
+            "median": 4.774125456809998
+          },
+          "positive": 48
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 40,
+          "interaction": {
+            "n": 48,
+            "mean": 1.307179386417071,
+            "median": 1.2993611097335815
+          },
+          "positive": 48
+        }
+      },
+      "exposed_check|kitten|white5|0": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 81,
+        "critical_top": 36,
+        "word_n": 96,
+        "word_sibling_win": 81,
+        "word_all_win": 73,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9837239583333334,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.2540411030252776,
+          "median": 2.1718668937683105
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 4.751736658314864,
+            "median": 4.7375781536102295
+          },
+          "positive": 45
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 33,
+          "interaction": {
+            "n": 48,
+            "mean": 1.3053294904530048,
+            "median": 1.3305355310440063
+          },
+          "positive": 45
+        }
+      },
+      "exposed_check|kitten|white5|-1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 77,
+        "critical_top": 42,
+        "word_n": 96,
+        "word_sibling_win": 77,
+        "word_all_win": 72,
+        "unrelated_n": 96,
+        "unrelated_win": 96,
+        "unrelated_auc": 0.9893663194444444,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 2.4634347980221114,
+          "median": 2.4163424372673035
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 32,
+          "interaction": {
+            "n": 48,
+            "mean": 4.9095762968063354,
+            "median": 5.292700171470642
+          },
+          "positive": 45
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 32,
+          "interaction": {
+            "n": 48,
+            "mean": 1.3616036623716354,
+            "median": 1.3363304734230042
+          },
+          "positive": 45
+        }
+      },
+      "exposed_check|kitten|white5|1": {
+        "clips": 96,
+        "critical_n": 96,
+        "critical_win": 82,
+        "critical_top": 36,
+        "word_n": 96,
+        "word_sibling_win": 82,
+        "word_all_win": 71,
+        "unrelated_n": 96,
+        "unrelated_win": 91,
+        "unrelated_auc": 0.9494357638888888,
+        "unrelated_margin": {
+          "n": 96,
+          "mean": 1.8439569994807243,
+          "median": 1.8178706169128418
+        },
+        "critical_reciprocal": {
+          "pairs": 48,
+          "both": 36,
+          "interaction": {
+            "n": 48,
+            "mean": 4.1096851627031965,
+            "median": 4.021228790283203
+          },
+          "positive": 44
+        },
+        "word_reciprocal": {
+          "pairs": 48,
+          "both": 36,
+          "interaction": {
+            "n": 48,
+            "mean": 1.1414939587314923,
+            "median": 1.1168068647384644
+          },
+          "positive": 44
+        }
+      }
+    }
+  },
+  "fit": {
+    "zero": {
+      "mode": "zero",
+      "base": "8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b",
+      "sha": "d5e574bc727f99c78b105ff0131fccb1e7fd7c5e10fe253e593551af0ecc66ea",
+      "pred_sha": "03f4d7b2c2d04c2bce665ad534a833a835f9ea4944f2079657a37c722d4ffe29",
+      "init": "1a9854ae62bbfdb99ca67a2c3bd0978597fd10e587e52bb3251d328c17e00d2a",
+      "params": 23207,
+      "updates": 192,
+      "examples": 24576,
+      "schedule_sha": "329ebe00470db02e27fb183bb4a617f804c4c00b59206d4ca1c6aa91f330dfd1",
+      "cache_sha": "b8e3e9d44c41bbf246a6f456828fe2ebb61f1b8431e978818d5486fd0b89c96c",
+      "last24": 1.5311563163995743,
+      "class_counts": [
+        656,
+        468,
+        1144,
+        385,
+        263,
+        614,
+        594,
+        155,
+        1449,
+        132,
+        536,
+        1132,
+        603,
+        510,
+        450,
+        404,
+        1039,
+        793,
+        396,
+        978,
+        1390,
+        653,
+        1244,
+        721,
+        607,
+        135,
+        723,
+        1058,
+        1186,
+        281,
+        978,
+        278,
+        202,
+        573,
+        579,
+        306,
+        324,
+        557,
+        80
+      ],
+      "seconds": 0.7337867290043505
+    },
+    "max": {
+      "mode": "max",
+      "base": "8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b",
+      "sha": "ea341fd9e2600140ad9e673018c311437dee60f7c9a1c000056ed4ba17b4ee46",
+      "pred_sha": "561c2eacd470a24ae3c40541f8a8fb5656ed219ba2340d0244a265485ecaacaf",
+      "init": "1a9854ae62bbfdb99ca67a2c3bd0978597fd10e587e52bb3251d328c17e00d2a",
+      "params": 23207,
+      "updates": 192,
+      "examples": 24576,
+      "schedule_sha": "329ebe00470db02e27fb183bb4a617f804c4c00b59206d4ca1c6aa91f330dfd1",
+      "cache_sha": "b8e3e9d44c41bbf246a6f456828fe2ebb61f1b8431e978818d5486fd0b89c96c",
+      "last24": 1.5189857631921768,
+      "class_counts": [
+        656,
+        468,
+        1144,
+        385,
+        263,
+        614,
+        594,
+        155,
+        1449,
+        132,
+        536,
+        1132,
+        603,
+        510,
+        450,
+        404,
+        1039,
+        793,
+        396,
+        978,
+        1390,
+        653,
+        1244,
+        721,
+        607,
+        135,
+        723,
+        1058,
+        1186,
+        281,
+        978,
+        278,
+        202,
+        573,
+        579,
+        306,
+        324,
+        557,
+        80
+      ],
+      "seconds": 0.7192915530031314
+    },
+    "moment": {
+      "mode": "moment",
+      "base": "8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b",
+      "sha": "c562a07c3e9353e8cc1a4a435a7c5b083a0f64a059f73a4aef97f4329f629b13",
+      "pred_sha": "917ded250a447afce1fb06d39c97fe650e5abc9f6f815fd67d61cf386a6df01a",
+      "init": "1a9854ae62bbfdb99ca67a2c3bd0978597fd10e587e52bb3251d328c17e00d2a",
+      "params": 23207,
+      "updates": 192,
+      "examples": 24576,
+      "schedule_sha": "329ebe00470db02e27fb183bb4a617f804c4c00b59206d4ca1c6aa91f330dfd1",
+      "cache_sha": "b8e3e9d44c41bbf246a6f456828fe2ebb61f1b8431e978818d5486fd0b89c96c",
+      "last24": 1.519057144721349,
+      "class_counts": [
+        656,
+        468,
+        1144,
+        385,
+        263,
+        614,
+        594,
+        155,
+        1449,
+        132,
+        536,
+        1132,
+        603,
+        510,
+        450,
+        404,
+        1039,
+        793,
+        396,
+        978,
+        1390,
+        653,
+        1244,
+        721,
+        607,
+        135,
+        723,
+        1058,
+        1186,
+        281,
+        978,
+        278,
+        202,
+        573,
+        579,
+        306,
+        324,
+        557,
+        80
+      ],
+      "seconds": 1.0312065290054306
+    }
+  },
+  "decision": "MECHANISM_PROBE_NO_PROMOTION"
+}

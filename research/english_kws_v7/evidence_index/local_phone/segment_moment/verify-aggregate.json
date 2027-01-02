@@ -1,0 +1,23 @@
+{
+  "cache_rows": 34536,
+  "clips": 2676,
+  "word_paths": {
+    "head_fit": 246,
+    "inner_held": 60,
+    "exposed_check": 24
+  },
+  "pcm_hashes": {
+    "head_fit": 1832,
+    "inner_held": 460,
+    "exposed_check": 384
+  },
+  "actual_schedule": [
+    192,
+    128
+  ],
+  "unique_sample_rows": 15451,
+  "train_draws": 73728,
+  "initial_state": "1a9854ae62bbfdb99ca67a2c3bd0978597fd10e587e52bb3251d328c17e00d2a",
+  "same_split": true,
+  "scope": "head-only fit disjoint, original trunk exposed to historical train, no CHECK fitting"
+}

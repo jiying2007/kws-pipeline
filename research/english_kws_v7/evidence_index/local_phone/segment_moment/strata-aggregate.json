@@ -1,0 +1,4874 @@
+{
+  "trunk": {
+    "inner_held|piper|clean|0|all": {
+      "rows": 110,
+      "wins": 102,
+      "median": 4.681124448776245,
+      "pairs": 55,
+      "both": 47
+    },
+    "inner_held|piper|clean|0|position:medial": {
+      "rows": 92,
+      "wins": 85,
+      "median": 4.7197394371032715,
+      "pairs": 46,
+      "both": 39
+    },
+    "inner_held|piper|clean|0|duration:6+": {
+      "rows": 63,
+      "wins": 62,
+      "median": 5.13867712020874,
+      "pairs": 20,
+      "both": 19
+    },
+    "inner_held|piper|clean|-1|all": {
+      "rows": 110,
+      "wins": 104,
+      "median": 4.167049884796143,
+      "pairs": 55,
+      "both": 49
+    },
+    "inner_held|piper|clean|-1|position:medial": {
+      "rows": 92,
+      "wins": 86,
+      "median": 4.339018821716309,
+      "pairs": 46,
+      "both": 40
+    },
+    "inner_held|piper|clean|-1|duration:6+": {
+      "rows": 63,
+      "wins": 62,
+      "median": 4.979078769683838,
+      "pairs": 20,
+      "both": 19
+    },
+    "inner_held|piper|clean|1|all": {
+      "rows": 110,
+      "wins": 103,
+      "median": 4.723866939544678,
+      "pairs": 55,
+      "both": 48
+    },
+    "inner_held|piper|clean|1|position:medial": {
+      "rows": 92,
+      "wins": 87,
+      "median": 4.750597953796387,
+      "pairs": 46,
+      "both": 41
+    },
+    "inner_held|piper|clean|1|duration:6+": {
+      "rows": 63,
+      "wins": 63,
+      "median": 5.269942760467529,
+      "pairs": 20,
+      "both": 20
+    },
+    "inner_held|piper|clean|0|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 3.8257521390914917,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|clean|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 38,
+      "median": 3.19060742855072,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|clean|1|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 4.0192131996154785,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|white5|0|all": {
+      "rows": 110,
+      "wins": 98,
+      "median": 3.6710089445114136,
+      "pairs": 55,
+      "both": 43
+    },
+    "inner_held|piper|white5|0|position:medial": {
+      "rows": 92,
+      "wins": 80,
+      "median": 3.872982621192932,
+      "pairs": 46,
+      "both": 34
+    },
+    "inner_held|piper|white5|0|duration:6+": {
+      "rows": 63,
+      "wins": 57,
+      "median": 3.9952900409698486,
+      "pairs": 20,
+      "both": 17
+    },
+    "inner_held|piper|white5|-1|all": {
+      "rows": 110,
+      "wins": 98,
+      "median": 3.3805899620056152,
+      "pairs": 55,
+      "both": 43
+    },
+    "inner_held|piper|white5|-1|position:medial": {
+      "rows": 92,
+      "wins": 81,
+      "median": 3.5519988536834717,
+      "pairs": 46,
+      "both": 35
+    },
+    "inner_held|piper|white5|-1|duration:6+": {
+      "rows": 63,
+      "wins": 58,
+      "median": 3.8272759914398193,
+      "pairs": 20,
+      "both": 18
+    },
+    "inner_held|piper|white5|1|all": {
+      "rows": 110,
+      "wins": 100,
+      "median": 3.526991605758667,
+      "pairs": 55,
+      "both": 45
+    },
+    "inner_held|piper|white5|1|position:medial": {
+      "rows": 92,
+      "wins": 82,
+      "median": 3.9279879331588745,
+      "pairs": 46,
+      "both": 36
+    },
+    "inner_held|piper|white5|1|duration:6+": {
+      "rows": 63,
+      "wins": 58,
+      "median": 4.10752010345459,
+      "pairs": 20,
+      "both": 18
+    },
+    "inner_held|piper|white5|0|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 3.1658151149749756,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|white5|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 35,
+      "median": 2.593882918357849,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|white5|1|duration:3-5": {
+      "rows": 42,
+      "wins": 37,
+      "median": 2.964942455291748,
+      "pairs": 9,
+      "both": 7
+    },
+    "inner_held|piper|clean|0|position:onset": {
+      "rows": 14,
+      "wins": 13,
+      "median": 2.686582326889038,
+      "pairs": 7,
+      "both": 6
+    },
+    "inner_held|piper|clean|-1|position:onset": {
+      "rows": 14,
+      "wins": 14,
+      "median": 2.8433738946914673,
+      "pairs": 7,
+      "both": 7
+    },
+    "inner_held|piper|clean|1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 3.057487964630127,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|0|position:onset": {
+      "rows": 14,
+      "wins": 14,
+      "median": 2.0611534118652344,
+      "pairs": 7,
+      "both": 7
+    },
+    "inner_held|piper|white5|-1|position:onset": {
+      "rows": 14,
+      "wins": 13,
+      "median": 2.318459987640381,
+      "pairs": 7,
+      "both": 6
+    },
+    "inner_held|piper|white5|1|position:onset": {
+      "rows": 14,
+      "wins": 14,
+      "median": 2.1316745281219482,
+      "pairs": 7,
+      "both": 7
+    },
+    "inner_held|piper|clean|0|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 3.697479248046875,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 3.2883267402648926,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 4.487239360809326,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|0|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.6098592281341553,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 2.5477688312530518,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.06024169921875,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.498500108718872,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.40773344039917,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 6.652126312255859,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.315502882003784,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.4052512645721436,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 6.188992261886597,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|0|all": {
+      "rows": 120,
+      "wins": 111,
+      "median": 3.9792929887771606,
+      "pairs": 60,
+      "both": 51
+    },
+    "inner_held|kitten|clean|0|position:medial": {
+      "rows": 100,
+      "wins": 93,
+      "median": 3.914643168449402,
+      "pairs": 50,
+      "both": 43
+    },
+    "inner_held|kitten|clean|0|duration:3-5": {
+      "rows": 87,
+      "wins": 79,
+      "median": 3.6417407989501953,
+      "pairs": 35,
+      "both": 29
+    },
+    "inner_held|kitten|clean|-1|all": {
+      "rows": 120,
+      "wins": 113,
+      "median": 4.394639253616333,
+      "pairs": 60,
+      "both": 53
+    },
+    "inner_held|kitten|clean|-1|position:medial": {
+      "rows": 100,
+      "wins": 95,
+      "median": 4.302640199661255,
+      "pairs": 50,
+      "both": 45
+    },
+    "inner_held|kitten|clean|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 81,
+      "median": 4.0644941329956055,
+      "pairs": 35,
+      "both": 31
+    },
+    "inner_held|kitten|clean|1|all": {
+      "rows": 120,
+      "wins": 111,
+      "median": 3.743643283843994,
+      "pairs": 60,
+      "both": 51
+    },
+    "inner_held|kitten|clean|1|position:medial": {
+      "rows": 100,
+      "wins": 93,
+      "median": 3.7002025842666626,
+      "pairs": 50,
+      "both": 43
+    },
+    "inner_held|kitten|clean|1|duration:3-5": {
+      "rows": 87,
+      "wins": 79,
+      "median": 3.329948902130127,
+      "pairs": 35,
+      "both": 29
+    },
+    "inner_held|kitten|clean|0|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 5.015120029449463,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 4.778820037841797,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 4.323118209838867,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|white5|0|all": {
+      "rows": 120,
+      "wins": 104,
+      "median": 3.3839988708496094,
+      "pairs": 60,
+      "both": 44
+    },
+    "inner_held|kitten|white5|0|position:medial": {
+      "rows": 100,
+      "wins": 87,
+      "median": 3.3839988708496094,
+      "pairs": 50,
+      "both": 37
+    },
+    "inner_held|kitten|white5|0|duration:3-5": {
+      "rows": 87,
+      "wins": 74,
+      "median": 3.045938014984131,
+      "pairs": 35,
+      "both": 23
+    },
+    "inner_held|kitten|white5|-1|all": {
+      "rows": 120,
+      "wins": 106,
+      "median": 3.4499125480651855,
+      "pairs": 60,
+      "both": 46
+    },
+    "inner_held|kitten|white5|-1|position:medial": {
+      "rows": 100,
+      "wins": 88,
+      "median": 3.4499125480651855,
+      "pairs": 50,
+      "both": 38
+    },
+    "inner_held|kitten|white5|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 74,
+      "median": 3.374060869216919,
+      "pairs": 35,
+      "both": 23
+    },
+    "inner_held|kitten|white5|1|all": {
+      "rows": 120,
+      "wins": 103,
+      "median": 3.1615657806396484,
+      "pairs": 60,
+      "both": 43
+    },
+    "inner_held|kitten|white5|1|position:medial": {
+      "rows": 100,
+      "wins": 86,
+      "median": 3.2787240743637085,
+      "pairs": 50,
+      "both": 36
+    },
+    "inner_held|kitten|white5|1|duration:3-5": {
+      "rows": 87,
+      "wins": 73,
+      "median": 2.888921022415161,
+      "pairs": 35,
+      "both": 22
+    },
+    "inner_held|kitten|white5|0|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 4.995957374572754,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|white5|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.481265068054199,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 4.464829444885254,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|clean|0|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 5.341254472732544,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|-1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 5.168464422225952,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 5.2031025886535645,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|0|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 4.446816444396973,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|-1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 4.508887767791748,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|1|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 4.191837549209595,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|0|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 3.686244487762451,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|-1|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 4.077143669128418,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|1|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 3.5989850759506226,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|white5|0|position:onset": {
+      "rows": 16,
+      "wins": 13,
+      "median": 1.9556598663330078,
+      "pairs": 8,
+      "both": 5
+    },
+    "inner_held|kitten|white5|-1|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 2.5508769154548645,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|white5|1|position:onset": {
+      "rows": 16,
+      "wins": 13,
+      "median": 1.2815579175949097,
+      "pairs": 8,
+      "both": 5
+    },
+    "inner_held|kitten|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 8.138978004455566,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 7.567372798919678,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 7.366209506988525,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 7.593298673629761,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 7.246093034744263,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 7.586613178253174,
+      "pairs": 2,
+      "both": 2
+    },
+    "exposed_check|piper|clean|0|all": {
+      "rows": 92,
+      "wins": 81,
+      "median": 3.4058494567871094,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|clean|0|position:onset": {
+      "rows": 28,
+      "wins": 27,
+      "median": 4.5531532764434814,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|clean|0|duration:6+": {
+      "rows": 18,
+      "wins": 18,
+      "median": 3.9361698627471924,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|-1|all": {
+      "rows": 92,
+      "wins": 80,
+      "median": 3.330920100212097,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|clean|-1|position:onset": {
+      "rows": 28,
+      "wins": 27,
+      "median": 3.887223958969116,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|clean|-1|duration:6+": {
+      "rows": 18,
+      "wins": 18,
+      "median": 3.4884374141693115,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|1|all": {
+      "rows": 92,
+      "wins": 81,
+      "median": 3.473228096961975,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|clean|1|position:onset": {
+      "rows": 28,
+      "wins": 27,
+      "median": 4.2940309047698975,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|clean|1|duration:6+": {
+      "rows": 18,
+      "wins": 18,
+      "median": 4.1593310832977295,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|all": {
+      "rows": 92,
+      "wins": 80,
+      "median": 2.704253911972046,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|white5|0|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 3.792484998703003,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|white5|0|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.8699334859848022,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|-1|all": {
+      "rows": 92,
+      "wins": 78,
+      "median": 2.5895633697509766,
+      "pairs": 44,
+      "both": 31
+    },
+    "exposed_check|piper|white5|-1|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 3.9381279945373535,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|white5|-1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.6924225091934204,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|1|all": {
+      "rows": 92,
+      "wins": 81,
+      "median": 2.724273204803467,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|white5|1|position:onset": {
+      "rows": 28,
+      "wins": 27,
+      "median": 4.214256525039673,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|white5|1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.97685170173645,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 4.826179265975952,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|piper|clean|0|duration:3-5": {
+      "rows": 56,
+      "wins": 50,
+      "median": 3.57463538646698,
+      "pairs": 14,
+      "both": 13
+    },
+    "exposed_check|piper|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 30,
+      "median": 4.2921130657196045,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|piper|clean|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 49,
+      "median": 3.3495630025863647,
+      "pairs": 14,
+      "both": 12
+    },
+    "exposed_check|piper|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 4.395256757736206,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|piper|clean|1|duration:3-5": {
+      "rows": 56,
+      "wins": 50,
+      "median": 3.63614559173584,
+      "pairs": 14,
+      "both": 13
+    },
+    "exposed_check|piper|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 3.388866901397705,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|piper|white5|0|duration:3-5": {
+      "rows": 56,
+      "wins": 49,
+      "median": 2.676895022392273,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 28,
+      "median": 3.3776540756225586,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|piper|white5|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 46,
+      "median": 2.225297689437866,
+      "pairs": 14,
+      "both": 10
+    },
+    "exposed_check|piper|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 3.4383208751678467,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|piper|white5|1|duration:3-5": {
+      "rows": 56,
+      "wins": 50,
+      "median": 2.432060718536377,
+      "pairs": 14,
+      "both": 12
+    },
+    "exposed_check|piper|clean|0|position:final": {
+      "rows": 32,
+      "wins": 25,
+      "median": 2.3344844579696655,
+      "pairs": 16,
+      "both": 9
+    },
+    "exposed_check|piper|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 23,
+      "median": 2.230334520339966,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|piper|clean|1|position:final": {
+      "rows": 32,
+      "wins": 25,
+      "median": 2.0855817794799805,
+      "pairs": 16,
+      "both": 9
+    },
+    "exposed_check|piper|white5|0|position:final": {
+      "rows": 32,
+      "wins": 25,
+      "median": 1.3016990423202515,
+      "pairs": 16,
+      "both": 9
+    },
+    "exposed_check|piper|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 24,
+      "median": 0.9697344899177551,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|piper|white5|1|position:final": {
+      "rows": 32,
+      "wins": 25,
+      "median": 1.6524218320846558,
+      "pairs": 16,
+      "both": 9
+    },
+    "exposed_check|piper|clean|0|duration:1-2": {
+      "rows": 18,
+      "wins": 13,
+      "median": 2.3344844579696655,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|clean|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 13,
+      "median": 2.7495909929275513,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|clean|1|duration:1-2": {
+      "rows": 18,
+      "wins": 13,
+      "median": 2.0855817794799805,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|duration:1-2": {
+      "rows": 18,
+      "wins": 14,
+      "median": 2.1998233795166016,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 3.1102300882339478,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|1|duration:1-2": {
+      "rows": 18,
+      "wins": 14,
+      "median": 1.772342562675476,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|all": {
+      "rows": 96,
+      "wins": 92,
+      "median": 3.8725967407226562,
+      "pairs": 48,
+      "both": 44
+    },
+    "exposed_check|kitten|clean|0|position:onset": {
+      "rows": 32,
+      "wins": 32,
+      "median": 3.993862509727478,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|kitten|clean|0|duration:3-5": {
+      "rows": 67,
+      "wins": 66,
+      "median": 4.08773946762085,
+      "pairs": 24,
+      "both": 23
+    },
+    "exposed_check|kitten|clean|-1|all": {
+      "rows": 96,
+      "wins": 91,
+      "median": 4.170824289321899,
+      "pairs": 48,
+      "both": 43
+    },
+    "exposed_check|kitten|clean|-1|position:onset": {
+      "rows": 32,
+      "wins": 32,
+      "median": 4.40225076675415,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|kitten|clean|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 66,
+      "median": 4.894238471984863,
+      "pairs": 24,
+      "both": 23
+    },
+    "exposed_check|kitten|clean|1|all": {
+      "rows": 96,
+      "wins": 90,
+      "median": 3.797903895378113,
+      "pairs": 48,
+      "both": 42
+    },
+    "exposed_check|kitten|clean|1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 3.2696449756622314,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|clean|1|duration:3-5": {
+      "rows": 67,
+      "wins": 61,
+      "median": 3.7155203819274902,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|white5|0|all": {
+      "rows": 96,
+      "wins": 77,
+      "median": 3.609026312828064,
+      "pairs": 48,
+      "both": 30
+    },
+    "exposed_check|kitten|white5|0|position:onset": {
+      "rows": 32,
+      "wins": 28,
+      "median": 4.037744879722595,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|white5|0|duration:3-5": {
+      "rows": 67,
+      "wins": 55,
+      "median": 3.569819927215576,
+      "pairs": 24,
+      "both": 18
+    },
+    "exposed_check|kitten|white5|-1|all": {
+      "rows": 96,
+      "wins": 80,
+      "median": 3.51521372795105,
+      "pairs": 48,
+      "both": 33
+    },
+    "exposed_check|kitten|white5|-1|position:onset": {
+      "rows": 32,
+      "wins": 31,
+      "median": 4.803937196731567,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|white5|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 57,
+      "median": 3.7154242992401123,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|white5|1|all": {
+      "rows": 96,
+      "wins": 78,
+      "median": 3.4281959533691406,
+      "pairs": 48,
+      "both": 31
+    },
+    "exposed_check|kitten|white5|1|position:onset": {
+      "rows": 32,
+      "wins": 28,
+      "median": 3.8983118534088135,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|white5|1|duration:3-5": {
+      "rows": 67,
+      "wins": 54,
+      "median": 3.442126750946045,
+      "pairs": 24,
+      "both": 18
+    },
+    "exposed_check|kitten|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 4.99896240234375,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|kitten|clean|0|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.8339911699295044,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|kitten|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 5.431385278701782,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|kitten|clean|-1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.8471224308013916,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|kitten|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 4.404667139053345,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|kitten|clean|1|duration:6+": {
+      "rows": 10,
+      "wins": 10,
+      "median": 1.6579058766365051,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|kitten|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 23,
+      "median": 3.0528403520584106,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|0|duration:6+": {
+      "rows": 10,
+      "wins": 7,
+      "median": 2.1943697929382324,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 23,
+      "median": 2.858673930168152,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|-1|duration:6+": {
+      "rows": 10,
+      "wins": 7,
+      "median": 2.2025279998779297,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 23,
+      "median": 2.944443464279175,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|1|duration:6+": {
+      "rows": 10,
+      "wins": 7,
+      "median": 2.3801616430282593,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|position:final": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.6351914405822754,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|0|duration:1-2": {
+      "rows": 19,
+      "wins": 18,
+      "median": 3.8999855518341064,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 30,
+      "median": 3.0626953840255737,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|clean|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 3.5237812995910645,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|clean|1|position:final": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.0195568799972534,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|1|duration:1-2": {
+      "rows": 19,
+      "wins": 19,
+      "median": 4.478438854217529,
+      "pairs": 4,
+      "both": 4
+    },
+    "exposed_check|kitten|white5|0|position:final": {
+      "rows": 32,
+      "wins": 26,
+      "median": 3.84918212890625,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|kitten|white5|0|duration:1-2": {
+      "rows": 19,
+      "wins": 15,
+      "median": 4.538348197937012,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 26,
+      "median": 3.3080166578292847,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|kitten|white5|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 16,
+      "median": 3.5428357124328613,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|white5|1|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 3.12582528591156,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|white5|1|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 4.830074310302734,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|clean|all_jitter": {
+      "common": 96,
+      "wins_all": 86,
+      "exact_positive": 92
+    },
+    "exposed_check|kitten|white5|all_jitter": {
+      "common": 96,
+      "wins_all": 76,
+      "exact_positive": 77
+    },
+    "exposed_check|piper|clean|all_jitter": {
+      "common": 92,
+      "wins_all": 79,
+      "exact_positive": 81
+    },
+    "exposed_check|piper|white5|all_jitter": {
+      "common": 92,
+      "wins_all": 77,
+      "exact_positive": 80
+    },
+    "inner_held|kitten|clean|all_jitter": {
+      "common": 120,
+      "wins_all": 111,
+      "exact_positive": 111
+    },
+    "inner_held|kitten|white5|all_jitter": {
+      "common": 120,
+      "wins_all": 101,
+      "exact_positive": 104
+    },
+    "inner_held|piper|clean|all_jitter": {
+      "common": 110,
+      "wins_all": 100,
+      "exact_positive": 102
+    },
+    "inner_held|piper|white5|all_jitter": {
+      "common": 110,
+      "wins_all": 97,
+      "exact_positive": 98
+    }
+  },
+  "zero": {
+    "inner_held|piper|clean|0|all": {
+      "rows": 110,
+      "wins": 102,
+      "median": 2.596224308013916,
+      "pairs": 55,
+      "both": 47
+    },
+    "inner_held|piper|clean|0|position:medial": {
+      "rows": 92,
+      "wins": 85,
+      "median": 2.524000406265259,
+      "pairs": 46,
+      "both": 39
+    },
+    "inner_held|piper|clean|0|duration:6+": {
+      "rows": 63,
+      "wins": 61,
+      "median": 2.8210177421569824,
+      "pairs": 20,
+      "both": 18
+    },
+    "inner_held|piper|clean|-1|all": {
+      "rows": 110,
+      "wins": 99,
+      "median": 2.4093765020370483,
+      "pairs": 55,
+      "both": 44
+    },
+    "inner_held|piper|clean|-1|position:medial": {
+      "rows": 92,
+      "wins": 83,
+      "median": 2.4093765020370483,
+      "pairs": 46,
+      "both": 37
+    },
+    "inner_held|piper|clean|-1|duration:6+": {
+      "rows": 63,
+      "wins": 59,
+      "median": 2.860006809234619,
+      "pairs": 20,
+      "both": 16
+    },
+    "inner_held|piper|clean|1|all": {
+      "rows": 110,
+      "wins": 101,
+      "median": 2.7245311737060547,
+      "pairs": 55,
+      "both": 46
+    },
+    "inner_held|piper|clean|1|position:medial": {
+      "rows": 92,
+      "wins": 85,
+      "median": 2.7662031650543213,
+      "pairs": 46,
+      "both": 39
+    },
+    "inner_held|piper|clean|1|duration:6+": {
+      "rows": 63,
+      "wins": 61,
+      "median": 3.069497585296631,
+      "pairs": 20,
+      "both": 18
+    },
+    "inner_held|piper|clean|0|duration:3-5": {
+      "rows": 42,
+      "wins": 37,
+      "median": 2.2312967777252197,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|clean|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 1.7891969680786133,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|clean|1|duration:3-5": {
+      "rows": 42,
+      "wins": 35,
+      "median": 2.3579294681549072,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|white5|0|all": {
+      "rows": 110,
+      "wins": 97,
+      "median": 2.5856668949127197,
+      "pairs": 55,
+      "both": 42
+    },
+    "inner_held|piper|white5|0|position:medial": {
+      "rows": 92,
+      "wins": 81,
+      "median": 2.512453317642212,
+      "pairs": 46,
+      "both": 35
+    },
+    "inner_held|piper|white5|0|duration:6+": {
+      "rows": 63,
+      "wins": 56,
+      "median": 2.6608471870422363,
+      "pairs": 20,
+      "both": 14
+    },
+    "inner_held|piper|white5|-1|all": {
+      "rows": 110,
+      "wins": 97,
+      "median": 2.346994161605835,
+      "pairs": 55,
+      "both": 42
+    },
+    "inner_held|piper|white5|-1|position:medial": {
+      "rows": 92,
+      "wins": 81,
+      "median": 2.346994161605835,
+      "pairs": 46,
+      "both": 35
+    },
+    "inner_held|piper|white5|-1|duration:6+": {
+      "rows": 63,
+      "wins": 57,
+      "median": 2.851022720336914,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|1|all": {
+      "rows": 110,
+      "wins": 97,
+      "median": 2.5374574661254883,
+      "pairs": 55,
+      "both": 42
+    },
+    "inner_held|piper|white5|1|position:medial": {
+      "rows": 92,
+      "wins": 82,
+      "median": 2.619391918182373,
+      "pairs": 46,
+      "both": 36
+    },
+    "inner_held|piper|white5|1|duration:6+": {
+      "rows": 63,
+      "wins": 58,
+      "median": 2.6581783294677734,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|0|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 2.1720597743988037,
+      "pairs": 9,
+      "both": 4
+    },
+    "inner_held|piper|white5|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 1.8318192958831787,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|white5|1|duration:3-5": {
+      "rows": 42,
+      "wins": 34,
+      "median": 2.268626570701599,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|clean|0|position:onset": {
+      "rows": 14,
+      "wins": 13,
+      "median": 2.19303035736084,
+      "pairs": 7,
+      "both": 6
+    },
+    "inner_held|piper|clean|-1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 2.370518684387207,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|clean|1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.6380919814109802,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|0|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.6575634479522705,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|-1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.6409525871276855,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|1|position:onset": {
+      "rows": 14,
+      "wins": 11,
+      "median": 1.5523613691329956,
+      "pairs": 7,
+      "both": 4
+    },
+    "inner_held|piper|clean|0|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 3.5372612476348877,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 3.2542200088500977,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.148878335952759,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|0|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 2.996490240097046,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 2.3070549964904785,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.1150903701782227,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 3.69995379447937,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 2.6024593114852905,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.155670404434204,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 3.7214455604553223,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 3.1489040851593018,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.064077138900757,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|0|all": {
+      "rows": 120,
+      "wins": 109,
+      "median": 2.756114959716797,
+      "pairs": 60,
+      "both": 49
+    },
+    "inner_held|kitten|clean|0|position:medial": {
+      "rows": 100,
+      "wins": 91,
+      "median": 2.5310728549957275,
+      "pairs": 50,
+      "both": 41
+    },
+    "inner_held|kitten|clean|0|duration:3-5": {
+      "rows": 87,
+      "wins": 77,
+      "median": 2.632596492767334,
+      "pairs": 35,
+      "both": 26
+    },
+    "inner_held|kitten|clean|-1|all": {
+      "rows": 120,
+      "wins": 110,
+      "median": 2.7422101497650146,
+      "pairs": 60,
+      "both": 50
+    },
+    "inner_held|kitten|clean|-1|position:medial": {
+      "rows": 100,
+      "wins": 92,
+      "median": 2.6409101486206055,
+      "pairs": 50,
+      "both": 42
+    },
+    "inner_held|kitten|clean|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 78,
+      "median": 2.7097630500793457,
+      "pairs": 35,
+      "both": 27
+    },
+    "inner_held|kitten|clean|1|all": {
+      "rows": 120,
+      "wins": 109,
+      "median": 2.558104991912842,
+      "pairs": 60,
+      "both": 49
+    },
+    "inner_held|kitten|clean|1|position:medial": {
+      "rows": 100,
+      "wins": 90,
+      "median": 2.5167300701141357,
+      "pairs": 50,
+      "both": 40
+    },
+    "inner_held|kitten|clean|1|duration:3-5": {
+      "rows": 87,
+      "wins": 77,
+      "median": 2.55191707611084,
+      "pairs": 35,
+      "both": 26
+    },
+    "inner_held|kitten|clean|0|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.3143253326416016,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.723193407058716,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|duration:1-2": {
+      "rows": 13,
+      "wins": 13,
+      "median": 2.9108142852783203,
+      "pairs": 3,
+      "both": 3
+    },
+    "inner_held|kitten|white5|0|all": {
+      "rows": 120,
+      "wins": 102,
+      "median": 2.27140212059021,
+      "pairs": 60,
+      "both": 43
+    },
+    "inner_held|kitten|white5|0|position:medial": {
+      "rows": 100,
+      "wins": 86,
+      "median": 2.234593391418457,
+      "pairs": 50,
+      "both": 37
+    },
+    "inner_held|kitten|white5|0|duration:3-5": {
+      "rows": 87,
+      "wins": 71,
+      "median": 2.2024245262145996,
+      "pairs": 35,
+      "both": 21
+    },
+    "inner_held|kitten|white5|-1|all": {
+      "rows": 120,
+      "wins": 103,
+      "median": 2.4504411220550537,
+      "pairs": 60,
+      "both": 43
+    },
+    "inner_held|kitten|white5|-1|position:medial": {
+      "rows": 100,
+      "wins": 86,
+      "median": 2.4080803394317627,
+      "pairs": 50,
+      "both": 36
+    },
+    "inner_held|kitten|white5|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 72,
+      "median": 2.361006736755371,
+      "pairs": 35,
+      "both": 22
+    },
+    "inner_held|kitten|white5|1|all": {
+      "rows": 120,
+      "wins": 103,
+      "median": 2.005333364009857,
+      "pairs": 60,
+      "both": 44
+    },
+    "inner_held|kitten|white5|1|position:medial": {
+      "rows": 100,
+      "wins": 87,
+      "median": 2.005333364009857,
+      "pairs": 50,
+      "both": 38
+    },
+    "inner_held|kitten|white5|1|duration:3-5": {
+      "rows": 87,
+      "wins": 72,
+      "median": 1.8859496116638184,
+      "pairs": 35,
+      "both": 23
+    },
+    "inner_held|kitten|white5|0|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 3.229367733001709,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|white5|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 2.6616082191467285,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 3.2412993907928467,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|clean|0|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.77677321434021,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|-1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.8986822366714478,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|1|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 2.413960576057434,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|0|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.691985011100769,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|-1|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 3.3279759883880615,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.206750273704529,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|0|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 3.0027016401290894,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|-1|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 3.1941754817962646,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|1|position:onset": {
+      "rows": 16,
+      "wins": 15,
+      "median": 1.7021411657333374,
+      "pairs": 8,
+      "both": 7
+    },
+    "inner_held|kitten|white5|0|position:onset": {
+      "rows": 16,
+      "wins": 12,
+      "median": 2.090254068374634,
+      "pairs": 8,
+      "both": 4
+    },
+    "inner_held|kitten|white5|-1|position:onset": {
+      "rows": 16,
+      "wins": 13,
+      "median": 2.3939645290374756,
+      "pairs": 8,
+      "both": 5
+    },
+    "inner_held|kitten|white5|1|position:onset": {
+      "rows": 16,
+      "wins": 12,
+      "median": 1.2854069471359253,
+      "pairs": 8,
+      "both": 4
+    },
+    "inner_held|kitten|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.23679518699646,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.166635036468506,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.112056016921997,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.356871128082275,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.271629333496094,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.647802829742432,
+      "pairs": 2,
+      "both": 2
+    },
+    "exposed_check|piper|clean|0|all": {
+      "rows": 92,
+      "wins": 87,
+      "median": 2.4166630506515503,
+      "pairs": 44,
+      "both": 40
+    },
+    "exposed_check|piper|clean|0|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 3.0097944736480713,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|clean|0|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.228105068206787,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|-1|all": {
+      "rows": 92,
+      "wins": 85,
+      "median": 1.8750760555267334,
+      "pairs": 44,
+      "both": 38
+    },
+    "exposed_check|piper|clean|-1|position:onset": {
+      "rows": 28,
+      "wins": 25,
+      "median": 3.1667197942733765,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|clean|-1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 2.929129123687744,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|1|all": {
+      "rows": 92,
+      "wins": 84,
+      "median": 2.5723572969436646,
+      "pairs": 44,
+      "both": 36
+    },
+    "exposed_check|piper|clean|1|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 3.020413041114807,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|clean|1|duration:6+": {
+      "rows": 18,
+      "wins": 18,
+      "median": 3.7303253412246704,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|all": {
+      "rows": 92,
+      "wins": 83,
+      "median": 2.130082130432129,
+      "pairs": 44,
+      "both": 35
+    },
+    "exposed_check|piper|white5|0|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 3.2026474475860596,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|white5|0|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.1303515434265137,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|-1|all": {
+      "rows": 92,
+      "wins": 81,
+      "median": 1.7408257722854614,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|white5|-1|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 2.8306450843811035,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|white5|-1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 2.415245532989502,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|1|all": {
+      "rows": 92,
+      "wins": 82,
+      "median": 2.2844029664993286,
+      "pairs": 44,
+      "both": 34
+    },
+    "exposed_check|piper|white5|1|position:onset": {
+      "rows": 28,
+      "wins": 25,
+      "median": 3.5265125036239624,
+      "pairs": 12,
+      "both": 9
+    },
+    "exposed_check|piper|white5|1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.5665194988250732,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 2.9912997484207153,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|0|duration:3-5": {
+      "rows": 56,
+      "wins": 54,
+      "median": 2.442921757698059,
+      "pairs": 14,
+      "both": 14
+    },
+    "exposed_check|piper|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 2.8206253051757812,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 53,
+      "median": 1.7297717332839966,
+      "pairs": 14,
+      "both": 13
+    },
+    "exposed_check|piper|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.4254865646362305,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|piper|clean|1|duration:3-5": {
+      "rows": 56,
+      "wins": 51,
+      "median": 2.75309157371521,
+      "pairs": 14,
+      "both": 12
+    },
+    "exposed_check|piper|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.5198147296905518,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|piper|white5|0|duration:3-5": {
+      "rows": 56,
+      "wins": 50,
+      "median": 1.9196768999099731,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 31,
+      "median": 2.0957523584365845,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|piper|white5|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 48,
+      "median": 1.7774336338043213,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.6817290782928467,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|piper|white5|1|duration:3-5": {
+      "rows": 56,
+      "wins": 49,
+      "median": 2.221652030944824,
+      "pairs": 14,
+      "both": 10
+    },
+    "exposed_check|piper|clean|0|position:final": {
+      "rows": 32,
+      "wins": 29,
+      "median": 1.3232184648513794,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|piper|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 0.990329384803772,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|piper|clean|1|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 1.4384111166000366,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|piper|white5|0|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 1.2820420265197754,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|piper|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 24,
+      "median": 0.9112088680267334,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|piper|white5|1|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 1.4868711829185486,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|piper|clean|0|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.0215388536453247,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|clean|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 0.9931080341339111,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|clean|1|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 1.4771674871444702,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.7022464275360107,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.6693329811096191,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|white5|1|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.7707234621047974,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|all": {
+      "rows": 96,
+      "wins": 85,
+      "median": 2.840874433517456,
+      "pairs": 48,
+      "both": 37
+    },
+    "exposed_check|kitten|clean|0|position:onset": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.1859651803970337,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|0|duration:3-5": {
+      "rows": 67,
+      "wins": 60,
+      "median": 3.234527349472046,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|clean|-1|all": {
+      "rows": 96,
+      "wins": 88,
+      "median": 3.022542119026184,
+      "pairs": 48,
+      "both": 40
+    },
+    "exposed_check|kitten|clean|-1|position:onset": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.2911285161972046,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 63,
+      "median": 3.444528579711914,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|clean|1|all": {
+      "rows": 96,
+      "wins": 89,
+      "median": 2.7235493659973145,
+      "pairs": 48,
+      "both": 41
+    },
+    "exposed_check|kitten|clean|1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 3.064445376396179,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|clean|1|duration:3-5": {
+      "rows": 67,
+      "wins": 62,
+      "median": 3.054579496383667,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|white5|0|all": {
+      "rows": 96,
+      "wins": 81,
+      "median": 2.7324646711349487,
+      "pairs": 48,
+      "both": 33
+    },
+    "exposed_check|kitten|white5|0|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.8169227838516235,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|0|duration:3-5": {
+      "rows": 67,
+      "wins": 59,
+      "median": 3.1123247146606445,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|white5|-1|all": {
+      "rows": 96,
+      "wins": 79,
+      "median": 2.799167513847351,
+      "pairs": 48,
+      "both": 34
+    },
+    "exposed_check|kitten|white5|-1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 3.2271164655685425,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|white5|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 56,
+      "median": 3.055952548980713,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|white5|1|all": {
+      "rows": 96,
+      "wins": 82,
+      "median": 2.350123167037964,
+      "pairs": 48,
+      "both": 35
+    },
+    "exposed_check|kitten|white5|1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.388136386871338,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|1|duration:3-5": {
+      "rows": 67,
+      "wins": 59,
+      "median": 2.298625946044922,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 26,
+      "median": 3.4108368158340454,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|kitten|clean|0|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.6733472347259521,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 28,
+      "median": 3.6539676189422607,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|clean|-1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.5598531365394592,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|kitten|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 27,
+      "median": 2.955272674560547,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|clean|1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.6183301210403442,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 24,
+      "median": 2.7128721475601196,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|0|duration:6+": {
+      "rows": 10,
+      "wins": 6,
+      "median": 2.13148832321167,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 22,
+      "median": 2.6358747482299805,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|-1|duration:6+": {
+      "rows": 10,
+      "wins": 6,
+      "median": 1.9333462119102478,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 24,
+      "median": 2.43844735622406,
+      "pairs": 16,
+      "both": 9
+    },
+    "exposed_check|kitten|white5|1|duration:6+": {
+      "rows": 10,
+      "wins": 7,
+      "median": 2.247363328933716,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 2.2620960474014282,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|clean|0|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 2.2056803703308105,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 29,
+      "median": 2.073360562324524,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|kitten|clean|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 2.006222724914551,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|clean|1|position:final": {
+      "rows": 32,
+      "wins": 32,
+      "median": 2.5013482570648193,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|kitten|clean|1|duration:1-2": {
+      "rows": 19,
+      "wins": 19,
+      "median": 2.5693130493164062,
+      "pairs": 4,
+      "both": 4
+    },
+    "exposed_check|kitten|white5|0|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 2.408549189567566,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|white5|0|duration:1-2": {
+      "rows": 19,
+      "wins": 16,
+      "median": 2.182201862335205,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 2.596691131591797,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|white5|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 2.781764507293701,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|white5|1|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 2.2388412952423096,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|white5|1|duration:1-2": {
+      "rows": 19,
+      "wins": 16,
+      "median": 2.5871081352233887,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|clean|all_jitter": {
+      "common": 96,
+      "wins_all": 83,
+      "exact_positive": 85
+    },
+    "exposed_check|kitten|white5|all_jitter": {
+      "common": 96,
+      "wins_all": 77,
+      "exact_positive": 81
+    },
+    "exposed_check|piper|clean|all_jitter": {
+      "common": 92,
+      "wins_all": 80,
+      "exact_positive": 87
+    },
+    "exposed_check|piper|white5|all_jitter": {
+      "common": 92,
+      "wins_all": 78,
+      "exact_positive": 83
+    },
+    "inner_held|kitten|clean|all_jitter": {
+      "common": 120,
+      "wins_all": 105,
+      "exact_positive": 109
+    },
+    "inner_held|kitten|white5|all_jitter": {
+      "common": 120,
+      "wins_all": 97,
+      "exact_positive": 102
+    },
+    "inner_held|piper|clean|all_jitter": {
+      "common": 110,
+      "wins_all": 93,
+      "exact_positive": 102
+    },
+    "inner_held|piper|white5|all_jitter": {
+      "common": 110,
+      "wins_all": 89,
+      "exact_positive": 97
+    }
+  },
+  "max": {
+    "inner_held|piper|clean|0|all": {
+      "rows": 110,
+      "wins": 100,
+      "median": 2.619741439819336,
+      "pairs": 55,
+      "both": 45
+    },
+    "inner_held|piper|clean|0|position:medial": {
+      "rows": 92,
+      "wins": 83,
+      "median": 2.58396053314209,
+      "pairs": 46,
+      "both": 37
+    },
+    "inner_held|piper|clean|0|duration:6+": {
+      "rows": 63,
+      "wins": 60,
+      "median": 2.929149627685547,
+      "pairs": 20,
+      "both": 17
+    },
+    "inner_held|piper|clean|-1|all": {
+      "rows": 110,
+      "wins": 96,
+      "median": 2.4302310943603516,
+      "pairs": 55,
+      "both": 41
+    },
+    "inner_held|piper|clean|-1|position:medial": {
+      "rows": 92,
+      "wins": 81,
+      "median": 2.424649715423584,
+      "pairs": 46,
+      "both": 35
+    },
+    "inner_held|piper|clean|-1|duration:6+": {
+      "rows": 63,
+      "wins": 56,
+      "median": 2.985506057739258,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|clean|1|all": {
+      "rows": 110,
+      "wins": 100,
+      "median": 2.7868854999542236,
+      "pairs": 55,
+      "both": 46
+    },
+    "inner_held|piper|clean|1|position:medial": {
+      "rows": 92,
+      "wins": 85,
+      "median": 2.7868854999542236,
+      "pairs": 46,
+      "both": 39
+    },
+    "inner_held|piper|clean|1|duration:6+": {
+      "rows": 63,
+      "wins": 60,
+      "median": 2.941262722015381,
+      "pairs": 20,
+      "both": 17
+    },
+    "inner_held|piper|clean|0|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 2.413652777671814,
+      "pairs": 9,
+      "both": 4
+    },
+    "inner_held|piper|clean|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 2.1401588916778564,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|clean|1|duration:3-5": {
+      "rows": 42,
+      "wins": 35,
+      "median": 2.4945459365844727,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|white5|0|all": {
+      "rows": 110,
+      "wins": 98,
+      "median": 2.554304838180542,
+      "pairs": 55,
+      "both": 43
+    },
+    "inner_held|piper|white5|0|position:medial": {
+      "rows": 92,
+      "wins": 82,
+      "median": 2.554304838180542,
+      "pairs": 46,
+      "both": 36
+    },
+    "inner_held|piper|white5|0|duration:6+": {
+      "rows": 63,
+      "wins": 57,
+      "median": 2.701812505722046,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|-1|all": {
+      "rows": 110,
+      "wins": 96,
+      "median": 2.5113184452056885,
+      "pairs": 55,
+      "both": 41
+    },
+    "inner_held|piper|white5|-1|position:medial": {
+      "rows": 92,
+      "wins": 80,
+      "median": 2.4783031940460205,
+      "pairs": 46,
+      "both": 34
+    },
+    "inner_held|piper|white5|-1|duration:6+": {
+      "rows": 63,
+      "wins": 58,
+      "median": 3.0536491870880127,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|1|all": {
+      "rows": 110,
+      "wins": 97,
+      "median": 2.487241506576538,
+      "pairs": 55,
+      "both": 42
+    },
+    "inner_held|piper|white5|1|position:medial": {
+      "rows": 92,
+      "wins": 83,
+      "median": 2.531938910484314,
+      "pairs": 46,
+      "both": 37
+    },
+    "inner_held|piper|white5|1|duration:6+": {
+      "rows": 63,
+      "wins": 56,
+      "median": 2.4775619506835938,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|0|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 2.42690110206604,
+      "pairs": 9,
+      "both": 4
+    },
+    "inner_held|piper|white5|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 34,
+      "median": 1.9869464635849,
+      "pairs": 9,
+      "both": 4
+    },
+    "inner_held|piper|white5|1|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 2.382189989089966,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|clean|0|position:onset": {
+      "rows": 14,
+      "wins": 13,
+      "median": 2.001505970954895,
+      "pairs": 7,
+      "both": 6
+    },
+    "inner_held|piper|clean|-1|position:onset": {
+      "rows": 14,
+      "wins": 11,
+      "median": 2.2387017011642456,
+      "pairs": 7,
+      "both": 4
+    },
+    "inner_held|piper|clean|1|position:onset": {
+      "rows": 14,
+      "wins": 11,
+      "median": 1.5948350429534912,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|0|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.8003085255622864,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|-1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.9477496147155762,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|1|position:onset": {
+      "rows": 14,
+      "wins": 10,
+      "median": 1.484706461429596,
+      "pairs": 7,
+      "both": 3
+    },
+    "inner_held|piper|clean|0|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 3.607126235961914,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 3.4810054302215576,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.155660390853882,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|0|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.1493330001831055,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 2.5160422325134277,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.0525269508361816,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 3.9106087684631348,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 2.785301685333252,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.348127126693726,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 3.9021482467651367,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 3.035835862159729,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.449579477310181,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|0|all": {
+      "rows": 120,
+      "wins": 111,
+      "median": 2.618013620376587,
+      "pairs": 60,
+      "both": 51
+    },
+    "inner_held|kitten|clean|0|position:medial": {
+      "rows": 100,
+      "wins": 93,
+      "median": 2.5564008951187134,
+      "pairs": 50,
+      "both": 43
+    },
+    "inner_held|kitten|clean|0|duration:3-5": {
+      "rows": 87,
+      "wins": 79,
+      "median": 2.5838730335235596,
+      "pairs": 35,
+      "both": 28
+    },
+    "inner_held|kitten|clean|-1|all": {
+      "rows": 120,
+      "wins": 110,
+      "median": 2.8343634605407715,
+      "pairs": 60,
+      "both": 50
+    },
+    "inner_held|kitten|clean|-1|position:medial": {
+      "rows": 100,
+      "wins": 92,
+      "median": 2.7385382652282715,
+      "pairs": 50,
+      "both": 42
+    },
+    "inner_held|kitten|clean|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 78,
+      "median": 2.7822375297546387,
+      "pairs": 35,
+      "both": 27
+    },
+    "inner_held|kitten|clean|1|all": {
+      "rows": 120,
+      "wins": 110,
+      "median": 2.6665210723876953,
+      "pairs": 60,
+      "both": 50
+    },
+    "inner_held|kitten|clean|1|position:medial": {
+      "rows": 100,
+      "wins": 92,
+      "median": 2.566136360168457,
+      "pairs": 50,
+      "both": 42
+    },
+    "inner_held|kitten|clean|1|duration:3-5": {
+      "rows": 87,
+      "wins": 78,
+      "median": 2.3917899131774902,
+      "pairs": 35,
+      "both": 27
+    },
+    "inner_held|kitten|clean|0|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.319387197494507,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.49186372756958,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.4185497760772705,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|white5|0|all": {
+      "rows": 120,
+      "wins": 102,
+      "median": 2.528585195541382,
+      "pairs": 60,
+      "both": 43
+    },
+    "inner_held|kitten|white5|0|position:medial": {
+      "rows": 100,
+      "wins": 86,
+      "median": 2.4455806016921997,
+      "pairs": 50,
+      "both": 37
+    },
+    "inner_held|kitten|white5|0|duration:3-5": {
+      "rows": 87,
+      "wins": 72,
+      "median": 2.4340147972106934,
+      "pairs": 35,
+      "both": 22
+    },
+    "inner_held|kitten|white5|-1|all": {
+      "rows": 120,
+      "wins": 106,
+      "median": 2.6430823802948,
+      "pairs": 60,
+      "both": 46
+    },
+    "inner_held|kitten|white5|-1|position:medial": {
+      "rows": 100,
+      "wins": 89,
+      "median": 2.604072332382202,
+      "pairs": 50,
+      "both": 39
+    },
+    "inner_held|kitten|white5|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 75,
+      "median": 2.6122021675109863,
+      "pairs": 35,
+      "both": 24
+    },
+    "inner_held|kitten|white5|1|all": {
+      "rows": 120,
+      "wins": 101,
+      "median": 2.129406213760376,
+      "pairs": 60,
+      "both": 42
+    },
+    "inner_held|kitten|white5|1|position:medial": {
+      "rows": 100,
+      "wins": 86,
+      "median": 2.129406213760376,
+      "pairs": 50,
+      "both": 37
+    },
+    "inner_held|kitten|white5|1|duration:3-5": {
+      "rows": 87,
+      "wins": 71,
+      "median": 1.9442451000213623,
+      "pairs": 35,
+      "both": 23
+    },
+    "inner_held|kitten|white5|0|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 3.2445268630981445,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|white5|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 2.7454781532287598,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 2.8222765922546387,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|clean|0|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.694730520248413,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|-1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.8449857234954834,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.5964884757995605,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|0|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 2.7986555099487305,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|-1|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 3.3020294904708862,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|1|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 2.2903740406036377,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|0|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 2.9579410552978516,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|-1|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 3.3579553365707397,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|1|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 1.575758695602417,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|white5|0|position:onset": {
+      "rows": 16,
+      "wins": 12,
+      "median": 2.130344867706299,
+      "pairs": 8,
+      "both": 4
+    },
+    "inner_held|kitten|white5|-1|position:onset": {
+      "rows": 16,
+      "wins": 13,
+      "median": 2.621490716934204,
+      "pairs": 8,
+      "both": 5
+    },
+    "inner_held|kitten|white5|1|position:onset": {
+      "rows": 16,
+      "wins": 11,
+      "median": 1.342550277709961,
+      "pairs": 8,
+      "both": 3
+    },
+    "inner_held|kitten|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.2833967208862305,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.403679370880127,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.9861531257629395,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.488736867904663,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.498713731765747,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.759381055831909,
+      "pairs": 2,
+      "both": 2
+    },
+    "exposed_check|piper|clean|0|all": {
+      "rows": 92,
+      "wins": 86,
+      "median": 2.315242886543274,
+      "pairs": 44,
+      "both": 39
+    },
+    "exposed_check|piper|clean|0|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 2.917744278907776,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|clean|0|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.085399031639099,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|-1|all": {
+      "rows": 92,
+      "wins": 84,
+      "median": 1.8960278034210205,
+      "pairs": 44,
+      "both": 37
+    },
+    "exposed_check|piper|clean|-1|position:onset": {
+      "rows": 28,
+      "wins": 25,
+      "median": 2.9898418188095093,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|clean|-1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 2.579127073287964,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|1|all": {
+      "rows": 92,
+      "wins": 86,
+      "median": 2.439952850341797,
+      "pairs": 44,
+      "both": 38
+    },
+    "exposed_check|piper|clean|1|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 2.930240035057068,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|clean|1|duration:6+": {
+      "rows": 18,
+      "wins": 18,
+      "median": 3.6128419637680054,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|all": {
+      "rows": 92,
+      "wins": 84,
+      "median": 1.9159640669822693,
+      "pairs": 44,
+      "both": 36
+    },
+    "exposed_check|piper|white5|0|position:onset": {
+      "rows": 28,
+      "wins": 27,
+      "median": 3.194318175315857,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|white5|0|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 2.9369211196899414,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|-1|all": {
+      "rows": 92,
+      "wins": 83,
+      "median": 1.611341953277588,
+      "pairs": 44,
+      "both": 35
+    },
+    "exposed_check|piper|white5|-1|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 2.676693558692932,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|white5|-1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 2.249398708343506,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|1|all": {
+      "rows": 92,
+      "wins": 84,
+      "median": 2.3172266483306885,
+      "pairs": 44,
+      "both": 36
+    },
+    "exposed_check|piper|white5|1|position:onset": {
+      "rows": 28,
+      "wins": 27,
+      "median": 3.5154874324798584,
+      "pairs": 12,
+      "both": 11
+    },
+    "exposed_check|piper|white5|1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.4345896244049072,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 2.8820319175720215,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|0|duration:3-5": {
+      "rows": 56,
+      "wins": 54,
+      "median": 2.3050074577331543,
+      "pairs": 14,
+      "both": 14
+    },
+    "exposed_check|piper|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 2.724731683731079,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 52,
+      "median": 1.7383217811584473,
+      "pairs": 14,
+      "both": 12
+    },
+    "exposed_check|piper|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 3.3713923692703247,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|1|duration:3-5": {
+      "rows": 56,
+      "wins": 53,
+      "median": 2.584149718284607,
+      "pairs": 14,
+      "both": 13
+    },
+    "exposed_check|piper|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.527167558670044,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|piper|white5|0|duration:3-5": {
+      "rows": 56,
+      "wins": 51,
+      "median": 1.784866988658905,
+      "pairs": 14,
+      "both": 12
+    },
+    "exposed_check|piper|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 31,
+      "median": 2.0675039887428284,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|piper|white5|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 50,
+      "median": 1.651930332183838,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.627056360244751,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|piper|white5|1|duration:3-5": {
+      "rows": 56,
+      "wins": 51,
+      "median": 2.183977723121643,
+      "pairs": 14,
+      "both": 12
+    },
+    "exposed_check|piper|clean|0|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 1.308866262435913,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|piper|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 0.921635627746582,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|piper|clean|1|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 1.5513571500778198,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|piper|white5|0|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 1.0878715515136719,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|piper|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 26,
+      "median": 0.9541522264480591,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|piper|white5|1|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 1.4615875482559204,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|piper|clean|0|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 1.1976457834243774,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|clean|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 1.1563637256622314,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|clean|1|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 1.701491117477417,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.2614505290985107,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.0908498764038086,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|white5|1|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.6147161722183228,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|all": {
+      "rows": 96,
+      "wins": 86,
+      "median": 2.716752529144287,
+      "pairs": 48,
+      "both": 38
+    },
+    "exposed_check|kitten|clean|0|position:onset": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.1953400373458862,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|0|duration:3-5": {
+      "rows": 67,
+      "wins": 61,
+      "median": 3.2177224159240723,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|clean|-1|all": {
+      "rows": 96,
+      "wins": 89,
+      "median": 2.8684675693511963,
+      "pairs": 48,
+      "both": 41
+    },
+    "exposed_check|kitten|clean|-1|position:onset": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.0362722873687744,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 64,
+      "median": 3.3582077026367188,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|clean|1|all": {
+      "rows": 96,
+      "wins": 88,
+      "median": 2.6595358848571777,
+      "pairs": 48,
+      "both": 40
+    },
+    "exposed_check|kitten|clean|1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.803092122077942,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|clean|1|duration:3-5": {
+      "rows": 67,
+      "wins": 62,
+      "median": 3.010124683380127,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|white5|0|all": {
+      "rows": 96,
+      "wins": 81,
+      "median": 2.680972456932068,
+      "pairs": 48,
+      "both": 33
+    },
+    "exposed_check|kitten|white5|0|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 3.0581161975860596,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|0|duration:3-5": {
+      "rows": 67,
+      "wins": 59,
+      "median": 2.948890447616577,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|white5|-1|all": {
+      "rows": 96,
+      "wins": 80,
+      "median": 2.692532539367676,
+      "pairs": 48,
+      "both": 34
+    },
+    "exposed_check|kitten|white5|-1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 3.1233848333358765,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 57,
+      "median": 3.0132992267608643,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|white5|1|all": {
+      "rows": 96,
+      "wins": 81,
+      "median": 2.2712422609329224,
+      "pairs": 48,
+      "both": 35
+    },
+    "exposed_check|kitten|white5|1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.32638943195343,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|1|duration:3-5": {
+      "rows": 67,
+      "wins": 58,
+      "median": 2.270103931427002,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 27,
+      "median": 3.4510409832000732,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|clean|0|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.5671601295471191,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 29,
+      "median": 3.4974844455718994,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|kitten|clean|-1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.7076905965805054,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|kitten|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 27,
+      "median": 3.067185163497925,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|clean|1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.4293206930160522,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 24,
+      "median": 2.49620521068573,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|0|duration:6+": {
+      "rows": 10,
+      "wins": 6,
+      "median": 2.142487645149231,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 22,
+      "median": 2.4253804683685303,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|-1|duration:6+": {
+      "rows": 10,
+      "wins": 6,
+      "median": 2.0066077709198,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 25,
+      "median": 2.2934991121292114,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|kitten|white5|1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 2.0720274448394775,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 2.0590367317199707,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|clean|0|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 2.1323838233947754,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 29,
+      "median": 2.137009024620056,
+      "pairs": 16,
+      "both": 13
+    },
+    "exposed_check|kitten|clean|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 2.060750961303711,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|clean|1|position:final": {
+      "rows": 32,
+      "wins": 31,
+      "median": 2.3883084058761597,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|1|duration:1-2": {
+      "rows": 19,
+      "wins": 18,
+      "median": 2.6238601207733154,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|white5|0|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 2.5380953550338745,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|white5|0|duration:1-2": {
+      "rows": 19,
+      "wins": 16,
+      "median": 2.2630269527435303,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 2.495621681213379,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|white5|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 2.5591301918029785,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|white5|1|position:final": {
+      "rows": 32,
+      "wins": 26,
+      "median": 2.24654757976532,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|white5|1|duration:1-2": {
+      "rows": 19,
+      "wins": 15,
+      "median": 2.886521816253662,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|clean|all_jitter": {
+      "common": 96,
+      "wins_all": 84,
+      "exact_positive": 86
+    },
+    "exposed_check|kitten|white5|all_jitter": {
+      "common": 96,
+      "wins_all": 75,
+      "exact_positive": 81
+    },
+    "exposed_check|piper|clean|all_jitter": {
+      "common": 92,
+      "wins_all": 80,
+      "exact_positive": 86
+    },
+    "exposed_check|piper|white5|all_jitter": {
+      "common": 92,
+      "wins_all": 81,
+      "exact_positive": 84
+    },
+    "inner_held|kitten|clean|all_jitter": {
+      "common": 120,
+      "wins_all": 108,
+      "exact_positive": 111
+    },
+    "inner_held|kitten|white5|all_jitter": {
+      "common": 120,
+      "wins_all": 97,
+      "exact_positive": 102
+    },
+    "inner_held|piper|clean|all_jitter": {
+      "common": 110,
+      "wins_all": 91,
+      "exact_positive": 100
+    },
+    "inner_held|piper|white5|all_jitter": {
+      "common": 110,
+      "wins_all": 91,
+      "exact_positive": 98
+    }
+  },
+  "moment": {
+    "inner_held|piper|clean|0|all": {
+      "rows": 110,
+      "wins": 101,
+      "median": 2.7108066082000732,
+      "pairs": 55,
+      "both": 47
+    },
+    "inner_held|piper|clean|0|position:medial": {
+      "rows": 92,
+      "wins": 85,
+      "median": 2.680370330810547,
+      "pairs": 46,
+      "both": 39
+    },
+    "inner_held|piper|clean|0|duration:6+": {
+      "rows": 63,
+      "wins": 61,
+      "median": 2.971283197402954,
+      "pairs": 20,
+      "both": 18
+    },
+    "inner_held|piper|clean|-1|all": {
+      "rows": 110,
+      "wins": 99,
+      "median": 2.4502713680267334,
+      "pairs": 55,
+      "both": 44
+    },
+    "inner_held|piper|clean|-1|position:medial": {
+      "rows": 92,
+      "wins": 83,
+      "median": 2.4502713680267334,
+      "pairs": 46,
+      "both": 37
+    },
+    "inner_held|piper|clean|-1|duration:6+": {
+      "rows": 63,
+      "wins": 58,
+      "median": 2.851062774658203,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|clean|1|all": {
+      "rows": 110,
+      "wins": 102,
+      "median": 2.6915661096572876,
+      "pairs": 55,
+      "both": 47
+    },
+    "inner_held|piper|clean|1|position:medial": {
+      "rows": 92,
+      "wins": 86,
+      "median": 2.7179722785949707,
+      "pairs": 46,
+      "both": 40
+    },
+    "inner_held|piper|clean|1|duration:6+": {
+      "rows": 63,
+      "wins": 62,
+      "median": 3.1080827713012695,
+      "pairs": 20,
+      "both": 19
+    },
+    "inner_held|piper|clean|0|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 1.9829403758049011,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|clean|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 37,
+      "median": 1.528366506099701,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|clean|1|duration:3-5": {
+      "rows": 42,
+      "wins": 35,
+      "median": 2.3693668842315674,
+      "pairs": 9,
+      "both": 6
+    },
+    "inner_held|piper|white5|0|all": {
+      "rows": 110,
+      "wins": 99,
+      "median": 2.4466923475265503,
+      "pairs": 55,
+      "both": 44
+    },
+    "inner_held|piper|white5|0|position:medial": {
+      "rows": 92,
+      "wins": 82,
+      "median": 2.5028953552246094,
+      "pairs": 46,
+      "both": 36
+    },
+    "inner_held|piper|white5|0|duration:6+": {
+      "rows": 63,
+      "wins": 58,
+      "median": 2.6601152420043945,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|-1|all": {
+      "rows": 110,
+      "wins": 96,
+      "median": 2.2915170192718506,
+      "pairs": 55,
+      "both": 41
+    },
+    "inner_held|piper|white5|-1|position:medial": {
+      "rows": 92,
+      "wins": 80,
+      "median": 2.347056031227112,
+      "pairs": 46,
+      "both": 34
+    },
+    "inner_held|piper|white5|-1|duration:6+": {
+      "rows": 63,
+      "wins": 57,
+      "median": 2.6739063262939453,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|1|all": {
+      "rows": 110,
+      "wins": 98,
+      "median": 2.518649101257324,
+      "pairs": 55,
+      "both": 43
+    },
+    "inner_held|piper|white5|1|position:medial": {
+      "rows": 92,
+      "wins": 83,
+      "median": 2.566962957382202,
+      "pairs": 46,
+      "both": 37
+    },
+    "inner_held|piper|white5|1|duration:6+": {
+      "rows": 63,
+      "wins": 58,
+      "median": 2.647792339324951,
+      "pairs": 20,
+      "both": 15
+    },
+    "inner_held|piper|white5|0|duration:3-5": {
+      "rows": 42,
+      "wins": 36,
+      "median": 2.2445285320281982,
+      "pairs": 9,
+      "both": 4
+    },
+    "inner_held|piper|white5|-1|duration:3-5": {
+      "rows": 42,
+      "wins": 35,
+      "median": 1.5999858975410461,
+      "pairs": 9,
+      "both": 4
+    },
+    "inner_held|piper|white5|1|duration:3-5": {
+      "rows": 42,
+      "wins": 35,
+      "median": 2.1597167253494263,
+      "pairs": 9,
+      "both": 5
+    },
+    "inner_held|piper|clean|0|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.8094600439071655,
+      "pairs": 7,
+      "both": 6
+    },
+    "inner_held|piper|clean|-1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 2.1569023728370667,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|clean|1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.5261355638504028,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|0|position:onset": {
+      "rows": 14,
+      "wins": 13,
+      "median": 1.6529694199562073,
+      "pairs": 7,
+      "both": 6
+    },
+    "inner_held|piper|white5|-1|position:onset": {
+      "rows": 14,
+      "wins": 12,
+      "median": 1.5716499090194702,
+      "pairs": 7,
+      "both": 5
+    },
+    "inner_held|piper|white5|1|position:onset": {
+      "rows": 14,
+      "wins": 11,
+      "median": 1.3798883557319641,
+      "pairs": 7,
+      "both": 4
+    },
+    "inner_held|piper|clean|0|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 3.692871570587158,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 2.930785655975342,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 2.919320583343506,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|0|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.023038864135742,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|-1|duration:1-2": {
+      "rows": 5,
+      "wins": 4,
+      "median": 2.0609006881713867,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|white5|1|duration:1-2": {
+      "rows": 5,
+      "wins": 5,
+      "median": 3.1893887519836426,
+      "pairs": 0,
+      "both": 0
+    },
+    "inner_held|piper|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 3.576199769973755,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 2.371438145637512,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.179454803466797,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.036095976829529,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 2.8133890628814697,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|piper|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.334001064300537,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|0|all": {
+      "rows": 120,
+      "wins": 111,
+      "median": 2.8062020540237427,
+      "pairs": 60,
+      "both": 51
+    },
+    "inner_held|kitten|clean|0|position:medial": {
+      "rows": 100,
+      "wins": 93,
+      "median": 2.6930012702941895,
+      "pairs": 50,
+      "both": 43
+    },
+    "inner_held|kitten|clean|0|duration:3-5": {
+      "rows": 87,
+      "wins": 79,
+      "median": 2.700768232345581,
+      "pairs": 35,
+      "both": 28
+    },
+    "inner_held|kitten|clean|-1|all": {
+      "rows": 120,
+      "wins": 110,
+      "median": 2.6899585723876953,
+      "pairs": 60,
+      "both": 50
+    },
+    "inner_held|kitten|clean|-1|position:medial": {
+      "rows": 100,
+      "wins": 92,
+      "median": 2.6224753856658936,
+      "pairs": 50,
+      "both": 42
+    },
+    "inner_held|kitten|clean|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 78,
+      "median": 2.6288158893585205,
+      "pairs": 35,
+      "both": 27
+    },
+    "inner_held|kitten|clean|1|all": {
+      "rows": 120,
+      "wins": 108,
+      "median": 2.393439292907715,
+      "pairs": 60,
+      "both": 48
+    },
+    "inner_held|kitten|clean|1|position:medial": {
+      "rows": 100,
+      "wins": 89,
+      "median": 2.385267496109009,
+      "pairs": 50,
+      "both": 39
+    },
+    "inner_held|kitten|clean|1|duration:3-5": {
+      "rows": 87,
+      "wins": 76,
+      "median": 2.391439914703369,
+      "pairs": 35,
+      "both": 25
+    },
+    "inner_held|kitten|clean|0|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.4691524505615234,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 3.809757709503174,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 2.7942557334899902,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|white5|0|all": {
+      "rows": 120,
+      "wins": 101,
+      "median": 2.335165500640869,
+      "pairs": 60,
+      "both": 42
+    },
+    "inner_held|kitten|white5|0|position:medial": {
+      "rows": 100,
+      "wins": 85,
+      "median": 2.3102282285690308,
+      "pairs": 50,
+      "both": 36
+    },
+    "inner_held|kitten|white5|0|duration:3-5": {
+      "rows": 87,
+      "wins": 71,
+      "median": 2.306244373321533,
+      "pairs": 35,
+      "both": 21
+    },
+    "inner_held|kitten|white5|-1|all": {
+      "rows": 120,
+      "wins": 105,
+      "median": 2.5525423288345337,
+      "pairs": 60,
+      "both": 45
+    },
+    "inner_held|kitten|white5|-1|position:medial": {
+      "rows": 100,
+      "wins": 88,
+      "median": 2.422604203224182,
+      "pairs": 50,
+      "both": 38
+    },
+    "inner_held|kitten|white5|-1|duration:3-5": {
+      "rows": 87,
+      "wins": 74,
+      "median": 2.3938231468200684,
+      "pairs": 35,
+      "both": 24
+    },
+    "inner_held|kitten|white5|1|all": {
+      "rows": 120,
+      "wins": 104,
+      "median": 2.0015828609466553,
+      "pairs": 60,
+      "both": 44
+    },
+    "inner_held|kitten|white5|1|position:medial": {
+      "rows": 100,
+      "wins": 88,
+      "median": 2.0015828609466553,
+      "pairs": 50,
+      "both": 38
+    },
+    "inner_held|kitten|white5|1|duration:3-5": {
+      "rows": 87,
+      "wins": 75,
+      "median": 1.9083819389343262,
+      "pairs": 35,
+      "both": 25
+    },
+    "inner_held|kitten|white5|0|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 3.59002685546875,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|white5|-1|duration:1-2": {
+      "rows": 13,
+      "wins": 12,
+      "median": 2.58250093460083,
+      "pairs": 3,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|duration:1-2": {
+      "rows": 13,
+      "wins": 11,
+      "median": 3.4335172176361084,
+      "pairs": 3,
+      "both": 1
+    },
+    "inner_held|kitten|clean|0|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.7690672874450684,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|-1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.697567582130432,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|1|duration:6+": {
+      "rows": 20,
+      "wins": 20,
+      "median": 2.4369431734085083,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|0|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 2.548993945121765,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|-1|duration:6+": {
+      "rows": 20,
+      "wins": 19,
+      "median": 3.254486083984375,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|white5|1|duration:6+": {
+      "rows": 20,
+      "wins": 18,
+      "median": 2.590573787689209,
+      "pairs": 5,
+      "both": 5
+    },
+    "inner_held|kitten|clean|0|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 2.895127534866333,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|-1|position:onset": {
+      "rows": 16,
+      "wins": 14,
+      "median": 2.9679040908813477,
+      "pairs": 8,
+      "both": 6
+    },
+    "inner_held|kitten|clean|1|position:onset": {
+      "rows": 16,
+      "wins": 15,
+      "median": 1.450047492980957,
+      "pairs": 8,
+      "both": 7
+    },
+    "inner_held|kitten|white5|0|position:onset": {
+      "rows": 16,
+      "wins": 12,
+      "median": 1.9308687448501587,
+      "pairs": 8,
+      "both": 4
+    },
+    "inner_held|kitten|white5|-1|position:onset": {
+      "rows": 16,
+      "wins": 13,
+      "median": 2.6464691162109375,
+      "pairs": 8,
+      "both": 5
+    },
+    "inner_held|kitten|white5|1|position:onset": {
+      "rows": 16,
+      "wins": 12,
+      "median": 1.1333033442497253,
+      "pairs": 8,
+      "both": 4
+    },
+    "inner_held|kitten|clean|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.099313735961914,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.877370476722717,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|clean|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 4.953348875045776,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|0|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.392497539520264,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|-1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.356907367706299,
+      "pairs": 2,
+      "both": 2
+    },
+    "inner_held|kitten|white5|1|position:final": {
+      "rows": 4,
+      "wins": 4,
+      "median": 5.75432014465332,
+      "pairs": 2,
+      "both": 2
+    },
+    "exposed_check|piper|clean|0|all": {
+      "rows": 92,
+      "wins": 84,
+      "median": 2.2764036655426025,
+      "pairs": 44,
+      "both": 37
+    },
+    "exposed_check|piper|clean|0|position:onset": {
+      "rows": 28,
+      "wins": 24,
+      "median": 2.7031450271606445,
+      "pairs": 12,
+      "both": 9
+    },
+    "exposed_check|piper|clean|0|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.1530613899230957,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|-1|all": {
+      "rows": 92,
+      "wins": 83,
+      "median": 1.7780191898345947,
+      "pairs": 44,
+      "both": 36
+    },
+    "exposed_check|piper|clean|-1|position:onset": {
+      "rows": 28,
+      "wins": 25,
+      "median": 2.879006028175354,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|clean|-1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 2.7113550901412964,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|1|all": {
+      "rows": 92,
+      "wins": 84,
+      "median": 2.51011323928833,
+      "pairs": 44,
+      "both": 36
+    },
+    "exposed_check|piper|clean|1|position:onset": {
+      "rows": 28,
+      "wins": 24,
+      "median": 3.0354979038238525,
+      "pairs": 12,
+      "both": 8
+    },
+    "exposed_check|piper|clean|1|duration:6+": {
+      "rows": 18,
+      "wins": 18,
+      "median": 3.641633629798889,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|all": {
+      "rows": 92,
+      "wins": 84,
+      "median": 1.8104987144470215,
+      "pairs": 44,
+      "both": 36
+    },
+    "exposed_check|piper|white5|0|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 3.24614942073822,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|white5|0|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.1270222663879395,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|-1|all": {
+      "rows": 92,
+      "wins": 81,
+      "median": 1.5277916193008423,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|white5|-1|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 2.560235857963562,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|white5|-1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 2.2906070947647095,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|white5|1|all": {
+      "rows": 92,
+      "wins": 81,
+      "median": 2.285853385925293,
+      "pairs": 44,
+      "both": 33
+    },
+    "exposed_check|piper|white5|1|position:onset": {
+      "rows": 28,
+      "wins": 26,
+      "median": 3.395325779914856,
+      "pairs": 12,
+      "both": 10
+    },
+    "exposed_check|piper|white5|1|duration:6+": {
+      "rows": 18,
+      "wins": 17,
+      "median": 3.6176788806915283,
+      "pairs": 0,
+      "both": 0
+    },
+    "exposed_check|piper|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 2.8813244104385376,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|0|duration:3-5": {
+      "rows": 56,
+      "wins": 52,
+      "median": 2.3883681297302246,
+      "pairs": 14,
+      "both": 12
+    },
+    "exposed_check|piper|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 2.554060459136963,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 53,
+      "median": 1.7610689401626587,
+      "pairs": 14,
+      "both": 13
+    },
+    "exposed_check|piper|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 32,
+      "median": 3.4588223695755005,
+      "pairs": 16,
+      "both": 16
+    },
+    "exposed_check|piper|clean|1|duration:3-5": {
+      "rows": 56,
+      "wins": 51,
+      "median": 2.6783076524734497,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.4669289588928223,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|piper|white5|0|duration:3-5": {
+      "rows": 56,
+      "wins": 50,
+      "median": 1.767014503479004,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 31,
+      "median": 2.0658565163612366,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|piper|white5|-1|duration:3-5": {
+      "rows": 56,
+      "wins": 48,
+      "median": 1.791295349597931,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.7080353498458862,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|piper|white5|1|duration:3-5": {
+      "rows": 56,
+      "wins": 50,
+      "median": 2.104282021522522,
+      "pairs": 14,
+      "both": 11
+    },
+    "exposed_check|piper|clean|0|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 1.4131004810333252,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|piper|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 26,
+      "median": 0.9712145328521729,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|piper|clean|1|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 1.4673935174942017,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|piper|white5|0|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 1.1308696269989014,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|piper|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 24,
+      "median": 0.8640220165252686,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|piper|white5|1|position:final": {
+      "rows": 32,
+      "wins": 25,
+      "median": 1.3575749397277832,
+      "pairs": 16,
+      "both": 9
+    },
+    "exposed_check|piper|clean|0|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 0.8451055288314819,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|clean|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 13,
+      "median": 0.8570410013198853,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|clean|1|duration:1-2": {
+      "rows": 18,
+      "wins": 15,
+      "median": 1.4673935174942017,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|piper|white5|0|duration:1-2": {
+      "rows": 18,
+      "wins": 17,
+      "median": 1.6543209552764893,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|white5|-1|duration:1-2": {
+      "rows": 18,
+      "wins": 16,
+      "median": 1.2597477436065674,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|piper|white5|1|duration:1-2": {
+      "rows": 18,
+      "wins": 14,
+      "median": 1.5669070482254028,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|all": {
+      "rows": 96,
+      "wins": 86,
+      "median": 2.7819297313690186,
+      "pairs": 48,
+      "both": 38
+    },
+    "exposed_check|kitten|clean|0|position:onset": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.1092453002929688,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|0|duration:3-5": {
+      "rows": 67,
+      "wins": 61,
+      "median": 3.1727752685546875,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|clean|-1|all": {
+      "rows": 96,
+      "wins": 89,
+      "median": 3.0129528045654297,
+      "pairs": 48,
+      "both": 41
+    },
+    "exposed_check|kitten|clean|-1|position:onset": {
+      "rows": 32,
+      "wins": 31,
+      "median": 3.066702961921692,
+      "pairs": 16,
+      "both": 15
+    },
+    "exposed_check|kitten|clean|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 63,
+      "median": 3.3998255729675293,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|clean|1|all": {
+      "rows": 96,
+      "wins": 88,
+      "median": 2.7270030975341797,
+      "pairs": 48,
+      "both": 40
+    },
+    "exposed_check|kitten|clean|1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.844998359680176,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|clean|1|duration:3-5": {
+      "rows": 67,
+      "wins": 60,
+      "median": 2.830418109893799,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|white5|0|all": {
+      "rows": 96,
+      "wins": 81,
+      "median": 2.7097678184509277,
+      "pairs": 48,
+      "both": 33
+    },
+    "exposed_check|kitten|white5|0|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.8263089656829834,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|0|duration:3-5": {
+      "rows": 67,
+      "wins": 59,
+      "median": 2.8690314292907715,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|white5|-1|all": {
+      "rows": 96,
+      "wins": 77,
+      "median": 2.822345733642578,
+      "pairs": 48,
+      "both": 32
+    },
+    "exposed_check|kitten|white5|-1|position:onset": {
+      "rows": 32,
+      "wins": 29,
+      "median": 3.121244192123413,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|-1|duration:3-5": {
+      "rows": 67,
+      "wins": 55,
+      "median": 3.0839357376098633,
+      "pairs": 24,
+      "both": 20
+    },
+    "exposed_check|kitten|white5|1|all": {
+      "rows": 96,
+      "wins": 82,
+      "median": 2.2472455501556396,
+      "pairs": 48,
+      "both": 36
+    },
+    "exposed_check|kitten|white5|1|position:onset": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.1925251483917236,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|white5|1|duration:3-5": {
+      "rows": 67,
+      "wins": 58,
+      "median": 2.2172188758850098,
+      "pairs": 24,
+      "both": 21
+    },
+    "exposed_check|kitten|clean|0|position:medial": {
+      "rows": 32,
+      "wins": 27,
+      "median": 3.488281011581421,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|clean|0|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 1.780900478363037,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|kitten|clean|-1|position:medial": {
+      "rows": 32,
+      "wins": 28,
+      "median": 3.7602438926696777,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|clean|-1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 2.1702200174331665,
+      "pairs": 1,
+      "both": 1
+    },
+    "exposed_check|kitten|clean|1|position:medial": {
+      "rows": 32,
+      "wins": 28,
+      "median": 2.8617136478424072,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|clean|1|duration:6+": {
+      "rows": 10,
+      "wins": 9,
+      "median": 1.3021487593650818,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|0|position:medial": {
+      "rows": 32,
+      "wins": 24,
+      "median": 2.7377936840057373,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|0|duration:6+": {
+      "rows": 10,
+      "wins": 6,
+      "median": 2.2824645042419434,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|-1|position:medial": {
+      "rows": 32,
+      "wins": 22,
+      "median": 2.7116992473602295,
+      "pairs": 16,
+      "both": 8
+    },
+    "exposed_check|kitten|white5|-1|duration:6+": {
+      "rows": 10,
+      "wins": 6,
+      "median": 2.19124972820282,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|white5|1|position:medial": {
+      "rows": 32,
+      "wins": 25,
+      "median": 2.6367576122283936,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|kitten|white5|1|duration:6+": {
+      "rows": 10,
+      "wins": 8,
+      "median": 2.038168787956238,
+      "pairs": 1,
+      "both": 0
+    },
+    "exposed_check|kitten|clean|0|position:final": {
+      "rows": 32,
+      "wins": 28,
+      "median": 2.295218825340271,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|clean|0|duration:1-2": {
+      "rows": 19,
+      "wins": 17,
+      "median": 2.2897441387176514,
+      "pairs": 4,
+      "both": 2
+    },
+    "exposed_check|kitten|clean|-1|position:final": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.1804609298706055,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|clean|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 18,
+      "median": 2.092578172683716,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|clean|1|position:final": {
+      "rows": 32,
+      "wins": 30,
+      "median": 2.2222819328308105,
+      "pairs": 16,
+      "both": 14
+    },
+    "exposed_check|kitten|clean|1|duration:1-2": {
+      "rows": 19,
+      "wins": 19,
+      "median": 2.312274932861328,
+      "pairs": 4,
+      "both": 4
+    },
+    "exposed_check|kitten|white5|0|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 2.5738896131515503,
+      "pairs": 16,
+      "both": 11
+    },
+    "exposed_check|kitten|white5|0|duration:1-2": {
+      "rows": 19,
+      "wins": 16,
+      "median": 2.327467679977417,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|white5|-1|position:final": {
+      "rows": 32,
+      "wins": 26,
+      "median": 2.7185622453689575,
+      "pairs": 16,
+      "both": 10
+    },
+    "exposed_check|kitten|white5|-1|duration:1-2": {
+      "rows": 19,
+      "wins": 16,
+      "median": 2.762256383895874,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|white5|1|position:final": {
+      "rows": 32,
+      "wins": 27,
+      "median": 2.1468894481658936,
+      "pairs": 16,
+      "both": 12
+    },
+    "exposed_check|kitten|white5|1|duration:1-2": {
+      "rows": 19,
+      "wins": 16,
+      "median": 2.568497896194458,
+      "pairs": 4,
+      "both": 3
+    },
+    "exposed_check|kitten|clean|all_jitter": {
+      "common": 96,
+      "wins_all": 82,
+      "exact_positive": 86
+    },
+    "exposed_check|kitten|white5|all_jitter": {
+      "common": 96,
+      "wins_all": 75,
+      "exact_positive": 81
+    },
+    "exposed_check|piper|clean|all_jitter": {
+      "common": 92,
+      "wins_all": 79,
+      "exact_positive": 84
+    },
+    "exposed_check|piper|white5|all_jitter": {
+      "common": 92,
+      "wins_all": 78,
+      "exact_positive": 84
+    },
+    "inner_held|kitten|clean|all_jitter": {
+      "common": 120,
+      "wins_all": 106,
+      "exact_positive": 111
+    },
+    "inner_held|kitten|white5|all_jitter": {
+      "common": 120,
+      "wins_all": 98,
+      "exact_positive": 101
+    },
+    "inner_held|piper|clean|all_jitter": {
+      "common": 110,
+      "wins_all": 93,
+      "exact_positive": 101
+    },
+    "inner_held|piper|white5|all_jitter": {
+      "common": 110,
+      "wins_all": 92,
+      "exact_positive": 99
+    }
+  }
+}
