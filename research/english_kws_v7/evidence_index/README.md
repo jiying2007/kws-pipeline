@@ -1801,3 +1801,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1360 全词典动态困难负例](local_phone/adaptive/ADAPTIVE.zh-CN.md)：匹配训练预算和独立连续测试。
 
 - [V1361 声线载句正交实验](local_phone/factorial/FACTORIAL.zh-CN.md)：冻结模型声源和语音序列瓶颈诊断。
+
+- [V1362 每音素瓶颈序列模型](local_phone/bottleneck/BOTTLENECK.zh-CN.md)：因果完整路径学习与 C11 解码验证。

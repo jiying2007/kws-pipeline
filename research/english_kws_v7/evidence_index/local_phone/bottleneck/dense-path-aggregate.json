@@ -1,0 +1,42 @@
+{
+  "scope": "actual fixed 0 logit callbacks max-min path, deterministic shorter-duration tie; not true phoneme duration, no fitting",
+  "max_score_parity": 0.0,
+  "groups": {
+    "matched": {
+      "callbacks": 23,
+      "median_total_ms": 210.0,
+      "minimum_duration_segments": 26,
+      "segments": 75,
+      "median_score": 0.9210671867643084,
+      "any_min_duration": 18,
+      "limiting_min_duration": 13
+    },
+    "early": {
+      "callbacks": 2,
+      "median_total_ms": 210.0,
+      "minimum_duration_segments": 1,
+      "segments": 6,
+      "median_score": 0.053763722380002335,
+      "any_min_duration": 1,
+      "limiting_min_duration": 1
+    },
+    "sibling": {
+      "callbacks": 1,
+      "median_total_ms": 210.0,
+      "minimum_duration_segments": 1,
+      "segments": 4,
+      "median_score": 0.23185940583546957,
+      "any_min_duration": 1,
+      "limiting_min_duration": 0
+    },
+    "other": {
+      "callbacks": 3,
+      "median_total_ms": 260.0,
+      "minimum_duration_segments": 4,
+      "segments": 11,
+      "median_score": 0.3012193716489352,
+      "any_min_duration": 3,
+      "limiting_min_duration": 0
+    }
+  }
+}

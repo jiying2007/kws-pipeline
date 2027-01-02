@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1361
+    1362
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16905,6 +16905,21 @@
         "关键绝对证据：clean/white5 local contrast Piper37/44→37/44，Kitten45/48→42/48；body open relative Piper35→37/48 Kitten46→40/48；raw absolute .2 Piper15→8、Kitten25→6；conditional absolute .2 Piper6→0、Kitten9→0，white5两根全部48+48零支持，所有24 paired voice/carrier/root flip均零双正确。绝对完整词支持失败不能仅靠声线扩容解决。16独立流388.36325s/96意图 raw .2 13正85误，bg_phone .1 2/9、.15 2/8、.2 0/7、.275 0/5、.4 1/0（阈值改变起始callback时间，不单调召回）；禁止自然FAR推论或产品晋升。"
       ],
       "next_step": "在新TRAIN实验中正交扩展声线/载句，而非单纯扩增同一配对；优先完整序列绝对支持和背景竞争学习，强教师诊断先评估跨声线可分性。不得使用V1361暴露板调参或训练，不再优化冻结分区头；保留独立新词、同根新声线、跨根评测。纯合成研究，双目标隔离与V3门禁不变。"
+    },
+    {
+      "id": "V1362",
+      "versions": [
+        1362
+      ],
+      "title": "每音素瓶颈绝对序列证据训练与 C11 流式解码",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定 V1356 warm23400参数模型 1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73，增加2535独立 evidence残差（25935参数），连续段2–18帧，每音素平均logit最大化最弱段；不再使用旧全标签概率分区归一化。密集CE+独立证据BCE对照与额外绝对路径事件BCE。既有513 TRAIN对与新正交48对中36双合格，549对2196 views，300 query字典；独立6 CHECK词对（新词、新路径、训练外voice、新carrier），96orig/192view，4每Piper条件未合格保留。固定192步/2304实例/242723有效帧每组；仅凭TRAIN正分未达margin1预定追加576步/6912实例/729079帧，同样重置AdamW seed1363，总1536 updates/18432实例。序列组2304+6912正、10316+30929负episode，末正分.109→.569，负-3.810→-3.938；未用CHECK拟合。",
+        "候选：baseline 1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73；dense 8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b；sequence d14cacfeb4e2260246d7473322f2369471f107321d5c2990601f6c2d93a0ffe1；dense_long ce7f5ea3f90aad9f1098169cff822d908370cec276a1f29a2c38ab52a331535a；sequence_long 0648686a158bbb27d3d9b6569f728688cf521d505e87f2c3c29f8a5106bad325。TDT192实推Piper32/19、Kitten45/22（各48clean/noise），5臂960 body+80连续流，每臂366.7045s/96意图。旧bg_phone .2 11正0误；新固定门正/误：-1.0 baseline 8/0,dense 33/40,sequence 38/57,dense_long 34/29,sequence_long 39/68；0.0 baseline 4/0,dense 23/6,sequence 22/12,dense_long 16/5,sequence_long 29/9；0.5 baseline 2/0,dense 17/0,sequence 15/1,dense_long 12/2,sequence_long 18/4；1.0 baseline 1/0,dense 10/0,sequence 11/0,dense_long 9/0,sequence_long 16/1；1.5 baseline 0/0,dense 9/0,sequence 8/0,dense_long 7/0,sequence_long 10/0；2.0 baseline 0/0,dense 7/0,sequence 6/0,dense_long 5/0,sequence_long 7/0。密集192 .5零误17/96优于旧分区11/96，但FRR82.3%；序列延训0门29/9相较密集768 16/5，严格零误最大10/96不如短预算密集。所有候选不晋升。",
+        "C11 causal环形状态25976 bytes最大16query8phone，三测试穷举/重复/可变长度，80实流×6cut480回调一致、1099980帧×query分数零误差与80 encoder prefix parity0。20s实PCM六query C native O0/O2/O3 seq768 .605/.157/.114 ms/s（x86非ARM、decoder-only）。0门seq768 timely winner31/96 vs29实际，65无及时绝对竞争，非仅回调。seq768正确29中22含最短2帧，误9中6含最短，tie偏短且非真实音素时长，不能硬拒绝；保留新解码及密集192为待独立确认的研究基线。"
+      ],
+      "next_step": "新独立板验证瓶颈解码研究收益；优先跨声线的短辅音完整证据和绝对背景竞争、避免全局logit偏置。TRAIN对照保持绝对背景损失，不直接硬排除最短段。禁止已暴露CHECK调参，V3与纯合成/目标音频隔离不变，未实际SSC305或自然FAR。"
     }
   ]
 }

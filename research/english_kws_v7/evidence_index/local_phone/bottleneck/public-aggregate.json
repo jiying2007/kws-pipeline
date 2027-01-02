@@ -1,0 +1,2488 @@
+{
+  "scope": "new independent lexical/voice/carrier synthetic board, fixed cut grid only; nominal event timing; no natural FAR",
+  "observer": {
+    "piper|clean": {
+      "count": 48,
+      "correct": 32,
+      "pairs": 24,
+      "pair_both": 14
+    },
+    "piper|white5": {
+      "count": 48,
+      "correct": 19,
+      "pairs": 24,
+      "pair_both": 5
+    },
+    "kitten|clean": {
+      "count": 48,
+      "correct": 45,
+      "pairs": 24,
+      "pair_both": 21
+    },
+    "kitten|white5": {
+      "count": 48,
+      "correct": 22,
+      "pairs": 24,
+      "pair_both": 10
+    }
+  },
+  "arms": {
+    "baseline": {
+      "model_sha": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+      "params": 25935,
+      "student_body_forwards": 192,
+      "student_stream_forwards": 16,
+      "cpu": {
+        "encoder": 0.47950374200000123,
+        "numpy_decoder": 0.20906015499999508,
+        "c_decoder": 0.3219073580000025,
+        "seconds": 366.70449999999994
+      },
+      "parity_max": 0.0,
+      "prefix_max": 0.0,
+      "decoder_cells": 219996,
+      "c_state_bytes": 25976,
+      "peak_rss_kib": 375448,
+      "body": {
+        "piper|clean|-1.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 2
+        },
+        "piper|clean|0.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 0
+        },
+        "piper|clean|0.5": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 0
+        },
+        "piper|clean|1.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 0
+        },
+        "piper|clean|1.5": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 0
+        },
+        "piper|clean|2.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 0
+        },
+        "piper|white5|-1.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 1
+        },
+        "piper|white5|0.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 0
+        },
+        "piper|white5|0.5": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 0
+        },
+        "piper|white5|1.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 0
+        },
+        "piper|white5|1.5": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 0
+        },
+        "piper|white5|2.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 0
+        },
+        "kitten|clean|-1.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 6
+        },
+        "kitten|clean|0.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 4
+        },
+        "kitten|clean|0.5": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 3
+        },
+        "kitten|clean|1.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 1
+        },
+        "kitten|clean|1.5": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 0
+        },
+        "kitten|clean|2.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 0
+        },
+        "kitten|white5|-1.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 3
+        },
+        "kitten|white5|0.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 2
+        },
+        "kitten|white5|0.5": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 1
+        },
+        "kitten|white5|1.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 0
+        },
+        "kitten|white5|1.5": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 0
+        },
+        "kitten|white5|2.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 0
+        }
+      },
+      "events": {
+        "-1.0": {
+          "matched": 8,
+          "intents": 96,
+          "callbacks": 8,
+          "false": 0,
+          "timely_own": 8,
+          "timely_winner": 8
+        },
+        "-1.0|piper|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.0": {
+          "matched": 4,
+          "intents": 96,
+          "callbacks": 4,
+          "false": 0,
+          "timely_own": 4,
+          "timely_winner": 4
+        },
+        "0.0|piper|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 2,
+          "intents": 96,
+          "callbacks": 2,
+          "false": 0,
+          "timely_own": 2,
+          "timely_winner": 2
+        },
+        "0.5|piper|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 1,
+          "intents": 96,
+          "callbacks": 1,
+          "false": 0,
+          "timely_own": 1,
+          "timely_winner": 1
+        },
+        "1.0|piper|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.5": {
+          "matched": 0,
+          "intents": 96,
+          "callbacks": 0,
+          "false": 0,
+          "timely_own": 0,
+          "timely_winner": 0
+        },
+        "1.5|piper|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "2.0": {
+          "matched": 0,
+          "intents": 96,
+          "callbacks": 0,
+          "false": 0,
+          "timely_own": 0,
+          "timely_winner": 0
+        },
+        "2.0|piper|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "legacy_raw|0.1": {
+          "other_false": 177,
+          "sibling": 29,
+          "early": 37,
+          "matched": 32,
+          "intents": 96,
+          "callbacks": 275,
+          "false": 243
+        },
+        "legacy_raw|0.15": {
+          "other_false": 63,
+          "sibling": 15,
+          "early": 27,
+          "matched": 27,
+          "intents": 96,
+          "callbacks": 132,
+          "false": 105
+        },
+        "legacy_raw|0.2": {
+          "other_false": 23,
+          "sibling": 10,
+          "matched": 18,
+          "intents": 96,
+          "callbacks": 71,
+          "false": 53,
+          "early": 20
+        },
+        "legacy_raw|0.275": {
+          "sibling": 4,
+          "matched": 8,
+          "intents": 96,
+          "callbacks": 30,
+          "false": 22,
+          "early": 16,
+          "other_false": 2
+        },
+        "legacy_raw|0.4": {
+          "matched": 8,
+          "intents": 96,
+          "callbacks": 17,
+          "false": 9,
+          "early": 9
+        },
+        "legacy_bg_phone|0.1": {
+          "matched": 12,
+          "intents": 96,
+          "callbacks": 19,
+          "false": 7,
+          "early": 7
+        },
+        "legacy_bg_phone|0.15": {
+          "matched": 12,
+          "intents": 96,
+          "callbacks": 14,
+          "false": 2,
+          "early": 2
+        },
+        "legacy_bg_phone|0.2": {
+          "matched": 11,
+          "intents": 96,
+          "callbacks": 11,
+          "false": 0
+        },
+        "legacy_bg_phone|0.275": {
+          "matched": 10,
+          "intents": 96,
+          "callbacks": 10,
+          "false": 0
+        },
+        "legacy_bg_phone|0.4": {
+          "matched": 7,
+          "intents": 96,
+          "callbacks": 7,
+          "false": 0
+        },
+        "-1.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.5|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "2.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "-1.0|kitten|clean": {
+          "matched": 5,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 0
+        },
+        "0.0|kitten|clean": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.5|kitten|clean": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "1.0|kitten|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "1.5|kitten|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "2.0|kitten|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "-1.0|kitten|white5": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.0|kitten|white5": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.5|kitten|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0|kitten|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.5|kitten|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "2.0|kitten|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "latency_ms": {
+        "-1.0": [
+          7.5,
+          27.99999999999999
+        ],
+        "0.0": [
+          12.5,
+          36.24999999999999
+        ],
+        "0.5": [
+          12.5,
+          14.75
+        ],
+        "1.0": [
+          10.0,
+          10.0
+        ]
+      }
+    },
+    "dense": {
+      "model_sha": "8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b",
+      "params": 25935,
+      "student_body_forwards": 192,
+      "student_stream_forwards": 16,
+      "cpu": {
+        "encoder": 0.4507240510000008,
+        "numpy_decoder": 0.1790632219999999,
+        "c_decoder": 0.32904744700000066,
+        "seconds": 366.70449999999994
+      },
+      "parity_max": 0.0,
+      "prefix_max": 0.0,
+      "decoder_cells": 219996,
+      "c_state_bytes": 25976,
+      "peak_rss_kib": 374556,
+      "body": {
+        "piper|clean|-1.0": {
+          "rows": 48,
+          "relative": 29,
+          "absolute": 14
+        },
+        "piper|clean|0.0": {
+          "rows": 48,
+          "relative": 29,
+          "absolute": 3
+        },
+        "piper|clean|0.5": {
+          "rows": 48,
+          "relative": 29,
+          "absolute": 2
+        },
+        "piper|clean|1.0": {
+          "rows": 48,
+          "relative": 29,
+          "absolute": 1
+        },
+        "piper|clean|1.5": {
+          "rows": 48,
+          "relative": 29,
+          "absolute": 1
+        },
+        "piper|clean|2.0": {
+          "rows": 48,
+          "relative": 29,
+          "absolute": 1
+        },
+        "piper|white5|-1.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 10
+        },
+        "piper|white5|0.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 2
+        },
+        "piper|white5|0.5": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 2
+        },
+        "piper|white5|1.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 2
+        },
+        "piper|white5|1.5": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 0
+        },
+        "piper|white5|2.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 0
+        },
+        "kitten|clean|-1.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 15
+        },
+        "kitten|clean|0.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 12
+        },
+        "kitten|clean|0.5": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 8
+        },
+        "kitten|clean|1.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 6
+        },
+        "kitten|clean|1.5": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 5
+        },
+        "kitten|clean|2.0": {
+          "rows": 48,
+          "relative": 31,
+          "absolute": 4
+        },
+        "kitten|white5|-1.0": {
+          "rows": 48,
+          "relative": 18,
+          "absolute": 11
+        },
+        "kitten|white5|0.0": {
+          "rows": 48,
+          "relative": 18,
+          "absolute": 7
+        },
+        "kitten|white5|0.5": {
+          "rows": 48,
+          "relative": 18,
+          "absolute": 6
+        },
+        "kitten|white5|1.0": {
+          "rows": 48,
+          "relative": 18,
+          "absolute": 3
+        },
+        "kitten|white5|1.5": {
+          "rows": 48,
+          "relative": 18,
+          "absolute": 3
+        },
+        "kitten|white5|2.0": {
+          "rows": 48,
+          "relative": 18,
+          "absolute": 2
+        }
+      },
+      "events": {
+        "-1.0": {
+          "matched": 33,
+          "intents": 96,
+          "callbacks": 73,
+          "false": 40,
+          "timely_own": 49,
+          "timely_winner": 46,
+          "other_false": 21,
+          "early": 13,
+          "sibling": 6
+        },
+        "-1.0|piper|clean": {
+          "matched": 9,
+          "intents": 24,
+          "callbacks": 17,
+          "false": 8,
+          "other_false": 5,
+          "early": 2,
+          "sibling": 1
+        },
+        "0.0": {
+          "matched": 23,
+          "intents": 96,
+          "callbacks": 29,
+          "false": 6,
+          "timely_own": 25,
+          "timely_winner": 25,
+          "early": 2,
+          "sibling": 1,
+          "other_false": 3
+        },
+        "0.0|piper|clean": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 2,
+          "early": 1,
+          "sibling": 1
+        },
+        "0.5": {
+          "matched": 17,
+          "intents": 96,
+          "callbacks": 17,
+          "false": 0,
+          "timely_own": 17,
+          "timely_winner": 17
+        },
+        "0.5|piper|clean": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 10,
+          "intents": 96,
+          "callbacks": 10,
+          "false": 0,
+          "timely_own": 10,
+          "timely_winner": 10
+        },
+        "1.0|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "1.5": {
+          "matched": 9,
+          "intents": 96,
+          "callbacks": 9,
+          "false": 0,
+          "timely_own": 9,
+          "timely_winner": 9
+        },
+        "1.5|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "2.0": {
+          "matched": 7,
+          "intents": 96,
+          "callbacks": 7,
+          "false": 0,
+          "timely_own": 7,
+          "timely_winner": 7
+        },
+        "2.0|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "-1.0|piper|white5": {
+          "other_false": 10,
+          "matched": 7,
+          "intents": 24,
+          "callbacks": 21,
+          "false": 14,
+          "early": 3,
+          "sibling": 1
+        },
+        "0.0|piper|white5": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.5|piper|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "1.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.5|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "2.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "-1.0|kitten|clean": {
+          "early": 5,
+          "sibling": 2,
+          "matched": 9,
+          "intents": 24,
+          "callbacks": 16,
+          "false": 7
+        },
+        "0.0|kitten|clean": {
+          "matched": 11,
+          "intents": 24,
+          "callbacks": 12,
+          "false": 1,
+          "early": 1
+        },
+        "0.5|kitten|clean": {
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 8,
+          "false": 0
+        },
+        "1.0|kitten|clean": {
+          "matched": 6,
+          "intents": 24,
+          "callbacks": 6,
+          "false": 0
+        },
+        "1.5|kitten|clean": {
+          "matched": 5,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 0
+        },
+        "2.0|kitten|clean": {
+          "matched": 4,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 0
+        },
+        "-1.0|kitten|white5": {
+          "other_false": 6,
+          "early": 3,
+          "sibling": 2,
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 19,
+          "false": 11
+        },
+        "0.0|kitten|white5": {
+          "other_false": 3,
+          "matched": 7,
+          "intents": 24,
+          "callbacks": 10,
+          "false": 3
+        },
+        "0.5|kitten|white5": {
+          "matched": 5,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 0
+        },
+        "1.0|kitten|white5": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "1.5|kitten|white5": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "2.0|kitten|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        }
+      },
+      "latency_ms": {
+        "-1.0": [
+          25.4375,
+          49.912499999999994
+        ],
+        "0.0": [
+          20.0,
+          48.28749999999999
+        ],
+        "0.5": [
+          20.0,
+          41.3125
+        ],
+        "1.0": [
+          10.0,
+          38.47187499999999
+        ],
+        "1.5": [
+          10.0,
+          38.787499999999994
+        ],
+        "2.0": [
+          5.0,
+          33.41874999999998
+        ]
+      },
+      "fit": {
+        "sha": "8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b",
+        "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+        "params": 25935,
+        "updates": 192,
+        "counts": {
+          "examples": 2304,
+          "valid_frames": 242723,
+          "positive_episodes": 0,
+          "negative_episodes": 0,
+          "plan_positive": 2304,
+          "plan_foil": 2304,
+          "plan_absent": 4608,
+          "plan_early": 2304,
+          "plan_post": 1100,
+          "samples_old": 1536,
+          "samples_crossed": 768
+        },
+        "schedule_sha": "3a2e26c92bf34e2c4dc3a06d19d1845d53611d01ee224e2b19889db2dd368eea",
+        "feature_sha": "b47f81dad94b6eec5ebce4a3fc57491e6bdaf53f18197c6c6fbead49ff260f06",
+        "last24": [
+          0.8096209019422531,
+          0.08273472792158525,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds": 7.269772861000092
+      }
+    },
+    "sequence": {
+      "model_sha": "d14cacfeb4e2260246d7473322f2369471f107321d5c2990601f6c2d93a0ffe1",
+      "params": 25935,
+      "student_body_forwards": 192,
+      "student_stream_forwards": 16,
+      "cpu": {
+        "encoder": 0.4983210560000009,
+        "numpy_decoder": 0.19962659799999827,
+        "c_decoder": 0.27998816000000115,
+        "seconds": 366.70449999999994
+      },
+      "parity_max": 0.0,
+      "prefix_max": 0.0,
+      "decoder_cells": 219996,
+      "c_state_bytes": 25976,
+      "peak_rss_kib": 374568,
+      "body": {
+        "piper|clean|-1.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 18
+        },
+        "piper|clean|0.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 5
+        },
+        "piper|clean|0.5": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 1
+        },
+        "piper|clean|1.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 1
+        },
+        "piper|clean|1.5": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 1
+        },
+        "piper|clean|2.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 1
+        },
+        "piper|white5|-1.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 14
+        },
+        "piper|white5|0.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 3
+        },
+        "piper|white5|0.5": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 2
+        },
+        "piper|white5|1.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 1
+        },
+        "piper|white5|1.5": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 0
+        },
+        "piper|white5|2.0": {
+          "rows": 48,
+          "relative": 20,
+          "absolute": 0
+        },
+        "kitten|clean|-1.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 23
+        },
+        "kitten|clean|0.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 11
+        },
+        "kitten|clean|0.5": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 9
+        },
+        "kitten|clean|1.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 7
+        },
+        "kitten|clean|1.5": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 5
+        },
+        "kitten|clean|2.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 4
+        },
+        "kitten|white5|-1.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 17
+        },
+        "kitten|white5|0.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 9
+        },
+        "kitten|white5|0.5": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 4
+        },
+        "kitten|white5|1.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 3
+        },
+        "kitten|white5|1.5": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 2
+        },
+        "kitten|white5|2.0": {
+          "rows": 48,
+          "relative": 22,
+          "absolute": 2
+        }
+      },
+      "events": {
+        "-1.0": {
+          "other_false": 31,
+          "matched": 38,
+          "intents": 96,
+          "callbacks": 95,
+          "false": 57,
+          "timely_own": 56,
+          "timely_winner": 53,
+          "sibling": 11,
+          "early": 15
+        },
+        "-1.0|piper|clean": {
+          "other_false": 4,
+          "matched": 11,
+          "intents": 24,
+          "callbacks": 18,
+          "false": 7,
+          "early": 2,
+          "sibling": 1
+        },
+        "0.0": {
+          "matched": 22,
+          "intents": 96,
+          "callbacks": 34,
+          "false": 12,
+          "timely_own": 25,
+          "timely_winner": 24,
+          "other_false": 7,
+          "sibling": 3,
+          "early": 2
+        },
+        "0.0|piper|clean": {
+          "matched": 4,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 1,
+          "sibling": 1
+        },
+        "0.5": {
+          "matched": 15,
+          "intents": 96,
+          "callbacks": 16,
+          "false": 1,
+          "timely_own": 16,
+          "timely_winner": 16,
+          "early": 1
+        },
+        "0.5|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 11,
+          "intents": 96,
+          "callbacks": 11,
+          "false": 0,
+          "timely_own": 11,
+          "timely_winner": 11
+        },
+        "1.0|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "1.5": {
+          "matched": 8,
+          "intents": 96,
+          "callbacks": 8,
+          "false": 0,
+          "timely_own": 8,
+          "timely_winner": 8
+        },
+        "1.5|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "2.0": {
+          "matched": 6,
+          "intents": 96,
+          "callbacks": 6,
+          "false": 0,
+          "timely_own": 6,
+          "timely_winner": 6
+        },
+        "2.0|piper|clean": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "-1.0|piper|white5": {
+          "other_false": 15,
+          "sibling": 4,
+          "matched": 6,
+          "intents": 24,
+          "callbacks": 26,
+          "false": 20,
+          "early": 1
+        },
+        "0.0|piper|white5": {
+          "other_false": 4,
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 7,
+          "false": 4
+        },
+        "0.5|piper|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "1.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.5|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "2.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "-1.0|kitten|clean": {
+          "early": 7,
+          "sibling": 4,
+          "matched": 11,
+          "intents": 24,
+          "callbacks": 22,
+          "false": 11
+        },
+        "0.0|kitten|clean": {
+          "sibling": 2,
+          "matched": 9,
+          "intents": 24,
+          "callbacks": 12,
+          "false": 3,
+          "early": 1
+        },
+        "0.5|kitten|clean": {
+          "matched": 9,
+          "intents": 24,
+          "callbacks": 9,
+          "false": 0
+        },
+        "1.0|kitten|clean": {
+          "matched": 7,
+          "intents": 24,
+          "callbacks": 7,
+          "false": 0
+        },
+        "1.5|kitten|clean": {
+          "matched": 5,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 0
+        },
+        "2.0|kitten|clean": {
+          "matched": 4,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 0
+        },
+        "-1.0|kitten|white5": {
+          "other_false": 12,
+          "early": 5,
+          "sibling": 2,
+          "matched": 10,
+          "intents": 24,
+          "callbacks": 29,
+          "false": 19
+        },
+        "0.0|kitten|white5": {
+          "other_false": 3,
+          "early": 1,
+          "matched": 6,
+          "intents": 24,
+          "callbacks": 10,
+          "false": 4
+        },
+        "0.5|kitten|white5": {
+          "early": 1,
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 1
+        },
+        "1.0|kitten|white5": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "1.5|kitten|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "2.0|kitten|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        }
+      },
+      "latency_ms": {
+        "-1.0": [
+          27.71875,
+          69.309375
+        ],
+        "0.0": [
+          24.65625,
+          64.61874999999999
+        ],
+        "0.5": [
+          15.0,
+          41.3125
+        ],
+        "1.0": [
+          10.0,
+          38.15625
+        ],
+        "1.5": [
+          10.0,
+          32.103124999999984
+        ],
+        "2.0": [
+          7.5,
+          13.75
+        ]
+      },
+      "fit": {
+        "sha": "d14cacfeb4e2260246d7473322f2369471f107321d5c2990601f6c2d93a0ffe1",
+        "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+        "params": 25935,
+        "updates": 192,
+        "counts": {
+          "examples": 2304,
+          "valid_frames": 242723,
+          "positive_episodes": 2304,
+          "negative_episodes": 10316,
+          "plan_positive": 2304,
+          "plan_foil": 2304,
+          "plan_absent": 4608,
+          "plan_early": 2304,
+          "plan_post": 1100,
+          "samples_old": 1536,
+          "samples_crossed": 768
+        },
+        "schedule_sha": "3a2e26c92bf34e2c4dc3a06d19d1845d53611d01ee224e2b19889db2dd368eea",
+        "feature_sha": "b47f81dad94b6eec5ebce4a3fc57491e6bdaf53f18197c6c6fbead49ff260f06",
+        "last24": [
+          0.9051772207021713,
+          0.09413173049688339,
+          0.7874207397301992,
+          1.3454435889919598,
+          0.22939789046843848,
+          0.10859209066256881,
+          -3.8099044859409332
+        ],
+        "seconds": 23.547655087997555
+      },
+      "bench": {
+        "scope": "actual 20s prefix x86 native decoder loop only; no ARM or full C encoder",
+        "queries": 6,
+        "frames": 2000,
+        "results": {
+          "_O0": {
+            "cpu_ms_per_s": 0.6144833000000016,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          },
+          "_O2": {
+            "cpu_ms_per_s": 0.17365840000000965,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          },
+          "_O3": {
+            "cpu_ms_per_s": 0.12913445000000134,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          }
+        }
+      }
+    },
+    "dense_long": {
+      "model_sha": "ce7f5ea3f90aad9f1098169cff822d908370cec276a1f29a2c38ab52a331535a",
+      "params": 25935,
+      "student_body_forwards": 192,
+      "student_stream_forwards": 16,
+      "cpu": {
+        "encoder": 0.5417345109999987,
+        "numpy_decoder": 0.2638037320000013,
+        "c_decoder": 0.4481650340000014,
+        "seconds": 366.70449999999994
+      },
+      "parity_max": 0.0,
+      "prefix_max": 0.0,
+      "decoder_cells": 219996,
+      "c_state_bytes": 25976,
+      "peak_rss_kib": 374920,
+      "body": {
+        "piper|clean|-1.0": {
+          "rows": 48,
+          "relative": 26,
+          "absolute": 13
+        },
+        "piper|clean|0.0": {
+          "rows": 48,
+          "relative": 26,
+          "absolute": 2
+        },
+        "piper|clean|0.5": {
+          "rows": 48,
+          "relative": 26,
+          "absolute": 2
+        },
+        "piper|clean|1.0": {
+          "rows": 48,
+          "relative": 26,
+          "absolute": 2
+        },
+        "piper|clean|1.5": {
+          "rows": 48,
+          "relative": 26,
+          "absolute": 1
+        },
+        "piper|clean|2.0": {
+          "rows": 48,
+          "relative": 26,
+          "absolute": 1
+        },
+        "piper|white5|-1.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 10
+        },
+        "piper|white5|0.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 5
+        },
+        "piper|white5|0.5": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 3
+        },
+        "piper|white5|1.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 0
+        },
+        "piper|white5|1.5": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 0
+        },
+        "piper|white5|2.0": {
+          "rows": 48,
+          "relative": 24,
+          "absolute": 0
+        },
+        "kitten|clean|-1.0": {
+          "rows": 48,
+          "relative": 33,
+          "absolute": 16
+        },
+        "kitten|clean|0.0": {
+          "rows": 48,
+          "relative": 33,
+          "absolute": 8
+        },
+        "kitten|clean|0.5": {
+          "rows": 48,
+          "relative": 33,
+          "absolute": 7
+        },
+        "kitten|clean|1.0": {
+          "rows": 48,
+          "relative": 33,
+          "absolute": 6
+        },
+        "kitten|clean|1.5": {
+          "rows": 48,
+          "relative": 33,
+          "absolute": 4
+        },
+        "kitten|clean|2.0": {
+          "rows": 48,
+          "relative": 33,
+          "absolute": 4
+        },
+        "kitten|white5|-1.0": {
+          "rows": 48,
+          "relative": 21,
+          "absolute": 10
+        },
+        "kitten|white5|0.0": {
+          "rows": 48,
+          "relative": 21,
+          "absolute": 3
+        },
+        "kitten|white5|0.5": {
+          "rows": 48,
+          "relative": 21,
+          "absolute": 3
+        },
+        "kitten|white5|1.0": {
+          "rows": 48,
+          "relative": 21,
+          "absolute": 3
+        },
+        "kitten|white5|1.5": {
+          "rows": 48,
+          "relative": 21,
+          "absolute": 3
+        },
+        "kitten|white5|2.0": {
+          "rows": 48,
+          "relative": 21,
+          "absolute": 1
+        }
+      },
+      "events": {
+        "-1.0": {
+          "matched": 34,
+          "intents": 96,
+          "callbacks": 63,
+          "false": 29,
+          "timely_own": 43,
+          "timely_winner": 38,
+          "other_false": 18,
+          "early": 6,
+          "sibling": 5
+        },
+        "-1.0|piper|clean": {
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 15,
+          "false": 7,
+          "other_false": 5,
+          "sibling": 1,
+          "early": 1
+        },
+        "0.0": {
+          "matched": 16,
+          "intents": 96,
+          "callbacks": 21,
+          "false": 5,
+          "timely_own": 18,
+          "timely_winner": 17,
+          "other_false": 2,
+          "sibling": 2,
+          "early": 1
+        },
+        "0.0|piper|clean": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 1,
+          "sibling": 1
+        },
+        "0.5": {
+          "matched": 12,
+          "intents": 96,
+          "callbacks": 14,
+          "false": 2,
+          "timely_own": 13,
+          "timely_winner": 13,
+          "other_false": 1,
+          "early": 1
+        },
+        "0.5|piper|clean": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 9,
+          "intents": 96,
+          "callbacks": 9,
+          "false": 0,
+          "timely_own": 9,
+          "timely_winner": 9
+        },
+        "1.0|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "1.5": {
+          "matched": 7,
+          "intents": 96,
+          "callbacks": 7,
+          "false": 0,
+          "timely_own": 7,
+          "timely_winner": 7
+        },
+        "1.5|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "2.0": {
+          "matched": 5,
+          "intents": 96,
+          "callbacks": 5,
+          "false": 0,
+          "timely_own": 5,
+          "timely_winner": 5
+        },
+        "2.0|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "-1.0|piper|white5": {
+          "other_false": 10,
+          "early": 1,
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 19,
+          "false": 11
+        },
+        "0.0|piper|white5": {
+          "other_false": 2,
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 2
+        },
+        "0.5|piper|white5": {
+          "other_false": 1,
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 1
+        },
+        "1.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.5|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "2.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "-1.0|kitten|clean": {
+          "sibling": 1,
+          "early": 3,
+          "matched": 11,
+          "intents": 24,
+          "callbacks": 15,
+          "false": 4
+        },
+        "0.0|kitten|clean": {
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 9,
+          "false": 1,
+          "early": 1
+        },
+        "0.5|kitten|clean": {
+          "matched": 6,
+          "intents": 24,
+          "callbacks": 7,
+          "false": 1,
+          "early": 1
+        },
+        "1.0|kitten|clean": {
+          "matched": 5,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 0
+        },
+        "1.5|kitten|clean": {
+          "matched": 4,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 0
+        },
+        "2.0|kitten|clean": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "-1.0|kitten|white5": {
+          "sibling": 3,
+          "matched": 7,
+          "intents": 24,
+          "callbacks": 14,
+          "false": 7,
+          "other_false": 3,
+          "early": 1
+        },
+        "0.0|kitten|white5": {
+          "sibling": 1,
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 1
+        },
+        "0.5|kitten|white5": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "1.0|kitten|white5": {
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 0
+        },
+        "1.5|kitten|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "2.0|kitten|white5": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        }
+      },
+      "latency_ms": {
+        "-1.0": [
+          24.65625,
+          47.884375
+        ],
+        "0.0": [
+          27.15625,
+          51.703125
+        ],
+        "0.5": [
+          19.65625,
+          42.971875
+        ],
+        "1.0": [
+          35.0,
+          45.0
+        ],
+        "1.5": [
+          15.0,
+          45.0
+        ],
+        "2.0": [
+          10.0,
+          36.05
+        ]
+      },
+      "fit": {
+        "sha": "ce7f5ea3f90aad9f1098169cff822d908370cec276a1f29a2c38ab52a331535a",
+        "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+        "resume": "8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b",
+        "total_updates": 768,
+        "params": 25935,
+        "updates": 576,
+        "counts": {
+          "examples": 6912,
+          "valid_frames": 729079,
+          "positive_episodes": 0,
+          "negative_episodes": 0,
+          "plan_positive": 6912,
+          "plan_foil": 6912,
+          "plan_absent": 13824,
+          "plan_early": 6912,
+          "plan_post": 3281,
+          "samples_old": 4608,
+          "samples_crossed": 2304
+        },
+        "schedule_sha": "2b37f700830143ac060f2508f171971c40ea64b15f29cce069f991890d2c29dc",
+        "feature_sha": "b47f81dad94b6eec5ebce4a3fc57491e6bdaf53f18197c6c6fbead49ff260f06",
+        "last24": [
+          0.687086875240008,
+          0.07115292828530073,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seconds": 24.090685732000566
+      },
+      "bench": {
+        "scope": "actual 20s prefix x86 native decoder loop only; no ARM or full C encoder",
+        "queries": 6,
+        "frames": 2000,
+        "results": {
+          "_O0": {
+            "cpu_ms_per_s": 0.9368885999999854,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          },
+          "_O2": {
+            "cpu_ms_per_s": 0.26560204999999115,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          },
+          "_O3": {
+            "cpu_ms_per_s": 0.16873829999999312,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          }
+        }
+      }
+    },
+    "sequence_long": {
+      "model_sha": "0648686a158bbb27d3d9b6569f728688cf521d505e87f2c3c29f8a5106bad325",
+      "params": 25935,
+      "student_body_forwards": 192,
+      "student_stream_forwards": 16,
+      "cpu": {
+        "encoder": 0.5134540399999965,
+        "numpy_decoder": 0.22971477700000253,
+        "c_decoder": 0.30722589999999883,
+        "seconds": 366.70449999999994
+      },
+      "parity_max": 0.0,
+      "prefix_max": 0.0,
+      "decoder_cells": 219996,
+      "c_state_bytes": 25976,
+      "peak_rss_kib": 374300,
+      "body": {
+        "piper|clean|-1.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 19
+        },
+        "piper|clean|0.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 8
+        },
+        "piper|clean|0.5": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 3
+        },
+        "piper|clean|1.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 2
+        },
+        "piper|clean|1.5": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 2
+        },
+        "piper|clean|2.0": {
+          "rows": 48,
+          "relative": 32,
+          "absolute": 1
+        },
+        "piper|white5|-1.0": {
+          "rows": 48,
+          "relative": 27,
+          "absolute": 18
+        },
+        "piper|white5|0.0": {
+          "rows": 48,
+          "relative": 27,
+          "absolute": 8
+        },
+        "piper|white5|0.5": {
+          "rows": 48,
+          "relative": 27,
+          "absolute": 4
+        },
+        "piper|white5|1.0": {
+          "rows": 48,
+          "relative": 27,
+          "absolute": 2
+        },
+        "piper|white5|1.5": {
+          "rows": 48,
+          "relative": 27,
+          "absolute": 1
+        },
+        "piper|white5|2.0": {
+          "rows": 48,
+          "relative": 27,
+          "absolute": 0
+        },
+        "kitten|clean|-1.0": {
+          "rows": 48,
+          "relative": 34,
+          "absolute": 22
+        },
+        "kitten|clean|0.0": {
+          "rows": 48,
+          "relative": 34,
+          "absolute": 12
+        },
+        "kitten|clean|0.5": {
+          "rows": 48,
+          "relative": 34,
+          "absolute": 10
+        },
+        "kitten|clean|1.0": {
+          "rows": 48,
+          "relative": 34,
+          "absolute": 9
+        },
+        "kitten|clean|1.5": {
+          "rows": 48,
+          "relative": 34,
+          "absolute": 6
+        },
+        "kitten|clean|2.0": {
+          "rows": 48,
+          "relative": 34,
+          "absolute": 4
+        },
+        "kitten|white5|-1.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 22
+        },
+        "kitten|white5|0.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 10
+        },
+        "kitten|white5|0.5": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 5
+        },
+        "kitten|white5|1.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 5
+        },
+        "kitten|white5|1.5": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 2
+        },
+        "kitten|white5|2.0": {
+          "rows": 48,
+          "relative": 25,
+          "absolute": 2
+        }
+      },
+      "events": {
+        "-1.0": {
+          "other_false": 45,
+          "sibling": 9,
+          "matched": 39,
+          "intents": 96,
+          "callbacks": 107,
+          "false": 68,
+          "timely_own": 56,
+          "timely_winner": 52,
+          "early": 14
+        },
+        "-1.0|piper|clean": {
+          "other_false": 13,
+          "sibling": 4,
+          "matched": 10,
+          "intents": 24,
+          "callbacks": 29,
+          "false": 19,
+          "early": 2
+        },
+        "0.0": {
+          "matched": 29,
+          "intents": 96,
+          "callbacks": 38,
+          "false": 9,
+          "timely_own": 34,
+          "timely_winner": 31,
+          "other_false": 3,
+          "sibling": 4,
+          "early": 2
+        },
+        "0.0|piper|clean": {
+          "matched": 4,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 1,
+          "sibling": 1
+        },
+        "0.5": {
+          "matched": 18,
+          "intents": 96,
+          "callbacks": 22,
+          "false": 4,
+          "timely_own": 20,
+          "timely_winner": 20,
+          "other_false": 1,
+          "sibling": 1,
+          "early": 2
+        },
+        "0.5|piper|clean": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 3,
+          "false": 1,
+          "sibling": 1
+        },
+        "1.0": {
+          "matched": 16,
+          "intents": 96,
+          "callbacks": 17,
+          "false": 1,
+          "timely_own": 17,
+          "timely_winner": 17,
+          "early": 1
+        },
+        "1.0|piper|clean": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "1.5": {
+          "matched": 10,
+          "intents": 96,
+          "callbacks": 10,
+          "false": 0,
+          "timely_own": 10,
+          "timely_winner": 10
+        },
+        "1.5|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "2.0": {
+          "matched": 7,
+          "intents": 96,
+          "callbacks": 7,
+          "false": 0,
+          "timely_own": 7,
+          "timely_winner": 7
+        },
+        "2.0|piper|clean": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "-1.0|piper|white5": {
+          "other_false": 21,
+          "early": 2,
+          "matched": 9,
+          "intents": 24,
+          "callbacks": 33,
+          "false": 24,
+          "sibling": 1
+        },
+        "0.0|piper|white5": {
+          "other_false": 3,
+          "matched": 6,
+          "intents": 24,
+          "callbacks": 9,
+          "false": 3
+        },
+        "0.5|piper|white5": {
+          "other_false": 1,
+          "matched": 3,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 1
+        },
+        "1.0|piper|white5": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "1.5|piper|white5": {
+          "matched": 1,
+          "intents": 24,
+          "callbacks": 1,
+          "false": 0
+        },
+        "2.0|piper|white5": {
+          "matched": 0,
+          "intents": 24,
+          "callbacks": 0,
+          "false": 0
+        },
+        "-1.0|kitten|clean": {
+          "early": 6,
+          "sibling": 2,
+          "matched": 9,
+          "intents": 24,
+          "callbacks": 18,
+          "false": 9,
+          "other_false": 1
+        },
+        "0.0|kitten|clean": {
+          "sibling": 2,
+          "matched": 11,
+          "intents": 24,
+          "callbacks": 15,
+          "false": 4,
+          "early": 2
+        },
+        "0.5|kitten|clean": {
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 10,
+          "false": 2,
+          "early": 2
+        },
+        "1.0|kitten|clean": {
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 9,
+          "false": 1,
+          "early": 1
+        },
+        "1.5|kitten|clean": {
+          "matched": 6,
+          "intents": 24,
+          "callbacks": 6,
+          "false": 0
+        },
+        "2.0|kitten|clean": {
+          "matched": 4,
+          "intents": 24,
+          "callbacks": 4,
+          "false": 0
+        },
+        "-1.0|kitten|white5": {
+          "other_false": 10,
+          "sibling": 2,
+          "early": 4,
+          "matched": 11,
+          "intents": 24,
+          "callbacks": 27,
+          "false": 16
+        },
+        "0.0|kitten|white5": {
+          "sibling": 1,
+          "matched": 8,
+          "intents": 24,
+          "callbacks": 9,
+          "false": 1
+        },
+        "0.5|kitten|white5": {
+          "matched": 5,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 0
+        },
+        "1.0|kitten|white5": {
+          "matched": 5,
+          "intents": 24,
+          "callbacks": 5,
+          "false": 0
+        },
+        "1.5|kitten|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        },
+        "2.0|kitten|white5": {
+          "matched": 2,
+          "intents": 24,
+          "callbacks": 2,
+          "false": 0
+        }
+      },
+      "latency_ms": {
+        "-1.0": [
+          30.0,
+          70.5
+        ],
+        "0.0": [
+          30.0,
+          49.625
+        ],
+        "0.5": [
+          15.0,
+          42.47499999999999
+        ],
+        "1.0": [
+          15.0,
+          41.3125
+        ],
+        "1.5": [
+          12.5,
+          41.3125
+        ],
+        "2.0": [
+          10.0,
+          43.89375
+        ]
+      },
+      "fit": {
+        "sha": "0648686a158bbb27d3d9b6569f728688cf521d505e87f2c3c29f8a5106bad325",
+        "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+        "resume": "d14cacfeb4e2260246d7473322f2369471f107321d5c2990601f6c2d93a0ffe1",
+        "total_updates": 768,
+        "params": 25935,
+        "updates": 576,
+        "counts": {
+          "examples": 6912,
+          "valid_frames": 729079,
+          "positive_episodes": 6912,
+          "negative_episodes": 30929,
+          "plan_positive": 6912,
+          "plan_foil": 6912,
+          "plan_absent": 13824,
+          "plan_early": 6912,
+          "plan_post": 3281,
+          "samples_old": 4608,
+          "samples_crossed": 2304
+        },
+        "schedule_sha": "2b37f700830143ac060f2508f171971c40ea64b15f29cce069f991890d2c29dc",
+        "feature_sha": "b47f81dad94b6eec5ebce4a3fc57491e6bdaf53f18197c6c6fbead49ff260f06",
+        "last24": [
+          0.7888757015268008,
+          0.08434813655912876,
+          0.6478194072842598,
+          1.0777511770526569,
+          0.21788763999938965,
+          0.5692878536259135,
+          -3.938327342271805
+        ],
+        "seconds": 65.4176840250002
+      },
+      "bench": {
+        "scope": "actual 20s prefix x86 native decoder loop only; no ARM or full C encoder",
+        "queries": 6,
+        "frames": 2000,
+        "results": {
+          "_O0": {
+            "cpu_ms_per_s": 0.6053911500000009,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          },
+          "_O2": {
+            "cpu_ms_per_s": 0.156701250000002,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          },
+          "_O3": {
+            "cpu_ms_per_s": 0.11408004999999832,
+            "max_parity": 0.0,
+            "state_bytes": 25976,
+            "replays": 5
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "-1.0": {
+      "baseline->dense": {
+        "both": 5,
+        "lost": 3,
+        "gained": 28,
+        "neither": 60,
+        "false_delta": 40
+      },
+      "dense->sequence": {
+        "both": 27,
+        "lost": 6,
+        "gained": 11,
+        "neither": 52,
+        "false_delta": 17
+      },
+      "dense->dense_long": {
+        "both": 22,
+        "lost": 11,
+        "gained": 12,
+        "neither": 51,
+        "false_delta": -11
+      },
+      "sequence->sequence_long": {
+        "both": 29,
+        "lost": 9,
+        "gained": 10,
+        "neither": 48,
+        "false_delta": 11
+      },
+      "dense_long->sequence_long": {
+        "both": 27,
+        "lost": 7,
+        "gained": 12,
+        "neither": 50,
+        "false_delta": 39
+      }
+    },
+    "0.0": {
+      "baseline->dense": {
+        "both": 4,
+        "lost": 0,
+        "gained": 19,
+        "neither": 73,
+        "false_delta": 6
+      },
+      "dense->sequence": {
+        "both": 16,
+        "lost": 7,
+        "gained": 6,
+        "neither": 67,
+        "false_delta": 6
+      },
+      "dense->dense_long": {
+        "both": 14,
+        "lost": 9,
+        "gained": 2,
+        "neither": 71,
+        "false_delta": -1
+      },
+      "sequence->sequence_long": {
+        "both": 20,
+        "lost": 2,
+        "gained": 9,
+        "neither": 65,
+        "false_delta": -3
+      },
+      "dense_long->sequence_long": {
+        "both": 15,
+        "lost": 1,
+        "gained": 14,
+        "neither": 66,
+        "false_delta": 4
+      }
+    },
+    "0.5": {
+      "baseline->dense": {
+        "both": 2,
+        "lost": 0,
+        "gained": 15,
+        "neither": 79,
+        "false_delta": 0
+      },
+      "dense->sequence": {
+        "both": 14,
+        "lost": 3,
+        "gained": 1,
+        "neither": 78,
+        "false_delta": 1
+      },
+      "dense->dense_long": {
+        "both": 10,
+        "lost": 7,
+        "gained": 2,
+        "neither": 77,
+        "false_delta": 2
+      },
+      "sequence->sequence_long": {
+        "both": 13,
+        "lost": 2,
+        "gained": 5,
+        "neither": 76,
+        "false_delta": 3
+      },
+      "dense_long->sequence_long": {
+        "both": 10,
+        "lost": 2,
+        "gained": 8,
+        "neither": 76,
+        "false_delta": 2
+      }
+    },
+    "1.0": {
+      "baseline->dense": {
+        "both": 1,
+        "lost": 0,
+        "gained": 9,
+        "neither": 86,
+        "false_delta": 0
+      },
+      "dense->sequence": {
+        "both": 10,
+        "lost": 0,
+        "gained": 1,
+        "neither": 85,
+        "false_delta": 0
+      },
+      "dense->dense_long": {
+        "both": 8,
+        "lost": 2,
+        "gained": 1,
+        "neither": 85,
+        "false_delta": 0
+      },
+      "sequence->sequence_long": {
+        "both": 11,
+        "lost": 0,
+        "gained": 5,
+        "neither": 80,
+        "false_delta": 1
+      },
+      "dense_long->sequence_long": {
+        "both": 8,
+        "lost": 1,
+        "gained": 8,
+        "neither": 79,
+        "false_delta": 1
+      }
+    },
+    "1.5": {
+      "baseline->dense": {
+        "both": 0,
+        "lost": 0,
+        "gained": 9,
+        "neither": 87,
+        "false_delta": 0
+      },
+      "dense->sequence": {
+        "both": 7,
+        "lost": 2,
+        "gained": 1,
+        "neither": 86,
+        "false_delta": 0
+      },
+      "dense->dense_long": {
+        "both": 7,
+        "lost": 2,
+        "gained": 0,
+        "neither": 87,
+        "false_delta": 0
+      },
+      "sequence->sequence_long": {
+        "both": 7,
+        "lost": 1,
+        "gained": 3,
+        "neither": 85,
+        "false_delta": 0
+      },
+      "dense_long->sequence_long": {
+        "both": 6,
+        "lost": 1,
+        "gained": 4,
+        "neither": 85,
+        "false_delta": 0
+      }
+    },
+    "2.0": {
+      "baseline->dense": {
+        "both": 0,
+        "lost": 0,
+        "gained": 7,
+        "neither": 89,
+        "false_delta": 0
+      },
+      "dense->sequence": {
+        "both": 5,
+        "lost": 2,
+        "gained": 1,
+        "neither": 88,
+        "false_delta": 0
+      },
+      "dense->dense_long": {
+        "both": 4,
+        "lost": 3,
+        "gained": 1,
+        "neither": 88,
+        "false_delta": 0
+      },
+      "sequence->sequence_long": {
+        "both": 6,
+        "lost": 0,
+        "gained": 1,
+        "neither": 89,
+        "false_delta": 0
+      },
+      "dense_long->sequence_long": {
+        "both": 5,
+        "lost": 0,
+        "gained": 2,
+        "neither": 89,
+        "false_delta": 0
+      }
+    }
+  },
+  "split": {
+    "scope": "TRAIN and CHECK full crossing, separate words/paths/local source IDs and PCM hashes, exact feature and schedule receipts",
+    "splits": {
+      "train": {
+        "views": 192,
+        "pairs": 48,
+        "qualified_pairs": 36,
+        "word_count": 12,
+        "path_count": 12,
+        "source_set": [
+          [
+            "kitten",
+            "edith"
+          ],
+          [
+            "kitten",
+            "frank"
+          ],
+          [
+            "piper",
+            "663"
+          ],
+          [
+            "piper",
+            "664"
+          ]
+        ]
+      },
+      "check": {
+        "views": 192,
+        "pairs": 48,
+        "qualified_pairs": 44,
+        "word_count": 12,
+        "path_count": 12,
+        "source_set": [
+          [
+            "kitten",
+            "eleanor"
+          ],
+          [
+            "kitten",
+            "otis"
+          ],
+          [
+            "piper",
+            "665"
+          ],
+          [
+            "piper",
+            "666"
+          ]
+        ]
+      }
+    },
+    "training_groups": {
+      "('old', 'piper')": 225,
+      "('old', 'kitten')": 288,
+      "('crossed', 'piper')": 12,
+      "('crossed', 'kitten')": 24
+    },
+    "query_bank": 300
+  },
+  "frozen": {
+    "check_manifest_sha": "2d8b87a41c4443702c20e90d7cb482ee612cfee8ade96975b114b03ffc04e1b0",
+    "train_manifest_sha": "82575d951dd4189f3091b12ccfb2bc86bb6f6979fe8fe683ab2c0684962f1ef5"
+  },
+  "decision": "RESEARCH_ONLY_NO_PROMOTION"
+}

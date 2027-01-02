@@ -1,0 +1,62 @@
+{
+  "scope": "TRAIN and CHECK full crossing, separate words/paths/local source IDs and PCM hashes, exact feature and schedule receipts",
+  "splits": {
+    "train": {
+      "views": 192,
+      "pairs": 48,
+      "qualified_pairs": 36,
+      "word_count": 12,
+      "path_count": 12,
+      "source_set": [
+        [
+          "kitten",
+          "edith"
+        ],
+        [
+          "kitten",
+          "frank"
+        ],
+        [
+          "piper",
+          "663"
+        ],
+        [
+          "piper",
+          "664"
+        ]
+      ]
+    },
+    "check": {
+      "views": 192,
+      "pairs": 48,
+      "qualified_pairs": 44,
+      "word_count": 12,
+      "path_count": 12,
+      "source_set": [
+        [
+          "kitten",
+          "eleanor"
+        ],
+        [
+          "kitten",
+          "otis"
+        ],
+        [
+          "piper",
+          "665"
+        ],
+        [
+          "piper",
+          "666"
+        ]
+      ]
+    }
+  },
+  "training_groups": {
+    "('old', 'piper')": 225,
+    "('old', 'kitten')": 288,
+    "('crossed', 'piper')": 12,
+    "('crossed', 'kitten')": 24
+  },
+  "query_bank": 300
+}
