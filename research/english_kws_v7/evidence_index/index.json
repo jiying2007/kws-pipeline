@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1370
+    1371
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -17047,6 +17047,21 @@
         "聚合SHA 3cd41ca5bb0df5341fd8e566848ed96c551e3d84a75aee1a67aa865796b3cb0c / b5a06da58b76bde1ba9c874bba3f2ceadde9ca47c1a368b514f3367c9cb0aca9 / bfead19a4726149ce868790a6e044a8bf9d2c80dbe80eb10724a21b68a7ca1cf；无C11/ARM/产品验收。"
       ],
       "next_step": "淘汰无界身份残差+后置rejection。先在fixed released candidate上分解共同漂移与局部相对差异，审查V1366归一方案，约束分布/量纲并联合训练实际开放语音同窗与跨窗拒绝；新载句、位置、根及词独立连续板。纯合成、V3不变、无真人/目标训练，产品验收暂缓。"
+    },
+    {
+      "id": "V1371",
+      "versions": [
+        1371
+      ],
+      "title": "固定释放候选共同残差与相对身份反证",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Base 5f4f43c61ab98f2b00f5c9d0f78910aafb485beb；冻结 trunk 8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b；identity SHA 3baf6a98f8a119b64227e9e4d52a2c970bff050bddd4399ae466f38117437ccd。836 forwards / 16376607 slot-phone cells；baseline/raw逐行决策与V1370一致。gather 9.54e-7、mass 1.43e-6、baseline 3.02e-6。",
+        "exposed noisy baseline/raw/common/relative/bounded joint Piper phase0 23/0/0/8/25 of92、phase2 22/0/0/11/25；Kitten phase0 25/0/0/11/29 of96、phase2 28/0/0/7/27。common-only near_peak 4/3、4/5 vs base46/43、63/62。共同偏移中位近1.03–1.32，off4.97–6.07，raw峰10.84–11.74。",
+        "relative-only AUC .605/.637/.564/.603 vs base .778/.799/.702/.766；fixed near sibling Piper62/55→62/63，Kitten70/73→58/65。有界近基线，无跨根稳定收益。6 focused tests；无训练、无阈值拟合、无产品验收。聚合 SHA 0d73510112c28775aef0deab5e8febf21b8bf3fb70513dc182ee94d9f1c15dad"
+      ],
+      "next_step": "停止此局部残差家族；更换底层声学表示/监督，使用全新普通合成词、载句、位置与声源冻结板，完整序列与开放拒绝联合，V3与纯合成研究边界不变。"
     }
   ]
 }
