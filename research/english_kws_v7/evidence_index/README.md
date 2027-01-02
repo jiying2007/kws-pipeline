@@ -1809,3 +1809,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1364 交叉训练语料准入均衡](local_phone/admission/ADMISSION.zh-CN.md)：真实合成、识别证据及无过采样调度。
 
 - [V1365 短音素判别与开放集训练](local_phone/segment_margin/MARGIN.zh-CN.md)：真实均衡训及新独立泛化诊断。
+
+- [V1366 归一化证据与声学门控](local_phone/normalized_evidence/NORMALIZED.zh-CN.md)：固定影子与同初始化实训。

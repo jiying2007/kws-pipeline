@@ -1,0 +1,269 @@
+{
+  "scope": "same fresh CHECK PCM; outer padding and known phone native label proxies; raw independent residual not normalized probability",
+  "groups": {
+    "baseline": {
+      "kitten|clean": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9999035142603148,
+          "baseline_trunk_blank_mean": 0.9999035142603148,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.012883425006133053,
+          "baseline_trunk_blank_mean": 0.012883425006133053,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        }
+      },
+      "kitten|white5": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9721587596361458,
+          "baseline_trunk_blank_mean": 0.9721587596361458,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.02627150372200232,
+          "baseline_trunk_blank_mean": 0.02627150372200232,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        }
+      },
+      "piper|clean": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9985703745127975,
+          "baseline_trunk_blank_mean": 0.9985703745127975,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.017982365357672406,
+          "baseline_trunk_blank_mean": 0.017982365357672406,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        }
+      },
+      "piper|white5": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9906132162621389,
+          "baseline_trunk_blank_mean": 0.9906132162621389,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.03827088763745641,
+          "baseline_trunk_blank_mean": 0.03827088763745641,
+          "trunk_delta": 0.0,
+          "adjusted_blank_mean": null
+        }
+      }
+    },
+    "raw": {
+      "kitten|clean": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9998472799655533,
+          "baseline_trunk_blank_mean": 0.9999035142603148,
+          "trunk_delta": -5.6234294761397796e-05,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.010037692019193127,
+          "baseline_trunk_blank_mean": 0.012883425006133053,
+          "trunk_delta": -0.0028457329869399244,
+          "adjusted_blank_mean": null
+        }
+      },
+      "kitten|white5": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9360468395111932,
+          "baseline_trunk_blank_mean": 0.9721587596361458,
+          "trunk_delta": -0.03611192012495275,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.017652942283210068,
+          "baseline_trunk_blank_mean": 0.02627150372200232,
+          "trunk_delta": -0.008618561438792253,
+          "adjusted_blank_mean": null
+        }
+      },
+      "piper|clean": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9972682237559278,
+          "baseline_trunk_blank_mean": 0.9985703745127975,
+          "trunk_delta": -0.0013021507568696492,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.013768187033381809,
+          "baseline_trunk_blank_mean": 0.017982365357672406,
+          "trunk_delta": -0.004214178324290597,
+          "adjusted_blank_mean": null
+        }
+      },
+      "piper|white5": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9723581410481501,
+          "baseline_trunk_blank_mean": 0.9906132162621389,
+          "trunk_delta": -0.01825507521398882,
+          "adjusted_blank_mean": null
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.029825663122647155,
+          "baseline_trunk_blank_mean": 0.03827088763745641,
+          "trunk_delta": -0.008445224514809252,
+          "adjusted_blank_mean": null
+        }
+      }
+    },
+    "joint": {
+      "kitten|clean": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9998761058843413,
+          "baseline_trunk_blank_mean": 0.9999035142603148,
+          "trunk_delta": -2.740837597348715e-05,
+          "adjusted_blank_mean": 0.9999135637433488
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.010284314937247425,
+          "baseline_trunk_blank_mean": 0.012883425006133053,
+          "trunk_delta": -0.0025991100688856268,
+          "adjusted_blank_mean": 0.011916222088513395
+        }
+      },
+      "kitten|white5": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9390237072699739,
+          "baseline_trunk_blank_mean": 0.9721587596361458,
+          "trunk_delta": -0.03313505236617208,
+          "adjusted_blank_mean": 0.9382017170021195
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.016463054766688287,
+          "baseline_trunk_blank_mean": 0.02627150372200232,
+          "trunk_delta": -0.009808448955314034,
+          "adjusted_blank_mean": 0.0166302481678472
+        }
+      },
+      "piper|clean": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9973646815525699,
+          "baseline_trunk_blank_mean": 0.9985703745127975,
+          "trunk_delta": -0.001205692960227665,
+          "adjusted_blank_mean": 0.9986048890424347
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.01655054634733616,
+          "baseline_trunk_blank_mean": 0.017982365357672406,
+          "trunk_delta": -0.0014318190103362466,
+          "adjusted_blank_mean": 0.016894884685605346
+        }
+      },
+      "piper|white5": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9757586571104254,
+          "baseline_trunk_blank_mean": 0.9906132162621389,
+          "trunk_delta": -0.014854559151713475,
+          "adjusted_blank_mean": 0.9796539971394553
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.030334707277293194,
+          "baseline_trunk_blank_mean": 0.03827088763745641,
+          "trunk_delta": -0.007936180360163215,
+          "adjusted_blank_mean": 0.03100893615552286
+        }
+      }
+    },
+    "factor": {
+      "kitten|clean": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9997895232865983,
+          "baseline_trunk_blank_mean": 0.9999035142603148,
+          "trunk_delta": -0.00011399097371640603,
+          "adjusted_blank_mean": 0.9997895232865983
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.009769040690241947,
+          "baseline_trunk_blank_mean": 0.012883425006133053,
+          "trunk_delta": -0.003114384315891106,
+          "adjusted_blank_mean": 0.009769040690241947
+        }
+      },
+      "kitten|white5": {
+        "pad": {
+          "frames": 3493,
+          "trunk_blank_mean": 0.9106236983942774,
+          "baseline_trunk_blank_mean": 0.9721587596361458,
+          "trunk_delta": -0.0615350612418685,
+          "adjusted_blank_mean": 0.9106236983942774
+        },
+        "phone": {
+          "frames": 5707,
+          "trunk_blank_mean": 0.014578088390665617,
+          "baseline_trunk_blank_mean": 0.02627150372200232,
+          "trunk_delta": -0.011693415331336705,
+          "adjusted_blank_mean": 0.014578088390665617
+        }
+      },
+      "piper|clean": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9955998125473987,
+          "baseline_trunk_blank_mean": 0.9985703745127975,
+          "trunk_delta": -0.0029705619653987805,
+          "adjusted_blank_mean": 0.9955998125473987
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.015793029585992463,
+          "baseline_trunk_blank_mean": 0.017982365357672406,
+          "trunk_delta": -0.0021893357716799428,
+          "adjusted_blank_mean": 0.015793029585992463
+        }
+      },
+      "piper|white5": {
+        "pad": {
+          "frames": 3621,
+          "trunk_blank_mean": 0.9639561291525819,
+          "baseline_trunk_blank_mean": 0.9906132162621389,
+          "trunk_delta": -0.026657087109557043,
+          "adjusted_blank_mean": 0.9639561291525819
+        },
+        "phone": {
+          "frames": 4615,
+          "trunk_blank_mean": 0.028843692189358974,
+          "baseline_trunk_blank_mean": 0.03827088763745641,
+          "trunk_delta": -0.009427195448097435,
+          "adjusted_blank_mean": 0.028843692189358974
+        }
+      }
+    }
+  }
+}

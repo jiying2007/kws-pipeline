@@ -1,0 +1,157 @@
+{
+  "scope": "nominal endpoint interval CHECK, all expected and competitor scores; no threshold fit and not event FAR",
+  "arms": {
+    "baseline": {
+      "piper|clean": {
+        "rows": 96,
+        "paired_winner": 40,
+        "paired_sibling": 59,
+        "median_margin": 0.0,
+        "auc_max": 0.5103624131944444,
+        "auc_foil": 0.72998046875,
+        "auc_other": 0.5660807291666666
+      },
+      "piper|white5": {
+        "rows": 96,
+        "paired_winner": 31,
+        "paired_sibling": 55,
+        "median_margin": -0.432827229150618,
+        "auc_max": 0.3432074652777778,
+        "auc_foil": 0.6778428819444444,
+        "auc_other": 0.3745659722222222
+      },
+      "kitten|clean": {
+        "rows": 96,
+        "paired_winner": 53,
+        "paired_sibling": 71,
+        "median_margin": 0.3872790535291036,
+        "auc_max": 0.63232421875,
+        "auc_foil": 0.8111436631944444,
+        "auc_other": 0.6850043402777778
+      },
+      "kitten|white5": {
+        "rows": 96,
+        "paired_winner": 28,
+        "paired_sibling": 60,
+        "median_margin": -0.728981477873666,
+        "auc_max": 0.30029296875,
+        "auc_foil": 0.7049153645833334,
+        "auc_other": 0.3287760416666667
+      }
+    },
+    "raw": {
+      "piper|clean": {
+        "rows": 96,
+        "paired_winner": 46,
+        "paired_sibling": 65,
+        "median_margin": 0.0,
+        "auc_max": 0.5755750868055556,
+        "auc_foil": 0.7554796006944444,
+        "auc_other": 0.6602105034722222
+      },
+      "piper|white5": {
+        "rows": 96,
+        "paired_winner": 39,
+        "paired_sibling": 58,
+        "median_margin": -0.10001771152019501,
+        "auc_max": 0.4382595486111111,
+        "auc_foil": 0.7079535590277778,
+        "auc_other": 0.5078125
+      },
+      "kitten|clean": {
+        "rows": 96,
+        "paired_winner": 63,
+        "paired_sibling": 74,
+        "median_margin": 0.5213549633820851,
+        "auc_max": 0.6774631076388888,
+        "auc_foil": 0.8356662326388888,
+        "auc_other": 0.7521701388888888
+      },
+      "kitten|white5": {
+        "rows": 96,
+        "paired_winner": 38,
+        "paired_sibling": 68,
+        "median_margin": -0.2074467624936785,
+        "auc_max": 0.4493815104166667,
+        "auc_foil": 0.7445746527777778,
+        "auc_other": 0.4819878472222222
+      }
+    },
+    "joint": {
+      "piper|clean": {
+        "rows": 96,
+        "paired_winner": 46,
+        "paired_sibling": 68,
+        "median_margin": 0.0,
+        "auc_max": 0.5678168402777778,
+        "auc_foil": 0.763671875,
+        "auc_other": 0.6488172743055556
+      },
+      "piper|white5": {
+        "rows": 96,
+        "paired_winner": 34,
+        "paired_sibling": 59,
+        "median_margin": -0.35153317933130745,
+        "auc_max": 0.3819986979166667,
+        "auc_foil": 0.7045355902777778,
+        "auc_other": 0.4338107638888889
+      },
+      "kitten|clean": {
+        "rows": 96,
+        "paired_winner": 60,
+        "paired_sibling": 79,
+        "median_margin": 0.3596564576739357,
+        "auc_max": 0.6548936631944444,
+        "auc_foil": 0.8454861111111112,
+        "auc_other": 0.7196180555555556
+      },
+      "kitten|white5": {
+        "rows": 96,
+        "paired_winner": 39,
+        "paired_sibling": 69,
+        "median_margin": -0.33271619015269804,
+        "auc_max": 0.4070095486111111,
+        "auc_foil": 0.7470703125,
+        "auc_other": 0.4383680555555556
+      }
+    },
+    "factor": {
+      "piper|clean": {
+        "rows": 96,
+        "paired_winner": 43,
+        "paired_sibling": 67,
+        "median_margin": -0.007251294875385783,
+        "auc_max": 0.54541015625,
+        "auc_foil": 0.7507052951388888,
+        "auc_other": 0.6078016493055556
+      },
+      "piper|white5": {
+        "rows": 96,
+        "paired_winner": 37,
+        "paired_sibling": 59,
+        "median_margin": -0.15582276185353594,
+        "auc_max": 0.43212890625,
+        "auc_foil": 0.7171223958333334,
+        "auc_other": 0.4860026041666667
+      },
+      "kitten|clean": {
+        "rows": 96,
+        "paired_winner": 53,
+        "paired_sibling": 76,
+        "median_margin": 0.15200952915918253,
+        "auc_max": 0.5929904513888888,
+        "auc_foil": 0.8228081597222222,
+        "auc_other": 0.6691623263888888
+      },
+      "kitten|white5": {
+        "rows": 96,
+        "paired_winner": 37,
+        "paired_sibling": 73,
+        "median_margin": -0.17649213473002123,
+        "auc_max": 0.4290364583333333,
+        "auc_foil": 0.7361111111111112,
+        "auc_other": 0.4600151909722222
+      }
+    }
+  }
+}

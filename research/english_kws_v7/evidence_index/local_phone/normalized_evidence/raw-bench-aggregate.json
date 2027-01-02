@@ -1,0 +1,25 @@
+{
+  "scope": "actual 20s prefix x86 native decoder loop only; no ARM or full C encoder",
+  "queries": 12,
+  "frames": 2000,
+  "results": {
+    "_O0": {
+      "cpu_ms_per_s": 0.876662649999993,
+      "max_parity": 0.0,
+      "state_bytes": 25976,
+      "replays": 5
+    },
+    "_O2": {
+      "cpu_ms_per_s": 0.21465830000000352,
+      "max_parity": 0.0,
+      "state_bytes": 25976,
+      "replays": 5
+    },
+    "_O3": {
+      "cpu_ms_per_s": 0.15555709999999223,
+      "max_parity": 0.0,
+      "state_bytes": 25976,
+      "replays": 5
+    }
+  }
+}
