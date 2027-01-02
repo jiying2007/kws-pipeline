@@ -1,0 +1,41 @@
+{
+  "scope": "host trunk only, no front end/CTC; concurrent audit possible, not ARM",
+  "arms": {
+    "base": {
+      "sha": "83c5690d3998ee707eb04f22f20828edce71e1b1b577ee59175a9bd5379d3981",
+      "params": 23400,
+      "parameter_bytes": 93600,
+      "p50_ms": 1.3697534999999998,
+      "p99_ms": 5.882135470000004,
+      "frames": 191,
+      "threads": 1
+    },
+    "control": {
+      "sha": "1b1bafac587721c015fd7b33e83f62c51f1e0baf53bfbe7162bc20b358dc4148",
+      "params": 23400,
+      "parameter_bytes": 93600,
+      "p50_ms": 0.8513665,
+      "p99_ms": 2.8391101700000005,
+      "frames": 191,
+      "threads": 1
+    },
+    "occurrence": {
+      "sha": "07dd55c46c27b69302c12a31ccdc10afbc9211a3b96e1d43b38ccf1f26220685",
+      "params": 23400,
+      "parameter_bytes": 93600,
+      "p50_ms": 1.0974865,
+      "p99_ms": 3.039100380000001,
+      "frames": 191,
+      "threads": 1
+    },
+    "timing": {
+      "sha": "d461dd326b1ffad4e761fb132365addc5761439a4a1dd856445175007e9e9631",
+      "params": 23400,
+      "parameter_bytes": 93600,
+      "p50_ms": 1.018972,
+      "p99_ms": 3.6412429400000046,
+      "frames": 191,
+      "threads": 1
+    }
+  }
+}

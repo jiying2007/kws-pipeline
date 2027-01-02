@@ -1,0 +1,36 @@
+{
+  "original_rows": 240,
+  "wide_rows": 240,
+  "original_positive_rows": 76,
+  "wide_positive_rows": 232,
+  "groups": {
+    "piper": {
+      "rows": 48,
+      "original_positive_rows": 6,
+      "wide_positive_rows": 48,
+      "distinct_new_pairs_drawn": 12,
+      "distinct_old_pairs_drawn": 25,
+      "distinct_event_pairs_drawn": 12,
+      "draws_each": 144
+    },
+    "kitten": {
+      "rows": 120,
+      "original_positive_rows": 70,
+      "wide_positive_rows": 120,
+      "distinct_new_pairs_drawn": 30,
+      "distinct_old_pairs_drawn": 34,
+      "distinct_event_pairs_drawn": 30,
+      "draws_each": 144
+    },
+    "flite": {
+      "rows": 72,
+      "original_positive_rows": 0,
+      "wide_positive_rows": 64,
+      "distinct_new_pairs_drawn": 18,
+      "distinct_old_pairs_drawn": 13,
+      "distinct_event_pairs_drawn": 14,
+      "draws_each": 144
+    }
+  },
+  "schedule_sha": "eb13d98903b4abecb7511930bb925860c4f8cb532795d8f93f90fc0d98820ca8"
+}

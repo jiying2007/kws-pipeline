@@ -1,0 +1,16 @@
+{
+  "id": "V1376",
+  "versions": [
+    1376
+  ],
+  "title": "可微CTC出现及首次完成监督：守护物理负例与固定词库回调",
+  "scope": "EXPOSED_DEVELOPMENT",
+  "decision": "RESEARCH_ONLY",
+  "observations": [
+    "Base 8deba28928e31ff81ae0ca01cb64a56c20ec7fc8. ~near 非absence，嵌套 contains 单调；guard4, late contained positive, pre-disjoint/wrong sibling negative. 原grid完整正窗76/240 (6/70/0), control192已训练后停止未评价；wide6/10/14/18×k232/240 (48/120/64), eligible12/30/14 pair. V1375 TRAIN60对与V1373 exact replay72对，3×144updates/5184 presentations each，1728 terms/root/9.6 normalized CTC coeff, 432+395 positives/432+408 negatives，固定root means。Candidate SHA control 1b1bafac587721c015fd7b33e83f62c51f1e0baf53bfbe7162bc20b358dc4148 / occurrence 07dd55c46c27b69302c12a31ccdc10afbc9211a3b96e1d43b38ccf1f26220685 / timing d461dd326b1ffad4e761fb132365addc5761439a4a1dd856445175007e9e9631; schedule eb13d98903b4abecb7511930bb925860c4f8cb532795d8f93f90fc0d98820ca8",
+    "新24族48词paths，CAL/LOCKED各6模板互斥且与TRAIN互斥，288真合成576PCM/288clean TDT. 各根已见声线但split分离；Piper medial flank未实际admitted。8tests；桥接2400forward1155816cells，LOCKED5dB body edit790/696/652/608 of564, exact joint8/10/10/10 of133, contains20/27/25/24, greedy0 all。",
+    "宽窗actual callbacks 96forward943392cells, CAL different query bank threshold, LOCKED144 intents486.24s, base/control/occ/timing match4/4/4/3 vs other362/263/323/351. Query bank calibration confound; same predeclared LOCKED q on CAL negative-only (independent audio; zero nominal collision), another96forward943680cells. Global same-bank match0/0/1/1 other19/5/40/28; per-query normalized match2/2/3/3 other87/105/137/133; noisy0/72 all. Non-product synthetic; no promotion.",
+    "23400params unchanged; raw host CPU benchmark separate; aggregate SHA a16a88b470bef88ac0ea7f0f4792df8b87552ebbb1e7413fc2a37be0872994bf / 211d624cb250474fe62f8d95402fa55e80c186e64e51318ae0d914b241fa7dee / 12760a42cd6dc00f141eef247b090c457c28f5ade039e520e50c5c1dbfbcc760 / a24f1d05a1e5355e1c69bde4bbc14d6c2dc7cc42dbbb31fb3655319c2c7c87be / a5e044e2cf226dbfcb040a58ebba84bc07d82ab2aad1f9fd69fe795ec799db3b / 1f4635e4c226ff48df592feb9ce0e6017c13926e1a814f75765401b47b7a5a24"
+  ],
+  "next_step": "停止小型phone trunk的同类event loss微调；基于新独立普通词族与多根实际全序列准入，进行直接关键词分类/模板强基线的可验证上界，对比轻量模型与教师；确认同词库开集与独立连续负例，再考虑晋升。V3纯合成非商业，不使用真人或实际目标音频训练、暂缓产品验收。"
+}

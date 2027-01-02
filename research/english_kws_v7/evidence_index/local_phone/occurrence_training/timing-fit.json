@@ -1,0 +1,40 @@
+{
+  "sha": "d461dd326b1ffad4e761fb132365addc5761439a4a1dd856445175007e9e9631",
+  "base": "83c5690d3998ee707eb04f22f20828edce71e1b1b577ee59175a9bd5379d3981",
+  "parameters": 23400,
+  "updates": 144,
+  "ctc_terms_per_root": 1728,
+  "effective_normalized_CTC_coeff_per_root": 9.6,
+  "stats": {
+    "contained": 432,
+    "wrong_same_window": 432,
+    "late_contained": 395,
+    "pre_disjoint": 408,
+    "piper_contained": 144,
+    "piper_wrong_same_window": 144,
+    "piper_late_contained": 144,
+    "kitten_contained": 144,
+    "kitten_wrong_same_window": 144,
+    "kitten_late_contained": 139,
+    "kitten_pre_disjoint": 144,
+    "flite_contained": 144,
+    "flite_wrong_same_window": 144,
+    "flite_late_contained": 112,
+    "flite_pre_disjoint": 144,
+    "event_steps": 144,
+    "presentations": 5184,
+    "frames": 658484,
+    "piper_pre_disjoint": 120
+  },
+  "history_last32": [
+    1.3881349340081215,
+    3.658899612724781,
+    4.997254028539099,
+    9.14455058962622,
+    0.0037615673744482822
+  ],
+  "seconds": 36.30974557000445,
+  "schedule_sha": "eb13d98903b4abecb7511930bb925860c4f8cb532795d8f93f90fc0d98820ca8",
+  "features_sha": "75303d3a086747eb5fe1e56ce63b23a5a40f2f3a8a63c3901675196ed663f508",
+  "labels_sha": "c453557a20e36b58f2464b1114b40c316312245fd3042bdc1ae1c53405079f62"
+}

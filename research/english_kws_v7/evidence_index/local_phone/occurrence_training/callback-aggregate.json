@@ -1,0 +1,216 @@
+{
+  "scope": "fresh synthetic, guarded nominal absence CAL threshold, widened causal released contains scores, callback and rearm, no natural FAR or hardware claim",
+  "cells": 943392,
+  "forwards": 96,
+  "groups": {
+    "base|CAL|clean": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0005806266462909001,
+      "latency_p95_ms": null
+    },
+    "base|CAL|white5": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0005806266462909001,
+      "latency_p95_ms": null
+    },
+    "base|LOCKED|clean": {
+      "counts": {
+        "nominal_absent": 109,
+        "matched": 2,
+        "callbacks": 131,
+        "intents": 72,
+        "same_query_overlap_offtime": 2,
+        "wrong_query_overlap": 18
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0005806266462909001,
+      "latency_p95_ms": 61.09297052154165
+    },
+    "base|LOCKED|white5": {
+      "counts": {
+        "nominal_absent": 185,
+        "wrong_query_overlap": 42,
+        "same_query_overlap_offtime": 6,
+        "callbacks": 235,
+        "intents": 72,
+        "matched": 2
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0005806266462909001,
+      "latency_p95_ms": 27.761502718979497
+    },
+    "control|CAL|clean": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0012561809441668619,
+      "latency_p95_ms": null
+    },
+    "control|CAL|white5": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0012561809441668619,
+      "latency_p95_ms": null
+    },
+    "control|LOCKED|clean": {
+      "counts": {
+        "nominal_absent": 69,
+        "same_query_overlap_offtime": 5,
+        "callbacks": 87,
+        "intents": 72,
+        "matched": 2,
+        "wrong_query_overlap": 11
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0012561809441668619,
+      "latency_p95_ms": -15.240929705215422
+    },
+    "control|LOCKED|white5": {
+      "counts": {
+        "nominal_absent": 150,
+        "same_query_overlap_offtime": 4,
+        "wrong_query_overlap": 24,
+        "callbacks": 180,
+        "intents": 72,
+        "matched": 2
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0012561809441668619,
+      "latency_p95_ms": 42.99172081320194
+    },
+    "occurrence|CAL|clean": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0010839853647623171,
+      "latency_p95_ms": null
+    },
+    "occurrence|CAL|white5": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0010839853647623171,
+      "latency_p95_ms": null
+    },
+    "occurrence|LOCKED|clean": {
+      "counts": {
+        "nominal_absent": 90,
+        "same_query_overlap_offtime": 5,
+        "callbacks": 114,
+        "intents": 72,
+        "matched": 2,
+        "wrong_query_overlap": 17
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0010839853647623171,
+      "latency_p95_ms": -15.240929705215422
+    },
+    "occurrence|LOCKED|white5": {
+      "counts": {
+        "nominal_absent": 174,
+        "same_query_overlap_offtime": 7,
+        "wrong_query_overlap": 30,
+        "callbacks": 213,
+        "intents": 72,
+        "matched": 2
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0010839853647623171,
+      "latency_p95_ms": 27.761502718979497
+    },
+    "timing|CAL|clean": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0008681276144876226,
+      "latency_p95_ms": null
+    },
+    "timing|CAL|white5": {
+      "counts": {
+        "callbacks": 0,
+        "intents": 72
+      },
+      "seconds": 251.22,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0008681276144876226,
+      "latency_p95_ms": null
+    },
+    "timing|LOCKED|clean": {
+      "counts": {
+        "nominal_absent": 89,
+        "same_query_overlap_offtime": 6,
+        "callbacks": 118,
+        "intents": 72,
+        "matched": 1,
+        "wrong_query_overlap": 22
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0008681276144876226,
+      "latency_p95_ms": -19.81859410430843
+    },
+    "timing|LOCKED|white5": {
+      "counts": {
+        "nominal_absent": 190,
+        "same_query_overlap_offtime": 8,
+        "wrong_query_overlap": 36,
+        "callbacks": 236,
+        "intents": 72,
+        "matched": 2
+      },
+      "seconds": 243.12,
+      "unknown": 0,
+      "accidental": 0,
+      "threshold": 0.0008681276144876226,
+      "latency_p95_ms": 27.761502718979497
+    }
+  },
+  "seconds": 67.61534221300099
+}

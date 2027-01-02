@@ -1,0 +1,28 @@
+{
+  "sha": "e4440c6c94f0156da18dbdf2ed7ab94a72dec08b127c14ebafcfd84c16bcf2f9",
+  "base": "83c5690d3998ee707eb04f22f20828edce71e1b1b577ee59175a9bd5379d3981",
+  "parameters": 23400,
+  "updates": 192,
+  "ctc_terms_per_root": 1536,
+  "effective_normalized_CTC_coeff_per_root": 12.800000000000002,
+  "stats": {
+    "contained": 134,
+    "wrong_same_window": 134,
+    "pre_disjoint": 134,
+    "event_steps": 115,
+    "presentations": 4608,
+    "frames": 585596,
+    "late_contained": 45
+  },
+  "history_last32": [
+    1.1794597189873457,
+    3.326920263469219,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "seconds": 30.205215620007948,
+  "schedule_sha": "e09b3b09aa5e7de68852eaa637941089075711dc9b95f1559e490651fa98027f",
+  "features_sha": "75303d3a086747eb5fe1e56ce63b23a5a40f2f3a8a63c3901675196ed663f508",
+  "labels_sha": "0d11d120907212dbb1d3b421bbe1ca2f63b8de94f6b6ed876f342f07bcbc9577"
+}

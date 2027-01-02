@@ -1,0 +1,130 @@
+{
+  "scope": "TRAIN only, verified matched lexical/full path; guard4; pre-disjoint labels only; late contained positive, no acoustic absence from off-time",
+  "old_counts": {
+    "piper": 25,
+    "kitten": 34,
+    "flite": 13
+  },
+  "new_counts": {
+    "piper": 12,
+    "kitten": 30,
+    "flite": 18
+  },
+  "plan_counts": {
+    "contained": 232,
+    "wrong_same_window": 232,
+    "late_contained": 214,
+    "pre_disjoint": 224
+  },
+  "geometry": {
+    "piper|final": {
+      "windows": 420,
+      "contained": 44,
+      "contained_late": 38,
+      "disjoint": 188,
+      "pre_absent": 186,
+      "ambiguous": 188,
+      "rows": 16
+    },
+    "piper|initial": {
+      "windows": 792,
+      "contained": 114,
+      "contained_late": 86,
+      "disjoint": 270,
+      "pre_absent": 36,
+      "ambiguous": 408,
+      "rows": 32
+    },
+    "kitten|initial": {
+      "windows": 1716,
+      "contained": 216,
+      "contained_late": 194,
+      "disjoint": 784,
+      "pre_absent": 242,
+      "ambiguous": 716,
+      "rows": 48
+    },
+    "kitten|medial": {
+      "windows": 1416,
+      "contained": 186,
+      "contained_late": 176,
+      "disjoint": 676,
+      "pre_absent": 422,
+      "ambiguous": 554,
+      "rows": 40
+    },
+    "kitten|final": {
+      "windows": 1036,
+      "contained": 156,
+      "contained_late": 142,
+      "disjoint": 480,
+      "pre_absent": 454,
+      "ambiguous": 400,
+      "rows": 32
+    },
+    "flite|final": {
+      "windows": 784,
+      "contained": 46,
+      "contained_late": 34,
+      "disjoint": 352,
+      "pre_absent": 348,
+      "ambiguous": 386,
+      "rows": 24
+    },
+    "flite|medial": {
+      "windows": 616,
+      "contained": 48,
+      "contained_late": 36,
+      "disjoint": 210,
+      "pre_absent": 120,
+      "ambiguous": 358,
+      "rows": 16
+    },
+    "flite|initial": {
+      "windows": 1136,
+      "contained": 52,
+      "contained_late": 34,
+      "disjoint": 452,
+      "pre_absent": 100,
+      "ambiguous": 632,
+      "rows": 32
+    }
+  },
+  "template_intent_view_counts": {
+    "piper|repeat|please say||True": 4,
+    "piper|diverse|please spell||True": 4,
+    "piper|repeat||comes first|False": 8,
+    "piper|diverse||works well|False": 8,
+    "piper|repeat||comes first|True": 8,
+    "piper|diverse||seems clear|True": 8,
+    "piper|repeat|please say||False": 4,
+    "piper|diverse|please spell||False": 4,
+    "kitten|repeat||comes first|True": 8,
+    "kitten|diverse||seems clear|True": 8,
+    "kitten|repeat|speak|today|False": 12,
+    "kitten|diverse|spell|slowly|False": 8,
+    "kitten|repeat|please say||True": 8,
+    "kitten|diverse|please spell||True": 8,
+    "kitten|repeat||comes first|False": 16,
+    "kitten|diverse||works well|False": 16,
+    "kitten|repeat|speak|today|True": 8,
+    "kitten|diverse|say|twice|True": 4,
+    "kitten|repeat|please say||False": 8,
+    "kitten|diverse|just write||False": 4,
+    "kitten|diverse|spell|slowly|True": 4,
+    "kitten|diverse|please spell||False": 4,
+    "kitten|diverse|say|twice|False": 4,
+    "flite|repeat|please say||True": 8,
+    "flite|diverse|please spell||True": 8,
+    "flite|repeat|speak|today|False": 4,
+    "flite|diverse|spell|slowly|False": 4,
+    "flite|repeat||comes first|False": 12,
+    "flite|diverse||works well|False": 12,
+    "flite|repeat|please say||False": 4,
+    "flite|diverse|please spell||False": 4,
+    "flite|repeat||comes first|True": 4,
+    "flite|diverse||seems clear|True": 4,
+    "flite|repeat|speak|today|True": 4,
+    "flite|diverse|spell|slowly|True": 4
+  }
+}

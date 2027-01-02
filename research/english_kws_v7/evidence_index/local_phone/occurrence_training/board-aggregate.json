@@ -1,0 +1,52 @@
+{
+  "scope": "nominal planned familiar; actual V1375 admitted TRAIN flank exposure by root; older historical pretraining may know flanks, not held-root",
+  "held_template_count": {
+    "CAL": 6,
+    "LOCKED": 6
+  },
+  "train_template_count": 9,
+  "actual": {
+    "piper": {
+      "CAL|familiar|initial|seen": 4,
+      "CAL|novel|initial|unseen": 4,
+      "CAL|familiar|medial|unseen": 4,
+      "CAL|novel|medial|unseen": 4,
+      "CAL|familiar|final|seen": 4,
+      "CAL|novel|final|unseen": 4,
+      "LOCKED|familiar|initial|seen": 4,
+      "LOCKED|novel|initial|unseen": 4,
+      "LOCKED|familiar|medial|unseen": 4,
+      "LOCKED|novel|medial|unseen": 4,
+      "LOCKED|familiar|final|seen": 4,
+      "LOCKED|novel|final|unseen": 4
+    },
+    "kitten": {
+      "CAL|familiar|initial|seen": 4,
+      "CAL|novel|initial|unseen": 4,
+      "CAL|familiar|medial|seen": 4,
+      "CAL|novel|medial|unseen": 4,
+      "CAL|familiar|final|seen": 4,
+      "CAL|novel|final|unseen": 4,
+      "LOCKED|familiar|initial|seen": 4,
+      "LOCKED|novel|initial|unseen": 4,
+      "LOCKED|familiar|medial|seen": 4,
+      "LOCKED|novel|medial|unseen": 4,
+      "LOCKED|familiar|final|seen": 4,
+      "LOCKED|novel|final|unseen": 4
+    },
+    "flite": {
+      "CAL|familiar|initial|seen": 4,
+      "CAL|novel|initial|unseen": 4,
+      "CAL|familiar|medial|seen": 4,
+      "CAL|novel|medial|unseen": 4,
+      "CAL|familiar|final|seen": 4,
+      "CAL|novel|final|unseen": 4,
+      "LOCKED|familiar|initial|seen": 4,
+      "LOCKED|novel|initial|unseen": 4,
+      "LOCKED|familiar|medial|seen": 4,
+      "LOCKED|novel|medial|unseen": 4,
+      "LOCKED|familiar|final|seen": 4,
+      "LOCKED|novel|final|unseen": 4
+    }
+  }
+}
