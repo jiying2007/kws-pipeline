@@ -1791,3 +1791,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1355 连续时长路径联合训练](local_phone/segmental/SEGMENTAL.zh-CN.md)：1152更新、1998144连续评分；短词误触突出，拒绝晋升。
 
 - [V1356 同窗占用竞争与多窗hard-negative](local_phone/ownership/OWNERSHIP.zh-CN.md)：384更新、691056连续评分；误触下降仍不达标。
+
+- [V1357 同窗全标签竞争分区](local_phone/rerank/RERANK.zh-CN.md)：精确排序和稀疏分区、新词误触下降仍未达标。

@@ -1,0 +1,15 @@
+"""Host resource check: same prefix, model, bank, raw+partition. No ARM claim."""
+from fresh import *
+import time,resource
+def main():
+ torch.set_num_threads(1);torch.set_num_interop_threads(1);_,mu,sd,b=prior_model();fp=V/'hard_compete-model.pt';f=J(V/'hard_compete-fit.json')
+ if sha(fp)!=f['sha']or f['base']!=b:raise ValueError('fit')
+ m=Local(64).eval();m.load_state_dict(torch.load(fp,weights_only=True));d=J(P/'check-manifest.json');Z=np.load(P/'check-audio.npz');rs=[r for r in d['rows']if r['root']=='piper'and r['condition']=='clean'];pcm=np.concatenate([Z[r['pcm_key']]for r in rs])[:320000];qs={r['family']:[ids(q)for q in r['qs']]for r in rs if r['intent']};Q=[list(q)for k,v in sorted(qs.items())for q in v];results=[]
+ for i in range(4):
+  t=time.process_time();w=time.perf_counter()
+  with torch.no_grad():lp=log_softmax(m(torch.tensor((extract(pcm)-mu)/sd)[None])[0],dim=-1).numpy()
+  ends=np.arange(8,len(lp)+1,4);t0=time.process_time();w0=time.perf_counter();D=[evaluate(lp,q,ends)for q in Q];r=np.stack([v['raw']for v in D],1);j=np.stack([v['raw_bin']for v in D],1);t1=time.process_time();w1=time.perf_counter();free,fa,ph,n=score_bank(lp,ends,Q,r,j);t2=time.process_time();w2=time.perf_counter()
+  if i:results.append([t0-t,w0-w,t1-t0,w1-w0,t2-t1,w2-w1])
+ v=np.median(results,axis=0)*1000/(len(pcm)/16000)
+ (P/'host-aggregate.json').write_text(json.dumps(dict(scope='x86 Python NumPy Torch, 20s same prefix, one thread, all duration rerank overhead included in raw computation, 3 repetitions, not ARM',queries=len(Q),seconds=len(pcm)/16000,columns=['encoder_cpu_ms_per_s','encoder_wall_ms_per_s','raw_and_rerank_cpu_ms_per_s','raw_and_rerank_wall_ms_per_s','free_partition_cpu_ms_per_s','free_partition_wall_ms_per_s'],median=v.tolist(),peak_process_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),indent=2)+'\n');print(v.tolist())
+if __name__=='__main__':main()

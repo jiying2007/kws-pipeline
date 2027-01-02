@@ -1,0 +1,40 @@
+{
+  "scope": "x86 Python NumPy Torch, 20s same prefix, one thread, all duration rerank overhead included in raw computation, 3 repetitions, not ARM",
+  "queries": 12,
+  "seconds": 20.0,
+  "columns": [
+    "encoder_cpu_ms_per_s",
+    "encoder_wall_ms_per_s",
+    "raw_and_rerank_cpu_ms_per_s",
+    "raw_and_rerank_wall_ms_per_s",
+    "free_partition_cpu_ms_per_s",
+    "free_partition_wall_ms_per_s"
+  ],
+  "median": [
+    0.999413849999975,
+    0.9995082000386901,
+    8.068204599999973,
+    8.068113799890853,
+    49.320723750000006,
+    49.554410299970186
+  ],
+  "full_shared_partitions": 2805,
+  "sparse": {
+    "0.1": {
+      "cpu_ms_per_s": 0.9631578500000071,
+      "wall_ms_per_s": 0.9639349002100062,
+      "shared_partitions": 142
+    },
+    "0.15": {
+      "cpu_ms_per_s": 0.6109216000000028,
+      "wall_ms_per_s": 0.6389368001691764,
+      "shared_partitions": 79
+    },
+    "0.2": {
+      "cpu_ms_per_s": 0.34586815000001714,
+      "wall_ms_per_s": 0.3460232499492122,
+      "shared_partitions": 47
+    }
+  },
+  "peak_process_rss_kib": 349300
+}

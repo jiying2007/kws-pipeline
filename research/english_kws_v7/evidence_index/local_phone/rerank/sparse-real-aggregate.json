@@ -1,0 +1,16 @@
+{
+  "scope": "actual full fresh trace callback equivalence; fixed-cut skipping only, no inferred scores below cut",
+  "checks": {
+    "0.1": 4,
+    "0.15": 4,
+    "0.2": 4
+  },
+  "full_shared_partitions": 53255,
+  "sparse_shared_partitions": {
+    "0.1": 1619,
+    "0.15": 609,
+    "0.2": 281
+  },
+  "fresh_words": 24,
+  "fresh_paths": 24
+}

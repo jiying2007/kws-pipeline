@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1356
+    1357
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16828,6 +16828,22 @@
         "对hard_compete .20原89回调再4真实整流forward，仅回读实际raw获胜窗，分数parity8.66e−7。77误中post52，其中29窗完全不重叠当前nominal body、23重叠，51/52为不同query，1同词duplicate；其余25在body。非单纯stale/cooldown。5 focused tests和真实schedule/权重/新词/PCM/48prefix cases普通/O/OO通过差0。Host20s12query encoder+竞争CPU ms/s .92+7.68,.99+8.09,.97+9.28；非ARM。hard SHA5c117ffd93e255001c44fbe892d1b9e9f29d4fb991b9cedb18f774b26f6c8648，hard_compete SHA1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73。机制研究，保留可复用代码，未产品落地。"
       ],
       "next_step": "实际TRAIN多查询共享竞争，覆盖真实body/载句/跨边界的最难异词与长短query，校准真实背景/自由phone竞争而非几何null，冻结新声源完整连续验证，不再仅短时长/门值调整。V3、目标及真人隔离不变。"
+    },
+    {
+      "id": "V1357",
+      "versions": [
+        1357
+      ],
+      "title": "精确占用时长排序与同窗全标签竞争分区",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "V1356删除竞争在同端点toy 12/18/24/30原raw .331700/.184866/.305551/.263947，调整 .179431/.129953/.305551/.263947；原raw-first与精确max选择不同。实现raw upper bound exact lazy同tie。固定TRAIN-only两个12family不同词板A/B，两root、两条件8实整流forward，379.93275s、每panel48意图，113856 query-window；227040有效短duration格lazy95013，穷尽parity0，5862duration flips，.2cross6仅1及时正。A固定.2正误16/143→16/142，B18/135不变；预置21切点8预算无稳健收益、A预算≤20双方0正0误；拒绝因此重训。",
+        "同物理raw获胜span、同U非空段，精确全40^U有序标签串及所有duration的log partition，均匀prior条件q_mass/free_mass，log比例=T(raw−free)≤0，非真实背景/词概率。固定bg_frame=raw+raw−free，bg_phone=raw+T/U(raw−free)；共享窗口O(U*T*40)。同TRAIN8新增实forward38345共享分区，固定.2 A/B raw11/140,14/176；原删除16/143,18/135；bg_frame13/94,18/37；bg_phone8/3,16/3。A预算5选.15 10/5→冻结B19/3，预算20 .1 12/11→B23/5，原删除0/0；不接受TRAIN为产品。再8整流forward精确bg_phone全时长排序75632分区、77302交换、score原first trace parity≤1e−8，2cross及时，A固定.2仍8/3，B16/3→16/1；A预算5/20对应B19/3→19/2,23/5→23/3，A无额外召回，暂不扩大排序。",
+        "新12最小对24词/去stress查询与历TRAIN及V1352/V1355/V1356 disjoint，载句expected子串碰撞预排除，Piper657/658、KittenOtis/Eleanor与两个载句耦合，96orig/192views、Piper每条件2未配准保留、零rail。固定TDT192实际Piper38/21、Kitten48/25各48，noisy声线/载句组合Piper16/24 vs5/24,Kitten17/24 vs8/24，非纯声线归因。固定1个学生192 body forward，绝对raw/原删除/bg_frame/bg_phone clean31/30/19/10 white22/21/12/3，same-length winner全75/74；4新全流forward380.26s/96意图,53255共享分区。固定.20正误raw10/148,原删除13/59,bg_frame9/20,bg_phone7/4；.15分别14/340,15/151,9/43,9/9；.1分别21/882,19/453,12/105,10/10。A预算5选.15新板超预算9，原删除.4新板11/6但A为4/40，不事后选门。固定.2误显著下降但召回弱，匹配误预算独立提高尚不稳，未晋升。bg_phone .15 FRR90.6%。",
+        "固定cut raw上界稀疏严格保持有效winner和callback。新板全53255分区，.1/.15/.2稀疏1619/609/281，实际4流×3切点回放普通/O/OO完全一致。Host20s12query 1线程3次中位CPU encoder1.00+raw/精确删除8.07+full free49.32ms/s；固定.1/.15/.2分区142/79/47实际次，CPU .96/.61/.35ms/s vs full2805；并行前测80.86ms/s不可直接相较，非ARM。4删除排序+6分区focused tests普通/O/OO，实际fresh词/路径隔离和callback parity普通/O/OO。无新权重或产品结论。"
+      ],
+      "next_step": "保留同窗全标签条件分区和固定cut稀疏作为研究候选，实际TRAIN多query/长短bank hard-window联合声学训练，选择与实际打分一致；独立新连续板不调门，V3、双词、目标和真人隔离不变。"
     }
   ]
 }

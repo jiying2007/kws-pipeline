@@ -1,0 +1,3433 @@
+{
+  "scope": "frozen TRAIN diagnostic only; prespecified cut grid and error budgets; DEV_A threshold applied without retune to disjoint TRAIN lexical DEV_B, neither independent acceptance",
+  "forwards": 8,
+  "shared_partitions": 75632,
+  "cross": {
+    "DEV_A|piper|clean": {
+      "valid_short_cells": 6168,
+      "duration_flips": 8122,
+      "score_increases": 8122,
+      "crosses_02": 0,
+      "timely_expected_crosses_02": 0,
+      "other_crosses_02": 0,
+      "max_delta": 122.80200294224912,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 0
+    },
+    "DEV_A|piper|white5": {
+      "valid_short_cells": 6168,
+      "duration_flips": 7914,
+      "score_increases": 7914,
+      "crosses_02": 0,
+      "timely_expected_crosses_02": 0,
+      "other_crosses_02": 0,
+      "max_delta": 96.18297429712472,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 0
+    },
+    "DEV_A|kitten|clean": {
+      "valid_short_cells": 8208,
+      "duration_flips": 11441,
+      "score_increases": 11441,
+      "crosses_02": 0,
+      "timely_expected_crosses_02": 0,
+      "other_crosses_02": 0,
+      "max_delta": 122.8774472139569,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 0
+    },
+    "DEV_A|kitten|white5": {
+      "valid_short_cells": 8208,
+      "duration_flips": 11283,
+      "score_increases": 11283,
+      "crosses_02": 0,
+      "timely_expected_crosses_02": 0,
+      "other_crosses_02": 0,
+      "max_delta": 95.37850627189799,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 0
+    },
+    "DEV_B|piper|clean": {
+      "valid_short_cells": 5970,
+      "duration_flips": 7750,
+      "score_increases": 7750,
+      "crosses_02": 2,
+      "timely_expected_crosses_02": 2,
+      "other_crosses_02": 0,
+      "max_delta": 125.48297434749193,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 2
+    },
+    "DEV_B|piper|white5": {
+      "valid_short_cells": 5970,
+      "duration_flips": 7843,
+      "score_increases": 7843,
+      "crosses_02": 0,
+      "timely_expected_crosses_02": 0,
+      "other_crosses_02": 0,
+      "max_delta": 101.67982250154127,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 0
+    },
+    "DEV_B|kitten|clean": {
+      "valid_short_cells": 8094,
+      "duration_flips": 11394,
+      "score_increases": 11394,
+      "crosses_02": 0,
+      "timely_expected_crosses_02": 0,
+      "other_crosses_02": 0,
+      "max_delta": 125.70465017607864,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 0
+    },
+    "DEV_B|kitten|white5": {
+      "valid_short_cells": 8094,
+      "duration_flips": 11555,
+      "score_increases": 11555,
+      "crosses_02": 0,
+      "timely_expected_crosses_02": 0,
+      "other_crosses_02": 0,
+      "max_delta": 101.41861684524713,
+      "callback_exact_add_02": 0,
+      "callback_exact_remove_02": 0
+    }
+  },
+  "panels": {
+    "DEV_A": {
+      "raw_first": {
+        "0.025": {
+          "other_false": 82,
+          "early": 5,
+          "matched": 18,
+          "intents": 48,
+          "callbacks": 105,
+          "false": 87
+        },
+        "0.05": {
+          "other_false": 51,
+          "early": 3,
+          "matched": 16,
+          "intents": 48,
+          "callbacks": 70,
+          "false": 54
+        },
+        "0.075": {
+          "other_false": 29,
+          "matched": 13,
+          "intents": 48,
+          "callbacks": 43,
+          "false": 30,
+          "early": 1
+        },
+        "0.1": {
+          "other_false": 10,
+          "matched": 12,
+          "intents": 48,
+          "callbacks": 23,
+          "false": 11,
+          "early": 1
+        },
+        "0.125": {
+          "other_false": 8,
+          "matched": 11,
+          "intents": 48,
+          "callbacks": 20,
+          "false": 9,
+          "early": 1
+        },
+        "0.15": {
+          "other_false": 5,
+          "matched": 10,
+          "intents": 48,
+          "callbacks": 15,
+          "false": 5
+        },
+        "0.175": {
+          "other_false": 4,
+          "matched": 9,
+          "intents": 48,
+          "callbacks": 13,
+          "false": 4
+        },
+        "0.2": {
+          "other_false": 3,
+          "matched": 8,
+          "intents": 48,
+          "callbacks": 11,
+          "false": 3
+        },
+        "0.225": {
+          "matched": 6,
+          "intents": 48,
+          "callbacks": 8,
+          "false": 2,
+          "other_false": 2
+        },
+        "0.25": {
+          "matched": 6,
+          "intents": 48,
+          "callbacks": 8,
+          "false": 2,
+          "other_false": 2
+        },
+        "0.275": {
+          "matched": 5,
+          "intents": 48,
+          "callbacks": 6,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.3": {
+          "matched": 4,
+          "intents": 48,
+          "callbacks": 5,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.35": {
+          "matched": 3,
+          "intents": 48,
+          "callbacks": 4,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 48,
+          "callbacks": 2,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 48,
+          "callbacks": 2,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 1,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "other_false": 82,
+          "early": 6,
+          "matched": 17,
+          "intents": 48,
+          "callbacks": 105,
+          "false": 88
+        },
+        "0.05": {
+          "other_false": 52,
+          "early": 3,
+          "matched": 16,
+          "intents": 48,
+          "callbacks": 71,
+          "false": 55
+        },
+        "0.075": {
+          "other_false": 29,
+          "matched": 13,
+          "intents": 48,
+          "callbacks": 43,
+          "false": 30,
+          "early": 1
+        },
+        "0.1": {
+          "other_false": 10,
+          "matched": 12,
+          "intents": 48,
+          "callbacks": 23,
+          "false": 11,
+          "early": 1
+        },
+        "0.125": {
+          "other_false": 8,
+          "matched": 11,
+          "intents": 48,
+          "callbacks": 20,
+          "false": 9,
+          "early": 1
+        },
+        "0.15": {
+          "other_false": 5,
+          "matched": 10,
+          "intents": 48,
+          "callbacks": 15,
+          "false": 5
+        },
+        "0.175": {
+          "other_false": 4,
+          "matched": 9,
+          "intents": 48,
+          "callbacks": 13,
+          "false": 4
+        },
+        "0.2": {
+          "other_false": 3,
+          "matched": 8,
+          "intents": 48,
+          "callbacks": 11,
+          "false": 3
+        },
+        "0.225": {
+          "matched": 6,
+          "intents": 48,
+          "callbacks": 8,
+          "false": 2,
+          "other_false": 2
+        },
+        "0.25": {
+          "matched": 6,
+          "intents": 48,
+          "callbacks": 8,
+          "false": 2,
+          "other_false": 2
+        },
+        "0.275": {
+          "matched": 5,
+          "intents": 48,
+          "callbacks": 6,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.3": {
+          "matched": 5,
+          "intents": 48,
+          "callbacks": 6,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.35": {
+          "matched": 3,
+          "intents": 48,
+          "callbacks": 4,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 48,
+          "callbacks": 2,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 48,
+          "callbacks": 2,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 1,
+          "false": 1,
+          "other_false": 1
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_B": {
+      "raw_first": {
+        "0.025": {
+          "early": 18,
+          "matched": 18,
+          "intents": 48,
+          "callbacks": 46,
+          "false": 28,
+          "other_false": 9,
+          "duplicate": 1
+        },
+        "0.05": {
+          "early": 11,
+          "matched": 20,
+          "intents": 48,
+          "callbacks": 35,
+          "false": 15,
+          "duplicate": 2,
+          "other_false": 2
+        },
+        "0.075": {
+          "early": 5,
+          "duplicate": 2,
+          "matched": 23,
+          "intents": 48,
+          "callbacks": 31,
+          "false": 8,
+          "other_false": 1
+        },
+        "0.1": {
+          "early": 3,
+          "duplicate": 2,
+          "matched": 23,
+          "intents": 48,
+          "callbacks": 28,
+          "false": 5
+        },
+        "0.125": {
+          "early": 2,
+          "duplicate": 1,
+          "matched": 22,
+          "intents": 48,
+          "callbacks": 25,
+          "false": 3
+        },
+        "0.15": {
+          "early": 2,
+          "duplicate": 1,
+          "matched": 19,
+          "intents": 48,
+          "callbacks": 22,
+          "false": 3
+        },
+        "0.175": {
+          "early": 2,
+          "duplicate": 2,
+          "matched": 16,
+          "intents": 48,
+          "callbacks": 20,
+          "false": 4
+        },
+        "0.2": {
+          "early": 1,
+          "duplicate": 2,
+          "matched": 16,
+          "intents": 48,
+          "callbacks": 19,
+          "false": 3
+        },
+        "0.225": {
+          "early": 1,
+          "duplicate": 2,
+          "matched": 15,
+          "intents": 48,
+          "callbacks": 18,
+          "false": 3
+        },
+        "0.25": {
+          "duplicate": 2,
+          "matched": 15,
+          "intents": 48,
+          "callbacks": 17,
+          "false": 2
+        },
+        "0.275": {
+          "duplicate": 2,
+          "matched": 15,
+          "intents": 48,
+          "callbacks": 17,
+          "false": 2
+        },
+        "0.3": {
+          "duplicate": 1,
+          "matched": 13,
+          "intents": 48,
+          "callbacks": 14,
+          "false": 1
+        },
+        "0.35": {
+          "matched": 11,
+          "intents": 48,
+          "callbacks": 11,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 6,
+          "intents": 48,
+          "callbacks": 6,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 5,
+          "intents": 48,
+          "callbacks": 5,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 4,
+          "intents": 48,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "early": 18,
+          "matched": 18,
+          "intents": 48,
+          "callbacks": 46,
+          "false": 28,
+          "other_false": 10
+        },
+        "0.05": {
+          "early": 11,
+          "matched": 20,
+          "intents": 48,
+          "callbacks": 33,
+          "false": 13,
+          "other_false": 2
+        },
+        "0.075": {
+          "early": 5,
+          "matched": 23,
+          "intents": 48,
+          "callbacks": 29,
+          "false": 6,
+          "other_false": 1
+        },
+        "0.1": {
+          "early": 3,
+          "matched": 23,
+          "intents": 48,
+          "callbacks": 26,
+          "false": 3
+        },
+        "0.125": {
+          "early": 3,
+          "matched": 21,
+          "intents": 48,
+          "callbacks": 24,
+          "false": 3
+        },
+        "0.15": {
+          "early": 2,
+          "matched": 19,
+          "intents": 48,
+          "callbacks": 21,
+          "false": 2
+        },
+        "0.175": {
+          "early": 2,
+          "matched": 16,
+          "intents": 48,
+          "callbacks": 18,
+          "false": 2
+        },
+        "0.2": {
+          "early": 1,
+          "matched": 16,
+          "intents": 48,
+          "callbacks": 17,
+          "false": 1
+        },
+        "0.225": {
+          "early": 1,
+          "duplicate": 1,
+          "matched": 15,
+          "intents": 48,
+          "callbacks": 17,
+          "false": 2
+        },
+        "0.25": {
+          "duplicate": 1,
+          "matched": 15,
+          "intents": 48,
+          "callbacks": 16,
+          "false": 1
+        },
+        "0.275": {
+          "duplicate": 1,
+          "matched": 15,
+          "intents": 48,
+          "callbacks": 16,
+          "false": 1
+        },
+        "0.3": {
+          "duplicate": 1,
+          "matched": 13,
+          "intents": 48,
+          "callbacks": 14,
+          "false": 1
+        },
+        "0.35": {
+          "matched": 11,
+          "intents": 48,
+          "callbacks": 11,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 6,
+          "intents": 48,
+          "callbacks": 6,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 5,
+          "intents": 48,
+          "callbacks": 5,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 4,
+          "intents": 48,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 48,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    }
+  },
+  "budgets": {
+    "DEV_A": {
+      "0": {
+        "raw_first": {
+          "threshold": "1.0",
+          "metrics": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0,
+            "false": 0
+          },
+          "DEV_B_same_threshold": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0,
+            "false": 0
+          }
+        },
+        "rerank": {
+          "threshold": "1.0",
+          "metrics": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0,
+            "false": 0
+          },
+          "DEV_B_same_threshold": {
+            "matched": 0,
+            "intents": 48,
+            "callbacks": 0,
+            "false": 0
+          }
+        }
+      },
+      "1": {
+        "raw_first": {
+          "threshold": "0.275",
+          "metrics": {
+            "matched": 5,
+            "intents": 48,
+            "callbacks": 6,
+            "false": 1,
+            "other_false": 1
+          },
+          "DEV_B_same_threshold": {
+            "duplicate": 2,
+            "matched": 15,
+            "intents": 48,
+            "callbacks": 17,
+            "false": 2
+          }
+        },
+        "rerank": {
+          "threshold": "0.3",
+          "metrics": {
+            "matched": 5,
+            "intents": 48,
+            "callbacks": 6,
+            "false": 1,
+            "other_false": 1
+          },
+          "DEV_B_same_threshold": {
+            "duplicate": 1,
+            "matched": 13,
+            "intents": 48,
+            "callbacks": 14,
+            "false": 1
+          }
+        }
+      },
+      "5": {
+        "raw_first": {
+          "threshold": "0.15",
+          "metrics": {
+            "other_false": 5,
+            "matched": 10,
+            "intents": 48,
+            "callbacks": 15,
+            "false": 5
+          },
+          "DEV_B_same_threshold": {
+            "early": 2,
+            "duplicate": 1,
+            "matched": 19,
+            "intents": 48,
+            "callbacks": 22,
+            "false": 3
+          }
+        },
+        "rerank": {
+          "threshold": "0.15",
+          "metrics": {
+            "other_false": 5,
+            "matched": 10,
+            "intents": 48,
+            "callbacks": 15,
+            "false": 5
+          },
+          "DEV_B_same_threshold": {
+            "early": 2,
+            "matched": 19,
+            "intents": 48,
+            "callbacks": 21,
+            "false": 2
+          }
+        }
+      },
+      "10": {
+        "raw_first": {
+          "threshold": "0.125",
+          "metrics": {
+            "other_false": 8,
+            "matched": 11,
+            "intents": 48,
+            "callbacks": 20,
+            "false": 9,
+            "early": 1
+          },
+          "DEV_B_same_threshold": {
+            "early": 2,
+            "duplicate": 1,
+            "matched": 22,
+            "intents": 48,
+            "callbacks": 25,
+            "false": 3
+          }
+        },
+        "rerank": {
+          "threshold": "0.125",
+          "metrics": {
+            "other_false": 8,
+            "matched": 11,
+            "intents": 48,
+            "callbacks": 20,
+            "false": 9,
+            "early": 1
+          },
+          "DEV_B_same_threshold": {
+            "early": 3,
+            "matched": 21,
+            "intents": 48,
+            "callbacks": 24,
+            "false": 3
+          }
+        }
+      },
+      "20": {
+        "raw_first": {
+          "threshold": "0.1",
+          "metrics": {
+            "other_false": 10,
+            "matched": 12,
+            "intents": 48,
+            "callbacks": 23,
+            "false": 11,
+            "early": 1
+          },
+          "DEV_B_same_threshold": {
+            "early": 3,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 28,
+            "false": 5
+          }
+        },
+        "rerank": {
+          "threshold": "0.1",
+          "metrics": {
+            "other_false": 10,
+            "matched": 12,
+            "intents": 48,
+            "callbacks": 23,
+            "false": 11,
+            "early": 1
+          },
+          "DEV_B_same_threshold": {
+            "early": 3,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 26,
+            "false": 3
+          }
+        }
+      },
+      "40": {
+        "raw_first": {
+          "threshold": "0.075",
+          "metrics": {
+            "other_false": 29,
+            "matched": 13,
+            "intents": 48,
+            "callbacks": 43,
+            "false": 30,
+            "early": 1
+          },
+          "DEV_B_same_threshold": {
+            "early": 5,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 31,
+            "false": 8,
+            "other_false": 1
+          }
+        },
+        "rerank": {
+          "threshold": "0.075",
+          "metrics": {
+            "other_false": 29,
+            "matched": 13,
+            "intents": 48,
+            "callbacks": 43,
+            "false": 30,
+            "early": 1
+          },
+          "DEV_B_same_threshold": {
+            "early": 5,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 29,
+            "false": 6,
+            "other_false": 1
+          }
+        }
+      },
+      "80": {
+        "raw_first": {
+          "threshold": "0.05",
+          "metrics": {
+            "other_false": 51,
+            "early": 3,
+            "matched": 16,
+            "intents": 48,
+            "callbacks": 70,
+            "false": 54
+          },
+          "DEV_B_same_threshold": {
+            "early": 11,
+            "matched": 20,
+            "intents": 48,
+            "callbacks": 35,
+            "false": 15,
+            "duplicate": 2,
+            "other_false": 2
+          }
+        },
+        "rerank": {
+          "threshold": "0.05",
+          "metrics": {
+            "other_false": 52,
+            "early": 3,
+            "matched": 16,
+            "intents": 48,
+            "callbacks": 71,
+            "false": 55
+          },
+          "DEV_B_same_threshold": {
+            "early": 11,
+            "matched": 20,
+            "intents": 48,
+            "callbacks": 33,
+            "false": 13,
+            "other_false": 2
+          }
+        }
+      },
+      "160": {
+        "raw_first": {
+          "threshold": "0.025",
+          "metrics": {
+            "other_false": 82,
+            "early": 5,
+            "matched": 18,
+            "intents": 48,
+            "callbacks": 105,
+            "false": 87
+          },
+          "DEV_B_same_threshold": {
+            "early": 18,
+            "matched": 18,
+            "intents": 48,
+            "callbacks": 46,
+            "false": 28,
+            "other_false": 9,
+            "duplicate": 1
+          }
+        },
+        "rerank": {
+          "threshold": "0.025",
+          "metrics": {
+            "other_false": 82,
+            "early": 6,
+            "matched": 17,
+            "intents": 48,
+            "callbacks": 105,
+            "false": 88
+          },
+          "DEV_B_same_threshold": {
+            "early": 18,
+            "matched": 18,
+            "intents": 48,
+            "callbacks": 46,
+            "false": 28,
+            "other_false": 10
+          }
+        }
+      }
+    },
+    "DEV_B": {
+      "0": {
+        "raw_first": {
+          "threshold": "0.35",
+          "metrics": {
+            "matched": 11,
+            "intents": 48,
+            "callbacks": 11,
+            "false": 0
+          }
+        },
+        "rerank": {
+          "threshold": "0.35",
+          "metrics": {
+            "matched": 11,
+            "intents": 48,
+            "callbacks": 11,
+            "false": 0
+          }
+        }
+      },
+      "1": {
+        "raw_first": {
+          "threshold": "0.3",
+          "metrics": {
+            "duplicate": 1,
+            "matched": 13,
+            "intents": 48,
+            "callbacks": 14,
+            "false": 1
+          }
+        },
+        "rerank": {
+          "threshold": "0.2",
+          "metrics": {
+            "early": 1,
+            "matched": 16,
+            "intents": 48,
+            "callbacks": 17,
+            "false": 1
+          }
+        }
+      },
+      "5": {
+        "raw_first": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 28,
+            "false": 5
+          }
+        },
+        "rerank": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 26,
+            "false": 3
+          }
+        }
+      },
+      "10": {
+        "raw_first": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 28,
+            "false": 5
+          }
+        },
+        "rerank": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 26,
+            "false": 3
+          }
+        }
+      },
+      "20": {
+        "raw_first": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 28,
+            "false": 5
+          }
+        },
+        "rerank": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 26,
+            "false": 3
+          }
+        }
+      },
+      "40": {
+        "raw_first": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 28,
+            "false": 5
+          }
+        },
+        "rerank": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 26,
+            "false": 3
+          }
+        }
+      },
+      "80": {
+        "raw_first": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 28,
+            "false": 5
+          }
+        },
+        "rerank": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 26,
+            "false": 3
+          }
+        }
+      },
+      "160": {
+        "raw_first": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "duplicate": 2,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 28,
+            "false": 5
+          }
+        },
+        "rerank": {
+          "threshold": "0.1",
+          "metrics": {
+            "early": 3,
+            "matched": 23,
+            "intents": 48,
+            "callbacks": 26,
+            "false": 3
+          }
+        }
+      }
+    }
+  },
+  "groups": {
+    "DEV_A|piper|clean": {
+      "raw_first": {
+        "0.025": {
+          "other_false": 22,
+          "early": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 30,
+          "false": 23
+        },
+        "0.05": {
+          "other_false": 19,
+          "early": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 27,
+          "false": 20
+        },
+        "0.075": {
+          "other_false": 13,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 18,
+          "false": 13
+        },
+        "0.1": {
+          "other_false": 6,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 11,
+          "false": 6
+        },
+        "0.125": {
+          "other_false": 4,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 4
+        },
+        "0.15": {
+          "other_false": 2,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 2
+        },
+        "0.175": {
+          "other_false": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.2": {
+          "other_false": 1,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 1
+        },
+        "0.225": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "other_false": 22,
+          "early": 2,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 30,
+          "false": 24
+        },
+        "0.05": {
+          "other_false": 19,
+          "early": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 27,
+          "false": 20
+        },
+        "0.075": {
+          "other_false": 13,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 18,
+          "false": 13
+        },
+        "0.1": {
+          "other_false": 6,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 11,
+          "false": 6
+        },
+        "0.125": {
+          "other_false": 4,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 4
+        },
+        "0.15": {
+          "other_false": 2,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 2
+        },
+        "0.175": {
+          "other_false": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.2": {
+          "other_false": 1,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 1
+        },
+        "0.225": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_A|piper|white5": {
+      "raw_first": {
+        "0.025": {
+          "other_false": 24,
+          "early": 1,
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 26,
+          "false": 25
+        },
+        "0.05": {
+          "other_false": 14,
+          "early": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 15,
+          "false": 15
+        },
+        "0.075": {
+          "other_false": 6,
+          "early": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 7
+        },
+        "0.1": {
+          "other_false": 3,
+          "early": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 4
+        },
+        "0.125": {
+          "other_false": 3,
+          "early": 1,
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 4
+        },
+        "0.15": {
+          "other_false": 3,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.175": {
+          "other_false": 3,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.2": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.225": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.25": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.275": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.3": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.35": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.4": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.45": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.5": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "other_false": 24,
+          "early": 1,
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 26,
+          "false": 25
+        },
+        "0.05": {
+          "other_false": 14,
+          "early": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 15,
+          "false": 15
+        },
+        "0.075": {
+          "other_false": 6,
+          "early": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 7
+        },
+        "0.1": {
+          "other_false": 3,
+          "early": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 4
+        },
+        "0.125": {
+          "other_false": 3,
+          "early": 1,
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 4
+        },
+        "0.15": {
+          "other_false": 3,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.175": {
+          "other_false": 3,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.2": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.225": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.25": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.275": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.3": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.35": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.4": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.45": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.5": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_A|kitten|clean": {
+      "raw_first": {
+        "0.025": {
+          "other_false": 18,
+          "early": 2,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 26,
+          "false": 20
+        },
+        "0.05": {
+          "other_false": 11,
+          "early": 1,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 17,
+          "false": 12
+        },
+        "0.075": {
+          "other_false": 7,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 12,
+          "false": 7
+        },
+        "0.1": {
+          "other_false": 1,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 1
+        },
+        "0.125": {
+          "other_false": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.15": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "other_false": 18,
+          "early": 2,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 26,
+          "false": 20
+        },
+        "0.05": {
+          "other_false": 11,
+          "early": 1,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 17,
+          "false": 12
+        },
+        "0.075": {
+          "other_false": 7,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 12,
+          "false": 7
+        },
+        "0.1": {
+          "other_false": 1,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 1
+        },
+        "0.125": {
+          "other_false": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.15": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_A|kitten|white5": {
+      "raw_first": {
+        "0.025": {
+          "other_false": 18,
+          "early": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 23,
+          "false": 19
+        },
+        "0.05": {
+          "other_false": 7,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 11,
+          "false": 7
+        },
+        "0.075": {
+          "other_false": 3,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 3
+        },
+        "0.1": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.125": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "other_false": 18,
+          "early": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 23,
+          "false": 19
+        },
+        "0.05": {
+          "other_false": 8,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 12,
+          "false": 8
+        },
+        "0.075": {
+          "other_false": 3,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 3
+        },
+        "0.1": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.125": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_B|piper|clean": {
+      "raw_first": {
+        "0.025": {
+          "early": 5,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 5
+        },
+        "0.05": {
+          "early": 2,
+          "matched": 8,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 2
+        },
+        "0.075": {
+          "early": 2,
+          "duplicate": 1,
+          "matched": 8,
+          "intents": 12,
+          "callbacks": 11,
+          "false": 3
+        },
+        "0.1": {
+          "early": 1,
+          "duplicate": 1,
+          "matched": 9,
+          "intents": 12,
+          "callbacks": 11,
+          "false": 2
+        },
+        "0.125": {
+          "early": 1,
+          "duplicate": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 9,
+          "false": 2
+        },
+        "0.15": {
+          "early": 1,
+          "duplicate": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 9,
+          "false": 2
+        },
+        "0.175": {
+          "early": 1,
+          "duplicate": 2,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 9,
+          "false": 3
+        },
+        "0.2": {
+          "early": 1,
+          "duplicate": 2,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 9,
+          "false": 3
+        },
+        "0.225": {
+          "early": 1,
+          "duplicate": 2,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 3
+        },
+        "0.25": {
+          "duplicate": 2,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 2
+        },
+        "0.275": {
+          "duplicate": 2,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 2
+        },
+        "0.3": {
+          "duplicate": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 1
+        },
+        "0.35": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "early": 5,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 5
+        },
+        "0.05": {
+          "early": 2,
+          "matched": 8,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 2
+        },
+        "0.075": {
+          "early": 2,
+          "matched": 8,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 2
+        },
+        "0.1": {
+          "early": 1,
+          "matched": 9,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 1
+        },
+        "0.125": {
+          "early": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 1
+        },
+        "0.15": {
+          "early": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 1
+        },
+        "0.175": {
+          "early": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 1
+        },
+        "0.2": {
+          "early": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 1
+        },
+        "0.225": {
+          "early": 1,
+          "duplicate": 1,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 2
+        },
+        "0.25": {
+          "duplicate": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 1
+        },
+        "0.275": {
+          "duplicate": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 1
+        },
+        "0.3": {
+          "duplicate": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 1
+        },
+        "0.35": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_B|piper|white5": {
+      "raw_first": {
+        "0.025": {
+          "other_false": 3,
+          "early": 5,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 13,
+          "false": 8
+        },
+        "0.05": {
+          "early": 3,
+          "duplicate": 1,
+          "other_false": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 11,
+          "false": 5
+        },
+        "0.075": {
+          "early": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 1
+        },
+        "0.1": {
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 0
+        },
+        "0.125": {
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "other_false": 3,
+          "early": 5,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 13,
+          "false": 8
+        },
+        "0.05": {
+          "early": 3,
+          "other_false": 1,
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 4
+        },
+        "0.075": {
+          "early": 1,
+          "matched": 7,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 1
+        },
+        "0.1": {
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 0
+        },
+        "0.125": {
+          "matched": 6,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_B|kitten|clean": {
+      "raw_first": {
+        "0.025": {
+          "early": 5,
+          "other_false": 2,
+          "duplicate": 1,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 11,
+          "false": 8
+        },
+        "0.05": {
+          "early": 4,
+          "duplicate": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 9,
+          "false": 5
+        },
+        "0.075": {
+          "early": 2,
+          "duplicate": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 3
+        },
+        "0.1": {
+          "early": 2,
+          "duplicate": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 7,
+          "false": 3
+        },
+        "0.125": {
+          "early": 1,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 1
+        },
+        "0.15": {
+          "early": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.175": {
+          "early": 1,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 1
+        },
+        "0.2": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "early": 5,
+          "other_false": 2,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 10,
+          "false": 7
+        },
+        "0.05": {
+          "early": 4,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 8,
+          "false": 4
+        },
+        "0.075": {
+          "early": 2,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 2
+        },
+        "0.1": {
+          "early": 2,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 2
+        },
+        "0.125": {
+          "early": 2,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 6,
+          "false": 2
+        },
+        "0.15": {
+          "early": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.175": {
+          "early": 1,
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 1
+        },
+        "0.2": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "DEV_B|kitten|white5": {
+      "raw_first": {
+        "0.025": {
+          "early": 3,
+          "other_false": 4,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 12,
+          "false": 7
+        },
+        "0.05": {
+          "early": 2,
+          "other_false": 1,
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 3
+        },
+        "0.075": {
+          "other_false": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.1": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.125": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "rerank": {
+        "0.025": {
+          "early": 3,
+          "other_false": 5,
+          "matched": 5,
+          "intents": 12,
+          "callbacks": 13,
+          "false": 8
+        },
+        "0.05": {
+          "early": 2,
+          "other_false": 1,
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 3
+        },
+        "0.075": {
+          "other_false": 1,
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 5,
+          "false": 1
+        },
+        "0.1": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.125": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.175": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.225": {
+          "matched": 4,
+          "intents": 12,
+          "callbacks": 4,
+          "false": 0
+        },
+        "0.25": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 3,
+          "intents": 12,
+          "callbacks": 3,
+          "false": 0
+        },
+        "0.3": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.35": {
+          "matched": 2,
+          "intents": 12,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 12,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.45": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.5": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.6": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.7": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.8": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.9": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        },
+        "1.0": {
+          "matched": 0,
+          "intents": 12,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    }
+  },
+  "thresholds": [
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15,
+    0.175,
+    0.2,
+    0.225,
+    0.25,
+    0.275,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ]
+}
