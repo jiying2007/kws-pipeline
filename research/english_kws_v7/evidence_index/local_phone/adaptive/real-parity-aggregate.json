@@ -1,0 +1,12 @@
+{
+  "scope": "4 actual independent PCM forward parity only, no fitting; extreme underflow fixture",
+  "query_count": 288,
+  "valid_cells": 2844,
+  "max_error": 2.6645352591003757e-15,
+  "cpu_seconds": [
+    1.7973452089999968,
+    0.3495165410000025
+  ],
+  "speedup": 5.1423752474134945,
+  "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73"
+}

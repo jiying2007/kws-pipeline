@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1359
+    1360
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16875,6 +16875,21 @@
         "同冻结实际trace DEV_A正48/负1104 episodes，raw及bg最大去重1472窗；DEV_B相同episodes1397窗。A-only class/episode-balanced logistic拟合3phone及长query，scalar同斜率与separate非负a,b。短分离a=0不保留绝对raw。固定.5标量A10/229 B1/243，分离A10/238 B2/247；.9标量A2/2 B10/2，分离A6/2 B16/2。预定A预算5原.15 A10/5 B19/3，预算20原.1 A12/11 B23/5；新头无稳健召回收益，拒绝冻结校准晋升。8流×14cut×2臂224 fixed-cut稀疏callback等价，4 focused tests普通/O/OO。无新声学权重或部署接受。"
       ],
       "next_step": "采用全TRAIN query字典的自适应hard negative bank与rawwindow上界精确筛选，去除整句真实子串，同query/clip episode去重，保留正证据；时序早触发和重复独立处理，匹配训练预算和新独立合成板，不用暴露CHECK调门。"
+    },
+    {
+      "id": "V1360",
+      "versions": [
+        1360
+      ],
+      "title": "动态全TRAIN词典困难负例匹配预算训练",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "固定V1356 1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73，513 TRAIN pairs/1026 originals/4104 views；两个23400参数候选各48次更新、768实例、80841有效帧、3840缺席词典负项、1487自身时序背景项；静态cf0c3b3cb435ffaf436d780bb3711bdd1fae3e2247f5f0806c49b30d4f39fe14，动态4aaae8b23b613d719fefc5992d808f71b81663638f83f9ead431e1bf46405abc。288 query全筛、38911592格、365185 raw survivors、116916额外分区，457动态项/3840，静态补齐3383；完整名义carrier路径子串排除。末16负loss .002007→.011529；并非整模型梯度。训练耗时118.0→196.7s。",
+        "新12普通词pair/24词与路径、96orig/192views，训练外Piper661/662、Kitten Otis/Eleanor，4未合格每Piper条件保留；TDT 192实推 clean/noise Piper36/30、Kitten45/20（各48，非真值）。三臂576孤立与12连续流，各382.427s/96意图。固定bg_phone .1 基线12/13、静态9/10、动态9/9；.125 10/9、10/5、8/5；.15 9/8、8/5、7/5；.2 9/3、4/5、3/5；.275 6/2、3/1、2/1；.4 1/0、0/0、0/0；动态无稳健收益、两候选淘汰，非真实FAR/FRR。 .1静态→动态相同8、丢1、获1，少1误触；.2相同3丢1获0。",
+        "概率域递推实际4独立PCM对原log域288query比较，2844超.06格无差异，最大2.665e-15，CPU1.797→.350s（5.14x），极端underflow无越门；6 focused单测，36实际稀疏callback parity。20s host同12query，encoder 1.125/1.012/1.265ms/s，raw与rerank 8.928/9.299/8.580，full partition45.241/46.758/45.541；非ARM。无晋升。"
+      ],
+      "next_step": "停止对当前23400参数条件分区头的同类静态或动态再训练和阈值循环。以新独立普通词和多声源纯合成数据、完整序列支持与实际连续拒绝为核心，升级声学表示，先做强教师非因果上界与可部署因果模型可分性配对验证，再训练；禁止真实目标和人声TRAIN，V3不变。"
     }
   ]
 }

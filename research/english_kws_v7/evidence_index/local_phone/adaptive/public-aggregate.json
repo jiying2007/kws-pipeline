@@ -1,0 +1,5024 @@
+{
+  "scope": "frozen independent ordinary synthetic board only; no product claims",
+  "arms": {
+    "baseline": {
+      "aggregate": {
+        "scope": "fresh frozen synthetic ordinary words; no adaptation; per-source carrier confounded; nominal boundaries and conditional segment score not actual KWS truth",
+        "model_sha": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+        "teacher_forwards": 192,
+        "body_forwards": 192,
+        "stream_forwards": 4,
+        "shared_free_partitions": 47851,
+        "seconds": 382.427,
+        "teacher": {
+          "piper|clean": {
+            "rows": 48,
+            "correct": 36,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 14
+          },
+          "piper|clean|source=661": {
+            "rows": 24,
+            "correct": 20
+          },
+          "piper|white5": {
+            "rows": 48,
+            "correct": 30,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 9
+          },
+          "piper|white5|source=661": {
+            "rows": 24,
+            "correct": 16
+          },
+          "piper|clean|source=662": {
+            "rows": 24,
+            "correct": 16
+          },
+          "piper|white5|source=662": {
+            "rows": 24,
+            "correct": 14
+          },
+          "kitten|clean": {
+            "rows": 48,
+            "correct": 45,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 21
+          },
+          "kitten|clean|source=otis": {
+            "rows": 24,
+            "correct": 23
+          },
+          "kitten|white5": {
+            "rows": 48,
+            "correct": 20,
+            "foil": 1,
+            "pairs": 24,
+            "pair_both": 8
+          },
+          "kitten|white5|source=otis": {
+            "rows": 24,
+            "correct": 19
+          },
+          "kitten|clean|source=eleanor": {
+            "rows": 24,
+            "correct": 22
+          },
+          "kitten|white5|source=eleanor": {
+            "rows": 24,
+            "correct": 1
+          }
+        },
+        "body": {
+          "piper|clean|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 33,
+            "absolute": 10,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 3
+          },
+          "piper|clean|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 33,
+            "absolute": 10,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 3
+          },
+          "piper|clean|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 33,
+            "absolute": 5,
+            "teacher_correct_absolute": 4,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 1
+          },
+          "piper|clean|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 33,
+            "absolute": 2,
+            "teacher_correct_absolute": 2,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 0
+          },
+          "piper|white5|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 9,
+            "teacher_correct_absolute": 6,
+            "pairs": 24,
+            "pair_winner": 10,
+            "pair_abs": 2
+          },
+          "piper|white5|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 31,
+            "absolute": 9,
+            "teacher_correct_absolute": 6,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 2
+          },
+          "piper|white5|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 3,
+            "teacher_correct_absolute": 2,
+            "pairs": 24,
+            "pair_winner": 10,
+            "pair_abs": 0
+          },
+          "piper|white5|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 1,
+            "teacher_correct_absolute": 1,
+            "pairs": 24,
+            "pair_winner": 10,
+            "pair_abs": 0
+          },
+          "kitten|clean|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 38,
+            "absolute": 17,
+            "teacher_correct_absolute": 15,
+            "pairs": 24,
+            "pair_winner": 15,
+            "pair_abs": 3
+          },
+          "kitten|clean|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 38,
+            "absolute": 17,
+            "teacher_correct_absolute": 15,
+            "pairs": 24,
+            "pair_winner": 15,
+            "pair_abs": 3
+          },
+          "kitten|clean|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 38,
+            "absolute": 9,
+            "teacher_correct_absolute": 8,
+            "pairs": 24,
+            "pair_winner": 15,
+            "pair_abs": 2
+          },
+          "kitten|clean|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 38,
+            "absolute": 3,
+            "teacher_correct_absolute": 3,
+            "pairs": 24,
+            "pair_winner": 15,
+            "pair_abs": 1
+          },
+          "kitten|white5|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 6,
+            "teacher_correct_absolute": 5,
+            "pairs": 24,
+            "pair_winner": 9,
+            "pair_abs": 1
+          },
+          "kitten|white5|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 31,
+            "absolute": 6,
+            "teacher_correct_absolute": 5,
+            "pairs": 24,
+            "pair_winner": 10,
+            "pair_abs": 1
+          },
+          "kitten|white5|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 2,
+            "teacher_correct_absolute": 2,
+            "pairs": 24,
+            "pair_winner": 9,
+            "pair_abs": 0
+          },
+          "kitten|white5|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 1,
+            "teacher_correct_absolute": 1,
+            "pairs": 24,
+            "pair_winner": 9,
+            "pair_abs": 0
+          }
+        },
+        "stream": {
+          "raw|0.1": {
+            "other_false": 659,
+            "early": 56,
+            "sibling": 37,
+            "matched": 27,
+            "intents": 96,
+            "callbacks": 780,
+            "false": 753,
+            "duplicate": 1
+          },
+          "raw|0.125": {
+            "other_false": 487,
+            "early": 47,
+            "sibling": 32,
+            "matched": 24,
+            "intents": 96,
+            "callbacks": 590,
+            "false": 566
+          },
+          "raw|0.15": {
+            "other_false": 362,
+            "early": 42,
+            "sibling": 22,
+            "matched": 20,
+            "intents": 96,
+            "callbacks": 447,
+            "false": 427,
+            "duplicate": 1
+          },
+          "raw|0.2": {
+            "other_false": 229,
+            "early": 31,
+            "duplicate": 1,
+            "sibling": 13,
+            "matched": 17,
+            "intents": 96,
+            "callbacks": 291,
+            "false": 274
+          },
+          "raw|0.275": {
+            "other_false": 65,
+            "early": 17,
+            "sibling": 7,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 98,
+            "false": 89
+          },
+          "raw|0.4": {
+            "matched": 1,
+            "intents": 96,
+            "callbacks": 7,
+            "false": 6,
+            "early": 4,
+            "sibling": 1,
+            "other_false": 1
+          },
+          "raw|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "raw_first|0.1": {
+            "other_false": 538,
+            "early": 57,
+            "sibling": 36,
+            "duplicate": 2,
+            "matched": 25,
+            "intents": 96,
+            "callbacks": 658,
+            "false": 633
+          },
+          "raw_first|0.125": {
+            "early": 46,
+            "other_false": 363,
+            "sibling": 27,
+            "matched": 22,
+            "intents": 96,
+            "callbacks": 458,
+            "false": 436
+          },
+          "raw_first|0.15": {
+            "early": 37,
+            "other_false": 258,
+            "sibling": 17,
+            "matched": 24,
+            "intents": 96,
+            "callbacks": 337,
+            "false": 313,
+            "duplicate": 1
+          },
+          "raw_first|0.2": {
+            "early": 28,
+            "other_false": 100,
+            "duplicate": 1,
+            "sibling": 11,
+            "matched": 19,
+            "intents": 96,
+            "callbacks": 159,
+            "false": 140
+          },
+          "raw_first|0.275": {
+            "early": 12,
+            "other_false": 5,
+            "sibling": 4,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 31,
+            "false": 21
+          },
+          "raw_first|0.4": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 3,
+            "false": 3,
+            "early": 2,
+            "sibling": 1
+          },
+          "raw_first|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_frame|0.1": {
+            "early": 32,
+            "other_false": 134,
+            "duplicate": 1,
+            "sibling": 10,
+            "matched": 24,
+            "intents": 96,
+            "callbacks": 201,
+            "false": 177
+          },
+          "bg_frame|0.125": {
+            "early": 25,
+            "other_false": 80,
+            "sibling": 6,
+            "matched": 22,
+            "intents": 96,
+            "callbacks": 133,
+            "false": 111
+          },
+          "bg_frame|0.15": {
+            "early": 21,
+            "other_false": 40,
+            "sibling": 6,
+            "matched": 14,
+            "intents": 96,
+            "callbacks": 81,
+            "false": 67
+          },
+          "bg_frame|0.2": {
+            "early": 12,
+            "sibling": 5,
+            "matched": 13,
+            "intents": 96,
+            "callbacks": 36,
+            "false": 23,
+            "other_false": 6
+          },
+          "bg_frame|0.275": {
+            "early": 8,
+            "sibling": 3,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 21,
+            "false": 11
+          },
+          "bg_frame|0.4": {
+            "matched": 1,
+            "intents": 96,
+            "callbacks": 1,
+            "false": 0
+          },
+          "bg_frame|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_phone|0.1": {
+            "early": 7,
+            "sibling": 4,
+            "matched": 12,
+            "intents": 96,
+            "callbacks": 25,
+            "false": 13,
+            "duplicate": 1,
+            "other_false": 1
+          },
+          "bg_phone|0.125": {
+            "early": 5,
+            "sibling": 3,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 19,
+            "false": 9,
+            "other_false": 1
+          },
+          "bg_phone|0.15": {
+            "early": 5,
+            "sibling": 2,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 17,
+            "false": 8,
+            "other_false": 1
+          },
+          "bg_phone|0.2": {
+            "sibling": 2,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 12,
+            "false": 3,
+            "early": 1
+          },
+          "bg_phone|0.275": {
+            "sibling": 2,
+            "matched": 6,
+            "intents": 96,
+            "callbacks": 8,
+            "false": 2
+          },
+          "bg_phone|0.4": {
+            "matched": 1,
+            "intents": 96,
+            "callbacks": 1,
+            "false": 0
+          },
+          "bg_phone|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          }
+        },
+        "nominal_latency_percentiles_ms": {
+          "raw|0.1": [
+            30.875,
+            428.0
+          ],
+          "raw|0.125": [
+            32.5625,
+            365.8093749999997
+          ],
+          "raw|0.15": [
+            22.65625,
+            297.4593750000001
+          ],
+          "raw|0.2": [
+            34.25,
+            179.09999999999982
+          ],
+          "raw|0.275": [
+            5.0,
+            28.537499999999994
+          ],
+          "raw_first|0.1": [
+            30.0,
+            431.9999999999999
+          ],
+          "raw_first|0.125": [
+            25.15625,
+            370.9624999999998
+          ],
+          "raw_first|0.15": [
+            22.65625,
+            89.615625
+          ],
+          "raw_first|0.2": [
+            32.5,
+            153.26874999999944
+          ],
+          "raw_first|0.275": [
+            2.8125,
+            34.637499999999996
+          ],
+          "bg_frame|0.1": [
+            22.8125,
+            167.8656249999999
+          ],
+          "bg_frame|0.125": [
+            30.15625,
+            89.871875
+          ],
+          "bg_frame|0.15": [
+            23.90625,
+            245.8468749999999
+          ],
+          "bg_frame|0.2": [
+            8.625,
+            46.937499999999964
+          ],
+          "bg_frame|0.275": [
+            40.3125,
+            58.3
+          ],
+          "bg_phone|0.1": [
+            39.09375,
+            59.83749999999999
+          ],
+          "bg_phone|0.125": [
+            39.09375,
+            60.91249999999999
+          ],
+          "bg_phone|0.15": [
+            37.5625,
+            61.449999999999996
+          ],
+          "bg_phone|0.2": [
+            40.0,
+            65.75
+          ],
+          "bg_phone|0.275": [
+            42.5,
+            65.75
+          ],
+          "raw|0.4": [
+            8.625,
+            8.625
+          ],
+          "bg_frame|0.4": [
+            35.0,
+            35.0
+          ],
+          "bg_phone|0.4": [
+            35.0,
+            35.0
+          ]
+        },
+        "groups": {
+          "piper|clean": {
+            "raw": {
+              "0.1": {
+                "other_false": 189,
+                "early": 13,
+                "sibling": 11,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 222,
+                "false": 213
+              },
+              "0.125": {
+                "other_false": 154,
+                "early": 11,
+                "sibling": 10,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 183,
+                "false": 175
+              },
+              "0.15": {
+                "other_false": 120,
+                "early": 10,
+                "sibling": 8,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 144,
+                "false": 138
+              },
+              "0.2": {
+                "other_false": 80,
+                "early": 6,
+                "duplicate": 1,
+                "sibling": 5,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 98,
+                "false": 92
+              },
+              "0.275": {
+                "other_false": 11,
+                "early": 4,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 18,
+                "false": 16
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 161,
+                "early": 14,
+                "sibling": 11,
+                "duplicate": 1,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 193,
+                "false": 187
+              },
+              "0.125": {
+                "early": 11,
+                "other_false": 118,
+                "sibling": 7,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 142,
+                "false": 136
+              },
+              "0.15": {
+                "early": 9,
+                "other_false": 93,
+                "sibling": 4,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 111,
+                "false": 106
+              },
+              "0.2": {
+                "early": 6,
+                "other_false": 35,
+                "duplicate": 1,
+                "sibling": 4,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 52,
+                "false": 46
+              },
+              "0.275": {
+                "early": 3,
+                "other_false": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 7,
+                "false": 5
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "early": 7,
+                "other_false": 34,
+                "duplicate": 1,
+                "sibling": 2,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 51,
+                "false": 44
+              },
+              "0.125": {
+                "early": 6,
+                "other_false": 20,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 31,
+                "false": 27
+              },
+              "0.15": {
+                "early": 5,
+                "other_false": 8,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 17,
+                "false": 14
+              },
+              "0.2": {
+                "early": 2,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 7,
+                "false": 3
+              },
+              "0.275": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 2
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 2
+              },
+              "0.125": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.15": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.2": {
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "0.275": {
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "piper|white5": {
+            "raw": {
+              "0.1": {
+                "other_false": 163,
+                "early": 10,
+                "sibling": 10,
+                "duplicate": 1,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 192,
+                "false": 184
+              },
+              "0.125": {
+                "other_false": 126,
+                "early": 10,
+                "sibling": 9,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 152,
+                "false": 145
+              },
+              "0.15": {
+                "other_false": 94,
+                "early": 11,
+                "sibling": 6,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 114,
+                "false": 111
+              },
+              "0.2": {
+                "other_false": 46,
+                "early": 8,
+                "sibling": 4,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 62,
+                "false": 58
+              },
+              "0.275": {
+                "other_false": 15,
+                "early": 4,
+                "sibling": 3,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 24,
+                "false": 22
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 110,
+                "early": 11,
+                "sibling": 9,
+                "duplicate": 1,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 139,
+                "false": 131
+              },
+              "0.125": {
+                "other_false": 81,
+                "early": 9,
+                "sibling": 8,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 105,
+                "false": 98
+              },
+              "0.15": {
+                "other_false": 58,
+                "early": 8,
+                "sibling": 5,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 78,
+                "false": 71
+              },
+              "0.2": {
+                "other_false": 30,
+                "early": 7,
+                "sibling": 3,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 45,
+                "false": 40
+              },
+              "0.275": {
+                "early": 3,
+                "other_false": 1,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 8,
+                "false": 5
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "early": 8,
+                "other_false": 40,
+                "sibling": 3,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 57,
+                "false": 51
+              },
+              "0.125": {
+                "other_false": 27,
+                "early": 5,
+                "sibling": 2,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 43,
+                "false": 34
+              },
+              "0.15": {
+                "other_false": 12,
+                "early": 4,
+                "sibling": 2,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 25,
+                "false": 18
+              },
+              "0.2": {
+                "early": 2,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 7,
+                "false": 3
+              },
+              "0.275": {
+                "early": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "early": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "0.125": {
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 0
+              },
+              "0.15": {
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 0
+              },
+              "0.2": {
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 0
+              },
+              "0.275": {
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "kitten|clean": {
+            "raw": {
+              "0.1": {
+                "other_false": 147,
+                "early": 19,
+                "sibling": 7,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 177,
+                "false": 173
+              },
+              "0.125": {
+                "other_false": 98,
+                "sibling": 6,
+                "early": 17,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 124,
+                "false": 121
+              },
+              "0.15": {
+                "other_false": 70,
+                "sibling": 3,
+                "early": 13,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 91,
+                "false": 86
+              },
+              "0.2": {
+                "other_false": 48,
+                "sibling": 2,
+                "early": 10,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 63,
+                "false": 60
+              },
+              "0.275": {
+                "other_false": 16,
+                "early": 5,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 26,
+                "false": 22
+              },
+              "0.4": {
+                "sibling": 1,
+                "early": 3,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 4
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 123,
+                "sibling": 6,
+                "early": 18,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 151,
+                "false": 147
+              },
+              "0.125": {
+                "other_false": 79,
+                "sibling": 5,
+                "early": 17,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 104,
+                "false": 101
+              },
+              "0.15": {
+                "other_false": 46,
+                "sibling": 3,
+                "early": 13,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 67,
+                "false": 62
+              },
+              "0.2": {
+                "other_false": 14,
+                "sibling": 2,
+                "early": 9,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 28,
+                "false": 25
+              },
+              "0.275": {
+                "sibling": 1,
+                "early": 3,
+                "other_false": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 9,
+                "false": 5
+              },
+              "0.4": {
+                "sibling": 1,
+                "early": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 2
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 21,
+                "early": 10,
+                "sibling": 1,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 37,
+                "false": 32
+              },
+              "0.125": {
+                "early": 7,
+                "other_false": 9,
+                "sibling": 1,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 22,
+                "false": 17
+              },
+              "0.15": {
+                "other_false": 4,
+                "sibling": 1,
+                "early": 5,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 13,
+                "false": 10
+              },
+              "0.2": {
+                "sibling": 1,
+                "early": 5,
+                "other_false": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 10,
+                "false": 7
+              },
+              "0.275": {
+                "sibling": 1,
+                "early": 3,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 9,
+                "false": 4
+              },
+              "0.4": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "sibling": 2,
+                "early": 3,
+                "duplicate": 1,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 12,
+                "false": 6
+              },
+              "0.125": {
+                "sibling": 1,
+                "early": 3,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 9,
+                "false": 4
+              },
+              "0.15": {
+                "early": 3,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 8,
+                "false": 3
+              },
+              "0.2": {
+                "early": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 1
+              },
+              "0.275": {
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "kitten|white5": {
+            "raw": {
+              "0.1": {
+                "other_false": 160,
+                "sibling": 9,
+                "early": 14,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 189,
+                "false": 183
+              },
+              "0.125": {
+                "other_false": 109,
+                "sibling": 7,
+                "early": 9,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 131,
+                "false": 125
+              },
+              "0.15": {
+                "other_false": 78,
+                "early": 8,
+                "sibling": 5,
+                "duplicate": 1,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 98,
+                "false": 92
+              },
+              "0.2": {
+                "other_false": 55,
+                "early": 7,
+                "sibling": 2,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 68,
+                "false": 64
+              },
+              "0.275": {
+                "other_false": 23,
+                "early": 4,
+                "sibling": 2,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 30,
+                "false": 29
+              },
+              "0.4": {
+                "other_false": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 144,
+                "sibling": 10,
+                "early": 14,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 175,
+                "false": 168
+              },
+              "0.125": {
+                "other_false": 85,
+                "sibling": 7,
+                "early": 9,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 107,
+                "false": 101
+              },
+              "0.15": {
+                "other_false": 61,
+                "early": 7,
+                "sibling": 5,
+                "duplicate": 1,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 81,
+                "false": 74
+              },
+              "0.2": {
+                "other_false": 21,
+                "early": 6,
+                "sibling": 2,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 34,
+                "false": 29
+              },
+              "0.275": {
+                "other_false": 2,
+                "early": 3,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 7,
+                "false": 6
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 39,
+                "early": 7,
+                "sibling": 4,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 56,
+                "false": 50
+              },
+              "0.125": {
+                "other_false": 24,
+                "early": 7,
+                "sibling": 2,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 37,
+                "false": 33
+              },
+              "0.15": {
+                "other_false": 16,
+                "early": 7,
+                "sibling": 2,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 26,
+                "false": 25
+              },
+              "0.2": {
+                "other_false": 5,
+                "early": 3,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 12,
+                "false": 10
+              },
+              "0.275": {
+                "early": 2,
+                "sibling": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 3
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "other_false": 1,
+                "early": 2,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 4
+              },
+              "0.125": {
+                "other_false": 1,
+                "early": 1,
+                "sibling": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 3
+              },
+              "0.15": {
+                "other_false": 1,
+                "early": 1,
+                "sibling": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 3
+              },
+              "0.2": {
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "0.275": {
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          }
+        }
+      },
+      "host-aggregate": {
+        "scope": "x86 Python NumPy Torch, 20s same prefix, one thread, all duration rerank overhead included in raw computation, 3 repetitions, not ARM",
+        "queries": 12,
+        "seconds": 20.0,
+        "columns": [
+          "encoder_cpu_ms_per_s",
+          "encoder_wall_ms_per_s",
+          "raw_and_rerank_cpu_ms_per_s",
+          "raw_and_rerank_wall_ms_per_s",
+          "free_partition_cpu_ms_per_s",
+          "free_partition_wall_ms_per_s"
+        ],
+        "median": [
+          1.1247641000000197,
+          1.1247645499679493,
+          8.9275502,
+          8.927507199769025,
+          45.24076054999999,
+          45.24366080004256
+        ],
+        "full_shared_partitions": 2583,
+        "sparse": {
+          "0.1": {
+            "cpu_ms_per_s": 1.9843424499999873,
+            "wall_ms_per_s": 1.9860317999700783,
+            "shared_partitions": 191
+          },
+          "0.15": {
+            "cpu_ms_per_s": 0.9008665999999721,
+            "wall_ms_per_s": 0.9011113001179183,
+            "shared_partitions": 102
+          },
+          "0.2": {
+            "cpu_ms_per_s": 0.39932570000003054,
+            "wall_ms_per_s": 0.3994422499090433,
+            "shared_partitions": 44
+          }
+        },
+        "peak_process_rss_kib": 347012
+      },
+      "sparse-aggregate": {
+        "scope": "actual full fresh trace callback equivalence; fixed-cut skipping only, no inferred scores below cut",
+        "checks": {
+          "0.1": 4,
+          "0.15": 4,
+          "0.2": 4
+        },
+        "full_shared_partitions": 47851,
+        "sparse_shared_partitions": {
+          "0.1": 2100,
+          "0.15": 1005,
+          "0.2": 498
+        },
+        "fresh_words": 24,
+        "fresh_paths": 24
+      }
+    },
+    "static": {
+      "aggregate": {
+        "scope": "fresh frozen synthetic ordinary words; no adaptation; per-source carrier confounded; nominal boundaries and conditional segment score not actual KWS truth",
+        "model_sha": "cf0c3b3cb435ffaf436d780bb3711bdd1fae3e2247f5f0806c49b30d4f39fe14",
+        "teacher_forwards": 192,
+        "body_forwards": 192,
+        "stream_forwards": 4,
+        "shared_free_partitions": 49094,
+        "seconds": 382.427,
+        "teacher": {
+          "piper|clean": {
+            "rows": 48,
+            "correct": 36,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 14
+          },
+          "piper|clean|source=661": {
+            "rows": 24,
+            "correct": 20
+          },
+          "piper|white5": {
+            "rows": 48,
+            "correct": 30,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 9
+          },
+          "piper|white5|source=661": {
+            "rows": 24,
+            "correct": 16
+          },
+          "piper|clean|source=662": {
+            "rows": 24,
+            "correct": 16
+          },
+          "piper|white5|source=662": {
+            "rows": 24,
+            "correct": 14
+          },
+          "kitten|clean": {
+            "rows": 48,
+            "correct": 45,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 21
+          },
+          "kitten|clean|source=otis": {
+            "rows": 24,
+            "correct": 23
+          },
+          "kitten|white5": {
+            "rows": 48,
+            "correct": 20,
+            "foil": 1,
+            "pairs": 24,
+            "pair_both": 8
+          },
+          "kitten|white5|source=otis": {
+            "rows": 24,
+            "correct": 19
+          },
+          "kitten|clean|source=eleanor": {
+            "rows": 24,
+            "correct": 22
+          },
+          "kitten|white5|source=eleanor": {
+            "rows": 24,
+            "correct": 1
+          }
+        },
+        "body": {
+          "piper|clean|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 9,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 2
+          },
+          "piper|clean|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 31,
+            "absolute": 9,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 2
+          },
+          "piper|clean|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 5,
+            "teacher_correct_absolute": 3,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 1
+          },
+          "piper|clean|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 2,
+            "teacher_correct_absolute": 1,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 1
+          },
+          "piper|white5|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 10,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 2
+          },
+          "piper|white5|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 10,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 2
+          },
+          "piper|white5|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 6,
+            "teacher_correct_absolute": 4,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 1
+          },
+          "piper|white5|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 1,
+            "teacher_correct_absolute": 1,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 0
+          },
+          "kitten|clean|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 35,
+            "absolute": 17,
+            "teacher_correct_absolute": 14,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 5
+          },
+          "kitten|clean|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 36,
+            "absolute": 17,
+            "teacher_correct_absolute": 14,
+            "pairs": 24,
+            "pair_winner": 14,
+            "pair_abs": 5
+          },
+          "kitten|clean|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 35,
+            "absolute": 9,
+            "teacher_correct_absolute": 8,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 2
+          },
+          "kitten|clean|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 35,
+            "absolute": 3,
+            "teacher_correct_absolute": 3,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 1
+          },
+          "kitten|white5|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 7,
+            "teacher_correct_absolute": 5,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 1
+          },
+          "kitten|white5|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 7,
+            "teacher_correct_absolute": 5,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 1
+          },
+          "kitten|white5|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 5,
+            "teacher_correct_absolute": 4,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 1
+          },
+          "kitten|white5|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 2,
+            "teacher_correct_absolute": 2,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 0
+          }
+        },
+        "stream": {
+          "raw|0.1": {
+            "other_false": 785,
+            "early": 56,
+            "sibling": 44,
+            "matched": 25,
+            "intents": 96,
+            "callbacks": 913,
+            "false": 888,
+            "duplicate": 3
+          },
+          "raw|0.125": {
+            "other_false": 567,
+            "early": 52,
+            "sibling": 36,
+            "matched": 22,
+            "intents": 96,
+            "callbacks": 677,
+            "false": 655
+          },
+          "raw|0.15": {
+            "other_false": 430,
+            "early": 47,
+            "duplicate": 1,
+            "sibling": 31,
+            "matched": 21,
+            "intents": 96,
+            "callbacks": 530,
+            "false": 509
+          },
+          "raw|0.2": {
+            "other_false": 227,
+            "early": 33,
+            "sibling": 19,
+            "matched": 19,
+            "intents": 96,
+            "callbacks": 298,
+            "false": 279
+          },
+          "raw|0.275": {
+            "other_false": 80,
+            "early": 21,
+            "sibling": 8,
+            "matched": 11,
+            "intents": 96,
+            "callbacks": 120,
+            "false": 109
+          },
+          "raw|0.4": {
+            "matched": 3,
+            "intents": 96,
+            "callbacks": 7,
+            "false": 4,
+            "early": 3,
+            "other_false": 1
+          },
+          "raw|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "raw_first|0.1": {
+            "other_false": 666,
+            "early": 54,
+            "sibling": 40,
+            "matched": 19,
+            "intents": 96,
+            "callbacks": 780,
+            "false": 761,
+            "duplicate": 1
+          },
+          "raw_first|0.125": {
+            "early": 47,
+            "other_false": 432,
+            "sibling": 31,
+            "matched": 20,
+            "intents": 96,
+            "callbacks": 530,
+            "false": 510
+          },
+          "raw_first|0.15": {
+            "other_false": 302,
+            "early": 41,
+            "duplicate": 1,
+            "sibling": 23,
+            "matched": 22,
+            "intents": 96,
+            "callbacks": 389,
+            "false": 367
+          },
+          "raw_first|0.2": {
+            "other_false": 110,
+            "early": 29,
+            "sibling": 14,
+            "matched": 19,
+            "intents": 96,
+            "callbacks": 172,
+            "false": 153
+          },
+          "raw_first|0.275": {
+            "early": 13,
+            "sibling": 7,
+            "matched": 12,
+            "intents": 96,
+            "callbacks": 37,
+            "false": 25,
+            "other_false": 5
+          },
+          "raw_first|0.4": {
+            "matched": 1,
+            "intents": 96,
+            "callbacks": 3,
+            "false": 2,
+            "early": 2
+          },
+          "raw_first|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_frame|0.1": {
+            "early": 34,
+            "other_false": 131,
+            "sibling": 16,
+            "matched": 18,
+            "intents": 96,
+            "callbacks": 199,
+            "false": 181
+          },
+          "bg_frame|0.125": {
+            "other_false": 66,
+            "early": 25,
+            "sibling": 12,
+            "matched": 21,
+            "intents": 96,
+            "callbacks": 124,
+            "false": 103
+          },
+          "bg_frame|0.15": {
+            "other_false": 35,
+            "early": 19,
+            "sibling": 10,
+            "matched": 14,
+            "intents": 96,
+            "callbacks": 79,
+            "false": 65,
+            "duplicate": 1
+          },
+          "bg_frame|0.2": {
+            "early": 13,
+            "other_false": 6,
+            "sibling": 7,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 35,
+            "false": 26
+          },
+          "bg_frame|0.275": {
+            "early": 4,
+            "sibling": 3,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 17,
+            "false": 7
+          },
+          "bg_frame|0.4": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_frame|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_phone|0.1": {
+            "early": 4,
+            "sibling": 4,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 19,
+            "false": 10,
+            "duplicate": 1,
+            "other_false": 1
+          },
+          "bg_phone|0.125": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 15,
+            "false": 5
+          },
+          "bg_phone|0.15": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 8,
+            "intents": 96,
+            "callbacks": 13,
+            "false": 5
+          },
+          "bg_phone|0.2": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 4,
+            "intents": 96,
+            "callbacks": 9,
+            "false": 5
+          },
+          "bg_phone|0.275": {
+            "sibling": 1,
+            "matched": 3,
+            "intents": 96,
+            "callbacks": 4,
+            "false": 1
+          },
+          "bg_phone|0.4": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_phone|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          }
+        },
+        "nominal_latency_percentiles_ms": {
+          "raw|0.1": [
+            34.25,
+            397.15
+          ],
+          "raw|0.125": [
+            30.875,
+            288.496875
+          ],
+          "raw|0.15": [
+            34.25,
+            290.375
+          ],
+          "raw|0.2": [
+            30.875,
+            124.80624999999938
+          ],
+          "raw|0.275": [
+            15.0,
+            83.4375
+          ],
+          "raw|0.4": [
+            8.625,
+            37.425
+          ],
+          "raw_first|0.1": [
+            34.25,
+            428.08124999999995
+          ],
+          "raw_first|0.125": [
+            25.15625,
+            171.88125000000016
+          ],
+          "raw_first|0.15": [
+            34.25,
+            86.33124999999998
+          ],
+          "raw_first|0.2": [
+            25.0,
+            124.80624999999938
+          ],
+          "raw_first|0.275": [
+            9.3125,
+            65.11562499999997
+          ],
+          "bg_frame|0.1": [
+            35.90625,
+            90.87187499999999
+          ],
+          "bg_frame|0.125": [
+            33.8125,
+            90.0
+          ],
+          "bg_frame|0.15": [
+            17.5,
+            106.88125
+          ],
+          "bg_frame|0.2": [
+            0.625,
+            45.99999999999999
+          ],
+          "bg_frame|0.275": [
+            33.75,
+            48.531249999999986
+          ],
+          "bg_phone|0.1": [
+            35.0,
+            83.0
+          ],
+          "bg_phone|0.125": [
+            40.3125,
+            93.70937499999997
+          ],
+          "bg_phone|0.15": [
+            52.875,
+            97.56562499999998
+          ],
+          "bg_phone|0.2": [
+            50.375,
+            104.26562499999999
+          ],
+          "bg_phone|0.275": [
+            35.0,
+            62.675
+          ],
+          "raw_first|0.4": [
+            40.625,
+            40.625
+          ]
+        },
+        "groups": {
+          "piper|clean": {
+            "raw": {
+              "0.1": {
+                "other_false": 212,
+                "early": 12,
+                "sibling": 13,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 245,
+                "false": 237
+              },
+              "0.125": {
+                "other_false": 164,
+                "early": 9,
+                "sibling": 11,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 193,
+                "false": 184
+              },
+              "0.15": {
+                "other_false": 142,
+                "early": 10,
+                "duplicate": 1,
+                "sibling": 9,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 169,
+                "false": 162
+              },
+              "0.2": {
+                "other_false": 69,
+                "early": 7,
+                "sibling": 5,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 85,
+                "false": 81
+              },
+              "0.275": {
+                "other_false": 18,
+                "early": 6,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 26,
+                "false": 25
+              },
+              "0.4": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 170,
+                "early": 12,
+                "sibling": 12,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 199,
+                "false": 194
+              },
+              "0.125": {
+                "early": 9,
+                "other_false": 118,
+                "sibling": 8,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 142,
+                "false": 135
+              },
+              "0.15": {
+                "other_false": 111,
+                "early": 7,
+                "duplicate": 1,
+                "sibling": 5,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 132,
+                "false": 124
+              },
+              "0.2": {
+                "other_false": 46,
+                "early": 7,
+                "sibling": 4,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 60,
+                "false": 57
+              },
+              "0.275": {
+                "early": 5,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 8,
+                "false": 6
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "early": 7,
+                "other_false": 17,
+                "sibling": 3,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 29,
+                "false": 27
+              },
+              "0.125": {
+                "other_false": 6,
+                "early": 6,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 17,
+                "false": 13
+              },
+              "0.15": {
+                "other_false": 3,
+                "early": 6,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 12,
+                "false": 10
+              },
+              "0.2": {
+                "early": 4,
+                "other_false": 1,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 7,
+                "false": 6
+              },
+              "0.275": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 2
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "early": 2,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 3
+              },
+              "0.125": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.15": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.2": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 2
+              },
+              "0.275": {
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "piper|white5": {
+            "raw": {
+              "0.1": {
+                "other_false": 224,
+                "early": 11,
+                "sibling": 14,
+                "duplicate": 2,
+                "matched": 10,
+                "intents": 24,
+                "callbacks": 261,
+                "false": 251
+              },
+              "0.125": {
+                "other_false": 155,
+                "early": 11,
+                "sibling": 12,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 186,
+                "false": 178
+              },
+              "0.15": {
+                "other_false": 127,
+                "early": 9,
+                "sibling": 10,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 155,
+                "false": 146
+              },
+              "0.2": {
+                "other_false": 53,
+                "early": 7,
+                "sibling": 6,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 72,
+                "false": 66
+              },
+              "0.275": {
+                "other_false": 14,
+                "early": 6,
+                "sibling": 3,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 26,
+                "false": 23
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 176,
+                "early": 11,
+                "sibling": 13,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 208,
+                "false": 200
+              },
+              "0.125": {
+                "other_false": 112,
+                "sibling": 11,
+                "early": 8,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 140,
+                "false": 131
+              },
+              "0.15": {
+                "other_false": 73,
+                "early": 7,
+                "sibling": 8,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 97,
+                "false": 88
+              },
+              "0.2": {
+                "other_false": 24,
+                "early": 7,
+                "sibling": 4,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 41,
+                "false": 35
+              },
+              "0.275": {
+                "early": 4,
+                "other_false": 2,
+                "sibling": 2,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 11,
+                "false": 8
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 40,
+                "early": 9,
+                "sibling": 4,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 58,
+                "false": 53
+              },
+              "0.125": {
+                "other_false": 20,
+                "early": 7,
+                "sibling": 4,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 37,
+                "false": 31
+              },
+              "0.15": {
+                "other_false": 11,
+                "early": 6,
+                "sibling": 3,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 23,
+                "false": 20
+              },
+              "0.2": {
+                "early": 3,
+                "other_false": 1,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 9,
+                "false": 5
+              },
+              "0.275": {
+                "early": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "early": 1,
+                "duplicate": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.125": {
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 0
+              },
+              "0.15": {
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 0
+              },
+              "0.2": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "0.275": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "kitten|clean": {
+            "raw": {
+              "0.1": {
+                "other_false": 176,
+                "early": 19,
+                "sibling": 9,
+                "duplicate": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 208,
+                "false": 205
+              },
+              "0.125": {
+                "other_false": 127,
+                "early": 18,
+                "sibling": 6,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 153,
+                "false": 151
+              },
+              "0.15": {
+                "other_false": 78,
+                "early": 17,
+                "sibling": 6,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 104,
+                "false": 101
+              },
+              "0.2": {
+                "other_false": 51,
+                "early": 11,
+                "sibling": 4,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 72,
+                "false": 66
+              },
+              "0.275": {
+                "other_false": 22,
+                "early": 4,
+                "sibling": 2,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 33,
+                "false": 28
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 163,
+                "early": 19,
+                "sibling": 7,
+                "duplicate": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 193,
+                "false": 190
+              },
+              "0.125": {
+                "other_false": 96,
+                "early": 18,
+                "sibling": 5,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 121,
+                "false": 119
+              },
+              "0.15": {
+                "other_false": 49,
+                "early": 17,
+                "sibling": 5,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 74,
+                "false": 71
+              },
+              "0.2": {
+                "other_false": 15,
+                "early": 9,
+                "sibling": 3,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 34,
+                "false": 27
+              },
+              "0.275": {
+                "sibling": 2,
+                "early": 1,
+                "other_false": 2,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 10,
+                "false": 5
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 26,
+                "early": 10,
+                "sibling": 4,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 48,
+                "false": 40
+              },
+              "0.125": {
+                "early": 7,
+                "other_false": 12,
+                "sibling": 3,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 28,
+                "false": 22
+              },
+              "0.15": {
+                "other_false": 7,
+                "sibling": 3,
+                "early": 3,
+                "duplicate": 1,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 21,
+                "false": 14
+              },
+              "0.2": {
+                "sibling": 3,
+                "early": 3,
+                "other_false": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 10,
+                "false": 7
+              },
+              "0.275": {
+                "sibling": 1,
+                "early": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "early": 1,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 3
+              },
+              "0.125": {
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.15": {
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.2": {
+                "sibling": 2,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 2
+              },
+              "0.275": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "kitten|white5": {
+            "raw": {
+              "0.1": {
+                "other_false": 173,
+                "early": 14,
+                "sibling": 8,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 199,
+                "false": 195
+              },
+              "0.125": {
+                "other_false": 121,
+                "early": 14,
+                "sibling": 7,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 145,
+                "false": 142
+              },
+              "0.15": {
+                "other_false": 83,
+                "early": 11,
+                "sibling": 6,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 102,
+                "false": 100
+              },
+              "0.2": {
+                "other_false": 54,
+                "early": 8,
+                "sibling": 4,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 69,
+                "false": 66
+              },
+              "0.275": {
+                "other_false": 26,
+                "early": 5,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 35,
+                "false": 33
+              },
+              "0.4": {
+                "early": 1,
+                "other_false": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 2
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 157,
+                "early": 12,
+                "sibling": 8,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 180,
+                "false": 177
+              },
+              "0.125": {
+                "other_false": 106,
+                "sibling": 7,
+                "early": 12,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 127,
+                "false": 125
+              },
+              "0.15": {
+                "other_false": 69,
+                "early": 10,
+                "sibling": 5,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 86,
+                "false": 84
+              },
+              "0.2": {
+                "other_false": 25,
+                "early": 6,
+                "sibling": 3,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 37,
+                "false": 34
+              },
+              "0.275": {
+                "early": 3,
+                "other_false": 1,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 8,
+                "false": 6
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 48,
+                "early": 8,
+                "sibling": 5,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 64,
+                "false": 61
+              },
+              "0.125": {
+                "other_false": 28,
+                "early": 5,
+                "sibling": 4,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 42,
+                "false": 37
+              },
+              "0.15": {
+                "other_false": 14,
+                "early": 4,
+                "sibling": 3,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 23,
+                "false": 21
+              },
+              "0.2": {
+                "other_false": 3,
+                "early": 3,
+                "sibling": 2,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 9,
+                "false": 8
+              },
+              "0.275": {
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 1
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "other_false": 1,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 2
+              },
+              "0.125": {
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 1
+              },
+              "0.15": {
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "0.2": {
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "0.275": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          }
+        }
+      },
+      "host-aggregate": {
+        "scope": "x86 Python NumPy Torch, 20s same prefix, one thread, all duration rerank overhead included in raw computation, 3 repetitions, not ARM",
+        "queries": 12,
+        "seconds": 20.0,
+        "columns": [
+          "encoder_cpu_ms_per_s",
+          "encoder_wall_ms_per_s",
+          "raw_and_rerank_cpu_ms_per_s",
+          "raw_and_rerank_wall_ms_per_s",
+          "free_partition_cpu_ms_per_s",
+          "free_partition_wall_ms_per_s"
+        ],
+        "median": [
+          1.0119913500000077,
+          1.0120856499270303,
+          9.299379100000005,
+          9.304190400143852,
+          46.75795885000001,
+          46.769275599945104
+        ],
+        "full_shared_partitions": 2609,
+        "sparse": {
+          "0.1": {
+            "cpu_ms_per_s": 1.8929222000000134,
+            "wall_ms_per_s": 1.897023600031389,
+            "shared_partitions": 181
+          },
+          "0.15": {
+            "cpu_ms_per_s": 0.9081795499999767,
+            "wall_ms_per_s": 0.9082376498554368,
+            "shared_partitions": 100
+          },
+          "0.2": {
+            "cpu_ms_per_s": 0.39571455000002587,
+            "wall_ms_per_s": 0.3957913999329321,
+            "shared_partitions": 44
+          }
+        },
+        "peak_process_rss_kib": 349452
+      },
+      "sparse-aggregate": {
+        "scope": "actual full fresh trace callback equivalence; fixed-cut skipping only, no inferred scores below cut",
+        "checks": {
+          "0.1": 4,
+          "0.15": 4,
+          "0.2": 4
+        },
+        "full_shared_partitions": 49094,
+        "sparse_shared_partitions": {
+          "0.1": 2512,
+          "0.15": 1129,
+          "0.2": 534
+        },
+        "fresh_words": 24,
+        "fresh_paths": 24
+      },
+      "fit": {
+        "sha": "cf0c3b3cb435ffaf436d780bb3711bdd1fae3e2247f5f0806c49b30d4f39fe14",
+        "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+        "params": 23400,
+        "updates": 48,
+        "counts": {
+          "grid_cells": 1084672,
+          "free_partitions": 116195,
+          "positive": 768,
+          "foil": 768,
+          "same": 768,
+          "short": 768,
+          "medium": 768,
+          "long": 768,
+          "pre": 766,
+          "post": 721,
+          "examples": 768,
+          "valid_frames": 80841,
+          "omitted_post": 47,
+          "omitted_pre": 2
+        },
+        "last16": [
+          0.7659258656203747,
+          1.5573151409626007,
+          3.95022614300251,
+          0.0020074552058237938,
+          -3.95022614300251,
+          -17.01487249135971
+        ],
+        "feature_sha": "1292627fc97f6ef10e504f83d5bd414bbfed33c40b01576a2a54a7a4072a10c4",
+        "schedule_sha": "a2e20c48f09bc0b07aeaa422d3702db95810fd020e105b6d18e5f6ccebbfbc04",
+        "lexical_sha": "9f69917ae25a067cb215a73fd0a8db93999dee2dc0a10d7ec8b3d99b598aae2b",
+        "seconds": 118.01128585299739
+      }
+    },
+    "adaptive": {
+      "aggregate": {
+        "scope": "fresh frozen synthetic ordinary words; no adaptation; per-source carrier confounded; nominal boundaries and conditional segment score not actual KWS truth",
+        "model_sha": "4aaae8b23b613d719fefc5992d808f71b81663638f83f9ead431e1bf46405abc",
+        "teacher_forwards": 192,
+        "body_forwards": 192,
+        "stream_forwards": 4,
+        "shared_free_partitions": 49117,
+        "seconds": 382.427,
+        "teacher": {
+          "piper|clean": {
+            "rows": 48,
+            "correct": 36,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 14
+          },
+          "piper|clean|source=661": {
+            "rows": 24,
+            "correct": 20
+          },
+          "piper|white5": {
+            "rows": 48,
+            "correct": 30,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 9
+          },
+          "piper|white5|source=661": {
+            "rows": 24,
+            "correct": 16
+          },
+          "piper|clean|source=662": {
+            "rows": 24,
+            "correct": 16
+          },
+          "piper|white5|source=662": {
+            "rows": 24,
+            "correct": 14
+          },
+          "kitten|clean": {
+            "rows": 48,
+            "correct": 45,
+            "foil": 0,
+            "pairs": 24,
+            "pair_both": 21
+          },
+          "kitten|clean|source=otis": {
+            "rows": 24,
+            "correct": 23
+          },
+          "kitten|white5": {
+            "rows": 48,
+            "correct": 20,
+            "foil": 1,
+            "pairs": 24,
+            "pair_both": 8
+          },
+          "kitten|white5|source=otis": {
+            "rows": 24,
+            "correct": 19
+          },
+          "kitten|clean|source=eleanor": {
+            "rows": 24,
+            "correct": 22
+          },
+          "kitten|white5|source=eleanor": {
+            "rows": 24,
+            "correct": 1
+          }
+        },
+        "body": {
+          "piper|clean|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 31,
+            "absolute": 9,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 2
+          },
+          "piper|clean|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 9,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 2
+          },
+          "piper|clean|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 31,
+            "absolute": 5,
+            "teacher_correct_absolute": 3,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 1
+          },
+          "piper|clean|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 31,
+            "absolute": 1,
+            "teacher_correct_absolute": 1,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 0
+          },
+          "piper|white5|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 29,
+            "absolute": 10,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 2
+          },
+          "piper|white5|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 30,
+            "absolute": 10,
+            "teacher_correct_absolute": 7,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 2
+          },
+          "piper|white5|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 29,
+            "absolute": 5,
+            "teacher_correct_absolute": 3,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 1
+          },
+          "piper|white5|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 29,
+            "absolute": 1,
+            "teacher_correct_absolute": 1,
+            "pairs": 24,
+            "pair_winner": 11,
+            "pair_abs": 0
+          },
+          "kitten|clean|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 35,
+            "absolute": 17,
+            "teacher_correct_absolute": 14,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 5
+          },
+          "kitten|clean|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 36,
+            "absolute": 17,
+            "teacher_correct_absolute": 14,
+            "pairs": 24,
+            "pair_winner": 14,
+            "pair_abs": 5
+          },
+          "kitten|clean|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 35,
+            "absolute": 10,
+            "teacher_correct_absolute": 9,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 3
+          },
+          "kitten|clean|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 35,
+            "absolute": 4,
+            "teacher_correct_absolute": 4,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 2
+          },
+          "kitten|white5|raw": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 7,
+            "teacher_correct_absolute": 5,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 1
+          },
+          "kitten|white5|raw_first": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 33,
+            "absolute": 7,
+            "teacher_correct_absolute": 5,
+            "pairs": 24,
+            "pair_winner": 13,
+            "pair_abs": 1
+          },
+          "kitten|white5|bg_frame": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 5,
+            "teacher_correct_absolute": 4,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 1
+          },
+          "kitten|white5|bg_phone": {
+            "rows": 48,
+            "supported": 48,
+            "winner": 32,
+            "absolute": 2,
+            "teacher_correct_absolute": 2,
+            "pairs": 24,
+            "pair_winner": 12,
+            "pair_abs": 0
+          }
+        },
+        "stream": {
+          "raw|0.1": {
+            "other_false": 782,
+            "early": 56,
+            "sibling": 44,
+            "matched": 24,
+            "intents": 96,
+            "callbacks": 909,
+            "false": 885,
+            "duplicate": 3
+          },
+          "raw|0.125": {
+            "other_false": 561,
+            "early": 51,
+            "sibling": 36,
+            "matched": 23,
+            "intents": 96,
+            "callbacks": 671,
+            "false": 648
+          },
+          "raw|0.15": {
+            "other_false": 438,
+            "early": 47,
+            "duplicate": 1,
+            "sibling": 30,
+            "matched": 22,
+            "intents": 96,
+            "callbacks": 538,
+            "false": 516
+          },
+          "raw|0.2": {
+            "other_false": 225,
+            "early": 34,
+            "sibling": 17,
+            "matched": 16,
+            "intents": 96,
+            "callbacks": 292,
+            "false": 276
+          },
+          "raw|0.275": {
+            "other_false": 86,
+            "early": 21,
+            "sibling": 8,
+            "matched": 13,
+            "intents": 96,
+            "callbacks": 128,
+            "false": 115
+          },
+          "raw|0.4": {
+            "matched": 3,
+            "intents": 96,
+            "callbacks": 7,
+            "false": 4,
+            "early": 3,
+            "other_false": 1
+          },
+          "raw|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "raw_first|0.1": {
+            "other_false": 673,
+            "early": 56,
+            "sibling": 39,
+            "matched": 19,
+            "intents": 96,
+            "callbacks": 787,
+            "false": 768
+          },
+          "raw_first|0.125": {
+            "early": 47,
+            "other_false": 438,
+            "sibling": 30,
+            "matched": 23,
+            "intents": 96,
+            "callbacks": 538,
+            "false": 515
+          },
+          "raw_first|0.15": {
+            "early": 43,
+            "other_false": 308,
+            "duplicate": 1,
+            "sibling": 24,
+            "matched": 21,
+            "intents": 96,
+            "callbacks": 397,
+            "false": 376
+          },
+          "raw_first|0.2": {
+            "other_false": 103,
+            "early": 30,
+            "sibling": 14,
+            "matched": 20,
+            "intents": 96,
+            "callbacks": 167,
+            "false": 147
+          },
+          "raw_first|0.275": {
+            "early": 13,
+            "sibling": 7,
+            "matched": 14,
+            "intents": 96,
+            "callbacks": 39,
+            "false": 25,
+            "other_false": 5
+          },
+          "raw_first|0.4": {
+            "matched": 1,
+            "intents": 96,
+            "callbacks": 3,
+            "false": 2,
+            "early": 2
+          },
+          "raw_first|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_frame|0.1": {
+            "early": 32,
+            "other_false": 129,
+            "sibling": 14,
+            "matched": 22,
+            "intents": 96,
+            "callbacks": 197,
+            "false": 175
+          },
+          "bg_frame|0.125": {
+            "other_false": 70,
+            "early": 27,
+            "sibling": 11,
+            "matched": 20,
+            "intents": 96,
+            "callbacks": 128,
+            "false": 108
+          },
+          "bg_frame|0.15": {
+            "other_false": 35,
+            "early": 20,
+            "sibling": 10,
+            "matched": 16,
+            "intents": 96,
+            "callbacks": 82,
+            "false": 66,
+            "duplicate": 1
+          },
+          "bg_frame|0.2": {
+            "early": 14,
+            "other_false": 10,
+            "sibling": 7,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 40,
+            "false": 31
+          },
+          "bg_frame|0.275": {
+            "early": 3,
+            "sibling": 3,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 16,
+            "false": 6
+          },
+          "bg_frame|0.4": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 1,
+            "false": 1,
+            "early": 1
+          },
+          "bg_frame|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_phone|0.1": {
+            "early": 3,
+            "sibling": 4,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 18,
+            "false": 9,
+            "other_false": 2
+          },
+          "bg_phone|0.125": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 8,
+            "intents": 96,
+            "callbacks": 13,
+            "false": 5
+          },
+          "bg_phone|0.15": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 7,
+            "intents": 96,
+            "callbacks": 12,
+            "false": 5
+          },
+          "bg_phone|0.2": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 3,
+            "intents": 96,
+            "callbacks": 8,
+            "false": 5
+          },
+          "bg_phone|0.275": {
+            "sibling": 1,
+            "matched": 2,
+            "intents": 96,
+            "callbacks": 3,
+            "false": 1
+          },
+          "bg_phone|0.4": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "bg_phone|1.0": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          }
+        },
+        "nominal_latency_percentiles_ms": {
+          "raw|0.1": [
+            34.25,
+            397.86249999999995
+          ],
+          "raw|0.125": [
+            30.875,
+            286.6187499999999
+          ],
+          "raw|0.15": [
+            32.5625,
+            280.3562499999999
+          ],
+          "raw|0.2": [
+            32.65625,
+            168.296875
+          ],
+          "raw|0.275": [
+            20.0,
+            80.96249999999996
+          ],
+          "raw|0.4": [
+            8.625,
+            37.425
+          ],
+          "raw_first|0.1": [
+            34.25,
+            428.08124999999995
+          ],
+          "raw_first|0.125": [
+            30.0,
+            153.5624999999999
+          ],
+          "raw_first|0.15": [
+            31.0625,
+            90.0
+          ],
+          "raw_first|0.2": [
+            30.53125,
+            110.3093750000002
+          ],
+          "raw_first|0.275": [
+            12.5,
+            59.53437499999998
+          ],
+          "bg_frame|0.1": [
+            34.25,
+            88.51562499999999
+          ],
+          "bg_frame|0.125": [
+            32.65625,
+            90.290625
+          ],
+          "bg_frame|0.15": [
+            24.0625,
+            103.71875
+          ],
+          "bg_frame|0.2": [
+            0.625,
+            64.63749999999999
+          ],
+          "bg_frame|0.275": [
+            30.375,
+            60.91249999999999
+          ],
+          "bg_phone|0.1": [
+            40.625,
+            102.63749999999999
+          ],
+          "bg_phone|0.125": [
+            40.3125,
+            95.20312499999997
+          ],
+          "bg_phone|0.15": [
+            40.0,
+            97.46874999999997
+          ],
+          "bg_phone|0.2": [
+            35.0,
+            62.675
+          ],
+          "raw_first|0.4": [
+            40.625,
+            40.625
+          ],
+          "bg_phone|0.275": [
+            35.0,
+            35.0
+          ]
+        },
+        "groups": {
+          "piper|clean": {
+            "raw": {
+              "0.1": {
+                "other_false": 211,
+                "early": 12,
+                "sibling": 13,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 244,
+                "false": 236
+              },
+              "0.125": {
+                "other_false": 158,
+                "early": 10,
+                "sibling": 11,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 187,
+                "false": 179
+              },
+              "0.15": {
+                "other_false": 140,
+                "early": 10,
+                "duplicate": 1,
+                "sibling": 9,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 168,
+                "false": 160
+              },
+              "0.2": {
+                "other_false": 67,
+                "early": 7,
+                "sibling": 5,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 83,
+                "false": 79
+              },
+              "0.275": {
+                "other_false": 20,
+                "early": 5,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 28,
+                "false": 26
+              },
+              "0.4": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 182,
+                "early": 12,
+                "sibling": 11,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 210,
+                "false": 205
+              },
+              "0.125": {
+                "early": 9,
+                "other_false": 121,
+                "sibling": 7,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 144,
+                "false": 137
+              },
+              "0.15": {
+                "early": 8,
+                "other_false": 112,
+                "duplicate": 1,
+                "sibling": 6,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 133,
+                "false": 127
+              },
+              "0.2": {
+                "other_false": 41,
+                "early": 6,
+                "sibling": 4,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 55,
+                "false": 51
+              },
+              "0.275": {
+                "early": 4,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 8,
+                "false": 5
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "early": 7,
+                "other_false": 18,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 29,
+                "false": 27
+              },
+              "0.125": {
+                "other_false": 7,
+                "early": 6,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 18,
+                "false": 14
+              },
+              "0.15": {
+                "other_false": 4,
+                "early": 6,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 13,
+                "false": 11
+              },
+              "0.2": {
+                "early": 4,
+                "other_false": 1,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 7,
+                "false": 6
+              },
+              "0.275": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 2
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.125": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 2
+              },
+              "0.15": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 2
+              },
+              "0.2": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 2
+              },
+              "0.275": {
+                "sibling": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "piper|white5": {
+            "raw": {
+              "0.1": {
+                "other_false": 224,
+                "early": 11,
+                "sibling": 14,
+                "duplicate": 2,
+                "matched": 10,
+                "intents": 24,
+                "callbacks": 261,
+                "false": 251
+              },
+              "0.125": {
+                "other_false": 159,
+                "early": 10,
+                "sibling": 12,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 190,
+                "false": 181
+              },
+              "0.15": {
+                "other_false": 124,
+                "early": 8,
+                "sibling": 10,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 150,
+                "false": 142
+              },
+              "0.2": {
+                "other_false": 52,
+                "early": 7,
+                "sibling": 5,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 69,
+                "false": 64
+              },
+              "0.275": {
+                "other_false": 14,
+                "early": 6,
+                "sibling": 3,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 27,
+                "false": 23
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 174,
+                "early": 11,
+                "sibling": 13,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 206,
+                "false": 198
+              },
+              "0.125": {
+                "other_false": 108,
+                "early": 7,
+                "sibling": 10,
+                "matched": 10,
+                "intents": 24,
+                "callbacks": 135,
+                "false": 125
+              },
+              "0.15": {
+                "other_false": 69,
+                "early": 7,
+                "sibling": 8,
+                "matched": 8,
+                "intents": 24,
+                "callbacks": 92,
+                "false": 84
+              },
+              "0.2": {
+                "other_false": 22,
+                "early": 7,
+                "sibling": 4,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 39,
+                "false": 33
+              },
+              "0.275": {
+                "early": 4,
+                "other_false": 2,
+                "sibling": 2,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 12,
+                "false": 8
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 38,
+                "early": 7,
+                "sibling": 4,
+                "matched": 7,
+                "intents": 24,
+                "callbacks": 56,
+                "false": 49
+              },
+              "0.125": {
+                "other_false": 20,
+                "early": 7,
+                "sibling": 4,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 36,
+                "false": 31
+              },
+              "0.15": {
+                "other_false": 8,
+                "early": 6,
+                "sibling": 3,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 22,
+                "false": 17
+              },
+              "0.2": {
+                "early": 3,
+                "other_false": 1,
+                "sibling": 1,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 9,
+                "false": 5
+              },
+              "0.275": {
+                "early": 1,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 1
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 0
+              },
+              "0.125": {
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 0
+              },
+              "0.15": {
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 0
+              },
+              "0.2": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "0.275": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "kitten|clean": {
+            "raw": {
+              "0.1": {
+                "other_false": 172,
+                "early": 20,
+                "sibling": 11,
+                "duplicate": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 206,
+                "false": 204
+              },
+              "0.125": {
+                "other_false": 126,
+                "early": 18,
+                "sibling": 7,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 153,
+                "false": 151
+              },
+              "0.15": {
+                "other_false": 92,
+                "early": 17,
+                "sibling": 7,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 119,
+                "false": 116
+              },
+              "0.2": {
+                "other_false": 52,
+                "early": 11,
+                "sibling": 3,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 71,
+                "false": 66
+              },
+              "0.275": {
+                "other_false": 25,
+                "early": 4,
+                "sibling": 2,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 36,
+                "false": 31
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 159,
+                "early": 20,
+                "sibling": 7,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 188,
+                "false": 186
+              },
+              "0.125": {
+                "other_false": 105,
+                "early": 18,
+                "sibling": 5,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 130,
+                "false": 128
+              },
+              "0.15": {
+                "other_false": 60,
+                "early": 17,
+                "sibling": 5,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 85,
+                "false": 82
+              },
+              "0.2": {
+                "other_false": 16,
+                "early": 10,
+                "sibling": 3,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 35,
+                "false": 29
+              },
+              "0.275": {
+                "sibling": 2,
+                "early": 1,
+                "other_false": 2,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 10,
+                "false": 5
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 29,
+                "early": 9,
+                "sibling": 3,
+                "matched": 9,
+                "intents": 24,
+                "callbacks": 50,
+                "false": 41
+              },
+              "0.125": {
+                "early": 8,
+                "other_false": 13,
+                "sibling": 3,
+                "matched": 6,
+                "intents": 24,
+                "callbacks": 30,
+                "false": 24
+              },
+              "0.15": {
+                "other_false": 7,
+                "early": 4,
+                "sibling": 3,
+                "duplicate": 1,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 20,
+                "false": 15
+              },
+              "0.2": {
+                "other_false": 3,
+                "sibling": 3,
+                "early": 3,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 12,
+                "false": 9
+              },
+              "0.275": {
+                "early": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.4": {
+                "early": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 1
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "early": 1,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 5,
+                "false": 3
+              },
+              "0.125": {
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.15": {
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 4,
+                "false": 2
+              },
+              "0.2": {
+                "sibling": 2,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 2
+              },
+              "0.275": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          },
+          "kitten|white5": {
+            "raw": {
+              "0.1": {
+                "other_false": 175,
+                "early": 13,
+                "sibling": 6,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 198,
+                "false": 194
+              },
+              "0.125": {
+                "other_false": 118,
+                "early": 13,
+                "sibling": 6,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 141,
+                "false": 137
+              },
+              "0.15": {
+                "other_false": 82,
+                "early": 12,
+                "sibling": 4,
+                "matched": 3,
+                "intents": 24,
+                "callbacks": 101,
+                "false": 98
+              },
+              "0.2": {
+                "other_false": 54,
+                "early": 9,
+                "sibling": 4,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 69,
+                "false": 67
+              },
+              "0.275": {
+                "other_false": 27,
+                "early": 6,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 37,
+                "false": 35
+              },
+              "0.4": {
+                "early": 1,
+                "other_false": 1,
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 2
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "raw_first": {
+              "0.1": {
+                "other_false": 158,
+                "early": 13,
+                "sibling": 8,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 183,
+                "false": 179
+              },
+              "0.125": {
+                "other_false": 104,
+                "early": 13,
+                "sibling": 8,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 129,
+                "false": 125
+              },
+              "0.15": {
+                "other_false": 67,
+                "early": 11,
+                "sibling": 5,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 87,
+                "false": 83
+              },
+              "0.2": {
+                "other_false": 24,
+                "early": 7,
+                "sibling": 3,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 38,
+                "false": 34
+              },
+              "0.275": {
+                "early": 4,
+                "other_false": 1,
+                "sibling": 2,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 9,
+                "false": 7
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_frame": {
+              "0.1": {
+                "other_false": 44,
+                "early": 9,
+                "sibling": 5,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 62,
+                "false": 58
+              },
+              "0.125": {
+                "other_false": 30,
+                "early": 6,
+                "sibling": 3,
+                "matched": 5,
+                "intents": 24,
+                "callbacks": 44,
+                "false": 39
+              },
+              "0.15": {
+                "other_false": 16,
+                "early": 4,
+                "sibling": 3,
+                "matched": 4,
+                "intents": 24,
+                "callbacks": 27,
+                "false": 23
+              },
+              "0.2": {
+                "other_false": 5,
+                "early": 4,
+                "sibling": 2,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 12,
+                "false": 11
+              },
+              "0.275": {
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            },
+            "bg_phone": {
+              "0.1": {
+                "other_false": 2,
+                "early": 1,
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 6,
+                "false": 4
+              },
+              "0.125": {
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "0.15": {
+                "sibling": 1,
+                "matched": 2,
+                "intents": 24,
+                "callbacks": 3,
+                "false": 1
+              },
+              "0.2": {
+                "sibling": 1,
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 2,
+                "false": 1
+              },
+              "0.275": {
+                "matched": 1,
+                "intents": 24,
+                "callbacks": 1,
+                "false": 0
+              },
+              "0.4": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              },
+              "1.0": {
+                "matched": 0,
+                "intents": 24,
+                "callbacks": 0,
+                "false": 0
+              }
+            }
+          }
+        }
+      },
+      "host-aggregate": {
+        "scope": "x86 Python NumPy Torch, 20s same prefix, one thread, all duration rerank overhead included in raw computation, 3 repetitions, not ARM",
+        "queries": 12,
+        "seconds": 20.0,
+        "columns": [
+          "encoder_cpu_ms_per_s",
+          "encoder_wall_ms_per_s",
+          "raw_and_rerank_cpu_ms_per_s",
+          "raw_and_rerank_wall_ms_per_s",
+          "free_partition_cpu_ms_per_s",
+          "free_partition_wall_ms_per_s"
+        ],
+        "median": [
+          1.265456049999969,
+          1.2656391998461913,
+          8.579677850000023,
+          8.587332150273141,
+          45.541362649999996,
+          45.59471899992786
+        ],
+        "full_shared_partitions": 2598,
+        "sparse": {
+          "0.1": {
+            "cpu_ms_per_s": 1.745041299999972,
+            "wall_ms_per_s": 1.7451749001338612,
+            "shared_partitions": 192
+          },
+          "0.15": {
+            "cpu_ms_per_s": 0.8874483500000085,
+            "wall_ms_per_s": 0.8902667999791447,
+            "shared_partitions": 100
+          },
+          "0.2": {
+            "cpu_ms_per_s": 0.4224669499999223,
+            "wall_ms_per_s": 0.4225504002533853,
+            "shared_partitions": 48
+          }
+        },
+        "peak_process_rss_kib": 349304
+      },
+      "sparse-aggregate": {
+        "scope": "actual full fresh trace callback equivalence; fixed-cut skipping only, no inferred scores below cut",
+        "checks": {
+          "0.1": 4,
+          "0.15": 4,
+          "0.2": 4
+        },
+        "full_shared_partitions": 49117,
+        "sparse_shared_partitions": {
+          "0.1": 2549,
+          "0.15": 1159,
+          "0.2": 528
+        },
+        "fresh_words": 24,
+        "fresh_paths": 24
+      },
+      "fit": {
+        "sha": "4aaae8b23b613d719fefc5992d808f71b81663638f83f9ead431e1bf46405abc",
+        "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+        "params": 23400,
+        "updates": 48,
+        "counts": {
+          "grid_cells": 1003352,
+          "free_partitions": 73094,
+          "positive": 768,
+          "screen_cells": 38911592,
+          "screen_partitions": 116916,
+          "screen_survivors": 365185,
+          "foil": 724,
+          "same": 765,
+          "short": 760,
+          "medium": 706,
+          "long": 428,
+          "pre": 766,
+          "post": 721,
+          "adaptive": 457,
+          "examples": 768,
+          "valid_frames": 80841,
+          "omitted_post": 47,
+          "omitted_pre": 2
+        },
+        "last16": [
+          0.7690320014953613,
+          1.5586265623569489,
+          3.9827322959899902,
+          0.011529123345098924,
+          -3.9827322959899902,
+          -16.335098445415497
+        ],
+        "feature_sha": "1292627fc97f6ef10e504f83d5bd414bbfed33c40b01576a2a54a7a4072a10c4",
+        "schedule_sha": "a2e20c48f09bc0b07aeaa422d3702db95810fd020e105b6d18e5f6ccebbfbc04",
+        "lexical_sha": "9f69917ae25a067cb215a73fd0a8db93999dee2dc0a10d7ec8b3d99b598aae2b",
+        "seconds": 196.72640426100406
+      }
+    }
+  },
+  "paired": {
+    "scope": "96 paired intents on identical frozen streams, event counts not natural FAR; no threshold selection",
+    "cuts": {
+      "0.1": {
+        "events": {
+          "baseline": {
+            "early": 7,
+            "sibling": 4,
+            "matched": 12,
+            "intents": 96,
+            "callbacks": 25,
+            "false": 13,
+            "duplicate": 1,
+            "other_false": 1
+          },
+          "static": {
+            "early": 4,
+            "sibling": 4,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 19,
+            "false": 10,
+            "duplicate": 1,
+            "other_false": 1
+          },
+          "adaptive": {
+            "early": 3,
+            "sibling": 4,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 18,
+            "false": 9,
+            "other_false": 2
+          }
+        },
+        "paired": {
+          "baseline->static": {
+            "both": 6,
+            "lost": 6,
+            "gained": 3,
+            "neither": 81,
+            "false_delta": -3
+          },
+          "baseline->adaptive": {
+            "both": 6,
+            "lost": 6,
+            "gained": 3,
+            "neither": 81,
+            "false_delta": -4
+          },
+          "static->adaptive": {
+            "both": 8,
+            "lost": 1,
+            "gained": 1,
+            "neither": 86,
+            "false_delta": -1
+          }
+        }
+      },
+      "0.125": {
+        "events": {
+          "baseline": {
+            "early": 5,
+            "sibling": 3,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 19,
+            "false": 9,
+            "other_false": 1
+          },
+          "static": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 10,
+            "intents": 96,
+            "callbacks": 15,
+            "false": 5
+          },
+          "adaptive": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 8,
+            "intents": 96,
+            "callbacks": 13,
+            "false": 5
+          }
+        },
+        "paired": {
+          "baseline->static": {
+            "both": 5,
+            "lost": 5,
+            "gained": 5,
+            "neither": 81,
+            "false_delta": -4
+          },
+          "baseline->adaptive": {
+            "both": 5,
+            "lost": 5,
+            "gained": 3,
+            "neither": 83,
+            "false_delta": -4
+          },
+          "static->adaptive": {
+            "both": 8,
+            "lost": 2,
+            "gained": 0,
+            "neither": 86,
+            "false_delta": 0
+          }
+        }
+      },
+      "0.15": {
+        "events": {
+          "baseline": {
+            "early": 5,
+            "sibling": 2,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 17,
+            "false": 8,
+            "other_false": 1
+          },
+          "static": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 8,
+            "intents": 96,
+            "callbacks": 13,
+            "false": 5
+          },
+          "adaptive": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 7,
+            "intents": 96,
+            "callbacks": 12,
+            "false": 5
+          }
+        },
+        "paired": {
+          "baseline->static": {
+            "both": 4,
+            "lost": 5,
+            "gained": 4,
+            "neither": 83,
+            "false_delta": -3
+          },
+          "baseline->adaptive": {
+            "both": 4,
+            "lost": 5,
+            "gained": 3,
+            "neither": 84,
+            "false_delta": -3
+          },
+          "static->adaptive": {
+            "both": 7,
+            "lost": 1,
+            "gained": 0,
+            "neither": 88,
+            "false_delta": 0
+          }
+        }
+      },
+      "0.2": {
+        "events": {
+          "baseline": {
+            "sibling": 2,
+            "matched": 9,
+            "intents": 96,
+            "callbacks": 12,
+            "false": 3,
+            "early": 1
+          },
+          "static": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 4,
+            "intents": 96,
+            "callbacks": 9,
+            "false": 5
+          },
+          "adaptive": {
+            "early": 1,
+            "sibling": 4,
+            "matched": 3,
+            "intents": 96,
+            "callbacks": 8,
+            "false": 5
+          }
+        },
+        "paired": {
+          "baseline->static": {
+            "both": 4,
+            "lost": 5,
+            "gained": 0,
+            "neither": 87,
+            "false_delta": 2
+          },
+          "baseline->adaptive": {
+            "both": 3,
+            "lost": 6,
+            "gained": 0,
+            "neither": 87,
+            "false_delta": 2
+          },
+          "static->adaptive": {
+            "both": 3,
+            "lost": 1,
+            "gained": 0,
+            "neither": 92,
+            "false_delta": 0
+          }
+        }
+      },
+      "0.275": {
+        "events": {
+          "baseline": {
+            "sibling": 2,
+            "matched": 6,
+            "intents": 96,
+            "callbacks": 8,
+            "false": 2
+          },
+          "static": {
+            "sibling": 1,
+            "matched": 3,
+            "intents": 96,
+            "callbacks": 4,
+            "false": 1
+          },
+          "adaptive": {
+            "sibling": 1,
+            "matched": 2,
+            "intents": 96,
+            "callbacks": 3,
+            "false": 1
+          }
+        },
+        "paired": {
+          "baseline->static": {
+            "both": 3,
+            "lost": 3,
+            "gained": 0,
+            "neither": 90,
+            "false_delta": -1
+          },
+          "baseline->adaptive": {
+            "both": 2,
+            "lost": 4,
+            "gained": 0,
+            "neither": 90,
+            "false_delta": -1
+          },
+          "static->adaptive": {
+            "both": 2,
+            "lost": 1,
+            "gained": 0,
+            "neither": 93,
+            "false_delta": 0
+          }
+        }
+      },
+      "0.4": {
+        "events": {
+          "baseline": {
+            "matched": 1,
+            "intents": 96,
+            "callbacks": 1,
+            "false": 0
+          },
+          "static": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          },
+          "adaptive": {
+            "matched": 0,
+            "intents": 96,
+            "callbacks": 0,
+            "false": 0
+          }
+        },
+        "paired": {
+          "baseline->static": {
+            "both": 0,
+            "lost": 1,
+            "gained": 0,
+            "neither": 95,
+            "false_delta": 0
+          },
+          "baseline->adaptive": {
+            "both": 0,
+            "lost": 1,
+            "gained": 0,
+            "neither": 95,
+            "false_delta": 0
+          },
+          "static->adaptive": {
+            "both": 0,
+            "lost": 0,
+            "gained": 0,
+            "neither": 96,
+            "false_delta": 0
+          }
+        }
+      }
+    }
+  },
+  "raw_grid_parity": {
+    "scope": "4 actual independent PCM forward parity only, no fitting; extreme underflow fixture",
+    "query_count": 288,
+    "valid_cells": 2844,
+    "max_error": 2.6645352591003757e-15,
+    "cpu_seconds": [
+      1.7973452089999968,
+      0.3495165410000025
+    ],
+    "speedup": 5.1423752474134945,
+    "base": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73"
+  },
+  "frozen": {
+    "selection_sha": "85145cdcd16c01c53119c3bb21e76ee360f349fa503ffbc0faa7a1f8f24f12f1",
+    "manifest_sha": "43e243c6acb1f264d5319a9a349c0cd95eb29a5abc1bd935c08f5664be585fa5",
+    "schedule_sha": "a2e20c48f09bc0b07aeaa422d3702db95810fd020e105b6d18e5f6ccebbfbc04",
+    "audio_sha": "d1021948bbaae79517068bf25c5287d5efca13e0e7852874061de1a8f03a31ef"
+  },
+  "decision": "REJECT_BOTH_CANDIDATES"
+}
