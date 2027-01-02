@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1355
+    1356
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -16812,6 +16812,22 @@
         "新4暖流每臂555.33575s/144意图，16实际整流forward、1998144窗口双modequery，原singleton recent4和contig固定4/6/8/10帧每phone，nominal覆盖254/288。固定.1 singleton正误20/182,15/157,18/204,16/218，contig49/966,38/1046,43/1129,46/1143；.2 singleton2/0,3/7,3/15,4/15，contig14/251,16/254,19/313,17/335。contig误触250/251,250/254,304/313,318/335为3phone（10/18查询）且释放前载102/132/190/193；混淆错词体89/75/68/74。绝对open失败并非仅时序；TRAIN等长名义片段负例与实际max-over-duration短窗有分布错位，下一步训练时挖掘完整载句短词多窗hard negatives。4 tests和实schedule/哈希/64prefix fixtures普通/O/OO通过，差0；首次verify同名import错误修复，未重复训练/推理。host20s 18query encoder+contig CPU ms/s1.41+12.50,1.27+12.69,1.56+12.89,1.19+13.96，非ARM。SHA dense748e24cbeee0ef40932d8786822f72530250d8af3782931977d2a0c1bbf0e2c2，segment1dfbc929b3a17bd07b176fe3085a7b0e72685d717503631e234753ab29e2c74b，open2996e18a39b0782a85b7fda53ebca095d3347d51557b31ab5676b3b54fb5fa85。全部拒绝，无目标或真人入训。"
       ],
       "next_step": "训练时实际流式多duration/endpoint短query hard-negative mining，完整边界与背景竞争，固定新词/声源独立连续验证；不在新CHECK调门，保留V3和原两唤醒词。"
+    },
+    {
+      "id": "V1356",
+      "versions": [
+        1356
+      ],
+      "title": "同窗音素占用竞争与真实多窗hard-negative学习",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "数学反例：A=.01 B=.95 C=.01 other=.03逐帧，A-B-C十二/十八/二十四/三十帧归一化几何概率.319/.436/.517/.574，反序相同；正常三音段正约.779反.044，几何null非语音背景。实现精确后向状态占用和同一物理窗删除竞争，未施加固定phone下限。固定TRAIN72pair Piper/Kitten×长度3/4/≥5各12，两role两condition共288views；冻结warm_dense/open 576真实前向，553408 query/duration格，5568实际峰，分数差5.33e−15。3phone原.2高分warm正49/96、absent88/576、foil25/96，soft deletion竞争42/27/12；open69/96、96/576、44/96→63/33/31。open正/absent高分max占用中位.566/.857、弱phone logp−1.65/−7.43、删除margin+.230/−.485，raw高分>80%占用5/69 vs72/96。long正margin接近0或负，故只3phone用软竞争，不硬限制时长。非实际人工phoneme真值。",
+        "V1352 TRAIN513pair/1026orig，seed1356 pair guard0/40/80ms和±20ms jitter，共4104真实feature。V1355 open同初始23400参数SHA2996e18a39b0782a85b7fda53ebca095d3347d51557b31ab5676b3b54fb5fa85；hard与hard_compete同192步/臂，384更新6144examples，每臂3252960真实max窗格、3072正峰/3072absent/3072short/3072foil/3064pre/3072post，640正短/5632负短、323825有效帧。positive在nominal完成160ms内，negative全窗扫描且预期完整句无该路径，pre/post整窗在body外80ms；8pre无几何。hard CE+.25正路径+.75raw负loss，竞争另加.5短正删除差及.5短竞争负loss，不在CHECK拟合。末24负raw−3.899→−3.911，短正margin损失.1168→.1069。",
+        "新冻结12最小对24词/phone path disjoint TRAIN/V1355，Piper656、Kitten Eleanor训练外历史声，listen...carefully/spell...now，96实际orig/192views；Piper每条件8未配准保留，0rail。192实际TDT Piper44/34、Kitten46/7(各48)，pair21/12,22/1；跨板Otis/Eleanor与词/载句有混杂。三模型576新boardforward，raw绝对clean/noise prior21/11,hard29/11,hard_compete29/10，竞争20/11,27/11,26/10(各96)；无稳健noise收益。每臂4暖流384.1235s/96意图、12实流forward/691056双mode窗口query。固定.10 raw正误26/890,22/589,22/572；竞争27/646,25/415,24/407；.20 raw11/160,11/113,10/113；竞争13/100,12/82,12/77。raw prior→hard_compete+竞争误降51.9%，正11→12；同竞争baseline100→77，正13→12；hard vs hard_compete82→77正12不变。三phone误123→55；5phone37→22，FRR87.5%，不晋升。",
+        "对hard_compete .20原89回调再4真实整流forward，仅回读实际raw获胜窗，分数parity8.66e−7。77误中post52，其中29窗完全不重叠当前nominal body、23重叠，51/52为不同query，1同词duplicate；其余25在body。非单纯stale/cooldown。5 focused tests和真实schedule/权重/新词/PCM/48prefix cases普通/O/OO通过差0。Host20s12query encoder+竞争CPU ms/s .92+7.68,.99+8.09,.97+9.28；非ARM。hard SHA5c117ffd93e255001c44fbe892d1b9e9f29d4fb991b9cedb18f774b26f6c8648，hard_compete SHA1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73。机制研究，保留可复用代码，未产品落地。"
+      ],
+      "next_step": "实际TRAIN多查询共享竞争，覆盖真实body/载句/跨边界的最难异词与长短query，校准真实背景/自由phone竞争而非几何null，冻结新声源完整连续验证，不再仅短时长/门值调整。V3、目标及真人隔离不变。"
     }
   ]
 }

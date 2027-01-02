@@ -1,0 +1,32 @@
+{
+  "scope": "host Python/NumPy/Torch feature+encoder and raw plus same-window deletion score, 1 thread, 20s prefix, three repeats; concurrent teacher/eval may affect wall",
+  "columns": [
+    "encoder_cpu_ms_per_s",
+    "encoder_wall_ms_per_s",
+    "score_cpu_ms_per_s",
+    "score_wall_ms_per_s"
+  ],
+  "queries": 12,
+  "audio_seconds": 20.0,
+  "peak_process_rss_kib": 349656,
+  "arms": {
+    "prior_open": [
+      0.9206335500000051,
+      0.9214336500008358,
+      7.677315599999979,
+      7.712729249760741
+    ],
+    "hard": [
+      0.9931697000000295,
+      0.9932650002156151,
+      8.087913700000016,
+      8.08863245001703
+    ],
+    "hard_compete": [
+      0.9664632499999826,
+      0.9665803499956382,
+      9.276198950000003,
+      9.277362799912225
+    ]
+  }
+}

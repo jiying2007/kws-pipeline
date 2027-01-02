@@ -1,0 +1,38 @@
+{
+  "sha": "5c117ffd93e255001c44fbe892d1b9e9f29d4fb991b9cedb18f774b26f6c8648",
+  "base": "2996e18a39b0782a85b7fda53ebca095d3347d51557b31ab5676b3b54fb5fa85",
+  "params": 23400,
+  "updates": 192,
+  "counts": {
+    "grid_cells": 3252960,
+    "positive": 3072,
+    "winning_duration_10": 375,
+    "absent": 3072,
+    "winning_duration_4": 11518,
+    "short": 3072,
+    "foil": 3072,
+    "pre": 3064,
+    "post": 3072,
+    "winning_duration_6": 4765,
+    "winning_duration_8": 1766,
+    "examples": 3072,
+    "positive_short": 640,
+    "negative_short": 5632,
+    "valid_frames": 323825,
+    "omitted_pre": 8
+  },
+  "last24": [
+    0.7559242074688276,
+    1.5670296003421147,
+    0.12912286600718895,
+    0.11680816701702194,
+    0.06698320311261341,
+    -1.5670296003421147,
+    -3.8994187116622925,
+    -4.06429398059845
+  ],
+  "feature_sha": "bfb02ff1a85259865c10ae5f12cdc59e4f940a440a8bca17d4be13d537ea69a4",
+  "schedule_sha": "d8e89ec0aeed141941951ebae31b3a66d70ec8469a3617be8f899ae90b251cac",
+  "lexical_sha": "8c6a127d790c7e84160d7a1819a3f80f4074ecf8bd0cd0549fc8ee6b964be81a",
+  "seconds": 38.00147157500032
+}

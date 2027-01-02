@@ -1,0 +1,772 @@
+{
+  "scope": "new frozen synthetic source/word board, no fit or threshold selection, native duration time proxy, not real natural FAR or SSC305",
+  "teacher": {
+    "piper|clean": {
+      "rows": 48,
+      "correct": 44,
+      "foil": 0,
+      "pairs": 24,
+      "pair_both": 21
+    },
+    "piper|white5": {
+      "rows": 48,
+      "correct": 34,
+      "foil": 0,
+      "pairs": 24,
+      "pair_both": 12
+    },
+    "kitten|clean": {
+      "rows": 48,
+      "correct": 46,
+      "foil": 0,
+      "pairs": 24,
+      "pair_both": 22
+    },
+    "kitten|white5": {
+      "rows": 48,
+      "correct": 7,
+      "foil": 0,
+      "pairs": 24,
+      "pair_both": 1
+    }
+  },
+  "body": {
+    "prior_open|piper|clean|raw": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 44,
+      "critical_supported": 40,
+      "critical_top": 17,
+      "critical_absolute": 19,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 37,
+      "absolute": 11,
+      "teacher_correct_absolute": 10,
+      "pairs": 24,
+      "pair_winner": 13,
+      "pair_absolute": 1
+    },
+    "prior_open|piper|clean|compete": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 44,
+      "critical_supported": 40,
+      "critical_top": 17,
+      "critical_absolute": 19,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 37,
+      "absolute": 10,
+      "teacher_correct_absolute": 9,
+      "pairs": 24,
+      "pair_winner": 13,
+      "pair_absolute": 1
+    },
+    "prior_open|piper|white5|raw": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 34,
+      "critical_supported": 40,
+      "critical_top": 14,
+      "critical_absolute": 15,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 31,
+      "absolute": 10,
+      "teacher_correct_absolute": 7,
+      "pairs": 24,
+      "pair_winner": 12,
+      "pair_absolute": 2
+    },
+    "prior_open|piper|white5|compete": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 34,
+      "critical_supported": 40,
+      "critical_top": 14,
+      "critical_absolute": 15,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 31,
+      "absolute": 10,
+      "teacher_correct_absolute": 7,
+      "pairs": 24,
+      "pair_winner": 12,
+      "pair_absolute": 2
+    },
+    "prior_open|kitten|clean|raw": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 46,
+      "critical_supported": 48,
+      "critical_top": 18,
+      "critical_absolute": 22,
+      "path_supported": 48,
+      "relative": 42,
+      "winner": 36,
+      "absolute": 10,
+      "teacher_correct_absolute": 9,
+      "pairs": 24,
+      "pair_winner": 13,
+      "pair_absolute": 2
+    },
+    "prior_open|kitten|clean|compete": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 46,
+      "critical_supported": 48,
+      "critical_top": 18,
+      "critical_absolute": 22,
+      "path_supported": 48,
+      "relative": 42,
+      "winner": 36,
+      "absolute": 10,
+      "teacher_correct_absolute": 9,
+      "pairs": 24,
+      "pair_winner": 13,
+      "pair_absolute": 2
+    },
+    "prior_open|kitten|white5|raw": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 7,
+      "critical_supported": 48,
+      "critical_top": 9,
+      "critical_absolute": 15,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 26,
+      "absolute": 1,
+      "teacher_correct_absolute": 0,
+      "pairs": 24,
+      "pair_winner": 6,
+      "pair_absolute": 0
+    },
+    "prior_open|kitten|white5|compete": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 7,
+      "critical_supported": 48,
+      "critical_top": 9,
+      "critical_absolute": 15,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 27,
+      "absolute": 1,
+      "teacher_correct_absolute": 0,
+      "pairs": 24,
+      "pair_winner": 7,
+      "pair_absolute": 0
+    },
+    "hard|piper|clean|raw": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 44,
+      "critical_supported": 40,
+      "critical_top": 16,
+      "critical_absolute": 20,
+      "path_supported": 48,
+      "relative": 38,
+      "winner": 35,
+      "absolute": 14,
+      "teacher_correct_absolute": 13,
+      "pairs": 24,
+      "pair_winner": 11,
+      "pair_absolute": 2
+    },
+    "hard|piper|clean|compete": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 44,
+      "critical_supported": 40,
+      "critical_top": 16,
+      "critical_absolute": 20,
+      "path_supported": 48,
+      "relative": 38,
+      "winner": 35,
+      "absolute": 12,
+      "teacher_correct_absolute": 11,
+      "pairs": 24,
+      "pair_winner": 11,
+      "pair_absolute": 1
+    },
+    "hard|piper|white5|raw": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 34,
+      "critical_supported": 40,
+      "critical_top": 10,
+      "critical_absolute": 17,
+      "path_supported": 48,
+      "relative": 40,
+      "winner": 29,
+      "absolute": 9,
+      "teacher_correct_absolute": 6,
+      "pairs": 24,
+      "pair_winner": 10,
+      "pair_absolute": 3
+    },
+    "hard|piper|white5|compete": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 34,
+      "critical_supported": 40,
+      "critical_top": 10,
+      "critical_absolute": 17,
+      "path_supported": 48,
+      "relative": 40,
+      "winner": 29,
+      "absolute": 9,
+      "teacher_correct_absolute": 6,
+      "pairs": 24,
+      "pair_winner": 10,
+      "pair_absolute": 3
+    },
+    "hard|kitten|clean|raw": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 46,
+      "critical_supported": 48,
+      "critical_top": 21,
+      "critical_absolute": 26,
+      "path_supported": 48,
+      "relative": 42,
+      "winner": 37,
+      "absolute": 15,
+      "teacher_correct_absolute": 14,
+      "pairs": 24,
+      "pair_winner": 14,
+      "pair_absolute": 3
+    },
+    "hard|kitten|clean|compete": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 46,
+      "critical_supported": 48,
+      "critical_top": 21,
+      "critical_absolute": 26,
+      "path_supported": 48,
+      "relative": 42,
+      "winner": 37,
+      "absolute": 15,
+      "teacher_correct_absolute": 14,
+      "pairs": 24,
+      "pair_winner": 14,
+      "pair_absolute": 3
+    },
+    "hard|kitten|white5|raw": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 7,
+      "critical_supported": 48,
+      "critical_top": 10,
+      "critical_absolute": 13,
+      "path_supported": 48,
+      "relative": 38,
+      "winner": 25,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 24,
+      "pair_winner": 7,
+      "pair_absolute": 0
+    },
+    "hard|kitten|white5|compete": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 7,
+      "critical_supported": 48,
+      "critical_top": 10,
+      "critical_absolute": 13,
+      "path_supported": 48,
+      "relative": 38,
+      "winner": 26,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 24,
+      "pair_winner": 8,
+      "pair_absolute": 0
+    },
+    "hard_compete|piper|clean|raw": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 44,
+      "critical_supported": 40,
+      "critical_top": 16,
+      "critical_absolute": 20,
+      "path_supported": 48,
+      "relative": 38,
+      "winner": 34,
+      "absolute": 14,
+      "teacher_correct_absolute": 13,
+      "pairs": 24,
+      "pair_winner": 10,
+      "pair_absolute": 2
+    },
+    "hard_compete|piper|clean|compete": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 44,
+      "critical_supported": 40,
+      "critical_top": 16,
+      "critical_absolute": 20,
+      "path_supported": 48,
+      "relative": 38,
+      "winner": 34,
+      "absolute": 11,
+      "teacher_correct_absolute": 10,
+      "pairs": 24,
+      "pair_winner": 10,
+      "pair_absolute": 1
+    },
+    "hard_compete|piper|white5|raw": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 34,
+      "critical_supported": 40,
+      "critical_top": 12,
+      "critical_absolute": 17,
+      "path_supported": 48,
+      "relative": 40,
+      "winner": 28,
+      "absolute": 8,
+      "teacher_correct_absolute": 7,
+      "pairs": 24,
+      "pair_winner": 10,
+      "pair_absolute": 2
+    },
+    "hard_compete|piper|white5|compete": {
+      "rows": 48,
+      "qualified": 40,
+      "teacher_correct": 34,
+      "critical_supported": 40,
+      "critical_top": 12,
+      "critical_absolute": 17,
+      "path_supported": 48,
+      "relative": 40,
+      "winner": 29,
+      "absolute": 8,
+      "teacher_correct_absolute": 7,
+      "pairs": 24,
+      "pair_winner": 10,
+      "pair_absolute": 2
+    },
+    "hard_compete|kitten|clean|raw": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 46,
+      "critical_supported": 48,
+      "critical_top": 22,
+      "critical_absolute": 27,
+      "path_supported": 48,
+      "relative": 41,
+      "winner": 35,
+      "absolute": 15,
+      "teacher_correct_absolute": 14,
+      "pairs": 24,
+      "pair_winner": 14,
+      "pair_absolute": 3
+    },
+    "hard_compete|kitten|clean|compete": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 46,
+      "critical_supported": 48,
+      "critical_top": 22,
+      "critical_absolute": 27,
+      "path_supported": 48,
+      "relative": 41,
+      "winner": 35,
+      "absolute": 15,
+      "teacher_correct_absolute": 14,
+      "pairs": 24,
+      "pair_winner": 14,
+      "pair_absolute": 3
+    },
+    "hard_compete|kitten|white5|raw": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 7,
+      "critical_supported": 48,
+      "critical_top": 11,
+      "critical_absolute": 13,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 24,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 24,
+      "pair_winner": 7,
+      "pair_absolute": 0
+    },
+    "hard_compete|kitten|white5|compete": {
+      "rows": 48,
+      "qualified": 48,
+      "teacher_correct": 7,
+      "critical_supported": 48,
+      "critical_top": 11,
+      "critical_absolute": 13,
+      "path_supported": 48,
+      "relative": 39,
+      "winner": 26,
+      "absolute": 2,
+      "teacher_correct_absolute": 0,
+      "pairs": 24,
+      "pair_winner": 8,
+      "pair_absolute": 0
+    }
+  },
+  "stream": {
+    "prior_open|raw|0.025": {
+      "other_false": 2170,
+      "early": 55,
+      "sibling": 51,
+      "duplicate": 5,
+      "matched": 31,
+      "intents": 96,
+      "callbacks": 2312,
+      "false": 2281
+    },
+    "prior_open|raw|0.05": {
+      "other_false": 1729,
+      "early": 53,
+      "sibling": 45,
+      "duplicate": 5,
+      "matched": 29,
+      "intents": 96,
+      "callbacks": 1861,
+      "false": 1832
+    },
+    "prior_open|raw|0.1": {
+      "other_false": 812,
+      "sibling": 31,
+      "early": 47,
+      "matched": 26,
+      "intents": 96,
+      "callbacks": 916,
+      "false": 890
+    },
+    "prior_open|raw|0.2": {
+      "other_false": 127,
+      "sibling": 15,
+      "early": 18,
+      "matched": 11,
+      "intents": 96,
+      "callbacks": 171,
+      "false": 160
+    },
+    "prior_open|compete|0.025": {
+      "other_false": 2057,
+      "sibling": 47,
+      "early": 55,
+      "duplicate": 3,
+      "matched": 33,
+      "intents": 96,
+      "callbacks": 2195,
+      "false": 2162
+    },
+    "prior_open|compete|0.05": {
+      "other_false": 1492,
+      "sibling": 45,
+      "early": 52,
+      "duplicate": 4,
+      "matched": 32,
+      "intents": 96,
+      "callbacks": 1625,
+      "false": 1593
+    },
+    "prior_open|compete|0.1": {
+      "other_false": 583,
+      "early": 40,
+      "sibling": 23,
+      "matched": 27,
+      "intents": 96,
+      "callbacks": 673,
+      "false": 646
+    },
+    "prior_open|compete|0.2": {
+      "other_false": 72,
+      "sibling": 12,
+      "early": 16,
+      "matched": 13,
+      "intents": 96,
+      "callbacks": 113,
+      "false": 100
+    },
+    "hard|raw|0.025": {
+      "other_false": 1679,
+      "early": 62,
+      "sibling": 51,
+      "duplicate": 4,
+      "matched": 23,
+      "intents": 96,
+      "callbacks": 1819,
+      "false": 1796
+    },
+    "hard|raw|0.05": {
+      "other_false": 1249,
+      "early": 59,
+      "sibling": 42,
+      "duplicate": 4,
+      "matched": 24,
+      "intents": 96,
+      "callbacks": 1378,
+      "false": 1354
+    },
+    "hard|raw|0.1": {
+      "other_false": 507,
+      "sibling": 33,
+      "early": 44,
+      "matched": 22,
+      "intents": 96,
+      "callbacks": 611,
+      "false": 589,
+      "duplicate": 5
+    },
+    "hard|raw|0.2": {
+      "other_false": 80,
+      "sibling": 16,
+      "early": 17,
+      "matched": 11,
+      "intents": 96,
+      "callbacks": 124,
+      "false": 113
+    },
+    "hard|compete|0.025": {
+      "other_false": 1580,
+      "early": 59,
+      "sibling": 51,
+      "duplicate": 4,
+      "matched": 24,
+      "intents": 96,
+      "callbacks": 1718,
+      "false": 1694
+    },
+    "hard|compete|0.05": {
+      "other_false": 1066,
+      "early": 54,
+      "sibling": 44,
+      "duplicate": 4,
+      "matched": 25,
+      "intents": 96,
+      "callbacks": 1193,
+      "false": 1168
+    },
+    "hard|compete|0.1": {
+      "other_false": 345,
+      "sibling": 29,
+      "early": 37,
+      "matched": 25,
+      "intents": 96,
+      "callbacks": 440,
+      "false": 415,
+      "duplicate": 4
+    },
+    "hard|compete|0.2": {
+      "other_false": 49,
+      "sibling": 17,
+      "early": 15,
+      "matched": 12,
+      "intents": 96,
+      "callbacks": 94,
+      "false": 82,
+      "duplicate": 1
+    },
+    "hard_compete|raw|0.025": {
+      "other_false": 1703,
+      "early": 63,
+      "sibling": 49,
+      "matched": 24,
+      "intents": 96,
+      "callbacks": 1842,
+      "false": 1818,
+      "duplicate": 3
+    },
+    "hard_compete|raw|0.05": {
+      "other_false": 1243,
+      "early": 57,
+      "sibling": 41,
+      "matched": 24,
+      "intents": 96,
+      "callbacks": 1368,
+      "false": 1344,
+      "duplicate": 3
+    },
+    "hard_compete|raw|0.1": {
+      "other_false": 496,
+      "sibling": 32,
+      "early": 40,
+      "matched": 22,
+      "intents": 96,
+      "callbacks": 594,
+      "false": 572,
+      "duplicate": 4
+    },
+    "hard_compete|raw|0.2": {
+      "other_false": 79,
+      "sibling": 16,
+      "early": 17,
+      "duplicate": 1,
+      "matched": 10,
+      "intents": 96,
+      "callbacks": 123,
+      "false": 113
+    },
+    "hard_compete|compete|0.025": {
+      "other_false": 1557,
+      "early": 59,
+      "sibling": 50,
+      "duplicate": 4,
+      "matched": 25,
+      "intents": 96,
+      "callbacks": 1695,
+      "false": 1670
+    },
+    "hard_compete|compete|0.05": {
+      "other_false": 1023,
+      "early": 54,
+      "sibling": 44,
+      "duplicate": 4,
+      "matched": 25,
+      "intents": 96,
+      "callbacks": 1150,
+      "false": 1125
+    },
+    "hard_compete|compete|0.1": {
+      "other_false": 342,
+      "sibling": 27,
+      "early": 35,
+      "matched": 24,
+      "intents": 96,
+      "callbacks": 431,
+      "false": 407,
+      "duplicate": 3
+    },
+    "hard_compete|compete|0.2": {
+      "other_false": 47,
+      "sibling": 15,
+      "early": 14,
+      "duplicate": 1,
+      "matched": 12,
+      "intents": 96,
+      "callbacks": 89,
+      "false": 77
+    }
+  },
+  "nominal_matched_delay_ms": {
+    "prior_open|raw|0.025": [
+      60.0,
+      434.84375
+    ],
+    "prior_open|raw|0.05": [
+      47.25,
+      339.775
+    ],
+    "prior_open|raw|0.1": [
+      25.0,
+      338.0625
+    ],
+    "prior_open|raw|0.2": [
+      40.0,
+      206.96875
+    ],
+    "prior_open|compete|0.025": [
+      47.25,
+      395.87499999999994
+    ],
+    "prior_open|compete|0.05": [
+      37.9375,
+      358.0
+    ],
+    "prior_open|compete|0.1": [
+      30.0,
+      331.25624999999997
+    ],
+    "prior_open|compete|0.2": [
+      40.0,
+      181.57499999999965
+    ],
+    "hard|raw|0.025": [
+      89.625,
+      326.5437499999999
+    ],
+    "hard|raw|0.05": [
+      89.8125,
+      327.9374999999999
+    ],
+    "hard|raw|0.1": [
+      45.15625,
+      292.24062499999997
+    ],
+    "hard|raw|0.2": [
+      40.0,
+      213.78125
+    ],
+    "hard|compete|0.025": [
+      67.53125,
+      339.090625
+    ],
+    "hard|compete|0.05": [
+      65.0,
+      327.1499999999999
+    ],
+    "hard|compete|0.1": [
+      40.0625,
+      295.08749999999947
+    ],
+    "hard|compete|0.2": [
+      34.5,
+      201.76562499999983
+    ],
+    "hard_compete|raw|0.025": [
+      91.8125,
+      327.9374999999999
+    ],
+    "hard_compete|raw|0.05": [
+      91.8125,
+      288.84687499999995
+    ],
+    "hard_compete|raw|0.1": [
+      50.0625,
+      292.24062499999997
+    ],
+    "hard_compete|raw|0.2": [
+      32.5,
+      201.69374999999968
+    ],
+    "hard_compete|compete|0.025": [
+      89.625,
+      403.88749999999993
+    ],
+    "hard_compete|compete|0.05": [
+      70.0625,
+      327.1499999999999
+    ],
+    "hard_compete|compete|0.1": [
+      45.53125,
+      367.9374999999999
+    ],
+    "hard_compete|compete|0.2": [
+      27.0,
+      172.30624999999978
+    ]
+  },
+  "nominal_body_frames_per_phone_percentile": [
+    4.0,
+    5.0,
+    6.0,
+    7.666666666666667,
+    9.333333333333334
+  ],
+  "grid_coverage": 192,
+  "grid_total": 192,
+  "teacher_forwards": 192,
+  "body_forwards": 576,
+  "stream_forwards": 12,
+  "query_mode_scores": 691056,
+  "fits": {
+    "prior_open": "2996e18a39b0782a85b7fda53ebca095d3347d51557b31ab5676b3b54fb5fa85",
+    "hard": "5c117ffd93e255001c44fbe892d1b9e9f29d4fb991b9cedb18f774b26f6c8648",
+    "hard_compete": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73"
+  }
+}

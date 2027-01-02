@@ -1,0 +1,17 @@
+{
+  "scope": "callback actual raw winner span vs nominal body, release time not acoustic truth; not fitted",
+  "actual_stream_forwards": 4,
+  "callbacks": 89,
+  "max_score_parity": 8.659637418251265e-07,
+  "counts": {
+    "false": 77,
+    "post_body": 52,
+    "post_overlap_body": 23,
+    "post_different_word": 51,
+    "post_no_body_overlap": 29,
+    "body": 25,
+    "correct": 12,
+    "post_same_word": 1,
+    "post_same_word_duplicate": 1
+  }
+}

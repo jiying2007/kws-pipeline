@@ -1789,3 +1789,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1354 同波形互补噪声和同能量频谱对照](local_phone/noise_location/NOISE_LOCATION.zh-CN.md)：实际独立观察器和四学生的体内/外、sham、频带干预；科研诊断，不晋升。
 
 - [V1355 连续时长路径联合训练](local_phone/segmental/SEGMENTAL.zh-CN.md)：1152更新、1998144连续评分；短词误触突出，拒绝晋升。
+
+- [V1356 同窗占用竞争与多窗hard-negative](local_phone/ownership/OWNERSHIP.zh-CN.md)：384更新、691056连续评分；误触下降仍不达标。

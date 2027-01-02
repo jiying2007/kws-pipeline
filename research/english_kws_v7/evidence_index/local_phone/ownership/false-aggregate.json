@@ -1,0 +1,79 @@
+{
+  "scope": "exposed new CHECK provenance at fixed .2, callback release placement vs nominal body; score may use earlier frames, not causal localization",
+  "groups": {
+    "prior_open|raw": {
+      "false": 160,
+      "false_query_len_3": 123,
+      "post_body": 99,
+      "nonintent_body": 9,
+      "different_query_on_body": 14,
+      "intent_body": 34,
+      "correct": 11,
+      "same_family_wrong": 11,
+      "own_body_early": 18,
+      "false_query_len_5": 37,
+      "pre_body": 18
+    },
+    "prior_open|compete": {
+      "false": 100,
+      "false_query_len_3": 63,
+      "post_body": 70,
+      "nonintent_body": 3,
+      "different_query_on_body": 6,
+      "correct": 13,
+      "intent_body": 26,
+      "own_body_early": 16,
+      "false_query_len_5": 37,
+      "same_family_wrong": 7,
+      "pre_body": 1
+    },
+    "hard|raw": {
+      "false": 113,
+      "false_query_len_3": 90,
+      "post_body": 77,
+      "nonintent_body": 8,
+      "different_query_on_body": 9,
+      "intent_body": 28,
+      "same_family_wrong": 10,
+      "own_body_early": 17,
+      "false_query_len_5": 23,
+      "correct": 11
+    },
+    "hard|compete": {
+      "false": 82,
+      "false_query_len_3": 59,
+      "post_body": 55,
+      "nonintent_body": 5,
+      "different_query_on_body": 6,
+      "intent_body": 22,
+      "own_body_early": 15,
+      "false_query_len_5": 23,
+      "correct": 12,
+      "same_family_wrong": 6
+    },
+    "hard_compete|raw": {
+      "false": 113,
+      "false_query_len_3": 91,
+      "post_body": 79,
+      "nonintent_body": 6,
+      "different_query_on_body": 8,
+      "intent_body": 28,
+      "same_family_wrong": 9,
+      "own_body_early": 17,
+      "false_query_len_5": 22,
+      "correct": 10
+    },
+    "hard_compete|compete": {
+      "false": 77,
+      "false_query_len_3": 55,
+      "post_body": 52,
+      "nonintent_body": 5,
+      "different_query_on_body": 7,
+      "intent_body": 20,
+      "own_body_early": 14,
+      "false_query_len_5": 22,
+      "correct": 12,
+      "same_family_wrong": 4
+    }
+  }
+}
