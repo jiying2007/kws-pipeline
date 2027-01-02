@@ -1799,3 +1799,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1359 真实误触采样覆盖](local_phone/miner/MINER.zh-CN.md)：全查询漏查与冻结校准控制。
 
 - [V1360 全词典动态困难负例](local_phone/adaptive/ADAPTIVE.zh-CN.md)：匹配训练预算和独立连续测试。
+
+- [V1361 声线载句正交实验](local_phone/factorial/FACTORIAL.zh-CN.md)：冻结模型声源和语音序列瓶颈诊断。

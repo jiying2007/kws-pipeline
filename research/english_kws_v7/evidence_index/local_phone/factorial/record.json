@@ -1,0 +1,9 @@
+{
+  "id":"V1361","versions":[1361],"title":"合成声线与载句正交、绝对词级支持诊断","scope":"EXPOSED_DEVELOPMENT","decision":"DIAGNOSTIC",
+  "observations":[
+    "V1360 voice和carrier index完全耦合。本轮冻结6新普通最小词对、12词与音素路径不重叠；2 roots×2 nested voices×2 carriers×6 families×2 roles=96实际新origin，192 clean/white5。Piper661/662与Kitten Otis/Eleanor各自交叉say…twice、pronounce…gently，共48 reciprocal pair，noise seed按family固定但长度/幅度差异；每Piper条件44/48 qualified，未合格保留，rail0。全因子和48共噪pair校验。非同一真人跨引擎或统计总体因果估计。",
+    "TDT独立192真实推理 clean/noise Piper39/28、Kitten43/20（各48）。声线索引0→1，white5 observer34→14/48，pair both13→4，配对固定root/carrier/family 24对中9 lost/0 gained；carrier0→1 observer22→26/48，pair8→9，24对1 lost/2 gained。冻结V1356模型1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73 23400参数，192 body+16连续实际forward。white5 local native mark相对声线0→1 44→35/46，pair10 lost/1 gained（2不支持）；body open relative44→33/48，pair9 lost/0 gained；carrier40→37/48，pair4 lost/1 gained。当前声线效应比载句明显，但两声线每根仅小样本，不代表全部声线。",
+    "关键绝对证据：clean/white5 local contrast Piper37/44→37/44，Kitten45/48→42/48；body open relative Piper35→37/48 Kitten46→40/48；raw absolute .2 Piper15→8、Kitten25→6；conditional absolute .2 Piper6→0、Kitten9→0，white5两根全部48+48零支持，所有24 paired voice/carrier/root flip均零双正确。绝对完整词支持失败不能仅靠声线扩容解决。16独立流388.36325s/96意图 raw .2 13正85误，bg_phone .1 2/9、.15 2/8、.2 0/7、.275 0/5、.4 1/0（阈值改变起始callback时间，不单调召回）；禁止自然FAR推论或产品晋升。"
+  ],
+  "next_step":"在新TRAIN实验中正交扩展声线/载句，而非单纯扩增同一配对；优先完整序列绝对支持和背景竞争学习，强教师诊断先评估跨声线可分性。不得使用V1361暴露板调参或训练，不再优化冻结分区头；保留独立新词、同根新声线、跨根评测。纯合成研究，双目标隔离与V3门禁不变。"
+}

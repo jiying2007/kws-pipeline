@@ -1,0 +1,1961 @@
+{
+  "scope": "six fresh ordinary minimal-pair families, two roots, voice nested in root, full 2x2 voice/carrier, shared family noise seed but per-pair amplitude/length differs; no truth or fitting",
+  "fresh_words": 12,
+  "fresh_paths": 12,
+  "student_sha": "1c448c96708575e7deb2e5c28194f3264ec72ae266f9928c731cd6d22086eb73",
+  "teacher_forwards": 192,
+  "student_body_forwards": 192,
+  "student_stream_forwards": 16,
+  "seconds": 388.36325,
+  "shared_partitions": 27803,
+  "cell": {
+    "piper|0|0|clean": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 10,
+      "local_supported": 11,
+      "local_correct": 10,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 7,
+      "body_supported": 12,
+      "body_correct": 10,
+      "body_open_supported": 12,
+      "body_open_correct": 10,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 2,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 4,
+      "local_pair_supported": 5,
+      "local_pair_both": 4,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 2,
+      "body_pair_supported": 6,
+      "body_pair_both": 4,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 4,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "piper|0|0|white5": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 8,
+      "local_supported": 11,
+      "local_correct": 11,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 5,
+      "body_supported": 12,
+      "body_correct": 11,
+      "body_open_supported": 12,
+      "body_open_correct": 11,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 3,
+      "local_pair_supported": 5,
+      "local_pair_both": 5,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 2,
+      "body_pair_supported": 6,
+      "body_pair_both": 5,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 5,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "piper|1|0|clean": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 8,
+      "local_supported": 11,
+      "local_correct": 9,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 4,
+      "body_supported": 12,
+      "body_correct": 9,
+      "body_open_supported": 12,
+      "body_open_correct": 8,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 1,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 3,
+      "local_pair_supported": 5,
+      "local_pair_both": 3,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 0,
+      "body_pair_supported": 6,
+      "body_pair_both": 3,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 3,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "piper|1|0|white5": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 5,
+      "local_supported": 11,
+      "local_correct": 8,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 2,
+      "body_supported": 12,
+      "body_correct": 9,
+      "body_open_supported": 12,
+      "body_open_correct": 9,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 2,
+      "local_pair_supported": 5,
+      "local_pair_both": 2,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 0,
+      "body_pair_supported": 6,
+      "body_pair_both": 3,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 3,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "piper|0|1|clean": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 11,
+      "local_supported": 11,
+      "local_correct": 9,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 3,
+      "body_supported": 12,
+      "body_correct": 10,
+      "body_open_supported": 12,
+      "body_open_correct": 9,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 2,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 5,
+      "local_pair_supported": 5,
+      "local_pair_both": 3,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 0,
+      "body_pair_supported": 6,
+      "body_pair_both": 4,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 3,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "piper|0|1|white5": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 8,
+      "local_supported": 11,
+      "local_correct": 10,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 3,
+      "body_supported": 12,
+      "body_correct": 10,
+      "body_open_supported": 12,
+      "body_open_correct": 10,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 3,
+      "local_pair_supported": 5,
+      "local_pair_both": 4,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 1,
+      "body_pair_supported": 6,
+      "body_pair_both": 4,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 4,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "piper|1|1|clean": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 10,
+      "local_supported": 11,
+      "local_correct": 9,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 2,
+      "body_supported": 12,
+      "body_correct": 10,
+      "body_open_supported": 12,
+      "body_open_correct": 8,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 1,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 4,
+      "local_pair_supported": 5,
+      "local_pair_both": 3,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 0,
+      "body_pair_supported": 6,
+      "body_pair_both": 4,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 2,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "piper|1|1|white5": {
+      "rows": 12,
+      "qualified": 11,
+      "observer_supported": 12,
+      "observer_correct": 7,
+      "local_supported": 11,
+      "local_correct": 8,
+      "local_argmax_supported": 11,
+      "local_argmax_correct": 3,
+      "body_supported": 12,
+      "body_correct": 8,
+      "body_open_supported": 12,
+      "body_open_correct": 7,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 2,
+      "local_pair_supported": 5,
+      "local_pair_both": 2,
+      "local_argmax_pair_supported": 5,
+      "local_argmax_pair_both": 1,
+      "body_pair_supported": 6,
+      "body_pair_both": 2,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 2,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "kitten|0|0|clean": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 11,
+      "local_supported": 12,
+      "local_correct": 12,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 9,
+      "body_supported": 12,
+      "body_correct": 12,
+      "body_open_supported": 12,
+      "body_open_correct": 12,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 3,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 5,
+      "local_pair_supported": 6,
+      "local_pair_both": 6,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 4,
+      "body_pair_supported": 6,
+      "body_pair_both": 6,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 6,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "kitten|0|0|white5": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 8,
+      "local_supported": 12,
+      "local_correct": 11,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 7,
+      "body_supported": 12,
+      "body_correct": 11,
+      "body_open_supported": 12,
+      "body_open_correct": 11,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 3,
+      "local_pair_supported": 6,
+      "local_pair_both": 5,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 3,
+      "body_pair_supported": 6,
+      "body_pair_both": 5,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 5,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "kitten|1|0|clean": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 10,
+      "local_supported": 12,
+      "local_correct": 12,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 9,
+      "body_supported": 12,
+      "body_correct": 12,
+      "body_open_supported": 12,
+      "body_open_correct": 12,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 4,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 4,
+      "local_pair_supported": 6,
+      "local_pair_both": 6,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 3,
+      "body_pair_supported": 6,
+      "body_pair_both": 6,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 6,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 1
+    },
+    "kitten|1|0|white5": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 1,
+      "local_supported": 12,
+      "local_correct": 12,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 4,
+      "body_supported": 12,
+      "body_correct": 11,
+      "body_open_supported": 12,
+      "body_open_correct": 9,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 0,
+      "local_pair_supported": 6,
+      "local_pair_both": 6,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 1,
+      "body_pair_supported": 6,
+      "body_pair_both": 5,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 4,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "kitten|0|1|clean": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 12,
+      "local_supported": 12,
+      "local_correct": 11,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 6,
+      "body_supported": 12,
+      "body_correct": 11,
+      "body_open_supported": 12,
+      "body_open_correct": 11,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 2,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 6,
+      "local_pair_supported": 6,
+      "local_pair_both": 5,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 2,
+      "body_pair_supported": 6,
+      "body_pair_both": 5,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 5,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "kitten|0|1|white5": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 10,
+      "local_supported": 12,
+      "local_correct": 12,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 5,
+      "body_supported": 12,
+      "body_correct": 12,
+      "body_open_supported": 12,
+      "body_open_correct": 12,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 4,
+      "local_pair_supported": 6,
+      "local_pair_both": 6,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 2,
+      "body_pair_supported": 6,
+      "body_pair_both": 6,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 6,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "kitten|1|1|clean": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 10,
+      "local_supported": 12,
+      "local_correct": 10,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 6,
+      "body_supported": 12,
+      "body_correct": 11,
+      "body_open_supported": 12,
+      "body_open_correct": 11,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 4,
+      "local_pair_supported": 6,
+      "local_pair_both": 4,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 2,
+      "body_pair_supported": 6,
+      "body_pair_both": 5,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 5,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    },
+    "kitten|1|1|white5": {
+      "rows": 12,
+      "qualified": 12,
+      "observer_supported": 12,
+      "observer_correct": 1,
+      "local_supported": 12,
+      "local_correct": 7,
+      "local_argmax_supported": 12,
+      "local_argmax_correct": 3,
+      "body_supported": 12,
+      "body_correct": 8,
+      "body_open_supported": 12,
+      "body_open_correct": 8,
+      "body_absolute_supported": 12,
+      "body_absolute_correct": 0,
+      "pairs": 6,
+      "observer_pair_supported": 6,
+      "observer_pair_both": 0,
+      "local_pair_supported": 6,
+      "local_pair_both": 1,
+      "local_argmax_pair_supported": 6,
+      "local_argmax_pair_both": 1,
+      "body_pair_supported": 6,
+      "body_pair_both": 2,
+      "body_open_pair_supported": 6,
+      "body_open_pair_both": 2,
+      "body_absolute_pair_supported": 6,
+      "body_absolute_pair_both": 0
+    }
+  },
+  "paired_axis": {
+    "clean|observer|voice": {
+      "pairs": 24,
+      "neither": 4,
+      "both": 15,
+      "lost": 5
+    },
+    "clean|observer|carrier": {
+      "pairs": 24,
+      "gained": 3,
+      "neither": 5,
+      "both": 16
+    },
+    "clean|observer|root_indexed": {
+      "pairs": 24,
+      "gained": 3,
+      "neither": 5,
+      "both": 16
+    },
+    "clean|local|voice": {
+      "pairs": 24,
+      "lost": 3,
+      "unsupported": 2,
+      "neither": 3,
+      "both": 15,
+      "gained": 1
+    },
+    "clean|local|carrier": {
+      "pairs": 24,
+      "both": 14,
+      "unsupported": 2,
+      "neither": 2,
+      "lost": 5,
+      "gained": 1
+    },
+    "clean|local|root_indexed": {
+      "pairs": 24,
+      "both": 12,
+      "unsupported": 4,
+      "gained": 6,
+      "lost": 1,
+      "neither": 1
+    },
+    "clean|body|voice": {
+      "pairs": 24,
+      "lost": 2,
+      "neither": 4,
+      "both": 17,
+      "gained": 1
+    },
+    "clean|body|carrier": {
+      "pairs": 24,
+      "both": 15,
+      "gained": 3,
+      "neither": 2,
+      "lost": 4
+    },
+    "clean|body|root_indexed": {
+      "pairs": 24,
+      "both": 13,
+      "gained": 9,
+      "lost": 2
+    },
+    "clean|body_open|voice": {
+      "pairs": 24,
+      "lost": 3,
+      "neither": 5,
+      "both": 15,
+      "gained": 1
+    },
+    "clean|body_open|carrier": {
+      "pairs": 24,
+      "lost": 5,
+      "gained": 1,
+      "neither": 4,
+      "both": 14
+    },
+    "clean|body_open|root_indexed": {
+      "pairs": 24,
+      "both": 11,
+      "gained": 11,
+      "lost": 1,
+      "neither": 1
+    },
+    "clean|body_absolute|voice": {
+      "pairs": 24,
+      "neither": 23,
+      "gained": 1
+    },
+    "clean|body_absolute|carrier": {
+      "pairs": 24,
+      "neither": 23,
+      "lost": 1
+    },
+    "clean|body_absolute|root_indexed": {
+      "pairs": 24,
+      "neither": 23,
+      "gained": 1
+    },
+    "white5|observer|voice": {
+      "pairs": 24,
+      "neither": 11,
+      "both": 4,
+      "lost": 9
+    },
+    "white5|observer|carrier": {
+      "pairs": 24,
+      "neither": 14,
+      "both": 7,
+      "gained": 2,
+      "lost": 1
+    },
+    "white5|observer|root_indexed": {
+      "pairs": 24,
+      "neither": 12,
+      "both": 5,
+      "gained": 2,
+      "lost": 5
+    },
+    "white5|local|voice": {
+      "pairs": 24,
+      "lost": 10,
+      "unsupported": 2,
+      "both": 10,
+      "neither": 1,
+      "gained": 1
+    },
+    "white5|local|carrier": {
+      "pairs": 24,
+      "both": 12,
+      "unsupported": 2,
+      "lost": 6,
+      "neither": 3,
+      "gained": 1
+    },
+    "white5|local|root_indexed": {
+      "pairs": 24,
+      "lost": 2,
+      "unsupported": 4,
+      "both": 11,
+      "gained": 4,
+      "neither": 3
+    },
+    "white5|body|voice": {
+      "pairs": 24,
+      "lost": 9,
+      "neither": 3,
+      "both": 11,
+      "gained": 1
+    },
+    "white5|body|carrier": {
+      "pairs": 24,
+      "both": 13,
+      "neither": 5,
+      "lost": 5,
+      "gained": 1
+    },
+    "white5|body|root_indexed": {
+      "pairs": 24,
+      "both": 14,
+      "neither": 6,
+      "gained": 4
+    },
+    "white5|body_open|voice": {
+      "pairs": 24,
+      "lost": 9,
+      "neither": 4,
+      "both": 11
+    },
+    "white5|body_open|carrier": {
+      "pairs": 24,
+      "both": 13,
+      "neither": 6,
+      "lost": 4,
+      "gained": 1
+    },
+    "white5|body_open|root_indexed": {
+      "pairs": 24,
+      "both": 14,
+      "neither": 7,
+      "gained": 3
+    },
+    "white5|body_absolute|voice": {
+      "pairs": 24,
+      "neither": 24
+    },
+    "white5|body_absolute|carrier": {
+      "pairs": 24,
+      "neither": 24
+    },
+    "white5|body_absolute|root_indexed": {
+      "pairs": 24,
+      "neither": 24
+    }
+  },
+  "stream_aggregate": {
+    "raw|0.1": {
+      "other_false": 269,
+      "early": 48,
+      "sibling": 27,
+      "matched": 28,
+      "intents": 96,
+      "callbacks": 372,
+      "false": 344
+    },
+    "raw|0.15": {
+      "other_false": 135,
+      "early": 28,
+      "sibling": 15,
+      "matched": 18,
+      "intents": 96,
+      "callbacks": 196,
+      "false": 178
+    },
+    "raw|0.2": {
+      "other_false": 60,
+      "early": 17,
+      "sibling": 8,
+      "matched": 13,
+      "intents": 96,
+      "callbacks": 98,
+      "false": 85
+    },
+    "raw|0.275": {
+      "other_false": 14,
+      "sibling": 4,
+      "early": 6,
+      "matched": 4,
+      "intents": 96,
+      "callbacks": 28,
+      "false": 24
+    },
+    "raw|0.4": {
+      "matched": 2,
+      "intents": 96,
+      "callbacks": 2,
+      "false": 0
+    },
+    "bg_phone|0.1": {
+      "early": 3,
+      "other_false": 4,
+      "matched": 2,
+      "intents": 96,
+      "callbacks": 11,
+      "false": 9,
+      "sibling": 2
+    },
+    "bg_phone|0.15": {
+      "early": 3,
+      "other_false": 4,
+      "matched": 2,
+      "intents": 96,
+      "callbacks": 10,
+      "false": 8,
+      "sibling": 1
+    },
+    "bg_phone|0.2": {
+      "early": 3,
+      "other_false": 3,
+      "matched": 0,
+      "intents": 96,
+      "callbacks": 7,
+      "false": 7,
+      "sibling": 1
+    },
+    "bg_phone|0.275": {
+      "early": 3,
+      "other_false": 1,
+      "matched": 0,
+      "intents": 96,
+      "callbacks": 5,
+      "false": 5,
+      "sibling": 1
+    },
+    "bg_phone|0.4": {
+      "matched": 1,
+      "intents": 96,
+      "callbacks": 1,
+      "false": 0
+    }
+  },
+  "streams": {
+    "piper|0|0|clean": {
+      "raw": {
+        "0.1": {
+          "other_false": 40,
+          "early": 3,
+          "sibling": 2,
+          "matched": 3,
+          "intents": 6,
+          "callbacks": 48,
+          "false": 45
+        },
+        "0.15": {
+          "other_false": 33,
+          "early": 2,
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 37,
+          "false": 36
+        },
+        "0.2": {
+          "other_false": 23,
+          "early": 3,
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 28,
+          "false": 27
+        },
+        "0.275": {
+          "other_false": 9,
+          "sibling": 1,
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 11,
+          "false": 11
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "early": 1,
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.15": {
+          "early": 1,
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.2": {
+          "early": 1,
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.275": {
+          "early": 1,
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        }
+      }
+    },
+    "piper|0|0|white5": {
+      "raw": {
+        "0.1": {
+          "other_false": 43,
+          "early": 5,
+          "sibling": 2,
+          "matched": 3,
+          "intents": 6,
+          "callbacks": 53,
+          "false": 50
+        },
+        "0.15": {
+          "other_false": 28,
+          "early": 4,
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 34,
+          "false": 33
+        },
+        "0.2": {
+          "other_false": 8,
+          "early": 2,
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 12,
+          "false": 11
+        },
+        "0.275": {
+          "other_false": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 1
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.15": {
+          "other_false": 2,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.2": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "piper|0|1|clean": {
+      "raw": {
+        "0.1": {
+          "other_false": 14,
+          "sibling": 2,
+          "early": 3,
+          "matched": 2,
+          "intents": 6,
+          "callbacks": 21,
+          "false": 19
+        },
+        "0.15": {
+          "other_false": 4,
+          "sibling": 2,
+          "early": 2,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 9,
+          "false": 8
+        },
+        "0.2": {
+          "sibling": 1,
+          "early": 2,
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 4,
+          "false": 4
+        },
+        "0.275": {
+          "sibling": 1,
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.4": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "sibling": 1,
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.15": {
+          "sibling": 1,
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.2": {
+          "sibling": 1,
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.275": {
+          "sibling": 1,
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "piper|0|1|white5": {
+      "raw": {
+        "0.1": {
+          "other_false": 9,
+          "sibling": 3,
+          "early": 4,
+          "matched": 2,
+          "intents": 6,
+          "callbacks": 18,
+          "false": 16
+        },
+        "0.15": {
+          "other_false": 5,
+          "sibling": 3,
+          "early": 4,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 12,
+          "false": 12
+        },
+        "0.2": {
+          "sibling": 2,
+          "early": 3,
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 6,
+          "false": 6
+        },
+        "0.275": {
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "piper|1|0|clean": {
+      "raw": {
+        "0.1": {
+          "other_false": 21,
+          "sibling": 2,
+          "early": 2,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 25,
+          "false": 25
+        },
+        "0.15": {
+          "other_false": 8,
+          "early": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 10,
+          "false": 9
+        },
+        "0.2": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "piper|1|0|white5": {
+      "raw": {
+        "0.1": {
+          "other_false": 13,
+          "sibling": 2,
+          "early": 3,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 19,
+          "false": 18
+        },
+        "0.15": {
+          "sibling": 1,
+          "other_false": 2,
+          "matched": 3,
+          "intents": 6,
+          "callbacks": 6,
+          "false": 3
+        },
+        "0.2": {
+          "matched": 2,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "piper|1|1|clean": {
+      "raw": {
+        "0.1": {
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 1
+        },
+        "0.15": {
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 1
+        },
+        "0.2": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "piper|1|1|white5": {
+      "raw": {
+        "0.1": {
+          "early": 1,
+          "sibling": 1,
+          "other_false": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 4,
+          "false": 3
+        },
+        "0.15": {
+          "early": 1,
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 3,
+          "false": 2
+        },
+        "0.2": {
+          "matched": 2,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|0|0|clean": {
+      "raw": {
+        "0.1": {
+          "other_false": 19,
+          "early": 4,
+          "sibling": 1,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 25,
+          "false": 24
+        },
+        "0.15": {
+          "other_false": 13,
+          "early": 2,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 16,
+          "false": 15
+        },
+        "0.2": {
+          "other_false": 11,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 11,
+          "false": 11
+        },
+        "0.275": {
+          "other_false": 3,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|0|0|white5": {
+      "raw": {
+        "0.1": {
+          "other_false": 26,
+          "early": 2,
+          "sibling": 3,
+          "matched": 2,
+          "intents": 6,
+          "callbacks": 33,
+          "false": 31
+        },
+        "0.15": {
+          "other_false": 12,
+          "early": 2,
+          "sibling": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 15,
+          "false": 15
+        },
+        "0.2": {
+          "other_false": 10,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 10,
+          "false": 10
+        },
+        "0.275": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|0|1|clean": {
+      "raw": {
+        "0.1": {
+          "other_false": 11,
+          "early": 6,
+          "sibling": 3,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 21,
+          "false": 20
+        },
+        "0.15": {
+          "early": 2,
+          "sibling": 2,
+          "matched": 2,
+          "intents": 6,
+          "callbacks": 6,
+          "false": 4
+        },
+        "0.2": {
+          "early": 2,
+          "sibling": 2,
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 5,
+          "false": 4
+        },
+        "0.275": {
+          "early": 1,
+          "sibling": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "early": 1,
+          "sibling": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.15": {
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.2": {
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.275": {
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|0|1|white5": {
+      "raw": {
+        "0.1": {
+          "other_false": 22,
+          "sibling": 2,
+          "early": 2,
+          "matched": 5,
+          "intents": 6,
+          "callbacks": 31,
+          "false": 26
+        },
+        "0.15": {
+          "other_false": 4,
+          "early": 1,
+          "sibling": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 6,
+          "false": 6
+        },
+        "0.2": {
+          "early": 1,
+          "sibling": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 2,
+          "false": 2
+        },
+        "0.275": {
+          "early": 2,
+          "sibling": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|1|0|clean": {
+      "raw": {
+        "0.1": {
+          "other_false": 28,
+          "early": 4,
+          "sibling": 1,
+          "matched": 3,
+          "intents": 6,
+          "callbacks": 36,
+          "false": 33
+        },
+        "0.15": {
+          "other_false": 17,
+          "early": 2,
+          "matched": 4,
+          "intents": 6,
+          "callbacks": 23,
+          "false": 19
+        },
+        "0.2": {
+          "other_false": 3,
+          "early": 1,
+          "matched": 3,
+          "intents": 6,
+          "callbacks": 7,
+          "false": 4
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.15": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.2": {
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 1
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|1|0|white5": {
+      "raw": {
+        "0.1": {
+          "other_false": 8,
+          "early": 1,
+          "matched": 3,
+          "intents": 6,
+          "callbacks": 12,
+          "false": 9
+        },
+        "0.15": {
+          "other_false": 3,
+          "matched": 2,
+          "intents": 6,
+          "callbacks": 5,
+          "false": 3
+        },
+        "0.2": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|1|1|clean": {
+      "raw": {
+        "0.1": {
+          "early": 4,
+          "sibling": 1,
+          "other_false": 3,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 8,
+          "false": 8
+        },
+        "0.15": {
+          "early": 4,
+          "sibling": 1,
+          "other_false": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 6,
+          "false": 6
+        },
+        "0.2": {
+          "early": 3,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.275": {
+          "matched": 1,
+          "intents": 6,
+          "callbacks": 1,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    },
+    "kitten|1|1|white5": {
+      "raw": {
+        "0.1": {
+          "other_false": 11,
+          "early": 4,
+          "sibling": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 16,
+          "false": 16
+        },
+        "0.15": {
+          "other_false": 5,
+          "early": 1,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 6,
+          "false": 6
+        },
+        "0.2": {
+          "other_false": 3,
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 3,
+          "false": 3
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      },
+      "bg_phone": {
+        "0.1": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.15": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.2": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.275": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        },
+        "0.4": {
+          "matched": 0,
+          "intents": 6,
+          "callbacks": 0,
+          "false": 0
+        }
+      }
+    }
+  },
+  "decision": "DIAGNOSTIC_ONLY"
+}
