@@ -1,0 +1,16 @@
+{
+  "id": "V1368",
+  "versions": [
+    1368
+  ],
+  "title": "固定物理外跨度内部分割与全句外层搜索机制分解",
+  "scope": "EXPOSED_DEVELOPMENT",
+  "decision": "RESEARCH_ONLY",
+  "observations": [
+    "冻结 V1362 dense192 trunk SHA 8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b；Base staging cc5ad9b6153403af5f6653063e43f0e84d99d3d2。836实际前向/8532查询，原support一致误差6.162e-7，另836前向/6515320窗口查询；oracle原长度与原窗 equal 分数严格一致。无新增权重，无阈值调优。inner-held trunk已见历史TRAIN，exposed CHECK仅既往已暴露评估。",
+    "同一语音/query bank/外部跨度/平均槽logp，white5全候选胜 support/midpoint/equal/independent/free，inner Piper 96/93/92/71/94 of110，Kitten101/100/94/74/94 of120；exposed Piper71/71/60/52/65 of92，Kitten69/68/70/57/59 of96。实际配对 unrelated AUC exposed Piper .9418/.9439/.9153/.8598/.9364, Kitten .9736/.9702/.9676/.8788/.9460。自由DP提高错误 query 分数不是更可靠边界，midpoint补齐间隙仍接近原support。",
+    "外层未知搜索使用同等槽评分，oracle_length 与 shared 4/6/8/10 frames/phone bank；exposed noisy 固定窗60/92、70/96全胜，oracle长度全句时间近且全query胜55/92、42/96，shared bank37/92、38/96；共享bank正query最佳窗仍近名义68/92、84/96，actual unrelated AUC .9081/.8394。给oracle时长也不能解决开放集多窗假设竞争。near定义IoU>=.5且名义端点±80ms，不是事件FAR。",
+    "6 focused tests通过；geometry.py SHA 3df0beb13c604c9d4d2e7e65f7c40ccdaef74469f5da17b13931d6138c27129a，outer.py SHA c742af19f48a6a4025db83445be15b4a27a459b5a1dff19a767c3863ec0e2d15，aggregate SHA fdbee61a1e776d811bb26cd1a1b119e701117842b26a2716cfabf574c18dd389 / 38ed5e219a624b59fab598e057780317bf62cac66da74718cd4c761e489d30c6."
+  ],
+  "next_step": "淘汰直接复杂化内部自由分割和max-label共享几何；下一步 TRAIN-only 候选级 causal endpoint/length proposal 与真实外窗、跨词、异长及实际缺席 query 最大峰联合竞争，固定候选预算，独立新词新源连续事件验证。不再重复同窗门限或平均增加池化。无目标/真人训练、V3不变、未达模型落地/产品验收。"
+}

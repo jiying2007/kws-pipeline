@@ -1813,3 +1813,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1366 归一化证据与声学门控](local_phone/normalized_evidence/NORMALIZED.zh-CN.md)：固定影子与同初始化实训。
 
 - [V1367 固定物理区间时序片段头](local_phone/segment_moment/SEGMENT_MOMENT.zh-CN.md)：真实同预算对照与失败机制。
+
+- [V1368 固定跨度内外分割机制](local_phone/span_geometry/GEOMETRY.zh-CN.md)：真实同预算对照与失败机制。
