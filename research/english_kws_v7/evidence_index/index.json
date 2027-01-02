@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1368
+    1369
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -17015,6 +17015,22 @@
         "6 focused tests通过；geometry.py SHA 3df0beb13c604c9d4d2e7e65f7c40ccdaef74469f5da17b13931d6138c27129a，outer.py SHA c742af19f48a6a4025db83445be15b4a27a459b5a1dff19a767c3863ec0e2d15，aggregate SHA fdbee61a1e776d811bb26cd1a1b119e701117842b26a2716cfabf574c18dd389 / 38ed5e219a624b59fab598e057780317bf62cac66da74718cd4c761e489d30c6."
       ],
       "next_step": "淘汰直接复杂化内部自由分割和max-label共享几何；下一步 TRAIN-only 候选级 causal endpoint/length proposal 与真实外窗、跨词、异长及实际缺席 query 最大峰联合竞争，固定候选预算，独立新词新源连续事件验证。不再重复同窗门限或平均增加池化。无目标/真人训练、V3不变、未达模型落地/产品验收。"
+    },
+    {
+      "id": "V1369",
+      "versions": [
+        1369
+      ],
+      "title": "固定跨度竞争错误归因与同发布预算因果时长提议",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Base staging 42db5a16498149a61489dce0e4b6a6df38aac5f4；frozen V1362 trunk 8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b。836实际前向/6515320 query-window cells同V1368逐行峰值严格一致。shared bank exposed white5 near且全query失败77=31 Piper+46 Kitten，其中35同窗失败，16同窗通过但其他near失败，26只有off失败；off失败53且27与near重叠。sibling same 11/15，absent off18/32；oracle length Kitten47近且竞争失败中22同窗33任意near36任意off。另真query自身off失败24/92,12/96；匹配实际无关语句胜/平near真分10、15。非事件FAR。",
+        "TRAIN-only head-fit 1832 条真实普通合成音频，near/随机非near/heuristic hard各16，87936采样项；2668实际前向（1832 TRAIN+836评估），937参数37→24→1 MLP，256更新32768draws，末32 BCE .24004。SHA ec8755b33e9b1e9b364270119b28a9abb969dcb50c5ce76fad2a2a83f0acf538，schedule 401b8387349f97d33b5e695af7217e4bd8abef915565989ce0ebbbefab8d599a，train receipt aad82f35ac8c59c61180cb0963b23cff4493453ddfc36f28d89f6ebaa6155b44。固定每5帧同end发布一个跨度，k已知，4/6/8/10 frames per slot；uniform、heuristic、learned逐end同预算，双相位0/2，冻结equal-bin lexical score。5193208离线scan cells，无future或绝对时标，但载句统计捷径尚未排除。",
+        "exposed white5 uniform/heuristic/learned joint Piper phase0 23/12/20 of92, phase2 22/16/25; Kitten phase0 25/24/19 of96, phase2 28/25/14。coverage Piper86/64/88,82/68/87; Kitten94/85/90,95/85/92。inner learned joint Piper43→56两相位, Kitten52→66/54→59，真实other AUC提高却不迁移。exposed phase0 AUC uniform→learned Piper .778→.799 Kitten .702→.686；phase2 .799→.804, .766→.708。匹配释放/实际lexical cells：Piper phase0 2257/18626/127.07s, phase2 2295/18994；Kitten 3620/30104/194.76s,3652/30436。候选覆盖不是联合身份或绝对拒绝，淘汰该学习头/启发式晋升。",
+        "7 focused tests通过，前缀因果、严格tie、匹配每end释放验证。不宣称真机/持续流FAR。aggregate SHA ec01581181c8f8b9a26014aab712266fbc362f17667ce600fa584981ffba368d / e808df1383dce57c968cd0354b6e03285c830b1a02f3c59a82d89e2dad1a794d."
+      ],
+      "next_step": "固定uniform发布真实跨度/预算，TRAIN-only实际同窗sibling、near及off absent、不同长度错误峰、真实无关句同query和数字背景负例，学习候选级身份及绝对拒绝，分离定位与身份，禁止共同加分和暴露板调参。新的载句/位置/根与词独立板和暖流验证。V3/纯合成/无目标真人训练/暂缓产品验收不变。"
     }
   ]
 }
