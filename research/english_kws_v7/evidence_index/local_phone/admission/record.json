@@ -1,0 +1,9 @@
+{
+ "id":"V1364","versions":[1364],"title":"交叉合成训练准入、声源覆盖与抽样重配","scope":"EXPOSED_DEVELOPMENT","decision":"RESEARCH_ONLY",
+ "observations":[
+ "历史V1362固定train PCM192次独立TDT真实后验推理及原192/576 schedule哈希绑定。48渲染pair，Piper24→native12、Kitten24→24，原历史准入仅native；独立clean reciprocal分别8/24、15/24，native∩clean4/12、15/24，native∩clean∩noise1、4。3/6完整原native family块、0/6整块clean支持。固定768步总4608 pair draws，新36/549 distinct（6.56%）却1536/4608（33.33%），每根768新draw；Piper每新pair64次，Kitten32次，事后clean支持pair占draw256/768、480/768。非因果模型性能解释，历史标签不改。",
+ "新TRAIN-only G2P唯一完整对齐预检（dummy duration非音频）两批27和14词检查、25/13 pass；严格原渲染native验证，12新family+一次有界6常用词补充，各位置/长度层覆盖，2root×2nested voices×2carrier×18 families×2 roles=288原始新音频/576 clean/white5 views，144实际pair，576实际TDT推理，全部native合格、rail0；Piper/Kitten各72，clean reciprocal35/53，noise reciprocal6/23，同clean/noise支持5/21。首批96pair，52 clean支持、18 both、1整块clean；补充48pair，36 clean支持、8 both、2整块clean。共18完整native family blocks，3严格clean full blocks/24 pair（一个final-long、medial-short/long），0完整both块。未能补齐所有严格声学层，不放宽门；保留失败原始证据。旧+新TDT合计768 actual，非真人真值或产品验收。",
+ "固定候选未来调度seed1364、192步、1152 pair draws，既有513普通+36历史native+严格24新完整块=573 unique pair。每根3pair/step，根内完整无放回一轮后才重复；Piper249 unique，2–3 draws/pair，Kitten324 unique，1–2，严格新共48/1152 draws（4.17%）；历史交叉71/1152，普通1033/1152。完整新配额实测绑定schedule SHA 09894cfb710f4f194872a3f8df0162a7563389807b7762cb5cd9838b5bcca916；576行PCM hash与144共噪pair、36新词/路径不重历史、严格准入和调度契约验证。调度是候选未实际训练，下一阶段dense/margin采用同一固定pool/schedule，不能宣称性能已改善。"
+ ],
+ "next_step":"用已核验24新严格完整块加旧573总pair均衡调度实训下一代短音素margin与dense对照；同一初始化/192预算，旧V1362 dense192研究基线。独立新词/新载句/训练外声线CHECK和V3固定门，维持最短2帧可行路径；继续纯合成科研，不准真人或真实目标音频TRAIN、不降门、不真机验收。"
+}

@@ -1,0 +1,1436 @@
+{
+  "scope": "TRAIN only; historical observer posthoc not original gate; new full root nested voice/carrier block requires all 8 native+clean reciprocal observer, noisy support independently diagnostic",
+  "old": {
+    "rendered_pairs": 48,
+    "distinct_native": 36,
+    "all_draws": 4608,
+    "crossed_draws": 1536,
+    "new_pair_draw_range": [
+      32,
+      64
+    ],
+    "schedule_bindings": [
+      {
+        "sha": "3a2e26c92bf34e2c4dc3a06d19d1845d53611d01ee224e2b19889db2dd368eea",
+        "steps": 192,
+        "crossed_draws": 384
+      },
+      {
+        "sha": "2b37f700830143ac060f2508f171971c40ea64b15f29cce069f991890d2c29dc",
+        "steps": 576,
+        "crossed_draws": 1152
+      }
+    ],
+    "group": {
+      "piper": {
+        "rendered": 24,
+        "native": 12,
+        "observer_clean": 8,
+        "observer_noise": 3,
+        "clean_support": 4,
+        "both_support": 1,
+        "historically_admitted": 12,
+        "draws": 768,
+        "unique_drawn": 12,
+        "draws_posthoc_clean_supported": 256
+      },
+      "piper|voice0": {
+        "rendered": 12,
+        "native": 6,
+        "observer_clean": 3,
+        "observer_noise": 1,
+        "clean_support": 2,
+        "both_support": 0,
+        "historically_admitted": 6,
+        "draws": 384,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 128
+      },
+      "piper|carrier0": {
+        "rendered": 12,
+        "native": 6,
+        "observer_clean": 5,
+        "observer_noise": 1,
+        "clean_support": 3,
+        "both_support": 1,
+        "historically_admitted": 6,
+        "draws": 384,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 192
+      },
+      "piper|voice0|carrier0": {
+        "rendered": 6,
+        "native": 3,
+        "observer_clean": 2,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 3,
+        "draws": 192,
+        "unique_drawn": 3,
+        "draws_posthoc_clean_supported": 64
+      },
+      "piper|onset|short": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 256,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 64
+      },
+      "piper|contrast=IH/OW": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 256,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 64
+      },
+      "piper|voice1": {
+        "rendered": 12,
+        "native": 6,
+        "observer_clean": 5,
+        "observer_noise": 2,
+        "clean_support": 2,
+        "both_support": 1,
+        "historically_admitted": 6,
+        "draws": 384,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 128
+      },
+      "piper|voice1|carrier0": {
+        "rendered": 6,
+        "native": 3,
+        "observer_clean": 3,
+        "observer_noise": 1,
+        "clean_support": 2,
+        "both_support": 1,
+        "historically_admitted": 3,
+        "draws": 192,
+        "unique_drawn": 3,
+        "draws_posthoc_clean_supported": 128
+      },
+      "piper|carrier1": {
+        "rendered": 12,
+        "native": 6,
+        "observer_clean": 3,
+        "observer_noise": 2,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 6,
+        "draws": 384,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 64
+      },
+      "piper|voice0|carrier1": {
+        "rendered": 6,
+        "native": 3,
+        "observer_clean": 1,
+        "observer_noise": 1,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 3,
+        "draws": 192,
+        "unique_drawn": 3,
+        "draws_posthoc_clean_supported": 64
+      },
+      "piper|voice1|carrier1": {
+        "rendered": 6,
+        "native": 3,
+        "observer_clean": 2,
+        "observer_noise": 1,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 3,
+        "draws": 192,
+        "unique_drawn": 3,
+        "draws_posthoc_clean_supported": 0
+      },
+      "piper|medial|short": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 2,
+        "observer_noise": 2,
+        "clean_support": 2,
+        "both_support": 1,
+        "historically_admitted": 4,
+        "draws": 256,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 128
+      },
+      "piper|contrast=AE/EY": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 2,
+        "observer_noise": 2,
+        "clean_support": 2,
+        "both_support": 1,
+        "historically_admitted": 4,
+        "draws": 256,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 128
+      },
+      "piper|final|short": {
+        "rendered": 4,
+        "native": 0,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 0,
+        "draws": 0,
+        "unique_drawn": 0,
+        "draws_posthoc_clean_supported": 0
+      },
+      "piper|contrast=G/V": {
+        "rendered": 4,
+        "native": 0,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 0,
+        "draws": 0,
+        "unique_drawn": 0,
+        "draws_posthoc_clean_supported": 0
+      },
+      "piper|onset|long": {
+        "rendered": 4,
+        "native": 0,
+        "observer_clean": 0,
+        "observer_noise": 1,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 0,
+        "draws": 0,
+        "unique_drawn": 0,
+        "draws_posthoc_clean_supported": 0
+      },
+      "piper|contrast=B/HH": {
+        "rendered": 4,
+        "native": 0,
+        "observer_clean": 0,
+        "observer_noise": 1,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 0,
+        "draws": 0,
+        "unique_drawn": 0,
+        "draws_posthoc_clean_supported": 0
+      },
+      "piper|medial|long": {
+        "rendered": 4,
+        "native": 0,
+        "observer_clean": 3,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 0,
+        "draws": 0,
+        "unique_drawn": 0,
+        "draws_posthoc_clean_supported": 0
+      },
+      "piper|contrast=AA/IY": {
+        "rendered": 4,
+        "native": 0,
+        "observer_clean": 3,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 0,
+        "draws": 0,
+        "unique_drawn": 0,
+        "draws_posthoc_clean_supported": 0
+      },
+      "piper|final|long": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 256,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 64
+      },
+      "piper|contrast=Z/T": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 256,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 64
+      },
+      "kitten": {
+        "rendered": 24,
+        "native": 24,
+        "observer_clean": 15,
+        "observer_noise": 5,
+        "clean_support": 15,
+        "both_support": 4,
+        "historically_admitted": 24,
+        "draws": 768,
+        "unique_drawn": 24,
+        "draws_posthoc_clean_supported": 480
+      },
+      "kitten|voice0": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 7,
+        "observer_noise": 1,
+        "clean_support": 7,
+        "both_support": 1,
+        "historically_admitted": 12,
+        "draws": 384,
+        "unique_drawn": 12,
+        "draws_posthoc_clean_supported": 224
+      },
+      "kitten|carrier0": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 8,
+        "observer_noise": 1,
+        "clean_support": 8,
+        "both_support": 1,
+        "historically_admitted": 12,
+        "draws": 384,
+        "unique_drawn": 12,
+        "draws_posthoc_clean_supported": 256
+      },
+      "kitten|voice0|carrier0": {
+        "rendered": 6,
+        "native": 6,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0,
+        "historically_admitted": 6,
+        "draws": 192,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 128
+      },
+      "kitten|onset|short": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 2,
+        "clean_support": 3,
+        "both_support": 2,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 96
+      },
+      "kitten|contrast=IH/OW": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 2,
+        "clean_support": 3,
+        "both_support": 2,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 96
+      },
+      "kitten|voice1": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 8,
+        "observer_noise": 4,
+        "clean_support": 8,
+        "both_support": 3,
+        "historically_admitted": 12,
+        "draws": 384,
+        "unique_drawn": 12,
+        "draws_posthoc_clean_supported": 256
+      },
+      "kitten|voice1|carrier0": {
+        "rendered": 6,
+        "native": 6,
+        "observer_clean": 4,
+        "observer_noise": 1,
+        "clean_support": 4,
+        "both_support": 1,
+        "historically_admitted": 6,
+        "draws": 192,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 128
+      },
+      "kitten|carrier1": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 7,
+        "observer_noise": 4,
+        "clean_support": 7,
+        "both_support": 3,
+        "historically_admitted": 12,
+        "draws": 384,
+        "unique_drawn": 12,
+        "draws_posthoc_clean_supported": 224
+      },
+      "kitten|voice0|carrier1": {
+        "rendered": 6,
+        "native": 6,
+        "observer_clean": 3,
+        "observer_noise": 1,
+        "clean_support": 3,
+        "both_support": 1,
+        "historically_admitted": 6,
+        "draws": 192,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 96
+      },
+      "kitten|voice1|carrier1": {
+        "rendered": 6,
+        "native": 6,
+        "observer_clean": 4,
+        "observer_noise": 3,
+        "clean_support": 4,
+        "both_support": 2,
+        "historically_admitted": 6,
+        "draws": 192,
+        "unique_drawn": 6,
+        "draws_posthoc_clean_supported": 128
+      },
+      "kitten|medial|short": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 2,
+        "clean_support": 3,
+        "both_support": 2,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 96
+      },
+      "kitten|contrast=AE/EY": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 2,
+        "clean_support": 3,
+        "both_support": 2,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 96
+      },
+      "kitten|final|short": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 128
+      },
+      "kitten|contrast=G/V": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 128
+      },
+      "kitten|onset|long": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 0,
+        "observer_noise": 1,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 0
+      },
+      "kitten|contrast=B/HH": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 0,
+        "observer_noise": 1,
+        "clean_support": 0,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 0
+      },
+      "kitten|medial|long": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 128
+      },
+      "kitten|contrast=AA/IY": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 128
+      },
+      "kitten|final|long": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 32
+      },
+      "kitten|contrast=Z/T": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0,
+        "historically_admitted": 4,
+        "draws": 128,
+        "unique_drawn": 4,
+        "draws_posthoc_clean_supported": 32
+      }
+    },
+    "families": [
+      {
+        "family": 0,
+        "position": "onset",
+        "length": 3,
+        "contrast": [
+          "IH",
+          "OW"
+        ],
+        "native_cells": 8,
+        "clean_cells": 4,
+        "both_cells": 2
+      },
+      {
+        "family": 1,
+        "position": "medial",
+        "length": 3,
+        "contrast": [
+          "AE",
+          "EY"
+        ],
+        "native_cells": 8,
+        "clean_cells": 5,
+        "both_cells": 3
+      },
+      {
+        "family": 2,
+        "position": "final",
+        "length": 3,
+        "contrast": [
+          "G",
+          "V"
+        ],
+        "native_cells": 4,
+        "clean_cells": 4,
+        "both_cells": 0
+      },
+      {
+        "family": 3,
+        "position": "onset",
+        "length": 5,
+        "contrast": [
+          "B",
+          "HH"
+        ],
+        "native_cells": 4,
+        "clean_cells": 0,
+        "both_cells": 0
+      },
+      {
+        "family": 4,
+        "position": "medial",
+        "length": 5,
+        "contrast": [
+          "AA",
+          "IY"
+        ],
+        "native_cells": 4,
+        "clean_cells": 4,
+        "both_cells": 0
+      },
+      {
+        "family": 5,
+        "position": "final",
+        "length": 5,
+        "contrast": [
+          "Z",
+          "T"
+        ],
+        "native_cells": 8,
+        "clean_cells": 2,
+        "both_cells": 0
+      }
+    ]
+  },
+  "new": {
+    "rendered_pairs": 144,
+    "native_complete": 18,
+    "clean_complete": 3,
+    "both_complete": 0,
+    "group": {
+      "piper": {
+        "rendered": 72,
+        "native": 72,
+        "observer_clean": 35,
+        "observer_noise": 6,
+        "clean_support": 35,
+        "both_support": 5
+      },
+      "piper|voice0": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 15,
+        "observer_noise": 2,
+        "clean_support": 15,
+        "both_support": 2
+      },
+      "piper|carrier0": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 19,
+        "observer_noise": 1,
+        "clean_support": 19,
+        "both_support": 1
+      },
+      "piper|voice0|carrier0": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 8,
+        "observer_noise": 0,
+        "clean_support": 8,
+        "both_support": 0
+      },
+      "piper|onset|short": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0
+      },
+      "piper|contrast=P/S": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 0,
+        "clean_support": 3,
+        "both_support": 0
+      },
+      "piper|voice1": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 20,
+        "observer_noise": 4,
+        "clean_support": 20,
+        "both_support": 3
+      },
+      "piper|voice1|carrier0": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 11,
+        "observer_noise": 1,
+        "clean_support": 11,
+        "both_support": 1
+      },
+      "piper|carrier1": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 16,
+        "observer_noise": 5,
+        "clean_support": 16,
+        "both_support": 4
+      },
+      "piper|voice0|carrier1": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 7,
+        "observer_noise": 2,
+        "clean_support": 7,
+        "both_support": 2
+      },
+      "piper|voice1|carrier1": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 9,
+        "observer_noise": 3,
+        "clean_support": 9,
+        "both_support": 2
+      },
+      "piper|medial|short": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 5,
+        "observer_noise": 1,
+        "clean_support": 5,
+        "both_support": 1
+      },
+      "piper|contrast=EY/ER": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0
+      },
+      "piper|final|short": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 5,
+        "observer_noise": 1,
+        "clean_support": 5,
+        "both_support": 0
+      },
+      "piper|contrast=JH/M": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 1,
+        "clean_support": 1,
+        "both_support": 0
+      },
+      "piper|onset|long": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 8,
+        "observer_noise": 1,
+        "clean_support": 8,
+        "both_support": 1
+      },
+      "piper|contrast=F/Y": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 2,
+        "observer_noise": 0,
+        "clean_support": 2,
+        "both_support": 0
+      },
+      "piper|medial|long": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 7,
+        "observer_noise": 0,
+        "clean_support": 7,
+        "both_support": 0
+      },
+      "piper|contrast=N/NG": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 0,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0
+      },
+      "piper|final|long": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 6,
+        "observer_noise": 3,
+        "clean_support": 6,
+        "both_support": 3
+      },
+      "piper|contrast=Z/IY": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 3,
+        "clean_support": 4,
+        "both_support": 3
+      },
+      "piper|contrast=B/W": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 0,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0
+      },
+      "piper|contrast=L/R": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 0,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0
+      },
+      "piper|contrast=TH/UW": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0
+      },
+      "piper|contrast=P/T": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 0,
+        "clean_support": 3,
+        "both_support": 0
+      },
+      "piper|contrast=AE/AH": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 0,
+        "clean_support": 3,
+        "both_support": 0
+      },
+      "piper|contrast=D/Z": {
+        "rendered": 8,
+        "native": 8,
+        "observer_clean": 2,
+        "observer_noise": 0,
+        "clean_support": 2,
+        "both_support": 0
+      },
+      "kitten": {
+        "rendered": 72,
+        "native": 72,
+        "observer_clean": 53,
+        "observer_noise": 23,
+        "clean_support": 53,
+        "both_support": 21
+      },
+      "kitten|voice0": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 26,
+        "observer_noise": 3,
+        "clean_support": 26,
+        "both_support": 3
+      },
+      "kitten|carrier0": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 27,
+        "observer_noise": 12,
+        "clean_support": 27,
+        "both_support": 11
+      },
+      "kitten|voice0|carrier0": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 14,
+        "observer_noise": 1,
+        "clean_support": 14,
+        "both_support": 1
+      },
+      "kitten|onset|short": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 8,
+        "observer_noise": 2,
+        "clean_support": 8,
+        "both_support": 2
+      },
+      "kitten|contrast=P/S": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 1,
+        "clean_support": 3,
+        "both_support": 1
+      },
+      "kitten|voice1": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 27,
+        "observer_noise": 20,
+        "clean_support": 27,
+        "both_support": 18
+      },
+      "kitten|voice1|carrier0": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 13,
+        "observer_noise": 11,
+        "clean_support": 13,
+        "both_support": 10
+      },
+      "kitten|carrier1": {
+        "rendered": 36,
+        "native": 36,
+        "observer_clean": 26,
+        "observer_noise": 11,
+        "clean_support": 26,
+        "both_support": 10
+      },
+      "kitten|voice0|carrier1": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 12,
+        "observer_noise": 2,
+        "clean_support": 12,
+        "both_support": 2
+      },
+      "kitten|voice1|carrier1": {
+        "rendered": 18,
+        "native": 18,
+        "observer_clean": 14,
+        "observer_noise": 9,
+        "clean_support": 14,
+        "both_support": 8
+      },
+      "kitten|medial|short": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 10,
+        "observer_noise": 5,
+        "clean_support": 10,
+        "both_support": 5
+      },
+      "kitten|contrast=EY/ER": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 2,
+        "clean_support": 4,
+        "both_support": 2
+      },
+      "kitten|final|short": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 8,
+        "observer_noise": 4,
+        "clean_support": 8,
+        "both_support": 2
+      },
+      "kitten|contrast=JH/M": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 1,
+        "clean_support": 4,
+        "both_support": 1
+      },
+      "kitten|onset|long": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 12,
+        "observer_noise": 8,
+        "clean_support": 12,
+        "both_support": 8
+      },
+      "kitten|contrast=F/Y": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 4,
+        "clean_support": 4,
+        "both_support": 4
+      },
+      "kitten|medial|long": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 8,
+        "observer_noise": 1,
+        "clean_support": 8,
+        "both_support": 1
+      },
+      "kitten|contrast=N/NG": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 0,
+        "observer_noise": 0,
+        "clean_support": 0,
+        "both_support": 0
+      },
+      "kitten|final|long": {
+        "rendered": 12,
+        "native": 12,
+        "observer_clean": 7,
+        "observer_noise": 3,
+        "clean_support": 7,
+        "both_support": 3
+      },
+      "kitten|contrast=Z/IY": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 2,
+        "clean_support": 4,
+        "both_support": 2
+      },
+      "kitten|contrast=B/W": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0
+      },
+      "kitten|contrast=L/R": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 2,
+        "observer_noise": 1,
+        "clean_support": 2,
+        "both_support": 1
+      },
+      "kitten|contrast=TH/UW": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 1,
+        "clean_support": 4,
+        "both_support": 1
+      },
+      "kitten|contrast=P/T": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 2,
+        "clean_support": 4,
+        "both_support": 2
+      },
+      "kitten|contrast=AE/AH": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 1,
+        "clean_support": 4,
+        "both_support": 1
+      },
+      "kitten|contrast=D/Z": {
+        "rendered": 8,
+        "native": 8,
+        "observer_clean": 3,
+        "observer_noise": 1,
+        "clean_support": 3,
+        "both_support": 1
+      },
+      "piper|contrast=N/T": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 1,
+        "observer_noise": 0,
+        "clean_support": 1,
+        "both_support": 0
+      },
+      "piper|contrast=AY/OW": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 1,
+        "clean_support": 4,
+        "both_support": 1
+      },
+      "piper|contrast=F/N": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 0,
+        "clean_support": 3,
+        "both_support": 0
+      },
+      "piper|contrast=CH/R": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 3,
+        "observer_noise": 1,
+        "clean_support": 3,
+        "both_support": 1
+      },
+      "piper|contrast=D/V": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0
+      },
+      "kitten|contrast=N/T": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 1,
+        "clean_support": 4,
+        "both_support": 1
+      },
+      "kitten|contrast=AY/OW": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 2,
+        "clean_support": 4,
+        "both_support": 2
+      },
+      "kitten|contrast=F/N": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 0,
+        "observer_noise": 2,
+        "clean_support": 0,
+        "both_support": 0
+      },
+      "kitten|contrast=CH/R": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 2,
+        "clean_support": 4,
+        "both_support": 2
+      },
+      "kitten|contrast=D/V": {
+        "rendered": 4,
+        "native": 4,
+        "observer_clean": 4,
+        "observer_noise": 0,
+        "clean_support": 4,
+        "both_support": 0
+      }
+    },
+    "families": [
+      {
+        "family": 0,
+        "position": "onset",
+        "length": 3,
+        "contrast": [
+          "P",
+          "S"
+        ],
+        "native_cells": 8,
+        "clean_cells": 6,
+        "both_cells": 1
+      },
+      {
+        "family": 1,
+        "position": "medial",
+        "length": 3,
+        "contrast": [
+          "EY",
+          "ER"
+        ],
+        "native_cells": 8,
+        "clean_cells": 5,
+        "both_cells": 2
+      },
+      {
+        "family": 2,
+        "position": "final",
+        "length": 3,
+        "contrast": [
+          "JH",
+          "M"
+        ],
+        "native_cells": 8,
+        "clean_cells": 5,
+        "both_cells": 1
+      },
+      {
+        "family": 3,
+        "position": "onset",
+        "length": 4,
+        "contrast": [
+          "F",
+          "Y"
+        ],
+        "native_cells": 8,
+        "clean_cells": 6,
+        "both_cells": 4
+      },
+      {
+        "family": 4,
+        "position": "medial",
+        "length": 4,
+        "contrast": [
+          "N",
+          "NG"
+        ],
+        "native_cells": 8,
+        "clean_cells": 0,
+        "both_cells": 0
+      },
+      {
+        "family": 5,
+        "position": "final",
+        "length": 4,
+        "contrast": [
+          "Z",
+          "IY"
+        ],
+        "native_cells": 8,
+        "clean_cells": 8,
+        "both_cells": 5
+      },
+      {
+        "family": 6,
+        "position": "onset",
+        "length": 3,
+        "contrast": [
+          "B",
+          "W"
+        ],
+        "native_cells": 8,
+        "clean_cells": 1,
+        "both_cells": 0
+      },
+      {
+        "family": 7,
+        "position": "medial",
+        "length": 3,
+        "contrast": [
+          "L",
+          "R"
+        ],
+        "native_cells": 8,
+        "clean_cells": 2,
+        "both_cells": 1
+      },
+      {
+        "family": 8,
+        "position": "final",
+        "length": 3,
+        "contrast": [
+          "TH",
+          "UW"
+        ],
+        "native_cells": 8,
+        "clean_cells": 5,
+        "both_cells": 1
+      },
+      {
+        "family": 9,
+        "position": "onset",
+        "length": 4,
+        "contrast": [
+          "P",
+          "T"
+        ],
+        "native_cells": 8,
+        "clean_cells": 7,
+        "both_cells": 2
+      },
+      {
+        "family": 10,
+        "position": "medial",
+        "length": 4,
+        "contrast": [
+          "AE",
+          "AH"
+        ],
+        "native_cells": 8,
+        "clean_cells": 7,
+        "both_cells": 1
+      },
+      {
+        "family": 11,
+        "position": "final",
+        "length": 5,
+        "contrast": [
+          "D",
+          "Z"
+        ],
+        "native_cells": 8,
+        "clean_cells": 0,
+        "both_cells": 0
+      },
+      {
+        "family": 12,
+        "position": "onset",
+        "length": 3,
+        "contrast": [
+          "N",
+          "T"
+        ],
+        "native_cells": 8,
+        "clean_cells": 5,
+        "both_cells": 1
+      },
+      {
+        "family": 13,
+        "position": "medial",
+        "length": 3,
+        "contrast": [
+          "AY",
+          "OW"
+        ],
+        "native_cells": 8,
+        "clean_cells": 8,
+        "both_cells": 3
+      },
+      {
+        "family": 14,
+        "position": "final",
+        "length": 3,
+        "contrast": [
+          "F",
+          "N"
+        ],
+        "native_cells": 8,
+        "clean_cells": 3,
+        "both_cells": 0
+      },
+      {
+        "family": 15,
+        "position": "onset",
+        "length": 4,
+        "contrast": [
+          "CH",
+          "R"
+        ],
+        "native_cells": 8,
+        "clean_cells": 7,
+        "both_cells": 3
+      },
+      {
+        "family": 16,
+        "position": "medial",
+        "length": 5,
+        "contrast": [
+          "D",
+          "V"
+        ],
+        "native_cells": 8,
+        "clean_cells": 8,
+        "both_cells": 0
+      },
+      {
+        "family": 17,
+        "position": "final",
+        "length": 6,
+        "contrast": [
+          "D",
+          "Z"
+        ],
+        "native_cells": 8,
+        "clean_cells": 5,
+        "both_cells": 1
+      }
+    ],
+    "complete_native_families": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "complete_clean_families": [
+      5,
+      13,
+      16
+    ],
+    "complete_both_families": []
+  },
+  "batches": {
+    "train": {
+      "pairs": 96,
+      "native": 96,
+      "clean_support": 52,
+      "both_support": 18,
+      "complete_clean": 1
+    },
+    "train2": {
+      "pairs": 48,
+      "native": 48,
+      "clean_support": 36,
+      "both_support": 8,
+      "complete_clean": 2
+    }
+  },
+  "candidate": {
+    "schedule_sha": "09894cfb710f4f194872a3f8df0162a7563389807b7762cb5cd9838b5bcca916",
+    "steps": 192,
+    "root_stats": {
+      "piper": {
+        "pool": 249,
+        "unique": 249,
+        "min_draws": 2,
+        "max_draws": 3,
+        "draws": 576,
+        "by_source": {
+          "old": {
+            "unique": 225,
+            "draws": 518
+          },
+          "previous_crossed": {
+            "unique": 12,
+            "draws": 28
+          },
+          "new_complete": {
+            "unique": 12,
+            "draws": 30
+          }
+        }
+      },
+      "kitten": {
+        "pool": 324,
+        "unique": 324,
+        "min_draws": 1,
+        "max_draws": 2,
+        "draws": 576,
+        "by_source": {
+          "old": {
+            "unique": 288,
+            "draws": 515
+          },
+          "previous_crossed": {
+            "unique": 24,
+            "draws": 43
+          },
+          "new_complete": {
+            "unique": 12,
+            "draws": 18
+          }
+        }
+      }
+    },
+    "executed": false,
+    "strict_new_pairs": 24,
+    "fit_status": "NOT_RUN"
+  }
+}

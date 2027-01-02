@@ -1805,3 +1805,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1362 每音素瓶颈序列模型](local_phone/bottleneck/BOTTLENECK.zh-CN.md)：因果完整路径学习与 C11 解码验证。
 
 - [V1363 最短音素路径依赖诊断](local_phone/duration_dependency/DURATION.zh-CN.md)：精确可行边与同端点时长约束。
+
+- [V1364 交叉训练语料准入均衡](local_phone/admission/ADMISSION.zh-CN.md)：真实合成、识别证据及无过采样调度。
