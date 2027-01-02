@@ -4,7 +4,7 @@
   "repository_base": "6b49f001417a2d4a45d28c654ea21563ea2fe589",
   "version_span": [
     8,
-    1372
+    1373
   ],
   "policy": {
     "training": "SYNTHETIC_ONLY",
@@ -17077,6 +17077,22 @@
         "64连续流前向，同一16流/臂691.36s，CAL/LOCKED独立词族，CAL max负峰固定，4臂LOCKED0/96可覆盖，CAL仅conditioned/consistency各1/96，非回调FAR。C11 floor 19743frames/789720 cells/629calls max1.907e-6 state164B；5 tests PASS；x86 23400/25960params，93600/103840weights bytes，非ARM。聚合 SHA 9c23576577b34fee6cc5abacf36552b7be7fb5dab570d16f465f78e07f373696 / a517332f93ac179cc1fe2bdee876479a5fe19a199aa7aa110192944075ee74c9 / b0161f844b36dda5c5f3abed66f7783d7d94fdbd10ce8b5798c35e9efb3e8c79"
       ],
       "next_step": "保留因果噪声条件化代码为诊断/候选基线，不晋升；停止噪声地板继续调参，转向全序列声学监督与新的声源和训练标签可靠性。纯合成、V3不变、无真人/目标词训练、产品验收暂缓。"
+    },
+    {
+      "id": "V1373",
+      "versions": [
+        1373
+      ],
+      "title": "三根分层冻结板、完整句音素CTC及载句AX准入",
+      "scope": "EXPOSED_DEVELOPMENT",
+      "decision": "RESEARCH_ONLY",
+      "observations": [
+        "Base 402e06cb0003c43daeede72f866868b3fb901edb；更正V1372几何/intent alias与2:1 schedule。48全新族、96词/path、38phones，排除1156词708paths；每split 3position×2length（3–4/5–8）×2status，TRAIN每格2、CAL/LOCKED每格1，exact3曾在渲染前失败。Piper673/675/677 native text、KittenEdith/Otis/Eleanor injected、FliteRMS/SLT/AWB native text+Segment；576orig1152views，clean TDT576实际。TRAIN48 pairs/root联合准入25/34/20，actual cells12/12/10，CAL11/12/5，LOCKED10/12/7；Flite重复marks同、PCM不同max7108LSB，独立原PCM绑定。",
+        "历史573+新79对，2608views；所有old249/324与new25/34/20对实际抽中，五组各384 draws，3候选各384 updates7680呈现914322 valid frames。CTC exact new236 views(100/136/0)，AX carrier-only prospective full lexical & native path 64新增Flite视图，features/CE标签与schedule完全相同，CTC terms3072→4302。dense SHA 58c0528ec047dff3b7109216748aa41827c194824c42c2c00e0d703e30f27d4d；sequence 29c6c540a225bc029c1d7d6044d3ff86fb7d0597f5afbe88769b56fa64600f20；AX 83c5690d3998ee707eb04f22f20828edce71e1b1b577ee59175a9bd5379d3981；schedule 3988894d165bac93065d388a2f86c54be07ac2de7c279b3afc0ab1793135dc20。",
+        "LOCKED qualified CTC greedy phone edits/reference frozen/dense/sequence/AX Piper clean1.570/1.056/.568/.572 white5 1.744/1.139/.828/.767；Kitten clean1.488/.887/.632/.666 white5 2.037/2.224/1.485/1.577；Flite clean2.281/1.912/1.647/1.211 white5 2.228/1.691/1.435/1.170。完整词greedy0；2352学生forward10117904cells，48continuous forwards，1058.84s/arm，LOCKED四臂greedy0/144、CAL max-negative fixed peak0/144，CAL dense/AX各2，连续总greedy false4/0/1/2，非产品FAR。",
+        "23400params93600B unchanged；6 focused tests，x86 trunk forward非ARM；聚合 SHA bf3282b4118fa58915d45f60b8d1fc59a80392893023b1fa2a531e67705e3645 / 143c0428d5a3659eefa5b6a44f8bf0c4941547e0175861d2c35005dbf830ade8 / 637839949d2519a12616a3e65c63a20b903a04dd0b55ded9274c9b56c8e37e27。"
+      ],
+      "next_step": "扩大可靠全序列语料、多根多载句多声线，诊断greedy插入/删除/重复blank和完整关键词身份，独立全分层冻板与连续开放拒绝。保持V3纯合成非商业研究，暂缓产品验收，不晋升。"
     }
   ]
 }

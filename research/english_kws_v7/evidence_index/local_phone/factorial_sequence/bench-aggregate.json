@@ -1,0 +1,26 @@
+{
+  "scope": "x86 single-thread trunk only, not front end/ARM/SSC305",
+  "arms": {
+    "frozen": {
+      "params": 23400,
+      "weight_bytes": 93600,
+      "frames": 191,
+      "median_ms": 0.768233003327623,
+      "p95_ms": 1.3935585506260393
+    },
+    "dense": {
+      "params": 23400,
+      "weight_bytes": 93600,
+      "frames": 191,
+      "median_ms": 0.771507497120183,
+      "p95_ms": 1.2695944526058156
+    },
+    "sequence": {
+      "params": 23400,
+      "weight_bytes": 93600,
+      "frames": 191,
+      "median_ms": 0.816450992715545,
+      "p95_ms": 2.509470096993027
+    }
+  }
+}

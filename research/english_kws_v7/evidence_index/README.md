@@ -1823,3 +1823,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1371 固定释放候选残差反证](local_phone/released_slot/RESIDUAL.zh-CN.md)：真实同预算对照与失败机制。
 
 - [V1372 因果噪声地板条件化](local_phone/noise_floor/FLOOR.zh-CN.md)：真实同预算对照与失败机制。
+
+- [V1373 三根分层完整句监督](local_phone/factorial_sequence/FACTORIAL.zh-CN.md)：真实同预算对照与失败机制。

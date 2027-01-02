@@ -1,0 +1,124 @@
+{
+  "selection_sha": "279c40c89f228aaa64571cb89bdd46d3d7560e64cc530d13c711d5c84bf34cae",
+  "roots": {
+    "piper": {
+      "assets": {
+        "marked.onnx": "de70f1613610e38c32faced9f67aa1ea152e0357c5ff873d30406f5597064bd1",
+        "piper.json": "b471dc60d2d8335e819c393d196d6fbf792817f40051257b269878505bc9afb3"
+      },
+      "pcm_sha": "6e65d0541c0345da81ee64a64fdd04644c08674180d0040ddbe0fee134ab6227",
+      "manifest_sha": "9a28da65ded6f3a7cbb9c926cc4b0c6b4070fdfb57c5d138fcb1fc8b77c4df91",
+      "observer_sha": "fe64c84d20f0b7c03d239ae53d6fb568ee5041b83ac1134a559c1c00727d06c5",
+      "input_route": "native_text_G2P"
+    },
+    "kitten": {
+      "assets": {
+        "kitten_tts_2_pico_en.onnx": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+        "voices_en.npz": "48496124eef320b70ccf741d871e401889597d5e14e15e6b2116bdc6100f1a0c",
+        "vocab.json": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046"
+      },
+      "pcm_sha": "4eee299ccfeb57b3f023ba02c1763a9461c5535477cec02bb243de2d0fad61e7",
+      "manifest_sha": "ec26f60974e31c101955713c0abdcae012bfb90df9f49bc34f1f9ec5af3e0bae",
+      "observer_sha": "0d0031d770cec5d8ba6a8a5f9cd201c1887b9f56cd98317ae4db79fc7448bf65",
+      "input_route": "injected_ARPAbet"
+    },
+    "flite": {
+      "assets": {
+        "libflite.so.2.2": "490ffd91ee67acbe4279a6b736dafdacba7a88211985960282e27c0d2d7c6eaf",
+        "libflite_cmu_us_rms.so.2.2": "47d191b001ac15fa6e3b077b83c4ac2dc2e1938dd4e0ef7b66f87809eae5f903",
+        "libflite_cmu_us_slt.so.2.2": "bc025b00db2d651a244f66e85d80a234284921e8d141d96e3189d75839a7980a",
+        "libflite_cmu_us_awb.so.2.2": "1281b5b93ff265ee733bd4ad833629c15cc024138c25edbd65593b125d8e4023",
+        "libflite_usenglish.so.2.2": "bd46f4507c4cfd14a470ea4775778518af55d7ce9a688c77606607c3414b0357",
+        "libflite_cmulex.so.2.2": "0bbf45f1cdc8f045ea04723494e6f870fe695f9926e75a4c8c2c9916e3970bb8"
+      },
+      "pcm_sha": "0e72391c1e5e0ce56e47bc0de5bd99e4994b382b5ddb58f332d44a184e205f3b",
+      "manifest_sha": "5f154be946d3b1ab00295865d0afffe082d46e19132f8c6ad99efb87b48e733c",
+      "observer_sha": "ab35c4444a8f31a3b1108e597d62f473f39434a14e698e51b1d5e3245dd011cb",
+      "input_route": "native_text_G2P"
+    }
+  },
+  "groups": {
+    "piper|TRAIN": {
+      "pairs": 48,
+      "native_pair": 40,
+      "observer_pair": 29,
+      "admitted_pair": 25,
+      "native_roles": 84,
+      "observer_roles": 75,
+      "cells": 12
+    },
+    "piper|CAL": {
+      "pairs": 24,
+      "native_pair": 24,
+      "observer_pair": 17,
+      "admitted_pair": 17,
+      "native_roles": 48,
+      "observer_roles": 39,
+      "cells": 11
+    },
+    "piper|LOCKED": {
+      "pairs": 24,
+      "native_pair": 20,
+      "observer_pair": 20,
+      "admitted_pair": 16,
+      "native_roles": 42,
+      "observer_roles": 44,
+      "cells": 10
+    },
+    "kitten|TRAIN": {
+      "pairs": 48,
+      "native_pair": 48,
+      "observer_pair": 34,
+      "admitted_pair": 34,
+      "native_roles": 96,
+      "observer_roles": 77,
+      "cells": 12
+    },
+    "kitten|CAL": {
+      "pairs": 24,
+      "native_pair": 24,
+      "observer_pair": 22,
+      "admitted_pair": 22,
+      "native_roles": 48,
+      "observer_roles": 46,
+      "cells": 12
+    },
+    "kitten|LOCKED": {
+      "pairs": 24,
+      "native_pair": 24,
+      "observer_pair": 19,
+      "admitted_pair": 19,
+      "native_roles": 48,
+      "observer_roles": 43,
+      "cells": 12
+    },
+    "flite|TRAIN": {
+      "pairs": 48,
+      "native_pair": 40,
+      "observer_pair": 25,
+      "admitted_pair": 20,
+      "native_roles": 82,
+      "observer_roles": 68,
+      "cells": 10
+    },
+    "flite|CAL": {
+      "pairs": 24,
+      "native_pair": 16,
+      "observer_pair": 12,
+      "admitted_pair": 8,
+      "native_roles": 32,
+      "observer_roles": 32,
+      "cells": 5
+    },
+    "flite|LOCKED": {
+      "pairs": 24,
+      "native_pair": 20,
+      "observer_pair": 13,
+      "admitted_pair": 10,
+      "native_roles": 42,
+      "observer_roles": 34,
+      "cells": 7
+    }
+  },
+  "scope": "pair-atomic native body + unprompted clean TDT; not phonetic truth or product qualification"
+}

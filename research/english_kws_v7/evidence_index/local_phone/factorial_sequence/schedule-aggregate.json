@@ -1,0 +1,21 @@
+{
+  "scope": "actual schedule all three arms parity; prospective TRAIN-only carrier AX CTC inclusion, no feature/CE label changes",
+  "ctc_new_views": {
+    "flite": 64
+  },
+  "draws": {
+    "old_piper": 384,
+    "old_kitten": 384,
+    "new_piper": 384,
+    "new_kitten": 384,
+    "new_flite": 384
+  },
+  "unique_pairs": {
+    "old_piper": 249,
+    "old_kitten": 324,
+    "new_piper": 25,
+    "new_kitten": 34,
+    "new_flite": 20
+  },
+  "schedule_sha": "3988894d165bac93065d388a2f86c54be07ac2de7c279b3afc0ab1793135dc20"
+}
