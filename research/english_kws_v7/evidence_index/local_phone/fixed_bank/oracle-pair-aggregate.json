@@ -1,0 +1,2322 @@
+{
+  "compact|CAL|piper|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|clean|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|piper|clean|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|clean|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|clean|admitted|1|easy": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|clean|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|piper|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|admitted|1|easy": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|piper|white5|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|clean|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|clean|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|piper|white5|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|white5|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|white5|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|piper|white5|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|kitten|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 0,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 0,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|kitten|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|CAL|kitten|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "compact|LOCKED|kitten|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|kitten|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|kitten|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|admitted|0|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 0,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 0,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|admitted|0|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|CAL|flite|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|CAL|flite|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|CAL|flite|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|flite|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|admitted|0|same_prefix": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|admitted|1|same_prefix": {
+    "pairs": 1,
+    "win": 0,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|flite|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|flite|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 0,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|admitted|0|same_prefix": {
+    "pairs": 1,
+    "win": 0,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "compact|LOCKED|flite|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|admitted|1|same_prefix": {
+    "pairs": 1,
+    "win": 0,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|flite|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 0
+  },
+  "compact|LOCKED|flite|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "compact|LOCKED|flite|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|piper|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|clean|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|piper|clean|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|clean|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|clean|admitted|1|easy": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|piper|clean|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|piper|white5|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|piper|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|piper|white5|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|piper|white5|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|piper|white5|admitted|1|easy": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|piper|white5|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "tdt|LOCKED|piper|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|piper|clean|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|clean|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|clean|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|clean|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|clean|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|clean|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|white5|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|white5|admitted|0|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|white5|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|white5|admitted|1|cross_mix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|white5|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|piper|white5|admitted|1|opposite_positive": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|kitten|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|kitten|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|kitten|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|1|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|kitten|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|admitted|0|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|admitted|0|same_prefix": {
+    "pairs": 2,
+    "win": 1,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|admitted|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|CAL|flite|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|admitted|1|same_prefix": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "tdt|CAL|flite|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|admitted|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|CAL|flite|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|clean|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|admitted|0|same_prefix": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "tdt|LOCKED|flite|clean|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|clean|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|1|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|admitted|1|same_prefix": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "tdt|LOCKED|flite|clean|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|clean|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|clean|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|all|0|same_prefix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|all|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|all|0|easy": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|all|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|all|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|admitted|0|same_prefix": {
+    "pairs": 1,
+    "win": 1,
+    "same_sign_ref": 1
+  },
+  "tdt|LOCKED|flite|white5|admitted|0|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|admitted|0|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|admitted|0|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|admitted|0|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 3
+  },
+  "tdt|LOCKED|flite|white5|all|1|same_prefix": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|all|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|all|1|easy": {
+    "pairs": 3,
+    "win": 1,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|all|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|all|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|admitted|1|same_prefix": {
+    "pairs": 1,
+    "win": 0,
+    "same_sign_ref": 1
+  },
+  "tdt|LOCKED|flite|white5|admitted|1|cross_mix": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|admitted|1|easy": {
+    "pairs": 2,
+    "win": 2,
+    "same_sign_ref": 1
+  },
+  "tdt|LOCKED|flite|white5|admitted|1|carrier_only": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  },
+  "tdt|LOCKED|flite|white5|admitted|1|opposite_positive": {
+    "pairs": 3,
+    "win": 3,
+    "same_sign_ref": 2
+  }
+}

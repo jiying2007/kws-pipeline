@@ -1,0 +1,53 @@
+{
+  "scope": "derived from original sample clock proxy; not acoustic truth or first-callback reevaluation",
+  "groups": {
+    "base|global_same_bank": {
+      "permissive": 0,
+      "nominal_end_or_later": 0,
+      "early": 0,
+      "post80": 0
+    },
+    "base|per_query": {
+      "permissive": 2,
+      "nominal_end_or_later": 2,
+      "early": 0,
+      "post80": 0
+    },
+    "control|global_same_bank": {
+      "permissive": 0,
+      "nominal_end_or_later": 0,
+      "early": 0,
+      "post80": 0
+    },
+    "control|per_query": {
+      "permissive": 2,
+      "nominal_end_or_later": 1,
+      "early": 1,
+      "post80": 0
+    },
+    "occurrence|global_same_bank": {
+      "permissive": 1,
+      "nominal_end_or_later": 0,
+      "early": 1,
+      "post80": 0
+    },
+    "occurrence|per_query": {
+      "permissive": 3,
+      "nominal_end_or_later": 1,
+      "early": 2,
+      "post80": 0
+    },
+    "timing|global_same_bank": {
+      "permissive": 1,
+      "nominal_end_or_later": 0,
+      "early": 1,
+      "post80": 0
+    },
+    "timing|per_query": {
+      "permissive": 3,
+      "nominal_end_or_later": 1,
+      "early": 2,
+      "post80": 0
+    }
+  }
+}

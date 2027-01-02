@@ -1,0 +1,21 @@
+{
+  "scope": "C11 host head parity only; feature extraction not included, no ARM",
+  "arms": {
+    "compact": {
+      "examples": 256,
+      "max_abs_logit_err": 1.1920928955078125e-06,
+      "host_head_p50_us": 34.741,
+      "p99_us": 421.76179999999954,
+      "params": 32962,
+      "bytes": 131848
+    },
+    "tdt": {
+      "examples": 256,
+      "max_abs_logit_err": 1.430511474609375e-06,
+      "host_head_p50_us": 34.665,
+      "p99_us": 657.0545499999988,
+      "params": 32962,
+      "bytes": 131848
+    }
+  }
+}

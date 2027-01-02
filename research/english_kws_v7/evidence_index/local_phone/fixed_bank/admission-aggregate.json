@@ -1,0 +1,361 @@
+{
+  "scope": "intact TDT clean independent lexical proxy; native body not truth",
+  "actual": 324,
+  "assets": {
+    "encoder.int8.onnx": "928beda4b0aeebed5f577a60d7047a798228073fc3d32782ed3e7526f5760353",
+    "decoder.int8.onnx": "4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41",
+    "joiner.int8.onnx": "77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428",
+    "tokens.txt": "ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d"
+  },
+  "groups": {
+    "piper|CAL|positive|0": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "piper|CAL|positive|1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 2,
+      "admitted": 2
+    },
+    "piper|CAL|same_prefix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "piper|CAL|cross_mix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 5,
+      "admitted": 5
+    },
+    "piper|CAL|easy|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 2,
+      "admitted": 2
+    },
+    "piper|CAL|carrier_only|-1": {
+      "originals": 3,
+      "native": 0,
+      "body_exact": 3,
+      "admitted": 0
+    },
+    "piper|LOCKED|positive|0": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "piper|LOCKED|positive|1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 2,
+      "admitted": 2
+    },
+    "piper|LOCKED|same_prefix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 4,
+      "admitted": 4
+    },
+    "piper|LOCKED|cross_mix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "piper|LOCKED|easy|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 2,
+      "admitted": 2
+    },
+    "piper|LOCKED|carrier_only|-1": {
+      "originals": 3,
+      "native": 0,
+      "body_exact": 3,
+      "admitted": 0
+    },
+    "piper|TRAIN|positive|0": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "piper|TRAIN|positive|1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 4,
+      "admitted": 4
+    },
+    "piper|TRAIN|same_prefix|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 8,
+      "admitted": 8
+    },
+    "piper|TRAIN|cross_mix|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 12,
+      "admitted": 12
+    },
+    "piper|TRAIN|easy|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "piper|TRAIN|carrier_only|-1": {
+      "originals": 6,
+      "native": 0,
+      "body_exact": 6,
+      "admitted": 0
+    },
+    "kitten|CAL|positive|0": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|CAL|positive|1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|CAL|same_prefix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "kitten|CAL|cross_mix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "kitten|CAL|easy|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|CAL|carrier_only|-1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|LOCKED|positive|0": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|LOCKED|positive|1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|LOCKED|same_prefix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 4,
+      "admitted": 4
+    },
+    "kitten|LOCKED|cross_mix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "kitten|LOCKED|easy|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|LOCKED|carrier_only|-1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "kitten|TRAIN|positive|0": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "kitten|TRAIN|positive|1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "kitten|TRAIN|same_prefix|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 9,
+      "admitted": 9
+    },
+    "kitten|TRAIN|cross_mix|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 12,
+      "admitted": 12
+    },
+    "kitten|TRAIN|easy|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "kitten|TRAIN|carrier_only|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "flite|CAL|positive|0": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|CAL|positive|1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|CAL|same_prefix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|CAL|cross_mix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 5,
+      "admitted": 5
+    },
+    "flite|CAL|easy|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|CAL|carrier_only|-1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|LOCKED|positive|0": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|LOCKED|positive|1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|LOCKED|same_prefix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 2,
+      "admitted": 2
+    },
+    "flite|LOCKED|cross_mix|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "flite|LOCKED|easy|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 2,
+      "admitted": 2
+    },
+    "flite|LOCKED|carrier_only|-1": {
+      "originals": 3,
+      "native": 3,
+      "body_exact": 3,
+      "admitted": 3
+    },
+    "flite|TRAIN|positive|0": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 5,
+      "admitted": 5
+    },
+    "flite|TRAIN|positive|1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    },
+    "flite|TRAIN|same_prefix|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 7,
+      "admitted": 7
+    },
+    "flite|TRAIN|cross_mix|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 9,
+      "admitted": 9
+    },
+    "flite|TRAIN|easy|-1": {
+      "originals": 12,
+      "native": 12,
+      "body_exact": 5,
+      "admitted": 5
+    },
+    "flite|TRAIN|carrier_only|-1": {
+      "originals": 6,
+      "native": 6,
+      "body_exact": 6,
+      "admitted": 6
+    }
+  },
+  "manifest_sha": "7fc6351ad5913a07fc95a1afcad241e1799804c68d19bfaef974d6af7371ee8b",
+  "audio_sha": "fb3ac63325fdcd445419eee14184ef174d29c120c8ff831571968d4b70c22ff5",
+  "selection_sha": "56ca0f7de280678105c959cfea9825834310da0a314344ac1347fe649a1990a6",
+  "synthesis_assets": {
+    "piper": {
+      "marked.onnx": "de70f1613610e38c32faced9f67aa1ea152e0357c5ff873d30406f5597064bd1",
+      "piper.json": "b471dc60d2d8335e819c393d196d6fbf792817f40051257b269878505bc9afb3"
+    },
+    "kitten": {
+      "kitten_tts_2_pico_en.onnx": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+      "voices_en.npz": "48496124eef320b70ccf741d871e401889597d5e14e15e6b2116bdc6100f1a0c",
+      "vocab.json": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046"
+    },
+    "flite": {
+      "libflite.so.2.2": "490ffd91ee67acbe4279a6b736dafdacba7a88211985960282e27c0d2d7c6eaf",
+      "libflite_cmu_us_rms.so.2.2": "47d191b001ac15fa6e3b077b83c4ac2dc2e1938dd4e0ef7b66f87809eae5f903",
+      "libflite_cmu_us_slt.so.2.2": "bc025b00db2d651a244f66e85d80a234284921e8d141d96e3189d75839a7980a",
+      "libflite_cmu_us_awb.so.2.2": "1281b5b93ff265ee733bd4ad833629c15cc024138c25edbd65593b125d8e4023",
+      "libflite_cmu_us_kal16.so.2.2": "8f701f8618eda9b912ba249ddecda3f9f4af8148072c9df8f9e82e16b84cabd3",
+      "libflite_usenglish.so.2.2": "bd46f4507c4cfd14a470ea4775778518af55d7ce9a688c77606607c3414b0357",
+      "libflite_cmulex.so.2.2": "0bbf45f1cdc8f045ea04723494e6f870fe695f9926e75a4c8c2c9916e3970bb8"
+    }
+  },
+  "rails": 0,
+  "views": 648
+}

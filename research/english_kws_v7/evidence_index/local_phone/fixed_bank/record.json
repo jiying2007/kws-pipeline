@@ -1,0 +1,16 @@
+{
+  "id": "V1377",
+  "versions": [
+    1377
+  ],
+  "title": "两普通固定短语直接分类：同PCM轻量隐藏与强TDT表征对照",
+  "scope": "EXPOSED_DEVELOPMENT",
+  "decision": "RESEARCH_ONLY",
+  "observations": [
+    "Base 07f939fe995f403ca2471f9cd4c7e850feee9220；V1376全局宽松0/0/1/1均0 nominal end-or-later，保留原结果。普通固定两短语及same-prefix/cross-mix/easy/carrier negatives，TRAIN2声线/root，CAL/LOCKED1，各3互斥模板，324真合成648PCM零rail，324clean TDT。624 oracle+24 lexical absence-only fallback+746 physical prefix，1394主forward/表征。TDT 128 mel official contract/no future tail，INT8 batch diff .0495/.0671/.0704，singleton parity0. 250 TRAIN同标签，256updates/4608presentations各，same 32962param head (TDT PCA64 TRAIN only)。",
+    "Compact head SHA 48ff004845a1ce9cd2a019cb048a46392246b08914eb03a6ba8bf4df65e7b119；TDT b646e06f74ef0bc2d1b1b0e39bdf1a09b6a5e17a5a3c0cb4af86b1f015b9c98e；schedule 2380b9701182e8d46e89dc56d6f160de09052af769756d4c9496f5e20970b0be；distinct250. CAL negative max transfer LOCKED oracle compact clean0/18 noisy1/18 vs TDT17/18,7/18；negative compact0/63,4/63 vs TDT1/63,2/63,other heads0. Matched noisy same-prefix9→14/18, crossmix14→17/18. Strong frozen representation helps, not proof of theoretical upper bound.",
+    "Actual PCM release every320ms fixed only ctx1, LOCKED 56.455s/6intents each condition. compact strict first clean0/noisy0, early1/0; TDT clean4/6 (2 post80/native-qualified) and noisy1/6 (14.3ms uncertain), early1/2, nominal absent3/6. P95 clean276.6ms only4 matches. Not product FAR, no promotion. C11 host head 512 parity max1.19e-6/1.43e-6, params32962/131848B,3 tests pass. Strong teacher ~652MB not SSC305.",
+    "Aggregate SHA eae715af4521f053d911a1a1f62649dab3d4212e2c0901145fe8922772b70f9b / 43cce0e1b90a63af323c4deba25637224ee6b154e645be0a59f95fcbc33ba500 / cffe38a9687e88be0ca9ebcb79e99dcea5c28da9d78436b68a1f479fd0f28375 / bca81bbbf1b281536522a3932c5037e559af1036e49e5ef72908f52f753c72a2 / b8b089049343b22cf00aa9953acdf6633c280fcf3ccc5ef9f64a46d74d457d34 / f682f70f180e6224f7d9c91eae204781c6574e7363987f846d36e3f1d3c20b1b"
+  ],
+  "next_step": "优先专用词分类的强教师蒸馏到可部署compact，训练真实prefix与完整词窗对照，新的普通固定词与independent CAL/LOCKED streaming same bank；抑制早/重/缺失回调。V3纯合成非商业，真人与实际目标音频禁止TRAIN，暂缓产品验收，双词保留。"
+}

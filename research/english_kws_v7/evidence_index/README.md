@@ -1831,3 +1831,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1375 独立载句与词位置对照](local_phone/context_transfer/CONTEXT.zh-CN.md)：真实同预算对照与失败机制。
 
 - [V1376 出现概率与完成时序监督](local_phone/occurrence_training/OCCURRENCE.zh-CN.md)：真实同预算对照与失败机制。
+
+- [V1377 固定普通短语识别与表征对照](local_phone/fixed_bank/FIXED-BANK.zh-CN.md)：真实同预算对照与失败机制。

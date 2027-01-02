@@ -1,0 +1,1847 @@
+{
+  "scope": "ordinary fixed two-phrase synthetic pilot; oracle privileged, fixed crop physical prefixes only. CAL same bank negative calibration. strict nominal postend not acoustic truth or product FAR",
+  "groups": {
+    "compact|CAL|piper|clean|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 3,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 4
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|CAL|piper|clean|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 2,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 3
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 15
+    },
+    "compact|CAL|piper|white5|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|CAL|piper|white5|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 15
+    },
+    "compact|CAL|kitten|clean|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 1,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|CAL|kitten|clean|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 1,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 24
+    },
+    "compact|CAL|kitten|white5|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 3,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 3
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|CAL|kitten|white5|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 3,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 3
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 24
+    },
+    "compact|CAL|flite|clean|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|CAL|flite|clean|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 20
+    },
+    "compact|CAL|flite|white5|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 2
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|CAL|flite|white5|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 2
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 20
+    },
+    "compact|LOCKED|piper|clean|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 0
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|LOCKED|piper|clean|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 0
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 17
+    },
+    "compact|LOCKED|piper|white5|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|LOCKED|piper|white5|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 17
+    },
+    "compact|LOCKED|kitten|clean|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|LOCKED|kitten|clean|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 22
+    },
+    "compact|LOCKED|kitten|white5|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|LOCKED|kitten|white5|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 1
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 22
+    },
+    "compact|LOCKED|flite|clean|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 3
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|LOCKED|flite|clean|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 3
+        },
+        "same_prefix": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 19
+    },
+    "compact|LOCKED|flite|white5|all": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 1,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 3
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 2,
+          "either_gt_zero": 4
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 2,
+          "either_gt_zero": 3
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "compact|LOCKED|flite|white5|admitted": {
+      "oracle_threshold": [
+        3.411768674850464,
+        1.176859974861145
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 1,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 3
+        },
+        "same_prefix": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 2,
+          "either_gt_zero": 3
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 19
+    },
+    "tdt|CAL|piper|clean|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 5,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 6
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|CAL|piper|clean|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 4,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 15
+    },
+    "tdt|CAL|piper|white5|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 4
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|CAL|piper|white5|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 3
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 15
+    },
+    "tdt|CAL|kitten|clean|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 3,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|CAL|kitten|clean|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 3,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 24
+    },
+    "tdt|CAL|kitten|white5|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 5,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|CAL|kitten|white5|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 5,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 24
+    },
+    "tdt|CAL|flite|clean|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 5,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|CAL|flite|clean|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 5,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 20
+    },
+    "tdt|CAL|flite|white5|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 4
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|CAL|flite|white5|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "cross_mix": {
+          "n": 5,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 20
+    },
+    "tdt|LOCKED|piper|clean|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 5,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 6
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 3
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|LOCKED|piper|clean|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 4,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 17
+    },
+    "tdt|LOCKED|piper|white5|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 5,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 6
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 3
+        },
+        "carrier_only_fallback": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|LOCKED|piper|white5|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 5,
+          "target_pass": 4,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 17
+    },
+    "tdt|LOCKED|kitten|clean|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 6,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 6
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 3
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|LOCKED|kitten|clean|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 6,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 6
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 22
+    },
+    "tdt|LOCKED|kitten|white5|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 4
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 4
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|LOCKED|kitten|white5|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 0,
+          "other_pass": 0,
+          "correct_argmax": 5,
+          "target_gt_zero": 4
+        },
+        "same_prefix": {
+          "n": 4,
+          "either_pass": 0,
+          "either_gt_zero": 2
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 22
+    },
+    "tdt|LOCKED|flite|clean|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 6,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 6
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 3
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 1,
+          "either_gt_zero": 3
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|LOCKED|flite|clean|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 6,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 6
+        },
+        "same_prefix": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 3
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 19
+    },
+    "tdt|LOCKED|flite|white5|all": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 2,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 6,
+          "either_pass": 1,
+          "either_gt_zero": 3
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 6,
+          "either_pass": 1,
+          "either_gt_zero": 1
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 27
+    },
+    "tdt|LOCKED|flite|white5|admitted": {
+      "oracle_threshold": [
+        3.8066141605377197,
+        2.9446723461151123
+      ],
+      "strata": {
+        "positive": {
+          "n": 6,
+          "target_pass": 2,
+          "other_pass": 0,
+          "correct_argmax": 6,
+          "target_gt_zero": 5
+        },
+        "same_prefix": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "cross_mix": {
+          "n": 6,
+          "either_pass": 0,
+          "either_gt_zero": 1
+        },
+        "easy": {
+          "n": 2,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        },
+        "carrier_only": {
+          "n": 3,
+          "either_pass": 0,
+          "either_gt_zero": 0
+        }
+      },
+      "n": 19
+    }
+  },
+  "gates": {
+    "compact|CAL|clean": {
+      "counts": {
+        "strict_first_match": 1,
+        "post_guard_first_match": 1,
+        "strict_match": 1,
+        "post_guard_match": 1,
+        "intents": 6,
+        "callbacks": 1,
+        "symmetric_match": 1
+      },
+      "seconds": 64.054125,
+      "unknown": 0,
+      "threshold": [
+        6.845205783843994,
+        3.5712201595306396
+      ],
+      "strict_p95_ms": 110.75,
+      "strict_first_p95_ms": 110.75
+    },
+    "compact|CAL|white5": {
+      "counts": {
+        "intents": 6,
+        "callbacks": 0,
+        "symmetric_match": 0
+      },
+      "seconds": 64.054125,
+      "unknown": 0,
+      "threshold": [
+        6.845205783843994,
+        3.5712201595306396
+      ],
+      "strict_p95_ms": null,
+      "strict_first_p95_ms": null
+    },
+    "compact|LOCKED|clean": {
+      "counts": {
+        "first_early": 1,
+        "early_or_late_same": 1,
+        "early_collar": 1,
+        "intents": 6,
+        "callbacks": 1,
+        "symmetric_match": 1
+      },
+      "seconds": 56.4553125,
+      "unknown": 0,
+      "threshold": [
+        6.845205783843994,
+        3.5712201595306396
+      ],
+      "strict_p95_ms": null,
+      "strict_first_p95_ms": null
+    },
+    "compact|LOCKED|white5": {
+      "counts": {
+        "intents": 6,
+        "callbacks": 0,
+        "symmetric_match": 0
+      },
+      "seconds": 56.4553125,
+      "unknown": 0,
+      "threshold": [
+        6.845205783843994,
+        3.5712201595306396
+      ],
+      "strict_p95_ms": null,
+      "strict_first_p95_ms": null
+    },
+    "tdt|CAL|clean": {
+      "counts": {
+        "strict_first_match": 2,
+        "post_guard_first_match": 1,
+        "strict_match": 2,
+        "post_guard_match": 1,
+        "first_early": 3,
+        "early_or_late_same": 3,
+        "intents": 6,
+        "callbacks": 5,
+        "symmetric_match": 2,
+        "end_uncertain_match": 1
+      },
+      "seconds": 64.054125,
+      "unknown": 0,
+      "threshold": [
+        1.6742993593215942,
+        3.8009369373321533
+      ],
+      "strict_p95_ms": 108.31875,
+      "strict_first_p95_ms": 108.31875
+    },
+    "tdt|CAL|white5": {
+      "counts": {
+        "intents": 6,
+        "callbacks": 1,
+        "symmetric_match": 0,
+        "first_early": 1,
+        "early_or_late_same": 1
+      },
+      "seconds": 64.054125,
+      "unknown": 0,
+      "threshold": [
+        1.6742993593215942,
+        3.8009369373321533
+      ],
+      "strict_p95_ms": null,
+      "strict_first_p95_ms": null
+    },
+    "tdt|LOCKED|clean": {
+      "counts": {
+        "strict_first_match": 4,
+        "post_guard_first_match": 2,
+        "strict_match": 4,
+        "post_guard_match": 2,
+        "nominal_absent_time": 3,
+        "intents": 6,
+        "callbacks": 8,
+        "symmetric_match": 5,
+        "end_uncertain_match": 2,
+        "first_early": 1,
+        "early_or_late_same": 1,
+        "early_collar": 1
+      },
+      "seconds": 56.4553125,
+      "unknown": 0,
+      "threshold": [
+        1.6742993593215942,
+        3.8009369373321533
+      ],
+      "strict_p95_ms": 276.57812499999994,
+      "strict_first_p95_ms": 276.57812499999994
+    },
+    "tdt|LOCKED|white5": {
+      "counts": {
+        "nominal_absent_time": 6,
+        "first_early": 2,
+        "early_or_late_same": 2,
+        "early_collar": 2,
+        "strict_first_match": 1,
+        "strict_match": 1,
+        "end_uncertain_match": 1,
+        "intents": 6,
+        "callbacks": 9,
+        "symmetric_match": 3
+      },
+      "seconds": 56.4553125,
+      "unknown": 0,
+      "threshold": [
+        1.6742993593215942,
+        3.8009369373321533
+      ],
+      "strict_p95_ms": 14.3125,
+      "strict_first_p95_ms": 14.3125
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "groups": {
+    "piper|0": 12,
+    "piper|same_prefix": 16,
+    "piper|cross_mix": 24,
+    "piper|easy": 12,
+    "piper|1": 8,
+    "kitten|0": 12,
+    "kitten|1": 12,
+    "kitten|same_prefix": 18,
+    "kitten|cross_mix": 24,
+    "kitten|easy": 12,
+    "kitten|carrier_only": 12,
+    "flite|0": 10,
+    "flite|1": 12,
+    "flite|same_prefix": 14,
+    "flite|cross_mix": 18,
+    "flite|easy": 10,
+    "flite|carrier_only": 12,
+    "piper|carrier_only": 12
+  },
+  "actual_unique": 250,
+  "training_rows": 250
+}
