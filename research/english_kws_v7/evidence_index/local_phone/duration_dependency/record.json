@@ -1,0 +1,9 @@
+{
+ "id":"V1363","versions":[1363],"title":"瓶颈模型同分路径和最短音素依赖精确诊断","scope":"EXPOSED_DEVELOPMENT","decision":"DIAGNOSTIC",
+ "observations":[
+ "固定V1362 dense192 8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b 与 sequence768 0648686a158bbb27d3d9b6569f728688cf521d505e87f2c3c29f8a5106bad325。两模型各32实际连续forward（TRAIN双合格交叉板及暴露CHECK），297.482s/64意图TRAIN与366.7045s/96意图CHECK；每臂99324 raw grid cells，旧CHECK trace精确parity0，所有六旧门回调相同。实际260/512 callback instances，独立149/237 query-end，按唯一endpoint缓存。精确全段min3、单位置min3与forward/backward所有可行边；三穷举测试，flat [2,2,2] 可有20条≥3同分路径；锐fixture必须短B但first argmin是A。不能根据任意同分回溯决定短音素必需。",
+ "固定0门、同一个实际winning query/end，dense TRAIN正确16/误14，min3掉门4/7，CHECK正确23/误6掉门4/2；seq TRAIN正确41/误28掉门6/12，CHECK正确29/误9掉门4/3。CHECK dense正18/误5选中2帧，但同分7/3（其中选2且同分2/2），改变仍过门12/1；seq正22/误6选2帧，同分9/4（其中2/1选短同分），改变仍过门16/2。真正强制某slot短与联合冲突分开：CHECK dense正3+1联合，误2+0；seq正4+0、误2+1。原回溯argmin在部分强制slot集合之外。时长依赖非特异误触证据。",
+ "整流反事实min3另行重跑：TRAIN0 dense16/14→16/9，seq41/28→41/22；暴露CHECK0 dense23/6→21/4、seq29/9→27/8；.5 dense17/0→14/0、seq18/4→18/3；seq1.5 10/0→8/0。低门-1 dense33/40→37/32 seq39/68→44/55，仍大量误，不能按低门改善宣称晋升。原端点损失与整流callback变化不等价；仅TRAIN/暴露板诊断，无新权重、无阈值拟合。拒绝硬性min3作为晋升方案。"
+ ],
+ "next_step":"不强制全音素最短3帧，下一代采用TRAIN局部音素证据/对比分布与路径可行性监督；保留硬负例和完整绝对序列目标，使用原始2–18帧范围，新独立词/载句/声线复核研究收益。禁止暴露CHECK调整阈值或训练，V3和纯合成目标隔离不变。"
+}
