@@ -1807,3 +1807,5 @@ V1224 已暴露漏失补充诊断：10 个全160ms分数低于原floor的正流�
 - [V1363 最短音素路径依赖诊断](local_phone/duration_dependency/DURATION.zh-CN.md)：精确可行边与同端点时长约束。
 
 - [V1364 交叉训练语料准入均衡](local_phone/admission/ADMISSION.zh-CN.md)：真实合成、识别证据及无过采样调度。
+
+- [V1365 短音素判别与开放集训练](local_phone/segment_margin/MARGIN.zh-CN.md)：真实均衡训及新独立泛化诊断。

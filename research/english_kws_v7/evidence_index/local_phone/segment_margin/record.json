@@ -1,0 +1,16 @@
+{
+  "id": "V1365",
+  "versions": [
+    1365
+  ],
+  "title": "均衡训练池短音素margin与实际全词竞争",
+  "scope": "EXPOSED_DEVELOPMENT",
+  "decision": "RESEARCH_ONLY",
+  "observations": [
+    "固定V1362 dense192 8ba359260ee3ff391018fe2e57bd3552eb4b6024443c183d0e95252427a74d7b 与V1364已绑定均衡schedule 09894cfb710f4f194872a3f8df0162a7563389807b7762cb5cd9838b5bcca916。573 TRAIN pair/2292 views，306词典，三臂同25935参数、192 updates/2304instances/243760有效帧每臂，合计576updates/6912实例；每臂原2066、历史交叉142、新严格96实例。dense CE+phone BCE、margin额外主导native区间绝对和foil margin、组合增加完整路径正例与2同长度全字典exact hard absent；实际每臂10072支持段/2304关键段，组合31870274分数格，4608 hard absent，2304正/10162负episode；不使用近body自身早段误标，保留2–18帧。末24 critical正dense .183→margin .630/组合 .672，foil -4.501→-4.134/-4.033。三个新权重SHA dense 0953976d1282f256f8776358595b3cd0f6b19cc063a5f31ac0bae45d8efb78b8；margin 5352e90dd0abaf1903261e4aa22248ffd153c4c3fa143ce059d6d901c4b425a7；margin_event 5d151c7f4175bf7cf9e62e24308963f6bd5b20ee226b6f964b29462e9525dd4f。",
+    "新12普通最小对、24词/path、192orig/384 views，Piper667/668和KittenOtis/Eleanor，mention/once与repeat/clearly，4未配准Piper/condition保留；完全独立词路径、语料hash、声线核验，TDT384实推Piper70→50/96 Kitten90→48/96。四臂1536 body+64连续实际forward，每臂756.9475s/192意图。固定门正/误（基线,密集,margin,组合）：-1.0 baseline 37/94,dense 57/116,margin 76/349,margin_event 83/424；0.0 baseline 19/5,dense 16/7,margin 33/28,margin_event 33/42；0.5 baseline 5/2,dense 5/2,margin 13/8,margin_event 20/14；1.0 baseline 1/0,dense 1/0,margin 4/0,margin_event 7/0；1.5 baseline 0/0,dense 0/0,margin 1/0,margin_event 2/0；2.0 baseline 0/0,dense 0/0,margin 0/0,margin_event 0/0。V1362密集192旧板17/96零误不复现，新板 logit 1.0处1/192；组合1.0处7/192零误（FRR96.35%），0门33/42；无晋升。非同阈值挪动或自然FAR。",
+    "实际同声源局部绝对证据(期望>=1、foil<=-1)白噪Piper18/92基线→dense20→margin24→组合23；Kitten9/96→10→14→15；整词共同偏置：dense→margin在Piper噪/Kitten噪正确与竞争同时上涨92/96、89/96，中位净margin -0.113/-0.103；组合同时涨86/96、78/96，净margin -0.039/-0.111。保守离意图±500ms窗最高分中位上移0.988/1.183（组合），并非已确认词典缺席；未改善可靠开放拒绝。0门组合timely winner40/192实33，剩余152无及时胜出，不能靠回调修复。",
+    "六focused tests passed；4臂64实际流×6门384回调 Python/C parity0，3633216实际frame×query分数零误差、64 causal prefix parity0，25976byte最大state。x86原生C12query/20s/O2 .234/.240/.233/.212ms/s，非ARM/端侧整网；无产品晋升。"
+  ],
+  "next_step": "停止继续当前无约束独立logit残差margin的同类加权。下一代采用分布归一化或去共模的可训练声学证据（包含silence竞争）与最小对的局部+完整序列相对和绝对共同监督，严格同初始/预算；新独立词/声线/载句验证，不在暴露板调阈值。保持V3、纯合成、目标/人声训练隔离，无真实产品验收。"
+}

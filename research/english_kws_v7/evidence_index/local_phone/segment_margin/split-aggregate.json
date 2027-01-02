@@ -1,0 +1,13 @@
+{
+  "check_origins": 192,
+  "check_views": 384,
+  "fresh_words": 24,
+  "fresh_paths": 24,
+  "check_source_count": 4,
+  "train_pairs": 573,
+  "train_views": 2292,
+  "schedule_sha": "09894cfb710f4f194872a3f8df0162a7563389807b7762cb5cd9838b5bcca916",
+  "actual_samples": 2304,
+  "critical_supported": 2304,
+  "scope": "lexical, PCM and source separation; TRAIN receipts matches actual 3 arms"
+}
